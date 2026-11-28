@@ -5,15 +5,13 @@ Een kandidaat is een brief van na de toezegging die het woord toezegging/toegeze
 of de datum van het debat noemt. Claude leest de kandidaten en zet zekere koppelingen in data/toezeggingen.json.
   python3 pipeline/toezeggingbrieven.py [vanaf JJJJ-MM-DD]
 """
-import io
 import json
 import re
 import sys
-import zipfile
 from concurrent.futures import ThreadPoolExecutor
 
 import fetch_tk
-import teksten
+import bron
 
 MAAND = "januari februari maart april mei juni juli augustus september oktober november december".split()
 BELOOFD = re.compile(r"toezeg|toegezegd|zegde\b[^.]{0,200}\btoe\b", re.I)
@@ -21,14 +19,7 @@ BELOOFD = re.compile(r"toezeg|toegezegd|zegde\b[^.]{0,200}\btoe\b", re.I)
 
 def tekst(stuk):
     try:
-        data = teksten._get(teksten.RESOURCE.format(stuk["docId"]))
-        if data[:2] == b"PK":
-            xml = zipfile.ZipFile(io.BytesIO(data)).read("word/document.xml").decode("utf-8")
-            t = re.sub(r"<[^>]+>", "", xml.replace("</w:p>", "\n"))
-        else:
-            import pypdf
-            t = "\n".join(p.extract_text() or "" for p in pypdf.PdfReader(io.BytesIO(data)).pages)
-        return re.sub(r"\s+", " ", t.replace("–", "-"))  # TZ202604–084 komt ook voor
+        return bron.tekst(bron.ophalen(bron.RESOURCE.format(stuk["docId"]))).replace("–", "-")  # TZ202604–084 komt ook voor
     except Exception as e:
         fetch_tk.log(f"  {stuk['id']}: niet gelezen ({e})")
         return ""

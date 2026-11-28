@@ -20,7 +20,8 @@ NL = ZoneInfo("Europe/Amsterdam")
 MAX_UREN = 24          # langer geen nieuwe data: alarm
 MAX_DALING = 0.10      # grotere daling van een aantal in meta.json in een dag: alarm
 TERUG_DAGEN = 30       # zo ver kijken we terug voor debatten zonder samenvatting of koppeling
-TESTS = [["node", "tests/zoektest.js"], ["node", "tests/ontwerptest.js"], [sys.executable, "tests/verzoektest.py"]]
+TESTS = [["node", "tests/zoektest.js"], ["node", "tests/ontwerptest.js"], ["node", "tests/regelstest.js"],
+         [sys.executable, "tests/verzoektest.py"], [sys.executable, "tests/pipelinetest.py"]]
 
 
 def lees(pad):

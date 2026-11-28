@@ -42,18 +42,17 @@ Documentatie API: https://opendata.tweedekamer.nl
 import json
 import re
 import sys
-import time
 import urllib.parse
-import urllib.request
-import urllib.error
 import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timezone
 from pathlib import Path
 
+import bron
+import kamerstuk
 import teksten
+from bron import odata
 
-BASE = "https://gegevensmagazijn.tweedekamer.nl/OData/v4/2.0/"
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data" / "tk"
 CONFIG = json.loads((ROOT / "pipeline" / "config.json").read_text(encoding="utf-8"))
@@ -74,34 +73,6 @@ def log(*a):
     print(*a, file=sys.stderr, flush=True)
 
 
-def odata(entity, params, max_pages=40):
-    """GET met paginering via @odata.nextLink. Geeft lijst van records terug."""
-    url = BASE + entity + "?" + urllib.parse.urlencode(params, safe="$,()'/:", quote_via=urllib.parse.quote)
-    out = []
-    for _ in range(max_pages):
-        for poging in range(4):
-            try:
-                req = urllib.request.Request(url, headers={"Accept": "application/json", "User-Agent": "milieubeleid-checker"})
-                with urllib.request.urlopen(req, timeout=60) as r:
-                    data = json.load(r)
-                break
-            except urllib.error.HTTPError as e:
-                if e.code in (400, 404):
-                    raise
-                log(f"  HTTP {e.code}, opnieuw proberen ({poging + 1})")
-                time.sleep(3 * (poging + 1))
-            except Exception as e:  # netwerkfout
-                log(f"  netwerkfout {e}, opnieuw proberen ({poging + 1})")
-                time.sleep(3 * (poging + 1))
-        else:
-            raise RuntimeError(f"Mislukt na 4 pogingen: {url}")
-        out.extend(data.get("value", []))
-        url = data.get("@odata.nextLink")
-        if not url:
-            break
-    return out
-
-
 EXPAND_VOL = (
     "Document($filter=Verwijderd eq false;$select=Id,DocumentNummer,Soort,Datum,Volgnummer,ContentType),"
     "ZaakActor($filter=Verwijderd eq false),"
@@ -120,12 +91,7 @@ EXPAND_SIMPEL = (
 def zaken(filter_expr):
     soort = " or ".join(f"Soort eq '{s}'" for s in ZAAK_SOORTEN)
     params = {"$filter": f"Verwijderd eq false and ({soort}) and ({filter_expr})", "$expand": EXPAND_VOL}
-    try:
-        return odata("Zaak", params)
-    except urllib.error.HTTPError as e:
-        log(f"  volledige expand gaf HTTP {e.code}; terugvallen op eenvoudige expand")
-        params["$expand"] = EXPAND_SIMPEL
-        return odata("Zaak", params)
+    return odata("Zaak", params, terugval={**params, "$expand": EXPAND_SIMPEL})
 
 
 def zaken_op_id(ids, batch=15):  # meer geeft "node count limit" (HTTP 400)
@@ -135,12 +101,7 @@ def zaken_op_id(ids, batch=15):  # meer geeft "node count limit" (HTTP 400)
     for i in range(0, len(ids), batch):
         deel = " or ".join(f"Id eq {x}" for x in ids[i:i + batch])
         params = {"$filter": f"Verwijderd eq false and ({deel})", "$expand": EXPAND_VOL}
-        try:
-            uit += odata("Zaak", params)
-        except urllib.error.HTTPError as e:
-            log(f"  volledige expand gaf HTTP {e.code}; terugvallen op eenvoudige expand")
-            params["$expand"] = EXPAND_SIMPEL
-            uit += odata("Zaak", params)
+        uit += odata("Zaak", params, terugval={**params, "$expand": EXPAND_SIMPEL})
     return uit
 
 
@@ -160,43 +121,53 @@ def schone_tekst(tekst):
     return tekst
 
 
-def dossier_sleutels(dossiers):
-    """Kamerstukdossiers als sleutels: '21501' en '21501-33'."""
-    uit = set()
-    for k in dossiers or []:
-        n, t = k.get("Nummer", k.get("nummer")), k.get("Toevoeging", k.get("toevoeging"))
-        uit.add(str(n))
-        if t:
-            uit.add(f"{n}-{t}")
-    return uit
+class Sectoren:
+    """Welke sectoren bij een item horen, volgens config.json (pipeline/CLAUDE.md, "Sectoren").
+    Een vast Kamerstukdossier telt, een breed dossier niet: dat telt alleen samen met een trefwoord.
+    stukken=True: voor Kamerbrieven en Kamervragen tellen ook de stukDossiers, en de brede dossiers uit stukken.bredeDossiers."""
 
+    def __init__(self, config, stukken=False):
+        self.dossiers, self.rx = {}, {}
+        brede_stukken = {str(x) for x in (config.get("stukken") or {}).get("bredeDossiers", [])}
+        for code, s in config["sectoren"].items():
+            if not s.get("actief"):
+                continue
+            ks = s.get("kamerstukdossiers", [])
+            if stukken:
+                self.dossiers[code] = ({str(x) for x in s.get("stukDossiers", [])} | {kamerstuk.label(d) for d in ks}) - brede_stukken
+            else:
+                self.dossiers[code] = {kamerstuk.label(d) for d in ks} - {kamerstuk.label(d) for d in ks if d.get("breed")}
+            self.rx[code] = _regex(s.get("trefwoorden", []))
 
-def sector_regels():
-    """Per actieve sector: (dossiersleutels, brede dossiers, trefwoord-regex)."""
-    regels = {}
-    for code, s in CONFIG["sectoren"].items():
-        if not s.get("actief"):
-            continue
-        sleutels = {str(d["nummer"]) + (f"-{d['toevoeging']}" if d.get("toevoeging") else "") for d in s.get("kamerstukdossiers", [])}
-        breed = {str(d["nummer"]) + (f"-{d['toevoeging']}" if d.get("toevoeging") else "") for d in s.get("kamerstukdossiers", []) if d.get("breed")}
-        regels[code] = (sleutels, breed, _regex(s.get("trefwoorden", [])))
-    return regels
+    def op_dossier(self, sleutels):
+        return [c for c, ds in self.dossiers.items() if ds & set(sleutels)]
 
+    def op_trefwoord(self, tekst):
+        return [c for c, rx in self.rx.items() if rx and rx.search(tekst)]
 
-def sectoren_op_trefwoord(tekst, regels):
-    return [c for c, (_, _, rx) in regels.items() if rx and rx.search(tekst)]
+    def voor(self, sleutels, tekst):
+        """Op dossier of op trefwoord, in de volgorde van config.json."""
+        raak = set(self.op_dossier(sleutels)) | set(self.op_trefwoord(tekst))
+        return [c for c in self.rx if c in raak]
+
+    def met_ministeries(self, sectoren, ministeries, altijd):
+        """Plus de sector van een ministerie in altijdMinisteries ({ministerie: sector})."""
+        for m, c in altijd.items():
+            if any(m in (x or "") for x in ministeries) and c in self.rx and c not in sectoren:
+                sectoren.append(c)
+        return sectoren
 
 
 def uitslag(besluiten):
-    """Leidt de uitkomst af uit de besluitteksten (laatste relevante besluit telt)."""
+    """Leidt de uitkomst af uit de besluitteksten (laatste relevante besluit telt); besluiten zoals in zaken.json."""
     volgorde = []
     for b in besluiten:
-        t = (b.get("BesluitTekst") or "").lower()
+        t = (b.get("tekst") or "").lower()
         for woord, label in [("aangenomen", "aangenomen"), ("verworpen", "verworpen"),
                              ("aangehouden", "aangehouden"), ("ingetrokken", "ingetrokken"),
                              ("vervallen", "vervallen")]:
             if t.startswith(woord) or f" {woord}" in t[:40]:
-                volgorde.append((b.get("_datum") or "", label))
+                volgorde.append((b.get("datum") or "", label))
                 break
     if not volgorde:
         return "in behandeling"
@@ -221,7 +192,6 @@ def normaliseer_zaak(z, sector):
                 "soort": s.get("Soort"),
                 "zetels": s.get("FractieGrootte"),
             })
-        b["_datum"] = datum
         besluiten.append({
             "soort": b.get("BesluitSoort"),
             "tekst": b.get("BesluitTekst"),
@@ -270,7 +240,7 @@ def normaliseer_zaak(z, sector):
             if (a.get("Relatie") or "").lower() in ("indiener", "medeindiener", "eerste ondertekenaar", "mede ondertekenaar")
         ],
         "besluiten": [{k: v for k, v in b.items()} for b in besluiten],
-        "uitslag": uitslag(z.get("Besluit", []) or []),
+        "uitslag": uitslag(besluiten),
         "stemtelling": telling,
         "sectoren": [sector],
         "document": dnr,
@@ -298,12 +268,8 @@ PLENAIRE_SOORTEN = ["Plenair debat", "Tweeminutendebat", "Dertigledendebat", "De
 
 def _act_query(filter_expr, max_pages=40):
     params = {"$filter": filter_expr, "$select": ACT_SELECT, "$expand": ACT_EXPAND, "$orderby": "Datum desc"}
-    try:
-        return odata("Activiteit", params, max_pages=max_pages)
-    except urllib.error.HTTPError as e:
-        log(f"  activiteiten met expand gaf HTTP {e.code}; terugvallen zonder agendapunten/deelnemers")
-        params.pop("$expand")
-        return odata("Activiteit", params, max_pages=max_pages)
+    # terugval zonder agendapunten en deelnemers
+    return odata("Activiteit", params, max_pages=max_pages, terugval={k: v for k, v in params.items() if k != "$expand"})
 
 
 def activiteiten(commissies, start, plenaire_termen):
@@ -423,12 +389,10 @@ def stemmingen(start):
 
 def _stuk(doc, zaak):
     ks = (doc.get("Kamerstukdossier") or [None])[0]
-    kamerstuk = None
-    if ks and doc.get("Volgnummer") not in (None, -1):
-        kamerstuk = f"{ks['Nummer']}{'-' + ks['Toevoeging'] if ks.get('Toevoeging') else ''}-{doc['Volgnummer']}"
+    ks_nr = kamerstuk.label(ks, doc["Volgnummer"]) if ks and doc.get("Volgnummer") not in (None, -1) else None
     ondert = next((a for a in doc.get("DocumentActor") or [] if (a.get("Relatie") or "").lower().startswith("eerste")), None)
     return {
-        "kamerstuk": kamerstuk,
+        "kamerstuk": ks_nr,
         "soort": doc.get("Soort"),
         "datum": (doc.get("Datum") or "")[:10] or None,
         "onderwerp": doc.get("Onderwerp"),
@@ -475,8 +439,9 @@ def normaliseer_activiteit(a):
                 zalen.append(x["Naam"])
     zaal = a.get("Locatie") or next((z for z in zalen if z), None) or ("Plenaire zaal" if (a.get("Soort") or "").startswith("Plenair") else None)
     out = {k: a.get(k) for k in ["Id", "Nummer", "Soort", "Onderwerp", "Datum", "Aanvangstijd", "Eindtijd", "Locatie", "Status", "Voortouwnaam", "Voortouwafkorting", "Besloten", "Noot"]}
-    m = re.match(r"Plenair debat \((.+)\)", a.get("Soort") or "")
-    weergave = a.get("Soort")
+    # naam voor de lezer; dezelfde namen als typeNaam() in assets/themas.js (de site) en de titels in agenda.ics
+    weergave = {"Plenair debat (initiatiefwetgeving)": "Plenair debat (wetgeving)", "Inbreng verslag (wetsvoorstel)": "Inbreng verslag"}.get(a.get("Soort"), a.get("Soort"))
+    m = re.match(r"Plenair debat \((.+)\)", weergave or "")
     if m:
         sub = m.group(1).lower()
         weergave = "Plenair debat" if sub == "debat" else (sub.capitalize() if sub.endswith("debat") or sub == "interpellatie" else f"Plenair debat ({sub})")
@@ -547,14 +512,12 @@ def is_rapport_inhoud(tekst):
 
 def lees_rapport(b):
     """Is deze pdf volgens de eerste vier pagina's een rapport? None: niet op te halen, volgende run opnieuw."""
-    import io
-    import pypdf
-    data = teksten._get(teksten.RESOURCE.format(b["docId"]))
+    data = bron.ophalen(bron.RESOURCE.format(b["docId"]))
     if not data:
         return None
     try:
-        r = pypdf.PdfReader(io.BytesIO(data))
-        return len(r.pages) >= RAPPORT["minPaginas"] and is_rapport_inhoud("\n".join((p.extract_text() or "")[:1500] for p in r.pages[:4]))
+        paginas = bron.pdf_paginas(data)
+        return len(paginas) >= RAPPORT["minPaginas"] and is_rapport_inhoud("\n".join(p[:1500] for p in paginas[:4]))
     except Exception:  # kapotte of beveiligde pdf: niet elke run opnieuw proberen
         return False
 
@@ -597,16 +560,10 @@ def stukken(start):
               "$select": "Id,Soort,DocumentNummer,Titel,Onderwerp,Datum,Volgnummer,ContentType",
               "$expand": STUK_EXPAND, "$orderby": "Datum desc"}
     ruw = odata("Document", params, max_pages=200)
-    regels = {}
-    for code, s in CONFIG["sectoren"].items():
-        if s.get("actief"):
-            regels[code] = ({str(x) for x in s.get("stukDossiers", [])} |
-                            {str(d["nummer"]) + (f"-{d['toevoeging']}" if d.get("toevoeging") else "") for d in s.get("kamerstukdossiers", [])},
-                            _regex(s.get("trefwoorden", [])))
+    # brede dossiers (stukken.bredeDossiers, bv. 21501-33, Raad VTE: ook telecom) tellen alleen samen met een trefwoord
+    sect = Sectoren(CONFIG, stukken=True)
     uit = _regex(cfg.get("uitsluiten", []))
     altijd = cfg.get("altijdMinisteries", {})
-    # brede dossiers (bv. 21501-33, Raad VTE: ook telecom) tellen alleen samen met een trefwoord
-    breed = {str(x) for x in cfg.get("bredeDossiers", [])}
     out, kandidaten = [], []
     for d in ruw:
         onderwerp = d.get("Onderwerp") or ""
@@ -636,20 +593,10 @@ def stukken(start):
             ministerie = ministerie_uit_functie(functie)
             ondertekenaar = (eerste or {}).get("ActorNaam")
         dossiers = [{"nummer": k.get("Nummer"), "toevoeging": k.get("Toevoeging"), "titel": k.get("Titel")} for k in d.get("Kamerstukdossier") or []]
-        sleutels = set()
-        for k in dossiers:
-            sleutels.add(str(k["nummer"]))
-            if k["toevoeging"]:
-                sleutels.add(f"{k['nummer']}-{k['toevoeging']}")
         tekst = schone_tekst(f"{d.get('Titel') or ''} {onderwerp}")
-        sectoren = [c for c, (ds, rx) in regels.items() if ((sleutels & ds) - breed) or (rx and rx.search(tekst))]
-        for m, c in altijd.items():
-            if any(m in (x or "") for x in (ministeries or [ministerie])) and c in regels and c not in sectoren:
-                sectoren.append(c)
+        sectoren = sect.met_ministeries(sect.voor(kamerstuk.sleutels(dossiers), tekst), ministeries or [ministerie], altijd)
         ks = dossiers[0] if dossiers else None
-        kamerstuk = None
-        if ks and d.get("Volgnummer") not in (None, -1):
-            kamerstuk = f"{ks['nummer']}{'-' + ks['toevoeging'] if ks.get('toevoeging') else ''}-{d['Volgnummer']}"
+        ks_nr = kamerstuk.label(ks, d["Volgnummer"]) if ks and d.get("Volgnummer") not in (None, -1) else None
         pad = "brieven_regering" if soort == "Brief regering" else "kamervragen"
         item = {
             "id": d.get("DocumentNummer"),
@@ -663,7 +610,7 @@ def stukken(start):
             "ministerie": ministerie,
             "ondertekenaar": ondertekenaar,
             "functie": functie or None,
-            "kamerstuk": kamerstuk,
+            "kamerstuk": ks_nr,
             "dossiers": dossiers,
             "sectoren": sectoren,
             "link": (f"https://www.tweedekamer.nl/kamerstukken/{pad}/detail?id={zaak}&did={d.get('DocumentNummer')}" if zaak
@@ -733,7 +680,7 @@ def verzoek_antwoorden(zaken_, datum):
     return sorted(per.values(), key=lambda x: x["datum"])
 
 
-def commissieverzoeken(start, regels):
+def commissieverzoeken(start, sect):
     """Brieven waarin een Kamercommissie een bewindspersoon om een reactie of informatie vraagt."""
     soort = " or ".join(f"Soort eq '{x}'" for x in CONFIG["verzoeken"]["soorten"])
     rel = "$select=Nummer,Soort,Onderwerp,GestartOp,Verwijderd;$expand=Document($filter=Verwijderd eq false;$select=DocumentNummer,Soort)"
@@ -751,10 +698,7 @@ def commissieverzoeken(start, regels):
         actoren = [a for z in eigen for a in z.get("ZaakActor") or []]
         gericht = [a for a in actoren if a.get("Relatie") == "Gericht aan"]
         ministeries = [m for m in dict.fromkeys(ministerie_uit_functie(a.get("Functie")) for a in gericht) if m]
-        sectoren = sectoren_op_trefwoord(schone_tekst(onderwerp), regels)
-        for m, c in altijd.items():
-            if any(m in x for x in ministeries) and c in regels and c not in sectoren:
-                sectoren.append(c)
+        sectoren = sect.met_ministeries(sect.op_trefwoord(schone_tekst(onderwerp)), ministeries, altijd)
         # een tweede brief bij dezelfde zaak is dezelfde rij
         zaak = eigen[0]["Nummer"]
         if not gericht or not sectoren or zaak in gezien:
@@ -806,7 +750,7 @@ def _act_past(a, rx):
 LICHT_SELECT = "Id,Nummer,Soort,Titel,Citeertitel,Onderwerp,GestartOp"
 
 
-def wetsvoorstellen(alle_zaken, regels):
+def wetsvoorstellen(alle_zaken, sect):
     """Wetsvoorstellen vanaf wetgeving.startdatum (config) die over milieubeleid gaan:
     Kamerstuk in de config of in wetgeving.insluiten, voortouw bij een commissie uit wetgeving.altijdVoortouw,
     of een trefwoord van een sector in de (citeer)titel; nooit de Kamerstukken in wetgeving.uitsluiten.
@@ -829,29 +773,29 @@ def wetsvoorstellen(alle_zaken, regels):
         if nrs & uit:
             continue
         voortouw = {a.get("ActorAfkorting") for a in z.get("ZaakActor") or []}
-        sectoren = [c for c, (ds, breed, _) in regels.items() if nrs & (ds - breed)]
+        sectoren = sect.op_dossier(nrs)
         sectoren += [insluiten[n] for n in nrs if insluiten.get(n)]
         sectoren += [altijd[v] for v in voortouw if v in altijd]
         if not sectoren:
             titel = f"{z.get('Titel') or ''} {z.get('Citeertitel') or ''}"
-            sectoren = sectoren_op_trefwoord(niet.sub("", titel) if niet else titel, regels)
+            sectoren = sect.op_trefwoord(niet.sub("", titel) if niet else titel)
         if sectoren:
             gekozen[z["Id"]] = list(dict.fromkeys(sectoren))
     # uitgesloten Kamerstukken ook weghalen als ze via een vast dossier of zoekterm binnenkwamen
     for nz in list(alle_zaken.values()):
-        if "wetgeving" in (nz["soort"] or "").lower() and {str(d["nummer"]) for d in nz["dossiers"]} & uit:
+        if kamerstuk.is_wet(nz["soort"]) and {str(d["nummer"]) for d in nz["dossiers"]} & uit:
             del alle_zaken[nz["id"]]
     nieuw = [i for i in gekozen if i not in alle_zaken]
     for z in zaken_op_id(nieuw):
         nz = normaliseer_zaak(z, gekozen[z["Id"]][0])
         nz["sectoren"] = sorted(gekozen[z["Id"]])
         alle_zaken[nz["id"]] = nz
-    wet_dossiers = {str(d["nummer"]) for nz in alle_zaken.values() if "wetgeving" in (nz["soort"] or "").lower() for d in nz["dossiers"]}
+    wet_dossiers = {str(d["nummer"]) for nz in alle_zaken.values() if kamerstuk.is_wet(nz["soort"]) for d in nz["dossiers"]}
     log(f"== wetsvoorstellen: {len(gekozen)} vanaf {start} ({len(nieuw)} nieuw), {len(wet_dossiers)} Kamerstukken")
     return wet_dossiers
 
 
-def breed_zoeken(alle_zaken, regels, wet_dossiers, start, act_sectoren=None):
+def breed_zoeken(alle_zaken, sect, wet_dossiers, start, act_sectoren=None):
     """Alle moties en amendementen vanaf de startdatum: binnen als het onderwerp een trefwoord van een sector heeft,
     als ze bij een gevolgd wetsvoorstel horen (amendementen en moties bij de behandeling), of als ze zijn ingediend
     tijdens een gevolgde activiteit (act_sectoren: activiteit-Id -> sectoren), bv. moties bij een wetgevingsoverleg
@@ -873,10 +817,10 @@ def breed_zoeken(alle_zaken, regels, wet_dossiers, start, act_sectoren=None):
         nrs = {str(k.get("Nummer")) for k in z.get("Kamerstukdossier") or []}
         if nrs & uit:
             continue
-        sectoren = sectoren_op_trefwoord(schone_tekst(z.get("Onderwerp")), regels)
+        sectoren = sect.op_trefwoord(schone_tekst(z.get("Onderwerp")))
         if not sectoren and nrs & wet_dossiers:
             # sector van het wetsvoorstel
-            wet = next((nz for nz in alle_zaken.values() if "wetgeving" in (nz["soort"] or "").lower()
+            wet = next((nz for nz in alle_zaken.values() if kamerstuk.is_wet(nz["soort"])
                         and {str(d["nummer"]) for d in nz["dossiers"]} & nrs), None)
             sectoren = list(wet["sectoren"]) if wet else []
         if not sectoren:
@@ -1011,7 +955,7 @@ def markeer_vervangen(zaken_lijst):
 def wet_debatten(zaken_lijst, batch=5):
     """Plenaire debatten, wetgevings- en notaoverleggen per wetsvoorstel (alle datums en commissies) in z['debatten'],
     voor de fase op Wetgeving: activiteiten.json heeft alleen de huidige Kamerperiode en de gevolgde commissies."""
-    wetten = [z for z in zaken_lijst if "wetgeving" in (z["soort"] or "").lower()]
+    wetten = [z for z in zaken_lijst if kamerstuk.is_wet(z["soort"])]
     for i in range(0, len(wetten), batch):
         deel = wetten[i:i + batch]
         ids = " or ".join(f"z/Id eq {z['id']}" for z in deel)
@@ -1043,7 +987,7 @@ def wetstukken(nummers, batch=10):
             if re.match(r"Motie|Amendement", d.get("Soort") or "") or d.get("Volgnummer") in (None, -1):
                 continue
             zaken_ = d.get("Zaak") or []
-            zaak = next((z for z in zaken_ if "wetgeving" in (z.get("Soort") or "").lower()), zaken_[0] if zaken_ else {})
+            zaak = next((z for z in zaken_ if kamerstuk.is_wet(z.get("Soort"))), zaken_[0] if zaken_ else {})
             for k in d.get("Kamerstukdossier") or []:
                 if str(k.get("Nummer")) not in nummers:
                     continue
@@ -1075,16 +1019,7 @@ def sru(query):
     while True:
         url = SRU + "?" + urllib.parse.urlencode({"operation": "searchRetrieve", "version": "2.0", "maximumRecords": 1000,
                                                   "startRecord": start, "query": "c.product-area==officielepublicaties AND " + query})
-        for poging in range(4):
-            try:
-                with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "milieubeleid-checker"}), timeout=60) as r:
-                    root = ET.fromstring(r.read())
-                break
-            except Exception as e:
-                log(f"  SRU-fout {e}, opnieuw proberen ({poging + 1})")
-                time.sleep(3 * (poging + 1))
-        else:
-            raise RuntimeError(f"SRU mislukt na 4 pogingen: {query}")
+        root = ET.fromstring(bron.get(url))
         for rec in root.iterfind(".//sru:record", SRU_NS):
             g = lambda pad: re.sub(r"\s+", " ", rec.findtext(pad, "", SRU_NS)).strip()
             uit.append({"id": g(".//dcterms:identifier"), "titel": g(".//dcterms:title"), "datum": g(".//dcterms:date")[:10] or None,
@@ -1106,19 +1041,19 @@ def ek_uniek(records):
     return list(per.values())
 
 
-def eerste_kamer(start, wet_nrs, aangenomen, regels):
+def eerste_kamer(start, wet_nrs, aangenomen, sect):
     """Stukken van de Eerste Kamer. Geeft (stukken, perWet) terug:
     - stukken: brieven en verslagen (bv. schriftelijk overleg) vanaf de startdatum in een gevolgd Kamerstukdossier of met een
       trefwoord in de titel, niet bij een wetsvoorstel; in de vorm van stukken.json (soort Brief regering, kamer Eerste Kamer);
     - perWet: per door de Tweede Kamer aangenomen wetsvoorstel de Eerste Kamer-stukken (A, B, C, ...) en de Staatsblad-publicatie."""
     ds = {str(x) for s in CONFIG["sectoren"].values() if s.get("actief") for x in s.get("stukDossiers", [])}
-    ds |= {k for ks, breed, _ in regels.values() for k in ks - breed}
+    ds |= set().union(*sect.dossiers.values())
     uit = _regex(CONFIG["stukken"].get("uitsluiten", []))
     stukken = []
     for r in ek_uniek(sru(f'w.publicatienaam==Kamerstuk AND {EK} AND dt.date>={start}')):
         if r["dossier"] in wet_nrs or r["soort"] in ("Motie", "Voorstel van wet") or (uit and uit.search(r["documenttitel"])):
             continue
-        sectoren = [c for c, (ks, breed, _) in regels.items() if r["dossier"] in ks - breed] or sectoren_op_trefwoord(schone_tekst(r["titel"]), regels)
+        sectoren = sect.op_dossier({r["dossier"]}) or sect.op_trefwoord(schone_tekst(r["titel"]))
         if r["dossier"] in ds and not sectoren:
             sectoren = [c for c, s in CONFIG["sectoren"].items() if r["dossier"] in {str(x) for x in s.get("stukDossiers", [])}]
         if not sectoren:
@@ -1144,146 +1079,117 @@ def eerste_kamer(start, wet_nrs, aangenomen, regels):
     return stukken, per_wet
 
 
+def stap(naam, fn, *args, anders=None):
+    """Eén stap van de run. Een fout komt in meta.json (status "gedeeltelijk") en de run gaat door met anders."""
+    try:
+        return fn(*args)
+    except Exception as e:
+        FOUTEN.append(f"{naam}: {e}")
+        log(f"    FOUT {naam}: {e}")
+        return anders
+
+
+def schrijf(naam, data, leeg=False, **opties):
+    """data/tk/<naam>. Een lege lijst schrijft niets (leeg=False): dan blijft de data van de vorige run staan."""
+    if data or leeg:
+        (OUT / naam).write_text(json.dumps(data, ensure_ascii=False, indent=1, **opties), encoding="utf-8")
+
+
 def alleen_begrotingen():
     lijst = begrotingsstukken()
-    (OUT / "begrotingen.json").write_text(json.dumps(lijst, ensure_ascii=False, indent=1), encoding="utf-8")
+    schrijf("begrotingen.json", lijst, leeg=True)
     log(f"Klaar: {len(lijst)} begrotingsstukken")
+
+
+def zaken_van_sector(code, s, sect, start, alle_zaken, alle_act):
+    """Zaken per kamerstukdossier en zoekterm, en de activiteiten van één sector."""
+    def dossier(d):
+        n, tv = d["nummer"], d.get("toevoeging")
+        # wetsvoorstellen altijd; moties/amendementen vanaf startdatum
+        kfilter = f"k/Nummer eq {n}" + (f" and k/Toevoeging eq '{tv}'" if tv else "")
+        rec = zaken(f"Kamerstukdossier/any(k: {kfilter}) and "
+                    f"((Soort eq 'Wetgeving' or Soort eq 'Initiatiefwetgeving') or GestartOp ge {start}T00:00:00Z)")
+        rx_sector = sect.rx[code]
+        for z in rec:
+            # brede dossiers (Raad VTE: ook telecom; begrotingen): moties en amendementen alleen met een trefwoord
+            if d.get("breed") and z.get("Soort") in ("Motie", "Amendement") and not (rx_sector and rx_sector.search(schone_tekst(z.get("Onderwerp")))):
+                continue
+            nz = normaliseer_zaak(z, code)
+            bestaand = alle_zaken.get(nz["id"])
+            if bestaand:
+                bestaand["sectoren"] = sorted(set(bestaand["sectoren"]) | {code})
+            else:
+                alle_zaken[nz["id"]] = nz
+        log(f"    {len(rec)} zaken")
+
+    def zoekterm(term):
+        t = term.replace("'", "''")
+        rec = zaken(f"GestartOp ge {start}T00:00:00Z and (contains(Onderwerp,'{t}'))")
+        for z in rec:
+            nz = normaliseer_zaak(z, code)
+            nz["zoekterm"] = term
+            alle_zaken.setdefault(nz["id"], nz)
+        log(f"    {len(rec)} zaken")
+
+    def acts():
+        rec = activiteiten(s["commissies"], start, s.get("plenaireZoektermen", []))
+        rx = _regex(s.get("activiteitTrefwoorden", []))
+        if rx:
+            rec = [a for a in rec if _act_past(a, rx)]
+        for a in rec:
+            bestaand = alle_act.get(a.get("Id"))
+            if bestaand:
+                bestaand["sectoren"] = sorted(set(bestaand["sectoren"]) | {code})
+            else:
+                a["sectoren"] = [code]
+                alle_act[a.get("Id")] = a
+        log(f"  {len(rec)} activiteiten")
+
+    log(f"== Sector {s['naam']}")
+    for d in s["kamerstukdossiers"]:  # 1. zaken per kamerstukdossier
+        log(f"  dossier {kamerstuk.label(d)} ({d['label']})")
+        stap(f"dossier {d['nummer']}", dossier, d)
+    for term in s["zoektermen"]:  # 2. zaken op zoekterm
+        log(f"  zoekterm '{term}'")
+        stap(f"zoekterm {term}", zoekterm, term)
+    stap(f"activiteiten {code}", acts)  # 3. activiteiten
 
 
 def main():
     start = CONFIG["startdatum"]
-    alle_zaken = {}
-    alle_act = {}
-    regels = sector_regels()
+    alle_zaken, alle_act = {}, {}
+    sect = Sectoren(CONFIG)
     for code, s in CONFIG["sectoren"].items():
-        if not s.get("actief"):
-            continue
-        log(f"== Sector {s['naam']}")
-        # 1. zaken per kamerstukdossier
-        for d in s["kamerstukdossiers"]:
-            n = d["nummer"]
-            log(f"  dossier {n}{('-' + d['toevoeging']) if d.get('toevoeging') else ''} ({d['label']})")
-            try:
-                # wetsvoorstellen altijd; moties/amendementen vanaf startdatum
-                tv = d.get("toevoeging")
-                kfilter = f"k/Nummer eq {n}" + (f" and k/Toevoeging eq '{tv}'" if tv else "")
-                rec = zaken(f"Kamerstukdossier/any(k: {kfilter}) and "
-                            f"((Soort eq 'Wetgeving' or Soort eq 'Initiatiefwetgeving') or GestartOp ge {start}T00:00:00Z)")
-                rx_sector = regels[code][2]
-                for z in rec:
-                    # brede dossiers (Raad VTE: ook telecom; begrotingen): moties en amendementen alleen met een trefwoord
-                    if d.get("breed") and z.get("Soort") in ("Motie", "Amendement") and not (rx_sector and rx_sector.search(schone_tekst(z.get("Onderwerp")))):
-                        continue
-                    nz = normaliseer_zaak(z, code)
-                    bestaand = alle_zaken.get(nz["id"])
-                    if bestaand:
-                        bestaand["sectoren"] = sorted(set(bestaand["sectoren"]) | {code})
-                    else:
-                        alle_zaken[nz["id"]] = nz
-                log(f"    {len(rec)} zaken")
-            except Exception as e:
-                FOUTEN.append(f"dossier {n}: {e}")
-                log(f"    FOUT: {e}")
-        # 2. zaken op zoekterm
-        for term in s["zoektermen"]:
-            log(f"  zoekterm '{term}'")
-            t = term.replace("'", "''")
-            try:
-                rec = zaken(f"GestartOp ge {start}T00:00:00Z and (contains(Onderwerp,'{t}'))")
-                for z in rec:
-                    nz = normaliseer_zaak(z, code)
-                    nz["zoekterm"] = term
-                    alle_zaken.setdefault(nz["id"], nz)
-                log(f"    {len(rec)} zaken")
-            except Exception as e:
-                FOUTEN.append(f"zoekterm {term}: {e}")
-                log(f"    FOUT: {e}")
-        # 3. activiteiten
-        try:
-            rec = activiteiten(s["commissies"], start, s.get("plenaireZoektermen", []))
-            rx = _regex(s.get("activiteitTrefwoorden", []))
-            if rx:
-                rec = [a for a in rec if _act_past(a, rx)]
-            for a in rec:
-                bestaand = alle_act.get(a.get("Id"))
-                if bestaand:
-                    bestaand["sectoren"] = sorted(set(bestaand["sectoren"]) | {code})
-                else:
-                    a["sectoren"] = [code]
-                    alle_act[a.get("Id")] = a
-            log(f"  {len(rec)} activiteiten")
-        except Exception as e:
-            FOUTEN.append(f"activiteiten {code}: {e}")
-            log(f"    FOUT: {e}")
+        if s.get("actief"):
+            zaken_van_sector(code, s, sect, start, alle_zaken, alle_act)
 
     # 4. wetsvoorstellen vanaf wetgeving.startdatum, en moties/amendementen buiten de vaste dossiers
-    try:
-        wet_dossiers = wetsvoorstellen(alle_zaken, regels)
+    def wetten_en_breed():
+        wet_dossiers = wetsvoorstellen(alle_zaken, sect)
         via = CONFIG.get("motiesViaVergadering") or {}
         rx_niet = _regex(via.get("uitsluiten", []))
         act_sectoren = {a.get("Id"): a.get("sectoren", []) for a in alle_act.values()
                         if a.get("Soort") in via.get("soorten", [])
                         and not (rx_niet and rx_niet.search(a.get("Onderwerp") or ""))}
-        breed_zoeken(alle_zaken, regels, wet_dossiers, start, act_sectoren)
-    except Exception as e:
-        FOUTEN.append(f"wetgeving/brede zoektocht: {e}")
-        log(f"    FOUT: {e}")
+        breed_zoeken(alle_zaken, sect, wet_dossiers, start, act_sectoren)
+    stap("wetgeving/brede zoektocht", wetten_en_breed)
 
-    # 5. stukken van ministeries
-    stuk_lijst = []
-    try:
-        stuk_lijst = stukken(start)
-        log(f"== {len(stuk_lijst)} stukken (brieven, vragen, antwoorden)")
-    except Exception as e:
-        FOUTEN.append(f"stukken: {e}")
-        log(f"    FOUT stukken: {e}")
-
-    # 5a. uitstelberichten bij Kamervragen; mislukt het ophalen, dan blijven die van de vorige run staan
-    try:
-        uitstel = uitstellen(start)
-    except Exception as e:
-        FOUTEN.append(f"uitstel Kamervragen: {e}")
-        log(f"    FOUT uitstel Kamervragen: {e}")
+    # 5. stukken van ministeries; uitstelberichten bij Kamervragen (mislukt dat, dan die van de vorige run)
+    stuk_lijst = stap("stukken", stukken, start, anders=[])
+    log(f"== {len(stuk_lijst)} stukken (brieven, vragen, antwoorden)")
+    uitstel = stap("uitstel Kamervragen", uitstellen, start)
+    if uitstel is None:
         uitstel = oude_uitstellen()
     for x in stuk_lijst:
         if x["soort"] == "Schriftelijke vragen" and uitstel.get(x["zaak"]):
             x["uitstel"] = uitstel[x["zaak"]]
-
-    # 5b. commissieverzoeken (in de tabel Kamervragen)
-    verzoek_lijst = []
-    try:
-        verzoek_lijst = commissieverzoeken(start, regels)
-        log(f"== {len(verzoek_lijst)} commissieverzoeken")
-    except Exception as e:
-        FOUTEN.append(f"commissieverzoeken: {e}")
-        log(f"    FOUT commissieverzoeken: {e}")
-
-    # 6. toezeggingen bij de gevolgde activiteiten
-    tz_lijst = []
-    try:
-        tz_lijst = toezeggingen(start, {a.get("Nummer") for a in alle_act.values()})
-        log(f"== {len(tz_lijst)} toezeggingen")
-    except Exception as e:
-        FOUTEN.append(f"toezeggingen: {e}")
-        log(f"    FOUT toezeggingen: {e}")
-
-    # 6b. stemmingsdatum per motie en amendement (uit de agenda van de plenaire Stemmingen)
-    stem_data = None
-    try:
-        stem_data = stemmingen(start)
-        log(f"== stemmingsdatum voor {len(stem_data)} zaken")
-    except Exception as e:
-        FOUTEN.append(f"stemmingen: {e}")
-        log(f"    FOUT stemmingen: {e}")
-
-    # 6c. begrotingsstukken voor de tab Kerndocumenten
-    begr = []
-    try:
-        begr = begrotingsstukken()
-        log(f"== {len(begr)} begrotingsstukken")
-    except Exception as e:
-        FOUTEN.append(f"begrotingen: {e}")
-        log(f"    FOUT begrotingen: {e}")
+    # 5b. commissieverzoeken (in de tabel Kamervragen); 6. toezeggingen; 6b. stemmingsdatum; 6c. begrotingsstukken
+    verzoek_lijst = stap("commissieverzoeken", commissieverzoeken, start, sect, anders=[])
+    tz_lijst = stap("toezeggingen", toezeggingen, start, {a.get("Nummer") for a in alle_act.values()}, anders=[])
+    stem_data = stap("stemmingen", stemmingen, start)
+    begr = stap("begrotingen", begrotingsstukken, anders=[])
+    log(f"== {len(verzoek_lijst)} commissieverzoeken, {len(tz_lijst)} toezeggingen, "
+        f"stemmingsdatum voor {len(stem_data or {})} zaken, {len(begr)} begrotingsstukken")
 
     # 7. wat bij de review "zonder thema" kreeg, is niet relevant en gaat eruit
     alle_zaken, stuk_lijst, verzoek_lijst, uitgesloten = relevantiepoort(alle_zaken, stuk_lijst, verzoek_lijst)
@@ -1292,8 +1198,9 @@ def main():
         gevolgd = {z["nummer"] for z in alle_zaken.values()}
         stem_data = {n: d for n, d in stem_data.items() if n in gevolgd}
 
-    # 7b. procedurevergaderingen met besluiten; de besluiten ook bij de Kamerbrieven en Kamervragen
-    try:
+    # 8. procedurevergaderingen met besluiten (na de relevantiepoort: alleen punten over gevolgde zaken);
+    # de besluiten ook bij de Kamerbrieven en Kamervragen
+    def procedure():
         com_sectoren = {}
         for code, s in CONFIG["sectoren"].items():
             if s.get("actief"):
@@ -1306,76 +1213,47 @@ def main():
             alle_act[a["Id"]] = a
         besluiten_bij_stukken(stuk_lijst, pv)
         log(f"== {len(pv)} procedurevergaderingen")
-    except Exception as e:
-        FOUTEN.append(f"procedurevergaderingen: {e}")
-        log(f"    FOUT procedurevergaderingen: {e}")
+    stap("procedurevergaderingen", procedure)
 
     OUT.mkdir(parents=True, exist_ok=True)
     zaken_lijst = sorted(alle_zaken.values(), key=lambda z: z["gestartOp"] or "", reverse=True)
     log(f"== {markeer_vervangen(zaken_lijst)} amendementen vervangen door een gewijzigde versie")
-    try:
-        wet_debatten(zaken_lijst)
-    except Exception as e:
-        FOUTEN.append(f"debatten bij wetsvoorstellen: {e}")
-        log(f"    FOUT debatten bij wetsvoorstellen: {e}")
+    stap("debatten bij wetsvoorstellen", wet_debatten, zaken_lijst)
     act_lijst = sorted(alle_act.values(), key=lambda a: a.get("Datum") or "", reverse=True)
     if not zaken_lijst and not act_lijst and FOUTEN:
         log("Niets opgehaald en wel fouten: bestaande data blijft staan.")
-        (OUT / "meta.json").write_text(json.dumps({
-            "laatstePoging": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-            "status": "mislukt", "fouten": FOUTEN}, ensure_ascii=False, indent=1), encoding="utf-8")
+        schrijf("meta.json", {"laatstePoging": datetime.now(timezone.utc).isoformat(timespec="seconds"), "status": "mislukt", "fouten": FOUTEN})
         sys.exit(1)
-    (OUT / "zaken.json").write_text(json.dumps(zaken_lijst, ensure_ascii=False, indent=1), encoding="utf-8")
-    if act_lijst:
-        (OUT / "activiteiten.json").write_text(json.dumps(act_lijst, ensure_ascii=False, indent=1), encoding="utf-8")
-    else:
+    schrijf("zaken.json", zaken_lijst, leeg=True)
+    schrijf("activiteiten.json", act_lijst)
+    if not act_lijst:
         log("Geen activiteiten opgehaald: bestaande activiteiten.json blijft staan.")
-    # 7a. Eerste Kamer: brieven en verslagen bij de stukken, Eerste Kamer-fase bij de wetsvoorstellen
-    wet_nrs = {str(d["nummer"]) for z in zaken_lijst if "wetgeving" in (z["soort"] or "").lower() for d in z["dossiers"]}
-    ek_wet = {}
-    try:
-        aangenomen = {str(d["nummer"]) for z in zaken_lijst if "wetgeving" in (z["soort"] or "").lower() and z.get("uitslag") == "aangenomen" for d in z["dossiers"]}
-        ek_stukken, ek_wet = eerste_kamer(start, wet_nrs, aangenomen, regels)
-        if stuk_lijst:
-            stuk_lijst = sorted(stuk_lijst + ek_stukken, key=lambda x: x["datum"] or "", reverse=True)
-        log(f"== Eerste Kamer: {len(ek_stukken)} stukken, {len(ek_wet)} wetsvoorstellen met Eerste Kamer-stukken")
-    except Exception as e:
-        FOUTEN.append(f"Eerste Kamer: {e}")
-        log(f"    FOUT Eerste Kamer: {e}")
+
+    # 9. Eerste Kamer: brieven en verslagen bij de stukken, Eerste Kamer-fase bij de wetsvoorstellen
+    wet_nrs = {str(d["nummer"]) for z in zaken_lijst if kamerstuk.is_wet(z["soort"]) for d in z["dossiers"]}
+    aangenomen = {str(d["nummer"]) for z in zaken_lijst if kamerstuk.is_wet(z["soort"]) and z.get("uitslag") == "aangenomen" for d in z["dossiers"]}
+    ek_stukken, ek_wet = stap("Eerste Kamer", eerste_kamer, start, wet_nrs, aangenomen, sect, anders=([], {}))
     if stuk_lijst:
-        try:
-            rapporten_uit_inhoud(stuk_lijst)
-        except Exception as e:
-            FOUTEN.append(f"rapporten: {e}")
-            log(f"    FOUT rapporten: {e}")
-        (OUT / "stukken.json").write_text(json.dumps(stuk_lijst, ensure_ascii=False, indent=1), encoding="utf-8")
-    if verzoek_lijst:
-        (OUT / "verzoeken.json").write_text(json.dumps(verzoek_lijst, ensure_ascii=False, indent=1), encoding="utf-8")
-    if stem_data:
-        (OUT / "stemmingen.json").write_text(json.dumps(stem_data, ensure_ascii=False, indent=1, sort_keys=True), encoding="utf-8")
-    if begr:
-        (OUT / "begrotingen.json").write_text(json.dumps(begr, ensure_ascii=False, indent=1), encoding="utf-8")
-    # 7b. Kamerstukken per gevolgd wetsvoorstel (Wetgeving, uitgeklapte rij)
-    try:
+        stuk_lijst = sorted(stuk_lijst + ek_stukken, key=lambda x: x["datum"] or "", reverse=True)
+        stap("rapporten", rapporten_uit_inhoud, stuk_lijst)
+    log(f"== Eerste Kamer: {len(ek_stukken)} stukken, {len(ek_wet)} wetsvoorstellen met Eerste Kamer-stukken")
+    schrijf("stukken.json", stuk_lijst)
+    schrijf("verzoeken.json", verzoek_lijst)
+    schrijf("stemmingen.json", stem_data, sort_keys=True)
+    schrijf("begrotingen.json", begr)
+
+    # 10. Kamerstukken per gevolgd wetsvoorstel (Wetgeving, uitgeklapte rij), met de Eerste Kamer-stukken achteraan
+    def kamerstukken():
         ws = wetstukken(wet_nrs)
         for nr, lijst in ek_wet.items():
             ws.setdefault(nr, []).extend(lijst)
-        if ws:
-            (OUT / "wetstukken.json").write_text(json.dumps(ws, ensure_ascii=False, indent=1), encoding="utf-8")
+        schrijf("wetstukken.json", ws)
         log(f"== Kamerstukken voor {len(ws)} wetsvoorstellen")
-    except Exception as e:
-        FOUTEN.append(f"wetstukken: {e}")
-        log(f"    FOUT wetstukken: {e}")
-    # 8. de tekst van moties en amendementen (data/tk/teksten.json; zie pipeline/teksten.py)
-    teksten_telling = None
-    try:
-        teksten_telling = teksten.bijwerken(zaken_lijst)
-    except Exception as e:
-        FOUTEN.append(f"teksten: {e}")
-        log(f"    FOUT teksten: {e}")
-    if tz_lijst:
-        (OUT / "toezeggingen.json").write_text(json.dumps(tz_lijst, ensure_ascii=False, indent=1), encoding="utf-8")
-    (OUT / "meta.json").write_text(json.dumps({
+    stap("wetstukken", kamerstukken)
+    # 11. de tekst van moties en amendementen (data/tk/teksten.json; zie pipeline/teksten.py)
+    teksten_telling = stap("teksten", teksten.bijwerken, zaken_lijst)
+    schrijf("toezeggingen.json", tz_lijst)
+    schrijf("meta.json", {
         "bijgewerkt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "status": "ok" if not FOUTEN else "gedeeltelijk",
         "aantalZaken": len(zaken_lijst),
@@ -1387,24 +1265,24 @@ def main():
         "teksten": teksten_telling,
         "fouten": FOUTEN,
         "bron": "Tweede Kamer open data (gegevensmagazijn.tweedekamer.nl); Eerste Kamer en Staatsblad via officielebekendmakingen.nl",
-    }, ensure_ascii=False, indent=1), encoding="utf-8")
+    })
     log(f"Klaar: {len(zaken_lijst)} zaken, {len(act_lijst)} activiteiten, {len(FOUTEN)} fouten")
 
 
 def alleen_toezeggingen():
     acts = json.loads((OUT / "activiteiten.json").read_text(encoding="utf-8"))
     tz = toezeggingen(CONFIG["startdatum"], {a.get("Nummer") for a in acts})
-    (OUT / "toezeggingen.json").write_text(json.dumps(tz, ensure_ascii=False, indent=1), encoding="utf-8")
+    schrijf("toezeggingen.json", tz, leeg=True)
     meta = json.loads((OUT / "meta.json").read_text(encoding="utf-8"))
     meta["aantalToezeggingen"] = len(tz)
-    (OUT / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf-8")
+    schrijf("meta.json", meta)
     log(f"Klaar: {len(tz)} toezeggingen")
 
 
 def alleen_rapporten():
     lijst = json.loads((OUT / "stukken.json").read_text(encoding="utf-8"))
     rapporten_uit_inhoud(lijst)
-    (OUT / "stukken.json").write_text(json.dumps(lijst, ensure_ascii=False, indent=1), encoding="utf-8")
+    schrijf("stukken.json", lijst, leeg=True)
 
 
 if __name__ == "__main__":

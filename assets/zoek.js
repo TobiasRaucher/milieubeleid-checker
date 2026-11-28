@@ -95,18 +95,15 @@
 
   /* ---------- documenten ---------- */
   const SOORT_KORT = { "Brief regering": "Kamerbrief", "Schriftelijke vragen": "Kamervragen", "Antwoord schriftelijke vragen": "Antwoord Kamervragen", "Antwoord schriftelijke vragen (nader)": "Antwoord Kamervragen" };
-  const korteTitel = (z) => { const t = z.onderwerp || z.titel || ""; return /^(nader )?(gewijzigde? )?(motie|amendement)\b/i.test(t) ? t.replace(/^.*? over /i, "").replace(/^over /i, "").trim() : t; };
+  const { korteTitel, fractie } = MRThemas;
   // ontdubbeld samenvoegen: agendapunten en hun stukken hebben vaak dezelfde tekst; dubbel indexeren telde dubbel mee
   const j = (arr) => [...new Set(arr.filter(Boolean).map((x) => String(x).trim()))].join(" · ");
   const zonderVoorletters = (naam) => String(naam || "").replace(/^(?:(?:[A-Z][a-z]{0,2}|IJ)\.\s*)+/, "").trim();
   const hoofdletter = (x) => x.charAt(0).toUpperCase() + x.slice(1);
   const dossierTekst = (ds) => j((ds || []).map((x) => `${x.nummer} ${x.titel || ""}`));
-  const dossierLabel = (ds) => (ds || []).map((x) => `${x.nummer}${x.toevoeging ? "-" + x.toevoeging : ""}`).join(", ");
+  const dossierLabel = (ds) => (ds || []).map(MRThemas.kamerstuk).join(", ");
   // wie: personen (achternaam met tussenvoegsel) en fracties die bij een item horen, als sleutels "p:<naam>" en "f:<fractie>"
   const pSleutel = (naam) => "p:" + tokens(zonderVoorletters(naam)).join(" ");
-  // GroenLinks-PvdA (en de oude losse namen) telt als PRO, net als in het Indiener-filter van de motietabel
-  const FRACTIE_ALIAS = { "groenlinks-pvda": "PRO", groenlinks: "PRO", pvda: "PRO", "gl-pvda": "PRO" };
-  const fractie = (fr) => FRACTIE_ALIAS[norm(fr).trim()] || fr;
   const fSleutel = (fr) => "f:" + norm(fractie(fr)).trim();
   // namen voor de chip "Alleen ...": sleutel -> {label, fractie, n}; wordt per index opnieuw gevuld
   let WIE = new Map();
@@ -202,7 +199,7 @@
       if (samengevat.has(a.Nummer) || !["Gepland", "Uitgevoerd"].includes(a.Status)) continue;
       const gepland = a.Status === "Gepland";
       add({
-        id: "act:" + a.Nummer, cat: gepland ? "agenda" : "debatten", soort: (a.SoortWeergave || a.Soort) + (gepland || a.Soort === "Procedurevergadering" ? "" : " (niet samengevat)"),
+        id: "act:" + a.Nummer, cat: gepland ? "agenda" : "debatten", soort: MRThemas.typeNaam(a.Soort) + (gepland || a.Soort === "Procedurevergadering" ? "" : " (niet samengevat)"),
         datum: dag(a.Datum), sectoren: a.sectoren || [], titel: a.Onderwerp,
         tekst: j([...(a.agendapunten || []).flatMap((ap) => [ap.onderwerp, ...(ap.besluiten || []), ...(ap.stukken || []).map((st) => st.onderwerp)]), a.Voortouwnaam, a.Nummer]),
         personen: j((a.bewindspersonen || []).map((b) => b.naam)),

@@ -114,10 +114,17 @@
   const dagNL = (iso) => (iso ? new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Amsterdam", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(iso)) : null);
   // "Antwoord op vragen van het lid X over Y" -> "Y" (namen van Kamerleden tellen niet als trefwoord)
   const stukTitel = (s) => (s.onderwerp || s.titel || "").replace(/^(antwoord(en)? op )?(de )?(schriftelijke )?vragen van (het lid|de leden) .*? over /i, "");
-  const korteTitel = (z) => { const t = z.onderwerp || z.titel || ""; return /^(nader )?(gewijzigde? )?(motie|amendement)\b/i.test(t) ? t.replace(/^.*? over /i, "") : t; };
+  // "Motie van het lid X over Y" -> "Y"; gedeeld door de site, de zoekfunctie en de review-CSV
+  const korteTitel = (z) => { const t = z.onderwerp || z.titel || ""; return /^(nader )?(gewijzigde? )?(motie|amendement)\b/i.test(t) ? t.replace(/^.*? over /i, "").replace(/^over /i, "").trim() : t; };
+  // Kamerstuk als tekst: "36169" of "21501-33"
+  const kamerstuk = (d) => `${d.nummer}${d.toevoeging ? "-" + d.toevoeging : ""}`;
+  // GroenLinks-PvdA (en de oude losse namen) is voortgezet als PRO en telt daarom mee bij PRO; "Lid X" en "(…)" vallen weg
+  const FRACTIE_ALIAS = { "groenlinks-pvda": "PRO", "gl-pvda": "PRO", groenlinks: "PRO", pvda: "PRO" };
+  const fractie = (f) => { const n = String(f || "").replace(/\s*\(.*\)\s*$/, "").replace(/^Lid\s+/i, "").trim(); return FRACTIE_ALIAS[norm(n).trim()] || n; };
   const DEBAT_SOORTEN = ["Commissiedebat", "Plenair debat", "Tweeminutendebat", "Wetgevingsoverleg", "Notaoverleg", "Rondetafelgesprek", "Technische briefing", "Hoorzitting", "Dertigledendebat", "Debat"];
   const isDebat = (a) => DEBAT_SOORTEN.includes(a.Soort) || (a.Soort || "").startsWith("Plenair debat");
-  const TYPE_NORM = { "Plenair debat (tweeminutendebat)": "Tweeminutendebat", "Plenair debat (debat)": "Plenair debat", "Plenair debat (dertigledendebat)": "Dertigledendebat", "Plenair debat (initiatiefwetgeving)": "Plenair debat (wetgeving)", "Inbreng verslag (wetsvoorstel)": "Inbreng verslag" };
+  // naam van een soort vergadering; fetch_tk.py geeft activiteiten dezelfde naam als SoortWeergave (ook voor agenda.ics)
+  const TYPE_NORM = { "Plenair debat (tweeminutendebat)": "Tweeminutendebat", "Plenair debat (interpellatie)": "Interpellatie", "Plenair debat (debat)": "Plenair debat", "Plenair debat (dertigledendebat)": "Dertigledendebat", "Plenair debat (initiatiefwetgeving)": "Plenair debat (wetgeving)", "Inbreng verslag (wetsvoorstel)": "Inbreng verslag" };
   const typeNaam = (s) => TYPE_NORM[s] || s || "Overig";
 
   /* ---------- Kerndocumenten ----------
@@ -278,9 +285,9 @@
   function tkUrl(z) {
     if (z.tkLink) return z.tkLink;
     const d = (z.dossiers || [])[0];
-    if (/wetgeving/i.test(z.soort || "") && d) return TK_WET(`${d.nummer}${d.toevoeging ? "-" + d.toevoeging : ""}`);
+    if (/wetgeving/i.test(z.soort || "") && d) return TK_WET(kamerstuk(d));
     return `https://www.tweedekamer.nl/zoeken?q=${encodeURIComponent(z.nummer)}`;
   }
 
-  return { THEMAS, SOORTEN, maak, tkUrl, kerndocumenten, kerndocReeksen, metRapport, norm, sleutel, bronItems, themasVanItem, korteTitel, stukTitel, verzoekTitel, typeNaam };
+  return { THEMAS, SOORTEN, maak, tkUrl, kerndocumenten, kerndocReeksen, metRapport, norm, sleutel, bronItems, themasVanItem, korteTitel, stukTitel, verzoekTitel, typeNaam, kamerstuk, fractie, isDebat, dagNL };
 });

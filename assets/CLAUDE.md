@@ -1,7 +1,9 @@
 # Site: pagina's en routes
 
 Geldt naast de root `CLAUDE.md` en `DESIGN.md` (lees die eerst bij elke wijziging aan het uiterlijk).
-Alleen desktop. Functies staan in `app.js` tenzij anders vermeld.
+Alleen desktop. Functies staan in `app.js` tenzij anders vermeld. Regels zonder DOM (fase van een wetsvoorstel,
+`motieKoppeling()`, `samenvattingVan()`) staan in `regels.js` en worden getest met `node tests/regelstest.js`; gedeelde
+helpers (`korteTitel`, `kamerstuk`, `fractie`, `typeNaam`) in `themas.js`. De documentweergave staat in `document.js`.
 
 ## Kop en navigatie (sinds 17 nov 2026)
 

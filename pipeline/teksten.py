@@ -15,41 +15,23 @@ geprobeerd bij bron 1. Wordt gedraaid door fetch_tk.py; los:  python3 pipeline/t
 Formaat: {zaaknummer: {"bron": "ob"|"pdf", "document": D-nummer, "blokken": [[soort, tekst], ...]}}
 met soort "p" (alinea), "kop" (tussenkop, bv. Toelichting) of "wijz" (een wijziging in een amendement).
 """
-import io
 import json
 import re
 import sys
-import time
-import urllib.error
-import urllib.request
 import xml.etree.ElementTree as ET
-import zipfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+import bron
+import kamerstuk
+
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data" / "tk" / "teksten.json"
-RESOURCE = "https://gegevensmagazijn.tweedekamer.nl/OData/v4/2.0/Document/{}/resource"
 OB_XML = "https://zoek.officielebekendmakingen.nl/{}.xml"
-UA = {"User-Agent": "milieubeleid-checker"}
 
 
 def log(*a):
     print(*a, file=sys.stderr, flush=True)
-
-
-def _get(url, timeout=40):
-    for poging in range(3):
-        try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout) as r:
-                return r.read()
-        except urllib.error.HTTPError as e:
-            if e.code in (403, 404, 410):
-                return None
-            time.sleep(2 * (poging + 1))
-        except Exception:
-            time.sleep(2 * (poging + 1))
-    return None
 
 
 def _schoon(t):
@@ -61,8 +43,7 @@ def ob_id(z):
     ds = z.get("dossiers") or []
     if not ds or not z.get("volgnummer"):
         return None
-    d = ds[0]
-    return f"kst-{d['nummer']}{'-' + d['toevoeging'] if d.get('toevoeging') else ''}-{z['volgnummer']}"
+    return "kst-" + kamerstuk.label(ds[0], z["volgnummer"])
 
 
 def _tekst(el):
@@ -171,13 +152,8 @@ def goed_genoeg(blokken):
 def uit_pdf(data):
     """Tekst uit het pdf-bestand van de Kamer; alinea's zo goed als het gaat terug in elkaar gezet."""
     try:
-        import pypdf
-    except ImportError:
-        return None
-    try:
-        r = pypdf.PdfReader(io.BytesIO(data))
-        regels = [x.strip() for p in r.pages for x in (p.extract_text() or "").splitlines()]
-    except Exception:
+        regels = [x.strip() for p in bron.pdf_paginas(data) for x in p.splitlines()]
+    except Exception:  # geen pypdf, kapotte of beveiligde pdf
         return None
     alineas = []
     for x in (x for x in regels if x):
@@ -193,19 +169,16 @@ def uit_pdf(data):
 def uit_docx(data):
     """Alinea's uit een Word-bestand (zonder extra bibliotheek: word/document.xml)."""
     try:
-        with zipfile.ZipFile(io.BytesIO(data)) as zf:
-            root = ET.fromstring(zf.read("word/document.xml"))
-    except Exception:
+        alineas = bron.docx_alineas(data)
+    except Exception:  # geen geldig Word-bestand
         return None
-    w = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
-    alineas = ["".join(t.text or "" for t in p.iter(w + "t")) for p in root.iter(w + "p")]
     return _blokken(alineas)
 
 
 def ophalen(z, oud):
     obid = ob_id(z)
     if obid:
-        data = _get(OB_XML.format(obid))
+        data = bron.ophalen(OB_XML.format(obid))
         if data:
             bl = uit_xml(data)
             if bl:
@@ -214,7 +187,7 @@ def ophalen(z, oud):
         return oud  # pdf niet opnieuw downloaden
     lees = {"PDF": uit_pdf, "DOCX": uit_docx}.get(z.get("bestand"))
     if z.get("docId") and lees:
-        data = _get(RESOURCE.format(z["docId"]), timeout=60)
+        data = bron.ophalen(bron.RESOURCE.format(z["docId"]), timeout=60)
         if data:
             bl = lees(data)
             if bl:

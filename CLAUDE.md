@@ -49,6 +49,8 @@ Naslag (lees bij de taak):
 | Zoektest | `node tests/zoektest.js` |
 | Ontwerptest (maten, letters, kleuren volgens DESIGN.md) | `node tests/ontwerptest.js` |
 | Test selectie commissieverzoeken en rapporten | `python3 tests/verzoektest.py` |
+| Test fase wetsvoorstel, moties bij vergaderingen (`assets/regels.js`) | `node tests/regelstest.js` |
+| Test pipeline-bouwstenen (sectoren, Kamerstuknummers, opnieuw proberen; geen netwerk) | `python3 tests/pipelinetest.py` |
 | Themareview: CSV met nieuwe items | `node pipeline/themas_review.js --nieuw` |
 | Themareview: nagekeken CSV in de mapping | `node pipeline/themas_review.js --import <csv>` |
 | Site lokaal (poort 8765) | `preview_start` met naam `site` (`.claude/launch.json`) |
@@ -65,6 +67,8 @@ het GitHub-issue met label `controle` bij; bij een alarm wordt de run rood en st
 |---|---|---|
 | `pipeline/fetch_tk.py` | Haalt activiteiten, zaken, stukken, stemmingen, toezeggingen, begrotingen op; Eerste Kamer-stukken en Staatsblad via officielebekendmakingen.nl (SRU) | script |
 | `pipeline/teksten.py` | Teksten van moties en amendementen (draait in `fetch_tk.py`) | script |
+| `pipeline/bron.py` | Ophalen bij de bronnen (OData, SRU, documenten) met één beleid voor opnieuw proberen; tekst uit pdf en Word | |
+| `pipeline/kamerstuk.py` | Kamerstuknummers (`label`, `sleutels`, `is_wet`) | |
 | `pipeline/config.json` | Sectoren, trefwoorden, dossiers, in- en uitsluitingen | Claude/Tobias |
 | `data/tk/*.json` | `activiteiten`, `zaken`, `stukken`, `stemmingen`, `teksten`, `toezeggingen`, `begrotingen`, `wetstukken`, `verzoeken`, `rapportcheck`, `meta` | alleen script |
 | `data/debatten.json` | Samenvattingen van debatten | Claude |
@@ -77,7 +81,9 @@ het GitHub-issue met label `controle` bij; bij een alarm wordt de run rood en st
 | `data/themas-mapping.json` | Goedgekeurde thema per item (uit de review) | review-script |
 | `data/zoeksynoniemen.json` | Synoniemen en afkortingen voor zoeken | Claude |
 | `assets/app.js` | Router en alle pagina's | |
-| `assets/themas.js` | `THEMAS`, thematoekenning, `MRThemas.bronItems`, `tkUrl`, `kerndocumenten()` | |
+| `assets/regels.js` | Fase van een wetsvoorstel, moties bij vergaderingen, samenvatting bij een vergadering (`MRRegels.maak(data)`; ook in node) | |
+| `assets/document.js` | Documentweergave: pdf en Word in een venster (`docKnop`, `docRegel`, `mlinks`) | |
+| `assets/themas.js` | `THEMAS`, thematoekenning, `MRThemas.bronItems`, `tkUrl`, `kerndocumenten()`; gedeelde helpers (`korteTitel`, `kamerstuk`, `fractie`, `isDebat`, `typeNaam`, `dagNL`) | |
 | `assets/zoek.js` | Zoekindex (MiniSearch) | |
 | `assets/milieu.js` | Grafiek "Wat Nederland uitstoot" | |
 | `assets/style.css` | Ontwerpknoppen (tokens) bovenaan | |

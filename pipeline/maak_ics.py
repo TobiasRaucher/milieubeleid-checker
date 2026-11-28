@@ -12,9 +12,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://tobiasraucher.github.io/milieubeleid-checker/"
-TYPE_NORM = {"Plenair debat (tweeminutendebat)": "Tweeminutendebat", "Plenair debat (debat)": "Plenair debat",
-             "Plenair debat (dertigledendebat)": "Dertigledendebat", "Plenair debat (initiatiefwetgeving)": "Plenair debat (wetgeving)",
-             "Inbreng verslag (wetsvoorstel)": "Inbreng verslag"}
 
 
 def esc(t):
@@ -70,7 +67,7 @@ def main():
             continue
         begin = a.get("Aanvangstijd") or a["Datum"]
         eind = a.get("Eindtijd") or (datetime.fromisoformat(begin) + timedelta(hours=2)).isoformat()
-        soort = TYPE_NORM.get(a.get("Soort"), a.get("Soort") or "Activiteit")
+        soort = a.get("SoortWeergave") or a.get("Soort") or "Activiteit"  # naam uit fetch_tk.py
         sleutels.add((begin[:10], (a.get("Onderwerp") or "").lower()[:20]))
         tekst = [commissie(a)]
         if a.get("Nummer") in samengevat:
