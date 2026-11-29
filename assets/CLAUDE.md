@@ -3,7 +3,10 @@
 Geldt naast de root `CLAUDE.md` en `DESIGN.md` (lees die eerst bij elke wijziging aan het uiterlijk).
 Alleen desktop. Functies staan in `app.js` tenzij anders vermeld. Regels zonder DOM (fase van een wetsvoorstel,
 `motieKoppeling()`, `samenvattingVan()`) staan in `regels.js` en worden getest met `node tests/regelstest.js`; gedeelde
-helpers (`korteTitel`, `kamerstuk`, `fractie`, `typeNaam`) in `themas.js`. De documentweergave staat in `document.js`.
+helpers (`korteTitel`, `kamerstuk`, `fractie`, `typeNaam`, `stukSoort`, `agendaSleutel`) in `themas.js`. Bouwstenen die meer
+pagina's gebruiken (de toestand `S`, `esc`, datums, `uitslagPill`, `stemStatus`, `themaChips`, `zaakVanNr`, `laadTeksten`,
+`naar()`) staan in `kern.js` (`window.MRKern`). De documentweergave staat in `document.js`, de zoekpagina in `zoekpagina.js`.
+Een pagina geeft html terug, of `{ html, bind }` als er na het tekenen nog iets moet gebeuren (`route()` roept `bind` aan).
 
 ## Kop en navigatie (sinds 17 nov 2026)
 
@@ -42,8 +45,10 @@ helpers (`korteTitel`, `kamerstuk`, `fractie`, `typeNaam`) in `themas.js`. De do
 - Wekelijkse review: `node pipeline/themas_review.js --nieuw` maakt `themas-review-nieuw.csv` (alleen items die nog niet in
   de mapping staan); Tobias kijkt die na; `--import <csv>` zet de rijen in de mapping.
 - Alle items die een thema kunnen krijgen komen uit `MRThemas.bronItems` (wetten, moties, amendementen, Kamerbrieven,
-  Kamervragen, antwoorden, vergaderingen, agenda, kerndocumenten met de nieuwste editie per reeks). Pagina, CSV en
-  noscript-lijst tellen dus hetzelfde.
+  Kamervragen, antwoorden, vergaderingen, agenda, kerndocumenten met de nieuwste editie per reeks).
+- Het thema van een item komt overal uit `MRThemas.themasVoor(T, data)` (`TH.zaak`, `TH.stuk`, `TH.act`, `TH.debat`, ...):
+  mapping, dan een handmatig `themas`-veld, dan de regels. De site, de zoekfunctie, de review-CSV en de noscript-lijst
+  gebruiken het allemaal, dus ze tellen hetzelfde. Een procedurevergadering krijgt de thema's van de brieven op haar agenda.
 - `#themas` (sinds 14 nov 2026): alleen de tien namen als 5 x 2 tegels (geen telling en geen "Nieuw": geprobeerd en weg, 23 nov 2026).
 - `#themas/<slug>`: onder de beschrijving een ingeklapt blok "Welke termen horen bij dit thema" met de trefwoorden uit
   `data/themas.json` als leesbare termen (`themaTermen()`, `leesbareTermen()`). Daarna een schakelaar met Overzicht (Net binnen en Komt eraan voor dit thema; standaard), "Agenda →" (link naar

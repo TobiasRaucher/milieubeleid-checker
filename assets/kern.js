@@ -1,0 +1,135 @@
+/* MilieuRadar: gedeelde bouwstenen van de pagina's: de toestand S, datums, getallen, iconen, statuslabels, themachips
+   en opzoeken van zaken. Gebruikt door app.js en de paginabestanden (zoekpagina.js, document.js); laadt na themas.js. */
+(function () {
+  "use strict";
+  const { dagNL } = window.MRThemas;
+  const S = { data: null, zoekMax: 30, zoekKomendAlles: false };
+  const $ = (sel, el = document) => el.querySelector(sel);
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const MAANDEN_KORT = ["jan", "feb", "mrt", "apr", "mei", "jun", "jul", "aug", "sep", "okt", "nov", "dec"];
+  const MAANDEN = ["januari", "februari", "maart", "april", "mei", "juni", "juli", "augustus", "september", "oktober", "november", "december"];
+
+  const VANDAAG = dagNL(new Date());
+  // rode lijn in Net binnen en in tabellen (nieuwste eerst): alles vanaf de vorige werkdag is nieuw, op maandag dus vanaf vrijdag
+  const NIEUW_VANAF = (() => { const d = new Date(VANDAAG + "T12:00:00"); do d.setDate(d.getDate() - 1); while (d.getDay() === 0 || d.getDay() === 6); return dagNL(d); })();
+  // index van het eerste oudere item in een lijst die nieuwste eerst staat, of -1 (geen lijn als er niets nieuws boven staat)
+  const grensIndex = (datums) => { const i = datums.findIndex((d) => String(d || "").slice(0, 10) < NIEUW_VANAF); return i > 0 ? i : -1; };
+  // "vandaag", "morgen", "over 2 dagen"; alleen binnen twee weken, anders "" (de datum zegt dan genoeg)
+  const overDagen = (dag) => { const n = Math.round((Date.parse(dag) - Date.parse(VANDAAG)) / 864e5); return n === 0 ? "vandaag" : n === 1 ? "morgen" : n > 1 && n <= 14 ? `over ${n} dagen` : ""; };
+  // label bij "Volgende stap" van een wetsvoorstel; rood alleen op de dag zelf (DESIGN.md)
+  function termijn(woord, dag) {
+    const wanneer = overDagen(dag);
+    return wanneer ? `<span class="badge termijn${wanneer === "vandaag" ? " alarm" : ""}">${hoofd(`${woord} ${wanneer}`.trim())}</span>` : "";
+  }
+  const WEEKDAGEN = ["Zondag", "Maandag", "Dinsdag", "Woensdag", "Donderdag", "Vrijdag", "Zaterdag"];
+  // de lijn zelf: over de hele breedte, met links wat erboven staat en rechts wat eronder
+  const GRENS_LABEL = `<span>↑ Nieuw sinds ${WEEKDAGEN[new Date(NIEUW_VANAF + "T12:00:00").getDay()].toLowerCase()} ${fmtKort(NIEUW_VANAF)}</span><span>Eerder ↓</span>`;
+
+  function fmtDatum(d) {
+    if (!d) return "datum onbekend";
+    let m;
+    if ((m = /^(\d{4})-Q(\d)$/.exec(d))) return `Q${m[2]} ${m[1]}`;
+    if ((m = /^(\d{4})-voorjaar$/.exec(d))) return `voorjaar ${m[1]}`;
+    if ((m = /^(\d{4})-(\d{2})$/.exec(d))) return `${MAANDEN[+m[2] - 1]} ${m[1]}`;
+    if ((m = /^(\d{4})$/.exec(d))) return m[1];
+    if ((m = /^(\d{4})-(\d{2})-(\d{2})/.exec(d))) return `${+m[3]} ${MAANDEN[+m[2] - 1]} ${m[1]}`;
+    return d;
+  }
+  // Korte datum, het vaste formaat voor meta, tabellen en bronstempels: "11 nov 2026".
+  // De lange vorm (fmtDatum, "11 november 2026") alleen binnen lopende zinnen.
+  function fmtKort(d) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(d || "");
+    return m ? `${+m[3]} ${MAANDEN_KORT[+m[2] - 1]} ${m[1]}` : fmtDatum(d);
+  }
+  // "12 nov 2026 21:59" in Nederlandse tijd (zelfde datumformaat als de rest van de site)
+  function fmtTijdstip(d) {
+    const p = Object.fromEntries(new Intl.DateTimeFormat("nl-NL", { timeZone: "Europe/Amsterdam", hour: "2-digit", minute: "2-digit", day: "2-digit", month: "2-digit", year: "numeric", hour12: false })
+      .formatToParts(d).map((x) => [x.type, x.value]));
+    return `${fmtKort(`${p.year}-${p.month}-${p.day}`)} ${p.hour}:${p.minute}`;
+  }
+  // getallen in Nederlandse notatie: 1.092
+  const nl = (n) => (typeof n === "number" ? n.toLocaleString("nl-NL") : n);
+  // eerste letter hoofdletter (labels in zinsvorm)
+  const hoofd = (s) => { s = String(s ?? ""); return s.charAt(0).toUpperCase() + s.slice(1); };
+  // eerste letter klein, behalve bij een afkorting ("PFAS", "CO2"): daar staat na de eerste letter nog een hoofdletter of cijfer
+  const klein = (s) => { s = String(s ?? ""); return /^\S[^\s]*[A-Z0-9]/.test(s.split(" ")[0]) ? s : s.charAt(0).toLowerCase() + s.slice(1); };
+  // lucide-iconen, 16px, lijn 1,5 (stijl in .ico)
+  const ICO = { x: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+    chevron: '<path d="m6 9 6 6 6-6"/>', pijlop: '<path d="m5 12 7-7 7 7"/><path d="M12 19V5"/>', pijlneer: '<path d="M12 5v14"/><path d="m19 12-7 7-7-7"/>',
+    pijlrechts: '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>', vink: '<path d="M20 6 9 17l-5-5"/>' };
+  const ico = (n) => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${ICO[n]}</svg>`;
+  // sorteersleutel voor vage datums ("2026-Q4" -> 2026-12-31 etc.)
+  function sortKey(d) {
+    if (!d) return "9999";
+    let m;
+    if ((m = /^(\d{4})-Q(\d)$/.exec(d))) return `${m[1]}-${String(m[2] * 3).padStart(2, "0")}-31`;
+    if ((m = /^(\d{4})-voorjaar$/.exec(d))) return `${m[1]}-05-31`;
+    if ((m = /^(\d{4})-(\d{2})$/.exec(d))) return `${d}-31`;
+    return d.slice(0, 10);
+  }
+
+  async function load(path, fallback) {
+    try {
+      const r = await fetch(path, { cache: "no-cache" });
+      if (!r.ok) throw new Error(r.status);
+      return await r.json();
+    } catch (e) {
+      console.warn("Kon niet laden:", path, e);
+      return fallback;
+    }
+  }
+
+
+  // status: stip plus woord (de stip draagt de kleur, het woord de betekenis)
+  function uitslagPill(u) {
+    const cls = (u || "in behandeling").replace(/\s+/g, "-");
+    return `<span class="status ${cls}"><span class="dot" aria-hidden="true"></span>${esc(hoofd(u || "in behandeling"))}</span>`;
+  }
+
+  const extLink = (url, tekst) => `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(tekst)}</a>`;
+  const uniek = (arr) => [...new Set(arr)];
+
+
+  // De soort vooraan een regel (DESIGN.md, "Rows"): een link naar zijn lijstpagina als die bestaat, anders gewone tekst.
+  const SOORT_PAGINA = { Kamerbrief: "#brieven", Kamervragen: "#vragen", "Antwoord Kamervragen": "#vragen", Commissieverzoek: "#vragen?soort=Commissieverzoek", Motie: "#moties", Amendement: "#amendementen", Wetsvoorstel: "#wetgeving", Stemmingen: "#moties" };
+  const soortTag = (soort, href = SOORT_PAGINA[soort]) => (href ? `<a class="tag" href="${esc(href)}">${esc(soort)}</a>` : `<span class="tag">${esc(soort)}</span>`);
+
+  let _zaakNr = null;
+  const zaakVanNr = (n) => (_zaakNr ||= new Map((S.data.zaken || []).map((z) => [z.nummer, z]))).get(n);
+  // "di 17 nov"
+  const dagKort = (dag) => `${WEEKDAGEN[new Date(dag + "T12:00:00").getDay()].slice(0, 2).toLowerCase()} ${+dag.slice(8)} ${MAANDEN_KORT[+dag.slice(5, 7) - 1]}`;
+  // uitslag als die er is, anders de stemmingsdatum uit de agenda van de plenaire Stemmingen
+  function stemStatus(nr, uitslag) {
+    // "in behandeling" is geen uitslag: dan liever de stemmingsdatum
+    const u = [uitslag, nr && zaakVanNr(nr)?.uitslag].find((x) => x && x !== "in behandeling");
+    if (u) return uitslagPill(u);
+    const dag = nr && (S.data.stemmingen || {})[nr];
+    if (dag) return `<span class="status"><span class="dot" aria-hidden="true"></span>${dag >= VANDAAG ? "Stemming" : "Gestemd"} ${esc(dagKort(dag))}</span>`;
+    return "";
+  }
+
+
+  function themaChips(ids, klikbaar) {
+    if (!ids || !ids.length) return "";
+    return `<span class="tchips">${ids.map((id) => klikbaar
+      ? `<button type="button" class="tchip" data-vthema="${esc(id)}" aria-pressed="${!!(S.af && opAgenda() && S.af.thema.includes(id))}" title="Filter de agenda op ${esc(S.T.naam(id))}">${esc(S.T.naam(id))}</button>`
+      : `<span class="tchip">${esc(S.T.naam(id))}</span>`).join("")}</span>`;
+  }
+  const opAgenda = () => location.hash.slice(1).split(/[/?]/)[0] === "agenda";
+  const arr = (x) => (Array.isArray(x) ? x : x ? [x] : []);
+
+  // status van een toezegging uit het register van de Kamer; zonder status komt de toezegging uit onze samenvatting
+  function statusPill(s) {
+    if (!s) return `<span class="status uit-samenvatting" title="Uit onze samenvatting van het transcript; staat (nog) niet in het register van de Kamer"><span class="dot" aria-hidden="true"></span>Uit samenvatting</span>`;
+    const cls = /^afgedaan/i.test(s) ? "afgedaan" : "openstaand";
+    return `<span class="status ${cls}"><span class="dot" aria-hidden="true"></span>${esc(hoofd(s.toLowerCase()))}</span>`;
+  }
+
+  const onthoud = (fn, sleutel) => { const m = new Map(); return (z) => { const k = sleutel(z); let t = m.get(k); if (!t) m.set(k, (t = fn(z))); return t; }; };
+  let tekstenBelofte = null;
+  const laadTeksten = () => tekstenBelofte || (tekstenBelofte = load("data/tk/teksten.json", {}).then((t) => (S.data.teksten = t || {})));
+
+  // naar een adres binnen de site, ook als het al het huidige is (wordt in app.js door de router gezet)
+  const K = { naar: (h) => { location.hash = h; } };
+  window.MRKern = Object.assign(K, { S, $, esc, MAANDEN_KORT, MAANDEN, VANDAAG, NIEUW_VANAF, grensIndex, overDagen, termijn, WEEKDAGEN, GRENS_LABEL, fmtDatum, fmtKort, fmtTijdstip, nl, hoofd, klein, ico, sortKey, load, uitslagPill, uniek, SOORT_PAGINA, soortTag, extLink, zaakVanNr, dagKort, stemStatus, themaChips, opAgenda, arr, statusPill, onthoud, laadTeksten });
+})();

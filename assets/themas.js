@@ -34,6 +34,9 @@
 
   // tekst in kleine letters zonder accenten; de regels in data/themas.json gaan daarvan uit
   const norm = (s) => String(s ?? "").normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase();
+  // een eigen agendaregel (data/agenda.json) en een Kameractiviteit op dezelfde dag met hetzelfde begin van de titel zijn hetzelfde;
+  // zelfde regel in pipeline/maak_ics.py (agenda_sleutel)
+  const agendaSleutel = (datum, titel) => `${datum || ""}|${norm(titel).slice(0, 20)}`;
   const sleutel = {
     zaak: (z) => "zaak:" + z.nummer,
     stuk: (s) => "stuk:" + s.id,
@@ -116,8 +119,12 @@
   const stukTitel = (s) => (s.onderwerp || s.titel || "").replace(/^(antwoord(en)? op )?(de )?(schriftelijke )?vragen van (het lid|de leden) .*? over /i, "");
   // "Motie van het lid X over Y" -> "Y"; gedeeld door de site, de zoekfunctie en de review-CSV
   const korteTitel = (z) => { const t = z.onderwerp || z.titel || ""; return /^(nader )?(gewijzigde? )?(motie|amendement)\b/i.test(t) ? t.replace(/^.*? over /i, "").replace(/^over /i, "").trim() : t; };
-  // Kamerstuk als tekst: "36169" of "21501-33"
+  // Kamerstuk als tekst: "36169" of "21501-33"; meerdere: "36169, 21501-33"
   const kamerstuk = (d) => `${d.nummer}${d.toevoeging ? "-" + d.toevoeging : ""}`;
+  const kamerstukLabel = (ds) => (ds || []).map(kamerstuk).join(", ");
+  // soort van een Kamerbrief of Kamervraag voor de lezer: "Kamerbrief", "Antwoord Kamervragen", "Kamerbrief, Eerste Kamer"
+  const STUK_SOORT = { "Brief regering": "Kamerbrief", "Schriftelijke vragen": "Kamervragen", "Antwoord schriftelijke vragen": "Antwoord Kamervragen", "Antwoord schriftelijke vragen (nader)": "Antwoord Kamervragen" };
+  const stukSoort = (x) => (x.kamer ? `${STUK_SOORT[x.soort]}, ${x.kamer}` : STUK_SOORT[x.soort] || x.soort);
   // GroenLinks-PvdA (en de oude losse namen) is voortgezet als PRO en telt daarom mee bij PRO; "Lid X" en "(…)" vallen weg
   const FRACTIE_ALIAS = { "groenlinks-pvda": "PRO", "gl-pvda": "PRO", groenlinks: "PRO", pvda: "PRO" };
   const fractie = (f) => { const n = String(f || "").replace(/\s*\(.*\)\s*$/, "").replace(/^Lid\s+/i, "").trim(); return FRACTIE_ALIAS[norm(n).trim()] || n; };
@@ -213,20 +220,20 @@
     // wetten
     for (const z of zaken) {
       if (!/wetgeving/i.test(z.soort)) continue;
-      uit.push({ sleutel: sleutel.zaak(z), soort: "wet", datum: z.gestartOp, titel: z.titel || z.onderwerp, overig: [], dossiers: (z.dossiers || []).map((d) => d.titel), ref: z, momenten: [] });
+      uit.push({ sleutel: sleutel.zaak(z), soort: "wet", datum: z.gestartOp, titel: korteTitel(z), overig: [], dossiers: (z.dossiers || []).map((d) => d.titel), ref: z, vanThema: "zaak", momenten: [] });
     }
     // moties en amendementen: titel zonder "Motie van het lid X over"; de dossiertitel telt als overige tekst
     for (const z of zaken) {
       if (z.soort !== "Motie" && z.soort !== "Amendement") continue;
-      uit.push({ sleutel: sleutel.zaak(z), soort: z.soort === "Motie" ? "motie" : "amendement", datum: z.gestartOp, titel: korteTitel(z), overig: [], dossiers: (z.dossiers || []).map((d) => d.titel), ref: z, momenten: [] });
+      uit.push({ sleutel: sleutel.zaak(z), soort: z.soort === "Motie" ? "motie" : "amendement", datum: z.gestartOp, titel: korteTitel(z), overig: [], dossiers: (z.dossiers || []).map((d) => d.titel), ref: z, vanThema: "zaak", momenten: [] });
     }
     // stukken
     for (const s of stukken) {
-      uit.push({ sleutel: sleutel.stuk(s), soort: /antwoord/i.test(s.soort) ? "antwoord" : s.soort === "Schriftelijke vragen" ? "vraag" : "brief", datum: s.datum, titel: stukTitel(s), overig: [], dossiers: (s.dossiers || []).map((d) => d.titel), ref: s, momenten: [] });
+      uit.push({ sleutel: sleutel.stuk(s), soort: /antwoord/i.test(s.soort) ? "antwoord" : s.soort === "Schriftelijke vragen" ? "vraag" : "brief", datum: s.datum, titel: stukTitel(s), overig: [], dossiers: (s.dossiers || []).map((d) => d.titel), ref: s, vanThema: "stuk", momenten: [] });
     }
     // commissieverzoeken staan in de tabel Kamervragen en tellen daar mee
     for (const v of data.verzoeken || []) {
-      uit.push({ sleutel: sleutel.verzoek(v), soort: "vraag", datum: v.datum, titel: verzoekTitel(v), overig: [], dossiers: [], ref: v, momenten: [] });
+      uit.push({ sleutel: sleutel.verzoek(v), soort: "vraag", datum: v.datum, titel: verzoekTitel(v), overig: [], dossiers: [], ref: v, vanThema: "verzoek", momenten: [] });
     }
     // vergaderingen: samenvattingen en uitgevoerde activiteiten zonder samenvatting
     const perNummer = new Map(acts.map((a) => [a.Nummer, a]));
@@ -235,36 +242,63 @@
     const isSamengevat = (a) => samengevat.has(a.Nummer) || losSamengevat.some((d) => d.datum === dagNL(a.Datum) && d.type === a.Soort);
     for (const d of debatten) {
       const a = perNummer.get(d.activiteit);
-      uit.push({ sleutel: sleutel.debat(d.activiteit || d.id), soort: "vergadering", datum: d.datum, titel: d.titel, overig: agendapunten(a), ref: d, momenten: [], themasVeld: d.themas });
+      uit.push({ sleutel: sleutel.debat(d.activiteit || d.id), soort: "vergadering", datum: d.datum, titel: d.titel, overig: agendapunten(a), ref: d, vanThema: "debat", momenten: [] });
     }
     for (const a of acts) {
       if (!isDebat(a) || a.Status !== "Uitgevoerd" || !a.Datum || isSamengevat(a)) continue;
-      uit.push({ sleutel: sleutel.debat(a.Nummer), soort: "vergadering", datum: dagNL(a.Datum), titel: a.Onderwerp, overig: agendapunten(a), ref: a, momenten: [] });
+      uit.push({ sleutel: sleutel.debat(a.Nummer), soort: "vergadering", datum: dagNL(a.Datum), titel: a.Onderwerp, overig: agendapunten(a), ref: a, vanThema: "act", momenten: [] });
     }
     // agenda: geplande activiteiten en eigen mijlpalen (zelfde ontdubbeling als de tab Agenda)
     const gezien = new Set();
     for (const a of acts) {
       if (a.Status !== "Gepland") continue;
       const datum = dagNL(a.Datum);
-      gezien.add(`${datum}|${norm(a.Onderwerp).slice(0, 20)}`);
-      uit.push({ sleutel: sleutel.debat(a.Nummer), soort: "agenda", datum, titel: a.Onderwerp, overig: agendapunten(a), ref: a, momenten: datum ? [{ label: typeNaam(a.Soort), datum, titel: a.Onderwerp }] : [] });
+      gezien.add(agendaSleutel(datum, a.Onderwerp));
+      uit.push({ sleutel: sleutel.debat(a.Nummer), soort: "agenda", datum, titel: a.Onderwerp, overig: agendapunten(a), ref: a, vanThema: "act", momenten: datum ? [{ label: typeNaam(a.Soort), datum, titel: a.Onderwerp }] : [] });
     }
     for (const i of data.agenda || []) {
-      if (gezien.has(`${i.datum}|${norm(i.titel).slice(0, 20)}`)) continue;
-      uit.push({ sleutel: sleutel.agenda(i), soort: "agenda", datum: i.datum, titel: i.titel, overig: [], ref: i, momenten: i.datum ? [{ label: i.type || "Mijlpaal", datum: i.datum, titel: i.titel }] : [] });
+      if (gezien.has(agendaSleutel(i.datum, i.titel))) continue;
+      uit.push({ sleutel: sleutel.agenda(i), soort: "agenda", datum: i.datum, titel: i.titel, overig: [], ref: i, vanThema: "agenda", momenten: i.datum ? [{ label: i.type || "Mijlpaal", datum: i.datum, titel: i.titel }] : [] });
     }
     // kerndocumenten: alleen de nieuwste editie per reeks (de eerdere staan erbij op de tab Kerndocumenten)
     for (const d of kerndocReeksen(kerndocumenten(data.kerndocumenten, data.begrotingen, data.rapporten, data.stukken))) {
-      uit.push({ sleutel: "kerndoc:" + d.id, soort: "kerndocument", datum: d.datum, titel: d.titel, overig: [], ref: d, momenten: [], themasVeld: d.themas });
+      uit.push({ sleutel: "kerndoc:" + d.id, soort: "kerndocument", datum: d.datum, titel: d.titel, overig: [], ref: d, vanThema: "kerndoc", momenten: [] });
     }
     return uit;
   }
 
-  // thema's van een item uit bronItems: mapping, dan een handmatig themas-veld in een samenvatting, dan de regels
-  function themasVanItem(T, x) {
-    if (T.inMapping(x.sleutel)) return T.item(x.sleutel);
-    if (x.themasVeld && x.themasVeld.length) return sorteer(x.themasVeld.filter((s) => PER_SLUG.has(s)));
-    return T.voor(x.titel, x.overig, x.dossiers);
+  // Thema's per item, voor de site, de zoekfunctie, de review-CSV en de noscript-lijst: de goedgekeurde mapping
+  // (data/themas-mapping.json) gaat voor een handmatig themas-veld, dat gaat voor de regels (data/themas.json).
+  // Eén functie per soort item; bronItems() zegt per item welke (veld "vanThema").
+  function themasVoor(T, data) {
+    const ds = (x) => (x.dossiers || []).map((d) => d.titel);
+    const onderwerpen = (a) => ((a && a.agendapunten) || []).map((ap) => ap.onderwerp);
+    const geldig = (l) => sorteer(l.filter((s) => PER_SLUG.has(s)));
+    let actPerNr = null, stukPerZaak = null;
+    const onthoud = (fn, k) => { const m = new Map(); return (x) => { const id = k(x); if (!m.has(id)) m.set(id, fn(x)); return m.get(id); }; };
+    const TH = {
+      zaak: onthoud((z) => T.item(sleutel.zaak(z), korteTitel(z), [], ds(z)), (z) => z.nummer),
+      stuk: onthoud((x) => T.item(sleutel.stuk(x), stukTitel(x), [], ds(x)), (x) => x.id),
+      verzoek: (v) => T.item(sleutel.verzoek(v), verzoekTitel(v), []),
+      agenda: (i) => T.item(sleutel.agenda(i), i.titel, []),
+      kerndoc: (d) => { const k = "kerndoc:" + d.id; return T.inMapping(k) ? T.item(k) : geldig(d.themas || []); },
+      // een procedurevergadering heeft de thema's van de brieven op haar agenda, niet van alle agendapunten bij elkaar
+      act: onthoud((a) => {
+        if (a.Soort !== "Procedurevergadering") return T.item(sleutel.debat(a.Nummer), a.Onderwerp, onderwerpen(a));
+        stukPerZaak ||= new Map((data.stukken || []).map((x) => [x.zaak, x]));
+        return [...new Set((a.agendapunten || []).flatMap((ap) => (ap.zaken || []).map((n) => stukPerZaak.get(n)).filter(Boolean).flatMap(TH.stuk)))];
+      }, (a) => a.Nummer),
+      // samenvatting van een debat (data/debatten.json)
+      debat: (d) => {
+        const sl = sleutel.debat(d.activiteit || d.id);
+        if (T.inMapping(sl)) return T.item(sl);
+        if (d.themas && d.themas.length) return d.themas;
+        actPerNr ||= new Map((data.activiteiten || []).map((a) => [a.Nummer, a]));
+        return T.voor(d.titel, onderwerpen(actPerNr.get(d.activiteit)));
+      },
+    };
+    TH.item = (x) => TH[x.vanThema](x.ref);
+    return TH;
   }
 
   // soorten in de volgorde van de themapagina, met enkelvoud en meervoud voor de tellingen
@@ -289,5 +323,5 @@
     return `https://www.tweedekamer.nl/zoeken?q=${encodeURIComponent(z.nummer)}`;
   }
 
-  return { THEMAS, SOORTEN, maak, tkUrl, kerndocumenten, kerndocReeksen, metRapport, norm, sleutel, bronItems, themasVanItem, korteTitel, stukTitel, verzoekTitel, typeNaam, kamerstuk, fractie, isDebat, dagNL };
+  return { THEMAS, SOORTEN, maak, tkUrl, kerndocumenten, kerndocReeksen, metRapport, norm, sleutel, agendaSleutel, bronItems, themasVoor, korteTitel, stukTitel, stukSoort, kamerstukLabel, verzoekTitel, typeNaam, kamerstuk, fractie, isDebat, dagNL };
 });

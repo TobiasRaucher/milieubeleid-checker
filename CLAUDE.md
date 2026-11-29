@@ -80,10 +80,12 @@ het GitHub-issue met label `controle` bij; bij een alarm wordt de run rood en st
 | `data/themas.json` | Trefwoordregels voor thema's | Claude/Tobias |
 | `data/themas-mapping.json` | Goedgekeurde thema per item (uit de review) | review-script |
 | `data/zoeksynoniemen.json` | Synoniemen en afkortingen voor zoeken | Claude |
-| `assets/app.js` | Router en alle pagina's | |
+| `assets/app.js` | Router en de pagina's | |
+| `assets/kern.js` | Gedeelde bouwstenen van de pagina's: toestand `S`, datums, statuslabels, themachips, `naar()` (`window.MRKern`) | |
+| `assets/zoekpagina.js` | Zoekpagina `#zoeken` en het zoekveld met suggesties | |
 | `assets/regels.js` | Fase van een wetsvoorstel, moties bij vergaderingen, samenvatting bij een vergadering (`MRRegels.maak(data)`; ook in node) | |
 | `assets/document.js` | Documentweergave: pdf en Word in een venster (`docKnop`, `docRegel`, `mlinks`) | |
-| `assets/themas.js` | `THEMAS`, thematoekenning, `MRThemas.bronItems`, `tkUrl`, `kerndocumenten()`; gedeelde helpers (`korteTitel`, `kamerstuk`, `fractie`, `isDebat`, `typeNaam`, `dagNL`) | |
+| `assets/themas.js` | `THEMAS`, thematoekenning (`themasVoor`: één bron voor site, zoeken en review), `MRThemas.bronItems`, `tkUrl`, `kerndocumenten()`; gedeelde helpers (`korteTitel`, `kamerstuk`, `kamerstukLabel`, `stukSoort`, `agendaSleutel`, `fractie`, `isDebat`, `typeNaam`, `dagNL`) | |
 | `assets/zoek.js` | Zoekindex (MiniSearch) | |
 | `assets/milieu.js` | Grafiek "Wat Nederland uitstoot" | |
 | `assets/style.css` | Ontwerpknoppen (tokens) bovenaan | |

@@ -15,6 +15,8 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+from maak_ics import agenda_sleutel
+
 ROOT = Path(__file__).resolve().parent.parent
 NL = ZoneInfo("Europe/Amsterdam")
 MAX_UREN = 24          # langer geen nieuwe data: alarm
@@ -54,7 +56,7 @@ def verlopen(datum, vandaag):
     m = re.fullmatch(r"(\d{4})-(Q[1-4]|voorjaar)", d)
     if not m:
         return False
-    eind = "06" if m[2] == "voorjaar" else f"{int(m[2][1]) * 3:02d}"
+    eind = "05" if m[2] == "voorjaar" else f"{int(m[2][1]) * 3:02d}"  # zoals sortKey() op de site: voorjaar loopt tot eind mei
     return f"{m[1]}-{eind}" < vandaag[:7]
 
 
@@ -117,9 +119,9 @@ def main(uitvoer):
 
     items = lees("data/agenda.json")["items"]
     oud_item = [f"{i['datum']} {netjes(i['titel'])}" for i in items if verlopen(i.get("datum"), vandaag)]
-    in_kamer = {((a.get("Datum") or "")[:10], a["Onderwerp"].strip().casefold()) for a in activiteiten}
+    in_kamer = {agenda_sleutel((a.get("Datum") or "")[:10], a["Onderwerp"]) for a in activiteiten}
     dubbel = [f"{i['datum']} {netjes(i['titel'])}" for i in items
-              if i.get("datum") and (i["datum"], i["titel"].strip().casefold()) in in_kamer]
+              if i.get("datum") and agenda_sleutel(i["datum"], i["titel"]) in in_kamer]
 
     urls = sorted({u for f in ("agenda", "kerndocumenten")
                    for u in re.findall(r'"(https?://[^"\s]+)"', (ROOT / f"data/{f}.json").read_text(encoding="utf-8"))})
@@ -155,6 +157,7 @@ def test():
     for d, uit in {"2026-11-24": True, "2026-11-25": False, "2026-10": True, "2026-11": False, "2026-Q3": True, "2026-Q4": False,
                    "2026-voorjaar": True, "2027-voorjaar": False, None: False}.items():
         assert verlopen(d, "2026-11-25") is uit, d
+    assert verlopen("2026-voorjaar", "2026-06-01") and not verlopen("2026-voorjaar", "2026-05-31")  # voorjaar loopt tot eind mei
     assert netjes("a@b [x](y)\n<i>") == "a@​b \\[x\\](y) \\<i\\>"
     print("controle: goed")
 

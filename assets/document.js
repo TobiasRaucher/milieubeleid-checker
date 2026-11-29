@@ -3,13 +3,7 @@
    app.js gebruikt alleen docKnop(), docRegel() en mlinks(); een klik op .doclees opent het venster. */
 (function () {
   "use strict";
-  const $ = (sel, el = document) => el.querySelector(sel);
-  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const nl = (n) => (typeof n === "number" ? n.toLocaleString("nl-NL") : n);
-  const extLink = (url, tekst) => `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(tekst)}</a>`;
-  const MAANDEN_KORT = ["jan", "feb", "mrt", "apr", "mei", "jun", "jul", "aug", "sep", "okt", "nov", "dec"];
-  // alleen ISO-datums (assen van grafieken): "11 nov 2026"
-  const fmtKort = (d) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(d || ""); return m ? `${+m[3]} ${MAANDEN_KORT[+m[2] - 1]} ${m[1]}` : d; };
+  const { $, esc, nl, fmtKort, ico, extLink } = window.MRKern;
 
   // Documentweergave: pdf (pdf.js) en Word (docx-preview) rechtstreeks uit de open data van de Kamer.
   // Het gegevensmagazijn staat ophalen vanaf elke site toe (CORS), maar niet tonen in een iframe.
@@ -43,7 +37,7 @@
     dlg.id = "docview"; dlg.className = "docview"; dlg.setAttribute("aria-labelledby", "dv-titel");
     dlg.innerHTML = `<div class="dv-kop"><div class="dv-kopt"><p class="dv-meta" id="dv-meta"></p><h2 id="dv-titel"></h2></div>
       <div class="dv-acties" id="dv-acties"></div>
-      <button type="button" class="dv-sluit" aria-label="Sluiten" data-dvsluit><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
+      <button type="button" class="dv-sluit" aria-label="Sluiten" data-dvsluit>${ico("x")}</button></div>
       <div class="dv-body" id="dv-body" tabindex="-1"></div>`;
     document.body.append(dlg);
     dlg.addEventListener("click", (e) => { if (e.target === dlg || e.target.closest("[data-dvsluit]")) dlg.close(); });

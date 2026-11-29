@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Test van de bouwstenen van de pipeline zonder netwerk: Kamerstuknummers, sectoren, uitslag en opnieuw proberen.
+"""Test van de bouwstenen van de pipeline zonder netwerk: Kamerstuknummers, sectoren, uitslag, stemming, selectie van
+  wetsvoorstellen en stukken, en opnieuw proberen.
   python3 tests/pipelinetest.py"""
 import sys
 import urllib.error
@@ -42,6 +43,32 @@ gelijk(S.met_ministeries([], ["Klimaat en Groene Groei"], {"Klimaat": "klimaat",
 # uitslag: het laatste besluit met een uitkomst telt
 gelijk(fetch_tk.uitslag([{"tekst": "Aangehouden.", "datum": "2026-10-01"}, {"tekst": "Verworpen.", "datum": "2026-11-17"}]), "verworpen", "uitslag")
 gelijk(fetch_tk.uitslag([]), "in behandeling", "geen uitslag")
+
+# stemming: de eerstvolgende geplande gaat voor, anders de laatst gehouden
+v = "2026-11-20"
+gelijk([fetch_tk.stemming_gaat_voor(d, o, v) for d, o in [("2026-11-10", None), ("2026-11-25", "2026-11-10"), ("2026-11-24", "2026-11-25"),
+        ("2026-11-12", "2026-11-10"), ("2026-11-12", "2026-11-25")]], [True, True, True, True, False], "stemming_gaat_voor")
+
+# wetsvoorstel: uitgesloten Kamerstuk nooit, vast dossier of voortouw wel, anders een trefwoord in de titel
+wet = lambda nr, titel="", voortouw=None: {"Kamerstukdossier": [{"Nummer": nr}], "Titel": titel, "ZaakActor": [{"ActorAfkorting": voortouw}]}
+kies = lambda z: fetch_tk.kies_wet(z, S, {"99999"}, {}, {"KGG": "water"}, None)
+gelijk([kies(wet(36169)), kies(wet(99999, "klimaat")), kies(wet(1, "", "KGG")), kies(wet(2, "over klimaat")), kies(wet(3, "over belasting"))],
+       [["klimaat"], [], ["water"], ["klimaat"], []], "kies_wet")
+
+# een zaak die via twee sectoren binnenkomt, krijgt beide (ook via een zoekterm)
+alle = {}
+fetch_tk.met_sector(alle, {"id": "a", "sectoren": ["klimaat"]}, "klimaat")
+fetch_tk.met_sector(alle, {"id": "a", "sectoren": ["water"], "zoekterm": "x"}, "water")
+gelijk(alle, {"a": {"id": "a", "sectoren": ["klimaat", "water"]}}, "met_sector")
+
+# Kamerbrieven en -vragen
+doc = lambda soort, functie, onderwerp="Brief over klimaat": {"Soort": soort, "Onderwerp": onderwerp, "DocumentNummer": "D1", "Volgnummer": 3,
+    "DocumentActor": [{"Relatie": "Eerste ondertekenaar", "Functie": functie, "ActorNaam": "X"}], "Kamerstukdossier": [{"Nummer": 36169}], "Zaak": [{"Nummer": "Z1"}]}
+gelijk(fetch_tk.stuk_uit_document(doc("Brief regering", "voorzitter van de commissie"), St, None, {}), None, "brief van een commissievoorzitter")
+b = fetch_tk.stuk_uit_document(doc("Brief regering", "minister van Klimaat en Groene Groei"), St, None, {})
+gelijk((b["ministerie"], b["sectoren"], b["kamerstuk"]), ("Klimaat en Groene Groei", ["klimaat"], "36169-3"), "brief van een minister")
+paar = fetch_tk.koppel_vraag_antwoord([{"zaak": "Z", "soort": "Schriftelijke vragen", "sectoren": []}, {"zaak": "Z", "soort": "Antwoord schriftelijke vragen", "sectoren": ["water"]}])
+gelijk([x["sectoren"] for x in paar], [["water"], ["water"]], "vraag en antwoord samen")
 
 # opnieuw proberen: 500 nog eens, 404 bij ophalen() geeft None
 pogingen = []

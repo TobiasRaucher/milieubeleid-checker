@@ -7,12 +7,19 @@ Wordt gedraaid door de GitHub Action na fetch_tk.py, of lokaal:  python3 pipelin
 """
 import json
 import re
+import unicodedata
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://tobiasraucher.github.io/milieubeleid-checker/"
 
+
+def agenda_sleutel(datum, titel):
+    """Een eigen agendaregel en een Kameractiviteit op dezelfde dag met hetzelfde begin van de titel zijn hetzelfde
+    (zoals MRThemas.agendaSleutel op de site): kleine letters zonder accenten, de eerste 20 tekens."""
+    t = "".join(c for c in unicodedata.normalize("NFKD", titel or "") if not "\u0300" <= c <= "\u036f").lower()
+    return f"{datum or ''}|{t[:20]}"
 
 def esc(t):
     return str(t or "").replace("\\", "\\\\").replace(";", "\\;").replace(",", "\\,").replace("\r", "").replace("\n", "\\n")
@@ -68,10 +75,10 @@ def main():
         begin = a.get("Aanvangstijd") or a["Datum"]
         eind = a.get("Eindtijd") or (datetime.fromisoformat(begin) + timedelta(hours=2)).isoformat()
         soort = a.get("SoortWeergave") or a.get("Soort") or "Activiteit"  # naam uit fetch_tk.py
-        sleutels.add((begin[:10], (a.get("Onderwerp") or "").lower()[:20]))
+        sleutels.add(agenda_sleutel(begin[:10], a.get("Onderwerp")))
         tekst = [commissie(a)]
         if a.get("Nummer") in samengevat:
-            tekst.append(f"Samenvatting: {SITE}#vergaderingen/d-{samengevat[a['Nummer']]}")
+            tekst.append(f"Samenvatting: {SITE}#agenda/d-{samengevat[a['Nummer']]}")
         if a.get("tkLink"):
             tekst.append(f"Tweede Kamer: {a['tkLink']}")
         punten = [ap.get("onderwerp") for ap in a.get("agendapunten") or [] if ap.get("onderwerp")]
@@ -95,7 +102,7 @@ def main():
         d = i.get("datum") or ""
         if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", d) or d < vanaf[:10]:
             continue
-        if (d, (i.get("titel") or "").lower()[:20]) in sleutels:
+        if agenda_sleutel(d, i.get("titel")) in sleutels:
             continue
         dag = date.fromisoformat(d)
         uid = re.sub(r"[^a-z0-9]+", "-", f"{d}-{i.get('titel', '')}".lower())[:60]

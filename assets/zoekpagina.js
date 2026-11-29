@@ -1,0 +1,257 @@
+/* MilieuRadar: de zoekpagina (#zoeken) en het zoekveld met suggesties in de kop. De index zelf staat in assets/zoek.js.
+   app.js gebruikt zoeken(), renderZoekResultaten(), bindZoekveld() en zoekVraag(). */
+(function () {
+  "use strict";
+  const { S, $, esc, nl, hoofd, fmtKort, sortKey, dagKort, MAANDEN, VANDAAG, soortTag, uitslagPill, statusPill, themaChips, zaakVanNr, laadTeksten } = window.MRKern;
+  const { plusDagen } = window.MRRegels;
+  // Zoekresultaat: vergaderingen naar de Agenda op dat type (geweest: Terugblik), documenten naar hun lijstpagina
+  const zoekSoortTag = (d) => (["agenda", "debatten"].includes(d.cat)
+    ? soortTag(d.soort, `#agenda?type=${encodeURIComponent(d.soort.replace(/ \(niet samengevat\)$/, ""))}${d.cat === "debatten" ? "&terugblik=1" : ""}`)
+    : soortTag(d.soort));
+  // De index (assets/zoek.js) wordt pas gebouwd bij de eerste zoekopdracht.
+  // Alles wat de resultaten bepaalt staat in de URL: #zoeken?q=…&cat=moties&periode=maand&wie=f:pvv
+  let _zoek = null;
+  // de index neemt de motieteksten mee zodra die geladen zijn (1,3 MB, pas bij de eerste zoekopdracht); daarna opnieuw bouwen
+  const zoekIndex = () => {
+    if (!S.data.teksten) laadTeksten().then(() => { _zoek = null; if (location.hash.startsWith("#zoeken")) renderZoekResultaten(); });
+    return _zoek || (_zoek = window.MRZoek.maak({ ...S.data, T: S.T }, S.data.synoniemen));
+  };
+  const zoekParams = () => new URLSearchParams(location.hash.split("?")[1] || "");
+  function zoekVraag() { return zoekParams().get("q") || ""; }
+  function zoekUrl(wijzig = {}) {
+    const p = zoekParams();
+    for (const [k, v] of Object.entries(wijzig)) { if (v) p.set(k, v); else p.delete(k); }
+    const s = p.toString().replace(/%3A/gi, ":");
+    return "#zoeken" + (s ? "?" + s : "");
+  }
+  // nieuwe zoekvraag of filter: weer de eerste 30 resultaten en de eerste 5 van Komt eraan
+  const zoekVanVoren = () => { S.zoekMax = 30; S.zoekKomendAlles = false; };
+  function zetZoek(wijzig) {
+    history.replaceState(null, "", zoekUrl(wijzig));
+    zoekVanVoren();
+    renderZoekResultaten();
+  }
+  const ZOEK_PERIODES = [["", "Alle jaren"], ["kamer", "Deze Kamerperiode"], ["maand", "Afgelopen maand"]];
+  const periodeVan = (p) => (p === "maand" ? plusDagen(VANDAAG, -30) : p === "kamer" ? S.data.config.startdatum : "");
+
+  // geplande stemming over een motie of amendement zonder uitslag
+  // een wetsvoorstel toont in de zoekresultaten zijn fase, zoals op Wetgeving
+  const zoekStatus = (d) => { const z = d.cat === "wetgeving" && zaakVanNr(d.nummer); return z ? window.MRKern.regels.wetStatus(z) : d.uitslag; };
+  const stemOp = (d) => (d.cat === "moties" && !d.uitslag ? (S.data.stemmingen || {})[d.nummer] : "") || "";
+  // wanneer iets gebeurt: geplande stemming, anders de datum; agenda zonder datum telt als toekomst
+  const zoekWanneer = (d) => { const st = stemOp(d); return st >= VANDAAG ? st : d.datum ? sortKey(d.datum) : d.cat === "agenda" ? "9999" : ""; };
+  const zoekDatum = (d) => (d.datum === VANDAAG ? `<span class="badge alarm">Vandaag</span>` : d.datum ? `<span class="datum">${fmtKort(d.datum)}</span>` : d.cat === "agenda" ? `<span class="datum">datum volgt</span>` : "");
+
+  // moties en amendementen met dezelfde titel (gewijzigd, ter vervanging, opnieuw ingediend) worden één rij; de nieuwste voorop
+  function voegSamen(res) {
+    const groep = new Map(), uit = [];
+    const nieuwer = (a, b) => (zoekWanneer(a.doc) || "").localeCompare(zoekWanneer(b.doc) || "");
+    for (const r of res) {
+      if (r.doc.cat !== "moties") { uit.push(r); continue; }
+      const k = r.doc.soort + "|" + window.MRZoek.tokens(r.doc.titel).join(" ");
+      const g = groep.get(k);
+      if (!g) { const n = { ...r, ook: [] }; groep.set(k, n); uit.push(n); continue; }
+      g.score = Math.max(g.score, r.score); g.inTitel = g.inTitel || r.inTitel;
+      if (nieuwer(r, g) > 0) { g.ook.push({ doc: g.doc }); g.doc = r.doc; g.termen = new Set([...g.termen, ...r.termen]); }
+      else g.ook.push({ doc: r.doc });
+    }
+    for (const r of uit) if (r.ook) r.ook.sort((a, b) => nieuwer(b, a));
+    return uit;
+  }
+
+  // header: een lijst met suggesties onder het zoekveld (combobox); Enter opent de resultatenpagina.
+  // Op de resultatenpagina zelf werkt de pagina direct bij en is er geen lijst.
+  function bindZoekveld() {
+    const veld = $("#zoekveld"), form = $("#zoekform");
+    const lijst = document.createElement("div");
+    lijst.id = "zoeksuggesties"; lijst.className = "zsug"; lijst.setAttribute("role", "listbox"); lijst.setAttribute("aria-label", "Suggesties"); lijst.hidden = true;
+    form.appendChild(lijst);
+    veld.setAttribute("role", "combobox"); veld.setAttribute("aria-autocomplete", "list"); veld.setAttribute("aria-controls", lijst.id); veld.setAttribute("aria-expanded", "false");
+    let timer = null, actief = -1, opties = [];
+    const opZoekpagina = () => location.hash.startsWith("#zoeken");
+    const sluit = () => { lijst.hidden = true; veld.setAttribute("aria-expanded", "false"); veld.removeAttribute("aria-activedescendant"); actief = -1; };
+    const zetActief = (i) => {
+      actief = i;
+      lijst.querySelectorAll("[role=option]").forEach((o, n) => o.setAttribute("aria-selected", String(n === i)));
+      if (i >= 0) { veld.setAttribute("aria-activedescendant", "zsug-" + i); $("#zsug-" + i).scrollIntoView({ block: "nearest" }); } else veld.removeAttribute("aria-activedescendant");
+    };
+    const open = (o) => {
+      sluit();
+      if (o.extern) { window.open(o.href, "_blank", "noopener"); return; }
+      naar(o.href);
+    };
+    const { naar } = window.MRKern;
+    const naarResultaten = (q) => { sluit(); zoekVanVoren(); naar("#zoeken" + (q ? "?q=" + encodeURIComponent(q) : "")); };
+    const toon = () => {
+      const q = veld.value.trim();
+      if (opZoekpagina()) {
+        sluit();
+        history.replaceState(null, "", zoekUrl({ q }));
+        zoekVanVoren();
+        if ($("#zoekres")) renderZoekResultaten(); else naar(location.hash);
+        return;
+      }
+      if (q.length < 2) { sluit(); return; }
+      const Z = zoekIndex(), uit = Z.zoek(q), res = voegSamen(uit.resultaten);
+      opties = res.slice(0, 6).map(({ doc: d, termen }) => ({ href: d.link, extern: d.extern,
+        html: `<span class="zsug-meta"><span class="tag">${esc(d.soort.replace(/ \(niet samengevat\)$/, ""))}</span>${zoekDatum(d)}</span><span class="zsug-titel">${Z.markeer(d.titel, termen, esc)}</span>` }));
+      opties.push({ href: "#zoeken?q=" + encodeURIComponent(q), alle: true,
+        html: res.length ? `Toon alle ${nl(res.length)} resultaten voor <b>${esc(q)}</b>` : `Geen directe treffers voor <b>${esc(q)}</b>; open de zoekpagina voor suggesties` });
+      lijst.innerHTML = opties.map((o, i) => `<div role="option" id="zsug-${i}" class="zsug-optie${o.alle ? " zsug-alle" : ""}" aria-selected="false" data-i="${i}">${o.html}</div>`).join("");
+      lijst.hidden = false; veld.setAttribute("aria-expanded", "true"); actief = -1;
+    };
+    veld.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(toon, opZoekpagina() ? 200 : 120); });
+    veld.addEventListener("focus", () => { if (!opZoekpagina() && veld.value.trim().length >= 2) toon(); });
+    veld.addEventListener("blur", () => setTimeout(sluit, 120));
+    lijst.addEventListener("mousedown", (e) => e.preventDefault());
+    lijst.addEventListener("click", (e) => { const o = e.target.closest("[data-i]"); if (o) open(opties[+o.dataset.i]); });
+    form.addEventListener("submit", (e) => {
+      e.preventDefault(); clearTimeout(timer);
+      if (!lijst.hidden && actief >= 0) { open(opties[actief]); return; }
+      if (opZoekpagina()) toon(); else naarResultaten(veld.value.trim());
+    });
+    veld.addEventListener("keydown", (e) => {
+      if ((e.key === "ArrowDown" || e.key === "ArrowUp") && !lijst.hidden) {
+        e.preventDefault();
+        const n = opties.length;
+        zetActief(e.key === "ArrowDown" ? (actief + 1) % n : (actief - 1 + n) % n);
+      } else if (e.key === "Escape") {
+        if (!lijst.hidden) { e.preventDefault(); sluit(); return; }
+        veld.value = ""; if (opZoekpagina()) toon();
+      }
+    });
+  }
+  function zoeken() {
+    return { html: `<h1 class="sr-only">Zoeken</h1><div id="zoekres" aria-live="polite"></div>`, bind: renderZoekResultaten };
+  }
+  // dezelfde soorten en namen als het menu Documenten; vergaderingen en toezeggingen vallen onder Agenda
+  const ZOEK_CATS = [["", "Alles"], ["agenda", "Agenda"], ["wetgeving", "Wetgeving"], ["moties", "Moties"], ["amendementen", "Amendementen"], ["kamervragen", "Kamervragen"], ["kamerbrieven", "Kamerbrieven"], ["kerndocumenten", "Kerndocumenten"]];
+
+  function renderZoekResultaten() {
+    const el = $("#zoekres");
+    if (!el) return;
+    const P = zoekParams();
+    const q = (P.get("q") || "").trim();
+    if (!q) {
+      el.innerHTML = `<h2>Zoeken</h2><div class="card zoektips">
+        <p>Zoek in alle debatten, samenvattingen, wetsvoorstellen, moties, amendementen, Kamerbrieven en de agenda. </p>
+        <ul>
+          <li>Zoek op onderwerp, Kamerlid, fractie, bewindspersoon of Kamerstuknummer (bv. <code>36169</code>).</li>
+          <li>Afkortingen werken ook: <code>KRW</code> vindt Kaderrichtlijn Water.</li>
+          <li>Zet woorden tussen aanhalingstekens voor een exacte woordgroep: <code>"groen gas"</code>.</li>
+          <li>Kleine tikfouten en meervouden worden herkend.</li>
+        </ul></div>`;
+      return;
+    }
+    const Z = zoekIndex();
+    let cat = P.get("cat") || "";
+    const periode = ZOEK_PERIODES.some(([p]) => p === P.get("periode")) ? P.get("periode") || "" : "";
+    const uit = Z.zoek(q, { wie: P.get("wie") || "" });
+    if (P.get("wie") && !uit.wie) history.replaceState(null, "", zoekUrl({ wie: "" }));
+    const alle = voegSamen(uit.resultaten);
+    const isKomend = (r) => zoekWanneer(r.doc) >= VANDAAG;
+    const vanaf = periodeVan(periode);
+    const binnen = vanaf ? alle.filter((r) => isKomend(r) || (r.doc.datum && sortKey(r.doc.datum) >= vanaf)) : alle;
+    const tel = Object.fromEntries(ZOEK_CATS.map(([c]) => [c, c ? binnen.filter((r) => r.doc.menu === c).length : binnen.length]));
+    if (cat && !tel[cat]) cat = "";
+    const lijst = cat ? binnen.filter((r) => r.doc.menu === cat) : binnen;
+
+    const item = ({ doc: d, termen, ook }) => {
+      const link = d.extern ? `href="${esc(d.link)}" target="_blank" rel="noopener"` : `href="${esc(d.link)}"`;
+      const stem = stemOp(d);
+      return `<li>
+        <div class="zmeta">${zoekSoortTag(d)}${d.uitslag ? uitslagPill(zoekStatus(d)) : ""}${d.cat === "toezeggingen" ? statusPill(d.status) : ""}${d.niveau === "kort" ? `<span class="badge stil">Kort</span>` : ""}${zoekDatum(d)}${stem >= VANDAAG ? `<span>Stemming ${esc(dagKort(stem))}</span>` : ""}${d.indiener ? `<span>${esc(d.indiener)}</span>` : ""}${ook && ook.length && d.kamerstuk ? `<span>Kamerstuk ${esc(d.kamerstuk)}</span>` : ""}${d.ministerie ? `<span>${esc(d.ministerie)}</span>` : ""}</div>
+        <a class="ztitel" ${link}>${Z.markeer(d.titel, termen, esc)}${d.extern ? `<span class="sr-only"> (opent nieuwe pagina)</span>` : ""}</a>
+        <div class="zfrag">${Z.fragment(d, termen, esc)}</div>
+        ${ook && ook.length ? `<ul class="zook">${ook.map(({ doc: o }) => `<li><span class="muted">Ook:</span> <a href="${esc(o.link)}"${o.extern ? ` target="_blank" rel="noopener"` : ""}>${esc(o.soort)}${o.indiener ? ` ${esc(o.indiener)}` : ""}${o.kamerstuk ? `, Kamerstuk ${esc(o.kamerstuk)}` : ""}${o.extern ? `<span class="sr-only"> (opent nieuwe pagina)</span>` : ""}</a>${o.uitslag ? uitslagPill(zoekStatus(o)) : ""}${o.datum ? `<span class="datum">${fmtKort(o.datum)}</span>` : ""}</li>`).join("")}</ul>` : ""}
+        ${themaChips(d.themas || [])}
+      </li>`;
+    };
+    const ul = (l) => `<ul class="list zoeklijst">${l.map(item).join("")}</ul>`;
+    let blokken = "", rest = lijst;
+    const komend = lijst.filter(isKomend).sort((a, b) => zoekWanneer(a.doc).localeCompare(zoekWanneer(b.doc)) || b.score - a.score);
+    // Komt eraan: wat vanaf vandaag gepland staat (agenda, vergaderingen, stemmingen), eerstvolgende eerst; agenda zonder datum achteraan.
+    // Daarna de rest, nieuwste eerst (geen keuze voor "Beste treffer" meer, Tobias 18 nov 2026).
+    const komendSet = new Set(komend);
+    rest = lijst.filter((r) => !komendSet.has(r)).sort((a, b) => (b.doc.datum || "").localeCompare(a.doc.datum || "") || b.score - a.score);
+    if (komend.length) {
+      const toon = S.zoekKomendAlles ? komend : komend.slice(0, 5);
+      blokken += `<section class="zsectie" aria-labelledby="zkomend"><h3 id="zkomend" class="zkop">Komt eraan <span class="n">${nl(komend.length)}</span></h3>
+        <div class="card">${ul(toon)}${komend.length > toon.length ? `<div class="kaartvoet"><button type="button" class="chip" id="zkomendmeer">Toon alle <span class="n">${nl(komend.length)}</span></button></div>` : ""}</div></section>`;
+    }
+    if (rest.length) {
+      const zicht = rest.slice(0, S.zoekMax);
+      // per maand, nieuwste eerst
+      const groepen = [];
+      for (const r of zicht) {
+        const m = /^(\d{4})-(\d{2})/.exec(r.doc.datum || "");
+        const kop = m ? `${MAANDEN[+m[2] - 1]} ${m[1]}` : "Zonder datum";
+        if (!groepen.length || groepen[groepen.length - 1].kop !== kop) groepen.push({ kop, l: [] });
+        groepen[groepen.length - 1].l.push(r);
+      }
+      const inhoud = groepen.map((g) => `<h4 class="zmaand">${esc(hoofd(g.kop))}</h4>${ul(g.l)}`).join("");
+      const metKop = komend.length;
+      blokken += `<section class="zsectie" aria-labelledby="zeerder">${metKop ? `<h3 id="zeerder" class="zkop">Eerder <span class="n">${nl(rest.length)}</span></h3>` : `<h3 id="zeerder" class="${blokken ? "zkop" : "sr-only"}">Resultaten <span class="n">${nl(rest.length)}</span></h3>`}
+        <div class="card">${inhoud}
+        ${rest.length > S.zoekMax ? `<div class="kaartvoet"><button type="button" class="knop licht" id="zmeer">Toon meer <span class="n">${nl(rest.length - S.zoekMax)} over</span></button></div>` : ""}</div></section>`;
+    }
+
+    // niets gevonden: zeggen waardoor, en wat wel werkt
+    const leeg = () => {
+      const tips = [];
+      const knop = (wijzig, tekst) => `<button type="button" class="chip" data-zzet='${esc(JSON.stringify(wijzig))}'>${tekst}</button>`;
+      if (uit.wie) { const n = voegSamen(Z.zoek(q).resultaten).length; if (n) tips.push(`<p>Niets waarbij ${esc(uit.wie.label)} indiener, vragensteller of spreker is. ${knop({ wie: "" }, `Toon alle ${nl(n)} resultaten`)}</p>`); }
+      if (periode && alle.length) tips.push(`<p>Niets in deze periode. ${knop({ periode: "" }, `Toon alle ${nl(alle.length)} resultaten`)}</p>`);
+      if (!alle.length) {
+        if (uit.frasen.length) { const zq = q.replace(/"/g, ""); const n = Z.zoek(zq).resultaten.length; if (n) tips.push(`<p>Niets met precies deze woordgroep. ${knop({ q: zq }, `Zoek zonder aanhalingstekens <span class="n">${nl(n)}</span>`)}</p>`); }
+        const sug = Z.suggesties(q);
+        const spelling = sug.filter((s) => s.soort === "spelling"), woord = sug.filter((s) => s.soort === "woord");
+        if (spelling.length) tips.push(`<p>Bedoelde je ${spelling.map((s) => knop({ q: s.q }, `${esc(s.q)} <span class="n">${nl(s.n)}</span>`)).join(" ")}</p>`);
+        if (woord.length) tips.push(`<p>Niets met al deze woorden samen. Wel resultaten voor ${woord.map((s) => knop({ q: s.q }, `${esc(s.q)} <span class="n">${nl(s.n)}</span>`)).join(" ")}</p>`);
+        tips.push(`<p class="muted">Zoek op een korter woord, een Kamerstuknummer (bv. <code>36169</code>) of een naam, of kijk per thema:</p>
+          <div class="filters">${S.T.lijst.map((t) => `<a class="chip" href="#themas/${esc(t.slug)}">${esc(t.label)}</a>`).join("")}</div>`);
+      }
+      return `<div class="card empty zleeg">${tips.join("") || "Geen resultaten. Probeer een ander of korter woord."}</div>`;
+    };
+
+    // ook met resultaten: bij alleen gedeeltelijke treffers of alleen tikfouttreffers een betere spelling voorstellen
+    const spelling = binnen.length && (uit.modus === "OR" || uit.tikfout) ? Z.suggesties(q).filter((x) => x.soort === "spelling") : [];
+    // weinig treffers op meer woorden samen: ook de losse woorden aanbieden
+    const los = !spelling.length && binnen.length && alle.length < 10 && !uit.wie && !uit.frasen.length && !uit.typeFilter
+      ? Z.suggesties(q).filter((x) => x.soort === "woord").map((x) => ({ ...x, n: voegSamen(Z.zoek(x.q).resultaten).length })).filter((x) => x.n > alle.length) : [];
+    const wieChips = uit.wieOpties.slice(0, 3).map((w) => {
+      const aan = uit.wie && uit.wie.k === w.k;
+      return `<button type="button" class="chip" data-zwie="${esc(w.k)}" aria-pressed="${aan}" title="Alleen items waarbij ${esc(w.label)} indiener, vragensteller of spreker is">Alleen ${esc(w.label)}${w.fractie ? ` <span class="n">${esc(w.fractie)}</span>` : ""}</button>`;
+    }).join("");
+    el.innerHTML = `
+      <div class="zfilterrij">
+        <div class="filterkaart" role="group" aria-label="Soort resultaat">
+          ${ZOEK_CATS.map(([c, l]) => `<button type="button" class="chip" data-zcat="${c}" aria-pressed="${cat === c}" ${!tel[c] && c ? "disabled" : ""}>${esc(l)} <span class="n">${nl(tel[c])}</span></button>`).join("")}
+        </div>
+        <div class="filterkaart" role="group" aria-label="Periode">
+          ${ZOEK_PERIODES.map(([p, l]) => `<button type="button" class="chip" data-zperiode="${p}" aria-pressed="${periode === p}">${esc(l)}</button>`).join("")}
+        </div>
+      </div>
+      <div class="zoekkop">
+        <div class="zoekkop-l">
+          <p class="small muted telregel">${nl(binnen.length)} ${binnen.length === 1 ? "resultaat" : "resultaten"} voor <b>${esc(q)}</b>.
+            ${uit.modus === "OR" ? " Niets gevonden met al deze woorden; dit zijn resultaten met een deel ervan." : ""}
+            ${uit.typeFilter ? ` Alleen <b>${esc(uit.typeFilter)}</b>, omdat dat woord in je zoekvraag staat.` : ""}
+            ${uit.wie ? ` Alleen waar <b>${esc(uit.wie.label)}</b> indiener, vragensteller of spreker is.` : ""}
+            ${spelling.length ? ` Bedoelde je ${spelling.map((x) => `<button type="button" class="linkknop" data-zzet='${esc(JSON.stringify({ q: x.q }))}'>${esc(x.q)}</button>`).join(" of ")}?` : ""}
+            ${los.length ? ` Zoek ook op ${los.map((x) => `<button type="button" class="linkknop" data-zzet='${esc(JSON.stringify({ q: x.q, cat: "" }))}'>${esc(x.q)}</button> (${nl(x.n)})`).join(" of ")}.` : ""}</p>
+          ${wieChips ? `<div class="agendamodus" role="group" aria-label="Persoon of fractie">${wieChips}</div>` : ""}
+        </div>
+      </div>
+      ${lijst.length ? blokken : leeg()}`;
+    const houdFocus = (sel) => { const b = $(sel); if (b) b.focus({ preventScroll: true }); };
+    el.querySelectorAll("[data-zcat]").forEach((b) => b.addEventListener("click", (e) => { e.preventDefault(); zetZoek({ cat: b.dataset.zcat }); houdFocus(`button[data-zcat="${b.dataset.zcat}"]`); }));
+    el.querySelectorAll("[data-zperiode]").forEach((b) => b.addEventListener("click", () => { zetZoek({ periode: b.dataset.zperiode }); houdFocus(`[data-zperiode="${b.dataset.zperiode}"]`); }));
+    el.querySelectorAll("[data-zwie]").forEach((b) => b.addEventListener("click", () => { const k = b.dataset.zwie; zetZoek({ wie: uit.wie && uit.wie.k === k ? "" : k }); houdFocus(`[data-zwie="${k}"]`); }));
+    el.querySelectorAll("[data-zzet]").forEach((b) => b.addEventListener("click", () => { const w = JSON.parse(b.dataset.zzet); if (w.q != null) $("#zoekveld").value = w.q; zetZoek(w); }));
+    const meer = $("#zmeer"); if (meer) meer.addEventListener("click", () => { S.zoekMax += 30; renderZoekResultaten(); });
+    const km = $("#zkomendmeer"); if (km) km.addEventListener("click", () => { S.zoekKomendAlles = true; renderZoekResultaten(); });
+  }
+
+  window.MRZoekpagina = { zoeken, renderZoekResultaten, bindZoekveld, zoekVraag };
+})();

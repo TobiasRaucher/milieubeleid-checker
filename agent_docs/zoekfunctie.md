@@ -1,4 +1,4 @@
-# Zoekfunctie (`assets/zoek.js`, resultaten in `assets/app.js`)
+# Zoekfunctie (`assets/zoek.js`, resultaten in `assets/zoekpagina.js`)
 
 ## Index
 
@@ -9,7 +9,7 @@
   opengeklapt (`?open=`; Kamervragen op de sleutel van de rij: de vraag, anders het eerste antwoord). Kerndocumenten nog naar de bron.
 - Sinds 19 nov 2026 ook de volledige tekst van moties en amendementen (veld `volledig`, gewicht 0,5, zonder de vaste zinnen
   "De Kamer," enz.). `data/tk/teksten.json` (1,3 MB) laadt pas bij de eerste zoekopdracht; tot dan zoekt de index zonder
-  teksten en daarna wordt hij opnieuw gebouwd (`zoekIndex()` in app.js). De zoektest leest de teksten wel.
+  teksten en daarna wordt hij opnieuw gebouwd (`zoekIndex()` in zoekpagina.js). De zoektest leest de teksten wel.
 - Nederlandse stamvorming, synoniemen, tikfoutcorrectie en titelweging staan in `zoek.js` beschreven.
 - Score: binnen een synoniemgroep telt de beste variant, niet de som; afgeleide woorden (voorvoegsel, tikfout) wegen minder;
   de titel van het Kamerstukdossier staat in een eigen veld met laag gewicht (`dossier`); dubbele agendapunten tellen één
@@ -22,8 +22,9 @@
 Alle keuzes staan in de URL: `#zoeken?q=…&cat=moties&periode=maand&wie=f:pvv`.
 
 - Soorten (`ZOEK_CATS`, sinds 17 nov 2026 gelijk aan het menu Documenten): Alles, Agenda, Wetgeving, Moties, Amendementen,
-  Kamervragen, Kamerbrieven, Kerndocumenten. `zoekCat()` zet de `cat` uit `zoek.js` om: vergaderingen en toezeggingen
-  vallen onder Agenda, moties en amendementen worden gesplitst op soort, stukken in Kamervragen (met antwoorden) en Kamerbrieven.
+  Kamervragen, Kamerbrieven, Kerndocumenten. `zoek.js` zet die groep per document in `menu` (uit de soort in de data, niet uit
+  het label): vergaderingen en toezeggingen onder Agenda, moties en amendementen apart, Kamerbrieven (ook van de Eerste Kamer)
+  en Kamervragen (met antwoorden en commissieverzoeken). `cat` blijft voor het gewicht en de soortwoorden.
 
 - Volgorde: altijd nieuwste eerst (de keuze "Nieuwste eerst / Beste treffer" is weg, Tobias 18 nov 2026): bovenaan "Komt eraan" (geplande vergaderingen, agenda en geplande stemmingen over
   moties en amendementen zonder uitslag, eerstvolgende eerst, vijf zichtbaar; agenda zonder datum achteraan), daaronder

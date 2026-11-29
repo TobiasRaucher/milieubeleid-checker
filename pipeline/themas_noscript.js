@@ -19,12 +19,13 @@ const data = {
   kerndocumenten: lees("data/kerndocumenten.json", {}), begrotingen: lees("data/tk/begrotingen.json", []), rapporten: lees("data/rapporten.json", {}),
 };
 const T = M.maak(lees("data/themas.json", {}), lees("data/themas-mapping.json", {}));
+const TH = M.themasVoor(T, data);
 const per = new Map(M.THEMAS.map((t) => [t.slug, []]));
 const gezien = new Set();
 for (const x of M.bronItems(data)) {
   if (gezien.has(x.sleutel)) continue;
   gezien.add(x.sleutel);
-  const th = M.themasVanItem(T, x);
+  const th = TH.item(x);
   for (const s of th) per.get(s).push(x);
 }
 const telRegel = (l) => M.SOORTEN.map((s) => { const n = l.filter((x) => x.soort === s.code).length; return n ? `${nl(n)} ${n === 1 ? s.een : s.veel}` : ""; }).filter(Boolean).join(" · ");

@@ -127,7 +127,7 @@ class Sectoren:
     stukken=True: voor Kamerbrieven en Kamervragen tellen ook de stukDossiers, en de brede dossiers uit stukken.bredeDossiers."""
 
     def __init__(self, config, stukken=False):
-        self.dossiers, self.rx = {}, {}
+        self.dossiers, self.rx, self.commissies = {}, {}, {}
         brede_stukken = {str(x) for x in (config.get("stukken") or {}).get("bredeDossiers", [])}
         for code, s in config["sectoren"].items():
             if not s.get("actief"):
@@ -138,6 +138,8 @@ class Sectoren:
             else:
                 self.dossiers[code] = {kamerstuk.label(d) for d in ks} - {kamerstuk.label(d) for d in ks if d.get("breed")}
             self.rx[code] = _regex(s.get("trefwoorden", []))
+            for c in s.get("commissies", []):
+                self.commissies.setdefault(c, []).append(code)  # commissie -> sectoren
 
     def op_dossier(self, sleutels):
         return [c for c, ds in self.dossiers.items() if ds & set(sleutels)]
@@ -263,7 +265,6 @@ ACT_EXPAND = (
     "ActiviteitActor($filter=Verwijderd eq false;$select=ActorNaam,ActorFractie,Functie,Relatie,Volgorde),"
     "Reservering($expand=Zaal($select=Naam))"
 )
-PLENAIRE_SOORTEN = ["Plenair debat", "Tweeminutendebat", "Dertigledendebat", "Debat", "Interpellatie"]
 
 
 def _act_query(filter_expr, max_pages=40):
@@ -374,17 +375,21 @@ def stemmingen(start):
                 n = z.get("Nummer")
                 if not n:
                     continue
-                oud = (uit.get(n) or {}).get("datum")
-                nieuw = {"datum": dag, "activiteit": a.get("Nummer")}
-                if tijd and tijd != "00:00":
-                    nieuw["tijd"] = tijd
-                if oud is None:
-                    uit[n] = nieuw
-                elif dag >= vandaag and (oud < vandaag or dag < oud):
-                    uit[n] = nieuw  # eerstvolgende geplande gaat voor
-                elif dag < vandaag and oud < vandaag and dag > oud:
-                    uit[n] = nieuw
+                if stemming_gaat_voor(dag, (uit.get(n) or {}).get("datum"), vandaag):
+                    uit[n] = {"datum": dag, "activiteit": a.get("Nummer")}
+                    if tijd and tijd != "00:00":
+                        uit[n]["tijd"] = tijd
     return uit
+
+
+def stemming_gaat_voor(dag, oud, vandaag):
+    """Gaat een stemming op dag voor de stemming op oud (None: nog geen)? De eerstvolgende geplande gaat voor,
+    en zonder geplande de laatst gehouden."""
+    if oud is None:
+        return True
+    if dag >= vandaag:
+        return oud < vandaag or dag < oud
+    return oud < vandaag and dag > oud
 
 
 def _stuk(doc, zaak):
@@ -563,77 +568,86 @@ def stukken(start):
     # brede dossiers (stukken.bredeDossiers, bv. 21501-33, Raad VTE: ook telecom) tellen alleen samen met een trefwoord
     sect = Sectoren(CONFIG, stukken=True)
     uit = _regex(cfg.get("uitsluiten", []))
-    altijd = cfg.get("altijdMinisteries", {})
-    out, kandidaten = [], []
-    for d in ruw:
-        onderwerp = d.get("Onderwerp") or ""
-        if uit and uit.search(onderwerp):
-            continue
-        soort = d.get("Soort")
-        vraag = soort == "Schriftelijke vragen"
-        actoren = d.get("DocumentActor") or []
-        eerste = next((a for a in actoren if (a.get("Relatie") or "").lower().startswith("eerste")), None)
-        zaak_obj = next(iter(d.get("Zaak") or []), {}) or {}
-        zaak = zaak_obj.get("Nummer")
-        indieners, ministeries = [], []
-        if vraag:
-            # Kamervragen: gesteld door Kamerleden, gericht aan bewindspersonen (uit de zaak)
-            for a in sorted(actoren, key=lambda a: 0 if (a.get("Relatie") or "").lower().startswith("eerste") else 1):
-                if a.get("ActorNaam"):
-                    indieners.append({"naam": a.get("ActorNaam"), "fractie": a.get("ActorFractie"), "relatie": a.get("Relatie")})
-            gericht = [a for a in zaak_obj.get("ZaakActor") or [] if (a.get("Relatie") or "") == "Gericht aan"]
-            ministeries = [m for m in dict.fromkeys(ministerie_uit_functie(a.get("Functie")) for a in gericht) if m]
-            ministerie = ministeries[0] if ministeries else None
-            functie = (gericht[0].get("Functie") if gericht else None) or ""
-            ondertekenaar = gericht[0].get("ActorNaam") if gericht else None
-        else:
-            functie = (eerste or {}).get("Functie") or ""
-            if not re.match(r"(minister|staatssecretaris)", functie, re.I):
-                continue  # bv. een commissievoorzitter
-            ministerie = ministerie_uit_functie(functie)
-            ondertekenaar = (eerste or {}).get("ActorNaam")
-        dossiers = [{"nummer": k.get("Nummer"), "toevoeging": k.get("Toevoeging"), "titel": k.get("Titel")} for k in d.get("Kamerstukdossier") or []]
-        tekst = schone_tekst(f"{d.get('Titel') or ''} {onderwerp}")
-        sectoren = sect.met_ministeries(sect.voor(kamerstuk.sleutels(dossiers), tekst), ministeries or [ministerie], altijd)
-        ks = dossiers[0] if dossiers else None
-        ks_nr = kamerstuk.label(ks, d["Volgnummer"]) if ks and d.get("Volgnummer") not in (None, -1) else None
-        pad = "brieven_regering" if soort == "Brief regering" else "kamervragen"
-        item = {
-            "id": d.get("DocumentNummer"),
-            "docId": d.get("Id"),
-            "bestand": bestandssoort(d.get("ContentType")),
-            "soort": soort,
-            "datum": (d.get("Datum") or "")[:10] or None,
-            "titel": d.get("Titel"),
-            "onderwerp": onderwerp,
-            "zaak": zaak,
-            "ministerie": ministerie,
-            "ondertekenaar": ondertekenaar,
-            "functie": functie or None,
-            "kamerstuk": ks_nr,
-            "dossiers": dossiers,
-            "sectoren": sectoren,
-            "link": (f"https://www.tweedekamer.nl/kamerstukken/{pad}/detail?id={zaak}&did={d.get('DocumentNummer')}" if zaak
-                     else f"https://www.tweedekamer.nl/kamerstukken/detail?did={d.get('DocumentNummer')}"),
-        }
-        if vraag:
-            item["ministeries"] = ministeries
-            item["indieners"] = indieners
-        bl = bijlagen(d)
-        if bl:
-            item["bijlagen"] = bl
-        kandidaten.append(item)
-    # vraag en antwoord horen bij dezelfde zaak: valt een van beide in een sector, dan komt het paar er samen in
+    kandidaten = [x for x in (stuk_uit_document(d, sect, uit, cfg.get("altijdMinisteries", {})) for d in ruw) if x]
+    return [x for x in koppel_vraag_antwoord(kandidaten) if x["sectoren"]]
+
+
+def vraag_of_antwoord(soort):
+    return soort == "Schriftelijke vragen" or (soort or "").startswith("Antwoord")
+
+
+def stuk_uit_document(d, sect, uit, altijd):
+    """Een Kamerbrief of Kamervraag uit een OData-Document, of None (uitgesloten, of een brief die niet van een bewindspersoon is)."""
+    onderwerp = d.get("Onderwerp") or ""
+    if uit and uit.search(onderwerp):
+        return None
+    soort = d.get("Soort")
+    vraag = soort == "Schriftelijke vragen"
+    actoren = d.get("DocumentActor") or []
+    eerste = next((a for a in actoren if (a.get("Relatie") or "").lower().startswith("eerste")), None)
+    zaak_obj = next(iter(d.get("Zaak") or []), {}) or {}
+    zaak = zaak_obj.get("Nummer")
+    indieners, ministeries = [], []
+    if vraag:
+        # Kamervragen: gesteld door Kamerleden, gericht aan bewindspersonen (uit de zaak)
+        for a in sorted(actoren, key=lambda a: 0 if (a.get("Relatie") or "").lower().startswith("eerste") else 1):
+            if a.get("ActorNaam"):
+                indieners.append({"naam": a.get("ActorNaam"), "fractie": a.get("ActorFractie"), "relatie": a.get("Relatie")})
+        gericht = [a for a in zaak_obj.get("ZaakActor") or [] if (a.get("Relatie") or "") == "Gericht aan"]
+        ministeries = [m for m in dict.fromkeys(ministerie_uit_functie(a.get("Functie")) for a in gericht) if m]
+        ministerie = ministeries[0] if ministeries else None
+        functie = (gericht[0].get("Functie") if gericht else None) or ""
+        ondertekenaar = gericht[0].get("ActorNaam") if gericht else None
+    else:
+        functie = (eerste or {}).get("Functie") or ""
+        if not re.match(r"(minister|staatssecretaris)", functie, re.I):
+            return None  # bv. een commissievoorzitter
+        ministerie = ministerie_uit_functie(functie)
+        ondertekenaar = (eerste or {}).get("ActorNaam")
+    dossiers = [{"nummer": k.get("Nummer"), "toevoeging": k.get("Toevoeging"), "titel": k.get("Titel")} for k in d.get("Kamerstukdossier") or []]
+    tekst = schone_tekst(f"{d.get('Titel') or ''} {onderwerp}")
+    sectoren = sect.met_ministeries(sect.voor(kamerstuk.sleutels(dossiers), tekst), ministeries or [ministerie], altijd)
+    ks = dossiers[0] if dossiers else None
+    ks_nr = kamerstuk.label(ks, d["Volgnummer"]) if ks and d.get("Volgnummer") not in (None, -1) else None
+    pad = "brieven_regering" if soort == "Brief regering" else "kamervragen"
+    item = {
+        "id": d.get("DocumentNummer"),
+        "docId": d.get("Id"),
+        "bestand": bestandssoort(d.get("ContentType")),
+        "soort": soort,
+        "datum": (d.get("Datum") or "")[:10] or None,
+        "titel": d.get("Titel"),
+        "onderwerp": onderwerp,
+        "zaak": zaak,
+        "ministerie": ministerie,
+        "ondertekenaar": ondertekenaar,
+        "functie": functie or None,
+        "kamerstuk": ks_nr,
+        "dossiers": dossiers,
+        "sectoren": sectoren,
+        "link": (f"https://www.tweedekamer.nl/kamerstukken/{pad}/detail?id={zaak}&did={d.get('DocumentNummer')}" if zaak
+                 else f"https://www.tweedekamer.nl/kamerstukken/detail?did={d.get('DocumentNummer')}"),
+    }
+    if vraag:
+        item["ministeries"] = ministeries
+        item["indieners"] = indieners
+    bl = bijlagen(d)
+    if bl:
+        item["bijlagen"] = bl
+    return item
+
+
+def koppel_vraag_antwoord(kandidaten):
+    """Vraag en antwoord horen bij dezelfde zaak: valt een van beide in een sector, dan komt het paar er samen in."""
     per_zaak = {}
     for x in kandidaten:
-        if x["zaak"] and (x["soort"] == "Schriftelijke vragen" or x["soort"].startswith("Antwoord")):
+        if x["zaak"] and vraag_of_antwoord(x["soort"]):
             per_zaak.setdefault(x["zaak"], []).append(x)
     for groep in per_zaak.values():
         samen = list(dict.fromkeys(c for x in groep for c in x["sectoren"]))
         for x in groep:
             x["sectoren"] = samen
-    out = [x for x in kandidaten if x["sectoren"]]
-    return out
+    return kandidaten
 
 
 def oude_uitstellen():
@@ -767,32 +781,39 @@ def wetsvoorstellen(alle_zaken, sect):
         "$select": LICHT_SELECT,
         "$expand": "Kamerstukdossier($select=Nummer,Toevoeging),ZaakActor($filter=Relatie eq 'Voortouwcommissie';$select=ActorAfkorting)",
     }, max_pages=100)
-    gekozen = {}
-    for z in ruw:
-        nrs = {str(k.get("Nummer")) for k in z.get("Kamerstukdossier") or []}
-        if nrs & uit:
-            continue
-        voortouw = {a.get("ActorAfkorting") for a in z.get("ZaakActor") or []}
-        sectoren = sect.op_dossier(nrs)
-        sectoren += [insluiten[n] for n in nrs if insluiten.get(n)]
-        sectoren += [altijd[v] for v in voortouw if v in altijd]
-        if not sectoren:
-            titel = f"{z.get('Titel') or ''} {z.get('Citeertitel') or ''}"
-            sectoren = sect.op_trefwoord(niet.sub("", titel) if niet else titel)
-        if sectoren:
-            gekozen[z["Id"]] = list(dict.fromkeys(sectoren))
+    gekozen = {z["Id"]: sec for z in ruw if (sec := kies_wet(z, sect, uit, insluiten, altijd, niet))}
     # uitgesloten Kamerstukken ook weghalen als ze via een vast dossier of zoekterm binnenkwamen
     for nz in list(alle_zaken.values()):
         if kamerstuk.is_wet(nz["soort"]) and {str(d["nummer"]) for d in nz["dossiers"]} & uit:
             del alle_zaken[nz["id"]]
     nieuw = [i for i in gekozen if i not in alle_zaken]
-    for z in zaken_op_id(nieuw):
-        nz = normaliseer_zaak(z, gekozen[z["Id"]][0])
-        nz["sectoren"] = sorted(gekozen[z["Id"]])
-        alle_zaken[nz["id"]] = nz
+    voeg_gekozen_toe(alle_zaken, {i: gekozen[i] for i in nieuw})
     wet_dossiers = {str(d["nummer"]) for nz in alle_zaken.values() if kamerstuk.is_wet(nz["soort"]) for d in nz["dossiers"]}
     log(f"== wetsvoorstellen: {len(gekozen)} vanaf {start} ({len(nieuw)} nieuw), {len(wet_dossiers)} Kamerstukken")
     return wet_dossiers
+
+
+def kies_wet(z, sect, uit, insluiten, altijd, niet):
+    """Sectoren van een wetsvoorstel (OData-Zaak), of [] als de checker het niet volgt (zie wetsvoorstellen)."""
+    nrs = {str(k.get("Nummer")) for k in z.get("Kamerstukdossier") or []}
+    if nrs & uit:
+        return []
+    voortouw = {a.get("ActorAfkorting") for a in z.get("ZaakActor") or []}
+    sectoren = sect.op_dossier(nrs)
+    sectoren += [insluiten[n] for n in nrs if insluiten.get(n)]
+    sectoren += [altijd[v] for v in voortouw if v in altijd]
+    if not sectoren:
+        titel = f"{z.get('Titel') or ''} {z.get('Citeertitel') or ''}"
+        sectoren = sect.op_trefwoord(niet.sub("", titel) if niet else titel)
+    return list(dict.fromkeys(sectoren))
+
+
+def voeg_gekozen_toe(alle_zaken, gekozen):
+    """Haalt de gekozen zaken ({Id: sectoren}) volledig op en zet ze met hun sectoren in alle_zaken."""
+    for z in zaken_op_id(list(gekozen)):
+        nz = normaliseer_zaak(z, gekozen[z["Id"]][0])
+        nz["sectoren"] = sorted(gekozen[z["Id"]])
+        alle_zaken[nz["id"]] = nz
 
 
 def breed_zoeken(alle_zaken, sect, wet_dossiers, start, act_sectoren=None):
@@ -830,10 +851,7 @@ def breed_zoeken(alle_zaken, sect, wet_dossiers, start, act_sectoren=None):
             via_act += bool(sectoren)
         if sectoren:
             gekozen[z["Id"]] = sectoren
-    for z in zaken_op_id(list(gekozen)):
-        nz = normaliseer_zaak(z, gekozen[z["Id"]][0])
-        nz["sectoren"] = sorted(gekozen[z["Id"]])
-        alle_zaken[nz["id"]] = nz
+    voeg_gekozen_toe(alle_zaken, gekozen)
     log(f"== moties en amendementen: {len(ruw)} bekeken, {len(gekozen)} erbij ({via_act} via een gevolgde vergadering)")
 
 
@@ -846,8 +864,7 @@ def relevantiepoort(alle_zaken, stuk_lijst, verzoek_lijst):
         return alle_zaken, stuk_lijst, verzoek_lijst, {}
     leeg = {k for k, v in mapping.items() if isinstance(v, dict) and not v.get("themas")}
     zaken_uit = {i: z for i, z in alle_zaken.items() if f"zaak:{z['nummer']}" not in leeg}
-    weg_zaken = {s["zaak"] for s in stuk_lijst if f"stuk:{s['id']}" in leeg and s.get("zaak")
-                 and (s["soort"] == "Schriftelijke vragen" or s["soort"].startswith("Antwoord"))}
+    weg_zaken = {s["zaak"] for s in stuk_lijst if f"stuk:{s['id']}" in leeg and s.get("zaak") and vraag_of_antwoord(s["soort"])}
     stukken_uit = [s for s in stuk_lijst if f"stuk:{s['id']}" not in leeg and s.get("zaak") not in weg_zaken]
     verzoeken_uit = [v for v in verzoek_lijst if f"verzoek:{v['id']}" not in leeg]
     telling = {"zaken": len(alle_zaken) - len(zaken_uit), "stukken": len(stuk_lijst) - len(stukken_uit), "verzoeken": len(verzoek_lijst) - len(verzoeken_uit)}
@@ -1101,6 +1118,15 @@ def alleen_begrotingen():
     log(f"Klaar: {len(lijst)} begrotingsstukken")
 
 
+def met_sector(alle, item, code, sleutel="id"):
+    """Zet item in alle; stond het er al (via een andere sector, dossier of zoekterm), dan krijgt het bestaande item de sector erbij."""
+    bestaand = alle.get(item[sleutel])
+    if bestaand:
+        bestaand["sectoren"] = sorted(set(bestaand["sectoren"]) | {code})
+    else:
+        alle[item[sleutel]] = item
+
+
 def zaken_van_sector(code, s, sect, start, alle_zaken, alle_act):
     """Zaken per kamerstukdossier en zoekterm, en de activiteiten van één sector."""
     def dossier(d):
@@ -1114,12 +1140,7 @@ def zaken_van_sector(code, s, sect, start, alle_zaken, alle_act):
             # brede dossiers (Raad VTE: ook telecom; begrotingen): moties en amendementen alleen met een trefwoord
             if d.get("breed") and z.get("Soort") in ("Motie", "Amendement") and not (rx_sector and rx_sector.search(schone_tekst(z.get("Onderwerp")))):
                 continue
-            nz = normaliseer_zaak(z, code)
-            bestaand = alle_zaken.get(nz["id"])
-            if bestaand:
-                bestaand["sectoren"] = sorted(set(bestaand["sectoren"]) | {code})
-            else:
-                alle_zaken[nz["id"]] = nz
+            met_sector(alle_zaken, normaliseer_zaak(z, code), code)
         log(f"    {len(rec)} zaken")
 
     def zoekterm(term):
@@ -1128,7 +1149,7 @@ def zaken_van_sector(code, s, sect, start, alle_zaken, alle_act):
         for z in rec:
             nz = normaliseer_zaak(z, code)
             nz["zoekterm"] = term
-            alle_zaken.setdefault(nz["id"], nz)
+            met_sector(alle_zaken, nz, code)
         log(f"    {len(rec)} zaken")
 
     def acts():
@@ -1137,12 +1158,8 @@ def zaken_van_sector(code, s, sect, start, alle_zaken, alle_act):
         if rx:
             rec = [a for a in rec if _act_past(a, rx)]
         for a in rec:
-            bestaand = alle_act.get(a.get("Id"))
-            if bestaand:
-                bestaand["sectoren"] = sorted(set(bestaand["sectoren"]) | {code})
-            else:
-                a["sectoren"] = [code]
-                alle_act[a.get("Id")] = a
+            a["sectoren"] = [code]
+            met_sector(alle_act, a, code, sleutel="Id")
         log(f"  {len(rec)} activiteiten")
 
     log(f"== Sector {s['naam']}")
@@ -1201,14 +1218,9 @@ def main():
     # 8. procedurevergaderingen met besluiten (na de relevantiepoort: alleen punten over gevolgde zaken);
     # de besluiten ook bij de Kamerbrieven en Kamervragen
     def procedure():
-        com_sectoren = {}
-        for code, s in CONFIG["sectoren"].items():
-            if s.get("actief"):
-                for c in s["commissies"]:
-                    com_sectoren.setdefault(c, []).append(code)
         relevant = ({x["zaak"] for x in stuk_lijst} | {x["zaak"] for x in verzoek_lijst}
                     | {z["nummer"] for z in alle_zaken.values()})
-        pv = procedurevergaderingen(com_sectoren, start, relevant)
+        pv = procedurevergaderingen(sect.commissies, start, relevant)
         for a in pv:
             alle_act[a["Id"]] = a
         besluiten_bij_stukken(stuk_lijst, pv)
@@ -1233,7 +1245,7 @@ def main():
     wet_nrs = {str(d["nummer"]) for z in zaken_lijst if kamerstuk.is_wet(z["soort"]) for d in z["dossiers"]}
     aangenomen = {str(d["nummer"]) for z in zaken_lijst if kamerstuk.is_wet(z["soort"]) and z.get("uitslag") == "aangenomen" for d in z["dossiers"]}
     ek_stukken, ek_wet = stap("Eerste Kamer", eerste_kamer, start, wet_nrs, aangenomen, sect, anders=([], {}))
-    if stuk_lijst:
+    if stuk_lijst:  # zonder Kamerbrieven blijft stukken.json van de vorige run staan, met de Eerste Kamer-stukken van toen
         stuk_lijst = sorted(stuk_lijst + ek_stukken, key=lambda x: x["datum"] or "", reverse=True)
         stap("rapporten", rapporten_uit_inhoud, stuk_lijst)
     log(f"== Eerste Kamer: {len(ek_stukken)} stukken, {len(ek_wet)} wetsvoorstellen met Eerste Kamer-stukken")
