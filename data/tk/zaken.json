@@ -2303,6 +2303,7 @@
   "uitslag": "in behandeling",
   "stemtelling": null,
   "sectoren": [
+   "circulair-vervuiling",
    "water-adaptatie"
   ],
   "document": "2026D60590",
@@ -2357,6 +2358,7 @@
   "uitslag": "in behandeling",
   "stemtelling": null,
   "sectoren": [
+   "natuur-stikstof-landbouw",
    "water-adaptatie"
   ],
   "document": "2026D60604",
@@ -24726,6 +24728,7 @@
   "uitslag": "in behandeling",
   "stemtelling": null,
   "sectoren": [
+   "circulair-vervuiling",
    "klimaat-energie"
   ],
   "document": "2026D55762",
@@ -25965,6 +25968,7 @@
    "datum": "2026-11-03"
   },
   "sectoren": [
+   "circulair-vervuiling",
    "water-adaptatie"
   ],
   "document": "2026D53808",
@@ -26040,7 +26044,8 @@
   "uitslag": "in behandeling",
   "stemtelling": null,
   "sectoren": [
-   "natuur-stikstof-landbouw"
+   "natuur-stikstof-landbouw",
+   "ruimte-mobiliteit"
   ],
   "document": null,
   "docId": null,
@@ -36044,6 +36049,7 @@
   "uitslag": "aangehouden",
   "stemtelling": null,
   "sectoren": [
+   "circulair-vervuiling",
    "water-adaptatie"
   ],
   "document": "2026D49957",
@@ -44392,7 +44398,8 @@
   "uitslag": "aangehouden",
   "stemtelling": null,
   "sectoren": [
-   "natuur-stikstof-landbouw"
+   "natuur-stikstof-landbouw",
+   "ruimte-mobiliteit"
   ],
   "document": "2026D47228",
   "docId": "cb077146-e9ee-4f8b-9e04-2a1fd44cdde3",
@@ -58433,7 +58440,8 @@
    "datum": "2026-09-22"
   },
   "sectoren": [
-   "circulair-vervuiling"
+   "circulair-vervuiling",
+   "ruimte-mobiliteit"
   ],
   "document": "2026D42330",
   "docId": "cb450564-dd77-45bb-8c24-af4e5c3448f6",
@@ -58594,7 +58602,8 @@
    "datum": "2026-09-22"
   },
   "sectoren": [
-   "circulair-vervuiling"
+   "circulair-vervuiling",
+   "ruimte-mobiliteit"
   ],
   "document": "2026D42331",
   "docId": "ce1f9329-f67b-4619-92a9-77d0d0c19f58",
@@ -99530,6 +99539,7 @@
    "datum": "2026-06-16"
   },
   "sectoren": [
+   "circulair-vervuiling",
    "water-adaptatie"
   ],
   "document": "2026D29257",
@@ -167008,7 +167018,8 @@
    "datum": "2026-03-03"
   },
   "sectoren": [
-   "klimaat-energie"
+   "klimaat-energie",
+   "natuur-stikstof-landbouw"
   ],
   "document": "2026D06982",
   "docId": "88437105-b648-4f99-bbd8-2526e99b69f2",
@@ -183030,7 +183041,8 @@
    "datum": "2026-09-22"
   },
   "sectoren": [
-   "circulair-vervuiling"
+   "circulair-vervuiling",
+   "ruimte-mobiliteit"
   ],
   "document": null,
   "docId": null,
