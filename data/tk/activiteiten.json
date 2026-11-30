@@ -1742,6 +1742,43 @@
   ]
  },
  {
+  "Id": "cc6e9f2d-3c0e-4b7f-bca2-d3dfea829574",
+  "Nummer": "2026A01514",
+  "Soort": "Procedurevergadering",
+  "Onderwerp": "Procedurevergadering Financiën",
+  "Datum": "2026-12-10T10:00:00+01:00",
+  "Aanvangstijd": "2026-12-10T10:00:00+01:00",
+  "Eindtijd": "2026-12-10T11:00:00+01:00",
+  "Locatie": null,
+  "Status": "Gepland",
+  "Voortouwnaam": "vaste commissie voor Financiën",
+  "Voortouwafkorting": "FIN",
+  "Besloten": false,
+  "Noot": "<em>Deze procedurevergadering vindt direct aansluitend aan de procedurevergadering van de commissie voor de Rijksuitgaven plaats.</em>",
+  "SoortWeergave": "Procedurevergadering",
+  "agendapunten": [
+   {
+    "volgorde": 8,
+    "onderwerp": "Derde vervolgonderzoek monitoren grenseffecten verlaging brandstofaccijns",
+    "zaken": [
+     "2026Z26122"
+    ],
+    "besluiten": [],
+    "voorstel": true,
+    "stukken": []
+   }
+  ],
+  "bewindspersonen": [],
+  "voorzitter": null,
+  "deelnemers": [],
+  "zaal": null,
+  "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A01514",
+  "sectoren": [
+   "financien"
+  ],
+  "besluitenlijst": null
+ },
+ {
   "Id": "b026a78b-756a-427e-b04a-b28ee4101b42",
   "Nummer": "2026A04354",
   "Soort": "Commissiedebat",
@@ -2423,6 +2460,11 @@
     "functie": "Tweede Kamerlid"
    },
    {
+    "naam": "T.K. Russcher",
+    "fractie": "FVD",
+    "functie": "Tweede Kamerlid"
+   },
+   {
     "naam": "I. el Abassi",
     "fractie": "DENK",
     "functie": "Tweede Kamerlid"
@@ -2445,6 +2487,11 @@
    {
     "naam": "F.M. Wiersma",
     "fractie": "BBB",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "M.C.G. Keijzer",
+    "fractie": "Keijzer",
     "functie": "Tweede Kamerlid"
    }
   ],
@@ -3008,6 +3055,11 @@
    {
     "naam": "H.S. Steen",
     "fractie": "CDA",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "T.K. Russcher",
+    "fractie": "FVD",
     "functie": "Tweede Kamerlid"
    },
    {
