@@ -1235,7 +1235,10 @@
     const herhaalt = puntTitel && onderwerp.toLowerCase() === String(puntTitel).trim().toLowerCase();
     const motie = /^(motie|amendement)/i.test(st.soort || "");
     const stem = motie ? stemStatus(zaakUitLink(st.link)) : "";
-    return `<li>${stem ? `<div class="stukstem">${stem}</div>` : ""}${motieA(motie && zaakVanNr(zaakUitLink(st.link)), st.link)}${esc(st.soort || "Document")}${st.kamerstuk ? ` (${esc(st.kamerstuk)})` : ""}</a>${st.datum ? ` d.d. ${fmtDatum(st.datum)}` : ""}${wie}${onderwerp && !herhaalt ? `: ${esc(onderwerp)}` : ""}${alleMoties ? ` ·&nbsp;<a href="#moties?q=${encodeURIComponent(alleMoties)}" aria-label="Alle moties bij Kamerstuk ${esc(alleMoties)}">Alle&nbsp;moties</a>` : ""}</li>`;
+    // een brief of vraag die op de site staat: naar onze eigen rij, niet naar tweedekamer.nl
+    // alleen bij hetzelfde document: een commissiebrief deelt zijn zaak soms met het antwoord van de minister
+    const gevonden = !motie && stukVanZaak(zaakUitLink(st.link)), eigen = gevonden && st.link.includes(gevonden.id) && gevonden;
+    return `<li>${stem ? `<div class="stukstem">${stem}</div>` : ""}${eigen ? `<a href="${esc(stukHref(eigen))}">` : motieA(motie && zaakVanNr(zaakUitLink(st.link)), st.link)}${esc(st.soort || "Document")}${st.kamerstuk ? ` (${esc(st.kamerstuk)})` : ""}</a>${st.datum ? ` d.d. ${fmtDatum(st.datum)}` : ""}${wie}${onderwerp && !herhaalt ? `: ${esc(onderwerp)}` : ""}${alleMoties ? ` ·&nbsp;<a href="#moties?q=${encodeURIComponent(alleMoties)}" aria-label="Alle moties bij Kamerstuk ${esc(alleMoties)}">Alle&nbsp;moties</a>` : ""}</li>`;
   }
   // zaaknummer uit een tweedekamer.nl-link (…?id=2026Z25015&did=…)
   const zaakUitLink = (l) => (/[?&]id=(\d{4}Z\d+)/.exec(l || "") || [])[1] || "";
