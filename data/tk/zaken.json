@@ -1,5 +1,46 @@
 [
  {
+  "id": "8639b60a-8f01-4f41-a47f-6aea685b63cd",
+  "nummer": "2026Z26740",
+  "soort": "Motie",
+  "titel": "Vaststelling van de begrotingsstaten van het Ministerie van Landbouw, Visserij, Voedselzekerheid en Natuur (XIV) en het Diergezondheidsfonds (F) voor het jaar 2027",
+  "onderwerp": "Gewijzigde motie van het lid Van der Plas over bestuursleden en leden van de expertpanels bij de autoriteit dierwaardige veehouderij selecteren op basis van aantoonbare relevante kennis en kunde (t.v.v. 37020-XIV-83)",
+  "citeertitel": null,
+  "gestartOp": "2026-11-30",
+  "vergaderjaar": "2026-2027",
+  "afgedaan": false,
+  "kabinetsappreciatie": "Niet beschikbaar bij gewijzigde moties en/of amendementen",
+  "behandelstatus": null,
+  "dossiers": [],
+  "indieners": [
+   {
+    "naam": "C.A.M. van der Plas",
+    "fractie": "BBB",
+    "relatie": "Indiener"
+   }
+  ],
+  "besluiten": [
+   {
+    "soort": null,
+    "tekst": null,
+    "stemmingssoort": null,
+    "datum": "2026-12-01",
+    "stemmen": []
+   }
+  ],
+  "uitslag": "in behandeling",
+  "stemtelling": null,
+  "sectoren": [
+   "natuur-stikstof-landbouw"
+  ],
+  "document": "2026D61927",
+  "docId": "9e366df6-d6f7-484d-865c-bc09a1fc3b79",
+  "bestand": "DOCX",
+  "volgnummer": null,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z26740&did=2026D61927",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z26740"
+ },
+ {
   "id": "a04447c3-5185-447a-af6f-d9c166f11b76",
   "nummer": "2026Z26588",
   "soort": "Motie",
@@ -357,7 +398,7 @@
   "citeertitel": null,
   "gestartOp": "2026-11-26",
   "vergaderjaar": "2026-2027",
-  "afgedaan": false,
+  "afgedaan": true,
   "kabinetsappreciatie": "Verzocht motie aan te houden",
   "behandelstatus": null,
   "dossiers": [
@@ -375,13 +416,6 @@
    }
   ],
   "besluiten": [
-   {
-    "soort": null,
-    "tekst": null,
-    "stemmingssoort": null,
-    "datum": "2026-12-01",
-    "stemmen": []
-   },
    {
     "soort": "Stemmen - aangehouden",
     "tekst": "Aangehouden.",
@@ -1687,7 +1721,7 @@
   ],
   "document": "2026D60612",
   "docId": "a7cd5be6-0047-40a1-9e84-3b4f9d114576",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "volgnummer": 23,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z26141&did=2026D60612",
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z26141"
@@ -1825,7 +1859,7 @@
   ],
   "document": "2026D60611",
   "docId": "835875ad-db24-48b7-8e7f-016b18e839fb",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "volgnummer": 22,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z26140&did=2026D60611",
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z26140"
@@ -1933,7 +1967,7 @@
   ],
   "document": "2026D60608",
   "docId": "1b4666a5-2e36-492b-aea2-a3a165d4d3ce",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "volgnummer": 19,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z26137&did=2026D60608",
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z26137"
@@ -1987,7 +2021,7 @@
   ],
   "document": "2026D60610",
   "docId": "5520e4f8-358a-4187-b62b-cb1d66ee9519",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "volgnummer": 21,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z26139&did=2026D60610",
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z26139"
@@ -2442,7 +2476,7 @@
   ],
   "document": "2026D60613",
   "docId": "bc27adfb-fb14-4338-a26c-ff1efb2c34dc",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "volgnummer": 24,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z26142&did=2026D60613",
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z26142"
@@ -2683,7 +2717,7 @@
   ],
   "document": "2026D60609",
   "docId": "a975b00a-18a8-48fb-a5e8-8d7c94b50f57",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "volgnummer": 20,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z26138&did=2026D60609",
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z26138"

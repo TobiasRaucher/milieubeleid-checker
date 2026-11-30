@@ -1,5 +1,33 @@
 [
  {
+  "id": "2026D61934",
+  "docId": "57440b73-01ac-4bd8-ac5b-a305c3653a93",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-11-30",
+  "titel": null,
+  "onderwerp": "Reactie op de HCSS-analyse ‘Klimaat als strategische factor’",
+  "zaak": "2026Z26743",
+  "ministerie": "Defensie",
+  "ondertekenaar": "D. Yeşilgöz-Zegerius",
+  "functie": "minister van Defensie",
+  "kamerstuk": null,
+  "dossiers": [],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z26743&did=2026D61934",
+  "bijlagen": [
+   {
+    "id": "2026D61935",
+    "titel": "Beslisnota bij Kamerbrief met reactie op de HCSS-analyse ‘Klimaat als strategische factor’",
+    "bestand": "PDF",
+    "docId": "32e76d93-4c0f-4159-afa6-5cb7a7dea57e",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D61935"
+   }
+  ]
+ },
+ {
   "id": "2026D61806",
   "docId": "0b739ed8-e024-4c85-9711-0ba41db9aee7",
   "bestand": "DOCX",
@@ -3222,6 +3250,50 @@
   ]
  },
  {
+  "id": "2026D56538",
+  "docId": "4674e034-b5d1-4abb-8433-9dbab24ea216",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-11-09",
+  "titel": "Raad voor Vervoer, Telecommunicatie en Energie",
+  "onderwerp": "Geannoteerde agenda Transportraad d.d. 30 november te Brussel",
+  "zaak": "2026Z24486",
+  "ministerie": "Infrastructuur en Waterstaat",
+  "ondertekenaar": "V.P.G. Karremans",
+  "functie": "minister van Infrastructuur en Waterstaat",
+  "kamerstuk": "21501-33-1270",
+  "dossiers": [
+   {
+    "nummer": 21501,
+    "toevoeging": "33",
+    "titel": "Raad voor Vervoer, Telecommunicatie en Energie"
+   }
+  ],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z24486&did=2026D56538",
+  "bijlagen": [
+   {
+    "id": "2026D56539",
+    "titel": "Beslisnota bij Kamerbrief over geannoteerde agenda Transportraad d.d. 30 november te Brussel",
+    "bestand": "PDF",
+    "docId": "6419c173-c164-4419-bf5b-1cbbd6aaab89",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D56539"
+   }
+  ],
+  "besluiten": [
+   {
+    "datum": "2026-11-18",
+    "activiteit": "2026A01349",
+    "commissie": "I&W",
+    "teksten": [
+     "Reeds geagendeerd voor het schriftelijk overleg van woensdag 18 november 2026 over de Transportraad op 30 november 2026."
+    ]
+   }
+  ]
+ },
+ {
   "id": "2026D56620",
   "docId": "a6ae942f-1b85-4988-a0fb-a91577789a1f",
   "bestand": "DOCX",
@@ -5950,7 +6022,7 @@
  {
   "id": "2026D53015",
   "docId": "98458b18-72cd-443c-9042-2bc0907b42bc",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "soort": "Antwoord schriftelijke vragen",
   "datum": "2026-10-26",
   "titel": null,
@@ -13155,7 +13227,7 @@
  {
   "id": "2026D45528",
   "docId": "71a78fbd-6765-4a3e-8cbf-b1cfba46d59a",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "soort": "Brief regering",
   "datum": "2026-09-23",
   "titel": "Evaluatie Schipholbeleid",
