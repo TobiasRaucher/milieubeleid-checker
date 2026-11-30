@@ -2908,14 +2908,20 @@
   "bestand": "DOCX",
   "soort": "Brief regering",
   "datum": "2026-11-09",
-  "titel": null,
+  "titel": "Voorzienings- en leveringszekerheid energie",
   "onderwerp": "Beleidsagenda Energieopslag 2026",
   "zaak": "2026Z24376",
   "ministerie": "Klimaat en Groene Groei",
   "ondertekenaar": "S. van Veldhoven-van der Meer",
   "functie": "minister van Klimaat en Groene Groei",
-  "kamerstuk": null,
-  "dossiers": [],
+  "kamerstuk": "29023-756",
+  "dossiers": [
+   {
+    "nummer": 29023,
+    "toevoeging": null,
+    "titel": "Voorzienings- en leveringszekerheid energie"
+   }
+  ],
   "sectoren": [
    "klimaat-energie"
   ],

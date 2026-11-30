@@ -1664,7 +1664,13 @@
   ],
   "bewindspersonen": [],
   "voorzitter": null,
-  "deelnemers": [],
+  "deelnemers": [
+   {
+    "naam": "H. Vermeer",
+    "fractie": "BBB",
+    "functie": "Tweede Kamerlid"
+   }
+  ],
   "zaal": "Wttewaall van Stoetwegenzaal",
   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A08839",
   "sectoren": [
@@ -2801,7 +2807,7 @@
   "SoortWeergave": "Procedurevergadering",
   "agendapunten": [
    {
-    "volgorde": 19,
+    "volgorde": 20,
     "onderwerp": "Appreciatie moties ingediend tijdens het commissiedebat Milieuraad op 7 oktober 2026 over luchtvaart",
     "zaken": [
      "2026Z25188"
@@ -2811,7 +2817,7 @@
     "stukken": []
    },
    {
-    "volgorde": 22,
+    "volgorde": 23,
     "onderwerp": "Verzamelbrief Water",
     "zaken": [
      "2026Z25725"
@@ -2821,7 +2827,7 @@
     "stukken": []
    },
    {
-    "volgorde": 23,
+    "volgorde": 24,
     "onderwerp": "Onderzoek gedeeltelijk PFAS-lozingsverbod en vervolg",
     "zaken": [
      "2026Z25719"
@@ -2831,7 +2837,7 @@
     "stukken": []
    },
    {
-    "volgorde": 24,
+    "volgorde": 25,
     "onderwerp": "Schriftelijke beantwoording van vragen gesteld tijdens de eerste termijn van het wetgevingsoverleg, gehouden op 23 november 2026 over water",
     "zaken": [
      "2026Z26071"
@@ -2841,7 +2847,7 @@
     "stukken": []
    },
    {
-    "volgorde": 25,
+    "volgorde": 26,
     "onderwerp": "Geannoteerde Agenda Milieuraad 11 december 2026",
     "zaken": [
      "2026Z26018"
