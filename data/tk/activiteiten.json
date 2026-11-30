@@ -592,7 +592,7 @@
     "onderwerp": "Beleidsagenda Energieopslag 2026",
     "stukken": [
      {
-      "kamerstuk": null,
+      "kamerstuk": "29023-756",
       "soort": "Brief regering",
       "datum": "2026-11-09",
       "onderwerp": "Beleidsagenda Energieopslag 2026",
@@ -615,6 +615,31 @@
   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A05151",
   "sectoren": [
    "klimaat-energie"
+  ]
+ },
+ {
+  "Id": "f2427a1a-58e2-435a-97f7-4d107651e223",
+  "Nummer": "2026A07731",
+  "Soort": "Rondetafelgesprek",
+  "Onderwerp": "EU-pakket Klimaatweerbaarheid",
+  "Datum": "2027-01-21T14:00:00+01:00",
+  "Aanvangstijd": "2027-01-21T14:00:00+01:00",
+  "Eindtijd": "2027-01-21T16:15:00+01:00",
+  "Locatie": null,
+  "Status": "Gepland",
+  "Voortouwnaam": "vaste commissie voor Infrastructuur en Waterstaat",
+  "Voortouwafkorting": "I&W",
+  "Besloten": false,
+  "Noot": "Rondetafelgesprek over het <a href=\"https://climate.ec.europa.eu/areas-action/adaptation-and-resilience-climate-change/eu-framework-climate-resilience_en?prefLang=nl\">EU Framework for Climate Resilience</a><br /><br />Programma volgt.",
+  "SoortWeergave": "Rondetafelgesprek",
+  "agendapunten": [],
+  "bewindspersonen": [],
+  "voorzitter": null,
+  "deelnemers": [],
+  "zaal": "Troelstrazaal",
+  "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A07731",
+  "sectoren": [
+   "water-adaptatie"
   ]
  },
  {
@@ -2837,7 +2862,7 @@
     "stukken": []
    },
    {
-    "volgorde": 25,
+    "volgorde": 26,
     "onderwerp": "Schriftelijke beantwoording van vragen gesteld tijdens de eerste termijn van het wetgevingsoverleg, gehouden op 23 november 2026 over water",
     "zaken": [
      "2026Z26071"
@@ -2847,7 +2872,7 @@
     "stukken": []
    },
    {
-    "volgorde": 26,
+    "volgorde": 27,
     "onderwerp": "Geannoteerde Agenda Milieuraad 11 december 2026",
     "zaken": [
      "2026Z26018"
@@ -3654,7 +3679,7 @@
     "onderwerp": "Verslag houdende een lijst van vragen en antwoorden over vaststelling van de begrotingsstaten van het Ministerie van Landbouw, Visserij, Voedselzekerheid en Natuur (XIV) en het Diergezondheidsfonds (F) voor het jaar 2027 (Kamerstuk 37020-XIV)",
     "stukken": [
      {
-      "kamerstuk": null,
+      "kamerstuk": "37020-XIV-89",
       "soort": "Verslag houdende een lijst van vragen en antwoorden",
       "datum": "2026-11-09",
       "onderwerp": "Verslag houdende een lijst van vragen en antwoorden over vaststelling van de begrotingsstaten van het Ministerie van Landbouw, Visserij, Voedselzekerheid en Natuur (XIV) en het Diergezondheidsfonds (F) voor het jaar 2027 (Kamerstuk 37020-XIV)",
@@ -4944,7 +4969,7 @@
     "onderwerp": "Verslag houdende een lijst van vragen en antwoorden over vaststelling van de begrotingsstaten van het Ministerie van Landbouw, Visserij, Voedselzekerheid en Natuur (XIV) en het Diergezondheidsfonds (F) voor het jaar 2027 (Kamerstuk 37020-XIV)",
     "stukken": [
      {
-      "kamerstuk": null,
+      "kamerstuk": "37020-XIV-89",
       "soort": "Verslag houdende een lijst van vragen en antwoorden",
       "datum": "2026-11-09",
       "onderwerp": "Verslag houdende een lijst van vragen en antwoorden over vaststelling van de begrotingsstaten van het Ministerie van Landbouw, Visserij, Voedselzekerheid en Natuur (XIV) en het Diergezondheidsfonds (F) voor het jaar 2027 (Kamerstuk 37020-XIV)",
@@ -5265,7 +5290,7 @@
     "onderwerp": "Beleidsagenda Energieopslag 2026",
     "stukken": [
      {
-      "kamerstuk": null,
+      "kamerstuk": "29023-756",
       "soort": "Brief regering",
       "datum": "2026-11-09",
       "onderwerp": "Beleidsagenda Energieopslag 2026",
@@ -5720,13 +5745,13 @@
     "onderwerp": "Vaststelling van de begrotingsstaat van het Deltafonds voor het jaar 2027",
     "stukken": [
      {
-      "kamerstuk": null,
-      "soort": "Lijst van vragen",
-      "datum": "2026-10-12",
-      "onderwerp": "Verslag houdende een lijst van vragen over vaststelling van de begrotingsstaat van het Deltafonds voor het jaar 2027 (37020-J)",
+      "kamerstuk": "37020-J-25",
+      "soort": "Verslag houdende een lijst van vragen en antwoorden",
+      "datum": "2026-11-09",
+      "onderwerp": "Verslag houdende een lijst van vragen en antwoorden ",
       "ondertekenaar": "R.A. Huizenga",
       "functie": "voorzitter van de vaste commissie voor Infrastructuur en Waterstaat",
-      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z17081&did=2026D50576"
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z17081&did=2026D56426"
      }
     ]
    },
@@ -5735,10 +5760,10 @@
     "onderwerp": "37020-J Verslag houdende een lijst van vragen en antwoorden over vaststelling van de begrotingsstaat van het Deltafonds voor het jaar 2027 ",
     "stukken": [
      {
-      "kamerstuk": null,
+      "kamerstuk": "37020-J-25",
       "soort": "Verslag houdende een lijst van vragen en antwoorden",
       "datum": "2026-11-09",
-      "onderwerp": "37020-J Verslag houdende een lijst van vragen en antwoorden over vaststelling van de begrotingsstaat van het Deltafonds voor het jaar 2027 ",
+      "onderwerp": "Verslag houdende een lijst van vragen en antwoorden ",
       "ondertekenaar": "R.A. Huizenga",
       "functie": "voorzitter van de vaste commissie voor Infrastructuur en Waterstaat",
       "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z24447&did=2026D56426"
@@ -5825,7 +5850,7 @@
     "onderwerp": "Beantwoording vragen commissie over de kabinetsreactie op Deltaprogramma 2027 (Kamerstuk 37020-J-4)",
     "stukken": [
      {
-      "kamerstuk": null,
+      "kamerstuk": "37020-J-26",
       "soort": "Lijst van vragen en antwoorden",
       "datum": "2026-11-09",
       "onderwerp": "Lijst van vragen en antwoorden over de kabinetsreactie op Deltaprogramma 2027 (Kamerstuk 37020-J-4)",
@@ -6293,13 +6318,13 @@
     "onderwerp": "Vaststelling van de begrotingsstaat van het Deltafonds voor het jaar 2027",
     "stukken": [
      {
-      "kamerstuk": null,
-      "soort": "Lijst van vragen",
-      "datum": "2026-10-12",
-      "onderwerp": "Verslag houdende een lijst van vragen over vaststelling van de begrotingsstaat van het Deltafonds voor het jaar 2027 (37020-J)",
+      "kamerstuk": "37020-J-25",
+      "soort": "Verslag houdende een lijst van vragen en antwoorden",
+      "datum": "2026-11-09",
+      "onderwerp": "Verslag houdende een lijst van vragen en antwoorden ",
       "ondertekenaar": "R.A. Huizenga",
       "functie": "voorzitter van de vaste commissie voor Infrastructuur en Waterstaat",
-      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z17081&did=2026D50576"
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z17081&did=2026D56426"
      }
     ]
    },
@@ -6308,10 +6333,10 @@
     "onderwerp": "37020-J Verslag houdende een lijst van vragen en antwoorden over vaststelling van de begrotingsstaat van het Deltafonds voor het jaar 2027 ",
     "stukken": [
      {
-      "kamerstuk": null,
+      "kamerstuk": "37020-J-25",
       "soort": "Verslag houdende een lijst van vragen en antwoorden",
       "datum": "2026-11-09",
-      "onderwerp": "37020-J Verslag houdende een lijst van vragen en antwoorden over vaststelling van de begrotingsstaat van het Deltafonds voor het jaar 2027 ",
+      "onderwerp": "Verslag houdende een lijst van vragen en antwoorden ",
       "ondertekenaar": "R.A. Huizenga",
       "functie": "voorzitter van de vaste commissie voor Infrastructuur en Waterstaat",
       "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z24447&did=2026D56426"
@@ -6398,7 +6423,7 @@
     "onderwerp": "Beantwoording vragen commissie over de kabinetsreactie op Deltaprogramma 2027 (Kamerstuk 37020-J-4)",
     "stukken": [
      {
-      "kamerstuk": null,
+      "kamerstuk": "37020-J-26",
       "soort": "Lijst van vragen en antwoorden",
       "datum": "2026-11-09",
       "onderwerp": "Lijst van vragen en antwoorden over de kabinetsreactie op Deltaprogramma 2027 (Kamerstuk 37020-J-4)",
@@ -8211,7 +8236,7 @@
     "onderwerp": "Onafhankelijke evaluatie Nationaal Burgerberaad Klimaat",
     "stukken": [
      {
-      "kamerstuk": null,
+      "kamerstuk": "32813-1598",
       "soort": "Brief regering",
       "datum": "2026-11-09",
       "onderwerp": "Onafhankelijke evaluatie Nationaal Burgerberaad Klimaat",
@@ -14328,13 +14353,13 @@
     "onderwerp": "Vaststelling van de begrotingsstaat van het Deltafonds voor het jaar 2027",
     "stukken": [
      {
-      "kamerstuk": null,
-      "soort": "Lijst van vragen",
-      "datum": "2026-10-12",
-      "onderwerp": "Verslag houdende een lijst van vragen over vaststelling van de begrotingsstaat van het Deltafonds voor het jaar 2027 (37020-J)",
+      "kamerstuk": "37020-J-25",
+      "soort": "Verslag houdende een lijst van vragen en antwoorden",
+      "datum": "2026-11-09",
+      "onderwerp": "Verslag houdende een lijst van vragen en antwoorden ",
       "ondertekenaar": "R.A. Huizenga",
       "functie": "voorzitter van de vaste commissie voor Infrastructuur en Waterstaat",
-      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z17081&did=2026D50576"
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z17081&did=2026D56426"
      }
     ]
    },
@@ -15935,13 +15960,13 @@
     "onderwerp": "Vaststelling van de begrotingsstaat van het Deltafonds voor het jaar 2027",
     "stukken": [
      {
-      "kamerstuk": null,
-      "soort": "Lijst van vragen",
-      "datum": "2026-10-12",
-      "onderwerp": "Verslag houdende een lijst van vragen over vaststelling van de begrotingsstaat van het Deltafonds voor het jaar 2027 (37020-J)",
+      "kamerstuk": "37020-J-25",
+      "soort": "Verslag houdende een lijst van vragen en antwoorden",
+      "datum": "2026-11-09",
+      "onderwerp": "Verslag houdende een lijst van vragen en antwoorden ",
       "ondertekenaar": "R.A. Huizenga",
       "functie": "voorzitter van de vaste commissie voor Infrastructuur en Waterstaat",
-      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z17081&did=2026D50576"
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z17081&did=2026D56426"
      }
     ]
    }
@@ -73825,6 +73850,11 @@
     "naam": "A. Kops",
     "fractie": "PVV",
     "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "M.E.E. de Beer",
+    "fractie": "VVD",
+    "functie": "Tweede Kamerlid"
    }
   ],
   "zaal": "Plenaire zaal",
@@ -74165,31 +74195,6 @@
   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A07956",
   "sectoren": [
    "klimaat-energie"
-  ]
- },
- {
-  "Id": "f2427a1a-58e2-435a-97f7-4d107651e223",
-  "Nummer": "2026A07731",
-  "Soort": "Rondetafelgesprek",
-  "Onderwerp": "EU-voorstel Klimaatadaptatie",
-  "Datum": null,
-  "Aanvangstijd": null,
-  "Eindtijd": null,
-  "Locatie": null,
-  "Status": "Gepland",
-  "Voortouwnaam": "vaste commissie voor Infrastructuur en Waterstaat",
-  "Voortouwafkorting": "I&W",
-  "Besloten": false,
-  "Noot": null,
-  "SoortWeergave": "Rondetafelgesprek",
-  "agendapunten": [],
-  "bewindspersonen": [],
-  "voorzitter": null,
-  "deelnemers": [],
-  "zaal": null,
-  "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A07731",
-  "sectoren": [
-   "water-adaptatie"
   ]
  },
  {

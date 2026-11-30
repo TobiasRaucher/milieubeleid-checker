@@ -2967,14 +2967,20 @@
   "bestand": "DOCX",
   "soort": "Brief regering",
   "datum": "2026-11-09",
-  "titel": null,
+  "titel": "Kabinetsaanpak Klimaatbeleid",
   "onderwerp": "Onafhankelijke evaluatie Nationaal Burgerberaad Klimaat",
   "zaak": "2026Z24411",
   "ministerie": "Binnenlandse Zaken en Koninkrijksrelaties",
   "ondertekenaar": "P.E. Heerma",
   "functie": "minister van Binnenlandse Zaken en Koninkrijksrelaties",
-  "kamerstuk": null,
-  "dossiers": [],
+  "kamerstuk": "32813-1598",
+  "dossiers": [
+   {
+    "nummer": 32813,
+    "toevoeging": null,
+    "titel": "Kabinetsaanpak Klimaatbeleid"
+   }
+  ],
   "sectoren": [
    "klimaat-energie"
   ],
@@ -9456,7 +9462,7 @@
    {
     "id": "2026D53013",
     "docId": "586f53bd-3e0c-41db-ba92-c3863d078532",
-    "bestand": "DOCX",
+    "bestand": "PDF",
     "datum": "2026-10-26",
     "link": "https://www.tweedekamer.nl/kamerstukken/kamervragen/detail?id=2026Z21185&did=2026D53013"
    }
