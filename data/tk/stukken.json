@@ -1,5 +1,34 @@
 [
  {
+  "id": "2026D62144",
+  "docId": "ed6687b7-2659-43a5-ae9d-83ae8599ae46",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-11-30",
+  "titel": null,
+  "onderwerp": "Voortgang periodieke rapportage Circulaire Economie en toezegging budgetten en instrumenten",
+  "zaak": "2026Z26834",
+  "ministerie": "Klimaat en Groene Groei",
+  "ondertekenaar": "S. van Veldhoven-van der Meer",
+  "functie": "minister van Klimaat en Groene Groei",
+  "kamerstuk": null,
+  "dossiers": [],
+  "sectoren": [
+   "circulair-vervuiling",
+   "klimaat-energie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z26834&did=2026D62144",
+  "bijlagen": [
+   {
+    "id": "2026D62145",
+    "titel": "Beslisnota bij Kamerbrief over voortgang periodieke rapportage Circulaire Economie en toezegging budgetten en instrumenten",
+    "bestand": "PDF",
+    "docId": "8c5bd710-2428-481d-a341-5eca4fbaf3c9",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D62145"
+   }
+  ]
+ },
+ {
   "id": "2026D61934",
   "docId": "57440b73-01ac-4bd8-ac5b-a305c3653a93",
   "bestand": "DOCX",
@@ -2796,6 +2825,50 @@
   ]
  },
  {
+  "id": "2026D56710",
+  "docId": "efb85b49-362e-41c4-bb73-212b1ad24398",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-11-10",
+  "titel": "Nationale Omgevingsvisie",
+  "onderwerp": "Rijksinzet haven- en industriecluster Moerdijk",
+  "zaak": "2026Z24570",
+  "ministerie": "Economische Zaken en Klimaat",
+  "ondertekenaar": "J. de Bat",
+  "functie": "staatssecretaris van Economische Zaken en Klimaat",
+  "kamerstuk": "34682-259",
+  "dossiers": [
+   {
+    "nummer": 34682,
+    "toevoeging": null,
+    "titel": "Nationale Omgevingsvisie"
+   }
+  ],
+  "sectoren": [
+   "ruimte-mobiliteit"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z24570&did=2026D56710",
+  "bijlagen": [
+   {
+    "id": "2026D56711",
+    "titel": "Beslisnota bij Kamerbrief over rijksinzet haven- en industriecluster Moerdijk",
+    "bestand": "PDF",
+    "docId": "dede38e1-12a5-4e64-962d-3fbce9eb0724",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D56711"
+   }
+  ],
+  "besluiten": [
+   {
+    "datum": "2026-11-24",
+    "activiteit": "2026A04785",
+    "commissie": "K&GG",
+    "teksten": [
+     "Agenderen voor het commissiedebat Verduurzaming industrie op 17 december 2026."
+    ]
+   }
+  ]
+ },
+ {
   "id": "2026D56769",
   "docId": "27f06a30-5b1c-4779-822e-7e2bcff1b84e",
   "bestand": "DOCX",
@@ -2905,16 +2978,23 @@
   "bestand": "DOCX",
   "soort": "Brief regering",
   "datum": "2026-11-10",
-  "titel": null,
+  "titel": "Nota Ruimte",
   "onderwerp": "Nationale ruimtelijk-economische strategie voor de energie-intensieve haven- en industrieclusters",
   "zaak": "2026Z24573",
   "ministerie": "Klimaat en Groene Groei",
   "ondertekenaar": "S. van Veldhoven-van der Meer",
   "functie": "minister van Klimaat en Groene Groei",
-  "kamerstuk": null,
-  "dossiers": [],
+  "kamerstuk": "29435-325",
+  "dossiers": [
+   {
+    "nummer": 29435,
+    "toevoeging": null,
+    "titel": "Nota Ruimte"
+   }
+  ],
   "sectoren": [
-   "klimaat-energie"
+   "klimaat-energie",
+   "ruimte-mobiliteit"
   ],
   "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z24573&did=2026D56716",
   "bijlagen": [
