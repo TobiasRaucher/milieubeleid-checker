@@ -932,7 +932,7 @@
     "onderwerp": "Dierenwelzijn in de vleesketen moet beter",
     "stukken": [
      {
-      "kamerstuk": null,
+      "kamerstuk": "28286-1490",
       "soort": "Brief regering",
       "datum": "2026-11-10",
       "onderwerp": "Dierenwelzijn in de vleesketen moet beter",
@@ -1101,7 +1101,7 @@
     "onderwerp": "Voortgangsrapportage sectorakkoord gaswinning in de energietransitie",
     "stukken": [
      {
-      "kamerstuk": null,
+      "kamerstuk": "33529-1398",
       "soort": "Brief regering",
       "datum": "2026-11-10",
       "onderwerp": "Voortgangsrapportage sectorakkoord gaswinning in de energietransitie",
@@ -1479,10 +1479,10 @@
   "SoortWeergave": "Procedurevergadering",
   "agendapunten": [
    {
-    "volgorde": 5,
-    "onderwerp": "Appreciaties van moties ingediend tijdens het wetgevingsoverleg Water van 24 november 2026",
+    "volgorde": 4,
+    "onderwerp": "Kwartaalrapportage lopende EU-dossiers milieu en transport – derde kwartaal 2026",
     "zaken": [
-     "2026Z26792"
+     "2026Z26799"
     ],
     "besluiten": [],
     "voorstel": true,
@@ -1490,9 +1490,9 @@
    },
    {
     "volgorde": 7,
-    "onderwerp": "Kwartaalrapportage lopende EU-dossiers milieu en transport – derde kwartaal 2026",
+    "onderwerp": "Appreciaties van moties ingediend tijdens het wetgevingsoverleg Water van 24 november 2026",
     "zaken": [
-     "2026Z26799"
+     "2026Z26792"
     ],
     "besluiten": [],
     "voorstel": true,
@@ -75042,7 +75042,7 @@
     "onderwerp": "Dierenwelzijn in de vleesketen moet beter",
     "stukken": [
      {
-      "kamerstuk": null,
+      "kamerstuk": "28286-1490",
       "soort": "Brief regering",
       "datum": "2026-11-10",
       "onderwerp": "Dierenwelzijn in de vleesketen moet beter",

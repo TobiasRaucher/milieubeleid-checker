@@ -92,6 +92,34 @@
   ]
  },
  {
+  "id": "2026D62181",
+  "docId": "4f39d913-19e4-4074-9e2f-bed187d2c800",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-11-30",
+  "titel": null,
+  "onderwerp": "Reactie op de gewijzigde motie van het lid Beckerman over voorkomen dat de Waddenzee op de lijst van bedreigd werelderfgoed komt (t.v.v. 37020-XIV-76)",
+  "zaak": "2026Z26845",
+  "ministerie": "Landbouw, Visserij, Voedselzekerheid en Natuur",
+  "ondertekenaar": "J. van Essen",
+  "functie": "minister van Landbouw, Visserij, Voedselzekerheid en Natuur",
+  "kamerstuk": null,
+  "dossiers": [],
+  "sectoren": [
+   "water-adaptatie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z26845&did=2026D62181",
+  "bijlagen": [
+   {
+    "id": "2026D62182",
+    "titel": "Beslisnota bij Kamerbrief met reactie op gewijzigde motie van het lid Beckerman over voorkomen dat de Waddenzee op de lijst van bedreigd werelderfgoed komt (t.v.v. 37020-XIV-76)",
+    "bestand": "PDF",
+    "docId": "831af970-ae6c-4683-9d9c-0e7a40a97084",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D62182"
+   }
+  ]
+ },
+ {
   "id": "2026D62051",
   "docId": "b6b9bada-3352-4d89-84ec-f4a918990e0e",
   "bestand": "DOCX",
@@ -2874,14 +2902,20 @@
   "bestand": "DOCX",
   "soort": "Brief regering",
   "datum": "2026-11-10",
-  "titel": null,
+  "titel": "Gaswinning",
   "onderwerp": "Voortgangsrapportage sectorakkoord gaswinning in de energietransitie",
   "zaak": "2026Z24595",
   "ministerie": "Klimaat en Groene Groei",
   "ondertekenaar": "S. van Veldhoven-van der Meer",
   "functie": "minister van Klimaat en Groene Groei",
-  "kamerstuk": null,
-  "dossiers": [],
+  "kamerstuk": "33529-1398",
+  "dossiers": [
+   {
+    "nummer": 33529,
+    "toevoeging": null,
+    "titel": "Gaswinning"
+   }
+  ],
   "sectoren": [
    "klimaat-energie"
   ],
