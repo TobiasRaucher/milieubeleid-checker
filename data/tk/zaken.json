@@ -1,5 +1,49 @@
 [
  {
+  "id": "48b78155-91b4-418b-b8a8-3b09d15e6459",
+  "nummer": "2026Z26744",
+  "soort": "Amendement",
+  "titel": "Vaststelling van de begrotingsstaten van Klimaat en Groene Groei (XXIII) voor het jaar 2027",
+  "onderwerp": "Amendement van de leden Flach en Van den Berg ter vervanging van nr. 8 over extra middelen voor Nederlandse deelname aan projecten met betrekking tot modulaire kernreactoren",
+  "citeertitel": null,
+  "gestartOp": "2026-11-30",
+  "vergaderjaar": "2026-2027",
+  "afgedaan": false,
+  "kabinetsappreciatie": "Niet beschikbaar bij gewijzigde moties en/of amendementen",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 37020,
+    "toevoeging": "XXIII",
+    "titel": "Vaststelling van de begrotingsstaten van Klimaat en Groene Groei (XXIII) voor het jaar 2027"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "A.J. Flach",
+    "fractie": "SGP",
+    "relatie": "Indiener"
+   },
+   {
+    "naam": "D.J. van den Berg",
+    "fractie": "JA21",
+    "relatie": "Medeindiener"
+   }
+  ],
+  "besluiten": [],
+  "uitslag": "in behandeling",
+  "stemtelling": null,
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "document": "2026D61936",
+  "docId": "34cd57d0-39db-495c-8670-95a1f0769350",
+  "bestand": "DOCX",
+  "volgnummer": 55,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z26744&did=2026D61936",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z26744"
+ },
+ {
   "id": "8639b60a-8f01-4f41-a47f-6aea685b63cd",
   "nummer": "2026Z26740",
   "soort": "Motie",
@@ -25822,7 +25866,7 @@
   "citeertitel": null,
   "gestartOp": "2026-11-03",
   "vergaderjaar": "2026-2027",
-  "afgedaan": false,
+  "afgedaan": true,
   "kabinetsappreciatie": "Nog te ontvangen",
   "behandelstatus": null,
   "dossiers": [
@@ -25845,7 +25889,7 @@
    }
   ],
   "besluiten": [],
-  "uitslag": "in behandeling",
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "klimaat-energie"
@@ -36752,7 +36796,7 @@
   "gestartOp": "2026-10-08",
   "vergaderjaar": "2026-2027",
   "afgedaan": false,
-  "kabinetsappreciatie": "Verzocht motie aan te houden",
+  "kabinetsappreciatie": "Ontraden",
   "behandelstatus": null,
   "dossiers": [
    {
