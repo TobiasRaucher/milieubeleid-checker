@@ -2206,26 +2206,6 @@
    },
    {
     "volgorde": 9,
-    "onderwerp": "Reactie op verzoek commissie inzake Commentaar Greenpeace Nederland t.b.v. technische briefing Rechtelijke uitspraak in de  Bonaire-klimaatzaak d.d. 13 mei 2026",
-    "zaken": [
-     "2026Z16482"
-    ],
-    "besluiten": [],
-    "voorstel": true,
-    "stukken": []
-   },
-   {
-    "volgorde": 10,
-    "onderwerp": "Energietransitie Bonaire",
-    "zaken": [
-     "2026Z15313"
-    ],
-    "besluiten": [],
-    "voorstel": true,
-    "stukken": []
-   },
-   {
-    "volgorde": 12,
     "onderwerp": "Uitvoering ETS2 opt-in glastuinbouw",
     "zaken": [
      "2026Z26693"
@@ -2235,7 +2215,19 @@
     "stukken": []
    },
    {
-    "volgorde": 16,
+    "volgorde": 10,
+    "onderwerp": "Stukken vervallen dertigledendebat over de gerechtelijke uitspraak inzake de klimaatzaak Bonaire",
+    "zaken": [
+     "2026Z16482",
+     "2026Z15313",
+     "2026Z07681"
+    ],
+    "besluiten": [],
+    "voorstel": true,
+    "stukken": []
+   },
+   {
+    "volgorde": 14,
     "onderwerp": "Reactie op de brief van het presidium over een adviesaanvraag aan de Wetenschappelijke Klimaatraad over de opschaling van groene ketens",
     "zaken": [
      "2026Z25831"
@@ -2245,7 +2237,7 @@
     "stukken": []
    },
    {
-    "volgorde": 21,
+    "volgorde": 19,
     "onderwerp": "Wijziging van de begrotingsstaten van het Ministerie van Klimaat en Groene Groei (XXIII) voor het jaar 2026 (wijziging samenhangende met de Najaarsnota)",
     "zaken": [
      "2026Z24386"
@@ -3002,6 +2994,11 @@
    {
     "naam": "F.M. Wiersma",
     "fractie": "BBB",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "M.C.G. Keijzer",
+    "fractie": "Keijzer",
     "functie": "Tweede Kamerlid"
    }
   ],

@@ -1,9 +1,9 @@
 {
- "bijgewerkt": "2026-11-30T12:12:52+00:00",
- "status": "gedeeltelijk",
+ "bijgewerkt": "2026-11-30T13:09:49+00:00",
+ "status": "ok",
  "aantalZaken": 1553,
  "aantalActiviteiten": 611,
- "aantalStukken": 1549,
+ "aantalStukken": 1764,
  "aantalVerzoeken": 128,
  "aantalToezeggingen": 359,
  "uitgesloten": {
@@ -15,8 +15,6 @@
   "ob": 1353,
   "pdf": 80
  },
- "fouten": [
-  "Eerste Kamer: Mislukt na 4 pogingen: https://repository.overheid.nl/sru?operation=searchRetrieve&version=2.0&maximumRecords=1000&startRecord=1&query=c.product-area%3D%3Dofficielepublicaties+AND+w.publicatienaam%3D%3DStaatsblad+AND+w.behandeldDossier%3D%3D36581"
- ],
+ "fouten": [],
  "bron": "Tweede Kamer open data (gegevensmagazijn.tweedekamer.nl); Eerste Kamer en Staatsblad via officielebekendmakingen.nl"
 }
