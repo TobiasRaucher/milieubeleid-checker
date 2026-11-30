@@ -44,11 +44,11 @@
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z26744"
  },
  {
-  "id": "ec60b12a-ab65-4893-9866-0356be9dd014",
-  "nummer": "2026Z26808",
-  "soort": "Motie",
-  "titel": "Vaststelling van de begrotingsstaten van het Ministerie van Onderwijs, Cultuur en Wetenschap (VIII) voor het jaar 2027",
-  "onderwerp": "Motie van het lid Van der Maas c.s.",
+  "id": "915b183a-7d5e-4644-a471-4cc880f5c35a",
+  "nummer": "2026Z26854",
+  "soort": "Amendement",
+  "titel": "Vaststelling van de begrotingsstaten van Klimaat en Groene Groei (XXIII) voor het jaar 2027",
+  "onderwerp": "Amendement van de leden Clemminck en Van den Berg over het bieden van dekking voor een amendement over het Nationaal Fonds Betaalbare Koopwoningen",
   "citeertitel": null,
   "gestartOp": "2026-11-30",
   "vergaderjaar": "2026-2027",
@@ -58,52 +58,34 @@
   "dossiers": [
    {
     "nummer": 37020,
-    "toevoeging": "VIII",
-    "titel": "Vaststelling van de begrotingsstaten van het Ministerie van Onderwijs, Cultuur en Wetenschap (VIII) voor het jaar 2027"
+    "toevoeging": "XXIII",
+    "titel": "Vaststelling van de begrotingsstaten van Klimaat en Groene Groei (XXIII) voor het jaar 2027"
    }
   ],
   "indieners": [
    {
-    "naam": "A. Nanninga",
+    "naam": "D.R.F. Clemminck",
     "fractie": "JA21",
-    "relatie": "Medeindiener"
-   },
-   {
-    "naam": "C.A.M. van der Plas",
-    "fractie": "BBB",
-    "relatie": "Medeindiener"
-   },
-   {
-    "naam": "E.J. van der Maas",
-    "fractie": "VVD",
     "relatie": "Indiener"
    },
    {
-    "naam": "M.C.G. Keijzer",
-    "fractie": "Keijzer",
+    "naam": "D.J. van den Berg",
+    "fractie": "JA21",
     "relatie": "Medeindiener"
    }
   ],
-  "besluiten": [
-   {
-    "soort": null,
-    "tekst": null,
-    "stemmingssoort": null,
-    "datum": "2026-11-30",
-    "stemmen": []
-   }
-  ],
+  "besluiten": [],
   "uitslag": "in behandeling",
   "stemtelling": null,
   "sectoren": [
-   "water-adaptatie"
+   "klimaat-energie"
   ],
-  "document": "2026D62087",
-  "docId": "c521f4e6-2da3-4b2c-bee8-169607726a71",
-  "bestand": "PDF",
-  "volgnummer": 127,
-  "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z26808&did=2026D62087",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z26808"
+  "document": "2026D62200",
+  "docId": "4d64ea50-e566-484f-a9b3-810503b69a86",
+  "bestand": "DOCX",
+  "volgnummer": 56,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z26854&did=2026D62200",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z26854"
  },
  {
   "id": "8639b60a-8f01-4f41-a47f-6aea685b63cd",
@@ -145,68 +127,6 @@
   "volgnummer": null,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z26740&did=2026D61927",
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z26740"
- },
- {
-  "id": "ca7ce9d4-bddc-4d78-80dd-89d0d9497348",
-  "nummer": "2026Z26809",
-  "soort": "Motie",
-  "titel": "Vaststelling van de begrotingsstaten van het Ministerie van Onderwijs, Cultuur en Wetenschap (VIII) voor het jaar 2027",
-  "onderwerp": "Motie van het lid Van der Maas c.s.",
-  "citeertitel": null,
-  "gestartOp": "2026-11-30",
-  "vergaderjaar": "2026-2027",
-  "afgedaan": false,
-  "kabinetsappreciatie": "Nog niet bekend",
-  "behandelstatus": null,
-  "dossiers": [
-   {
-    "nummer": 37020,
-    "toevoeging": "VIII",
-    "titel": "Vaststelling van de begrotingsstaten van het Ministerie van Onderwijs, Cultuur en Wetenschap (VIII) voor het jaar 2027"
-   }
-  ],
-  "indieners": [
-   {
-    "naam": "C.A.M. van der Plas",
-    "fractie": "BBB",
-    "relatie": "Medeindiener"
-   },
-   {
-    "naam": "E.J. van der Maas",
-    "fractie": "VVD",
-    "relatie": "Indiener"
-   },
-   {
-    "naam": "M.C.G. Keijzer",
-    "fractie": "Keijzer",
-    "relatie": "Medeindiener"
-   },
-   {
-    "naam": "A. Nanninga",
-    "fractie": "JA21",
-    "relatie": "Medeindiener"
-   }
-  ],
-  "besluiten": [
-   {
-    "soort": null,
-    "tekst": null,
-    "stemmingssoort": null,
-    "datum": "2026-11-30",
-    "stemmen": []
-   }
-  ],
-  "uitslag": "in behandeling",
-  "stemtelling": null,
-  "sectoren": [
-   "water-adaptatie"
-  ],
-  "document": "2026D62088",
-  "docId": "054a2f12-565d-4c6e-8734-4afc0602ddd6",
-  "bestand": "PDF",
-  "volgnummer": 128,
-  "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z26809&did=2026D62088",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z26809"
  },
  {
   "id": "a04447c3-5185-447a-af6f-d9c166f11b76",
