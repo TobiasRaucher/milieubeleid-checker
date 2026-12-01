@@ -1,5 +1,49 @@
 [
  {
+  "id": "f1ef08de-4f61-4d94-8173-7bea0d6231e3",
+  "nummer": "2026Z26992",
+  "soort": "Amendement",
+  "titel": "Vaststelling van de begrotingsstaten van Klimaat en Groene Groei (XXIII) voor het jaar 2027",
+  "onderwerp": "Amendement van de leden Grinwis en Flach over dekking voor middelen voor het Nationaal Warmtefonds",
+  "citeertitel": null,
+  "gestartOp": "2026-12-01",
+  "vergaderjaar": "2026-2027",
+  "afgedaan": false,
+  "kabinetsappreciatie": "Nog niet bekend",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 37020,
+    "toevoeging": "XXIII",
+    "titel": "Vaststelling van de begrotingsstaten van Klimaat en Groene Groei (XXIII) voor het jaar 2027"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "P.A. Grinwis",
+    "fractie": "ChristenUnie",
+    "relatie": "Indiener"
+   },
+   {
+    "naam": "A.J. Flach",
+    "fractie": "SGP",
+    "relatie": "Medeindiener"
+   }
+  ],
+  "besluiten": [],
+  "uitslag": "in behandeling",
+  "stemtelling": null,
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "document": "2026D62519",
+  "docId": "ffef7b63-46c0-429a-a67d-495a22aed0c3",
+  "bestand": "DOCX",
+  "volgnummer": 58,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z26992&did=2026D62519",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z26992"
+ },
+ {
   "id": "93efddce-ab53-4c09-8860-15281cfd1f8b",
   "nummer": "2026Z26898",
   "soort": "Motie",
@@ -44,6 +88,50 @@
   "volgnummer": null,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z26898&did=2026D62271",
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z26898"
+ },
+ {
+  "id": "2623e258-d89d-44c0-9079-e83ddaa4a17d",
+  "nummer": "2026Z26993",
+  "soort": "Amendement",
+  "titel": "Vaststelling van de begrotingsstaten van Volkshuisvesting en Ruimtelijke Ordening (XXII) voor het jaar 2027",
+  "onderwerp": "Amendement van de leden Grinwis en Flach over middelen voor het Nationaal Warmtefonds",
+  "citeertitel": null,
+  "gestartOp": "2026-12-01",
+  "vergaderjaar": "2026-2027",
+  "afgedaan": false,
+  "kabinetsappreciatie": "Nog niet bekend",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 37020,
+    "toevoeging": "XXII",
+    "titel": "Vaststelling van de begrotingsstaten van Volkshuisvesting en Ruimtelijke Ordening (XXII) voor het jaar 2027"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "A.J. Flach",
+    "fractie": "SGP",
+    "relatie": "Medeindiener"
+   },
+   {
+    "naam": "P.A. Grinwis",
+    "fractie": "ChristenUnie",
+    "relatie": "Indiener"
+   }
+  ],
+  "besluiten": [],
+  "uitslag": "in behandeling",
+  "stemtelling": null,
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "document": "2026D62520",
+  "docId": "cd2ca665-a7db-4801-aa77-aa01b57d2d09",
+  "bestand": "DOCX",
+  "volgnummer": 14,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z26993&did=2026D62520",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z26993"
  },
  {
   "id": "48b78155-91b4-418b-b8a8-3b09d15e6459",
