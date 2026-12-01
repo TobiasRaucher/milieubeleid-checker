@@ -2447,14 +2447,14 @@
     "stemmen": []
    },
    {
-    "soort": "Ingediend",
-    "tekst": "Ingediend",
+    "soort": "Stemmen - aangehouden",
+    "tekst": "Aangehouden.",
     "stemmingssoort": null,
     "datum": "2026-11-24",
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "aangehouden",
   "stemtelling": null,
   "sectoren": [
    "water-adaptatie"
