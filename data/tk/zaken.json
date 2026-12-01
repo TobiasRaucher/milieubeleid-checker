@@ -88,6 +88,120 @@
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z26854"
  },
  {
+  "id": "c929c595-0237-402e-b1fb-511e8586a9eb",
+  "nummer": "2026Z26862",
+  "soort": "Motie",
+  "titel": "Vaststelling van de begrotingsstaten van het Ministerie van Binnenlandse Zaken en Koninkrijksrelaties (VII) voor het jaar 2027",
+  "onderwerp": "Motie van het lid Bikker c.s. over schade die mede kan zijn veroorzaakt door de gaswinning ook in zoutwinningsgebieden onverkort vergoeden",
+  "citeertitel": null,
+  "gestartOp": "2026-11-30",
+  "vergaderjaar": "2026-2027",
+  "afgedaan": false,
+  "kabinetsappreciatie": "Nog niet bekend",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 37020,
+    "toevoeging": "VII",
+    "titel": "Vaststelling van de begrotingsstaten van het Ministerie van Binnenlandse Zaken en Koninkrijksrelaties (VII) voor het jaar 2027"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "T.J. Bushoff",
+    "fractie": "PRO",
+    "relatie": "Medeindiener"
+   },
+   {
+    "naam": "U.I. Köse",
+    "fractie": "D66",
+    "relatie": "Medeindiener"
+   },
+   {
+    "naam": "M.H. Bikker",
+    "fractie": "ChristenUnie",
+    "relatie": "Indiener"
+   },
+   {
+    "naam": "H. Vermeer",
+    "fractie": "BBB",
+    "relatie": "Medeindiener"
+   },
+   {
+    "naam": "S.M. Beckerman",
+    "fractie": "SP",
+    "relatie": "Medeindiener"
+   }
+  ],
+  "besluiten": [
+   {
+    "soort": null,
+    "tekst": null,
+    "stemmingssoort": null,
+    "datum": "2026-11-30",
+    "stemmen": []
+   }
+  ],
+  "uitslag": "in behandeling",
+  "stemtelling": null,
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "document": "2026D62209",
+  "docId": "3a413e49-49b9-48ac-bf87-1e5e0a27a724",
+  "bestand": "PDF",
+  "volgnummer": 56,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z26862&did=2026D62209",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z26862"
+ },
+ {
+  "id": "187ac1df-15bb-47d4-a0ad-5fe3385c6c0b",
+  "nummer": "2026Z26859",
+  "soort": "Motie",
+  "titel": "Vaststelling van de begrotingsstaten van het Ministerie van Binnenlandse Zaken en Koninkrijksrelaties (VII) voor het jaar 2027",
+  "onderwerp": "Motie van het lid Köse over gevallen van herstel van verborgen mijnbouwschades aanmerken als onbillijke situaties ",
+  "citeertitel": null,
+  "gestartOp": "2026-11-30",
+  "vergaderjaar": "2026-2027",
+  "afgedaan": false,
+  "kabinetsappreciatie": "Nog niet bekend",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 37020,
+    "toevoeging": "VII",
+    "titel": "Vaststelling van de begrotingsstaten van het Ministerie van Binnenlandse Zaken en Koninkrijksrelaties (VII) voor het jaar 2027"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "U.I. Köse",
+    "fractie": "D66",
+    "relatie": "Indiener"
+   }
+  ],
+  "besluiten": [
+   {
+    "soort": null,
+    "tekst": null,
+    "stemmingssoort": null,
+    "datum": "2026-11-30",
+    "stemmen": []
+   }
+  ],
+  "uitslag": "in behandeling",
+  "stemtelling": null,
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "document": "2026D62206",
+  "docId": "4e7d1c09-9093-4fe9-a176-f5f4231173e2",
+  "bestand": "PDF",
+  "volgnummer": 53,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z26859&did=2026D62206",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z26859"
+ },
+ {
   "id": "8639b60a-8f01-4f41-a47f-6aea685b63cd",
   "nummer": "2026Z26740",
   "soort": "Motie",
