@@ -1,5 +1,40 @@
 [
  {
+  "id": "2026D62352",
+  "docId": "f793fc5e-1f36-4181-ae6b-2da0930f9905",
+  "bestand": "DOCX",
+  "soort": "Schriftelijke vragen",
+  "datum": "2026-12-01",
+  "titel": null,
+  "onderwerp": "Het niet naleven van de klimaatbelofte door ING",
+  "zaak": "2026Z26931",
+  "ministerie": "Klimaat en Groene Groei",
+  "ondertekenaar": "S. van Veldhoven-van der Meer",
+  "functie": "minister van Klimaat en Groene Groei",
+  "kamerstuk": null,
+  "dossiers": [],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/kamervragen/detail?id=2026Z26931&did=2026D62352",
+  "ministeries": [
+   "Klimaat en Groene Groei",
+   "Financiën"
+  ],
+  "indieners": [
+   {
+    "naam": "T.J. Bushoff",
+    "fractie": "PRO",
+    "relatie": "Eerste ondertekenaar"
+   },
+   {
+    "naam": "A.S. van Oosterhout",
+    "fractie": "PRO",
+    "relatie": "Mede ondertekenaar"
+   }
+  ]
+ },
+ {
   "id": "2026D62144",
   "docId": "ed6687b7-2659-43a5-ae9d-83ae8599ae46",
   "bestand": "DOCX",
@@ -13046,7 +13081,7 @@
  {
   "id": "2026D46115",
   "docId": "6fa1209e-9c69-4cf3-8d43-2882a617e2f3",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "soort": "Brief regering",
   "datum": "2026-09-24",
   "titel": "Gewasbeschermingsbeleid",

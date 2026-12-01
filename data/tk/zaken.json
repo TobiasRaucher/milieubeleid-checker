@@ -98916,6 +98916,13 @@
     "stemmen": []
    },
    {
+    "soort": null,
+    "tekst": null,
+    "stemmingssoort": null,
+    "datum": "2026-12-01",
+    "stemmen": []
+   },
+   {
     "soort": "Ingediend",
     "tekst": "Ingediend",
     "stemmingssoort": null,
@@ -153265,6 +153272,13 @@
   ],
   "besluiten": [
    {
+    "soort": null,
+    "tekst": null,
+    "stemmingssoort": null,
+    "datum": "2026-12-01",
+    "stemmen": []
+   },
+   {
     "soort": "Stemmen - aangehouden (al tijdens debat)",
     "tekst": "Aangehouden (tijdens debat).",
     "stemmingssoort": null,
@@ -155129,6 +155143,13 @@
     "tekst": "Aangehouden.",
     "stemmingssoort": null,
     "datum": "2026-09-08",
+    "stemmen": []
+   },
+   {
+    "soort": null,
+    "tekst": null,
+    "stemmingssoort": null,
+    "datum": "2026-12-01",
     "stemmen": []
    }
   ],
@@ -159017,6 +159038,13 @@
     "tekst": "Aangehouden.",
     "stemmingssoort": null,
     "datum": "2026-06-16",
+    "stemmen": []
+   },
+   {
+    "soort": null,
+    "tekst": null,
+    "stemmingssoort": null,
+    "datum": "2026-12-01",
     "stemmen": []
    },
    {
