@@ -2397,6 +2397,16 @@
     "besluiten": [],
     "voorstel": true,
     "stukken": []
+   },
+   {
+    "volgorde": 22,
+    "onderwerp": "Appreciatie gewijzigde motie van het lid Van den Berg over een SMR- of AMR-projectafspraak sluiten met de regio (t.v.v. 32645-180)",
+    "zaken": [
+     "2026Z26925"
+    ],
+    "besluiten": [],
+    "voorstel": true,
+    "stukken": []
    }
   ],
   "bewindspersonen": [],
@@ -3391,7 +3401,7 @@
   "Aanvangstijd": "2026-12-01T14:00:00+01:00",
   "Eindtijd": "2026-12-01T14:00:00+01:00",
   "Locatie": null,
-  "Status": "Gepland",
+  "Status": "Uitgevoerd",
   "Voortouwnaam": "vaste commissie voor Klimaat en Groene Groei",
   "Voortouwafkorting": "K&GG",
   "Besloten": true,
@@ -3403,13 +3413,13 @@
     "onderwerp": "Wijziging van de begrotingsstaten van het Ministerie van Klimaat en Groene Groei (XXIII) voor het jaar 2026 (wijziging samenhangende met de Najaarsnota)",
     "stukken": [
      {
-      "kamerstuk": "37060-XXIII-1",
-      "soort": "Voorstel van wet",
-      "datum": "2026-11-27",
-      "onderwerp": "Voorstel van wet",
-      "ondertekenaar": null,
-      "functie": null,
-      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z24386&did=2026D57082"
+      "kamerstuk": null,
+      "soort": "Lijst van vragen",
+      "datum": "2026-12-01",
+      "onderwerp": "Verslag houdende een lijst van vragen inzake wijziging van de begrotingsstaten van het Ministerie van Klimaat en Groene Groei (XXIII) voor het jaar 2026 (wijziging samenhangende met de Najaarsnota) (Kamerstuk 37060-XXIII)",
+      "ondertekenaar": "J.M. Zwinkels",
+      "functie": "voorzitter van de vaste commissie voor Klimaat en Groene Groei",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z24386&did=2026D62402"
      }
     ]
    }
@@ -3432,7 +3442,7 @@
   "Aanvangstijd": "2026-12-01T14:00:00+01:00",
   "Eindtijd": "2026-12-01T14:00:00+01:00",
   "Locatie": null,
-  "Status": "Gepland",
+  "Status": "Uitgevoerd",
   "Voortouwnaam": "vaste commissie voor Infrastructuur en Waterstaat",
   "Voortouwafkorting": "I&W",
   "Besloten": true,
@@ -3444,13 +3454,13 @@
     "onderwerp": "Wijziging van de begrotingsstaat van het Deltafonds voor het jaar 2026 (wijziging samenhangende met de Najaarsnota)",
     "stukken": [
      {
-      "kamerstuk": "37060-J-2",
-      "soort": "Memorie van toelichting",
-      "datum": "2026-11-27",
-      "onderwerp": "Memorie van toelichting",
-      "ondertekenaar": "V.P.G. Karremans",
-      "functie": "minister van Infrastructuur en Waterstaat",
-      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z24417&did=2026D57154"
+      "kamerstuk": null,
+      "soort": "Lijst van vragen",
+      "datum": "2026-12-01",
+      "onderwerp": "Verslag houdende een lijst van vragen inzake wijziging van de begrotingsstaat van het Deltafonds voor het jaar 2026 (wijziging samenhangende met de Najaarsnota) (Kamerstuk 37060-J)",
+      "ondertekenaar": "R.A. Huizenga",
+      "functie": "voorzitter van de vaste commissie voor Infrastructuur en Waterstaat",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z24417&did=2026D62390"
      }
     ]
    }
@@ -3473,7 +3483,7 @@
   "Aanvangstijd": "2026-12-01T14:00:00+01:00",
   "Eindtijd": "2026-12-01T14:00:00+01:00",
   "Locatie": null,
-  "Status": "Gepland",
+  "Status": "Uitgevoerd",
   "Voortouwnaam": "vaste commissie voor Infrastructuur en Waterstaat",
   "Voortouwafkorting": "I&W",
   "Besloten": true,
@@ -3485,13 +3495,13 @@
     "onderwerp": "Wijziging van de begrotingsstaten van het Ministerie van Infrastructuur en Waterstaat (XII) voor het jaar 2026 (wijziging samenhangende met de Najaarsnota)",
     "stukken": [
      {
-      "kamerstuk": "37060-XII-2",
-      "soort": "Memorie van toelichting",
-      "datum": "2026-11-27",
-      "onderwerp": "Memorie van toelichting",
-      "ondertekenaar": "V.P.G. Karremans",
-      "functie": "minister van Infrastructuur en Waterstaat",
-      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z24398&did=2026D57124"
+      "kamerstuk": null,
+      "soort": "Lijst van vragen",
+      "datum": "2026-12-01",
+      "onderwerp": "Verslag houdende een lijst van vragen inzake wijziging van de begrotingsstaten van het Ministerie van Infrastructuur en Waterstaat (XII) voor het jaar 2026 (wijziging samenhangende met de Najaarsnota) (Kamerstuk 37060-XII)",
+      "ondertekenaar": "R.A. Huizenga",
+      "functie": "voorzitter van de vaste commissie voor Infrastructuur en Waterstaat",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z24398&did=2026D62392"
      }
     ]
    }
@@ -3514,7 +3524,7 @@
   "Aanvangstijd": "2026-12-01T14:00:00+01:00",
   "Eindtijd": "2026-12-01T14:00:00+01:00",
   "Locatie": null,
-  "Status": "Gepland",
+  "Status": "Uitgevoerd",
   "Voortouwnaam": "vaste commissie voor Landbouw, Visserij, Voedselzekerheid en Natuur",
   "Voortouwafkorting": "LVVN",
   "Besloten": true,
@@ -3526,13 +3536,13 @@
     "onderwerp": "Wijziging van de begrotingsstaten van het Ministerie van Landbouw, Visserij, Voedselzekerheid en Natuur (XIV) en het Diergezondheidsfonds (F) voor het jaar 2026 (wijziging samenhangende met de Najaarsnota)",
     "stukken": [
      {
-      "kamerstuk": "37060-XIV-2",
-      "soort": "Memorie van toelichting",
-      "datum": "2026-11-27",
-      "onderwerp": "Memorie van toelichting",
-      "ondertekenaar": "J. van Essen",
-      "functie": "minister van Landbouw, Visserij, Voedselzekerheid en Natuur",
-      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z24394&did=2026D57118"
+      "kamerstuk": null,
+      "soort": "Lijst van vragen",
+      "datum": "2026-12-01",
+      "onderwerp": "37060-XIV Verslag houden de een lijst van vragen inzake wijziging van de begrotingsstaten van het Ministerie van Landbouw, Visserij, Voedselzekerheid en Natuur (XIV) en het Diergezondheidsfonds (F) voor het jaar 2026 (wijziging samenhangende met de Najaarsnota)",
+      "ondertekenaar": "H.S. Steen",
+      "functie": "voorzitter van de vaste commissie voor Landbouw, Visserij, Voedselzekerheid en Natuur",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z24394&did=2026D62391"
      }
     ]
    }
@@ -3555,7 +3565,7 @@
   "Aanvangstijd": "2026-12-01T14:00:00+01:00",
   "Eindtijd": "2026-12-01T14:00:00+01:00",
   "Locatie": null,
-  "Status": "Gepland",
+  "Status": "Uitgevoerd",
   "Voortouwnaam": "vaste commissie voor Volkshuisvesting en Ruimtelijke Ordening",
   "Voortouwafkorting": "VRO",
   "Besloten": true,
