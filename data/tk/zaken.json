@@ -1,5 +1,51 @@
 [
  {
+  "id": "93efddce-ab53-4c09-8860-15281cfd1f8b",
+  "nummer": "2026Z26898",
+  "soort": "Motie",
+  "titel": "Vaststelling van de begrotingsstaat van het Deltafonds voor het jaar 2027",
+  "onderwerp": "Gewijzigde motie van de leden Wiersma en Grinwis over waterschappen en regio’s ondersteunen in hoe zij zoetwateropgaven kunnen prioriteren binnen de eigen beschikbare middelen (t.v.v. 37020-J-16)",
+  "citeertitel": null,
+  "gestartOp": "2026-12-01",
+  "vergaderjaar": "2026-2027",
+  "afgedaan": false,
+  "kabinetsappreciatie": "Niet beschikbaar bij gewijzigde moties en/of amendementen",
+  "behandelstatus": null,
+  "dossiers": [],
+  "indieners": [
+   {
+    "naam": "P.A. Grinwis",
+    "fractie": "ChristenUnie",
+    "relatie": "Medeindiener"
+   },
+   {
+    "naam": "F.M. Wiersma",
+    "fractie": "BBB",
+    "relatie": "Indiener"
+   }
+  ],
+  "besluiten": [
+   {
+    "soort": null,
+    "tekst": null,
+    "stemmingssoort": null,
+    "datum": "2026-12-01",
+    "stemmen": []
+   }
+  ],
+  "uitslag": "in behandeling",
+  "stemtelling": null,
+  "sectoren": [
+   "water-adaptatie"
+  ],
+  "document": "2026D62271",
+  "docId": "630d93be-c212-4fe8-8dd6-7fad05587085",
+  "bestand": "DOCX",
+  "volgnummer": null,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z26898&did=2026D62271",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z26898"
+ },
+ {
   "id": "48b78155-91b4-418b-b8a8-3b09d15e6459",
   "nummer": "2026Z26744",
   "soort": "Amendement",
@@ -2933,7 +2979,7 @@
   "citeertitel": null,
   "gestartOp": "2026-11-24",
   "vergaderjaar": "2026-2027",
-  "afgedaan": false,
+  "afgedaan": true,
   "kabinetsappreciatie": "Ontraden, tenzij gewijzigd",
   "behandelstatus": null,
   "dossiers": [
@@ -2961,13 +3007,6 @@
     "tekst": "Aangehouden.",
     "stemmingssoort": null,
     "datum": "2026-11-24",
-    "stemmen": []
-   },
-   {
-    "soort": null,
-    "tekst": null,
-    "stemmingssoort": null,
-    "datum": "2026-12-01",
     "stemmen": []
    }
   ],
