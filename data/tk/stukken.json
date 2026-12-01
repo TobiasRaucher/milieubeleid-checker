@@ -1,5 +1,56 @@
 [
  {
+  "id": "2026D62445",
+  "docId": "cd21ed89-61d0-4203-ab74-0bc9f56e273c",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-01",
+  "titel": null,
+  "onderwerp": "Advies seismisch risicobeheersing gezamenlijke adviseurs",
+  "zaak": "2026Z26960",
+  "ministerie": "Klimaat en Groene Groei",
+  "ondertekenaar": "S. van Veldhoven-van der Meer",
+  "functie": "minister van Klimaat en Groene Groei",
+  "kamerstuk": null,
+  "dossiers": [],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z26960&did=2026D62445",
+  "bijlagen": [
+   {
+    "id": "2026D62449",
+    "titel": "Beslisnota bij Kamerbrief over advies seismisch risicobeheersing gezamenlijke adviseurs",
+    "bestand": "PDF",
+    "docId": "10c29872-01d5-4c1e-bebf-ea65ef891fa9",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D62449"
+   },
+   {
+    "id": "2026D62447",
+    "titel": "SRB advies deel 1",
+    "bestand": "PDF",
+    "docId": "0161f8a5-c715-4757-9f1e-b9b6fb05181d",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D62447",
+    "rapport": true
+   },
+   {
+    "id": "2026D62448",
+    "titel": "SRB advies deel 2",
+    "bestand": "PDF",
+    "docId": "d2cf8e95-b0ae-4724-a41c-ae09d4b1466b",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D62448",
+    "rapport": true
+   },
+   {
+    "id": "2026D62446",
+    "titel": "SRB gezamenlijk",
+    "bestand": "PDF",
+    "docId": "4600308c-4f3e-4b88-ba42-94c727faec94",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D62446"
+   }
+  ]
+ },
+ {
   "id": "2026D62352",
   "docId": "f793fc5e-1f36-4181-ae6b-2da0930f9905",
   "bestand": "DOCX",
@@ -2855,14 +2906,20 @@
   "bestand": "DOCX",
   "soort": "Brief regering",
   "datum": "2026-11-10",
-  "titel": null,
+  "titel": "Vaststelling van de begrotingsstaten van Klimaat en Groene Groei (XXIII) voor het jaar 2027",
   "onderwerp": "Appreciaties gewijzigde moties ingediend bij de begrotingsbehandeling van de begroting van Klimaat en Groene Groei op 5 november 2026",
   "zaak": "2026Z24627",
   "ministerie": "Klimaat en Groene Groei",
   "ondertekenaar": "S. van Veldhoven-van der Meer",
   "functie": "minister van Klimaat en Groene Groei",
-  "kamerstuk": null,
-  "dossiers": [],
+  "kamerstuk": "37020-XXIII-57",
+  "dossiers": [
+   {
+    "nummer": 37020,
+    "toevoeging": "XXIII",
+    "titel": "Vaststelling van de begrotingsstaten van Klimaat en Groene Groei (XXIII) voor het jaar 2027"
+   }
+  ],
   "sectoren": [
    "klimaat-energie"
   ],
@@ -6389,7 +6446,7 @@
  {
   "id": "2026D53065",
   "docId": "94639b32-255c-47cf-b3e3-98ef32afca5a",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "soort": "Antwoord schriftelijke vragen",
   "datum": "2026-10-26",
   "titel": null,
@@ -12819,7 +12876,7 @@
  {
   "id": "2026D46482",
   "docId": "126016d4-14cd-4c33-8af5-ff9e73d72e7a",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "soort": "Brief regering",
   "datum": "2026-09-25",
   "titel": "Luchtvaartbeleid",

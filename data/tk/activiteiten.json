@@ -2407,6 +2407,16 @@
     "besluiten": [],
     "voorstel": true,
     "stukken": []
+   },
+   {
+    "volgorde": 23,
+    "onderwerp": "Advies seismisch risicobeheersing gezamenlijke adviseurs",
+    "zaken": [
+     "2026Z26960"
+    ],
+    "besluiten": [],
+    "voorstel": true,
+    "stukken": []
    }
   ],
   "bewindspersonen": [],
@@ -2586,7 +2596,7 @@
     "functie": "Tweede Kamerlid"
    },
    {
-    "naam": "T.K. Russcher",
+    "naam": "M. Schenk",
     "fractie": "FVD",
     "functie": "Tweede Kamerlid"
    },
@@ -2770,7 +2780,7 @@
   "Id": "93249401-37e3-4489-a614-c032f1a06a7e",
   "Nummer": "2026A07452",
   "Soort": "Plenair debat (wetgeving)",
-  "Onderwerp": "Voorstel van wet van het lid Ouwehand tot wijziging van de Wet dieren en de Wet op de economische delicten in verband met het uitfaseren van de bio-industrie en het waarborgen van een dierwaardige veehouderij (36562) 1TK",
+  "Onderwerp": "Voorstel van wet van het lid Ouwehand tot wijziging van de Wet dieren en de Wet op de economische delicten in verband met het waarborgen van de beloofde omslag naar een dierwaardige veehouderij (De nieuwe dierenwet) (36562) 1TK",
   "Datum": "2026-12-02T18:30:00+01:00",
   "Aanvangstijd": "2026-12-02T18:30:00+01:00",
   "Eindtijd": "2026-12-02T22:30:00+01:00",
@@ -3229,7 +3239,7 @@
     "functie": "Tweede Kamerlid"
    },
    {
-    "naam": "T.K. Russcher",
+    "naam": "M. Schenk",
     "fractie": "FVD",
     "functie": "Tweede Kamerlid"
    },
@@ -3577,13 +3587,13 @@
     "onderwerp": "Wijziging van de begrotingsstaten van het Ministerie van Volkshuisvesting en Ruimtelijke Ordening (XXII) voor het jaar 2026 (wijziging samenhangende met de Najaarsnota)",
     "stukken": [
      {
-      "kamerstuk": "37060-XXII-1",
-      "soort": "Voorstel van wet",
-      "datum": "2026-11-27",
-      "onderwerp": "Voorstel van wet",
-      "ondertekenaar": null,
-      "functie": null,
-      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z24387&did=2026D57088"
+      "kamerstuk": null,
+      "soort": "Lijst van vragen",
+      "datum": "2026-12-01",
+      "onderwerp": "Verslag houdende een lijst van vragen inzake wijziging van de begrotingsstaten van het Ministerie van Volkshuisvesting en Ruimtelijke Ordening (XXII) voor het jaar 2026 (wijziging samenhangende met de Najaarsnota)(Kamerstuk 37060-XXII)",
+      "ondertekenaar": "L. Bromet",
+      "functie": "voorzitter van de vaste commissie voor Volkshuisvesting en Ruimtelijke Ordening",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z24387&did=2026D62440"
      }
     ]
    }
