@@ -13,7 +13,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": false,
   "Noot": "<br />Spreektijd volgt",
-  "SoortWeergave": "Wetgevingsoverleg",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -56,7 +55,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": false,
   "Noot": "<br /><span style=\"font-size:12px\">In de eerste termijn geldt een indicatieve spreektijd van maximaal 5 minuten per fractie.</span>",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -95,7 +93,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -134,7 +131,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": false,
   "Noot": "<br /><br /><span style=\"font-size:12px\">In de eerste termijn geldt een indicatieve spreektijd van maximaal 5 minuten per fractie.</span><br /> ",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -173,7 +169,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -212,7 +207,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": false,
   "Noot": "HERZIENE CONVOCATIE<br /><strong>Agendapunten toegevoegd</strong><br /><br /><span style=\"font-size:12px\">In de eerste termijn geldt een indicatieve spreektijd van maximaal 5 minuten per fractie.</span>",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -321,7 +315,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -360,7 +353,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": false,
   "Noot": "<br /><span style=\"font-size:12px\">In de eerste termijn geldt een indicatieve spreektijd van maximaal 5 minuten per fractie.</span>",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -399,7 +391,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": false,
   "Noot": "<br />In de eerste termijn geldt een indicatieve spreektijd van maximaal 4 minuten per fractie.",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -458,7 +449,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": "De spreektijd is vastgesteld op 5 minuten per fractie.",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -583,7 +573,6 @@
   "Voortouwafkorting": "FIN",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Wetgevingsoverleg",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -625,7 +614,6 @@
   "Voortouwafkorting": "FIN",
   "Besloten": false,
   "Noot": "<span style=\"font-size:12px\">Leden die wensen deel te nemen aan het commissiedebat wordt verzocht zich aan te melden via het tabblad deelnemers bij de activiteit in Parlis</span>",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -734,7 +722,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Technische briefing",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -771,7 +758,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": "De spreektijd is vastgesteld op 5 minuten per fractie",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -850,7 +836,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": false,
   "Noot": "Rondetafelgesprek over het <a href=\"https://climate.ec.europa.eu/areas-action/adaptation-and-resilience-climate-change/eu-framework-climate-resilience_en?prefLang=nl\">EU Framework for Climate Resilience</a><br /><br />Programma volgt.",
-  "SoortWeergave": "Rondetafelgesprek",
   "agendapunten": [],
   "bewindspersonen": [],
   "ministeries": [],
@@ -876,7 +861,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": "<span style=\"font-size:12px\">De spreektijd is vastgesteld op 5 minuten per fractie in eerste termijn</span>",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -925,7 +909,6 @@
   "Voortouwafkorting": "FIN",
   "Besloten": false,
   "Noot": "Leden die wensen deel te nemen aan het commissiedebat wordt verzocht zich aan te melden via het tabblad deelnemers bij de activiteit in Parlis",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -1090,7 +1073,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Notaoverleg",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -1162,7 +1144,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": "De spreektijd is vastgesteld op 5 minuten per fractie",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -1336,7 +1317,6 @@
   "Voortouwafkorting": "TK",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Plenair debat (wetgeving)",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -1388,7 +1368,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": "<span style=\"color:rgb(51, 51, 51); font-size:11px\">De spreektijd is vastgesteld op 5 minuten per fractie in eerste termijn</span>",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [
    {
     "volgorde": 7,
@@ -1631,7 +1610,6 @@
   "Voortouwafkorting": "VRO",
   "Besloten": false,
   "Noot": "<strong>HERZIENE CONVOCATIE </strong><br />(i.v.m. verlenging en aangepaste spreektijden)<br /><br />Spreektijden per fractie 1ste en 2de termijn:<ul><li>D66: 8 en 4 minuten</li><li>VVD: 7 en 4 minuten</li><li>PRO: 7 en 4 minuten</li><li>PVV: 7 en 3 minuten</li><li>CDA: 7 en 3 minuten</li><li>JA21: 5 en 2 minuten</li><li>FVD: 5 en 2 minuten</li><li>Groep Markuszower: 5 en 2 minuten</li><li>DENK: 3 en 2 minuten</li><li>SGP: 3 en 2 minuten</li><li>PvdD: 3 en 2 minuten</li><li>CU: 3 en 2 minuten</li><li>SP: 3 en 2 minuten</li><li>BBB: 3 en 2 minuten</li><li>50PLUS: 3 en 2 minuten</li><li>Volt: 3 en 1 minuten</li><li>Lid Keijzer: 3 en 1 minuten</li></ul>",
-  "SoortWeergave": "Notaoverleg",
   "agendapunten": [
    {
     "volgorde": 2,
@@ -1680,7 +1658,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Procedurevergadering",
   "agendapunten": [
    {
     "volgorde": 10,
@@ -1727,7 +1704,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Procedurevergadering",
   "agendapunten": [
    {
     "volgorde": 5,
@@ -1776,7 +1752,6 @@
   "Voortouwafkorting": "VRO",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Procedurevergadering",
   "agendapunten": [
    {
     "volgorde": 4,
@@ -1813,7 +1788,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [],
   "bewindspersonen": [
    {
@@ -1846,7 +1820,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Inbreng schriftelijk overleg",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -1890,7 +1863,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Inbreng schriftelijk overleg",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -2039,7 +2011,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Technische briefing",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -2119,7 +2090,6 @@
   "Voortouwafkorting": "FIN",
   "Besloten": false,
   "Noot": "<em>Deze procedurevergadering vindt direct aansluitend aan de procedurevergadering van de commissie voor de Rijksuitgaven plaats.</em>",
-  "SoortWeergave": "Procedurevergadering",
   "agendapunten": [
    {
     "volgorde": 12,
@@ -2156,7 +2126,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": false,
   "Noot": "SPREEKTIJD EERSTE TERMIJN 5 MINUTEN<br />",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [
    {
     "volgorde": 2,
@@ -2358,7 +2327,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Rondetafelgesprek",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -2473,7 +2441,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": "<span style=\"color:rgb(0, 0, 128); font-size:12px\">De spreektijd per fractie is vastgesteld op 4 minuten in eerste termijn.</span><br /><br /><span style=\"color:rgb(0, 0, 128); font-size:12px\">Indien een van de leden een tweeminutendebat inclusief stemmingen wenst te voeren dan dient daartoe een verzoek gedaan te worden tijdens de Regeling van Werkzaamheden op dinsdag 8 december 2026</span>",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -2576,7 +2543,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": false,
   "Noot": "Het commissiedebat is OMGEZET in een schriftelijk overleg op 7 december 2026.",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -2622,7 +2588,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Procedurevergadering",
   "agendapunten": [
    {
     "volgorde": 6,
@@ -2793,7 +2758,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": true,
   "Noot": "<span style=\"font-size:12px\">Indien u naar aanleiding van dit schriftelijk overleg een tweeminutendebat inclusief stemmingen wenst te voeren voorafgaand aan de Landbouw- en Visserijraad dan kan dit debat inclusief stemmingen uiterlijk plaatsvinden op donderdag 10 december 2026.</span>",
-  "SoortWeergave": "Inbreng schriftelijk overleg",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -2857,7 +2821,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Inbreng verslag",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -2899,7 +2862,6 @@
   "Voortouwafkorting": "TK",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Plenair debat (wetgeving)",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -3089,7 +3051,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": "<span style=\"font-size:10px\">De spreektijd is vastgesteld op 5 minuten per fractie</span>",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -3216,7 +3177,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": false,
   "Noot": "SPREEKTIJD EERSTE TERMIJN 4 MINUTEN",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [],
   "bewindspersonen": [],
   "ministeries": [],
@@ -3242,7 +3202,6 @@
   "Voortouwafkorting": "TK",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Plenair debat (wetgeving)",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -3341,7 +3300,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": "<span style=\"font-size:10px\">De spreektijd is vastgesteld op 5 minuten per fractie</span>",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [],
   "bewindspersonen": [],
   "ministeries": [],
@@ -3367,7 +3325,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": false,
   "Noot": "SPREEKTIJD EERSTE TERMIJN 5 MINUTEN",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [],
   "bewindspersonen": [],
   "ministeries": [],
@@ -3393,7 +3350,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Procedurevergadering",
   "agendapunten": [
    {
     "volgorde": 8,
@@ -3524,7 +3480,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Procedurevergadering",
   "agendapunten": [
    {
     "volgorde": 20,
@@ -3619,7 +3574,6 @@
   "Voortouwafkorting": "TK",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Plenair debat (wetgeving)",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -3794,7 +3748,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": false,
   "Noot": "HERZIENE CONVOCATIE<br /><span style=\"font-size:12px\"><strong>Klimaatgerelateerde onderwerpen uit de geannoteerde agenda en het verslag van de vorige Milieuraad worden behandeld in het commissiedebat Energieraad van de commissie KGG op dinsdag 8 december 2026</strong>.</span><br /><br /><span style=\"font-size:12px\">In de eerste termijn geldt een indicatieve spreektijd van maximaal 4 minuten per fractie.</span>",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -3858,7 +3811,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": true,
   "Noot": "Indien u naar aanleiding van het schriftelijk overleg een tweeminutendebat wenst voorafgaand aan de formele Milieuraad, dient u dit aan te vragen tijdens de plenaire Regeling van Werkzaamheden van uiterlijk dinsdag 8 december 2026, zodat het tweeminutendebat en de stemmingen nog voorafgaand aan de formele Milieuraad van 11 december 2026 kunnen worden ingepland.",
-  "SoortWeergave": "Inbreng schriftelijk overleg",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -3917,7 +3869,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Inbreng feitelijke vragen",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -3959,7 +3910,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Inbreng feitelijke vragen",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -4001,7 +3951,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Inbreng feitelijke vragen",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -4043,7 +3992,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Inbreng feitelijke vragen",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -4085,7 +4033,6 @@
   "Voortouwafkorting": "VRO",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Inbreng feitelijke vragen",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -4142,7 +4089,6 @@
   "Voortouwafkorting": "VRO",
   "Besloten": true,
   "Noot": "<div><strong>HERZIENE CONVOCATIE </strong></div><div>(i.v.m. wijziging datum)</div>",
-  "SoortWeergave": "Inbreng feitelijke vragen",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -4186,7 +4132,6 @@
   "Voortouwafkorting": "TK",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Plenair debat (wetgeving)",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -5137,7 +5082,6 @@
   "Voortouwafkorting": "VRO",
   "Besloten": false,
   "Noot": "<strong>4e HERZIENE CONVOCATIE </strong><br />(i.v.m. toevoeging agendapunt*)<br /><br /><br />Spreektijd 5 minuten per fractie. ",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -5382,7 +5326,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Inbreng schriftelijk overleg",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -5426,7 +5369,6 @@
   "Voortouwafkorting": "FIN",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Procedurevergadering",
   "agendapunten": [
    {
     "volgorde": 11,
@@ -5487,7 +5429,6 @@
   "Voortouwafkorting": "TK",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Plenair debat (wetgeving)",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -5997,7 +5938,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": false,
   "Noot": "SPREEKTIJD EERSTE TERMIJN 5 MINUTEN",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [],
   "bewindspersonen": [],
   "ministeries": [],
@@ -6023,7 +5963,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": "<span style=\"color:rgb(0, 0, 128); font-size:12px\">De spreektijd is vastgesteld op 5 minuten per fractie in eerste termijn</span>",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -6212,7 +6151,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Inbreng verslag",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -6290,7 +6228,6 @@
   "Voortouwafkorting": "VRO",
   "Besloten": false,
   "Noot": "Spreektijd 5 minuten per fractie. ",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [],
   "bewindspersonen": [],
   "ministeries": [],
@@ -6316,7 +6253,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Procedurevergadering",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -6574,7 +6510,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": false,
   "Noot": "<strong>Aangekondige blokken beantwoording minister:</strong><ol><li>Algemeen en derde deltacommissie<em> (afgerond)</em></li><li>Droogte<em> (bezig)</em></li><li>Kaderrichtlijn water/waterkwaliteit</li><li>Milieu/pfas</li><li>Herprioritering</li><li>Waterveiligheid</li><li>Drinkwater</li><li>Overig</li></ol><br />De minister heeft toegezegd voorafgaand aan de hervatting een deel van de in de eerste termijn gestelde vragen schriftelijk te beantwoorden.",
-  "SoortWeergave": "Wetgevingsoverleg",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -7152,7 +7087,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": false,
   "Noot": "HERZIENE CONVOCATIE<br /><strong>Spreektijd aangepast</strong><br /><br />De indicatieve spreektijd is 7 minuten per fractie in de eerste termijn. De volgende fracties hebben om aanvullende spreektijd in de eerste termijn gevraagd:<br />PRO: 15 minuten<br />D66: 10 minuten<br />VVD: 10 minuten<br />CDA: 10 minuten<br />BBB: 20 minuten <br /><br />Van de overige fracties is geen verzoek tot aanvullende spreektijd ontvangen.<br /><br />De commissie voor IenW hanteert bij wetgevingsoverleggen waar begrotingsonderdelen staan geagendeerd dezelfde sprekersvolgorde als bij de begrotingsbehandeling (eerst de grootste oppositiepartij, dan de grootste coalitiepartij, vervolgens de een-na-grootste oppositiepartij en zo verder). <br /><br /><br /><br /><span style=\"font-size:12px\">N.b. er is een extra tijdblok gereserveerd op dinsdag 24 november van 16.30 uur tot 19.30 uur voor het geval het wetgevingsoverleg op 23 november niet kan worden afgerond.</span>",
-  "SoortWeergave": "Wetgevingsoverleg",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -7562,7 +7496,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": false,
   "Noot": "De technische briefing is geannuleerd wegens onvoldoende aanmeldingen.",
-  "SoortWeergave": "Technische briefing",
   "agendapunten": [],
   "bewindspersonen": [],
   "ministeries": [],
@@ -7609,7 +7542,6 @@
   "Voortouwafkorting": "TK",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Tweeminutendebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -7712,7 +7644,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": false,
   "Noot": "HERZIENE CONVOCATIE<br /><strong>Datum gewijzigd</strong><br /><br />In de eerste termijn geldt een indicatieve spreektijd van maximaal 4 minuten per fractie.",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -7827,7 +7758,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": false,
   "Noot": "<div> </div><span style=\"color:#0000CD\">SPREEKTIJD EERSTE TERMIJN 4  MINUTEN</span><br />Indien u naar aanleiding van dit commissiedebat een tweeminutendebat inclusief stemmingen wenst te voeren voorafgaand aan de Landbouw- en Visserijraad dan kan dit debat inclusief stemmingen uiterlijk plaatsvinden op donderdag 19 november 2026.",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -7873,7 +7803,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Technische briefing",
   "agendapunten": [],
   "bewindspersonen": [],
   "ministeries": [],
@@ -7940,7 +7869,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Procedurevergadering",
   "agendapunten": [
    {
     "volgorde": 6,
@@ -8166,7 +8094,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Procedurevergadering",
   "agendapunten": [
    {
     "volgorde": 9,
@@ -8309,7 +8236,6 @@
   "Voortouwafkorting": "VRO",
   "Besloten": false,
   "Noot": "<strong>HERZIENE AGENDA<br />(i.v.m. toevoeging agendapunten*)</strong>",
-  "SoortWeergave": "Procedurevergadering",
   "agendapunten": [
    {
     "volgorde": 8,
@@ -8379,7 +8305,6 @@
   "Voortouwafkorting": "TK",
   "Besloten": false,
   "Noot": "Toegevoegd tijdens de <a href=\"https://parlisweb.tweedekamer.nl/parlis/activiteit.aspx?id=0b520b92-daa9-4fa7-90af-097cde24bd95&tab=1\">Regeling van werkzaamheden</a> van 1 september 2026 (<a href=\"https://parlisweb.tweedekamer.nl/Parlis/activiteit.aspx?Id=428fb1ff-6383-4e82-91bd-f82f9a978d33\">CD 2/7</a>)",
-  "SoortWeergave": "Tweeminutendebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -8632,7 +8557,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Inbreng schriftelijk overleg",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -8676,7 +8600,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Inbreng schriftelijk overleg",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -8796,7 +8719,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Wetgevingsoverleg",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -9083,7 +9005,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": true,
   "Noot": "De inbrengtermijn is verplaatst naar dinsdag 17 november 2026, om 12.00 uur.",
-  "SoortWeergave": "Inbreng schriftelijk overleg",
   "agendapunten": [],
   "bewindspersonen": [],
   "ministeries": [],
@@ -9109,7 +9030,6 @@
   "Voortouwafkorting": "TK",
   "Besloten": false,
   "Noot": "Toegevoegd tijdens de <a href=\"https://parlisweb.tweedekamer.nl/parlis/activiteit.aspx?id=0b520b92-daa9-4fa7-90af-097cde24bd95\">Regeling van werkzaamheden</a> van 1 september 2026",
-  "SoortWeergave": "Plenair debat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -9310,7 +9230,6 @@
   "Voortouwafkorting": "TK",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Plenair debat (wetgeving)",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -9562,7 +9481,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Technische briefing",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -9632,7 +9550,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [],
   "bewindspersonen": [],
   "ministeries": [],
@@ -9658,7 +9575,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Technische briefing",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -9726,7 +9642,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": false,
   "Noot": "HERZIENE CONVOCATIE<br /><strong>Uitgesteld tot na het kerstreces</strong><br /><br />In de eerste termijn geldt een indicatieve spreektijd van maximaal 4 minuten per fractie.",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [],
   "bewindspersonen": [],
   "ministeries": [],
@@ -9752,7 +9667,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Technische briefing",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -9830,7 +9744,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": "<span style=\"font-size:12px\">De spreektijd is vastgesteld op 5 minuten per fractie in eerste termijn</span>",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [],
   "bewindspersonen": [],
   "ministeries": [],
@@ -9856,7 +9769,6 @@
   "Voortouwafkorting": "TK",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Plenair debat (wetgeving)",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -10260,7 +10172,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Procedurevergadering",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -10572,7 +10483,6 @@
   "Voortouwafkorting": "TK",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Plenair debat (wetgeving)",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -11058,7 +10968,6 @@
   "Voortouwafkorting": "TK",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Plenair debat (wetgeving)",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -11321,7 +11230,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Rondetafelgesprek",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -11502,7 +11410,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": false,
   "Noot": "SPREEKTIJD EERSTE TERMIJN 5 MINUTEN",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -11644,7 +11551,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [],
   "bewindspersonen": [],
   "ministeries": [],
@@ -11670,7 +11576,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Procedurevergadering",
   "agendapunten": [
    {
     "volgorde": 10,
@@ -11836,7 +11741,6 @@
   "Voortouwafkorting": "TK",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Plenair debat (wetgeving)",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -11986,7 +11890,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Procedurevergadering",
   "agendapunten": [
    {
     "volgorde": 6,
@@ -12130,7 +12033,6 @@
   "Voortouwafkorting": "FIN",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Procedurevergadering",
   "agendapunten": [
    {
     "volgorde": 2,
@@ -12177,7 +12079,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Technische briefing",
   "agendapunten": [],
   "bewindspersonen": [],
   "ministeries": [],
@@ -12244,7 +12145,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": false,
   "Noot": "<br />De volgende leden hebben zich aangemeld: Köse (D66), Peter de Groot (VVD), Kröger (PRO), Zwinkels (CDA) en Kostić (PvdD).",
-  "SoortWeergave": "Technische briefing",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -12317,7 +12217,6 @@
   "Voortouwafkorting": "VRO",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Procedurevergadering",
   "agendapunten": [
    {
     "volgorde": 5,
@@ -12375,7 +12274,6 @@
   "Voortouwafkorting": "TK",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Plenair debat (wetgeving)",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -13078,7 +12976,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Technische briefing",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -13156,7 +13053,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Technische briefing",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -13231,7 +13127,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Technische briefing",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -13299,7 +13194,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Rondetafelgesprek",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -13436,7 +13330,6 @@
   "Voortouwafkorting": "FIN",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Procedurevergadering",
   "agendapunten": [
    {
     "volgorde": 15,
@@ -13481,7 +13374,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Rondetafelgesprek",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -13608,7 +13500,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [],
   "bewindspersonen": [],
   "ministeries": [],
@@ -13634,7 +13525,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Technische briefing",
   "agendapunten": [],
   "bewindspersonen": [],
   "ministeries": [],
@@ -13689,7 +13579,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Technische briefing",
   "agendapunten": [],
   "bewindspersonen": [],
   "ministeries": [],
@@ -13746,7 +13635,6 @@
   "Voortouwafkorting": "TK",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Plenair debat (wetgeving)",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -14080,7 +13968,6 @@
   "Voortouwafkorting": "TK",
   "Besloten": false,
   "Noot": "Toegevoegd tijdebns de <a href=\"https://parlisweb.tweedekamer.nl/parlis/activiteit.aspx?id=793ca2e8-4963-4a8b-b689-a62d007ab555\">Regeling van werkzaamheden</a> van 8 oktober 2026 (<a href=\"https://parlisweb.tweedekamer.nl/parlis/activiteit.aspx?id=1624b281-9466-4593-a340-288204c751ed\">CD 7/10</a>)",
-  "SoortWeergave": "Tweeminutendebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -14279,7 +14166,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Technische briefing",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -14355,7 +14241,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Procedurevergadering",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -14697,7 +14582,6 @@
   "Voortouwafkorting": "FIN",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Wetgevingsoverleg",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -14892,7 +14776,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": "Spreektijd per fractie voor <strong>de eerste en tweede termijn gezamenlijk</strong>:<ul><li>D66, VVD, PRO, PVV, CDA: 9 minuten</li><li>JA21, FvD, Groep Markuszower, BBB, CU, Denk, PvdD, SGP, SP, 50Plus: 6 minuten</li><li>Volt, lid Keijzer: 3 minuten</li></ul>",
-  "SoortWeergave": "Notaoverleg",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -15160,7 +15043,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": true,
   "Noot": "<strong>Geen</strong> mogelijkheid tot tweeminutendebat ivm herfstreces. ",
-  "SoortWeergave": "Inbreng schriftelijk overleg",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -15234,7 +15116,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Technische briefing",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -15300,7 +15181,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": false,
   "Noot": "HERZIENE CONVOCATIE<br /><strong>Verloop wetgevingsoverleg toegevoegd</strong><br /><br />De indicatieve spreektijd is 4 minuten per fractie.<br />De spreektijd voor de rapporteurs is 8 (2x4) minuten.<br /> ",
-  "SoortWeergave": "Wetgevingsoverleg",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -15432,7 +15312,6 @@
   "Voortouwafkorting": "VRO",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Inbreng feitelijke vragen",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -15474,7 +15353,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Technische briefing",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -15552,7 +15430,6 @@
   "Voortouwafkorting": "TK",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Tweeminutendebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -15654,7 +15531,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": false,
   "Noot": "<span style=\"color:rgb(0, 0, 128); font-size:13px\">SPREEKTIJD EERSTE TERMIJN 4 MINUTEN</span>",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -15972,7 +15848,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": "<span style=\"color:rgb(0, 0, 128); font-size:12px\">De spreektijd per fractie is vastgesteld op 4 minuten in eerste termijn.</span><br /><br /><span style=\"color:rgb(0, 0, 128); font-size:12px\">Indien een van de leden een tweeminutendebat inclusief stemmingen wenst te voeren dan dient daartoe een verzoek gedaan te worden tijdens de Regeling van Werkzaamheden op dinsdag 13 oktober 2026</span>",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -16141,7 +16016,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Technische briefing",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -16222,7 +16096,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Procedurevergadering",
   "agendapunten": [
    {
     "volgorde": 10,
@@ -16569,7 +16442,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": "<span style=\"font-size:12px\">De spreektijd is vastgesteld op 5 minuten per fractie in eerste termijn</span>",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -16842,7 +16714,6 @@
   "Voortouwafkorting": "VRO",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Procedurevergadering",
   "agendapunten": [
    {
     "volgorde": 8,
@@ -16923,7 +16794,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Inbreng feitelijke vragen",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -16967,7 +16837,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Inbreng feitelijke vragen",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -17009,7 +16878,6 @@
   "Voortouwafkorting": "FIN",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Wetgevingsoverleg",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -17194,7 +17062,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Inbreng feitelijke vragen",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -17238,7 +17105,6 @@
   "Voortouwafkorting": "TK",
   "Besloten": false,
   "Noot": "Toegevoegd tijdens de <a href=\"https://parlisweb.tweedekamer.nl/parlis/activiteit.aspx?id=688c0144-a4e7-43e6-9dc0-a23204b3432f\">Regeling van werkzaamheden</a> van 30 juni 2026 (<a href=\"https://parlisweb.tweedekamer.nl/parlis/activiteit.aspx?id=091511fd-f12c-4d44-b175-aa07c0585a26\">CD 25/6</a>)",
-  "SoortWeergave": "Tweeminutendebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -17447,7 +17313,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": false,
   "Noot": "HERZIENE CONVOCATIE<br /><strong>Datum gewijzigd, agendapunten toegevoegd</strong><br /><br /><span style=\"font-size:12px\">In de eerste termijn geldt een indicatieve spreektijd van maximaal 4 minuten per fractie.</span>",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -17631,7 +17496,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Inbreng verslag",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -17673,7 +17537,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Inbreng verslag",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -17715,7 +17578,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": false,
   "Noot": "HERZIENE CONVOCATIE<br /><strong>Agendapunten toegevoegd</strong><br /><br />In de eerste termijn geldt een indicatieve spreektijd van maximaal 5 minuten per fractie.",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [],
   "bewindspersonen": [],
   "ministeries": [],
@@ -17741,7 +17603,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [],
   "bewindspersonen": [],
   "ministeries": [],
@@ -17767,7 +17628,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": false,
   "Noot": "SPREEKTIJD EERSTE TERMIJN 5 MINUTEN",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -17925,7 +17785,6 @@
   "Voortouwafkorting": "FIN",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Procedurevergadering",
   "agendapunten": [
    {
     "volgorde": 14,
@@ -17996,7 +17855,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": false,
   "Noot": "HERZIENE CONVOCATIE<br /><strong>Tijdstip gewijzigd, staatssecretaris I&W aanwezig, agendapunt toegevoegd</strong><br /><br /><span style=\"font-size:12px\">In de eerste termijn geldt een indicatieve spreektijd van maximaal 4 minuten per fractie.</span>",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [],
   "bewindspersonen": [],
   "ministeries": [],
@@ -18022,7 +17880,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": false,
   "Noot": "HERZIENE CONVOCATIE<br /><strong>Agendapunten toegevoegd</strong><br /><br />In de eerste termijn geldt een indicatieve spreektijd van maximaal 5 minuten per fractie.",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -18333,7 +18190,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Rondetafelgesprek",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -18468,7 +18324,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Inbreng feitelijke vragen",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -18512,7 +18367,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Inbreng feitelijke vragen",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -18554,7 +18408,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [],
   "bewindspersonen": [],
   "ministeries": [],
@@ -18580,7 +18433,6 @@
   "Voortouwafkorting": "TK",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Tweeminutendebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -18704,7 +18556,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Procedurevergadering",
   "agendapunten": [
    {
     "volgorde": 7,
@@ -18895,7 +18746,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": false,
   "Noot": "<span style=\"font-size:12px\">HERZIENE CONVOCATIE<br /><strong>Tijdstip gewijzigd i.v.m. planning tweeminutendebat</strong><br /><br />In de eerste termijn geldt een indicatieve spreektijd van maximaal 4 minuten per fractie.<br /><br />Indien u naar aanleiding van het commissiedebat een tweeminutendebat wenst te voeren voorafgaand aan de Formele Milieuraad, dient u dit aan te vragen tijdens de plenaire Regeling van Werkzaamheden van uiterlijk dinsdag 6 oktober 2026, zodat het tweeminutendebat en de stemmingen nog voorafgaand aan de Formele Milieuraad van 12 oktober kunnen worden ingepland.</span><br /> ",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -19047,7 +18897,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Technische briefing",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -19153,7 +19002,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Procedurevergadering",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -19560,7 +19408,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": false,
   "Noot": "<span style=\"font-size:12px\">HERZIENE CONVOCATIE</span><br /><strong>Agendapunten toegevoegd</strong><br /><br /><span style=\"font-size:12px\">In de eerste termijn geldt een indicatieve spreektijd van maximaal 5 minuten per fractie.</span>",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -19795,7 +19642,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Inbreng feitelijke vragen",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -19839,7 +19685,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Inbreng schriftelijk overleg",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -19883,7 +19728,6 @@
   "Voortouwafkorting": "TK",
   "Besloten": false,
   "Noot": "Toegevoegd tijdens de <a href=\"https://parlisweb.tweedekamer.nl/parlis/activiteit.aspx?id=b11352e6-685e-456a-8368-407e26dd3c84\">Regeling van werkzaamheden</a> van 17 maart 2026 (<a href=\"https://parlisweb.tweedekamer.nl/parlis/activiteit.aspx?id=cc1b8198-024d-486d-88ad-9dc91a2b9cd4\">CD 12/3</a>)",
-  "SoortWeergave": "Tweeminutendebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -20005,7 +19849,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Inbreng verslag",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -20047,7 +19890,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Inbreng verslag",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -20089,7 +19931,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Technische briefing",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -20169,7 +20010,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Rondetafelgesprek",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -20370,7 +20210,6 @@
   "Voortouwafkorting": "FIN",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Inbreng verslag",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -20412,7 +20251,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": "<span style=\"font-size:12px\">De spreektijd is vastgesteld op 5 minuten per fractie in eerste termijn</span>",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -20650,7 +20488,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Technische briefing",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -20718,7 +20555,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Technische briefing",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -20784,7 +20620,6 @@
   "Voortouwafkorting": "TK",
   "Besloten": false,
   "Noot": "Toegevoegd tijdens de <a href=\"https://parlisweb.tweedekamer.nl/parlis/Activiteit.aspx?Id=0b520b92-daa9-4fa7-90af-097cde24bd95&tab=1\">Regeling van werkzaamheden</a> van 1 september 2026",
-  "SoortWeergave": "Plenair debat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -21144,7 +20979,6 @@
   "Voortouwafkorting": "TK",
   "Besloten": false,
   "Noot": "Toegevoegd tijdens de <a href=\"https://parlisweb.tweedekamer.nl/parlis/activiteit.aspx?id=91598758-c88b-4041-8c6a-531e043a1041\">Regeling van werkzaamheden</a> van 8 september 2026 (<a href=\"https://parlisweb.tweedekamer.nl/parlis/activiteit.aspx?id=dbcf5f40-e3ed-4af7-8c5c-5479529569a5\">CD 3/9</a>)",
-  "SoortWeergave": "Tweeminutendebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -21455,7 +21289,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [],
   "bewindspersonen": [],
   "ministeries": [],
@@ -21481,7 +21314,6 @@
   "Voortouwafkorting": "TK",
   "Besloten": false,
   "Noot": "Toegevoegd tijdens de<a href=\"https://parlisweb.tweedekamer.nl/parlis/activiteit.aspx?id=5d452570-a329-480d-8d03-03b8aea201bc\"> Regeling van werkzaamheden</a> van 10 september 2026",
-  "SoortWeergave": "Tweeminutendebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -21614,7 +21446,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Inbreng feitelijke vragen",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -21656,7 +21487,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": false,
   "Noot": "<br />De volgende leden hebben zich aangemeld: Vellinga-Beemsterboer (D66), Schutz (VVD), Kröger (PRO) en Van der Plas <em>of</em> Wiersma (BBB).",
-  "SoortWeergave": "Technische briefing",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -21716,7 +21546,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Inbreng feitelijke vragen",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -21760,7 +21589,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Inbreng feitelijke vragen",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -21804,7 +21632,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": "<span style=\"font-size:12px\">De spreektijd is vastgesteld op 5 minuten per fractie in eerste termijn</span>",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -22047,7 +21874,6 @@
   "Voortouwafkorting": "TK",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Tweeminutendebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -22234,7 +22060,6 @@
   "Voortouwafkorting": "TK",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Tweeminutendebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -22375,7 +22200,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": false,
   "Noot": "HERZIENE CONVOCATIE<br /><strong>Position papers toegevoegd</strong><br /><br />De volgende leden hebben zich aangemeld: Vellinga-Beemsterboer (D66), Schutz (VVD), Boelsma-Hoekstra (CDA), Goudzwaard (JA21), Heutink (Groep Markuszower) en Grinwis (CU).",
-  "SoortWeergave": "Rondetafelgesprek",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -22543,7 +22367,6 @@
   "Voortouwafkorting": "FIN",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Procedurevergadering",
   "agendapunten": [
    {
     "volgorde": 10,
@@ -22594,7 +22417,6 @@
   "Voortouwafkorting": "TK",
   "Besloten": false,
   "Noot": "Toegevoegd tijdens de <a href=\"https://parlisweb.tweedekamer.nl/parlis/activiteit.aspx?id=4312ae5c-55af-4aa1-bc46-381bd5d311d0\">Regeling van werkzaamheden</a> van 25 maart 2026",
-  "SoortWeergave": "Plenair debat (wetgeving)",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -22781,7 +22603,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": false,
   "Noot": "<br />De volgende leden hebben zich aangemeld: Vellinga (D66), Schutz (VVD), Zalinyan (PRO), Boelsma (CDA), Goudzwaard (JA21) en Wiersma (BBB).",
-  "SoortWeergave": "Technische briefing",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -22876,7 +22697,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Rondetafelgesprek",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -23000,7 +22820,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": false,
   "Noot": "SPREEKTIJD EERSTE TERMIJN 4 MINUTEN",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -23133,7 +22952,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Technische briefing",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -23226,7 +23044,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Technische briefing",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -23292,7 +23109,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Procedurevergadering",
   "agendapunten": [
    {
     "volgorde": 6,
@@ -23412,7 +23228,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Procedurevergadering",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -23624,7 +23439,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Technische briefing",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -23700,7 +23514,6 @@
   "Voortouwafkorting": "TK",
   "Besloten": false,
   "Noot": "Toegevoegd tijdens de <a href=\"https://parlisweb.tweedekamer.nl/parlis/activiteit.aspx?id=3daffaed-f354-4822-8284-46a285b7b2ed\">Regeling van werkzaamheden</a> van 23 juni (<a href=\"https://parlisweb.tweedekamer.nl/parlis/activiteit.aspx?id=ccdd516d-baf7-4650-904d-ae1974feda29\">CD 18/6</a>)",
-  "SoortWeergave": "Tweeminutendebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -23854,7 +23667,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": "<span style=\"color:rgb(0, 0, 128); font-size:12px\">De spreektijd per fractie is vastgesteld op 4 minuten in eerste termijn.</span><br /><br /><span style=\"color:rgb(0, 0, 128); font-size:12px\">Indien een van de leden een tweeminutendebat inclusief stemmingen wenst te voeren dan dient daartoe een verzoek gedaan te worden tijdens de Regeling van Werkzaamheden op dinsdag 22 september 2026</span>",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [],
   "bewindspersonen": [],
   "ministeries": [],
@@ -23880,7 +23692,6 @@
   "Voortouwafkorting": "VRO",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Procedurevergadering",
   "agendapunten": [
    {
     "volgorde": 5,
@@ -23925,7 +23736,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": false,
   "Noot": "SPREEKTIJD EERSTE TERMIJN 4  MINUTEN<br /><br />Indien u naar aanleiding van dit commissiedebat een tweeminutendebat inclusief stemmingen wenst te voeren voorafgaand aan de Landbouw- en Visserijraad dan kan dit debat inclusief stemmingen uiterlijk plaatsvinden op donderdag 24 september 2026.",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -24012,7 +23822,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Procedurevergadering",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -24282,7 +24091,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Inbreng schriftelijk overleg",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -24357,7 +24165,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Wetgevingsoverleg",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -24678,7 +24485,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Inbreng feitelijke vragen",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -24720,7 +24526,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Inbreng feitelijke vragen",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -24764,7 +24569,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Inbreng feitelijke vragen",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -24806,7 +24610,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Inbreng feitelijke vragen",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -24848,7 +24651,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Inbreng feitelijke vragen",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -24890,7 +24692,6 @@
   "Voortouwafkorting": "VRO",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Inbreng feitelijke vragen",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -24932,7 +24733,6 @@
   "Voortouwafkorting": "FIN",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Technische briefing",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -25026,7 +24826,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": true,
   "Noot": "<span style=\"color:rgb(0, 0, 128); font-size:12px\">Indien u naar aanleiding van het schriftelijk overleg een tweeminutendebat inclusief stemmingen wenst te voeren voorafgaand aan de Landbouw- en Visserijraad dan kan dit debat inclusief stemmingen uiterlijk plaatsvinden op donderdag 24 september 2026.</span>",
-  "SoortWeergave": "Inbreng schriftelijk overleg",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -25146,7 +24945,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Inbreng schriftelijk overleg",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -25190,7 +24988,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Technische briefing",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -25246,7 +25043,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Rondetafelgesprek",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -25378,7 +25174,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Rondetafelgesprek",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -25478,7 +25273,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Technische briefing",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -25566,7 +25360,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Technische briefing",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -25674,7 +25467,6 @@
   "Voortouwafkorting": "TK",
   "Besloten": false,
   "Noot": "<span style=\"font-size:12px\">Toegevoegd tijdens de <a href=\"https://parlisweb.tweedekamer.nl/parlis/activiteit.aspx?id=8f336abf-2ff1-4367-9d38-941afc112e00&tab=1\">Regeling van werkzaamheden</a> van 21 mei 2026</span>",
-  "SoortWeergave": "Plenair debat (wetgeving)",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -25809,7 +25601,6 @@
   "Voortouwafkorting": "FIN",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Procedurevergadering",
   "agendapunten": [
    {
     "volgorde": 19,
@@ -25894,7 +25685,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Technische briefing",
   "agendapunten": [],
   "bewindspersonen": [],
   "ministeries": [],
@@ -25920,7 +25710,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Procedurevergadering",
   "agendapunten": [
    {
     "volgorde": 17,
@@ -26340,7 +26129,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Procedurevergadering",
   "agendapunten": [
    {
     "volgorde": 14,
@@ -26691,7 +26479,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Technische briefing",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -26762,7 +26549,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": "<span style=\"color:rgb(51, 51, 51); font-size:11px\">De spreektijd is vastgesteld op 1 minuut en 40 seconden per fractie in tweede termijn (een derde van de spreektijd in eerste termijn)</span>",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -27176,7 +26962,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Procedurevergadering",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -27767,7 +27552,6 @@
   "Voortouwafkorting": "VRO",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Procedurevergadering",
   "agendapunten": [
    {
     "volgorde": 9,
@@ -27898,7 +27682,6 @@
   "Voortouwafkorting": "TK",
   "Besloten": false,
   "Noot": "Toegevoegd tijdens de <a href=\"https://parlisweb.tweedekamer.nl/parlis/activiteit.aspx?id=4312ae5c-55af-4aa1-bc46-381bd5d311d0\">Regeling van werkzaamheden</a> van 25 maart 2026",
-  "SoortWeergave": "Plenair debat (wetgeving)",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -28003,7 +27786,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Wetgevingsoverleg",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -28124,7 +27906,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Inbreng verslag",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -28168,7 +27949,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Inbreng schriftelijk overleg",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -28242,7 +28022,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": false,
   "Noot": "<span style=\"color:rgb(0, 0, 128); font-size:13px\">SPREEKTIJD EERSTE TERMIJN 4 MINUTEN</span>",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [],
   "bewindspersonen": [],
   "ministeries": [],
@@ -28268,7 +28047,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": false,
   "Noot": "SPREEKTIJD EERSTE TERMIJN 4 MINUTEN<br /> ",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -28381,7 +28159,6 @@
   "Voortouwafkorting": "TK",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Tweeminutendebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -28505,7 +28282,6 @@
   "Voortouwafkorting": "TK",
   "Besloten": false,
   "Noot": "Toegevoegd tijdens de <a href=\"https://parlisweb.tweedekamer.nl/parlis/activiteit.aspx?id=829e0273-0939-4296-959a-7cd72321ba36\">Regeling van werkzaamheden</a> van 16 april 2026",
-  "SoortWeergave": "Plenair debat (wetgeving)",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -28605,7 +28381,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Technische briefing",
   "agendapunten": [],
   "bewindspersonen": [],
   "ministeries": [],
@@ -28631,7 +28406,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": true,
   "Noot": "<span style=\"color:rgb(0, 0, 128); font-size:12px\">Indien u naar aanleiding van dit schriftelijk overleg een tweeminutendebat inclusief stemmingen wenst te voeren voorafgaand aan de Landbouw- en Visserijraad dan kan dit debat inclusief stemmingen uiterlijk plaatsvinden op donderdag 3 september.</span>",
-  "SoortWeergave": "Inbreng schriftelijk overleg",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -28705,7 +28479,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": true,
   "Noot": "<strong>Geen </strong><span style=\"color:rgb(0, 0, 128); font-size:12px\">mogelijkheid tot tweeminutendebat ivm zomerreces.</span>",
-  "SoortWeergave": "Inbreng schriftelijk overleg",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -28764,7 +28537,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Inbreng schriftelijk overleg",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -28808,7 +28580,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Inbreng schriftelijk overleg",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -28867,7 +28638,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": true,
   "Noot": "<strong>Geen </strong>mogelijkheid tot tweeminutendebat  ivm zomerreces.",
-  "SoortWeergave": "Inbreng schriftelijk overleg",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -28957,7 +28727,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Inbreng schriftelijk overleg",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -29001,7 +28770,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Inbreng verslag",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -29043,7 +28811,6 @@
   "Voortouwafkorting": "TK",
   "Besloten": false,
   "Noot": "Toegevoegd tijdens de <a href=\"https://parlisweb.tweedekamer.nl/parlis/activiteit.aspx?id=95d731a1-93e7-4069-8782-7f5b7d4e9334\">Regeling van werkzaamheden</a> van 24 juni 2026 (<a href=\"https://parlisweb.tweedekamer.nl/parlis/activiteit.aspx?id=bab18f45-cf9c-441f-96cf-fbe1e2785079\">CD 24/6</a>)",
-  "SoortWeergave": "Tweeminutendebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -29296,7 +29063,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": "<span style=\"color:rgb(51, 51, 51); font-size:11px\">De spreektijd is vastgesteld op 5 minuten per fractie in eerste termijn</span>",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -29456,7 +29222,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": "<span style=\"color:rgb(51, 51, 51); font-size:11px\">De spreektijd is vastgesteld op 5 minuten per fractie in eerste termijn.</span>",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [],
   "bewindspersonen": [],
   "ministeries": [],
@@ -29482,7 +29247,6 @@
   "Voortouwafkorting": "FIN",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Procedurevergadering",
   "agendapunten": [
    {
     "volgorde": 12,
@@ -29575,7 +29339,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": "<span style=\"color:rgb(51, 51, 51); font-size:11px\">De spreektijd is vastgesteld op 5 minuten per fractie in eerste termijn.</span>",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -29989,7 +29752,6 @@
   "Voortouwafkorting": "TK",
   "Besloten": false,
   "Noot": "Aangevraagd tijdens de <a href=\"https://parlisweb.tweedekamer.nl/parlis/activiteit.aspx?id=ad6b8f2b-312e-40bc-9dfe-85a429c1272e\">Regeling van werkzaamheden</a> van 31 maart 2026",
-  "SoortWeergave": "Plenair debat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -30773,7 +30535,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Procedurevergadering",
   "agendapunten": [
    {
     "volgorde": 6,
@@ -30951,7 +30712,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Procedurevergadering",
   "agendapunten": [
    {
     "volgorde": 7,
@@ -31155,7 +30915,6 @@
   "Voortouwafkorting": "TK",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Plenair debat (wetgeving)",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -31279,7 +31038,6 @@
   "Voortouwafkorting": "TK",
   "Besloten": false,
   "Noot": "Toegevoegd tijdens de <a href=\"https://parlisweb.tweedekamer.nl/parlis/activiteit.aspx?id=831cac35-f8b0-4ecb-a699-f4d738735012\">Regeling van werkzaamheden</a> van 27 mei 2026 (CD <a href=\"https://parlisweb.tweedekamer.nl/parlis/activiteit.aspx?id=f964e03d-7a6f-404c-8cc9-0c9ab0e77a51\">19/5</a> en <a href=\"https://parlisweb.tweedekamer.nl/parlis/activiteit.aspx?id=c0ab5733-7456-47a7-b34c-317ee0547e9c\">26/5</a>)",
-  "SoortWeergave": "Tweeminutendebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -31628,7 +31386,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Procedurevergadering",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -32259,7 +32016,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Wetgevingsoverleg",
   "agendapunten": [],
   "bewindspersonen": [
    {
@@ -32296,7 +32052,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Inbreng schriftelijk overleg",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -32340,7 +32095,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Rondetafelgesprek",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -32440,7 +32194,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Inbreng verslag",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -32484,7 +32237,6 @@
   "Voortouwafkorting": "TK",
   "Besloten": false,
   "Noot": "Toegevoegd tijdens de <a href=\"https://parlisweb.tweedekamer.nl/parlis/activiteit.aspx?id=13112a63-b2b6-448a-94b7-d25f7d5c7f10\">Regeling van werkzaamheden</a> van 16 juni 2026 (<a href=\"https://parlisweb.tweedekamer.nl/parlis/activiteit.aspx?id=d5ecd5ac-8b62-44cd-bbb7-96aa0e2b87e6\">CD 11/6</a>)",
-  "SoortWeergave": "Tweeminutendebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -32737,7 +32489,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Rondetafelgesprek",
   "agendapunten": [],
   "bewindspersonen": [],
   "ministeries": [],
@@ -32763,7 +32514,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": false,
   "Noot": "HERZIENE CONVOCATIE<br /><strong>Agendapunt toegevoegd</strong><br /><br /><span style=\"font-size:12px\">In de eerste termijn geldt een indicatieve spreektijd van maximaal 5 minuten per fractie.</span>",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -33126,7 +32876,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": false,
   "Noot": "De hier gerelateerde derdenbrieven worden betrokken bij het plenair Debat over de Samenhangende aanpak landbouw, natuur en stikstof.<div> </div>",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -33224,7 +32973,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Technische briefing",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -33297,7 +33045,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": false,
   "Noot": "HERZIENE CONVOCATIE<br /><strong>Sprekers en position papers toegevoegd</strong><br /><br />De volgende leden hebben zich aangemeld: Vellinga-Beemsterboer (D66), Schutz (VVD), Bromet (GL-PvdA), Boelsma-Hoekstra (CDA), Heutink (Groep Markuszower), Wiersma (BBB) en Kostić (PvdD) .",
-  "SoortWeergave": "Rondetafelgesprek",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -33532,7 +33279,6 @@
   "Voortouwafkorting": "TK",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Tweeminutendebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -33654,7 +33400,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Rondetafelgesprek",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -33824,7 +33569,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Technische briefing",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -33890,7 +33634,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": "<span style=\"font-size:12px\">De spreektijd is vastgesteld op 5 minuten per fractie in eerste termijn</span>",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [],
   "bewindspersonen": [],
   "ministeries": [],
@@ -33916,7 +33659,6 @@
   "Voortouwafkorting": "FIN",
   "Besloten": false,
   "Noot": "Leden die wensen deel te nemen aan het commissiedebat wordt verzocht zich aan te melden via het tabblad deelnemers bij de activiteit in Parlis",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -34234,7 +33976,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Technische briefing",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -34302,7 +34043,6 @@
   "Voortouwafkorting": "VRO",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Procedurevergadering",
   "agendapunten": [
    {
     "volgorde": 4,
@@ -34347,7 +34087,6 @@
   "Voortouwafkorting": "TK",
   "Besloten": false,
   "Noot": "<span style=\"font-size:12px\">Toegevoegd tijdens de <a href=\"https://parlisweb.tweedekamer.nl/parlis/activiteit.aspx?id=4fe9be5b-546d-407e-8201-279459ee07d2&tab=1\">Regeling van werkzaamheden</a> van 12 mei 2026 (<a href=\"https://parlisweb.tweedekamer.nl/Parlis/activiteit.aspx?Id=ed546f1b-8425-4551-8c98-db10c03dab6a\">CD 23/4</a>)</span>",
-  "SoortWeergave": "Tweeminutendebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -34646,7 +34385,6 @@
   "Voortouwafkorting": "TK",
   "Besloten": false,
   "Noot": "Toegevoegd tijdens de <a href=\"https://parlisweb.tweedekamer.nl/parlis/activiteit.aspx?id=13112a63-b2b6-448a-94b7-d25f7d5c7f10\">Regeling van werkzaamheden</a> van 16 juni 2026 (<a href=\"https://parlisweb.tweedekamer.nl/parlis/activiteit.aspx?id=eeb8cefc-c513-4f1d-8f28-7b16dfeaa259\">CD 18/6</a>)",
-  "SoortWeergave": "Tweeminutendebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -34843,7 +34581,6 @@
   "Voortouwafkorting": "FIN",
   "Besloten": false,
   "Noot": "Leden die wensen deel te nemen aan het commissiedebat wordt verzocht zich aan te melden via het tabblad deelnemers bij de activiteit in Parlis.",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -35140,7 +34877,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Procedurevergadering",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -35353,7 +35089,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": "<div> </div><div>De spreektijd per fractie is vastgesteld op 4 minuten in eerste termijn.<br /><br />Indien een van de leden een tweeminutendebat inclusief stemmingen wenst te voeren dan dient daartoe een verzoek gedaan te worden tijdens de Regeling van Werkzaamheden op dinsdag 16 juni 2026</div>",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -35502,7 +35237,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Inbreng feitelijke vragen",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -35546,7 +35280,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Procedurevergadering",
   "agendapunten": [
    {
     "volgorde": 11,
@@ -35759,7 +35492,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [],
   "bewindspersonen": [
    {
@@ -35792,7 +35524,6 @@
   "Voortouwafkorting": "FIN",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Procedurevergadering",
   "agendapunten": [
    {
     "volgorde": 10,
@@ -35864,7 +35595,6 @@
   "Voortouwafkorting": "TK",
   "Besloten": false,
   "Noot": "Toegevoegd tijdens de <a href=\"https://parlisweb.tweedekamer.nl/parlis/activiteit.aspx?id=8f325008-82f6-43b3-bc2e-68d09e7006db\">Regeling van werkzaamheden</a> van 11 juni 2026 (<a href=\"https://parlisweb.tweedekamer.nl/parlis/activiteit.aspx?id=774fd9c4-c268-4e7a-80be-25b5ae74b7dc\">CD 10/6</a>)",
-  "SoortWeergave": "Tweeminutendebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -36062,7 +35792,6 @@
   "Voortouwafkorting": "TK",
   "Besloten": false,
   "Noot": "Toegevoegd tijdens de <a href=\"https://parlisweb.tweedekamer.nl/parlis/activiteit.aspx?id=95c4049b-c46e-4c96-966f-d526bea694af&tab=1\">Regeling van werkzaamheden</a> van 21 april 2026",
-  "SoortWeergave": "Tweeminutendebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -36180,7 +35909,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Rondetafelgesprek",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -36301,7 +36029,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Technische briefing",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -36369,7 +36096,6 @@
   "Voortouwafkorting": "FIN",
   "Besloten": false,
   "Noot": "Leden die wensen deel te nemen aan het commissiedebat wordt verzocht zich aan te melden via het tabblad deelnemers bij de activiteit in Parlis.",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [],
   "bewindspersonen": [],
   "ministeries": [],
@@ -36395,7 +36121,6 @@
   "Voortouwafkorting": "TK",
   "Besloten": false,
   "Noot": "Toegevoegd tijdens de <a href=\"https://parlisweb.tweedekamer.nl/parlis/activiteit.aspx?id=13112a63-b2b6-448a-94b7-d25f7d5c7f10\">Regeling van werkzaamheden</a> van 16 juni 2026 (<a href=\"https://parlisweb.tweedekamer.nl/parlis/activiteit.aspx?id=bc5bcb7d-1f3a-430a-aed1-0ea7bb2d0392\">CD 16/6</a>)",
-  "SoortWeergave": "Tweeminutendebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -36544,7 +36269,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": false,
   "Noot": "Indien u naar aanleiding van dit commissiedebat een tweeminutendebat inclusief stemmingen wenst te voeren voorafgaand aan de Landbouw- en Visserijraad dan kan dit debat inclusief stemmingen uiterlijk plaatsvinden op donderdag 18 juni 2026.<br />Het commissiedebat Landbouw- en Visserijraad is deze keer samengevoegd met het tot nader uitgestelde commissiedebat Visserij van 4 februari 2026.<br /><br />SPREEKTIJD EERSTE TERMIJN 4 MINUTEN",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -37041,7 +36765,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Procedurevergadering",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -37389,7 +37112,6 @@
   "Voortouwafkorting": "TK",
   "Besloten": false,
   "Noot": "Toegevoegd tijdens de <a href=\"https://parlisweb.tweedekamer.nl/parlis/activiteit.aspx?id=477afd86-b8e3-43e5-9ba4-1d723796d81d\">Regeling van werkzaamheden</a> van 9 juni 2026 (<a href=\"https://parlisweb.tweedekamer.nl/parlis/activiteit.aspx?id=fb935cc4-e723-4cf3-a253-372a16bca1f1\">CD 4/6</a>)",
-  "SoortWeergave": "Tweeminutendebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -37662,7 +37384,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": true,
   "Noot": "HERZIENE CONVOCATIE<br /><strong>Geannoteerde agenda ontvangen</strong><br /><br />Indien u naar aanleiding van het schriftelijk overleg een tweeminutendebat wenst te voeren voorafgaand aan de Formele Milieuraad, dient u dit aan te vragen tijdens de plenaire Regeling van Werkzaamheden van uiterlijk dinsdag 23 juni 2026, zodat het tweeminutendebat en de stemmingen nog voorafgaand aan de Formele Milieuraad van 25 juni kunnen worden ingepland.<br /><br /> ",
-  "SoortWeergave": "Inbreng schriftelijk overleg",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -37781,7 +37502,6 @@
   "Voortouwafkorting": "VRO",
   "Besloten": false,
   "Noot": "<strong>7e HERZIENE CONVOCATIE</strong><br />toevoeging agendapunt*)<br /><br />Spreektijd 6 minuten per fractie.",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -38117,7 +37837,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": false,
   "Noot": "<br />De volgende leden hebben zich aangemeld: Schutz (VVD), Bromet (GroenLinks-PvdA), Boelsma-Hoekstra (CDA) en Kostić (PvdD).",
-  "SoortWeergave": "Technische briefing",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -38170,7 +37889,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": "<span style=\"color:rgb(51, 51, 51); font-size:11px\">De spreektijd is vastgesteld op 5 minuten per fractie in eerste termijn</span>",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [],
   "bewindspersonen": [],
   "ministeries": [],
@@ -38196,7 +37914,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": false,
   "Noot": "De volgende leden hebben zich aangemeld: Vellinga-Beemsterboer (D66), Schutz (VVD), Bromet (GroenLinks-PvdA) en Van der Plas <em>of </em>Wiersma (BBB).",
-  "SoortWeergave": "Technische briefing",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -38267,7 +37984,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": false,
   "Noot": "SPREEKTIJD EERSTE TERMIJN 4 MINUTEN",
-  "SoortWeergave": "Notaoverleg",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -38780,7 +38496,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Technische briefing",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -38851,7 +38566,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": false,
   "Noot": "HERZIENE CONVOCATIE<br /><strong>Agendapunt toegevoegd </strong><br /><br /><span style=\"font-size:12px\">In de eerste termijn geldt een indicatieve spreektijd van maximaal 5 minuten per fractie.</span>",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -39061,7 +38775,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": "<span style=\"color:rgb(51, 51, 51); font-size:11px\">De spreektijd is vastgesteld op 5 minuten per fractie in eerste termijn</span>",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [],
   "bewindspersonen": [],
   "ministeries": [],
@@ -39087,7 +38800,6 @@
   "Voortouwafkorting": "TK",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Plenair debat (wetgeving)",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -39311,7 +39023,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Technische briefing",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -39384,7 +39095,6 @@
   "Voortouwafkorting": "VRO",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Procedurevergadering",
   "agendapunten": [
    {
     "volgorde": 7,
@@ -39441,7 +39151,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": false,
   "Noot": "<span style=\"font-size:12px\">HERZIENE CONVOCATIE<br /><strong>Spreektijden toegevoegd</strong><br /><br />De spreektijden in eerste termijn zijn als volgt:</span><ul><li><span style=\"font-size:12px\">Vellinga-Beemsterboer (D66): 5 minuten</span></li><li><span style=\"font-size:12px\">Bikkers (VVD): 6 minuten </span></li><li><span style=\"font-size:12px\">Zalinyan (GL-PvdA): 8 minuten</span></li><li><span style=\"font-size:12px\">Chris Jansen (PVV): 6 minuten</span></li><li><span style=\"font-size:12px\">Wiersma (BBB): 10 minuten</span></li><li><span style=\"font-size:12px\">Kostic (PvdD): 15 minuten</span></li></ul><br /> ",
-  "SoortWeergave": "Wetgevingsoverleg",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -39573,7 +39282,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": "<span style=\"color:rgb(51, 51, 51); font-size:11px\">De spreektijd is vastgesteld op 5 minuten per fractie in eerste termijn</span>",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -39706,7 +39414,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Wetgevingsoverleg",
   "agendapunten": [],
   "bewindspersonen": [],
   "ministeries": [],
@@ -39732,7 +39439,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": false,
   "Noot": "SPREEKTIJD EERSTE TERMIJN 5 MINUTEN<br /> ",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -40351,7 +40057,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Inbreng schriftelijk overleg",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -40395,7 +40100,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": false,
   "Noot": "<br />De volgende leden hebben zich aangemeld: Köse (D66), Peter de Groot (VVD), Kröger (GL-PvdA), Zwinkels (CDA) en Kostić (PvdD).",
-  "SoortWeergave": "Technische briefing",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -40462,7 +40166,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": false,
   "Noot": "<br />De volgende leden hebben zich aangemeld: Vellinga-Beemsterboer (D66), Schutz (VVD), Bromet (GroenLinks-PvdA), Boelsma-Hoekstra (CDA), Goudzwaard (JA21) en Van der Plas <em>of</em> Wiersma (BBB).",
-  "SoortWeergave": "Technische briefing",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -40520,7 +40223,6 @@
   "Voortouwafkorting": "FIN",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Procedurevergadering",
   "agendapunten": [
    {
     "volgorde": 12,
@@ -40565,7 +40267,6 @@
   "Voortouwafkorting": "TK",
   "Besloten": false,
   "Noot": "Toegevoegd tijdens de <a href=\"https://parlisweb.tweedekamer.nl/parlis/activiteit.aspx?id=829e0273-0939-4296-959a-7cd72321ba36\">Regeling van werkzaamheden</a> van 16 april 2026 (<a href=\"https://parlisweb.tweedekamer.nl/parlis/activiteit.aspx?id=72643bb6-0e8c-4f38-bdf4-a9fdbff3514d\">CD 15/4</a>)",
-  "SoortWeergave": "Tweeminutendebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -40741,7 +40442,6 @@
   "Voortouwafkorting": "TK",
   "Besloten": false,
   "Noot": "Toegevoegd tijdens de <a href=\"https://parlisweb.tweedekamer.nl/parlis/activiteit.aspx?id=fbe96747-4cb5-473b-9bdf-32f49b4a6bdf\">Regeling van werkzaamheden</a> van 15 april 2026 (<a href=\"https://parlisweb.tweedekamer.nl/Parlis/activiteit.aspx?Id=f9438e91-5258-44c1-ad2a-778625c3b1e5\">CD 9/4</a>)",
-  "SoortWeergave": "Tweeminutendebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -41045,7 +40745,6 @@
   "Voortouwafkorting": "TK",
   "Besloten": false,
   "Noot": "Toegevoegd tijdens de <a href=\"https://parlisweb.tweedekamer.nl/parlis/activiteit.aspx?id=a50d46e5-8c00-490b-838a-5066b77e6ca7\">Regeling van werkzaamheden</a> van 10 maart 2026 (<a href=\"https://parlisweb.tweedekamer.nl/parlis/activiteit.aspx?id=7e1dff07-31d5-4bbc-98d9-30574af4b0b9\">CD 5/3</a>)",
-  "SoortWeergave": "Tweeminutendebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -41142,7 +40841,6 @@
   "Voortouwafkorting": "TK",
   "Besloten": false,
   "Noot": "Toegevoegd tijdens de <a href=\"https://parlisweb.tweedekamer.nl/parlis/activiteit.aspx?id=33d3794a-ca25-494c-ac3e-73cb590368dc&tab=1\">Regeling van werkzaamheden</a> van 5 maart 2026 (<a href=\"https://parlisweb.tweedekamer.nl/Parlis/activiteit.aspx?Id=2745d3c2-ed30-4a44-ad08-4876e983b6d6\">CD 4/3</a>)",
-  "SoortWeergave": "Tweeminutendebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -41304,7 +41002,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": "<span style=\"color:rgb(51, 51, 51); font-size:11px\">De spreektijd is vastgesteld op 5 minuten per fractie in eerste termijn</span>",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -41497,7 +41194,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Inbreng schriftelijk overleg",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -41541,7 +41237,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Procedurevergadering",
   "agendapunten": [
    {
     "volgorde": 7,
@@ -41658,7 +41353,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Procedurevergadering",
   "agendapunten": [
    {
     "volgorde": 7,
@@ -41850,7 +41544,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Procedurevergadering",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -42129,7 +41822,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": "<span style=\"color:rgb(51, 51, 51); font-size:11px\">De spreektijd is vastgesteld op 5 minuten per fractie in eerste termijn</span>",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [],
   "bewindspersonen": [],
   "ministeries": [],
@@ -42155,7 +41847,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Inbreng schriftelijk overleg",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -42199,7 +41890,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": "De spreektijd per fractie is vastgesteld op 5 miniuten in eerste termijn.",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -42269,7 +41959,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Inbreng feitelijke vragen",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -42311,7 +42000,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Inbreng feitelijke vragen",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -42353,7 +42041,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Inbreng feitelijke vragen",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -42395,7 +42082,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Inbreng feitelijke vragen",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -42437,7 +42123,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Inbreng feitelijke vragen",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -42479,7 +42164,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Inbreng feitelijke vragen",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -42521,7 +42205,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Inbreng feitelijke vragen",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -42563,7 +42246,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Inbreng feitelijke vragen",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -42605,7 +42287,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Inbreng feitelijke vragen",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -42647,7 +42328,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Inbreng feitelijke vragen",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -42689,7 +42369,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Inbreng feitelijke vragen",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -42731,7 +42410,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Inbreng feitelijke vragen",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -42773,7 +42451,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Inbreng feitelijke vragen",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -42815,7 +42492,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Inbreng feitelijke vragen",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -42857,7 +42533,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Inbreng feitelijke vragen",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -42901,7 +42576,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Inbreng feitelijke vragen",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -42943,7 +42617,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": false,
   "Noot": "SPREEKTIJD EERSTE TERMIJN 4 MINUTEN",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [],
   "bewindspersonen": [],
   "ministeries": [],
@@ -42969,7 +42642,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Inbreng feitelijke vragen",
   "agendapunten": [
    {
     "volgorde": 2,
@@ -43011,7 +42683,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Inbreng feitelijke vragen",
   "agendapunten": [
    {
     "volgorde": 2,
@@ -43053,7 +42724,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Inbreng feitelijke vragen",
   "agendapunten": [
    {
     "volgorde": 2,
@@ -43095,7 +42765,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Inbreng feitelijke vragen",
   "agendapunten": [
    {
     "volgorde": 2,
@@ -43137,7 +42806,6 @@
   "Voortouwafkorting": "VRO",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Inbreng feitelijke vragen",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -43179,7 +42847,6 @@
   "Voortouwafkorting": "VRO",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Inbreng feitelijke vragen",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -43221,7 +42888,6 @@
   "Voortouwafkorting": "VRO",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Inbreng feitelijke vragen",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -43263,7 +42929,6 @@
   "Voortouwafkorting": "VRO",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Inbreng feitelijke vragen",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -43305,7 +42970,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Rondetafelgesprek",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -43474,7 +43138,6 @@
   "Voortouwafkorting": "TK",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Plenair debat (wetgeving)",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -43569,7 +43232,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Procedurevergadering",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -43616,7 +43278,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": "<span style=\"color:rgb(51, 51, 51); font-size:11px\">De spreektijd is vastgesteld op 5 minuten per fractie in eerste termijn</span>",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [],
   "bewindspersonen": [],
   "ministeries": [],
@@ -43642,7 +43303,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": false,
   "Noot": "<strong>Voortzetting commissiedebat</strong><br /><br />HERZIENE CONVOCATIE<br /><strong>Agendapunt toegevoegd</strong><br /><br />De leden die hebben deelgenomen aan de eerste termijn hebben een spreektijd van 1.40m in de tweede termijn.",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -43983,7 +43643,6 @@
   "Voortouwafkorting": "VRO",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Procedurevergadering",
   "agendapunten": [
    {
     "volgorde": 4,
@@ -44028,7 +43687,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Technische briefing",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -44119,7 +43777,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Technische briefing",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -44192,7 +43849,6 @@
   "Voortouwafkorting": "TK",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Tweeminutendebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -44426,7 +44082,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Technische briefing",
   "agendapunten": [],
   "bewindspersonen": [],
   "ministeries": [],
@@ -44452,7 +44107,6 @@
   "Voortouwafkorting": "FIN",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Procedurevergadering",
   "agendapunten": [
    {
     "volgorde": 6,
@@ -44535,7 +44189,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -44618,7 +44271,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Procedurevergadering",
   "agendapunten": [
    {
     "volgorde": 6,
@@ -44852,7 +44504,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Procedurevergadering",
   "agendapunten": [
    {
     "volgorde": 13,
@@ -45115,7 +44766,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Procedurevergadering",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -45462,7 +45112,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": false,
   "Noot": "HERZIENE CONVOCATIE<br /><strong>Agendapunten toegevoegd en afmelding minister Landbouw, Visserij, Voedselzekerheid en Natuur</strong><br /><br />In de eerste termijn geldt een indicatieve spreektijd van maximaal 5 minuten per fractie.",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -45848,7 +45497,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": true,
   "Noot": "<span style=\"color:rgb(0, 0, 128); font-size:14px\">Indien u naar aanleiding van dit schriftelijk overleg een tweeminutendebat inclusief stemmingen wenst te voeren voorafgaand aan de Landbouw- en Visserijraad dan kan dit debat inclusief stemmingen uiterlijk plaatsvinden op donderdag 21 mei 2026.</span>",
-  "SoortWeergave": "Inbreng schriftelijk overleg",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -45968,7 +45616,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Technische briefing",
   "agendapunten": [
    {
     "volgorde": 2,
@@ -46034,7 +45681,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Technische briefing",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -46141,7 +45787,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Inbreng feitelijke vragen",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -46185,7 +45830,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Technische briefing",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -46261,7 +45905,6 @@
   "Voortouwafkorting": "TK",
   "Besloten": false,
   "Noot": "Toegevoegd tijdens de <a href=\"https://parlisweb.tweedekamer.nl/parlis/activiteit.aspx?id=5f9a8d80-92d9-45fe-9d29-b263ae8dce57\">Regeling van werkzaamheden</a> van 22 april 2026 (<a href=\"https://parlisweb.tweedekamer.nl/parlis/activiteit.aspx?id=19080f1e-96d1-422b-8ca0-159295c40b3a\">CD 21/4</a>)",
-  "SoortWeergave": "Tweeminutendebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -46525,7 +46168,6 @@
   "Voortouwafkorting": "TK",
   "Besloten": false,
   "Noot": "Toegevoegd tijdens de <a href=\"https://parlisweb.tweedekamer.nl/parlis/activiteit.aspx?id=0b6d2f81-09e6-4e28-9f85-2ae2fb0927d5\">Regeling van werkzaamheden</a> van 7 april 2026 (<a href=\"https://parlisweb.tweedekamer.nl/parlis/activiteit.aspx?id=d1293b82-c9da-470d-87da-7303dc0a2de9\">CD 2/4</a>)",
-  "SoortWeergave": "Tweeminutendebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -46669,7 +46311,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Technische briefing",
   "agendapunten": [],
   "bewindspersonen": [],
   "ministeries": [],
@@ -46695,7 +46336,6 @@
   "Voortouwafkorting": "VRO",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Procedurevergadering",
   "agendapunten": [
    {
     "volgorde": 11,
@@ -46740,7 +46380,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": true,
   "Noot": "Geen tweeminutendebat vanwege het meireces.",
-  "SoortWeergave": "Inbreng schriftelijk overleg",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -46814,7 +46453,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": true,
   "Noot": "<span style=\"color:rgb(0, 0, 128); font-size:12px\">Indien u naar aanleiding van dit schriftelijk overleg een tweeminutendebat inclusief stemmingen wenst te voeren voorafgaand aan de Informele Landbouw- en Visserijraad dan</span><u> is dit niet mogelijk</u><span style=\"color:rgb(0, 0, 128); font-size:12px\"> ivm het Meireces.</span>",
-  "SoortWeergave": "Inbreng schriftelijk overleg",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -46858,7 +46496,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Inbreng schriftelijk overleg",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -46902,7 +46539,6 @@
   "Voortouwafkorting": "VRO",
   "Besloten": false,
   "Noot": "<strong>4e HERZIENE CONVOCATIE</strong><br />toevoeging agendapunt*)<br /><br />Spreektijd 5 minuten per fractie.",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [],
   "bewindspersonen": [],
   "ministeries": [],
@@ -46928,7 +46564,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": false,
   "Noot": "SPREEKTIJD EERSTE TERMIJN 5 MINUTEN<br /><br /> ",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -47556,7 +47191,6 @@
   "Voortouwafkorting": "TK",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Tweeminutendebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -47756,7 +47390,6 @@
   "Voortouwafkorting": "FIN",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Procedurevergadering",
   "agendapunten": [
    {
     "volgorde": 15,
@@ -47803,7 +47436,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": false,
   "Noot": "Aanvangstijdstip gewijzigd, was 14.00-17.00 uur<br /><br />Indien u naar aanleiding van dit commissiedebat een tweeminutendebat inclusief stemmingen wenst te voeren voorafgaand aan de Landbouw- en Visserijraad dan kan dit debat inclusief stemmingen uiterlijk plaatsvinden op donderdag 23 april 2026.",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -47849,7 +47481,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Technische briefing",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -47935,7 +47566,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Procedurevergadering",
   "agendapunten": [
    {
     "volgorde": 6,
@@ -48064,7 +47694,6 @@
   "Voortouwafkorting": "TK",
   "Besloten": false,
   "Noot": "Aangevraagd tijdens de <a href=\"https://parlisweb.tweedekamer.nl/parlis/activiteit.aspx?id=0b6d2f81-09e6-4e28-9f85-2ae2fb0927d5\">Regeling van werkzaamheden </a>van 7 april 2026",
-  "SoortWeergave": "Plenair debat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -48572,7 +48201,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Procedurevergadering",
   "agendapunten": [
    {
     "volgorde": 5,
@@ -48696,7 +48324,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": "<span style=\"color:rgb(51, 51, 51); font-size:11px\">De spreektijd is vastgesteld op 5 minuten per fractie in eerste termijn</span>",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -48916,7 +48543,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Procedurevergadering",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -49136,7 +48762,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": false,
   "Noot": "HERZIENE CONVOCATIE<br /><strong>Agendapunt toegevoegd</strong><br /><br /><span style=\"font-size:12px\">In de eerste termijn geldt een indicatieve spreektijd van maximaal 5 minuten per fractie.</span>",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -49429,7 +49054,6 @@
   "Voortouwafkorting": "VRO",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Procedurevergadering",
   "agendapunten": [
    {
     "volgorde": 11,
@@ -49474,7 +49098,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": true,
   "Noot": "<br />Indien u naar aanleiding van dit schriftelijk overleg een tweeminutendebat inclusief stemmingen wenst te voeren voorafgaand aan de Landbouw- en Visserijraad dan kan dit debat inclusief stemmingen uiterlijk plaatsvinden op donderdag 23 april 2026.",
-  "SoortWeergave": "Inbreng schriftelijk overleg",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -49533,7 +49156,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": "<span style=\"color:rgb(51, 51, 51); font-size:11px\">De spreektijd is vastgesteld op 5 minuten per fractie in eerste termijn</span>",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -49731,7 +49353,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": false,
   "Noot": "<br />Briefing vangt aan met een openbaar gedeelte, het resterende gedeelte is vertrouwelijk.<br /><br />De volgende leden hebben zich aangemeld: Köse (D66), Peter de Groot (VVD), Kröger (GL-PvdA), Goudzwaard (JA21), Van der Plas (BBB), El Abassi (DENK) en Kostić (PvdD).",
-  "SoortWeergave": "Technische briefing",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -49821,7 +49442,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": "De spreektijd is vastgesteld op 5 minuten per fractie in eerste termijn",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -50094,7 +49714,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Technische briefing",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -50152,7 +49771,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Technische briefing",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -50208,7 +49826,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Inbreng verslag",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -50252,7 +49869,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": "De spreektijd is vastgesteld op 5 miniuten in eerste termijn",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -50481,7 +50097,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Inbreng feitelijke vragen",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -50523,7 +50138,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Inbreng feitelijke vragen",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -50565,7 +50179,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Inbreng feitelijke vragen",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -50607,7 +50220,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Inbreng feitelijke vragen",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -50649,7 +50261,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Inbreng feitelijke vragen",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -50691,7 +50302,6 @@
   "Voortouwafkorting": "VRO",
   "Besloten": true,
   "Noot": "Het kabinet zal worden verzocht om uiterlijk vrijdag 17 april 2026 de antwoorden toe te zenden.",
-  "SoortWeergave": "Inbreng feitelijke vragen",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -50733,7 +50343,6 @@
   "Voortouwafkorting": "TK",
   "Besloten": false,
   "Noot": "Toegevoegd tijdens de <a href=\"https://parlisweb.tweedekamer.nl/parlis/activiteit.aspx?id=58711940-0d6c-4ac9-871d-6d69a6ebae15\">Regeling van werkzaamheden</a> van 26 maart 2026 (<a href=\"https://parlisweb.tweedekamer.nl/parlis/activiteit.aspx?id=16073c2c-ff3a-4d35-995d-9da3ba99f815\">CD 25/3</a>)",
-  "SoortWeergave": "Tweeminutendebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -50958,7 +50567,6 @@
   "Voortouwafkorting": "FIN",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Procedurevergadering",
   "agendapunten": [
    {
     "volgorde": 15,
@@ -51015,7 +50623,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Rondetafelgesprek",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -51186,7 +50793,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": "<span style=\"color:rgb(51, 51, 51); font-size:11px\">De spreektijd is vastgesteld op 5 minuten per fractie in eerste termijn</span>",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -51256,7 +50862,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": false,
   "Noot": "TOT NADER ORDER UITGESTELD<br /><br />In de eerste termijn geldt een indicatieve spreektijd van maximaal 5 minuten per fractie.",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [],
   "bewindspersonen": [],
   "ministeries": [],
@@ -51282,7 +50887,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Inbreng feitelijke vragen",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -51326,7 +50930,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Procedurevergadering",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -51595,7 +51198,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Procedurevergadering",
   "agendapunten": [
    {
     "volgorde": 9,
@@ -51700,7 +51302,6 @@
   "Voortouwafkorting": "TK",
   "Besloten": false,
   "Noot": "Toegevoegd tijdens de <a href=\"https://parlisweb.tweedekamer.nl/parlis/activiteit.aspx?id=cc086260-b0ef-4272-b68c-0dda7aa698d6&tab=1\">Regeling van werkzaamheden</a> van 25 februari 2026 (<a href=\"https://parlisweb.tweedekamer.nl/Parlis/activiteit.aspx?Id=8c51a22f-f0db-49aa-817c-8c1aedcd20f6\">CD 12/2</a>)",
-  "SoortWeergave": "Tweeminutendebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -51813,7 +51414,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": false,
   "Noot": "<br />Tijdstip gewijzigd, vangt een kwartier eerder aan.",
-  "SoortWeergave": "Procedurevergadering",
   "agendapunten": [
    {
     "volgorde": 11,
@@ -51944,7 +51544,6 @@
   "Voortouwafkorting": "TK",
   "Besloten": false,
   "Noot": "Aangevraagd tijdens de <a href=\"https://parlisweb.tweedekamer.nl/parlis/activiteit.aspx?id=1800e464-539a-466f-9e7d-bcd85fe42e60\">Regeling van werkzaamheden</a> van 25 november 2025.",
-  "SoortWeergave": "Plenair debat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -52350,7 +51949,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [],
   "bewindspersonen": [],
   "ministeries": [],
@@ -52376,7 +51974,6 @@
   "Voortouwafkorting": "VRO",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Procedurevergadering",
   "agendapunten": [
    {
     "volgorde": 7,
@@ -52433,7 +52030,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Inbreng verslag",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -52475,7 +52071,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Technische briefing",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -52546,7 +52141,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": false,
   "Noot": "HERZIENE CONVOCATIE<br /><strong>Agendapunt toegevoegd</strong><br /><br />In de eerste termijn geldt een indicatieve spreektijd van maximaal 5 minuten per fractie.",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -52839,7 +52433,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": "De briefing wordt verzorgd door ambtenaren van het ministerie.",
-  "SoortWeergave": "Technische briefing",
   "agendapunten": [],
   "bewindspersonen": [],
   "ministeries": [],
@@ -52909,7 +52502,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": "De spreektijd is vastgesteld op 5 minuten per fractie in eerste termijn",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [],
   "bewindspersonen": [],
   "ministeries": [],
@@ -52935,7 +52527,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": false,
   "Noot": "SPREEKTIJD EERSTE TERMIJN 5 MINUTEN",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [],
   "bewindspersonen": [],
   "ministeries": [],
@@ -52961,7 +52552,6 @@
   "Voortouwafkorting": "VRO",
   "Besloten": false,
   "Noot": "<strong>2e HERZIENE CONVOCATIE</strong><br />voortzetting notaoverleg 2e termijn (1e termijn was 9 maart 2026)<br /><br /><br />Spreektijd 2,5e minuut per fractie. ",
-  "SoortWeergave": "Notaoverleg",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -53484,7 +53074,6 @@
   "Voortouwafkorting": "FIN",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Inbreng schriftelijk overleg",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -53633,7 +53222,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Rondetafelgesprek",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -53796,7 +53384,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": false,
   "Noot": "De volgende leden hebben zich aangemeld: Vellinga-Beemsterboer (D66), Klos (D66), Bikkers (VVD), Zalinyan (GroenLinks-PvdA), Zwinkels (CDA) en Goudzwaard (JA21).",
-  "SoortWeergave": "Technische briefing",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -53866,7 +53453,6 @@
   "Voortouwafkorting": "TK",
   "Besloten": false,
   "Noot": "Toegevoegd tijdens de <a href=\"https://parlisweb.tweedekamer.nl/parlis/activiteit.aspx?id=b1a3a1b5-c403-4968-88be-8cdab80fd57c&tab=1\">Regeling van werkzaamheden</a> van 12 maart 2026 (<a href=\"https://parlisweb.tweedekamer.nl/Parlis/activiteit.aspx?Id=c15142d2-8870-4c1f-86da-45203d17e42c\">CD 11/3</a>)",
-  "SoortWeergave": "Tweeminutendebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -54032,7 +53618,6 @@
   "Voortouwafkorting": "TK",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Tweeminutendebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -54180,7 +53765,6 @@
   "Voortouwafkorting": "TK",
   "Besloten": false,
   "Noot": "Toegevoegd tijdens de <a href=\"https://parlisweb.tweedekamer.nl/Parlis/activiteit.aspx?id=7dd03ff8-6842-4d56-b5d0-31fea6ac54d0\">Regeling van werkzaamheden</a> van 11 maart 2026.",
-  "SoortWeergave": "Tweeminutendebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -54269,7 +53853,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Technische briefing",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -54337,7 +53920,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": false,
   "Noot": "Indien u naar aanleiding van dit commissiedebat een tweeminutendebat inclusief stemmingen wenst te voeren voorafgaand aan de Landbouw- en Visserijraad dan kan dit debat inclusief stemmingen uiterlijk plaatsvinden op donderdag 26 maart 2026.<br /><br />SPREEKTIJD EERSTE TERMIJN 4 MINUTEN",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -54495,7 +54077,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": false,
   "Noot": "<br />De volgende leden hebben zich aangemeld: Huidekooper (D66), Schutz (VVD), Zalinyan (GL-PvdA) en Kostić (PvdD).",
-  "SoortWeergave": "Technische briefing",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -54548,7 +54129,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Procedurevergadering",
   "agendapunten": [
    {
     "volgorde": 7,
@@ -54629,7 +54209,6 @@
   "Voortouwafkorting": "TK",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Plenair debat (wetgeving)",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -54734,7 +54313,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Procedurevergadering",
   "agendapunten": [
    {
     "volgorde": 7,
@@ -54917,7 +54495,6 @@
   "Voortouwafkorting": "VRO",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Procedurevergadering",
   "agendapunten": [
    {
     "volgorde": 7,
@@ -54974,7 +54551,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Procedurevergadering",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -55107,7 +54683,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Inbreng schriftelijk overleg",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -55151,7 +54726,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Inbreng verslag",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -55193,7 +54767,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": "De technische briefing wordt verzorgd door ambtenaren van het ministerie, Whiffle en TNO.  ",
-  "SoortWeergave": "Technische briefing",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -55263,7 +54836,6 @@
   "Voortouwafkorting": "FIN",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Inbreng schriftelijk overleg",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -55307,7 +54879,6 @@
   "Voortouwafkorting": "TK",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Plenair debat (wetgeving)",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -55912,7 +55483,6 @@
   "Voortouwafkorting": "TK",
   "Besloten": false,
   "Noot": "Toegevoegd tijdens de <a href=\"https://parlisweb.tweedekamer.nl/parlis/activiteit.aspx?id=cc086260-b0ef-4272-b68c-0dda7aa698d6&tab=1\">Regeling van werkzaamheden</a> van 25 februari 2026",
-  "SoortWeergave": "Tweeminutendebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -56123,7 +55693,6 @@
   "Voortouwafkorting": "TK",
   "Besloten": false,
   "Noot": "Toegevoegd tijdens de <a href=\"https://parlisweb.tweedekamer.nl/parlis/activiteit.aspx?id=cc086260-b0ef-4272-b68c-0dda7aa698d6&tab=1\">Regeling van werkzaamheden</a> van 25 februari 2026",
-  "SoortWeergave": "Tweeminutendebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -56264,7 +55833,6 @@
   "Voortouwafkorting": "FIN",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Inbreng schriftelijk overleg",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -56308,7 +55876,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": false,
   "Noot": "SPREEKTIJD EERSTE TERMIJN 5 MINUTEN<br /><br /> ",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [],
   "bewindspersonen": [],
   "ministeries": [],
@@ -56334,7 +55901,6 @@
   "Voortouwafkorting": "TK",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Tweeminutendebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -56429,7 +55995,6 @@
   "Voortouwafkorting": "FIN",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Procedurevergadering",
   "agendapunten": [
    {
     "volgorde": 16,
@@ -56507,7 +56072,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Technische briefing",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -56578,7 +56142,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Rondetafelgesprek",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -56725,7 +56288,6 @@
   "Voortouwafkorting": "FIN",
   "Besloten": false,
   "Noot": "<span style=\"font-size:12px\">Leden die wensen deel te nemen aan het commissiedebat wordt verzocht zich aan te melden via het tabblad deelnemers bij de activiteit in Parlis</span>",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -57216,7 +56778,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Procedurevergadering",
   "agendapunten": [
    {
     "volgorde": 12,
@@ -57475,7 +57036,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Procedurevergadering",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -57819,7 +57379,6 @@
   "Voortouwafkorting": "TK",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Plenair debat (wetgeving)",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -58043,7 +57602,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": false,
   "Noot": "<strong>HERZIENE CONVOCATIE</strong><br />(commissiedebat geen doorgang; wordt omgezet in schriftelijk overleg op 6 maart 2026)<br /><br /><span style=\"font-size:12px\">In de eerste termijn geldt een indicatieve spreektijd van maximaal 4 minuten per fractie.</span>",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -58118,7 +57676,6 @@
   "Voortouwafkorting": "VRO",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Procedurevergadering",
   "agendapunten": [
    {
     "volgorde": 8,
@@ -58163,7 +57720,6 @@
   "Voortouwafkorting": "VRO",
   "Besloten": false,
   "Noot": "<strong>2e HERZIENE CONVOCATIE</strong><br />voortzetting notaoverleg (was 9 maart 2026)<br /><br /><br />Spreektijd 7 minuten per fractie. ",
-  "SoortWeergave": "Notaoverleg",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -58286,7 +57842,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": true,
   "Noot": "<span style=\"font-size:12px\">Als u het schriftelijk overleg voorafgaande aan de Milieuraad op 17 maart plenair wilt afronden in een tweeminutendebat inclusief stemmingen, dan dient u een vooraankondiging van het tweeminutendebat te doen tijdens de regeling van werkzaamheden van dinsdag 10 maart 2026, opdat in dezelfde week het tweeminutendebat kan plaatsvinden en over de ingediende moties kan worden gestemd.</span><br /><span style=\"color:rgb(0, 0, 128); font-size:12px\"> </span>",
-  "SoortWeergave": "Inbreng schriftelijk overleg",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -58391,7 +57946,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": "<div> </div><div>De spreektijd per fractie is vastgesteld op 4 minuten in het eerste termijn.<br /><br />Indien een van de leden een tweeminutendebat inclusief stemmingen wenst te voeren dan dient daartoe een verzoek gedaan te worden tijdens de Regeling van Werkzaamheden op dinsdag 3 maart 2026</div>",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -58505,7 +58059,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Rondetafelgesprek",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -58683,7 +58236,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": "De spreektijd per fractie is vastgesteld op 5 minuten in eerste termijn.",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -58871,7 +58423,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Procedurevergadering",
   "agendapunten": [
    {
     "volgorde": 14,
@@ -59114,7 +58665,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Inbreng schriftelijk overleg",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -59174,7 +58724,6 @@
   "Voortouwafkorting": "FIN",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Wetgevingsoverleg",
   "agendapunten": [],
   "bewindspersonen": [],
   "ministeries": [],
@@ -59200,7 +58749,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Inbreng verslag",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -59243,7 +58791,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Inbreng verslag",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -59285,7 +58832,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": "De spreektijd per fractie is vastgesteld op 5 miniuten in het eerste termijn.",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [],
   "bewindspersonen": [],
   "ministeries": [],
@@ -59311,7 +58857,6 @@
   "Voortouwafkorting": "VRO",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Rondetafelgesprek",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -59377,7 +58922,6 @@
   "Voortouwafkorting": "VRO",
   "Besloten": false,
   "Noot": "<br /><br /><br /> ",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [],
   "bewindspersonen": [],
   "ministeries": [],
@@ -59403,7 +58947,6 @@
   "Voortouwafkorting": "VRO",
   "Besloten": false,
   "Noot": "<strong>HERZIENE CONVOCATIE</strong><br />toevoeging agendapunten*)",
-  "SoortWeergave": "Technische briefing",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -59479,7 +59022,6 @@
   "Voortouwafkorting": "FIN",
   "Besloten": false,
   "Noot": "<span style=\"font-size:12px\">Leden die wensen deel te nemen aan het commissiedebat wordt verzocht zich aan te melden via het tabblad deelnemers bij de activiteit in Parlis</span>",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [],
   "bewindspersonen": [],
   "ministeries": [],
@@ -59505,7 +59047,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Inbreng verslag",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -59547,7 +59088,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": true,
   "Noot": "HERZIENE CONVOCATIE <br /><strong>Datum gewijzigd</strong><br /><br /> ",
-  "SoortWeergave": "Inbreng schriftelijk overleg",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -59606,7 +59146,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": true,
   "Noot": "<div>Indien u naar aanleiding van dit schriftelijk overleg een tweeminutendebat inclusief stemmingen wenst te voeren voorafgaand aan de Landbouw- en Visserijraad dan<u> is dit niet mogelijk</u> ivm Voorjaarsreces.</div>",
-  "SoortWeergave": "Inbreng schriftelijk overleg",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -59726,7 +59265,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Inbreng verslag",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -59768,7 +59306,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": false,
   "Noot": "HERZIENE CONVOCATIE<br /><strong>Agendapunt toegevoegd</strong><br /><br /><span style=\"font-size:12px\">In de eerste termijn geldt een indicatieve spreektijd van maximaal 4 minuten per fractie.</span>",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -59933,7 +59470,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": false,
   "Noot": "SPREEKTIJD EERSTE TERMIJN 5 MINUTEN",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -60025,7 +59561,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Technische briefing",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -60098,7 +59633,6 @@
   "Voortouwafkorting": "FIN",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Procedurevergadering",
   "agendapunten": [
    {
     "volgorde": 7,
@@ -60172,7 +59706,6 @@
   "Voortouwafkorting": "TK",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Plenair debat (wetgeving)",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -60617,7 +60150,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": true,
   "Noot": "<br />De volgende leden hebben zich aangemeld: Huidekooper (D66), Schutz (VVD) en Zwinkels (CDA).<br />Fractiemedewerkers zijn ook welkom.",
-  "SoortWeergave": "Technische briefing",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -60665,7 +60197,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": "De spreektijd per fractie is vastgesteld op 5 minuten in het eerste termijn.",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [],
   "bewindspersonen": [],
   "ministeries": [],
@@ -60691,7 +60222,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Inbreng schriftelijk overleg",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -60750,7 +60280,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": false,
   "Noot": "<br />De volgende leden hebben zich aangemeld: Van Asten (D66), Peter de Groot (VVD), Kröger (GL-PvdA), Goudzwaard (JA21), Van Duijvenvoorde (FvD) en Kostić (PvdD).",
-  "SoortWeergave": "Technische briefing",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -60821,7 +60350,6 @@
   "Voortouwafkorting": "TK",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Plenair debat (wetgeving)",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -60966,7 +60494,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Technische briefing",
   "agendapunten": [],
   "bewindspersonen": [],
   "ministeries": [],
@@ -60992,7 +60519,6 @@
   "Voortouwafkorting": "TK",
   "Besloten": false,
   "Noot": "Toegevoegd tijdens de <a href=\"https://parlisweb.tweedekamer.nl/parlis/activiteit.aspx?id=b4e9f275-2d1e-4569-82de-646972cb75c0\">Regeling van werkzaamheden</a> van 18 december 2025 (<a href=\"https://parlisweb.tweedekamer.nl/parlis/activiteit.aspx?id=e2b1cdfa-83dd-4e1d-b08d-f5e4d69efddb\">CD 17/12</a>)",
-  "SoortWeergave": "Tweeminutendebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -61181,7 +60707,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Inbreng schriftelijk overleg",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -61225,7 +60750,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Technische briefing",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -61291,7 +60815,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Technische briefing",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -61352,7 +60875,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Inbreng verslag",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -61395,7 +60917,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": false,
   "Noot": "SPREEKTIJD EERSTE TERMIJN 4 MINUTEN",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [],
   "bewindspersonen": [],
   "ministeries": [],
@@ -61421,7 +60942,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Procedurevergadering",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -61648,7 +61168,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Procedurevergadering",
   "agendapunten": [
    {
     "volgorde": 5,
@@ -61787,7 +61306,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Procedurevergadering",
   "agendapunten": [
    {
     "volgorde": 10,
@@ -62019,7 +61537,6 @@
   "Voortouwafkorting": "FIN",
   "Besloten": false,
   "Noot": "Leden die wensen deel te nemen aan het commissiedebat wordt verzocht zich aan te melden via het tabblad deelnemers bij de activiteit in Parlis.",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [],
   "bewindspersonen": [],
   "ministeries": [],
@@ -62045,7 +61562,6 @@
   "Voortouwafkorting": "VRO",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Technische briefing",
   "agendapunten": [],
   "bewindspersonen": [],
   "ministeries": [],
@@ -62102,7 +61618,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Technische briefing",
   "agendapunten": [],
   "bewindspersonen": [],
   "ministeries": [],
@@ -62128,7 +61643,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": false,
   "Noot": "HERZIENE CONVOCATIE<br /><strong>Agendapunten toegevoegd en spreektijden aangepast</strong><br /><br />De indicatieve spreektijd is 7 minuten per fractie in de eerste termijn. De volgende fracties hebben om aanvullende spreektijd in de eerste termijn gevraagd:<ul><li>D66: 10 minuten</li><li>BBB: 35 minuten </li><li>Partij voor de Dieren: 15 minuten</li></ul><br />Van de overige fracties is geen verzoek tot aanvullende spreektijd ontvangen.<br /><br />De commissie voor IenW hanteert bij wetgevingsoverleggen waar begrotingsonderdelen staan geagendeerd dezelfde sprekersvolgorde als bij de begrotingsbehandeling (eerst de grootste oppositiepartij, dan de grootste coalitiepartij, vervolgens de een-na-grootste oppositiepartij en zo verder). ",
-  "SoortWeergave": "Wetgevingsoverleg",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -62617,7 +62131,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Inbreng schriftelijk overleg",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -63246,7 +62759,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Inbreng verslag",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -63288,7 +62800,6 @@
   "Voortouwafkorting": "TK",
   "Besloten": false,
   "Noot": "Toegevoegd tijdens de <a href=\"https://parlisweb.tweedekamer.nl/parlis/activiteit.aspx?id=82bba55c-648b-4f27-947e-9e2dd5143613\">Regeling van werkzaamheden</a> van 25 september 2025 (21501-32-1728)",
-  "SoortWeergave": "Tweeminutendebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -63423,7 +62934,6 @@
   "Voortouwafkorting": "TK",
   "Besloten": false,
   "Noot": "Toegevoegd tijdens de <a href=\"https://parlisweb.tweedekamer.nl/parlis/activiteit.aspx?id=8e4d419b-5e30-4c72-ab10-b6efbcde6c37&tab=1\">Regeling van werkzaamheden</a> van 20 januari 2026 (<a href=\"https://parlisweb.tweedekamer.nl/Parlis/activiteit.aspx?Id=d35826bd-fcad-4f86-be37-67d43bba5449\">CD 2/10</a>)",
-  "SoortWeergave": "Tweeminutendebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -63594,7 +63104,6 @@
   "Voortouwafkorting": "TK",
   "Besloten": false,
   "Noot": "Toegevoegd tijdens de <a href=\"https://parlisweb.tweedekamer.nl/parlis/activiteit.aspx?id=d749e85b-fbe7-4af2-887a-2b3d1705762d\">Regeling van werkzaamheden</a> van 27 november 2025 (<a href=\"https://parlisweb.tweedekamer.nl/Parlis/zaak.aspx?Id=3010e5a7-a201-4091-a044-ceb4d496fb66\">33118-305</a>)",
-  "SoortWeergave": "Tweeminutendebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -63758,7 +63267,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": "De spreektijd per fractie is vastgesteld op 5 minuten in het eerste termijn.",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -64162,7 +63670,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": true,
   "Noot": "HERZIENE CONVOCATIE<br /><strong>Geannoteerde agenda ontvangen</strong><br /><br />Indien u naar aanleiding van het schriftelijk overleg een tweeminutendebat wenst voorafgaand aan de Informele Milieuraad, dient u dit aan te vragen tijdens de plenaire Regeling van Werkzaamheden van uiterlijk dinsdag 3 februari 2026, zodat het tweeminutendebat en de stemmingen nog voorafgaand aan de Informele Milieuraad van 5 en 6 februari 2026 kunnen worden ingepland.",
-  "SoortWeergave": "Inbreng schriftelijk overleg",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -64221,7 +63728,6 @@
   "Voortouwafkorting": "FIN",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Procedurevergadering",
   "agendapunten": [
    {
     "volgorde": 14,
@@ -64307,7 +63813,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": false,
   "Noot": "<span style=\"color:rgb(0, 0, 128); font-size:12px\">SPREEKTIJD EERSTE TERMIJN 5 MINUTEN</span>",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -64524,7 +64029,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Inbreng schriftelijk overleg",
   "agendapunten": [],
   "bewindspersonen": [],
   "ministeries": [],
@@ -64550,7 +64054,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Inbreng schriftelijk overleg",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -64745,7 +64248,6 @@
   "Voortouwafkorting": "VRO",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Inbreng verslag",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -64787,7 +64289,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": "De spreektijd per fractie is vastgesteld op 5 minuten in het eerste termijn.",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -64990,7 +64491,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": false,
   "Noot": "<br />De volgende leden hebben zich aangemeld: Peter de Groot (VVD), Schutz (VVD), Kröger (GL-PvdA), Boelsma (CDA), Zwinkels (CDA) en Goudzwaard (JA21).",
-  "SoortWeergave": "Technische briefing",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -65073,7 +64573,6 @@
   "Voortouwafkorting": "VRO",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Procedurevergadering",
   "agendapunten": [
    {
     "volgorde": 8,
@@ -65159,7 +64658,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Technische briefing",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -65220,7 +64718,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Technische briefing",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -65293,7 +64790,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": false,
   "Noot": "SPREEKTIJD EERSTE TERMIJN 5 MINUTEN",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [],
   "bewindspersonen": [],
   "ministeries": [],
@@ -65319,7 +64815,6 @@
   "Voortouwafkorting": "TK",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Plenair debat (wetgeving)",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -65711,7 +65206,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Technische briefing",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -65777,7 +65271,6 @@
   "Voortouwafkorting": "TK",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Tweeminutendebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -65918,7 +65411,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Technische briefing",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -65971,7 +65463,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": false,
   "Noot": "<span style=\"color:rgb(0, 0, 128); font-size:12px\">SPREEKTIJD EERSTE TERMIJN 4 MINUTEN</span><br />Indien u naar aanleiding van dit commissiedebat een tweeminutendebat inclusief stemmingen wenst te voeren voorafgaand aan de Landbouw- en Visserijraad dan kan dit debat inclusief stemmingen uiterlijk plaatsvinden op donderdag 22 januari 2026.",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -66017,7 +65508,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Technische briefing",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -66083,7 +65573,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": true,
   "Noot": "<br />De volgende leden hebben zich aangemeld: Belhirch (D66), Maeijer (PVV), Schutz (VVD), Zalinyan (GroenLinks-PvdA), Boelsma-Hoekstra (CDA), Van Lanschot (CDA), Van den Berg (JA21) en Bikker (CU).<br /> ",
-  "SoortWeergave": "Technische briefing",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -66171,7 +65660,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Procedurevergadering",
   "agendapunten": [
    {
     "volgorde": 11,
@@ -66455,7 +65943,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Procedurevergadering",
   "agendapunten": [
    {
     "volgorde": 7,
@@ -66821,7 +66308,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Procedurevergadering",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -67269,7 +66755,6 @@
   "Voortouwafkorting": "TK",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Plenair debat (wetgeving)",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -67508,7 +66993,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": true,
   "Noot": "SPREEKTIJD EERSTE TERMIJN 4 MINUTEN<br />Indien u naar aanleiding van dit schriftelijk overleg een tweeminutendebat inclusief stemmingen wenst te voeren voorafgaand aan de Landbouw- en Visserijraad dan kan dit debat inclusief stemmingen uiterlijk plaatsvinden op donderdag 22 januari 2026.",
-  "SoortWeergave": "Inbreng schriftelijk overleg",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -67673,7 +67157,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Inbreng verslag",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -67715,7 +67198,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": false,
   "Noot": "HERZIENE CONVOCATIE<br /><strong>Tijdstip gewijzigd</strong><br /><br />De indicatieve spreektijd is 4 minuten per fractie.<br />De spreektijd voor de rapporteurs is 8 (2x4) minuten.<br /> ",
-  "SoortWeergave": "Wetgevingsoverleg",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -67819,7 +67301,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": "De spreektijd is vastgesteld op 5 min. per fractie in het eerste termijn.",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -67917,7 +67398,6 @@
   "Voortouwafkorting": "TK",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Plenair debat (wetgeving)",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -68319,7 +67799,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Technische briefing",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -68400,7 +67879,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": "HERZIENE CONVOCATIE<br /><strong>Datum gewijzigd</strong><br /><br />De spreektijd per fractie is vastgesteld op 5 minuten in het eerste termijn.",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -68545,7 +68023,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Inbreng verslag",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -68587,7 +68064,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Technische briefing",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -68657,7 +68133,6 @@
   "Voortouwafkorting": "TK",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Plenair debat (wetgeving)",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -68822,7 +68297,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": false,
   "Noot": "<br />De volgende leden hebben zich aangemeld: Huidekooper (D66), Van Asten (D66), Moinat (PVV), Schutz (VVD), Zalinyan (GroenLinks-PvdA), Jumelet (CDA), Zwinkels (CDA) en Van den Berg (JA21).",
-  "SoortWeergave": "Technische briefing",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -68880,7 +68354,6 @@
   "Voortouwafkorting": "FIN",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Inbreng schriftelijk overleg",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -68924,7 +68397,6 @@
   "Voortouwafkorting": "TK",
   "Besloten": false,
   "Noot": "Toegevoegd tijdens de <a href=\"https://parlisweb.tweedekamer.nl/parlis/activiteit.aspx?id=70e72105-4f18-438d-9b9e-91b4fa30ea9c&tab=1\">Regeling van werkzaamheden</a> van 2 december 2025 (<a href=\"https://parlisweb.tweedekamer.nl/parlis/activiteit.aspx?id=787459ac-e8fc-46af-ae13-60264ab29c37\">CD 27/11</a>)",
-  "SoortWeergave": "Tweeminutendebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -69154,7 +68626,6 @@
   "Voortouwafkorting": "TK",
   "Besloten": false,
   "Noot": "Toegevoegd tijdens de <a href=\"https://parlisweb.tweedekamer.nl/parlis/activiteit.aspx?id=36d4a618-7d46-433a-951a-e9fb6c85f9b3&tab=1\">Regeling van werkzaamheden</a> van 2 september 2025 (<a href=\"https://parlisweb.tweedekamer.nl/Parlis/activiteit.aspx?Id=afdf9672-e38b-4963-bc34-5a8adbda3f1f\">CD 3/7</a>)",
-  "SoortWeergave": "Tweeminutendebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -69267,7 +68738,6 @@
   "Voortouwafkorting": "TK",
   "Besloten": false,
   "Noot": "Toegevoegd tijdens de <a href=\"https://parlisweb.tweedekamer.nl/parlis/activiteit.aspx?id=af37789e-572f-45ec-b9b7-fbf09aecf904\">Regeling van werkzaamheden</a> van 1 oktober 2025 (<a href=\"https://parlisweb.tweedekamer.nl/parlis/activiteit.aspx?id=eff0fe02-8cac-4e9b-92be-c82a2434d028\">CD 30/9</a>)",
-  "SoortWeergave": "Tweeminutendebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -69389,7 +68859,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Inbreng verslag",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -69431,7 +68900,6 @@
   "Voortouwafkorting": "FIN",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Procedurevergadering",
   "agendapunten": [
    {
     "volgorde": 9,
@@ -69528,7 +68996,6 @@
   "Voortouwafkorting": "TK",
   "Besloten": false,
   "Noot": "Aangevraagd tijdens de <a href=\"https://parlisweb.tweedekamer.nl/parlis/activiteit.aspx?id=1e393f31-9e63-42f9-b620-c605d72d45a0\">Regeling van werkzaamheden</a> van 16 december 2025.<br />Spreektijd 2 minuten per fractie. ",
-  "SoortWeergave": "Plenair debat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -69709,7 +69176,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": "De spreektijd per fractie is vastgesteld op 5 minuten in het eerste termijn.",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -69907,7 +69373,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Procedurevergadering",
   "agendapunten": [
    {
     "volgorde": 6,
@@ -70045,7 +69510,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Procedurevergadering",
   "agendapunten": [
    {
     "volgorde": 7,
@@ -70214,7 +69678,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Inbreng feitelijke vragen",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -70258,7 +69721,6 @@
   "Voortouwafkorting": "VRO",
   "Besloten": false,
   "Noot": "<strong><u><em>Geannuleerd</em></u></strong>",
-  "SoortWeergave": "Wetgevingsoverleg",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -70307,7 +69769,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": false,
   "Noot": "<span style=\"color:rgb(0, 0, 128); font-size:12px\">SPREEKTIJD EERSTE TERMIJN 5 MINUTEN</span>",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [],
   "bewindspersonen": [],
   "ministeries": [],
@@ -70333,7 +69794,6 @@
   "Voortouwafkorting": "TK",
   "Besloten": false,
   "Noot": "Toegevoegd tijdens de <a href=\"https://parlisweb.tweedekamer.nl/Parlis/activiteit.aspx?id=ca2ae554-23db-4db4-99ad-823011f0e51d&tab=1\">Regeling van werkzaamheden</a> van 11 september 2025 (<a href=\"https://parlisweb.tweedekamer.nl/Parlis/activiteit.aspx?Id=495316b9-a13f-4e93-b20b-7347b3cdac95\">CD 10/9</a>)",
-  "SoortWeergave": "Tweeminutendebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -70445,7 +69905,6 @@
   "Voortouwafkorting": "TK",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Tweeminutendebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -70596,7 +70055,6 @@
   "Voortouwafkorting": "TK",
   "Besloten": false,
   "Noot": "Toegevoegd tijdens de <a href=\"https://parlisweb.tweedekamer.nl/parlis/activiteit.aspx?id=82bba55c-648b-4f27-947e-9e2dd5143613\">Regeling van werkzaamheden</a> van 25 september 2025 (<a href=\"https://parlisweb.tweedekamer.nl/Parlis/activiteit.aspx?Id=a0f3df11-028e-41a0-9cc4-81bce236923d\">CD 24/9</a>)",
-  "SoortWeergave": "Tweeminutendebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -70755,7 +70213,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": "De spreektijd per fractie is vastgesteld op 5 minuten in het eerste termijn.",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [],
   "bewindspersonen": [],
   "ministeries": [],
@@ -70781,7 +70238,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Technische briefing",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -70857,7 +70313,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -70903,7 +70358,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Procedurevergadering",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -71203,7 +70657,6 @@
   "Voortouwafkorting": "TK",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Tweeminutendebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -71387,7 +70840,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": "De indicatieve spreektijd per fractie in eerste termijn is 5 minuten.<br />Ten aanzien van de sprekersvolgorde wordt in principe de begrotingsvolgorde gehanteerd.",
-  "SoortWeergave": "Wetgevingsoverleg",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -71592,7 +71044,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Inbreng feitelijke vragen",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -71634,7 +71085,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Inbreng feitelijke vragen",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -71676,7 +71126,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Inbreng feitelijke vragen",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -71718,7 +71167,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": true,
   "Noot": "De minister van LVVN wordt verzocht de beantwoording uiterlijk 12 december 2025 aan de Kamer te sturen.",
-  "SoortWeergave": "Inbreng feitelijke vragen",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -71760,7 +71208,6 @@
   "Voortouwafkorting": "VRO",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Inbreng feitelijke vragen",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -71802,7 +71249,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": true,
   "Noot": "SPREEKTIJD EERSTE TERMIJN 4 MINUTEN<br />Indien u naar aanleiding van dit schriftelijk overleg een tweeminutendebat inclusief stemmingen wenst te voeren voorafgaand aan de Landbouw- en Visserijraad van december dan kan dit debat inclusief stemmingen uiterlijk plaatsvinden op donderdag 11 november 2025.",
-  "SoortWeergave": "Inbreng schriftelijk overleg",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -71952,7 +71398,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": true,
   "Noot": "<br />Indien u naar aanleiding hiervan een tweeminutendebat wenst voorafgaand aan de Milieuraad, dient u dit aan te vragen tijdens de plenaire Regeling van Werkzaamheden van uiterlijk dinsdag 9 december 2025, zodat het tweeminutendebat en de stemmingen nog voorafgaand aan de Milieuraad van 16 december kunnen worden ingepland.<br /> ",
-  "SoortWeergave": "Inbreng schriftelijk overleg",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -72042,7 +71487,6 @@
   "Voortouwafkorting": "FIN",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Procedurevergadering",
   "agendapunten": [
    {
     "volgorde": 8,
@@ -72102,7 +71546,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Inbreng feitelijke vragen",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -72176,7 +71619,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": "<span style=\"font-size:12px\">De spreektijd per fractie is vastgesteld op 3 minuten in het eerste termijn.<br /><br />Indien een van de leden een tweeminutendebat inclusief stemmingen wenst te voeren dan dient daartoe een vooraankondiging gedaan te worden tijdens de Regeling van Werkzaamheden op dinsdag 9 december 2025.</span>",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -72224,7 +71666,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": true,
   "Noot": "<span style=\"font-size:12px\">Indien een van de leden een tweeminutendebat inclusief stemmingen wenst te voeren dan dient daartoe een vooraankondiging gedaan te worden tijdens de Regeling van Werkzaamheden op dinsdag 9 december 2025.</span>",
-  "SoortWeergave": "Inbreng schriftelijk overleg",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -72329,7 +71770,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Procedurevergadering",
   "agendapunten": [
    {
     "volgorde": 11,
@@ -72414,7 +71854,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Technische briefing",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -72514,7 +71953,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Procedurevergadering",
   "agendapunten": [
    {
     "volgorde": 18,
@@ -72679,7 +72117,6 @@
   "Voortouwafkorting": "TK",
   "Besloten": false,
   "Noot": "Aangevraagd tijdens de <a href=\"https://parlisweb.tweedekamer.nl/parlis/activiteit.aspx?id=1800e464-539a-466f-9e7d-bcd85fe42e60\">Regeling van werkzaamheden</a> van 25 november 2025.",
-  "SoortWeergave": "Plenair debat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -72798,7 +72235,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Procedurevergadering",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -72853,7 +72289,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": "De spreektijd per fractie is vastgesteld op 5 minuten in het eerste termijn.",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -73078,7 +72513,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": false,
   "Noot": "<br /><br />In de eerste termijn geldt een indicatieve spreektijd van maximaal 4 minuten per fractie.",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [],
   "bewindspersonen": [
    {
@@ -73111,7 +72545,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Procedurevergadering",
   "agendapunten": [
    {
     "volgorde": 13,
@@ -73261,7 +72694,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Procedurevergadering",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -73877,7 +73309,6 @@
   "Voortouwafkorting": "TK",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Plenair debat (wetgeving)",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -74344,7 +73775,6 @@
   "Voortouwafkorting": "VRO",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Procedurevergadering",
   "agendapunten": [
    {
     "volgorde": 32,
@@ -74390,7 +73820,6 @@
   "Voortouwafkorting": "TK",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Plenair debat (wetgeving)",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -74625,7 +74054,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": false,
   "Noot": "<br /> ",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -74674,7 +74102,6 @@
   "Voortouwafkorting": "FIN",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Wetgevingsoverleg",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -74873,7 +74300,6 @@
   "Voortouwafkorting": "FIN",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Procedurevergadering",
   "agendapunten": [
    {
     "volgorde": 10,
@@ -74955,7 +74381,6 @@
   "Voortouwafkorting": "FIN",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Wetgevingsoverleg",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -75139,7 +74564,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": false,
   "Noot": "SPREEKTIJD EERSTE TERMIJN 5 MINUTEN",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [],
   "bewindspersonen": [],
   "ministeries": [],
@@ -75165,7 +74589,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -75254,7 +74677,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -75298,7 +74720,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -75342,7 +74763,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Technische briefing",
   "agendapunten": [],
   "bewindspersonen": [],
   "ministeries": [],
@@ -75397,7 +74817,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Technische briefing",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -75439,7 +74858,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": "<span style=\"font-size:12px\">De spreektijd is vastgesteld op 5 minuten per fractie in eerste termijn</span>",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [],
   "bewindspersonen": [
    {
@@ -75472,7 +74890,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [],
   "bewindspersonen": [],
   "ministeries": [],
@@ -75498,7 +74915,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -75542,7 +74958,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -75586,7 +75001,6 @@
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -75630,7 +75044,6 @@
   "Voortouwafkorting": "TK",
   "Besloten": false,
   "Noot": "Toegevoegd tijdens de <a href=\"https://parlisweb.tweedekamer.nl/parlis/activiteit.aspx?id=1e0a95ed-8bdb-478f-887a-d6f9a6c413c6\">Regeling van werkzaamheden</a> van 29 september 2026",
-  "SoortWeergave": "Dertigledendebat",
   "agendapunten": [],
   "bewindspersonen": [],
   "ministeries": [],
@@ -75692,7 +75105,6 @@
   "Voortouwafkorting": "TK",
   "Besloten": false,
   "Noot": "Aangevraagd tijdens de <a href=\"https://parlisweb.tweedekamer.nl/parlis/activiteit.aspx?id=29e4b6cc-9e9a-42f2-8cb7-9c155a38eb77\">Regeling van werkzaamheden</a> van 10 november 2026",
-  "SoortWeergave": "Plenair debat",
   "agendapunten": [],
   "bewindspersonen": [],
   "ministeries": [],
@@ -75779,7 +75191,6 @@
   "Voortouwafkorting": "TK",
   "Besloten": false,
   "Noot": "Toegevoegd tijdens de <a href=\"https://parlisweb.tweedekamer.nl/parlis/activiteit.aspx?id=5d452570-a329-480d-8d03-03b8aea201bc\">Regeling van werkzaamheden</a> van 10 september 2026",
-  "SoortWeergave": "Tweeminutendebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -75827,7 +75238,6 @@
   "Voortouwafkorting": "TK",
   "Besloten": false,
   "Noot": "Toegevoegd tijdens de <a href=\"https://parlisweb.tweedekamer.nl/parlis/activiteit.aspx?id=a336de12-bdf5-44b0-9249-42593fd1deda\">Regeling van werkzaamheden</a> van 14 oktober 2026 (<a href=\"https://parlisweb.tweedekamer.nl/parlis/activiteit.aspx?id=40de6d21-cd7b-43b8-9148-3c0c1e9c4c79\">CD 13/10</a>)",
-  "SoortWeergave": "Tweeminutendebat",
   "agendapunten": [],
   "bewindspersonen": [],
   "ministeries": [],
@@ -75864,7 +75274,6 @@
   "Voortouwafkorting": "TK",
   "Besloten": false,
   "Noot": "Toegevoegd tijdens de <a href=\"https://parlisweb.tweedekamer.nl/parlis/activiteit.aspx?id=ce3c87fb-c0b3-40dd-aada-cf9c9bef6268\">Regeling van werkzaamheden</a> van 22 september 2026",
-  "SoortWeergave": "Dertigledendebat",
   "agendapunten": [],
   "bewindspersonen": [],
   "ministeries": [],
@@ -75916,7 +75325,6 @@
   "Voortouwafkorting": "TK",
   "Besloten": false,
   "Noot": "Aangevraagd tijdens de <a href=\"https://parlisweb.tweedekamer.nl/parlis/activiteit.aspx?id=e8356369-a214-46f3-9b34-4e8e122875a4\">Reeling van werkzaamheden</a> van 27 oktober 2026.",
-  "SoortWeergave": "Dertigledendebat",
   "agendapunten": [],
   "bewindspersonen": [],
   "ministeries": [],
@@ -75968,7 +75376,6 @@
   "Voortouwafkorting": "TK",
   "Besloten": false,
   "Noot": "Aangevraagd tijdens de <a href=\"https://parlisweb.tweedekamer.nl/parlis/activiteit.aspx?id=c8335817-9e30-47d8-befb-3dce3a6f26ca&tab=2&refresh=1\">Regeling van werkzaamheden</a> van 24 november 2026",
-  "SoortWeergave": "Dertigledendebat",
   "agendapunten": [],
   "bewindspersonen": [],
   "ministeries": [],
@@ -76015,7 +75422,6 @@
   "Voortouwafkorting": "TK",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Plenair debat (wetgeving)",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -76057,7 +75463,6 @@
   "Voortouwafkorting": "TK",
   "Besloten": false,
   "Noot": "Toegevoegd tijdens de <a href=\"https://parlisweb.tweedekamer.nl/parlis/activiteit.aspx?id=57c753ca-aae2-4172-8dd5-cd152123b145\">Regeling van werkzaamheden</a> van 1 oktober 2026 (<a href=\"https://parlisweb.tweedekamer.nl/parlis/activiteit.aspx?id=3da24ea6-5cea-4d6d-a52a-001ea37ac726\">CD 30/9</a>)",
-  "SoortWeergave": "Tweeminutendebat",
   "agendapunten": [],
   "bewindspersonen": [],
   "ministeries": [],
@@ -76089,7 +75494,6 @@
   "Voortouwafkorting": "TK",
   "Besloten": false,
   "Noot": "Toegevoegd tijdens de <a href=\"https://parlisweb.tweedekamer.nl/parlis/activiteit.aspx?id=d8a31bd5-3815-4d77-915d-15e5cb7aed9e&tab=1\">Regeling van werkzaamheden</a> van 29 oktober 2026  (CD <a href=\"https://parlisweb.tweedekamer.nl/Parlis/activiteit.aspx?Id=25906855-2b8d-4bb6-a64b-e25b75ecef82\">14/10</a> en <a href=\"https://parlisweb.tweedekamer.nl/Parlis/activiteit.aspx?Id=0fb1efc4-20b9-4bd5-ab05-5fc26a2e797d\">29/10</a>)",
-  "SoortWeergave": "Tweeminutendebat",
   "agendapunten": [],
   "bewindspersonen": [],
   "ministeries": [],
@@ -76121,7 +75525,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Notaoverleg",
   "agendapunten": [],
   "bewindspersonen": [],
   "ministeries": [],
@@ -76147,7 +75550,6 @@
   "Voortouwafkorting": "TK",
   "Besloten": false,
   "Noot": "Toegevoegd tijdens de <a href=\"https://parlisweb.tweedekamer.nl/parlis/activiteit.aspx?id=7fe0d4bd-280b-41a2-bd7e-56388ff36cd0\">Regeling van werkzaamheden</a> van 13 oktober 2026 (<a href=\"https://parlisweb.tweedekamer.nl/parlis/activiteit.aspx?id=58a77d8c-9f31-4f8b-88a1-a66e639802d3\">CD 8/10</a>)",
-  "SoortWeergave": "Tweeminutendebat",
   "agendapunten": [],
   "bewindspersonen": [],
   "ministeries": [],
@@ -76199,7 +75601,6 @@
   "Voortouwafkorting": "TK",
   "Besloten": false,
   "Noot": "Toegevoegd tijdens de <a href=\"https://parlisweb.tweedekamer.nl/parlis/Activiteit.aspx?Id=0b520b92-daa9-4fa7-90af-097cde24bd95&tab=1\">Regeling van werkzaamheden</a> van 1 september 2026",
-  "SoortWeergave": "Plenair debat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -76390,7 +75791,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": false,
   "Noot": "SPREEKTIJD EERSTE TERMIJN 4 MINUTEN",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -76673,7 +76073,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -76822,7 +76221,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -76896,7 +76294,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -76940,7 +76337,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": false,
   "Noot": "SPREEKTIJD EERSTE TERMIJN 5 MINUTEN",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -77019,7 +76415,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Notaoverleg",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -77069,7 +76464,7 @@
   ],
   "bewindspersonen": [],
   "ministeries": [
-   "Natuur en Stikstof"
+   "Landbouw, Natuur en Voedselkwaliteit"
   ],
   "voorzitter": null,
   "deelnemers": [],
@@ -77093,7 +76488,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -77212,7 +76606,6 @@
   "Voortouwafkorting": "LVVN",
   "Besloten": true,
   "Noot": null,
-  "SoortWeergave": "Inbreng feitelijke vragen",
   "agendapunten": [],
   "bewindspersonen": [],
   "ministeries": [],
@@ -77238,7 +76631,6 @@
   "Voortouwafkorting": "TK",
   "Besloten": false,
   "Noot": "Toegevoegd tijdens de <a href=\"https://parlisweb.tweedekamer.nl/parlis/activiteit.aspx?id=7fe0d4bd-280b-41a2-bd7e-56388ff36cd0&tab=2&refresh=1\">Regeling van werkzaamheden</a> van 13 oktober 2026 (<a href=\"https://parlisweb.tweedekamer.nl/Parlis/activiteit.aspx?Id=d76673b4-995d-44cb-98b8-44e3e1901468\">CD 8/10</a>)",
-  "SoortWeergave": "Tweeminutendebat",
   "agendapunten": [],
   "bewindspersonen": [],
   "ministeries": [],
@@ -77295,7 +76687,6 @@
   "Voortouwafkorting": "TK",
   "Besloten": false,
   "Noot": "Toegevoegd tijdens de <a href=\"https://parlisweb.tweedekamer.nl/parlis/activiteit.aspx?id=29e4b6cc-9e9a-42f2-8cb7-9c155a38eb77\">Regeling van werkzaamheden</a> van 10 november 2026",
-  "SoortWeergave": "Tweeminutendebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -77358,7 +76749,6 @@
   "Voortouwafkorting": "TK",
   "Besloten": false,
   "Noot": "Toegevoegd tijdens de <a href=\"https://parlisweb.tweedekamer.nl/parlis/activiteit.aspx?id=1e0a95ed-8bdb-478f-887a-d6f9a6c413c6\">Regeling van werkzaamheden</a> van 29 september 2026",
-  "SoortWeergave": "Dertigledendebat",
   "agendapunten": [],
   "bewindspersonen": [],
   "ministeries": [],
@@ -77410,7 +76800,6 @@
   "Voortouwafkorting": "TK",
   "Besloten": false,
   "Noot": "Aangevraagd tijdens de <a href=\"https://parlisweb.tweedekamer.nl/parlis/activiteit.aspx?id=84437319-85df-4f98-9011-cc5111c60a37\">Regeling van werkzaamheden</a> van 16 september 2026",
-  "SoortWeergave": "Dertigledendebat",
   "agendapunten": [],
   "bewindspersonen": [],
   "ministeries": [],
@@ -77462,7 +76851,6 @@
   "Voortouwafkorting": "TK",
   "Besloten": false,
   "Noot": "Toegevoegd tijdens de <a href=\"https://parlisweb.tweedekamer.nl/parlis/activiteit.aspx?id=18b7295f-8a6c-40c4-90fd-bd626589a0c3\">Regeling van werkzaamheden</a> van 15 oktober 2026 (<a href=\"https://parlisweb.tweedekamer.nl/parlis/activiteit.aspx?id=6f372bff-a432-4b28-a6d3-3d5440c23e7c\">CD 15/10</a>)",
-  "SoortWeergave": "Tweeminutendebat",
   "agendapunten": [],
   "bewindspersonen": [],
   "ministeries": [],
@@ -77499,7 +76887,6 @@
   "Voortouwafkorting": "TK",
   "Besloten": false,
   "Noot": "Aangevraagd tijdens de <a href=\"https://parlisweb.tweedekamer.nl/parlis/activiteit.aspx?id=29e4b6cc-9e9a-42f2-8cb7-9c155a38eb77\">Regeling van werkzaamheden</a> van 10 november 2026",
-  "SoortWeergave": "Dertigledendebat",
   "agendapunten": [],
   "bewindspersonen": [],
   "ministeries": [],
@@ -77551,7 +76938,6 @@
   "Voortouwafkorting": "TK",
   "Besloten": false,
   "Noot": "Toegevoegd tijdens de <a href=\"https://parlisweb.tweedekamer.nl/parlis/activiteit.aspx?id=1e0a95ed-8bdb-478f-887a-d6f9a6c413c6\">Regeling van werkzaamheden</a> van 29 september 2026",
-  "SoortWeergave": "Dertigledendebat",
   "agendapunten": [],
   "bewindspersonen": [],
   "ministeries": [],
@@ -77608,7 +76994,6 @@
   "Voortouwafkorting": "TK",
   "Besloten": false,
   "Noot": "Toegevoegd tijdens de <a href=\"https://parlisweb.tweedekamer.nl/parlis/activiteit.aspx?id=bc3344f2-0bbf-4a9c-8c52-ef72a901009c\">Regeling van werkzaamheden</a> van 9 september 2026 (<a href=\"https://parlisweb.tweedekamer.nl/parlis/activiteit.aspx?id=7629494a-ece4-40b4-a5dc-670b62babcd5\">CD 8/9</a>)",
-  "SoortWeergave": "Tweeminutendebat",
   "agendapunten": [],
   "bewindspersonen": [],
   "ministeries": [],
@@ -77645,7 +77030,6 @@
   "Voortouwafkorting": "TK",
   "Besloten": false,
   "Noot": "Toegevoegd tijdens de <a href=\"https://parlisweb.tweedekamer.nl/parlis/activiteit.aspx?id=b27eef01-4d23-4eb3-9580-47de16014b47\">Regeling van werkzaamheden</a> van 7 oktober 2026 (<a href=\"https://parlisweb.tweedekamer.nl/parlis/activiteit.aspx?id=a53d784d-b314-4dfd-88e8-0448bef50886\">CD 6/10</a>)",
-  "SoortWeergave": "Tweeminutendebat",
   "agendapunten": [],
   "bewindspersonen": [],
   "ministeries": [],
@@ -77682,7 +77066,6 @@
   "Voortouwafkorting": "TK",
   "Besloten": false,
   "Noot": "Toegevoegd tijdens de <a href=\"https://parlisweb.tweedekamer.nl/parlis/activiteit.aspx?id=6756e1d8-4f1e-4650-9dbc-39b0103d282e\">Regeling van werkzaamheden</a> van 6 oktober 2026",
-  "SoortWeergave": "Tweeminutendebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -77732,7 +77115,6 @@
   "Voortouwafkorting": "I&W",
   "Besloten": false,
   "Noot": "HERZIENE CONVOCATIE<br /><strong>Agendapunten toegevoegd</strong><br /><br />In de eerste termijn geldt een indicatieve spreektijd van maximaal 4 minuten per fractie.",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -77901,7 +77283,6 @@
   "Voortouwafkorting": "FIN",
   "Besloten": false,
   "Noot": "Leden die wensen deel te nemen aan het commissiedebat wordt verzocht zich aan te melden via het tabblad deelnemers bij de activiteit in Parlis.",
-  "SoortWeergave": "Commissiedebat",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -78199,7 +77580,6 @@
   "Voortouwafkorting": "FIN",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Wetgevingsoverleg",
   "agendapunten": [
    {
     "volgorde": 1,
