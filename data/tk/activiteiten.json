@@ -1463,6 +1463,53 @@
   ]
  },
  {
+  "Id": "095abc20-881c-4b2a-9e2e-c572768a2ad4",
+  "Nummer": "2026A04232",
+  "Soort": "Procedurevergadering",
+  "Onderwerp": "Procedurevergadering Landbouw, Visserij, Voedselzekerheid en Natuur",
+  "Datum": "2026-12-16T11:15:00+01:00",
+  "Aanvangstijd": "2026-12-16T11:15:00+01:00",
+  "Eindtijd": "2026-12-16T12:15:00+01:00",
+  "Locatie": null,
+  "Status": "Gepland",
+  "Voortouwnaam": "vaste commissie voor Landbouw, Visserij, Voedselzekerheid en Natuur",
+  "Voortouwafkorting": "LVVN",
+  "Besloten": false,
+  "Noot": null,
+  "SoortWeergave": "Procedurevergadering",
+  "agendapunten": [
+   {
+    "volgorde": 10,
+    "onderwerp": "Rapportage ‘Staat van Landbouw, Visserij, Voedsel en Natuur’ editie 2026",
+    "zaken": [
+     "2026Z26991"
+    ],
+    "besluiten": [],
+    "voorstel": true,
+    "stukken": []
+   },
+   {
+    "volgorde": 14,
+    "onderwerp": "Reactie op de gewijzigde motie van het lid Beckerman over voorkomen dat de Waddenzee op de lijst van bedreigd werelderfgoed komt (t.v.v. 37020-XIV-76)",
+    "zaken": [
+     "2026Z26845"
+    ],
+    "besluiten": [],
+    "voorstel": true,
+    "stukken": []
+   }
+  ],
+  "bewindspersonen": [],
+  "voorzitter": null,
+  "deelnemers": [],
+  "zaal": null,
+  "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A04232",
+  "sectoren": [
+   "natuur-stikstof-landbouw"
+  ],
+  "besluitenlijst": null
+ },
+ {
   "Id": "609bee2b-73e3-4e4e-b56c-83ebc1a6343e",
   "Nummer": "2026A01351",
   "Soort": "Procedurevergadering",
@@ -2427,6 +2474,16 @@
     "besluiten": [],
     "voorstel": true,
     "stukken": []
+   },
+   {
+    "volgorde": 25,
+    "onderwerp": "Eerste beeld nationale risico-evaluatie en stand van zaken ten aanzien van winningsplannen Norg en Grijpskerk",
+    "zaken": [
+     "2026Z26984"
+    ],
+    "besluiten": [],
+    "voorstel": true,
+    "stukken": []
    }
   ],
   "bewindspersonen": [],
@@ -2742,6 +2799,21 @@
       "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z23827&did=2026D54980"
      }
     ]
+   },
+   {
+    "volgorde": 6,
+    "onderwerp": "Strategisch gasbeleid",
+    "stukken": [
+     {
+      "kamerstuk": "29023-732",
+      "soort": "Brief regering",
+      "datum": "2026-09-25",
+      "onderwerp": "Strategisch gasbeleid",
+      "ondertekenaar": "S. van Veldhoven-van der Meer",
+      "functie": "minister van Klimaat en Groene Groei",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z19973&did=2026D46149"
+     }
+    ]
    }
   ],
   "bewindspersonen": [
@@ -2868,6 +2940,11 @@
    {
     "naam": "R. den Hollander",
     "fractie": "VVD",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "J.C. Koorevaar",
+    "fractie": "CDA",
     "functie": "Tweede Kamerlid"
    }
   ],
@@ -3053,7 +3130,7 @@
   "Aanvangstijd": "2026-12-02T10:15:00+01:00",
   "Eindtijd": "2026-12-02T11:00:00+01:00",
   "Locatie": null,
-  "Status": "Gepland",
+  "Status": "Uitgevoerd",
   "Voortouwnaam": "vaste commissie voor Infrastructuur en Waterstaat",
   "Voortouwafkorting": "I&W",
   "Besloten": false,
