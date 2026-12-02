@@ -164,26 +164,22 @@
         dossier: dossierTekst(z.dossiers) + (z.titel && !(z.dossiers || []).some((x) => x.titel === z.titel) && !isWet ? " · " + z.titel : ""),
         personen: j((z.indieners || []).map((i) => `${i.naam} ${i.fractie || ""}`)),
         wie: wieVan((z.indieners || []).map((i) => i.naam), (z.indieners || []).map((i) => i.fractie)),
-        indiener: (() => { const i = (z.indieners || []).find((x) => /^indiener|eerste/i.test(x.relatie || "")) || (z.indieners || [])[0]; return i ? `${hoofdletter(zonderVoorletters(i.naam))}${i.fractie ? ` (${i.fractie})` : ""}${z.indieners.length > 1 ? " c.s." : ""}` : ""; })(),
+        indiener: (() => { const i = (z.indieners || []).find((x) => /^indiener|eerste/i.test(x.relatie || "")) || (z.indieners || [])[0]; return i ? `${hoofdletter(MRThemas.achternaam(i.naam))}${i.fractie ? ` (${i.fractie})` : ""}${z.indieners.length > 1 ? " c.s." : ""}` : ""; })(),
         kamerstuk: MRThemas.kamerstukLabel(z.dossiers), nummer: z.nummer,
         // wetsvoorstel: de eigen pagina per Kamerstuk; moties en amendementen: hun rij op Moties of Amendementen, opengeklapt
-        link: isWet ? (z.dossiers?.[0] ? `#wetgeving/${z.dossiers[0].nummer}` : MRThemas.tkUrl(z)) : `#${z.soort === "Amendement" ? "amendementen" : "moties"}?open=${encodeURIComponent(z.nummer)}`,
+        link: isWet ? (z.dossiers?.[0] ? `#wetgeving/${z.dossiers[0].nummer}` : MRThemas.tkUrl(z)) : MRThemas.motieHref(z),
         extern: isWet && !z.dossiers?.[0], uitslag: z.uitslag, themas: TH && TH.zaak(z),
       });
     }
-    // Kamervragen staan per zaak als één rij (vraag plus antwoorden); de sleutel van die rij is de vraag, anders het eerste antwoord (app.js, vraagRijen)
-    const vraagRij = new Map();
-    for (const x of [...(D.stukken || [])].sort((a, b) => (a.datum || "").localeCompare(b.datum || ""))) {
-      if (!x.zaak || x.soort === "Brief regering") continue;
-      if (x.soort === "Schriftelijke vragen" || !vraagRij.has(x.zaak)) vraagRij.set(x.zaak, x.id);
-    }
+    // de rij van een stuk op Kamerbrieven of Kamervragen (een vraag en haar antwoorden delen één rij)
+    const rij = MRThemas.stukRij(D.stukken || []);
     for (const x of D.stukken || []) {
       add({
         id: "stuk:" + x.id, cat: "stukken", menu: x.soort === "Brief regering" ? "kamerbrieven" : "kamervragen", soort: MRThemas.stukSoort(x), datum: x.datum, sectoren: x.sectoren || [],
         titel: x.onderwerp || x.titel, tekst: j([x.titel !== (x.onderwerp || x.titel) ? x.titel : "", x.kamerstuk, x.id, x.ministerie && "ministerie van " + x.ministerie, ...(x.bijlagen || []).map((b) => b.titel)]),
         dossier: dossierTekst(x.dossiers),
         personen: j([x.ondertekenaar, x.functie, ...(x.indieners || []).map((i) => `${i.naam} ${i.fractie || ""}`)]), ministerie: x.ministerie,
-        link: x.soort === "Brief regering" ? `#brieven?open=${encodeURIComponent(x.id)}` : `#vragen?open=${encodeURIComponent(vraagRij.get(x.zaak) || x.id)}`, extern: false,
+        link: MRThemas.lijstHref(...rij(x)), extern: false,
         wie: wieVan([...(x.indieners || []).map((i) => i.naam), x.ondertekenaar], (x.indieners || []).map((i) => i.fractie)), zaak: x.zaak, themas: TH && TH.stuk(x),
       });
     }
@@ -192,7 +188,7 @@
       add({
         id: "verzoek:" + v.id, cat: "stukken", menu: "kamervragen", soort: "Commissieverzoek", datum: v.datum, sectoren: v.sectoren, titel: MRThemas.verzoekTitel(v),
         tekst: j([v.commissie, v.id, v.zaak, ...v.ministeries.map((m) => "ministerie van " + m)]), personen: j(v.gerichtAan), ministerie: v.ministeries[0],
-        link: "#vragen?open=" + encodeURIComponent(v.id), extern: false, wie: wieVan(v.gerichtAan, []), zaak: v.zaak, themas: TH && TH.verzoek(v),
+        link: MRThemas.lijstHref("kamervragen", v.id), extern: false, wie: wieVan(v.gerichtAan, []), zaak: v.zaak, themas: TH && TH.verzoek(v),
       });
     }
     for (const a of D.activiteiten || []) {

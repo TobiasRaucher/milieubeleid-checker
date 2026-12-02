@@ -21,6 +21,11 @@ Geldt naast de root `CLAUDE.md`. Selectie aanpassen gebeurt in `config.json`, no
   milieu bij de themareview niet op leeg: dan haalt de relevantiepoort ze weg.
 - Soorten activiteiten: `ACTIVITEIT_SOORTEN` in `fetch_tk.py`, inclusief inbrengtermijnen
   (Inbreng schriftelijk overleg, Inbreng verslag, Inbreng feitelijke vragen).
+- Elke activiteit krijgt `ministeries`: de ministeries van de bewindspersonen en van de stukken op de agenda
+  (`ministerie_uit_functie()`: "minister van X" wordt X, de minister-president Algemene Zaken, wie geen bewindspersoon is niets).
+  De site leest dit veld (filter Ministerie op Agenda).
+- `meta.json` telt wat na de run in de bestanden staat (`schrijf()` geeft dat aantal): mislukt een stap, dan blijft de vorige
+  data staan, telt die mee en staat de fout in `fouten`.
 
 ## Wetsvoorstellen, moties en amendementen (sinds 13 nov 2026)
 

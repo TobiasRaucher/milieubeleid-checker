@@ -101,5 +101,24 @@ pogingen.clear()
 bron.urllib.request.urlopen = nep([400, 200])
 gelijk(bron.odata("Zaak", {"$expand": "zwaar"}, terugval={}), [1], "terugval na 400")
 
+# ministerie uit een functie (ook de filter Ministerie op Agenda)
+M = fetch_tk.ministerie_uit_functie
+gelijk([M("minister van Klimaat en Groene Groei"), M("minister-president"), M("Tweede Kamerlid"), M(None),
+        M("voorzitter van de vaste commissie voor Financiën"), M("minister voor de Volkshuisvesting")],
+       ["Klimaat en Groene Groei", "Algemene Zaken", None, None, None, "Volkshuisvesting"], "ministerie_uit_functie")
+
+# samenvoegen in main(): uitstel bij Kamervragen, stemmingen alleen van gevolgde zaken
+vr = [{"soort": "Schriftelijke vragen", "zaak": "Z1"}, {"soort": "Brief regering", "zaak": "Z1"}]
+fetch_tk.voeg_uitstel_toe(vr, {"Z1": [{"datum": "2026-11-01"}]})
+gelijk(["uitstel" in x for x in vr], [True, False], "uitstel alleen bij de vraag")
+gelijk(fetch_tk.alleen_gevolgd({"Z1": "2026-12-01", "Z2": "2026-12-02"}, [{"nummer": "Z1"}]), {"Z1": "2026-12-01"}, "stemmingen van gevolgde zaken")
+gelijk(fetch_tk.alleen_gevolgd(None, []), None, "stemmingen mislukt")
+
+# schrijf(): een lege lijst laat het bestand staan en telt wat erin staat
+import tempfile  # noqa: E402
+with tempfile.TemporaryDirectory() as d:
+    fetch_tk.OUT = Path(d)
+    gelijk([fetch_tk.schrijf("x.json", [1, 2]), fetch_tk.schrijf("x.json", []), fetch_tk.schrijf("y.json", [])], [2, 2, 0], "schrijf telt het bestand")
+
 print("\n".join(fouten) if fouten else "pipelinetest: goed")
 sys.exit(1 if fouten else 0)

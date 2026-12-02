@@ -314,6 +314,37 @@
     { code: "kerndocument", param: "kerndocumenten", groep: "Kerndocumenten", een: "kerndocument", veel: "kerndocumenten" },
   ];
 
+  // sorteersleutel voor vage datums ("2026-Q4" -> 2026-12-31 etc.)
+  function sortKey(d) {
+    if (!d) return "9999";
+    let m;
+    if ((m = /^(\d{4})-Q(\d)$/.exec(d))) return `${m[1]}-${String(m[2] * 3).padStart(2, "0")}-31`;
+    if ((m = /^(\d{4})-voorjaar$/.exec(d))) return `${m[1]}-05-31`;
+    if ((m = /^(\d{4})-(\d{2})$/.exec(d))) return `${d}-31`;
+    return d.slice(0, 10);
+  }
+
+  // Eigen lijstpagina met die rij(en, gescheiden door een komma) opengeklapt; op een themapagina de tabel van dat thema
+  // (#themas/<slug>?type=<param>&open=<sleutel>). Eén regel voor Net binnen, Komt eraan, Agenda en de zoekresultaten.
+  const LIJST_PAGINA = { moties: "moties", amendementen: "amendementen", kamerbrieven: "brieven", kamervragen: "vragen" };
+  const lijstHref = (param, sleutel, slug) => {
+    const open = sleutel ? `open=${sleutel.split(",").map(encodeURIComponent).join(",")}` : "";
+    return slug ? `#themas/${slug}?type=${param}${open ? "&" + open : ""}` : `#${LIJST_PAGINA[param]}${open ? "?" + open : ""}`;
+  };
+  const motieHref = (z, slug) => lijstHref(z.soort === "Amendement" ? "amendementen" : "moties", z.nummer, slug);
+  // rij van een stuk: een Kamerbrief op Kamerbrieven; een vraag of antwoord in de rij van zijn zaak op Kamervragen, met als
+  // sleutel de vraag, anders het eerste antwoord (zoals vraagRijen() in app.js). Geeft (x) => [param, sleutel] voor lijstHref.
+  function stukRij(stukken) {
+    const rij = new Map();
+    for (const x of [...stukken].sort((a, b) => (a.datum || "").localeCompare(b.datum || ""))) {
+      if (!x.zaak || x.soort === "Brief regering") continue;
+      if (x.soort === "Schriftelijke vragen" || !rij.has(x.zaak)) rij.set(x.zaak, x.id);
+    }
+    return (x) => (x.soort === "Brief regering" ? ["kamerbrieven", x.id] : ["kamervragen", rij.get(x.zaak) || x.id]);
+  }
+  // achternaam met tussenvoegsel, zoals in de tabellen: "J.P. (Jimmy) Dijk" -> "Dijk", "A. de Jong" -> "de Jong"
+  const achternaam = (n) => String(n || "").replace(/^(?:[A-ZÀ-Ýa-z]{1,3}\.)+\s*(?:\([^)]*\)\s*)?/, "");
+
   // officiële pagina op tweedekamer.nl: motie of amendement via het D-nummer (tkLink uit de pipeline), een wetsvoorstel via
   // zijn Kamerstuknummer, anders zoeken op het zaaknummer. OpenTK (z.link) staat alleen nog als tweede link in de details.
   function tkUrl(z) {
@@ -323,5 +354,5 @@
     return `https://www.tweedekamer.nl/zoeken?q=${encodeURIComponent(z.nummer)}`;
   }
 
-  return { THEMAS, SOORTEN, maak, tkUrl, kerndocumenten, kerndocReeksen, metRapport, norm, sleutel, agendaSleutel, bronItems, themasVoor, korteTitel, stukTitel, stukSoort, kamerstukLabel, verzoekTitel, typeNaam, kamerstuk, fractie, isDebat, dagNL };
+  return { THEMAS, SOORTEN, maak, tkUrl, kerndocumenten, kerndocReeksen, metRapport, norm, sleutel, agendaSleutel, bronItems, themasVoor, sortKey, lijstHref, motieHref, stukRij, achternaam, korteTitel, stukTitel, stukSoort, kamerstukLabel, verzoekTitel, typeNaam, kamerstuk, fractie, isDebat, dagNL };
 });

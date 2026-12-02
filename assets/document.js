@@ -1,9 +1,10 @@
 /* MilieuRadar: documentweergave. Opent pdf (pdf.js) en Word (docx-preview, JSZip) uit het gegevensmagazijn van de Kamer in
    een venster; de bibliotheken in vendor/ worden pas geladen bij het eerste document. Zie assets/CLAUDE.md, "Documentweergave".
-   app.js gebruikt alleen docKnop(), docRegel() en mlinks(); een klik op .doclees opent het venster. */
+   app.js gebruikt docKnop(), docRegel() en mlinks(); een klik op .doclees opent het venster. Daarnaast de tekst van moties en
+   amendementen in een uitgeklapte rij (tekstBlok(), vulTeksten(); data/tk/teksten.json). */
 (function () {
   "use strict";
-  const { $, esc, nl, fmtKort, ico, extLink } = window.MRKern;
+  const { S, $, esc, nl, fmtKort, ico, extLink, laadTeksten, zaakVanNr } = window.MRKern;
 
   // Documentweergave: pdf (pdf.js) en Word (docx-preview) rechtstreeks uit de open data van de Kamer.
   // Het gegevensmagazijn staat ophalen vanaf elke site toe (CORS), maar niet tonen in een iframe.
@@ -399,6 +400,41 @@
     toonDocument(k);
   });
 
+  /* ---------- Tekst van moties en amendementen in een uitgeklapte rij ---------- */
+  // data/tk/teksten.json (pipeline/teksten.py): pas geladen als iemand voor het eerst een rij openklapt
+  // het besluitende deel van een motie ("verzoekt de regering", "spreekt uit", ...) staat in inkt, de overwegingen in ink-2
+  const DICTUM = /^(verzoekt|spreekt|roept|draagt|wijst|besluit|en gaat over)/i;
+  const TEKST_ZICHTBAAR = 8;
+  function tekstHtml(z) {
+    const t = (S.data.teksten || {})[z.nummer];
+    if (!t || !t.blokken || !t.blokken.length) return `<p class="muted">De tekst is nog niet beschikbaar${z.docId ? "; bekijk het origineel" : ""}.</p>`;
+    const blok = ([soort, x]) => soort === "kop" ? `<p class="mt-kop">${esc(x)}</p>`
+      : `<p${soort === "wijz" ? ` class="mt-wijz"` : DICTUM.test(x) ? ` class="mt-dictum${/^en gaat/i.test(x) ? " slot" : ""}"` : ""}>${esc(x)}</p>`;
+    // amendement: eerst de toelichting (waar het om gaat), de wijziging zelf ingeklapt
+    const tl = t.blokken.map((b) => b[0] === "kop" && b[1] === "Toelichting").lastIndexOf(true);
+    const wijziging = tl > 0 ? t.blokken.slice(0, tl) : [];
+    const bl = tl > 0 ? t.blokken.slice(tl) : t.blokken, rest = bl.length > TEKST_ZICHTBAAR + 2 ? bl.slice(TEKST_ZICHTBAAR) : [];
+    const zicht = rest.length ? bl.slice(0, TEKST_ZICHTBAAR) : bl;
+    const inklap = (label, xs) => `<details class="meer"><summary>${label}</summary><div class="mt-tekst">${xs.map(blok).join("")}</div></details>`;
+    // voorlopige tekst (uit docx of pdf): geen bronregel (Tobias, 18 nov 2026)
+    const bron = t.bron === "ob" ? `Officiële tekst · ${extLink(`https://zoek.officielebekendmakingen.nl/kst-${t.kamerstuk}.html`, `Kamerstuk ${t.kamerstuk.replace(/-(\d+)$/, ", nr. $1")}`)}` : "";
+    return `<div class="mt-tekst">${zicht.map(blok).join("")}</div>
+      ${rest.length ? inklap(`Toon de rest (${nl(rest.length)} ${rest.length === 1 ? "alinea" : "alinea's"})`, rest) : ""}
+      ${wijziging.length ? inklap("Toon de wijziging zelf", wijziging) : ""}
+      ${bron ? `<p class="mt-bron">${bron}</p>` : ""}`;
+  }
+  function vulTeksten(el) {
+    const plekken = [...el.querySelectorAll("[data-tekst]")];
+    if (!plekken.length) return;
+    laadTeksten().then(() => {
+      for (const p of plekken) {
+        const z = zaakVanNr(p.dataset.tekst);
+        if (z) p.innerHTML = tekstHtml(z);
+      }
+    });
+  }
+  const tekstBlok = (z) => (z.soort === "Motie" || z.soort === "Amendement"
+    ? `<div class="mt-plek" data-tekst="${esc(z.nummer)}">${S.data.teksten ? tekstHtml(z) : `<p class="muted">Tekst laden</p>`}</div>` : "");
 
-  window.MRDocument = { docKnop, docRegel, mlinks };
+  window.MRDocument = { docKnop, docRegel, mlinks, tekstBlok, vulTeksten };
 })();

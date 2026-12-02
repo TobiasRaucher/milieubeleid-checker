@@ -1,0 +1,223 @@
+/* MilieuRadar: het tabelpatroon van de lijstpagina's (DESIGN.md, "Tables") en de werkbalk met zoekveld en filters, ook op Agenda.
+   Een pagina is een definitie: { tab, rijen(), filters, kolommen, datum, sleutel, zoektekst, detail, knopLabel, eenheid, gedeeld }.
+   tabelPagina(def, ...) geeft { html, bind } voor de router in app.js. Filters en zoekterm staan in de URL. Laadt na kern.js en document.js. */
+(function () {
+  "use strict";
+  const { S, $, esc, nl, hoofd, ico, uniek, fmtKort, fmtDatum, grensIndex, GRENS_LABEL, themaChips } = window.MRKern;
+  const { vulTeksten } = window.MRDocument;
+  const nlSort = new Intl.Collator("nl", { sensitivity: "base" });
+  // vaste volgorde in een filtermenu; onbekende waarden achteraan
+  const opVolgorde = (vast) => (vs) => [...vast.filter((v) => vs.has(v)), ...[...vs].filter((v) => !vast.includes(v)).sort(nlSort.compare)];
+  const leegCel = (t) => `<span class="leeg" title="${esc(t)}"><span aria-hidden="true">–</span><span class="sr-only">${esc(t)}</span></span>`;
+  // titels altijd met een hoofdletter (zinsvorm, ook als de bron met een kleine letter begint)
+  // titel van een rij: tekst; een klik erop klapt de rij uit, de bron staat als knop of link in de details (Tobias, 23 nov 2026)
+  const rijTitel = (t) => `<span class="ltitel">${esc(hoofd(t))}</span>`;
+  const statusPunt = (woord, cls) => `<span class="status ${cls}"><span class="dot" aria-hidden="true"></span>${esc(woord)}</span>`;
+  // ?k=a,b: elke waarde apart gecodeerd, dus een komma in een waarde ("Landbouw, Visserij, ...") blijft heel
+  function hashQuery() {
+    const uit = {};
+    for (const deel of (location.hash.split("?")[1] || "").split("&")) {
+      if (!deel) continue;
+      const i = deel.indexOf("="), dec = (v) => { try { return decodeURIComponent(v.replace(/\+/g, " ")); } catch (e) { return v; } };
+      uit[dec(i < 0 ? deel : deel.slice(0, i))] = i < 0 ? [] : deel.slice(i + 1).split(",").filter(Boolean).map(dec);
+    }
+    return uit;
+  }
+  // in een rij hooguit twee thema's plus "+n"; met de muis op de cel (of focus op de uitklapknop) staan ze er allemaal
+  const themaCel = (ids) => {
+    if (ids.length <= 2) return themaChips(ids);
+    const chip = (id) => `<span class="tchip">${esc(S.T.naam(id))}</span>`, rest = ids.slice(2);
+    return `<span class="tchips">${chip(ids[0])}<span class="tchip-rij">${chip(ids[1])}<span class="tplus" aria-hidden="true">+${rest.length}</span></span></span><span class="sr-only">, ${rest.map((id) => esc(S.T.naam(id))).join(", ")}</span><span class="talle" aria-hidden="true">${themaChips(ids)}</span>`;
+  };
+  const themaKolom = (themasVan) => ({ filter: "thema", tdCls: "thema hide-sm", cel: (z) => { const th = themasVan(z); return th.length ? themaCel(th) : leegCel("Geen thema"); } });
+  const themaFilter = (themasVan) => ({ label: "Thema", waarden: (z) => (themasVan(z).length ? themasVan(z) : [""]), orde: (vs) => opVolgorde([...S.T.lijst.map((t) => t.slug), ""])(vs), tekst: (v) => esc(v ? S.T.naam(v) : "Geen thema") });
+  // thema's per rij onthouden: de aantallen in het filtermenu vragen ze voor elke rij opnieuw
+
+
+  function tabelStaat(def) {
+    const q = hashQuery();
+    const st = { q: (q.q || []).join(","), richting: (q.volgorde || [])[0] === "oud" ? "asc" : "desc", open: q.open || [] };
+    for (const k of Object.keys(def.filters)) st[k] = q[k] || [];
+    return st;
+  }
+  function tabelQuery(def, st, alleen) {
+    const p = [];
+    for (const k of Object.keys(def.filters)) if (st[k].length && (!alleen || alleen.includes(k))) p.push(`${k}=${st[k].map(encodeURIComponent).join(",")}`);
+    if (st.q.trim()) p.push(`q=${encodeURIComponent(st.q.trim())}`);
+    if (st.richting === "asc") p.push("volgorde=oud");
+    return p.length ? "?" + p.join("&") : "";
+  }
+  // past een rij bij de gekozen filters (binnen een filter "of", tussen filters "en"); behalve: dat filter telt niet mee
+  const pastFilters = (filters, st, rij, behalve) => Object.entries(filters).every(([k, f]) => k === behalve || !st[k].length || f.waarden(rij).some((v) => st[k].includes(v)));
+  function tabelPast(def, st, z, behalve) {
+    const q = st.q.trim().toLowerCase();
+    if (q && !def.zoektekst(z).toLowerCase().includes(q)) return false;
+    return pastFilters(def.filters, st, z, behalve);
+  }
+
+  /* ---------- Werkbalk: zoekveld en filters boven elke lijst (tabellen en Agenda) ---------- */
+  // Het zoekveld filtert deze lijst; elk filter is een menu met vinkjes en per waarde het aantal rijen onder de andere
+  // filters (waarden op nul blijven staan, stil). Actieve filters staan eronder als chips met "Alles wissen".
+  // Filters: { k: { label, waarden(rij), orde(set, tel), tekst(v) } }. tekst geeft html.
+  // Eén rij op elke pagina (Tobias, 18 nov 2026): links de schakelaar (links), rechts de filters en helemaal rechts het zoekveld.
+  // tabelpagina's (metFacetten false): de filters staan in de kolomkoppen (tabelKoppen(); Tobias, 23 nov 2026)
+  const werkbalk = (hint, q, links = "", metFacetten = true) => `<div class="werkbalk">${links}${metFacetten ? `<div class="facetten" id="wfacetten"></div>` : ""}<input type="search" id="wq" placeholder="${esc(hint)}" value="${esc(q)}" aria-label="${esc(hint)}"></div>
+      <div class="actieve-filters" id="wactief" hidden></div><p class="sr-only" id="wstatus" role="status"></p>`;
+  // statusmelding voor schermlezers na zoeken of filteren (WCAG 4.1.3); de eerste tekening van de pagina meldt niets
+  let _meldTimer = null;
+  function meldAantal(n) {
+    const el = $("#wstatus");
+    if (!el) return;
+    if (!el.dataset.klaar) { el.dataset.klaar = "1"; return; }
+    clearTimeout(_meldTimer);
+    _meldTimer = setTimeout(() => { el.textContent = n ? `${nl(n)} ${n === 1 ? "resultaat" : "resultaten"}` : "Geen resultaten met deze filters"; }, 400);
+  }
+  // w: { filters, st, rijen, past(rij, behalve), zoek(q), zet(k, waarden), wis() }
+  function tekenWerkbalk(w) {
+    const fe = $("#wfacetten") || $("#mkop"), ae = $("#wactief");
+    if (!fe) return;
+    const open = fe.querySelector("details[open]")?.dataset.f || "";
+    const focusId = fe.contains(document.activeElement) ? document.activeElement.id : "";
+    const facet = ([k, f]) => {
+      const tel = new Map();
+      for (const r of w.rijen) { const p = w.past(r, k); for (const v of f.waarden(r)) tel.set(v, (tel.get(v) || 0) + (p ? 1 : 0)); }
+      for (const v of w.st[k]) if (!tel.has(v)) tel.set(v, 0);
+      const n = w.st[k].length;
+      return `<details class="facet${open === k ? " al-open" : ""}" data-f="${k}"${open === k ? " open" : ""}>
+        <summary>${esc(f.label)}${n ? ` <span class="facet-n">${n}</span>` : ""}</summary>
+        <div class="facet-menu" role="group" aria-label="${esc(f.label)}">${f.orde(new Set(tel.keys()), tel).map((v, i) =>
+          `<label${tel.get(v) ? "" : ' class="nul"'}><input type="checkbox" id="wf-${k}-${i}" data-f="${k}" value="${esc(v)}"${w.st[k].includes(v) ? " checked" : ""}><span>${f.tekst(v)}</span><span class="n">${nl(tel.get(v))}</span></label>`).join("") || `<div class="muted small">Geen waarden</div>`}</div></details>`;
+    };
+    // werkbalk (Agenda): alle filters naast elkaar; tabel: elk filter in de kop van zijn kolom
+    if (fe.id === "wfacetten") fe.innerHTML = Object.entries(w.filters).map(facet).join("");
+    else for (const e of Object.entries(w.filters)) { const th = fe.querySelector(`th[data-f="${e[0]}"]`); if (th) th.innerHTML = facet(e); }
+    const chips = Object.entries(w.filters).flatMap(([k, f]) => w.st[k].map((v) =>
+      `<button type="button" class="chip actief" data-rm="${k}" data-v="${esc(v)}" aria-label="Filter ${f.tekst(v).replace(/<[^>]+>/g, "")} wissen">${f.tekst(v)}${ico("x")}</button>`));
+    ae.innerHTML = chips.length ? `${chips.join("")}<button type="button" class="linkknop" data-wis>Alles wissen</button>` : "";
+    ae.hidden = !chips.length;
+    // een menu dat open bleef bij opnieuw tekenen komt niet opnieuw binnen; daarna mag het weer vervagen bij sluiten
+    const ao = fe.querySelector(".al-open");
+    if (ao) requestAnimationFrame(() => requestAnimationFrame(() => ao.classList.remove("al-open")));
+    if (focusId && document.getElementById(focusId)) document.getElementById(focusId).focus({ preventScroll: true });
+  }
+  function bindWerkbalk(w) {
+    const fe = $("#wfacetten") || $("#mkop"), ae = $("#wactief"), veld = $("#wq");
+    veld.addEventListener("input", () => w.zoek(veld.value));
+    // één menu tegelijk open
+    fe.addEventListener("toggle", (e) => {
+      if (e.target.open) fe.querySelectorAll("details[open]").forEach((d) => { if (d !== e.target) d.open = false; });
+    }, true);
+    // een dubbelklik op een regel zet het vinkje niet aan en meteen weer uit
+    fe.addEventListener("click", (e) => { if (e.detail > 1 && e.target.closest(".facet-menu label")) e.preventDefault(); });
+    fe.addEventListener("change", (e) => {
+      const cb = e.target.closest("input[data-f]");
+      if (!cb) return;
+      const k = cb.dataset.f;
+      w.zet(k, cb.checked ? uniek([...w.st[k], cb.value]) : w.st[k].filter((x) => x !== cb.value));
+    });
+    ae.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-rm]");
+      if (b) w.zet(b.dataset.rm, w.st[b.dataset.rm].filter((x) => x !== b.dataset.v));
+      else if (e.target.closest("[data-wis]")) { w.wis(); veld.focus(); }
+    });
+  }
+  const tabelGefilterd = (def, st) => !!st.q.trim() || Object.keys(def.filters).some((k) => st[k].length);
+  // alleen de datum sorteert: nieuwste of oudste eerst; zonder datum altijd onderaan, bij gelijke datum op sleutel
+  const tabelVolgorde = (def, richting) => (a, b) => {
+    const x = def.datum(a) || "", y = def.datum(b) || "", r = richting === "asc" ? 1 : -1;
+    if (!x || !y) return x === y ? 0 : x ? -1 : 1;
+    return (x.localeCompare(y) || String(def.sleutel(a)).localeCompare(String(def.sleutel(b)))) * r;
+  };
+  function tabelKoppen(def, st) {
+    const asc = st.richting === "asc";
+    return `<tr>${def.kolommen.map((c) => {
+      if (c.filter) return `<th class="kopf" data-f="${c.filter}">${esc(def.filters[c.filter].label)}</th>`;
+      if (c.datum) return `<th class="rechts dkop" aria-sort="${asc ? "ascending" : "descending"}"><button type="button" class="sorteer actief" data-sort="datum" aria-label="${esc(c.kop)}, ${asc ? "oudste" : "nieuwste"} eerst; klik om om te draaien">${esc(c.kop)}${ico(asc ? "pijlop" : "pijlneer")}</button></th>`;
+      return `<th class="${c.thCls || ""}">${c.kop}</th>`;
+    }).join("")}</tr>`;
+  }
+  // de titelcel draagt de uitklapknop (rechts, altijd zichtbaar); het label noemt de rij, aria-expanded de stand
+  function tabelCel(def, c, z) {
+    if (c.datum) return `<td class="datum rechts">${def.datum(z) ? fmtKort(def.datum(z)) : leegCel("Geen datum")}</td>`;
+    const cel = c.cel(z);
+    const knop = c.titel ? ` <button type="button" class="uitklap" aria-expanded="false" aria-label="${esc(def.knopLabel)}: ${cel.replace(/<[^>]+>/g, "").replace(/"/g, "&quot;")}">${ico("chevron")}</button>` : "";
+    return `<td class="${c.tdCls || ""}">${cel}${knop}</td>`;
+  }
+  // kop: de titel, op één rij met het zoekveld; links: een schakelaar links in de werkbalk; voet: een stille regel onder de tabel
+  function tabelPagina(def, kop, voet, zoekhint, links = "") {
+    const st = tabelStaat(def);
+    return { html: `<div class="kopbalk"><div class="kop">${kop}</div>${werkbalk(zoekhint, st.q, links, false)}</div>
+      <div class="tablewrap"><table class="motietabel" data-tab="${def.tab}"><thead id="mkop">${tabelKoppen(def, st)}</thead><tbody id="mbody"></tbody></table></div>
+      ${voet ? `<p class="small muted">${voet}</p>` : ""}`, bind: () => bindTabel(def, st) };
+  }
+  const paginaKop = (titel) => `<h1>${esc(titel)}</h1>`;
+  const schakelaar = (label, opties, actief) => `<nav class="schakelaar" aria-label="${esc(label)}">
+      ${opties.map(([k, l]) => `<a href="#${k}" data-tab="${k}" ${k === actief ? 'aria-current="page"' : ""}>${l}</a>`).join("")}
+    </nav>`;
+
+  function bindTabel(def, st) {
+    const alle = def.rijen();
+    let rows = [];
+    const n = def.kolommen.length;
+    // lange lijsten krijgen een kop per maand, tenzij bijna elke rij een eigen maand heeft (Wetgeving)
+    const perMaand = alle.length >= 100 && alle.length >= 5 * uniek(alle.map((z) => (def.datum(z) || "").slice(0, 7))).length;
+    const wisAlles = () => { st.q = ""; $("#wq").value = ""; for (const k of Object.keys(def.filters)) st[k] = []; toepassen(); };
+    const w = { filters: def.filters, st, rijen: alle, past: (z, behalve) => tabelPast(def, st, z, behalve),
+      zoek: (q) => { st.q = q; toepassen(); }, zet: (k, vs) => { st[k] = vs; toepassen(); }, wis: () => wisAlles() };
+
+    const tekenRijen = () => {
+      const grens = st.richting === "desc" && def.datum ? grensIndex(rows.map(def.datum)) : -1;
+      const maand = (z) => (z ? (def.datum(z) || "").slice(0, 7) : null);
+      $("#mbody").innerHTML = rows.map((z, i) => (i === grens ? `<tr class="grens"><td colspan="${n}">${GRENS_LABEL}</td></tr>` : "")
+        + (perMaand && maand(z) !== maand(rows[i - 1]) ? `<tr class="maand"><th colspan="${n}" scope="rowgroup">${maand(z) ? esc(hoofd(fmtDatum(maand(z)))) : "Zonder datum"}</th></tr>` : "")
+        + `<tr class="row" data-i="${i}">${def.kolommen.map((c) => tabelCel(def, c, z)).join("")}</tr>`).join("")
+        || `<tr><td colspan="${n}" class="empty">Geen ${def.eenheid} ${tabelGefilterd(def, st) ? `met deze filters <button type="button" class="linkknop" data-wisalles>Filters wissen</button>` : "gevonden"}</td></tr>`;
+    };
+    const toepassen = () => {
+      rows = alle.filter((z) => tabelPast(def, st, z)).sort(tabelVolgorde(def, st.richting));
+      tekenRijen();
+      tekenWerkbalk(w);
+      meldAantal(rows.length);
+      // op een themapagina: eigen adres plus vast deel (type=...)
+      const q = tabelQuery(def, st);
+      history.replaceState(null, "", `#${def.adres || def.tab}${def.vast ? `?${def.vast}${q ? "&" + q.slice(1) : ""}` : q}`);
+      // de schakelaar op Wetgeving neemt de gedeelde filters mee naar de andere helft
+      document.querySelectorAll("#view .schakelaar a[data-tab]").forEach((a) => { a.href = `#${a.dataset.tab}${tabelQuery(def, st, def.gedeeld)}`; });
+    };
+    bindWerkbalk(w);
+
+    $("#mkop").addEventListener("click", (e) => {
+      if (!e.target.closest("button[data-sort]")) return;
+      st.richting = st.richting === "asc" ? "desc" : "asc";
+      $("#mkop").innerHTML = tabelKoppen(def, st);
+      toepassen();
+      $("#mkop button[data-sort]").focus();
+    });
+    // een klik op de rij klapt de details uit (niet bij tekst selecteren)
+    $("#mbody").addEventListener("click", (e) => {
+      if (e.target.closest("[data-wisalles]")) { wisAlles(); $("#wq").focus(); return; }
+      const tr = e.target.closest("tr.row");
+      if (!tr) return;
+      const knop = e.target.closest("button.uitklap");
+      if (!knop && (e.target.closest("a, button") || String(window.getSelection && window.getSelection()).trim())) return;
+      const nxt = tr.nextElementSibling, open = nxt && nxt.classList.contains("detail") && !nxt.classList.contains("weg");
+      if (open) { nxt.classList.add("weg"); setTimeout(() => nxt.remove(), 150); } // vervaagt eerst (--d-kort), zoals hij binnenkwam
+      else {
+        const d = document.createElement("tr"); d.className = "detail";
+        d.innerHTML = `<td colspan="${n}">${def.detail(rows[+tr.dataset.i])}</td>`;
+        tr.after(d);
+        vulTeksten(d);
+      }
+      tr.classList.toggle("open", !open);
+      tr.querySelector("button.uitklap").setAttribute("aria-expanded", String(!open));
+    });
+    toepassen();
+    // ?open=<sleutel>[,<sleutel>] (bv. vanaf Net binnen): die rijen opengeklapt, de bovenste in beeld; toepassen() heeft open al uit de URL gehaald
+    const knoppen = rows.flatMap((z, i) => (st.open.includes(def.sleutel(z)) ? [$(`#mbody tr[data-i="${i}"] button.uitklap`)] : []));
+    knoppen.forEach((k) => k.click());
+    if (knoppen.length) setTimeout(() => knoppen[0].closest("tr").scrollIntoView({ block: "center" }), 0);
+  }
+
+  window.MRTabel = { nlSort, opVolgorde, leegCel, rijTitel, statusPunt, hashQuery, themaKolom, themaFilter, tabelStaat, tabelQuery, tabelPast, tabelGefilterd,
+    werkbalk, tekenWerkbalk, bindWerkbalk, meldAantal, tabelPagina, paginaKop, schakelaar };
+})();

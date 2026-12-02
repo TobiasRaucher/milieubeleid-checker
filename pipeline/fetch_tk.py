@@ -454,6 +454,9 @@ def normaliseer_activiteit(a):
         "SoortWeergave": weergave,
         "agendapunten": agendapunten,
         "bewindspersonen": bewinds,
+        # ministeries van de bewindspersonen en van de stukken op de agenda (filter Ministerie op Agenda)
+        "ministeries": sorted({m for m in map(ministerie_uit_functie, [b["functie"] for b in bewinds]
+                                              + [st.get("functie") for ap in agendapunten for st in ap["stukken"]]) if m}),
         "voorzitter": voorzitter,
         "deelnemers": deelnemers,
         "zaal": zaal,
@@ -554,8 +557,13 @@ def rapporten_uit_inhoud(stuk_lijst):
 
 
 def ministerie_uit_functie(functie):
-    m = re.sub(r"^(minister-president|minister|staatssecretaris)\b( voor| van)?\s*", "", functie or "", flags=re.I)
-    return m or None
+    """"minister van Klimaat en Groene Groei" -> "Klimaat en Groene Groei"; de minister-president -> Algemene Zaken;
+    geen bewindspersoon (Tweede Kamerlid, griffier, commissievoorzitter) -> None."""
+    f = (functie or "").strip()
+    if re.match(r"minister-president", f, re.I):
+        return "Algemene Zaken"
+    m = re.match(r"(?:minister|staatssecretaris)(?: van staat)? (?:van|voor) (.+)$", f, re.I)
+    return re.sub(r"^(de|het) ", "", m[1], flags=re.I) if m else None
 
 
 def stukken(start):
@@ -1107,9 +1115,29 @@ def stap(naam, fn, *args, anders=None):
 
 
 def schrijf(naam, data, leeg=False, **opties):
-    """data/tk/<naam>. Een lege lijst schrijft niets (leeg=False): dan blijft de data van de vorige run staan."""
+    """data/tk/<naam>. Een lege lijst schrijft niets (leeg=False): dan blijft de data van de vorige run staan.
+    Geeft het aantal items dat nu in het bestand staat (voor meta.json, ook als de vorige data bleef staan)."""
+    pad = OUT / naam
     if data or leeg:
-        (OUT / naam).write_text(json.dumps(data, ensure_ascii=False, indent=1, **opties), encoding="utf-8")
+        pad.write_text(json.dumps(data, ensure_ascii=False, indent=1, **opties), encoding="utf-8")
+        return len(data)
+    try:
+        return len(json.loads(pad.read_text(encoding="utf-8")))
+    except (FileNotFoundError, json.JSONDecodeError):
+        return 0
+
+
+def voeg_uitstel_toe(stuk_lijst, uitstel):
+    """Uitstelberichten ({zaak: [...]}) bij de Kamervragen waar ze bij horen."""
+    for x in stuk_lijst:
+        if x["soort"] == "Schriftelijke vragen" and uitstel.get(x["zaak"]):
+            x["uitstel"] = uitstel[x["zaak"]]
+
+
+def alleen_gevolgd(stem_data, zaken):
+    """Stemmingsdatums alleen van de moties, amendementen en wetsvoorstellen die de checker volgt."""
+    gevolgd = {z["nummer"] for z in zaken}
+    return {n: d for n, d in stem_data.items() if n in gevolgd} if stem_data else stem_data
 
 
 def alleen_begrotingen():
@@ -1197,9 +1225,7 @@ def main():
     uitstel = stap("uitstel Kamervragen", uitstellen, start)
     if uitstel is None:
         uitstel = oude_uitstellen()
-    for x in stuk_lijst:
-        if x["soort"] == "Schriftelijke vragen" and uitstel.get(x["zaak"]):
-            x["uitstel"] = uitstel[x["zaak"]]
+    voeg_uitstel_toe(stuk_lijst, uitstel)
     # 5b. commissieverzoeken (in de tabel Kamervragen); 6. toezeggingen; 6b. stemmingsdatum; 6c. begrotingsstukken
     verzoek_lijst = stap("commissieverzoeken", commissieverzoeken, start, sect, anders=[])
     tz_lijst = stap("toezeggingen", toezeggingen, start, {a.get("Nummer") for a in alle_act.values()}, anders=[])
@@ -1210,10 +1236,7 @@ def main():
 
     # 7. wat bij de review "zonder thema" kreeg, is niet relevant en gaat eruit
     alle_zaken, stuk_lijst, verzoek_lijst, uitgesloten = relevantiepoort(alle_zaken, stuk_lijst, verzoek_lijst)
-    if stem_data:
-        # alleen de moties en amendementen die de checker volgt
-        gevolgd = {z["nummer"] for z in alle_zaken.values()}
-        stem_data = {n: d for n, d in stem_data.items() if n in gevolgd}
+    stem_data = alleen_gevolgd(stem_data, alle_zaken.values())
 
     # 8. procedurevergaderingen met besluiten (na de relevantiepoort: alleen punten over gevolgde zaken);
     # de besluiten ook bij de Kamerbrieven en Kamervragen
@@ -1236,8 +1259,7 @@ def main():
         log("Niets opgehaald en wel fouten: bestaande data blijft staan.")
         schrijf("meta.json", {"laatstePoging": datetime.now(timezone.utc).isoformat(timespec="seconds"), "status": "mislukt", "fouten": FOUTEN})
         sys.exit(1)
-    schrijf("zaken.json", zaken_lijst, leeg=True)
-    schrijf("activiteiten.json", act_lijst)
+    n = {"aantalZaken": schrijf("zaken.json", zaken_lijst, leeg=True), "aantalActiviteiten": schrijf("activiteiten.json", act_lijst)}
     if not act_lijst:
         log("Geen activiteiten opgehaald: bestaande activiteiten.json blijft staan.")
 
@@ -1249,8 +1271,8 @@ def main():
         stuk_lijst = sorted(stuk_lijst + ek_stukken, key=lambda x: x["datum"] or "", reverse=True)
         stap("rapporten", rapporten_uit_inhoud, stuk_lijst)
     log(f"== Eerste Kamer: {len(ek_stukken)} stukken, {len(ek_wet)} wetsvoorstellen met Eerste Kamer-stukken")
-    schrijf("stukken.json", stuk_lijst)
-    schrijf("verzoeken.json", verzoek_lijst)
+    n["aantalStukken"] = schrijf("stukken.json", stuk_lijst)
+    n["aantalVerzoeken"] = schrijf("verzoeken.json", verzoek_lijst)
     schrijf("stemmingen.json", stem_data, sort_keys=True)
     schrijf("begrotingen.json", begr)
 
@@ -1264,15 +1286,12 @@ def main():
     stap("wetstukken", kamerstukken)
     # 11. de tekst van moties en amendementen (data/tk/teksten.json; zie pipeline/teksten.py)
     teksten_telling = stap("teksten", teksten.bijwerken, zaken_lijst)
-    schrijf("toezeggingen.json", tz_lijst)
+    n["aantalToezeggingen"] = schrijf("toezeggingen.json", tz_lijst)
+    # aantallen: wat nu in de bestanden staat; een mislukte stap laat de vorige data staan en staat in fouten
     schrijf("meta.json", {
         "bijgewerkt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "status": "ok" if not FOUTEN else "gedeeltelijk",
-        "aantalZaken": len(zaken_lijst),
-        "aantalActiviteiten": len(act_lijst),
-        "aantalStukken": len(stuk_lijst),
-        "aantalVerzoeken": len(verzoek_lijst),
-        "aantalToezeggingen": len(tz_lijst),
+        **n,
         "uitgesloten": uitgesloten,
         "teksten": teksten_telling,
         "fouten": FOUTEN,

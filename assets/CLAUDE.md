@@ -2,10 +2,14 @@
 
 Geldt naast de root `CLAUDE.md` en `DESIGN.md` (lees die eerst bij elke wijziging aan het uiterlijk).
 Alleen desktop. Functies staan in `app.js` tenzij anders vermeld. Regels zonder DOM (fase van een wetsvoorstel,
-`motieKoppeling()`, `samenvattingVan()`) staan in `regels.js` en worden getest met `node tests/regelstest.js`; gedeelde
-helpers (`korteTitel`, `kamerstuk`, `fractie`, `typeNaam`, `stukSoort`, `agendaSleutel`) in `themas.js`. Bouwstenen die meer
-pagina's gebruiken (de toestand `S`, `esc`, datums, `uitslagPill`, `stemStatus`, `themaChips`, `zaakVanNr`, `laadTeksten`,
-`naar()`) staan in `kern.js` (`window.MRKern`). De documentweergave staat in `document.js`, de zoekpagina in `zoekpagina.js`.
+`motieKoppeling()`, `samenvattingVan()`, de items van Agenda en Komt eraan `tijdlijn()`, wetten en EU-recht in een titel
+`wetDelen()`, de termijn van Kamervragen `vraagStand()`) staan in `regels.js` en worden getest met `node tests/regelstest.js`; gedeelde
+helpers (`korteTitel`, `kamerstuk`, `fractie`, `typeNaam`, `stukSoort`, `agendaSleutel`, `sortKey`, `achternaam`, en de links naar
+een rij op de site: `lijstHref`, `motieHref`, `stukRij`) in `themas.js`. Bouwstenen die meer pagina's gebruiken (de toestand
+`S` met `S.T`, `S.TH` en `S.regels`, `esc`, datums, `uitslagPill`, `stemStatus`, `themaChips`, `zaakVanNr`, `stukVanId`, `stukHref`,
+`laadTeksten`, indieners en appreciatie van moties, `naar()`) staan in `kern.js` (`window.MRKern`). Het tabelpatroon en de werkbalk
+staan in `tabel.js`, de Agenda en Komt eraan in `agenda.js`, de documentweergave en de tekst van moties in `document.js`,
+de zoekpagina in `zoekpagina.js`. Ministeries van een Kameractiviteit komen uit de pipeline (`ministeries`).
 Een pagina geeft html terug, of `{ html, bind }` als er na het tekenen nog iets moet gebeuren (`route()` roept `bind` aan).
 
 ## Kop en navigatie (sinds 17 nov 2026)
@@ -60,7 +64,7 @@ Een pagina geeft html terug, of `{ html, bind }` als er na het tekenen nog iets 
 
 ## Tabelpatroon
 
-Wetgeving, Moties, Amendementen, Kamervragen, Kamerbrieven en Kerndocumenten gebruiken `tabelPagina()`/`bindTabel()` met
+Wetgeving, Moties, Amendementen, Kamervragen, Kamerbrieven en Kerndocumenten gebruiken `tabelPagina()`/`bindTabel()` (`tabel.js`) met
 een definitie per pagina: `WET_DEF`, `wettenDef()`, `motieDef()`, `VRAAG_DEF`, `BRIEF_DEF`, `kerndocDef()`, `themaDef()`.
 Filters, zoekterm en volgorde staan in de URL. Regels: DESIGN.md, "Tables".
 - Titel en zoekveld op één rij, geen ondertitel (sinds 23 nov 2026). Filters zitten in de kolomkoppen (sinds 23 nov 2026):
@@ -156,7 +160,9 @@ ontbreekt; voetnoten in een kaartje bij het cijfer; vanaf 3 tussenkoppen een inh
 ## Agenda (`#agenda`)
 
 - Eén tijdlijn per week en dag met geplande en gehouden Kameractiviteiten, samengevatte vergaderingen en eigen mijlpalen
-  (`tijdlijnItems()`/`renderAgenda()`).
+  (`S.regels.tijdlijn()` in `regels.js`, `renderAgenda()` in `agenda.js`). Komt eraan neemt de geplande items daaruit
+  (`komendeItems()`), zodat tijd, inbrengtermijn ("tot 14:00") en dubbele mijlpalen overal hetzelfde zijn. De filters gebruiken
+  dezelfde stand als de tabellen (`tabelStaat()`/`tabelQuery()`/`tabelPast()`), plus `terugblik`.
 - Grote schakelaar in plaats van de titel: "Komend" (standaard) toont wat komt; "Geweest" (`terugblik=1`) wat is geweest,
   nieuwste eerst. De filters gaan mee. Schakelaar, filters en zoekveld op één rij (geen knop
   "Eerdere vergaderingen" sinds 23 nov 2026); "Naar komende vergaderingen" onder Geweest.

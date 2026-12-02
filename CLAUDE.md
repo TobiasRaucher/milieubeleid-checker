@@ -50,7 +50,7 @@ Naslag (lees bij de taak):
 | Ontwerptest (maten, letters, kleuren volgens DESIGN.md) | `node tests/ontwerptest.js` |
 | Test selectie commissieverzoeken en rapporten | `python3 tests/verzoektest.py` |
 | Test fase wetsvoorstel, moties bij vergaderingen (`assets/regels.js`) | `node tests/regelstest.js` |
-| Test pipeline-bouwstenen (sectoren, Kamerstuknummers, opnieuw proberen; geen netwerk) | `python3 tests/pipelinetest.py` |
+| Test pipeline-bouwstenen (sectoren, Kamerstuknummers, ministerie, samenvoegen, opnieuw proberen; geen netwerk) | `python3 tests/pipelinetest.py` |
 | Themareview: CSV met nieuwe items | `node pipeline/themas_review.js --nieuw` |
 | Themareview: nagekeken CSV in de mapping | `node pipeline/themas_review.js --import <csv>` |
 | Site lokaal (poort 8765) | `preview_start` met naam `site` (`.claude/launch.json`) |
@@ -80,12 +80,14 @@ het GitHub-issue met label `controle` bij; bij een alarm wordt de run rood en st
 | `data/themas.json` | Trefwoordregels voor thema's | Claude/Tobias |
 | `data/themas-mapping.json` | Goedgekeurde thema per item (uit de review) | review-script |
 | `data/zoeksynoniemen.json` | Synoniemen en afkortingen voor zoeken | Claude |
-| `assets/app.js` | Router en de pagina's | |
-| `assets/kern.js` | Gedeelde bouwstenen van de pagina's: toestand `S`, datums, statuslabels, themachips, `naar()` (`window.MRKern`) | |
+| `assets/app.js` | Router (`PAGINAS`) en de pagina's | |
+| `assets/kern.js` | Gedeelde bouwstenen van de pagina's: toestand `S`, datums, statuslabels, themachips, indieners van moties, `naar()` (`window.MRKern`) | |
+| `assets/tabel.js` | Tabelpatroon (`tabelPagina`, `bindTabel`) en de werkbalk met filters, ook op Agenda (`window.MRTabel`) | |
+| `assets/agenda.js` | Agenda `#agenda` en Komt eraan (`window.MRAgenda`) | |
 | `assets/zoekpagina.js` | Zoekpagina `#zoeken` en het zoekveld met suggesties | |
-| `assets/regels.js` | Fase van een wetsvoorstel, moties bij vergaderingen, samenvatting bij een vergadering (`MRRegels.maak(data)`; ook in node) | |
-| `assets/document.js` | Documentweergave: pdf en Word in een venster (`docKnop`, `docRegel`, `mlinks`) | |
-| `assets/themas.js` | `THEMAS`, thematoekenning (`themasVoor`: één bron voor site, zoeken en review), `MRThemas.bronItems`, `tkUrl`, `kerndocumenten()`; gedeelde helpers (`korteTitel`, `kamerstuk`, `kamerstukLabel`, `stukSoort`, `agendaSleutel`, `fractie`, `isDebat`, `typeNaam`, `dagNL`) | |
+| `assets/regels.js` | Fase van een wetsvoorstel, moties bij vergaderingen, samenvatting bij een vergadering, items van de Agenda, wetten en EU-recht in titels, termijn van Kamervragen (`MRRegels.maak(data)`; ook in node) | |
+| `assets/document.js` | Documentweergave: pdf en Word in een venster (`docKnop`, `docRegel`, `mlinks`); tekst van moties en amendementen (`tekstBlok`, `vulTeksten`) | |
+| `assets/themas.js` | `THEMAS`, thematoekenning (`themasVoor`: één bron voor site, zoeken en review), `MRThemas.bronItems`, `tkUrl`, `kerndocumenten()`; gedeelde helpers (`korteTitel`, `kamerstuk`, `kamerstukLabel`, `stukSoort`, `agendaSleutel`, `sortKey`, `achternaam`, `lijstHref`, `motieHref`, `stukRij`, `fractie`, `isDebat`, `typeNaam`, `dagNL`) | |
 | `assets/zoek.js` | Zoekindex (MiniSearch) | |
 | `assets/milieu.js` | Grafiek "Wat Nederland uitstoot" | |
 | `assets/style.css` | Ontwerpknoppen (tokens) bovenaan | |

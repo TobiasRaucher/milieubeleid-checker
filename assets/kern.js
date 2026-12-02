@@ -1,9 +1,10 @@
 /* MilieuRadar: gedeelde bouwstenen van de pagina's: de toestand S, datums, getallen, iconen, statuslabels, themachips
-   en opzoeken van zaken. Gebruikt door app.js en de paginabestanden (zoekpagina.js, document.js); laadt na themas.js. */
+   en opzoeken van zaken. Gebruikt door app.js en de paginabestanden (tabel.js, agenda.js, zoekpagina.js, document.js); laadt na themas.js. */
 (function () {
   "use strict";
-  const { dagNL } = window.MRThemas;
-  const S = { data: null, zoekMax: 30, zoekKomendAlles: false };
+  const { dagNL, sortKey, achternaam, lijstHref, motieHref } = window.MRThemas;
+  // data, T (thema's), TH (thema's per item) en regels (MRRegels.maak) worden in init() van app.js gezet
+  const S = { data: null, T: null, TH: null, regels: null, zoekMax: 30, zoekKomendAlles: false };
   const $ = (sel, el = document) => el.querySelector(sel);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const MAANDEN_KORT = ["jan", "feb", "mrt", "apr", "mei", "jun", "jul", "aug", "sep", "okt", "nov", "dec"];
@@ -58,16 +59,6 @@
     chevron: '<path d="m6 9 6 6 6-6"/>', pijlop: '<path d="m5 12 7-7 7 7"/><path d="M12 19V5"/>', pijlneer: '<path d="M12 5v14"/><path d="m19 12-7 7-7-7"/>',
     pijlrechts: '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>', vink: '<path d="M20 6 9 17l-5-5"/>' };
   const ico = (n) => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${ICO[n]}</svg>`;
-  // sorteersleutel voor vage datums ("2026-Q4" -> 2026-12-31 etc.)
-  function sortKey(d) {
-    if (!d) return "9999";
-    let m;
-    if ((m = /^(\d{4})-Q(\d)$/.exec(d))) return `${m[1]}-${String(m[2] * 3).padStart(2, "0")}-31`;
-    if ((m = /^(\d{4})-voorjaar$/.exec(d))) return `${m[1]}-05-31`;
-    if ((m = /^(\d{4})-(\d{2})$/.exec(d))) return `${d}-31`;
-    return d.slice(0, 10);
-  }
-
   async function load(path, fallback) {
     try {
       const r = await fetch(path, { cache: "no-cache" });
@@ -96,6 +87,8 @@
 
   let _zaakNr = null;
   const zaakVanNr = (n) => (_zaakNr ||= new Map((S.data.zaken || []).map((z) => [z.nummer, z]))).get(n);
+  let _stukId = null;
+  const stukVanId = (id) => (_stukId ||= new Map((S.data.stukken || []).map((x) => [x.id, x]))).get(id);
   // "di 17 nov"
   const dagKort = (dag) => `${WEEKDAGEN[new Date(dag + "T12:00:00").getDay()].slice(0, 2).toLowerCase()} ${+dag.slice(8)} ${MAANDEN_KORT[+dag.slice(5, 7) - 1]}`;
   // uitslag als die er is, anders de stemmingsdatum uit de agenda van de plenaire Stemmingen
@@ -131,5 +124,38 @@
 
   // naar een adres binnen de site, ook als het al het huidige is (wordt in app.js door de router gezet)
   const K = { naar: (h) => { location.hash = h; } };
-  window.MRKern = Object.assign(K, { S, $, esc, MAANDEN_KORT, MAANDEN, VANDAAG, NIEUW_VANAF, grensIndex, overDagen, termijn, WEEKDAGEN, GRENS_LABEL, fmtDatum, fmtKort, fmtTijdstip, nl, hoofd, klein, ico, sortKey, load, uitslagPill, uniek, SOORT_PAGINA, soortTag, extLink, zaakVanNr, dagKort, stemStatus, themaChips, opAgenda, arr, statusPill, onthoud, laadTeksten });
+
+  /* ---------- moties en amendementen in een regel (tabellen, Net binnen, Agenda) ---------- */
+  const motiesEnAmendementen = () => S.data.zaken.filter((z) => (z.soort === "Motie" || z.soort === "Amendement"));
+  const eersteIndiener = (z) => z.indieners.find((i) => /^indiener|eerste/i.test(i.relatie || "")) || z.indieners[0];
+  function indienersTekst(z) {
+    const eerste = eersteIndiener(z);
+    if (!eerste) return "";
+    const mede = z.indieners.length - 1;
+    return `${esc(eerste.naam)}${eerste.fractie ? ` (${esc(eerste.fractie)})` : ""}${mede > 0 ? ` c.s. (+${mede})` : ""}`;
+  }
+  // "I. el Abassi" -> "el Abassi"; "J.P. (Jimmy) Dijk" -> "Dijk"
+  function indienerKort(z) {
+    const i = eersteIndiener(z);
+    if (!i) return "";
+    const naam = achternaam(i.naam), mede = z.indieners.length > 1;
+    const fr = i.fractie && i.fractie !== naam ? ` (${esc(i.fractie)})` : "";
+    const alle = z.indieners.map((x) => `${x.naam}${x.fractie ? ` (${x.fractie})` : ""}`).join(", ");
+    return `<span title="${esc(alle)}">${esc(naam)}${fr}${mede ? ` <span class="muted">c.s.</span>` : ""}</span>`;
+  }
+  // appreciatie van het kabinet: de vijf vaste oordelen plus twee varianten; de rest (nog niet bekend, niet beschikbaar) is leeg
+  const APPRECIATIES = ["Oordeel Kamer", "Overgenomen", "Ontraden", "Ontraden, tenzij gewijzigd", "Overbodig", "Ontijdig", "Verzocht aan te houden"];
+  function appreciatie(z) {
+    const a = (z.kabinetsappreciatie || "").trim();
+    if (/^verzocht/i.test(a)) return "Verzocht aan te houden";
+    return APPRECIATIES.includes(a) ? a : "";
+  }
+  const motieA = (z, extern) => (z && (z.soort === "Motie" || z.soort === "Amendement")
+    ? `<a href="${esc(motieHref(z))}">`
+    : `<a href="${esc(extern)}" target="_blank" rel="noopener">`);
+  // de rij van een Kamerbrief, vraag of antwoord op de site (MRThemas.stukRij)
+  let _stukRij = null;
+  const stukHref = (x, slug) => lijstHref(...(_stukRij ||= window.MRThemas.stukRij(S.data.stukken))(x), slug);
+
+  window.MRKern = Object.assign(K, { S, $, esc, MAANDEN_KORT, MAANDEN, VANDAAG, NIEUW_VANAF, grensIndex, overDagen, termijn, WEEKDAGEN, GRENS_LABEL, fmtDatum, fmtKort, fmtTijdstip, nl, hoofd, klein, ico, sortKey, load, uitslagPill, uniek, SOORT_PAGINA, soortTag, extLink, zaakVanNr, stukVanId, dagKort, stemStatus, themaChips, opAgenda, arr, statusPill, onthoud, laadTeksten, motiesEnAmendementen, eersteIndiener, indienersTekst, indienerKort, APPRECIATIES, appreciatie, motieA, stukHref });
 })();
