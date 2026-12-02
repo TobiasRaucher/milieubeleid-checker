@@ -45,7 +45,7 @@ import sys
 import urllib.parse
 import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 import bron
@@ -995,6 +995,48 @@ def wet_debatten(zaken_lijst, batch=5):
                 key=lambda a: a["Datum"])
 
 
+def kies_ingediend_bij(agendapunten):
+    """Bij welk debat een motie of amendement is ingediend, zoals de Kamer het zelf koppelt (agendapunt "Moties ingediend
+    tijdens het debat"): de vroegste activiteit die geen Stemmingen is. Is er alleen een agendapunt bij de Stemmingen
+    (een gewijzigde motie), dan de tekst daarvan ("Moties ingediend bij het tweeminutendebat ..."). Anders None."""
+    acts = sorted(((ap["Activiteit"], ap) for ap in agendapunten if ap.get("Activiteit")), key=lambda x: x[0].get("Datum") or "")
+    for a, _ in acts:
+        if a.get("Soort") != "Stemmingen":
+            return {"nummer": a.get("Nummer"), "soort": a.get("Soort"), "onderwerp": (a.get("Onderwerp") or "").strip(),
+                    "datum": (a.get("Datum") or "")[:10]}
+    tekst = next((ap.get("Onderwerp") for _, ap in acts if re.match(r"Moties ingediend bij", ap.get("Onderwerp") or "")), None)
+    return {"tekst": tekst.strip()} if tekst else None
+
+
+def ingediend_bij(zaken_lijst, batch=15):
+    """z['ingediendBij'] voor moties en amendementen (kies_ingediend_bij). Wat de vorige run al had blijft staan, behalve
+    zaken van de laatste 14 dagen (zonder koppeling: 90 dagen): de Kamer koppelt soms pas later. Zo zijn het na de eerste keer een paar verzoeken per run."""
+    try:
+        oud = {z["id"]: z["ingediendBij"] for z in json.loads((OUT / "zaken.json").read_text(encoding="utf-8")) if "ingediendBij" in z}
+    except Exception:
+        oud = {}
+    grens = (date.today() - timedelta(days=14)).isoformat()
+    grens_leeg = (date.today() - timedelta(days=90)).isoformat()  # zonder koppeling: nog drie maanden blijven vragen
+    todo = []
+    for z in zaken_lijst:
+        if z["soort"] not in ("Motie", "Amendement"):
+            continue
+        if z["id"] in oud:
+            z["ingediendBij"] = oud[z["id"]]
+        dag = z["gestartOp"] or ""
+        if z["id"] not in oud or dag >= grens or (oud[z["id"]] is None and dag >= grens_leeg):
+            todo.append(z)
+    for i in range(0, len(todo), batch):
+        deel = todo[i:i + batch]
+        ids = " or ".join(f"Id eq {z['id']}" for z in deel)
+        rec = {r["Id"]: r for r in odata("Zaak", {
+            "$filter": f"Verwijderd eq false and ({ids})", "$select": "Id",
+            "$expand": "Agendapunt($filter=Verwijderd eq false;$select=Onderwerp;$expand=Activiteit($select=Nummer,Soort,Onderwerp,Datum))"})}
+        for z in deel:
+            z["ingediendBij"] = kies_ingediend_bij((rec.get(z["id"]) or {}).get("Agendapunt") or [])
+    log(f"== ingediend bij: {len(todo)} opgehaald, {sum(1 for z in zaken_lijst if z.get('ingediendBij'))} moties en amendementen met een debat")
+
+
 def wetstukken(nummers, batch=10):
     """Kamerstukken per wetsvoorstel ({Kamerstuknummer: [stukken op volgnummer]}): wetsvoorstel, memorie van toelichting,
     advies Raad van State, verslag, nota's, brieven. Moties en amendementen niet: die staan als zaak in zaken.json."""
@@ -1251,6 +1293,7 @@ def main():
     zaken_lijst = sorted(alle_zaken.values(), key=lambda z: z["gestartOp"] or "", reverse=True)
     log(f"== {markeer_vervangen(zaken_lijst)} amendementen vervangen door een gewijzigde versie")
     stap("debatten bij wetsvoorstellen", wet_debatten, zaken_lijst)
+    stap("ingediend bij", ingediend_bij, zaken_lijst)
     act_lijst = sorted(alle_act.values(), key=lambda a: a.get("Datum") or "", reverse=True)
     if not zaken_lijst and not act_lijst and FOUTEN:
         log("Niets opgehaald en wel fouten: bestaande data blijft staan.")

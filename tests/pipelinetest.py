@@ -114,6 +114,14 @@ gelijk(["uitstel" in x for x in vr], [True, False], "uitstel alleen bij de vraag
 gelijk(fetch_tk.alleen_gevolgd({"Z1": "2026-12-01", "Z2": "2026-12-02"}, [{"nummer": "Z1"}]), {"Z1": "2026-12-01"}, "stemmingen van gevolgde zaken")
 gelijk(fetch_tk.alleen_gevolgd(None, []), None, "stemmingen mislukt")
 
+# bij welk debat een motie is ingediend: het debat gaat voor Stemmingen; alleen Stemmingen geeft de tekst; niets geeft None
+K = fetch_tk.kies_ingediend_bij
+ap = lambda o, soort=None, d="2026-11-26T10:00:00Z", nr="A1": {"Onderwerp": o, "Activiteit": {"Nummer": nr, "Soort": soort, "Onderwerp": "X ", "Datum": d} if soort else None}
+gelijk(K([ap("Moties ingediend bij de Vaststelling van", "Stemmingen", "2026-12-01T10:00:00Z", "A9"), ap("Moties ingediend tijdens het debat", "Plenair debat (wetgeving)")]),
+       {"nummer": "A1", "soort": "Plenair debat (wetgeving)", "onderwerp": "X", "datum": "2026-11-26"}, "ingediend bij: debat gaat voor Stemmingen")
+gelijk(K([ap("Moties ingediend bij het tweeminutendebat X", "Stemmingen")]), {"tekst": "Moties ingediend bij het tweeminutendebat X"}, "ingediend bij: alleen Stemmingen")
+gelijk([K([]), K([ap("Moties ingediend tijdens het debat")])], [None, None], "ingediend bij: niets")
+
 # schrijf(): een lege lijst laat het bestand staan en telt wat erin staat
 import tempfile  # noqa: E402
 with tempfile.TemporaryDirectory() as d:

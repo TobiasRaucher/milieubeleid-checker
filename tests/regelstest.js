@@ -39,6 +39,14 @@ const koppel = (acts) => R.maak({ zaken: [motie], activiteiten: acts, stemmingen
 is(koppel([debat]), "A1", "motie gekoppeld");
 is(koppel([debat, { ...debat, Nummer: "A2" }]), null, "twijfel: twee vergaderingen");
 is(koppel([{ ...debat, Datum: "2026-11-08T10:00:00+01:00" }]), null, "te vroeg");
+// de dag zelf gaat voor de dag ervoor (een begroting die twee dagen duurt)
+is(koppel([debat, { ...debat, Nummer: "A2", Datum: "2026-11-11T10:00:00+01:00" }]), "A2", "dag zelf gaat voor dag ervoor");
+// waar de Kamer zelf zegt dat de motie is ingediend gaat voor de datum; staat die vergadering niet op de site, dan geen gok
+const koppelZaak = (m, acts) => R.maak({ zaken: [m], activiteiten: acts, stemmingen: {} }).motieKoppeling().actVanZaak.get(m.nummer)?.Nummer || null;
+is(koppelZaak({ ...motie, ingediendBij: { nummer: "A2" } }, [debat, { ...debat, Nummer: "A2", Datum: "2026-11-01T10:00:00+01:00" }]), "A2", "ingediendBij gaat voor de datum");
+is(koppelZaak({ ...motie, ingediendBij: { nummer: "A9" } }, [debat]), null, "ingediendBij buiten de site: geen gok");
+is(koppelZaak({ ...motie, ingediendBij: { tekst: "Moties ingediend bij de Vaststelling ..." } }, [debat]), null, "ingediendBij als tekst: geen gok");
+is(koppelZaak({ ...motie, soort: "Amendement", gestartOp: "2026-11-01", ingediendBij: { nummer: "A1" } }, [debat]), "A1", "amendement via ingediendBij");
 
 // echte data: elke status bestaat
 const lees = (p) => JSON.parse(fs.readFileSync(path.join(__dirname, "..", p), "utf8"));

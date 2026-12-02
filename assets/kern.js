@@ -159,5 +159,5 @@
   let _stukRij = null;
   const stukHref = (x, slug) => lijstHref(...(_stukRij ||= window.MRRegels.stukRij(S.data.stukken))(x), slug);
 
-  window.MRKern = Object.assign(K, { S, $, esc, MAANDEN_KORT, MAANDEN, VANDAAG, grensIndex, termijn, WEEKDAGEN, GRENS_LABEL, fmtDatum, fmtKort, fmtTijdstip, nl, hoofd, klein, ico, sortKey, load, uitslagPill, uniek, soortTag, extLink, zaakVanNr, actVanNr, stukVanId, dagKort, stemStatus, themaChips, opAgenda, arr, statusPill, onthoud, laadTeksten, motiesEnAmendementen, eersteIndiener, indienersTekst, indienerKort, APPRECIATIES, appreciatie, motieA, stukHref });
+  window.MRKern = Object.assign(K, { S, $, esc, MAANDEN_KORT, MAANDEN, VANDAAG, NIEUW_VANAF, grensIndex, termijn, WEEKDAGEN, GRENS_LABEL, fmtDatum, fmtKort, fmtTijdstip, nl, hoofd, klein, ico, sortKey, load, uitslagPill, uniek, soortTag, extLink, zaakVanNr, actVanNr, stukVanId, dagKort, stemStatus, themaChips, opAgenda, arr, statusPill, onthoud, laadTeksten, motiesEnAmendementen, eersteIndiener, indienersTekst, indienerKort, APPRECIATIES, appreciatie, motieA, stukHref });
 })();

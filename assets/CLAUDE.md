@@ -100,7 +100,7 @@ Filters, zoekterm en volgorde staan in de URL. Regels: DESIGN.md, "Tables".
 - Uitslag "Vervangen" (sinds 19 nov 2026, grijze stip): een amendement dat door een gewijzigde versie is vervangen (pipeline).
 - Moties zonder uitslag tonen de stemmingsdatum ("Stemming di 17 nov") uit `S.data.stemmingen` (`{zaak: datum}`) en
   `S.data.stemActiviteit`.
-- Koppeling aan vergaderingen (`motieKoppeling()`):
+- Koppeling aan vergaderingen (`motieKoppeling()`; sinds 2 dec 2026 gaat `ingediendBij.nummer` uit de pipeline voor de datumregels; staat die vergadering niet op de site, dan toont `vergaderRegels()` haar naam met een link naar tweedekamer.nl, en bij een gewijzigde motie de tekst van de Kamer):
   - Moties: op datum (dag zelf of dag ervoor) plus Kamerstukdossier op de agenda; tweeminutendebat "X (CD d/m)" aan commissiedebat X.
   - Amendementen (alleen voor "Ingediend bij", niet in de motielijst van een vergadering): de eerste plenaire vergadering,
     wetgevings- of notaoverleg vanaf de dag voor indienen tot en met de stemming met het Kamerstukdossier op de agenda,
@@ -228,8 +228,12 @@ ontbreekt; voetnoten in een kaartje bij het cijfer; vanaf 3 tussenkoppen een inh
   amendementen (`stemtelling.datum`) en wetgeving (`gestartOp`). Alleen ISO-datums op de dag nauwkeurig en niet in de
   toekomst; binnen één dag gaat Wetgeving voor Stemming voor Ingediend voor Stuk.
 - Ingediende moties en amendementen zonder stemming (sinds 20 nov 2026): één regel per vergadering (of dag) en soort,
-  "19 moties ingediend", met een link naar precies die rijen, opengeklapt in de tabel
+  "19 moties ingediend". Sinds 2 dec 2026 klapt de regel uit (`klapLi()`, `.klapknop`; één luisteraar op `document`) tot de moties zelf
+  (`MRAgenda.motieItems()`, links naar hun opengeklapte rij) en een link naar precies die rijen, opengeklapt in de tabel
   (`?open=<nr>,<nr>`, sinds 24 nov 2026; op een themapagina de tabel van dat thema).
+- Meer nieuw dan de tien regels (sinds 2 dec 2026): `netBinnen()` geeft `{ items, rest }`; `rest` zijn de items na de eerste tien die nog
+  nieuw zijn (vanaf `NIEUW_VANAF`). `netBinnenHtml()` zet er een laatste regel `li.nognieuw` voor: "Nog 23 nieuw sinds dinsdag 1 dec: 12 moties, 6 Kamervragen",
+  elk aantal een link naar die pagina (op een themapagina naar de tabel van dat thema).
 - Titels in Net binnen en Komt eraan linken naar de eigen site (`lijstHref()`, `agendaLi()`): een motie, brief of vraag naar
   haar lijstpagina met `?open=`, op een themapagina naar de tabel van dat thema; een Kameractiviteit naar `#agenda/a-<nummer>`
   (op een themapagina met `?thema=`). Alleen een eigen mijlpaal zonder Kameractiviteit gaat naar zijn bron.

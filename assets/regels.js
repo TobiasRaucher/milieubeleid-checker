@@ -221,7 +221,8 @@
     // "Eerste Kamer" is een naam en houdt zijn hoofdletters
     const wetStatus = (z) => { const f = wetFase(z); return f === 4 ? z.uitslag : f === 3 ? WET_FASEN[3] : WET_FASEN[f].toLowerCase(); };
 
-    // Een motie hoort bij een plenaire vergadering (of wetgevings-/notaoverleg) op de dag van indienen of de dag ervoor,
+    // Waar de Kamer zelf zegt dat de motie is ingediend (z.ingediendBij, uit de pipeline), gaat voor. Anders hoort een motie bij een
+    // plenaire vergadering (of wetgevings-/notaoverleg) op de dag van indienen, of anders de dag ervoor,
     // als het Kamerstukdossier van de motie op de agenda van die vergadering staat. Twijfelgevallen worden niet gekoppeld.
     // Een tweeminutendebat "X (CD d/m)" wordt gekoppeld aan het commissiedebat X van die datum.
     let _mk = null;
@@ -231,11 +232,15 @@
       const perDag = new Map();
       for (const a of plenair) { const d = dagNL(a.Datum); if (!perDag.has(d)) perDag.set(d, []); perDag.get(d).push(a); }
       const opAgenda = (a, dn) => [...kamerstukkenVan(a)].some((n) => dn.has(n));
+      const actNr = new Map(activiteiten.map((a) => [a.Nummer, a]));
       const perAct = new Map(), actVanMotie = new Map();
       for (const z of zaken) {
         if (z.soort !== "Motie" || !z.gestartOp) continue;
         const dn = new Set(z.dossiers.map((x) => String(x.nummer)));
-        const hit = [...(perDag.get(z.gestartOp) || []), ...(perDag.get(plusDagen(z.gestartOp, -1)) || [])].filter((a) => opAgenda(a, dn));
+        const zelf = (perDag.get(z.gestartOp) || []).filter((a) => opAgenda(a, dn));
+        // zegt de Kamer zelf waar (ook alleen als tekst), dan geen datumregel: die vergelijkt alleen het dossiernummer, en alle begrotingen zijn 37020
+        const hit = z.ingediendBij ? [actNr.get(z.ingediendBij.nummer)].filter(Boolean)
+          : zelf.length ? zelf : (perDag.get(plusDagen(z.gestartOp, -1)) || []).filter((a) => opAgenda(a, dn));
         if (hit.length !== 1) continue;
         const nr = hit[0].Nummer;
         if (!perAct.has(nr)) perAct.set(nr, []);
@@ -248,6 +253,7 @@
       const actVanZaak = new Map(actVanMotie), dagen = [...perDag.keys()].sort();
       for (const z of zaken) {
         if (z.soort !== "Amendement" || !z.gestartOp) continue;
+        if (z.ingediendBij) { if (actNr.has(z.ingediendBij.nummer)) actVanZaak.set(z.nummer, actNr.get(z.ingediendBij.nummer)); continue; }
         const dn = new Set(z.dossiers.map((x) => String(x.nummer)));
         const van = plusDagen(z.gestartOp, -1), tot = stemmingen[z.nummer] || "9999";
         for (const d of dagen) {

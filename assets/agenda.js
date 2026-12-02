@@ -4,7 +4,7 @@
 (function () {
   "use strict";
   const { S, $, esc, VANDAAG, MAANDEN_KORT, WEEKDAGEN, fmtDatum, fmtKort, nl, hoofd, uitslagPill, uniek, soortTag, extLink, zaakVanNr, actVanNr, stemStatus, themaChips, opAgenda, arr, statusPill, onthoud, indienersTekst, indienerKort, appreciatie, motieA, stukVanId, stukHref } = window.MRKern;
-  const { dagNL, korteTitel, kamerstuk, tkUrl } = window.MRThemas;
+  const { dagNL, korteTitel, kamerstuk, tkUrl, motieHref } = window.MRThemas;
   const { plusDagen, tijdNL, opK } = window.MRRegels;
   const { docRegel } = window.MRDocument;
   const { nlSort, opVolgorde, hashQuery, tabelStaat, tabelQuery, tabelPast, tabelGefilterd, werkbalk, tekenWerkbalk, bindWerkbalk, meldAantal } = window.MRTabel;
@@ -49,12 +49,13 @@
     const alle = uniek(nrs.filter(Boolean).flatMap((n) => [n, ...(cdNaarTmd.get(n) || [])]));
     return uniek(alle.flatMap((n) => perAct.get(n) || []));
   }
-  // een motie of amendement die op Moties of Amendementen staat, opent daar als opengeklapte rij; de rest gaat naar tweedekamer.nl
+  // een motie of amendement opent op Moties of Amendementen (slug: op de tabel van dat thema) als opengeklapte rij; ook in Net binnen
+  const motieItems = (ms, slug) => ms.map((z) => `<li>${stemStatus(z.nummer, z.uitslag) || uitslagPill(z.uitslag)} <a href="${esc(motieHref(z, slug))}">${esc(hoofd(korteTitel(z)))}</a> <span class="small muted">${indienersTekst(z)}</span></li>`).join("");
   function motieLijst(ms) {
     if (!ms.length) return "";
     const aangenomen = ms.filter((z) => z.uitslag === "aangenomen").length;
     return `<div class="small muted">${ms.length} ${ms.length === 1 ? "motie" : "moties"} ingediend, ${aangenomen} aangenomen</div>
-      <ul class="motielijst">${ms.map((z) => `<li>${stemStatus(z.nummer, z.uitslag) || uitslagPill(z.uitslag)} ${motieA(z, tkUrl(z))}${esc(hoofd(korteTitel(z)))}</a> <span class="small muted">${indienersTekst(z)}</span></li>`).join("")}</ul>`;
+      <ul class="motielijst">${motieItems(ms)}</ul>`;
   }
 
   /* ---------- Agenda: tijdlijn van vergaderingen, met samenvattingen ---------- */
@@ -361,5 +362,5 @@
     } else location.hash = `#agenda?thema=${encodeURIComponent(id)}`;
   }, true);
 
-  window.MRAgenda = { agenda, komtEraan };
+  window.MRAgenda = { agenda, komtEraan, motieItems };
 })();

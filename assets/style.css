@@ -311,9 +311,10 @@ button.tchip[aria-pressed="true"] { background: var(--accent); border-color: var
 .werkbalk { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 12px; margin: 24px 0 12px; }
 .werkbalk > .schakelaar, .werkbalk > #agendaknoppen { margin-right: auto; }
 /* titel en ondertitel links, werkbalk rechts op dezelfde rij (Tobias, 19 nov 2026); past het niet, dan zakt de werkbalk eronder */
-.kopbalk { display: flex; flex-wrap: wrap; align-items: last baseline; column-gap: 32px; }
+.kopbalk { display: flex; flex-wrap: wrap; align-items: flex-end; column-gap: 32px; }
 .kopbalk > .kop { flex: 1 1 320px; }
 .kopbalk > .kop > :last-child { margin-bottom: 0; }
+.kopbalk > .kop > h1:last-child { margin-bottom: calc(var(--t-30) * -0.23); } /* de basislijn van de titel op de onderrand van het zoekveld, niet op de tekst erin (Tobias, 2 dec 2026); 0,23 em is de ruimte onder de basislijn bij regelhoogte 1,15 */
 .kopbalk > .werkbalk { flex: 0 0 auto; max-width: 100%; margin: 24px 0 0 auto; }
 .kopbalk > .werkbalk input[type=search] { width: 440px; } /* anders telt de werkbalk het zoekveld te smal en breekt hij binnen zichzelf af */
 .kopbalk > .werkbalk:has(> .schakelaar.klein) { flex-basis: 100%; flex-wrap: nowrap; } /* themapagina: zoekveld naast de onderdelen, in de breedte die overblijft (Tobias, 26 nov 2026) */
@@ -465,6 +466,17 @@ tbody tr.row:is(:hover, .open) > td:first-child, tr.detail > td { box-shadow: in
 tbody tr.row:hover .ltitel:not(.wet, .geldend) { color: var(--accent); text-decoration: underline; text-decoration-color: var(--line-sterk); text-underline-offset: 3px; }
 tbody tr.row .ltitel:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
 /* rode lijn: hierboven is nieuw sinds de vorige werkdag (app.js, grensIndex) */
+/* Net binnen: een regel die uitklapt (Tobias, 2 dec 2026): de titel is de knop, het pijltje staat rechts zoals de uitklapknop in tabellen */
+.list li.klap > .klapknop { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; padding: 0; border: 0; background: none; font: inherit; font-weight: 500; text-align: left; cursor: pointer; }
+.klapknop:hover { color: var(--accent); text-decoration: underline; }
+.klapknop:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+.klapknop .ico { color: var(--accent); transition: transform var(--d-lang) var(--ease); }
+.klapknop[aria-expanded="true"] .ico { transform: rotate(180deg); }
+.klap .body > :first-child { margin-top: 12px; }
+.list .motielijst li { padding: 0; border-top: 0; } /* de lijst in een uitgeklapte regel is geen Net binnen-regel */
+/* onderaan Net binnen: wat nog meer nieuw is na de eerste tien, met een rode lijn zoals de scheiding "Nieuw sinds" */
+.list li.nognieuw { margin: 12px -20px 0; padding: 8px 20px 0; border-top: 2px solid var(--alarm); color: var(--alarm-tekst); font-size: var(--t-12); line-height: 16px; }
+.list li.nognieuw a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 tbody tr.grens > td, .list li.grens { padding: 8px 0 0; border-top: 0; color: var(--alarm-tekst); font-size: var(--t-12); line-height: 16px; }
 .list li.grens { margin: 0 -20px; }
 /* "↑ Nieuw sinds ..." boven de lijn, "Eerder ↓" eronder */
@@ -626,9 +638,9 @@ dl.facts dd { margin: 0; max-width: var(--leesbreedte); }
 .debat .toggle .opn, .debat.open .toggle .dicht { display: none; }
 .debat.open .toggle .opn { display: inline; }
 /* Uitzondering op "geen hoogte animeren": uitklappen via grid-template-rows, onderbreekbaar. Zie DESIGN.md. */
-.debat .body-wrap { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows var(--d-lang) var(--ease), visibility 0s linear var(--d-lang); }
-.debat.open .body-wrap { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows var(--d-lang) var(--ease), visibility 0s; }
-.debat .body { min-height: 0; overflow: hidden; }
+.debat .body-wrap, .klap .body-wrap { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows var(--d-lang) var(--ease), visibility 0s linear var(--d-lang); }
+.debat.open .body-wrap, .klap.open .body-wrap { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows var(--d-lang) var(--ease), visibility 0s; }
+.debat .body, .klap .body { min-height: 0; overflow: hidden; }
 .debat .body > :first-child { margin-top: 16px; border-top: 1px solid var(--line); }
 .debat section { padding-top: 4px; }
 .debat section > h4 { margin-top: 16px; }

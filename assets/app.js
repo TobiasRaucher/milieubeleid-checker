@@ -2,13 +2,13 @@
 (function () {
   "use strict";
   // gedeelde bouwstenen (assets/kern.js)
-  const { S, $, esc, VANDAAG, grensIndex, termijn, GRENS_LABEL, fmtDatum, fmtKort, fmtTijdstip, nl, hoofd, klein, ico, load, uitslagPill, uniek, soortTag, extLink, zaakVanNr, actVanNr, dagKort, stemStatus, themaChips, onthoud, motiesEnAmendementen, eersteIndiener, indienerKort, APPRECIATIES, appreciatie, stukHref } = window.MRKern;
+  const { S, $, esc, VANDAAG, NIEUW_VANAF, WEEKDAGEN, grensIndex, termijn, GRENS_LABEL, fmtDatum, fmtKort, fmtTijdstip, nl, hoofd, klein, ico, load, uitslagPill, uniek, soortTag, extLink, zaakVanNr, actVanNr, dagKort, stemStatus, themaChips, onthoud, motiesEnAmendementen, eersteIndiener, indienerKort, APPRECIATIES, appreciatie, stukHref } = window.MRKern;
   // gedeelde regels (assets/themas.js): ook gebruikt door de zoekfunctie en de scripts in pipeline/
   const { dagNL, lijstHref, motieHref, achternaam, korteTitel, kamerstuk, fractie, typeNaam, stukSoort, kamerstukLabel } = window.MRThemas;
   // regels over wetsvoorstellen, moties en vergaderingen (assets/regels.js); de functies met data worden in init() gezet
   const { WET_FASEN, AFGEDAAN, ANTWOORD_TERMIJN, dagenTot, zonderVoorletters, GEEN_ANTWOORD, isVraag, vraagRijen: maakVraagRijen, tkPlenair } = window.MRRegels;
   const { zoeken, bindZoekveld, zoekVraag } = window.MRZoekpagina;
-  const { agenda, komtEraan } = window.MRAgenda;
+  const { agenda, komtEraan, motieItems } = window.MRAgenda;
   // S.TH en S.regels worden pas in init() gezet: definities die bij het laden worden gemaakt (WET_DEF, BRIEF_DEF) lezen ze daarom in een pijlfunctie
   async function init() {
     // shortcut: alle data in één keer (17 nov 2026: ~8 MB, ~0,8 MB met gzip, zaken.json parsen ~30 ms); per pagina laden pas
@@ -223,6 +223,21 @@
     const doel = extern ? ` target="_blank" rel="noopener"` : "";
     return `<li><div class="regelmeta">${soortTag(soort)}<span class="datum">${fmtKort(datum)}</span>${meta}</div><a class="ltitel" href="${esc(href)}"${doel}>${esc(zonderVoorletters(titel))}</a>${staart ? `<div class="regel-staart">${staart}</div>` : ""}</li>`;
   }
+  // een regel die uitklapt: de titel is de knop (pijltje rechts, zoals de uitklapknop in tabellen); body-wrap is de accordeon van de Agenda
+  function klapLi(soort, datum, meta, titel, body) {
+    return `<li class="klap"><div class="regelmeta">${soortTag(soort)}<span class="datum">${fmtKort(datum)}</span>${meta}</div><button type="button" class="ltitel klapknop" aria-expanded="false">${esc(titel)}${ico("chevron")}</button><div class="body-wrap"><div class="body">${body}</div></div></li>`;
+  }
+  document.addEventListener("click", (e) => {
+    const k = e.target.closest(".klapknop");
+    if (k) k.setAttribute("aria-expanded", String(k.closest("li.klap").classList.toggle("open")));
+  });
+  // het debat waarbij een motie of amendement is ingediend: onze vergadering, anders zoals de Kamer het meldt (z.ingediendBij);
+  // alleen een tekst ("Moties ingediend bij het tweeminutendebat X") bij een gewijzigde motie
+  const ibNaam = (b) => (b.nummer ? `${vergaderNaam({ Soort: b.soort, Onderwerp: b.onderwerp })}, ${dagKort(b.datum)}` : b.tekst.replace(/^Moties ingediend bij (de |het )?/, "").replace(/^./, (c) => c.toUpperCase()));
+  function ingediendNaam(z) {
+    const a = S.regels.motieKoppeling().actVanZaak.get(z.nummer);
+    return a ? vergaderNaam(a) : z.ingediendBij ? ibNaam(z.ingediendBij) : "";
+  }
   const feedMeta = (html) => (html ? `<span>${html}</span>` : "");
   // slug: alleen items met dit thema (themapagina); zonder slug alles (voorpagina)
   function netBinnen(slug) {
@@ -231,24 +246,28 @@
       const t = z.stemtelling;
       if (!t || !isDag(t.datum)) continue;
       if (slug && !S.TH.zaak(z).includes(slug)) continue;
-      items.push({ soort: "Stemming", datum: t.datum, html: feedLi(z.soort, t.datum, feedMeta(uitslagPill(z.uitslag)),
-        onderwerpZin(z), motieHref(z, slug), `<span class="nw">${indienerKort(z)}</span>${t.voor + t.tegen ? ` <span class="nw">· Voor ${t.voor} / Tegen ${t.tegen}</span>` : ""}`, false) });
+      const bij = ingediendNaam(z);
+      items.push({ soort: "Stemming", datum: t.datum, param: z.soort === "Amendement" ? "amendementen" : "moties", n: 1, html: feedLi(z.soort, t.datum, feedMeta(uitslagPill(z.uitslag)),
+        onderwerpZin(z), motieHref(z, slug), `<span class="nw">${indienerKort(z)}</span>${t.voor + t.tegen ? ` <span class="nw">· Voor ${t.voor} / Tegen ${t.tegen}</span>` : ""}${bij ? `<div>Ingediend bij ${esc(bij)}</div>` : ""}`, false) });
     }
     // ingediend en nog niet gestemd: één regel per vergadering (of dag) en soort, met een link naar precies die rijen in de tabel (Tobias, 24 nov 2026)
     const { actVanZaak } = S.regels.motieKoppeling(), ingediend = new Map();
     for (const z of motiesEnAmendementen()) {
       if (z.stemtelling || !isDag(z.gestartOp)) continue;
       if (slug && !S.TH.zaak(z).includes(slug)) continue;
-      const a = actVanZaak.get(z.nummer), dag = z.gestartOp, k = `${a ? a.Nummer : dag}|${z.soort}`;
-      if (!ingediend.has(k)) ingediend.set(k, { a, dag, soort: z.soort, nrs: [] });
-      ingediend.get(k).nrs.push(z.nummer);
+      const a = actVanZaak.get(z.nummer), dag = z.gestartOp, k = `${a ? a.Nummer : z.ingediendBij?.nummer || z.ingediendBij?.tekst || dag}|${z.soort}`;
+      if (!ingediend.has(k)) ingediend.set(k, { a, dag, soort: z.soort, zs: [] });
+      ingediend.get(k).zs.push(z);
     }
+    // de regel klapt uit tot een lijst met de moties of amendementen zelf (Tobias, 2 dec 2026); onderaan de link naar precies die rijen in de tabel
     for (const g of ingediend.values()) {
-      const param = g.soort === "Amendement" ? "amendementen" : "moties", n = g.nrs.length;
+      const param = g.soort === "Amendement" ? "amendementen" : "moties", n = g.zs.length;
       const titel = `${nl(n)} ${g.soort === "Amendement" ? (n === 1 ? "amendement" : "amendementen") : n === 1 ? "motie" : "moties"} ingediend`;
-      items.push({ soort: "Ingediend", datum: g.dag, html: feedLi(g.soort, g.dag, feedMeta(g.a ? esc(vergaderNaam(g.a)) : ""),
-        titel, lijstHref(param, g.nrs.join(","), slug), "", false) });
+      const naam = g.a ? vergaderNaam(g.a) : ingediendNaam(g.zs[0]);
+      items.push({ soort: "Ingediend", datum: g.dag, param, n, html: klapLi(g.soort, g.dag, feedMeta(esc(naam)), titel,
+        `<ul class="motielijst">${motieItems(g.zs, slug)}</ul><p class="regel-staart"><a href="${esc(lijstHref(param, g.zs.map((z) => z.nummer).join(","), slug))}">Bekijk ${n === 1 ? "de" : `alle ${nl(n)}`} in de tabel</a></p>`) });
     }
+    const stukRij = window.MRRegels.stukRij(S.data.stukken);
     for (const x of stukkenInSector()) {
       if (!isDag(x.datum)) continue;
       if (slug && !S.TH.stuk(x).includes(slug)) continue;
@@ -257,26 +276,36 @@
       const staart = isVraag(x) ? `<span class="nw">${vragenstellerKort({ indieners: x.indieners || [] })}</span>`
         : dossier ? `<span class="mono">${esc(x.kamerstuk || dossier.nummer)}</span> ${esc(dossier.titel || "")}` : "";
       const href = stukHref(x, slug);
-      items.push({ soort: "Stuk", datum: x.datum, html: feedLi(stukSoort(x), x.datum, feedMeta(esc(x.ministerie ? (isVraag(x) ? "aan " : "") + x.ministerie : "ministerie onbekend")),
+      items.push({ soort: "Stuk", datum: x.datum, param: stukRij(x)[0], n: 1, html: feedLi(stukSoort(x), x.datum, feedMeta(esc(x.ministerie ? (isVraag(x) ? "aan " : "") + x.ministerie : "ministerie onbekend")),
         x.onderwerp || x.titel, href, staart, false) });
     }
     // wetgeving: nieuw ingediende wetsvoorstellen
     for (const z of wetsvoorstellenTK()) {
       if (!isDag(z.gestartOp)) continue;
       if (slug && !S.TH.zaak(z).includes(slug)) continue;
-      items.push({ soort: "Wetgeving", datum: z.gestartOp, html: feedLi("Wetsvoorstel", z.gestartOp, feedMeta("Ingediend"),
+      items.push({ soort: "Wetgeving", datum: z.gestartOp, param: "wetten", n: 1, html: feedLi("Wetsvoorstel", z.gestartOp, feedMeta("Ingediend"),
         z.titel || z.onderwerp, wetHref(z), `<span class="mono">${esc(kamerstukLabel(z.dossiers))}</span>`, false) });
     }
-    return items.sort((a, b) => b.datum.localeCompare(a.datum) || FEED_ORDE[a.soort] - FEED_ORDE[b.soort]).slice(0, NET_BINNEN_MAX);
+    items.sort((a, b) => b.datum.localeCompare(a.datum) || FEED_ORDE[a.soort] - FEED_ORDE[b.soort]);
+    // wat nieuw is (sinds de vorige werkdag) maar na de eerste 10 valt: de rode lijn staat dan niet in beeld, dus telt netBinnenHtml() het op
+    const nieuw = items.findIndex((i) => i.datum < NIEUW_VANAF);
+    return { items: items.slice(0, NET_BINNEN_MAX), rest: items.slice(NET_BINNEN_MAX, nieuw < 0 ? items.length : nieuw) };
   }
-  const netBinnenHtml = (items) => {
+  const REST_NAAM = { moties: ["motie", "moties"], amendementen: ["amendement", "amendementen"], kamervragen: ["Kamervraag", "Kamervragen"], kamerbrieven: ["Kamerbrief", "Kamerbrieven"], wetten: ["wetsvoorstel", "wetsvoorstellen"] };
+  const netBinnenHtml = ({ items, rest }, slug) => {
     const g = grensIndex(items.map((i) => i.datum));
-    return items.map((i, n) => (n === g ? `<li class="grens" role="separator">${GRENS_LABEL}</li>` : "") + i.html).join("") || `<li class="empty">Nog niets binnen</li>`;
+    const per = new Map();
+    for (const i of rest) per.set(i.param, (per.get(i.param) || 0) + i.n);
+    const totaal = rest.reduce((t, i) => t + i.n, 0);
+    const href = (param) => (param === "wetten" ? (slug ? `#themas/${slug}?type=wetten` : "#wetgeving") : lijstHref(param, "", slug));
+    const meer = totaal ? `<li class="nognieuw"><span>↓ Nog ${nl(totaal)} nieuw sinds ${WEEKDAGEN[new Date(NIEUW_VANAF + "T12:00:00").getDay()].toLowerCase()} ${fmtKort(NIEUW_VANAF)}: ${
+      [...per].sort((a, b) => b[1] - a[1]).map(([param, n]) => `<a href="${esc(href(param))}">${nl(n)} ${REST_NAAM[param][n === 1 ? 0 : 1]}</a>`).join(", ")}</span></li>` : "";
+    return items.map((i, n) => (n === g ? `<li class="grens" role="separator">${GRENS_LABEL}</li>` : "") + i.html).join("") + meer || `<li class="empty">Nog niets binnen</li>`;
   };
   // Net binnen en Komt eraan naast elkaar, op de voorpagina en (slug: alleen dat thema) op een themapagina
   const ovOnder = (slug, id, voetBinnen, voetKomt) => `<div class="ov-onder${slug ? " thema-ov" : ""}">
         <section aria-labelledby="${id}-binnen"><h2 id="${id}-binnen">Net binnen</h2><div class="card"><ul class="list">
-          ${netBinnenHtml(netBinnen(slug))}
+          ${netBinnenHtml(netBinnen(slug), slug)}
         </ul><div class="kaartvoet">${voetBinnen}</div></div></section>
         <section aria-labelledby="${id}-komt"><h2 id="${id}-komt">Komt eraan</h2><div class="card"><ul class="list">
           ${komtEraan(slug)}
@@ -640,6 +669,10 @@
     if (a) {
       const cd = tmdNaarCd.has(a.Nummer) && actVanNr(tmdNaarCd.get(a.Nummer));
       uit.push(`<p>Ingediend bij ${vlink(a)}${cd ? ` (bij ${vlink(cd)})` : ""}</p>`);
+    } else if (z.ingediendBij) {
+      // de Kamer koppelt de motie aan een vergadering die niet op de site staat: naam en link naar tweedekamer.nl, of alleen de tekst (gewijzigde motie)
+      const b = z.ingediendBij, naam = ibNaam(b);
+      uit.push(`<p>Ingediend bij ${b.nummer ? extLink(`https://www.tweedekamer.nl/debat_en_vergadering/${b.soort.startsWith("Plenair") ? "plenaire_vergaderingen/details/activiteit" : "commissievergaderingen/details"}?id=${b.nummer}`, naam) : esc(naam)}</p>`);
     }
     const dag = S.data.stemmingen[z.nummer], sa = S.data.stemActiviteit[z.nummer];
     if (dag) {

@@ -94,6 +94,12 @@ Het toezeggingenregister van de Kamer, alleen bij gevolgde activiteiten plus de 
 - `debatten` bij elk wetsvoorstel (`wet_debatten()`): plenaire debatten, wetgevings- en notaoverleggen met die zaak op de
   agenda, alle datums en commissies (`Nummer`, `Soort`, `Datum`, `Status`, `tkLink`). Voor de fase op Wetgeving; `activiteiten.json`
   heeft alleen de huidige Kamerperiode en de gevolgde commissies.
+- `ingediendBij` bij elke motie en elk amendement (`ingediend_bij()`, sinds 2 dec 2026): het debat waarbij de Kamer zelf de zaak heeft
+  ingediend, uit het agendapunt "Moties ingediend tijdens het debat" (`{nummer, soort, onderwerp, datum}`); een gewijzigde motie heeft
+  alleen een agendapunt bij Stemmingen, dan `{tekst}`; zonder koppeling `null`. Het staat ook voor debatten die niet in
+  `activiteiten.json` staan (bv. een wetgevingsoverleg over een begroting). Wat al bekend was, blijft staan; zaken van de laatste
+  14 dagen (zonder koppeling 90 dagen) worden opnieuw gevraagd, omdat de Kamer de koppeling soms later legt. `motieKoppeling()` gaat hierop
+  vóór de datumregel; met alleen `{tekst}` gebruikt de site de datumregel niet (die ziet alle begrotingen als dossier 37020).
 - Uitslag `vervangen` (`markeer_vervangen()`): een amendement zonder uitslag waarvoor een later amendement "ter vervanging van
   nr. X" in hetzelfde Kamerstuk is ingediend. Daar wordt niet meer over gestemd.
 
