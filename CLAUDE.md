@@ -31,6 +31,7 @@ Naslag (lees bij de taak):
 - `agent_docs/zoekfunctie.md`: zoekindex en resultatenpagina (`assets/zoek.js`).
 - `agent_docs/elk-uur.md`: hoe cron-job.org de Action elk uur start.
 - `agent_docs/rapporten.md`: criteria en werkwijze voor de pagina Rapporten en de kolom "Rapport?" op Kamerbrieven.
+- `agent_docs/ikregeer-lessen.md`: vergelijking met ikregeer.nl (2 dec 2026) en uitvoerbare UX-adviezen, elk met "OK" of "eerst vragen".
 
 ## Commando's
 
