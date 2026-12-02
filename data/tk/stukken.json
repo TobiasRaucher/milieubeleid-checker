@@ -70,6 +70,34 @@
   ]
  },
  {
+  "id": "2026D62901",
+  "docId": "1fec327c-2480-48dd-9da5-5e02ee45cf40",
+  "bestand": "DOCX",
+  "soort": "Antwoord schriftelijke vragen",
+  "datum": "2026-12-02",
+  "titel": null,
+  "onderwerp": "Antwoord op vragen van het lid Flach over de sterk stijgende aanvallen van wolven op runderen in Drenthe",
+  "zaak": "2026Z23401",
+  "ministerie": "Landbouw, Visserij, Voedselzekerheid en Natuur",
+  "ondertekenaar": "S.P.A. Erkens",
+  "functie": "staatssecretaris van Landbouw, Visserij, Voedselzekerheid en Natuur",
+  "kamerstuk": null,
+  "dossiers": [],
+  "sectoren": [
+   "natuur-stikstof-landbouw"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/kamervragen/detail?id=2026Z23401&did=2026D62901",
+  "bijlagen": [
+   {
+    "id": "2026D62902",
+    "titel": "Beslisnota bij antwoord op vragen van het lid Flach over de sterk stijgende aanvallen van wolven op runderen in Drenthe",
+    "bestand": "PDF",
+    "docId": "7dfab14a-7b17-459f-98a7-927d7e51252e",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D62902"
+   }
+  ]
+ },
+ {
   "id": "2026D62704",
   "docId": "7563dee5-82ec-449e-b311-9eac14dd17be",
   "bestand": "DOCX",
@@ -3022,6 +3050,57 @@
    "ruimte-mobiliteit"
   ],
   "link": "https://zoek.officielebekendmakingen.nl/kst-1279737.html"
+ },
+ {
+  "id": "2026D57457",
+  "docId": "0be1eb6f-ade1-409b-8c96-4cb5319f783b",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-11-11",
+  "titel": "Nationale Omgevingsvisie",
+  "onderwerp": "Bestuurlijke opdracht Powerport regio Moerdijk",
+  "zaak": "2026Z24880",
+  "ministerie": "Economische Zaken en Klimaat",
+  "ondertekenaar": "J. de Bat",
+  "functie": "staatssecretaris van Economische Zaken en Klimaat",
+  "kamerstuk": "34682-260",
+  "dossiers": [
+   {
+    "nummer": 34682,
+    "toevoeging": null,
+    "titel": "Nationale Omgevingsvisie"
+   }
+  ],
+  "sectoren": [
+   "ruimte-mobiliteit"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z24880&did=2026D57457",
+  "bijlagen": [
+   {
+    "id": "2026D57459",
+    "titel": "Beslisnota bij Kamerbrief over bestuurlijke opdracht Powerport regio Moerdijk",
+    "bestand": "PDF",
+    "docId": "2cfb5951-4a08-4555-9108-77f58d21442c",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D57459"
+   },
+   {
+    "id": "2026D57458",
+    "titel": "Bestuurlijke opdracht Powerport",
+    "bestand": "PDF",
+    "docId": "b23f3546-040c-44d5-822a-743bfa4ca99e",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D57458"
+   }
+  ],
+  "besluiten": [
+   {
+    "datum": "2026-11-24",
+    "activiteit": "2026A04785",
+    "commissie": "K&GG",
+    "teksten": [
+     "Agenderen voor het commissiedebat Verduurzaming industrie op 17 december 2026."
+    ]
+   }
+  ]
  },
  {
   "id": "2026D57482",
@@ -19279,7 +19358,7 @@
   "titel": null,
   "onderwerp": "Het door staatssecretaris Erkens ‘totaal wereldvreemd’ verklaren van bezorgde burgers die een rechtszaak aanspannen of een begrafenis voor een wolf organiseren",
   "zaak": "2026Z17704",
-  "ministerie": null,
+  "ministerie": "Algemene Zaken",
   "ondertekenaar": "R.A.A. Jetten",
   "functie": "minister-president",
   "kamerstuk": null,
@@ -19288,7 +19367,9 @@
    "natuur-stikstof-landbouw"
   ],
   "link": "https://www.tweedekamer.nl/kamerstukken/kamervragen/detail?id=2026Z17704&did=2026D40476",
-  "ministeries": [],
+  "ministeries": [
+   "Algemene Zaken"
+  ],
   "indieners": [
    {
     "naam": "I. Kostić",
@@ -24716,7 +24797,7 @@
   "titel": null,
   "onderwerp": "De urgentie van klimaatactie, aanhoudende hitte en de noodzaak van een klimaatpersconferentie",
   "zaak": "2026Z15998",
-  "ministerie": "Klimaat en Groene Groei",
+  "ministerie": "Algemene Zaken",
   "ondertekenaar": "R.A.A. Jetten",
   "functie": "minister-president",
   "kamerstuk": null,
@@ -24726,6 +24807,7 @@
   ],
   "link": "https://www.tweedekamer.nl/kamerstukken/kamervragen/detail?id=2026Z15998&did=2026D36163",
   "ministeries": [
+   "Algemene Zaken",
    "Klimaat en Groene Groei"
   ],
   "indieners": [
@@ -35483,7 +35565,7 @@
   "titel": null,
   "onderwerp": "De kosten van adviesraden, Commissies en non-gouvernementele organisaties van Ministeries",
   "zaak": "2026Z11806",
-  "ministerie": "Sociale Zaken en Werkgelegenheid",
+  "ministerie": "Algemene Zaken",
   "ondertekenaar": "R.A.A. Jetten",
   "functie": "minister-president",
   "kamerstuk": null,
@@ -35493,6 +35575,7 @@
   ],
   "link": "https://www.tweedekamer.nl/kamerstukken/kamervragen/detail?id=2026Z11806&did=2026D26999",
   "ministeries": [
+   "Algemene Zaken",
    "Sociale Zaken en Werkgelegenheid",
    "Binnenlandse Zaken en Koninkrijksrelaties",
    "Buitenlandse Handel en Ontwikkelingssamenwerking",
@@ -40085,7 +40168,7 @@
   "titel": null,
   "onderwerp": "Bescherming van Bonaire tegen de klimaatcrisis",
   "zaak": "2026Z09585",
-  "ministerie": "Klimaat en Groene Groei",
+  "ministerie": "Algemene Zaken",
   "ondertekenaar": "R.A.A. Jetten",
   "functie": "minister-president",
   "kamerstuk": null,
@@ -40095,6 +40178,7 @@
   ],
   "link": "https://www.tweedekamer.nl/kamerstukken/kamervragen/detail?id=2026Z09585&did=2026D21659",
   "ministeries": [
+   "Algemene Zaken",
    "Klimaat en Groene Groei"
   ],
   "indieners": [

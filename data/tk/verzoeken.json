@@ -2630,7 +2630,9 @@
   "gerichtAan": [
    "H.W.M. Schoof"
   ],
-  "ministeries": [],
+  "ministeries": [
+   "Algemene Zaken"
+  ],
   "sectoren": [
    "natuur-stikstof-landbouw"
   ],
