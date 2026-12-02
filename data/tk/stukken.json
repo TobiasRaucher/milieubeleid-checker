@@ -781,6 +781,16 @@
     "docId": "09382cd7-d3ae-4df7-ab1f-bbe45b6bbaeb",
     "link": "https://www.tweedekamer.nl/downloads/document?id=2026D60474"
    }
+  ],
+  "besluiten": [
+   {
+    "datum": "2026-12-02",
+    "activiteit": "2026A01350",
+    "commissie": "I&W",
+    "teksten": [
+     "Reeds behandeld tijdens de voortzetting van het wetgevingsoverleg Water op dinsdag 24 november 2026."
+    ]
+   }
   ]
  },
  {
@@ -815,6 +825,16 @@
     "bestand": "PDF",
     "docId": "4752a97f-7c90-44fb-a006-3dbe82813621",
     "link": "https://www.tweedekamer.nl/downloads/document?id=2026D60342"
+   }
+  ],
+  "besluiten": [
+   {
+    "datum": "2026-12-02",
+    "activiteit": "2026A01350",
+    "commissie": "I&W",
+    "teksten": [
+     "Reeds geagendeerd voor het schriftelijk overleg op dinsdag 1 december 2026 over de Milieuraad van 11 december 2026."
+    ]
    }
   ]
  },
@@ -1533,6 +1553,16 @@
     "docId": "4118d82f-88f2-4077-b3ba-c10cc57cb045",
     "link": "https://www.tweedekamer.nl/downloads/document?id=2026D59506"
    }
+  ],
+  "besluiten": [
+   {
+    "datum": "2026-12-02",
+    "activiteit": "2026A01350",
+    "commissie": "I&W",
+    "teksten": [
+     "Reeds geagendeerd voor het wetgevingsoverleg Water op maandag 23 en dinsdag 24 november 2026."
+    ]
+   }
   ]
  },
  {
@@ -1747,6 +1777,16 @@
     "bestand": "PDF",
     "docId": "85c6163b-9e1b-45c9-930a-83b91026dcfc",
     "link": "https://www.tweedekamer.nl/downloads/document?id=2026D59484"
+   }
+  ],
+  "besluiten": [
+   {
+    "datum": "2026-12-02",
+    "activiteit": "2026A01350",
+    "commissie": "I&W",
+    "teksten": [
+     "Betrokken bij het wetgevingsoverleg Water op maandag 23 en dinsdag 24 november 2026."
+    ]
    }
   ]
  },
@@ -3636,15 +3676,22 @@
   "bestand": "DOCX",
   "soort": "Brief regering",
   "datum": "2026-11-09",
-  "titel": null,
-  "onderwerp": "Appreciatie van de gewijzigde motie van de leden Kostić en Teunissen over inzetten op het stimuleren van de beschikbaarheid van pfas-vrije geneesmiddelen en medische hulpmiddelen (t.v.v. 37020-XII-41)",
+  "titel": "Problematiek rondom stikstof en PFAS",
+  "onderwerp": "Appreciatie van de gewijzigde motie van de leden Kostić en Teunissen over inzetten op het stimuleren van de beschikbaarheid van pfas-vrije geneesmiddelen en medische hulpmiddelen (Kamerstuk 37020-XII-66)",
   "zaak": "2026Z24478",
   "ministerie": "Infrastructuur en Waterstaat",
   "ondertekenaar": "A.W.H. Bertram",
   "functie": "staatssecretaris van Infrastructuur en Waterstaat",
-  "kamerstuk": null,
-  "dossiers": [],
+  "kamerstuk": "35334-492",
+  "dossiers": [
+   {
+    "nummer": 35334,
+    "toevoeging": null,
+    "titel": "Problematiek rondom stikstof en PFAS"
+   }
+  ],
   "sectoren": [
+   "natuur-stikstof-landbouw",
    "circulair-vervuiling"
   ],
   "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z24478&did=2026D56513",
@@ -12498,7 +12545,7 @@
  {
   "id": "2026D46810",
   "docId": "23af2d76-f110-4d05-9f6e-b310c274698f",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "soort": "Brief regering",
   "datum": "2026-09-28",
   "titel": "Parlementaire enquête aardgaswinning Groningen",

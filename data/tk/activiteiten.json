@@ -3153,8 +3153,10 @@
     "zaken": [
      "2026Z25725"
     ],
-    "besluiten": [],
-    "voorstel": true,
+    "besluiten": [
+     "Reeds geagendeerd voor het wetgevingsoverleg Water op maandag 23 en dinsdag 24 november 2026."
+    ],
+    "voorstel": false,
     "stukken": []
    },
    {
@@ -3163,8 +3165,10 @@
     "zaken": [
      "2026Z25719"
     ],
-    "besluiten": [],
-    "voorstel": true,
+    "besluiten": [
+     "Betrokken bij het wetgevingsoverleg Water op maandag 23 en dinsdag 24 november 2026."
+    ],
+    "voorstel": false,
     "stukken": []
    },
    {
@@ -3173,8 +3177,10 @@
     "zaken": [
      "2026Z26071"
     ],
-    "besluiten": [],
-    "voorstel": true,
+    "besluiten": [
+     "Reeds behandeld tijdens de voortzetting van het wetgevingsoverleg Water op dinsdag 24 november 2026."
+    ],
+    "voorstel": false,
     "stukken": []
    },
    {
@@ -3183,8 +3189,10 @@
     "zaken": [
      "2026Z26018"
     ],
-    "besluiten": [],
-    "voorstel": true,
+    "besluiten": [
+     "Reeds geagendeerd voor het schriftelijk overleg op dinsdag 1 december 2026 over de Milieuraad van 11 december 2026."
+    ],
+    "voorstel": false,
     "stukken": []
    }
   ],
@@ -3671,6 +3679,21 @@
   "agendapunten": [
    {
     "volgorde": 1,
+    "onderwerp": "Wijziging van de begrotingsstaten van het Ministerie van Volkshuisvesting en Ruimtelijke Ordening (XXII) voor het jaar 2026 (wijziging samenhangende met de Najaarsnota)",
+    "stukken": [
+     {
+      "kamerstuk": null,
+      "soort": "Lijst van vragen",
+      "datum": "2026-12-01",
+      "onderwerp": "Verslag houdende een lijst van vragen inzake wijziging van de begrotingsstaten van het Ministerie van Volkshuisvesting en Ruimtelijke Ordening (XXII) voor het jaar 2026 (wijziging samenhangende met de Najaarsnota)(Kamerstuk 37060-XXII)",
+      "ondertekenaar": "L. Bromet",
+      "functie": "voorzitter van de vaste commissie voor Volkshuisvesting en Ruimtelijke Ordening",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z24387&did=2026D62440"
+     }
+    ]
+   },
+   {
+    "volgorde": 2,
     "onderwerp": "Wijziging van de begrotingsstaten van het Ministerie van Volkshuisvesting en Ruimtelijke Ordening (XXII) voor het jaar 2026 (wijziging samenhangende met de Najaarsnota)",
     "stukken": [
      {
@@ -4823,7 +4846,7 @@
     "onderwerp": "De verstedelijkingsstrategie Twente",
     "stukken": [
      {
-      "kamerstuk": null,
+      "kamerstuk": "31500-29",
       "soort": "Brief regering",
       "datum": "2026-11-11",
       "onderwerp": "De verstedelijkingsstrategie Twente",
@@ -74601,7 +74624,7 @@
  {
   "Id": "42c19e7d-c119-4975-9b54-6b3fdbba0d6b",
   "Nummer": "2026A07669",
-  "Soort": "Commissiedebat",
+  "Soort": "Notaoverleg",
   "Onderwerp": "Klimaatadaptatie",
   "Datum": null,
   "Aanvangstijd": null,
@@ -74612,7 +74635,7 @@
   "Voortouwafkorting": "I&W",
   "Besloten": false,
   "Noot": null,
-  "SoortWeergave": "Commissiedebat",
+  "SoortWeergave": "Notaoverleg",
   "agendapunten": [],
   "bewindspersonen": [],
   "voorzitter": null,
