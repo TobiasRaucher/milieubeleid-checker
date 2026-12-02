@@ -19358,7 +19358,7 @@
   "titel": null,
   "onderwerp": "Het door staatssecretaris Erkens ‘totaal wereldvreemd’ verklaren van bezorgde burgers die een rechtszaak aanspannen of een begrafenis voor een wolf organiseren",
   "zaak": "2026Z17704",
-  "ministerie": "Algemene Zaken",
+  "ministerie": null,
   "ondertekenaar": "R.A.A. Jetten",
   "functie": "minister-president",
   "kamerstuk": null,
@@ -19367,9 +19367,7 @@
    "natuur-stikstof-landbouw"
   ],
   "link": "https://www.tweedekamer.nl/kamerstukken/kamervragen/detail?id=2026Z17704&did=2026D40476",
-  "ministeries": [
-   "Algemene Zaken"
-  ],
+  "ministeries": [],
   "indieners": [
    {
     "naam": "I. Kostić",
@@ -24797,7 +24795,7 @@
   "titel": null,
   "onderwerp": "De urgentie van klimaatactie, aanhoudende hitte en de noodzaak van een klimaatpersconferentie",
   "zaak": "2026Z15998",
-  "ministerie": "Algemene Zaken",
+  "ministerie": "Klimaat en Groene Groei",
   "ondertekenaar": "R.A.A. Jetten",
   "functie": "minister-president",
   "kamerstuk": null,
@@ -24807,7 +24805,6 @@
   ],
   "link": "https://www.tweedekamer.nl/kamerstukken/kamervragen/detail?id=2026Z15998&did=2026D36163",
   "ministeries": [
-   "Algemene Zaken",
    "Klimaat en Groene Groei"
   ],
   "indieners": [
@@ -35565,7 +35562,7 @@
   "titel": null,
   "onderwerp": "De kosten van adviesraden, Commissies en non-gouvernementele organisaties van Ministeries",
   "zaak": "2026Z11806",
-  "ministerie": "Algemene Zaken",
+  "ministerie": "Sociale Zaken en Werkgelegenheid",
   "ondertekenaar": "R.A.A. Jetten",
   "functie": "minister-president",
   "kamerstuk": null,
@@ -35575,7 +35572,6 @@
   ],
   "link": "https://www.tweedekamer.nl/kamerstukken/kamervragen/detail?id=2026Z11806&did=2026D26999",
   "ministeries": [
-   "Algemene Zaken",
    "Sociale Zaken en Werkgelegenheid",
    "Binnenlandse Zaken en Koninkrijksrelaties",
    "Buitenlandse Handel en Ontwikkelingssamenwerking",
@@ -40168,7 +40164,7 @@
   "titel": null,
   "onderwerp": "Bescherming van Bonaire tegen de klimaatcrisis",
   "zaak": "2026Z09585",
-  "ministerie": "Algemene Zaken",
+  "ministerie": "Klimaat en Groene Groei",
   "ondertekenaar": "R.A.A. Jetten",
   "functie": "minister-president",
   "kamerstuk": null,
@@ -40178,7 +40174,6 @@
   ],
   "link": "https://www.tweedekamer.nl/kamerstukken/kamervragen/detail?id=2026Z09585&did=2026D21659",
   "ministeries": [
-   "Algemene Zaken",
    "Klimaat en Groene Groei"
   ],
   "indieners": [
