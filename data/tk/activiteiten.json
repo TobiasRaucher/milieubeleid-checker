@@ -90,8 +90,19 @@
   "Besloten": false,
   "Noot": null,
   "SoortWeergave": "Commissiedebat",
-  "agendapunten": [],
-  "bewindspersonen": [],
+  "agendapunten": [
+   {
+    "volgorde": 1,
+    "onderwerp": "Nog te ontvangen geannoteerde agenda",
+    "stukken": []
+   }
+  ],
+  "bewindspersonen": [
+   {
+    "naam": "S. van Veldhoven-van der Meer",
+    "functie": "minister van Klimaat en Groene Groei"
+   }
+  ],
   "voorzitter": null,
   "deelnemers": [],
   "zaal": "Thorbeckezaal",
@@ -134,6 +145,42 @@
   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A07688",
   "sectoren": [
    "circulair-vervuiling"
+  ]
+ },
+ {
+  "Id": "82ea894a-f6ca-4955-9ae9-3ae7883c7e13",
+  "Nummer": "2026A09050",
+  "Soort": "Commissiedebat",
+  "Onderwerp": "Energieraad (informele) ",
+  "Datum": "2027-05-12T10:00:00+02:00",
+  "Aanvangstijd": "2027-05-12T10:00:00+02:00",
+  "Eindtijd": "2027-05-12T13:15:00+02:00",
+  "Locatie": null,
+  "Status": "Gepland",
+  "Voortouwnaam": "vaste commissie voor Klimaat en Groene Groei",
+  "Voortouwafkorting": "K&GG",
+  "Besloten": false,
+  "Noot": null,
+  "SoortWeergave": "Commissiedebat",
+  "agendapunten": [
+   {
+    "volgorde": 1,
+    "onderwerp": "Nog te ontvangen geannoteerde agenda",
+    "stukken": []
+   }
+  ],
+  "bewindspersonen": [
+   {
+    "naam": "S. van Veldhoven-van der Meer",
+    "functie": "minister van Klimaat en Groene Groei"
+   }
+  ],
+  "voorzitter": null,
+  "deelnemers": [],
+  "zaal": "Thorbeckezaal",
+  "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A09050",
+  "sectoren": [
+   "klimaat-energie"
   ]
  },
  {
@@ -240,6 +287,42 @@
   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A07685",
   "sectoren": [
    "ruimte-mobiliteit"
+  ]
+ },
+ {
+  "Id": "81086f26-5c9a-4094-897a-e591a4d306d2",
+  "Nummer": "2026A09048",
+  "Soort": "Commissiedebat",
+  "Onderwerp": "Energieraad (formeel) ",
+  "Datum": "2027-03-10T13:00:00+01:00",
+  "Aanvangstijd": "2027-03-10T13:00:00+01:00",
+  "Eindtijd": "2027-03-10T16:00:00+01:00",
+  "Locatie": null,
+  "Status": "Gepland",
+  "Voortouwnaam": "vaste commissie voor Klimaat en Groene Groei",
+  "Voortouwafkorting": "K&GG",
+  "Besloten": false,
+  "Noot": null,
+  "SoortWeergave": "Commissiedebat",
+  "agendapunten": [
+   {
+    "volgorde": 1,
+    "onderwerp": "Nog te ontvangen geannoteerde agenda",
+    "stukken": []
+   }
+  ],
+  "bewindspersonen": [
+   {
+    "naam": "S. van Veldhoven-van der Meer",
+    "functie": "minister van Klimaat en Groene Groei"
+   }
+  ],
+  "voorzitter": null,
+  "deelnemers": [],
+  "zaal": null,
+  "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A09048",
+  "sectoren": [
+   "klimaat-energie"
   ]
  },
  {
@@ -3210,7 +3293,9 @@
     "zaken": [
      "2026Z25611"
     ],
-    "besluiten": [],
+    "besluiten": [
+     "Agenderen voor het commissiedebat Natuur op 9 december 2026."
+    ],
     "voorstel": false,
     "stukken": []
    },
@@ -3220,7 +3305,9 @@
     "zaken": [
      "2026Z26085"
     ],
-    "besluiten": [],
+    "besluiten": [
+     "Agenderen voor het commissiedebat Natuur op 9 december 2026."
+    ],
     "voorstel": false,
     "stukken": []
    },
@@ -3230,8 +3317,10 @@
     "zaken": [
      "2026Z25464"
     ],
-    "besluiten": [],
-    "voorstel": true,
+    "besluiten": [
+     "Agenderen voor een te plannen commissiedebat Stikstof en mestbeleid."
+    ],
+    "voorstel": false,
     "stukken": []
    },
    {
@@ -3240,8 +3329,10 @@
     "zaken": [
      "2026Z26033"
     ],
-    "besluiten": [],
-    "voorstel": true,
+    "besluiten": [
+     "Agenderen voor een te plannen commissiedebat Stikstof en mestbeleid."
+    ],
+    "voorstel": false,
     "stukken": []
    },
    {
@@ -3250,8 +3341,10 @@
     "zaken": [
      "2026Z26034"
     ],
-    "besluiten": [],
-    "voorstel": true,
+    "besluiten": [
+     "Agenderen voor een te plannen commissiedebat Stikstof en mestbeleid."
+    ],
+    "voorstel": false,
     "stukken": []
    },
    {
