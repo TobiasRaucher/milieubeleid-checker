@@ -153,12 +153,13 @@
   }
   // de pagina's: wat ze tekent, de titel in het tabblad (tekst, of een functie van het deel na de tab), of ze onder het menu
   // Documenten valt, en of het deel na de tab bij de pagina zelf hoort (eigenPad); anders springt #<tab>/<id> naar dat element
+  const motieTitel = (sub, lijst) => { const z = sub && zaakVanNr(decodeURIComponent(sub)); return z ? `${hoofd(korteTitel(z))} · ${lijst}` : lijst; };
   const PAGINAS = {
     overzicht: { view: overzicht },
     themas: { view: themasPagina, eigenPad: true, titel: (sub) => (sub ? `${S.T.thema(sub)?.label || "Thema niet gevonden"} · Thema's` : "Thema's") },
     agenda: { view: agenda, titel: "Agenda", eigenPad: true },
-    wetgeving: { view: wetgeving, titel: (sub) => (/^\d+$/.test(sub) ? `Kamerstuk ${sub} · Wetgeving` : "Wetgeving"), doc: true, eigenPad: true }, moties: { view: moties, titel: "Moties", doc: true },
-    amendementen: { view: moties, titel: "Amendementen", doc: true }, vragen: { view: vragenBrieven, titel: "Kamervragen", doc: true },
+    wetgeving: { view: wetgeving, titel: (sub) => (/^\d+$/.test(sub) ? `Kamerstuk ${sub} · Wetgeving` : "Wetgeving"), doc: true, eigenPad: true }, moties: { view: moties, titel: (sub) => motieTitel(sub, "Moties"), doc: true, eigenPad: true },
+    amendementen: { view: moties, titel: (sub) => motieTitel(sub, "Amendementen"), doc: true, eigenPad: true }, vragen: { view: vragenBrieven, titel: "Kamervragen", doc: true },
     brieven: { view: vragenBrieven, titel: "Kamerbrieven", doc: true }, kerndocumenten: { view: kerndocumentenPagina, titel: "Kerndocumenten", doc: true, eigenPad: true },
     over: { view: over, titel: "Over" }, zoeken: { view: zoeken, titel: "Zoeken" },
   };
@@ -191,7 +192,7 @@
     _vorigeTab = tab;
     zetKopHoogte(); zetGlij(!eerste);
     // Thema's: overzicht en detail zijn aparte pagina's binnen dezelfde tab, dus ook daartussen bovenaan beginnen (of herstellen bij terug/vooruit)
-    const themaWissel = (tab === "themas" || tab === "wetgeving") && pad !== _vorigPad && !eerste;
+    const themaWissel = ["themas", "wetgeving", "moties", "amendementen"].includes(tab) && pad !== _vorigPad && !eerste;
     if ((tabGewisseld && !eerste && !pad.includes("/")) || themaWissel) {
       const bewaard = _klik ? null : _scrollBij.get(location.hash || "#overzicht");
       if (bewaard != null) setTimeout(() => window.scrollTo(0, bewaard), 0);
@@ -564,6 +565,8 @@
   // in de tabel leest de titel door op de kolomkop "Motie over..."
   const onderwerpKlein = (z) => klein(korteTitel(z).replace(/\s+/g, " "));
   const motieDatum = (z) => z.stemtelling?.datum || z.gestartOp || "";
+  // uitslag (of de stemmingsdatum) met daaronder de stemverhouding in zetels
+  const uitslagCel = (z) => { const t = z.stemtelling; return `${stemStatus(z.nummer, z.uitslag) || uitslagPill(z.uitslag)}${t && t.voor + t.tegen ? `<span class="cel-staart">Voor ${nl(t.voor)} / Tegen ${nl(t.tegen)}</span>` : ""}`; };
   const UITSLAG_ORDE = ["aangenomen", "in behandeling", "aangehouden", "verworpen", "ingetrokken", "vervallen", "vervangen"];
   const fractieFilter = (label, indieners) => ({ label, waarden: (z) => uniek(indieners(z).map((i) => fractie(i.fractie)).filter(Boolean)), orde: opVolgorde([]), tekst: (v) => esc(v) });
   function motieDef(tab) {
@@ -581,38 +584,82 @@
         fractie: fractieFilter("Indiener", (z) => z.indieners),
       },
       kolommen: [
-        { titel: true, kop: `${soort} over...`, thCls: "ond", tdCls: "ond", cel: (z) => rijTitel(onderwerpKlein(z)) },
-          { filter: "uitslag", tdCls: "uitslag", cel: (z) => uitslagPill(z.uitslag) },
+        // de titel gaat naar de eigen pagina van de motie (Tobias, 2 dec 2026); de rest van de rij klapt uit
+        { titel: true, kop: `${soort} over...`, thCls: "ond", tdCls: "ond", cel: (z) => `<a class="ltitel" href="${esc(motieHref(z))}">${esc(hoofd(onderwerpKlein(z)))}</a>` },
+        { filter: "uitslag", tdCls: "uitslag", cel: uitslagCel },
         { filter: "appreciatie", tdCls: "appr hide-sm", cel: (z) => { const a = appreciatie(z), ruw = (z.kabinetsappreciatie || "").trim(); return a ? esc(a) : leegCel(ruw || "Geen appreciatie"); } },
         { filter: "fractie", tdCls: "indiener hide-sm", cel: indienerKort },
         themaKolom(S.TH.zaak),
-        { kop: "Kamerstuk", thCls: "rechts hide-sm", tdCls: "kamerstuk rechts mono hide-sm", cel: (z) => esc(kamerstukLabel(z.dossiers)) },
         { datum: true, kop: "Datum" },
       ],
+      // de datum is die van de stemming, anders van het indienen: de staart zegt welke
+      datumStaart: (z) => (z.stemtelling?.datum ? "gestemd" : "ingediend"),
       detail: motieDetail,
     };
   }
   function moties() {
-    const tab = location.hash.slice(1).split(/[/?]/)[0] === "amendementen" ? "amendementen" : "moties";
+    const [t, nr] = location.hash.slice(1).split("?")[0].split("/"), tab = t === "amendementen" ? "amendementen" : "moties";
+    if (nr) return motiePagina(tab, decodeURIComponent(nr));
     return tabelPagina(motieDef(tab), tab === "moties" ? paginaKop("Moties") : paginaKop("Amendementen"),
       "Alle gegevens komen rechtstreeks uit de open data van de Tweede Kamer.",
       "Zoek op onderwerp, Kamerlid of Kamerstuknummer");
   }
-  // Uitgeklapte rij: alleen de kenmerken, de stemverhouding, de fracties voor en tegen, en de twee links.
-  function motieDetail(z) {
-    const b = [...z.besluiten].reverse().find((x) => x.stemmen.length), t = z.stemtelling;
-    // elke fractie één keer, ook bij een hoofdelijke stemming (daar staat elk Kamerlid apart in de data)
-    const fracties = (soort) => uniek(b.stemmen.filter((s) => s.soort === soort).map((s) => s.fractie)).sort(nlSort.compare);
-    const blok = (label, fs) => `<div><div class="k">${label}:</div><div>${fs.length ? fs.map(esc).join(", ") : `<span class="muted">geen</span>`}</div></div>`;
+  // Uitgeklapte rij en eigen pagina: eerst wie en wanneer, dan de tekst, de stemming, waar hij bij hoort en de links; de kenmerken als stempel onderaan.
+  // pagina: de kop van de pagina noemt indieners en datum al
+  function motieDetail(z, pagina = false) {
     const eerste = eersteIndiener(z), door = [eerste, ...z.indieners.filter((i) => i !== eerste)].filter(Boolean).map(naamFractie);
     return `<div class="mdetail">
-      <p>Zaak <span class="mono">${esc(z.nummer)}</span>${z.document ? ` · document <span class="mono">${esc(z.document)}</span>` : ""} · ingediend ${fmtKort(z.gestartOp)}${door.length ? `, door ${opsomming(door)}` : ""}</p>
+      ${pagina ? "" : `<p>Ingediend ${fmtKort(z.gestartOp)}${door.length ? ` door ${opsomming(door)}` : ""}</p>`}
       ${tekstBlok(z)}
-      ${b && t ? `<div class="mstemming"><p class="mtelling">Voor ${nl(t.voor)} / Tegen ${nl(t.tegen)}</p>
-        <div class="mstemmen">${blok("Voor", fracties("Voor"))}${blok("Tegen", fracties("Tegen"))}</div></div>` : S.regels.stemStand(z, VANDAAG).dag ? "" : `<p class="muted">Nog geen stemming</p>`}
-      ${vergaderRegels(z)}
+      ${stemmingBlok(z)}
+      ${hoortBij(z)}
       ${mlinks(docKnop({ ...z, id: z.document, titel: z.onderwerp, link: tkUrl(z) }, "Bekijk het origineel", ""), `${extLink(tkUrl(z), "Bekijk op tweedekamer.nl")}${extLink(z.link, "Bekijk op OpenTK")}`)}
+      <p class="peil">Zaak ${esc(z.nummer)}${z.document ? ` · document ${esc(z.document)}` : ""}</p>
     </div>`;
+  }
+  // stemverhouding in zetels met een balk (voor inkt, tegen lijn), dan per fractie op alfabet (gelijk gewicht) wat ze stemde
+  const STEM_WOORD = { Voor: "Voor", Tegen: "Tegen", "Niet deelgenomen": "Niet deelgenomen" };
+  function stemmingBlok(z) {
+    const b = [...z.besluiten].reverse().find((x) => x.stemmen.length), t = z.stemtelling;
+    if (!b || !t) return S.regels.stemStand(z, VANDAAG).dag ? "" : `<p class="muted">Nog niet gestemd</p>`;
+    // per fractie de zetels per stem; bij een hoofdelijke stemming staat elk Kamerlid apart, en een fractie kan verdeeld stemmen
+    const per = new Map();
+    for (const st of b.stemmen) {
+      if (!per.has(st.fractie)) per.set(st.fractie, {});
+      const f = per.get(st.fractie);
+      f[st.soort] = (f[st.soort] || 0) + (st.zetels || 1);
+    }
+    const niet = [...per.values()].reduce((n, f) => n + (f["Niet deelgenomen"] || 0), 0);
+    const woord = (f) => { const ks = Object.keys(f); return ks.length === 1 ? STEM_WOORD[ks[0]] || ks[0] : `Verdeeld: ${ks.map((k) => `${nl(f[k])} ${k.toLowerCase()}`).join(", ")}`; };
+    const zetels = (f) => Object.values(f).reduce((a, x) => a + x, 0);
+    return `<div class="mstemming">
+      <div class="stembalk-kop"><span>Voor ${nl(t.voor)}</span>${niet ? `<span class="muted">${nl(niet)} niet deelgenomen</span>` : ""}<span>Tegen ${nl(t.tegen)}</span></div>
+      <div class="stembalk" style="--voor: ${+t.voor}; --tegen: ${+t.tegen}" aria-hidden="true"><span class="voor"></span><span class="tegen"></span></div>
+      <ul class="fstemmen" aria-label="Stemming per fractie">${[...per].sort((a, c) => nlSort.compare(a[0], c[0])).map(([naam, f]) =>
+        `<li><span class="fnaam">${esc(naam)} <span class="muted">${nl(zetels(f))}</span></span><span>${esc(woord(f))}</span></li>`).join("")}</ul>
+    </div>`;
+  }
+  // waar de motie bij hoort, altijd in deze volgorde: het wetsvoorstel op de site, de vergadering, de stemming, de andere moties bij het Kamerstuk
+  function hoortBij(z) {
+    const nrs = z.dossiers.map((d) => String(d.nummer)), wet = wetsvoorstellenTK().find((w) => nrs.includes(wetNr(w)));
+    const lijst = z.soort === "Amendement" ? "amendementen" : "moties", ks = z.dossiers[0] && kamerstuk(z.dossiers[0]);
+    const uit = [
+      wet ? `Wetsvoorstel: <a href="${esc(wetHref(wet))}">${esc(hoofd(korteTitel(wet)))}</a>` : "",
+      ...vergaderRegels(z),
+      ks ? `<a href="#${lijst}?q=${encodeURIComponent(ks)}">Alle ${lijst} bij Kamerstuk ${esc(ks)}</a>` : "",
+    ].filter(Boolean);
+    return uit.length ? `<div class="mstemming"><p class="mtelling">Hoort bij</p><ul class="mstappen">${uit.map((x) => `<li>${x}</li>`).join("")}</ul></div>` : "";
+  }
+  // eigen pagina van een motie of amendement (#moties/<zaak>, Tobias 2 dec 2026): zelfde opbouw als de pagina van een wetsvoorstel
+  function motiePagina(tab, nr) {
+    const terug = `<p class="small terug"><a href="#${tab}">Alle ${tab}</a></p>`;
+    const z = zaakVanNr(nr);
+    if (!z || !/^(Motie|Amendement)$/.test(z.soort)) return `${terug}<h1>Niet gevonden</h1><p>Zaak ${esc(nr)} staat niet tussen de ${tab} op deze site.</p>`;
+    const eerste = eersteIndiener(z), door = [eerste, ...z.indieners.filter((i) => i !== eerste)].filter(Boolean).map(naamFractie);
+    return { html: `${terug}
+      <h1 class="wp-titel">${esc(z.soort)} over ${esc(onderwerpKlein(z))}</h1>
+      <p class="wp-meta">${stemStatus(z.nummer, z.uitslag) || uitslagPill(z.uitslag)}<span>ingediend ${fmtKort(z.gestartOp)}</span>${door.length ? `<span>${opsomming(door)}</span>` : ""}${z.dossiers[0] ? `<span>Kamerstuk <span class="mono">${esc(kamerstukLabel(z.dossiers))}</span></span>` : ""}${themaChips(S.TH.zaak(z))}</p>
+      <div class="mp-body">${motieDetail(z, true)}</div>`, bind: () => vulTeksten($("#view")) };
   }
   // "Ingediend bij" (vergadering op de Agenda) en "Stemming" (plenaire Stemmingen op tweedekamer.nl)
   // "Commissiedebat: Klimaat", maar "Tweeminutendebat Kernenergie" niet dubbel
@@ -624,14 +671,14 @@
   function vergaderRegels(z) {
     const vlink = (a) => `<a href="#agenda/a-${esc(a.Nummer)}">${esc(vergaderNaam(a))}</a>, ${esc(dagKort(dagNL(new Date(a.Datum))))}`;
     const uit = [], bij = S.regels.ingediendBij(z), st = S.regels.stemStand(z, VANDAAG);
-    if (bij?.opSite) uit.push(`<p>Ingediend bij ${vlink(bij.act)}${bij.cd ? ` (bij ${vlink(bij.cd)})` : ""}</p>`);
+    if (bij?.opSite) uit.push(`Ingediend bij ${vlink(bij.act)}${bij.cd ? ` (bij ${vlink(bij.cd)})` : ""}`);
     // een vergadering die niet op de site staat: naar tweedekamer.nl; alleen een tekst (gewijzigde motie): zonder link
-    else if (bij) uit.push(`<p>Ingediend bij ${bij.act ? extLink(bij.act.tkLink, ingediendNaam(bij)) : esc(ingediendNaam(bij))}</p>`);
+    else if (bij) uit.push(`Ingediend bij ${bij.act ? extLink(bij.act.tkLink, ingediendNaam(bij)) : esc(ingediendNaam(bij))}`);
     if (st.dag) {
       const tekst = `${st.gepland ? "Stemming gepland" : "Gestemd"} ${dagKort(st.dag)}`;
-      uit.push(`<p>${st.activiteit ? extLink(tkPlenair(st.activiteit), `${tekst} (plenaire stemmingen)`) : esc(tekst)}</p>`);
+      uit.push(st.activiteit ? extLink(tkPlenair(st.activiteit), `${tekst} (plenaire stemmingen)`) : esc(tekst));
     }
-    return uit.join("");
+    return uit;
   }
 
   /* ---------- Vragen & Brieven ---------- */

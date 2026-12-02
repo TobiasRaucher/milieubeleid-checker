@@ -22,11 +22,11 @@
     }
     return uit;
   }
-  // in een rij hooguit twee thema's plus "+n"; met de muis op de cel (of focus op de uitklapknop) staan ze er allemaal
+  // in een rij één thema plus "+n" (Tobias, 2 dec 2026: rijen even hoog); met de muis op de cel (of focus op de uitklapknop) staan ze er allemaal
   const themaCel = (ids) => {
-    if (ids.length <= 2) return themaChips(ids);
-    const chip = (id) => `<span class="tchip">${esc(S.T.naam(id))}</span>`, rest = ids.slice(2);
-    return `<span class="tchips">${chip(ids[0])}<span class="tchip-rij">${chip(ids[1])}<span class="tplus" aria-hidden="true">+${rest.length}</span></span></span><span class="sr-only">, ${rest.map((id) => esc(S.T.naam(id))).join(", ")}</span><span class="talle" aria-hidden="true">${themaChips(ids)}</span>`;
+    if (ids.length <= 1) return themaChips(ids);
+    const rest = ids.slice(1);
+    return `<span class="tchips"><span class="tchip-rij"><span class="tchip">${esc(S.T.naam(ids[0]))}</span><span class="tplus" aria-hidden="true">+${rest.length}</span></span></span><span class="sr-only">, ${rest.map((id) => esc(S.T.naam(id))).join(", ")}</span><span class="talle" aria-hidden="true">${themaChips(ids)}</span>`;
   };
   const themaKolom = (themasVan) => ({ filter: "thema", tdCls: "thema hide-sm", cel: (z) => { const th = themasVan(z); return th.length ? themaCel(th) : leegCel("Geen thema"); } });
   const themaFilter = (themasVan) => ({ label: "Thema", waarden: (z) => (themasVan(z).length ? themasVan(z) : [""]), orde: (vs) => opVolgorde([...S.T.lijst.map((t) => t.slug), ""])(vs), tekst: (v) => esc(v ? S.T.naam(v) : "Geen thema") });
@@ -42,6 +42,8 @@
     for (const k of Object.keys(def.filters)) if (st[k].length && (!alleen || alleen.includes(k))) p.push(`${k}=${st[k].map(encodeURIComponent).join(",")}`);
     if (st.q.trim()) p.push(`q=${encodeURIComponent(st.q.trim())}`);
     if (st.richting === "asc") p.push("volgorde=oud");
+    // opengeklapte rijen staan in het adres, zodat een link naar een motie of brief opengeklapt opent (niet in de schakelaarlinks)
+    if (!alleen && st.open?.length) p.push(`open=${st.open.map(encodeURIComponent).join(",")}`);
     return p.length ? "?" + p.join("&") : "";
   }
   // past een rij bij de gekozen filters (binnen een filter "of", tussen filters "en"); behalve: dat filter telt niet mee
@@ -135,7 +137,7 @@
   }
   // de titelcel draagt de uitklapknop (rechts, altijd zichtbaar); het label noemt de rij, aria-expanded de stand
   function tabelCel(def, c, z) {
-    if (c.datum) return `<td class="datum rechts">${def.datum(z) ? fmtKort(def.datum(z)) : leegCel("Geen datum")}</td>`;
+    if (c.datum) return `<td class="datum rechts">${def.datum(z) ? fmtKort(def.datum(z)) + (def.datumStaart ? `<span class="cel-staart">${esc(def.datumStaart(z))}</span>` : "") : leegCel("Geen datum")}</td>`;
     const cel = c.cel(z);
     const knop = c.titel ? ` <button type="button" class="uitklap" aria-expanded="false" aria-label="${esc(def.knopLabel)}: ${cel.replace(/<[^>]+>/g, "").replace(/"/g, "&quot;")}">${ico("chevron")}</button>` : "";
     return `<td class="${c.tdCls || ""}">${cel}${knop}</td>`;
@@ -170,14 +172,20 @@
         + `<tr class="row" data-i="${i}">${def.kolommen.map((c) => tabelCel(def, c, z)).join("")}</tr>`).join("")
         || `<tr><td colspan="${n}" class="empty">Geen ${def.eenheid} ${tabelGefilterd(def, st) ? `met deze filters <button type="button" class="linkknop" data-wisalles>Filters wissen</button>` : "gevonden"}</td></tr>`;
     };
+    // op een themapagina: eigen adres plus vast deel (type=...)
+    const schrijfAdres = () => {
+      const q = tabelQuery(def, st);
+      history.replaceState(null, "", `#${def.adres || def.tab}${def.vast ? `?${def.vast}${q ? "&" + q.slice(1) : ""}` : q}`);
+    };
+    let klaar = false;
     const toepassen = () => {
       rows = alle.filter((z) => tabelPast(def, st, z)).sort(tabelVolgorde(def, st.richting));
+      // opnieuw tekenen klapt alles in; alleen de eerste keer komen de open rijen uit het adres
+      if (klaar) st.open = [];
       tekenRijen();
       tekenWerkbalk(w);
       meldAantal(rows.length);
-      // op een themapagina: eigen adres plus vast deel (type=...)
-      const q = tabelQuery(def, st);
-      history.replaceState(null, "", `#${def.adres || def.tab}${def.vast ? `?${def.vast}${q ? "&" + q.slice(1) : ""}` : q}`);
+      schrijfAdres();
       // de schakelaar op Wetgeving neemt de gedeelde filters mee naar de andere helft
       document.querySelectorAll("#view .schakelaar a[data-tab]").forEach((a) => { a.href = `#${a.dataset.tab}${tabelQuery(def, st, def.gedeeld)}`; });
     };
@@ -207,11 +215,16 @@
       }
       tr.classList.toggle("open", !open);
       tr.querySelector("button.uitklap").setAttribute("aria-expanded", String(!open));
+      const sl = String(def.sleutel(rows[+tr.dataset.i]));
+      st.open = open ? st.open.filter((x) => x !== sl) : uniek([...st.open, sl]);
+      schrijfAdres();
     });
     toepassen();
     // ?open=<sleutel>[,<sleutel>] (bv. vanaf Net binnen): die rijen opengeklapt, de bovenste in beeld; toepassen() heeft open al uit de URL gehaald
-    const knoppen = rows.flatMap((z, i) => (st.open.includes(def.sleutel(z)) ? [$(`#mbody tr[data-i="${i}"] button.uitklap`)] : []));
+    const knoppen = rows.flatMap((z, i) => (st.open.includes(String(def.sleutel(z))) ? [$(`#mbody tr[data-i="${i}"] button.uitklap`)] : []));
+    st.open = [];
     knoppen.forEach((k) => k.click());
+    klaar = true;
     if (knoppen.length) setTimeout(() => knoppen[0].closest("tr").scrollIntoView({ block: "center" }), 0);
   }
 

@@ -85,16 +85,19 @@ Filters, zoekterm en volgorde staan in de URL. Regels: DESIGN.md, "Tables".
 ## Moties en Amendementen (`#moties`, `#amendementen`)
 
 - Twee pagina's (sinds 17 nov 2026) met dezelfde tabel (`moties()`, `motieDef()`).
-- Kolommen: "Motie over..."/"Amendement over..." (titel met kleine beginletter, behalve afkortingen), Uitslag, Appreciatie
-  kabinet, Indiener, Thema, Kamerstuk, Datum.
+- Kolommen: "Motie over..."/"Amendement over..." (titel met kleine beginletter, behalve afkortingen; een link naar de eigen pagina), Uitslag (met de stemverhouding
+  als staart, `uitslagCel()`), Appreciatie kabinet, Indiener, Thema, Datum (met "gestemd" of "ingediend" eronder, `datumStaart` in de definitie). Geen kolom Kamerstuk (sinds 2 dec 2026).
+- Eigen pagina (`#moties/<zaak>`, `#amendementen/<zaak>`, `motiePagina()`, sinds 2 dec 2026): kop zoals bij een wetsvoorstel, dan `motieDetail(z, true)`.
+  `MRThemas.motieHref()` gaat daarheen (Net binnen, Agenda, zoeken). Een opengeklapte rij zet zijn sleutel in het adres (`?open=`, `tabel.js`).
 - Filters in de werkbalk: Thema, Uitslag, Appreciatie kabinet en Indiener (meerdere keuzes). Thema zonder thema heet
   "Geen thema". Indiener telt alle indieners; GroenLinks-PvdA telt als PRO (`FRACTIE_ALIAS`).
 - Alleen Datum sorteert (pijltje rechts van het woord). Het zoekveld zoekt ook op Kamerstuknummer.
 - "Bekijk op tweedekamer.nl" in de details (`tkUrl`, via het D-nummer; zonder D-nummer een zoeklink op het zaaknummer).
-- Uitgeklapte rij: zaak, document, indiendatum en indieners; Voor/Tegen in zetels; fracties voor en tegen (uit
-  `besluiten[].stemmen`, per fractie ontdubbeld); "Ingediend bij" met link naar `#agenda/a-<nummer>` (bij een
+- Uitgeklapte rij (`motieDetail()`): indiendatum en indieners; de tekst; de stemming (`stemmingBlok()`: balk en per fractie op alfabet met zetels, uit
+  `besluiten[].stemmen`, een verdeelde fractie als "Verdeeld: …"); "Hoort bij" (`hoortBij()`: wetsvoorstel op de site, "Ingediend bij" met link naar `#agenda/a-<nummer>` (bij een
   tweeminutendebat ook het commissiedebat); "Gestemd"/"Stemming gepland" met link naar de plenaire Stemmingen
-  (`vergaderRegels()`); links naar tweedekamer.nl en OpenTK.
+  (`vergaderRegels()`), alle moties bij het Kamerstuk); links naar tweedekamer.nl en OpenTK; zaak- en documentnummer als stempel onderaan.
+- Zonder uitslag heet het "Nog niet gestemd" (`uitslagPill()`, grijze stip; tot 2 dec 2026 "In behandeling").
 - Tekst (`tekstBlok()`/`tekstHtml()`): overwegingen in ink-2, het besluitende deel in inkt; bij een amendement eerst de
   Toelichting, de wijziging ingeklapt. `data/tk/teksten.json` wordt pas geladen als iemand een rij openklapt.
 - Uitslag "Vervangen" (sinds 19 nov 2026, grijze stip): een amendement dat door een gewijzigde versie is vervangen (pipeline).

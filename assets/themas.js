@@ -338,7 +338,8 @@
     const open = sleutel ? `open=${sleutel.split(",").map(encodeURIComponent).join(",")}` : "";
     return slug ? `#themas/${slug}?type=${param}${open ? "&" + open : ""}` : `#${LIJST_PAGINA[param]}${open ? "?" + open : ""}`;
   };
-  const motieHref = (z, slug) => lijstHref(z.soort === "Amendement" ? "amendementen" : "moties", z.nummer, slug);
+  // een motie of amendement heeft een eigen pagina (sinds 2 dec 2026), ook vanaf een themapagina
+  const motieHref = (z) => `#${z.soort === "Amendement" ? "amendementen" : "moties"}/${encodeURIComponent(z.nummer)}`;
   // de pagina van een wetsvoorstel (#wetgeving/<Kamerstuknummer>)
   const wetHref = (z) => `#wetgeving/${encodeURIComponent(String(z.dossiers?.[0]?.nummer || ""))}`;
   // achternaam met tussenvoegsel, zoals in de tabellen: "J.P. (Jimmy) Dijk" -> "Dijk", "A. de Jong" -> "de Jong"

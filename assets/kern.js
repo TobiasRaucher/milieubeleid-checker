@@ -72,9 +72,10 @@
 
 
   // status: stip plus woord (de stip draagt de kleur, het woord de betekenis)
+  // een motie zonder uitslag heet "Nog niet gestemd" (grijze stip); "in behandeling" klonk alsof er iemand mee bezig is (Tobias, 2 dec 2026)
   function uitslagPill(u) {
-    const cls = (u || "in behandeling").replace(/\s+/g, "-");
-    return `<span class="status ${cls}"><span class="dot" aria-hidden="true"></span>${esc(hoofd(u || "in behandeling"))}</span>`;
+    const w = !u || u === "in behandeling" ? "nog niet gestemd" : u;
+    return `<span class="status ${w.replace(/\s+/g, "-")}"><span class="dot" aria-hidden="true"></span>${esc(hoofd(w))}</span>`;
   }
 
   const extLink = (url, tekst) => `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(tekst)}</a>`;

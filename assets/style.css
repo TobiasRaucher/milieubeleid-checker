@@ -426,6 +426,8 @@ thead .facet-menu :focus-visible, thead .facet-menu label:has(:focus-visible) { 
 .motietabel thead .schakelaar a[aria-current="page"] { background: var(--card); color: var(--accent); }
 .motietabel td.rapport .ico { width: 20px; height: 20px; color: var(--ink-2); }
 .motietabel th.ond { width: 38%; }
+.motietabel:is([data-tab="moties"], [data-tab="amendementen"]) th.ond { width: 46%; } /* zonder kolom Kamerstuk (Tobias, 2 dec 2026) */
+.cel-staart { display: block; font-size: var(--t-13); line-height: 18px; color: var(--ink-2); font-weight: 400; }
 .motietabel th.ond { padding-right: 4px; }
 .motietabel td.ond { position: relative; min-width: 320px; padding-right: 48px; }
 .motietabel td.ond .ltitel { font-weight: 500; }
@@ -505,6 +507,16 @@ tr.detail.weg { animation: uitgang var(--d-kort) var(--ease) both; pointer-event
 .mstemmen { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 32px; }
 .mstemmen .k { color: var(--ink); font-weight: 500; }
 /* lijstje in een uitgeklapte rij: laatste stappen (Wetgeving), antwoorden (Kamervragen), Kamerstuk (Kamerbrieven) */
+/* stemming: de verhouding in zetels als balk (voor inkt, tegen lijn; geen rood, geen partijkleur), dan per fractie op alfabet */
+.stembalk-kop { display: flex; justify-content: space-between; gap: 12px; max-width: 480px; color: var(--ink); font-weight: 500; font-variant-numeric: tabular-nums; }
+.stembalk-kop .muted { font-weight: 400; }
+.stembalk { display: flex; gap: 2px; max-width: 480px; height: 4px; }
+.stembalk .voor { flex: var(--voor) 1 0; background: var(--ink); }
+.stembalk .tegen { flex: var(--tegen) 1 0; background: var(--line-sterk); }
+.fstemmen { list-style: none; margin: 8px 0 0; padding: 0; columns: 2; column-gap: 32px; max-width: 640px; }
+.fstemmen li { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; border-bottom: 1px solid var(--line); break-inside: avoid; }
+.fstemmen .fnaam { color: var(--ink); }
+.mp-body { margin-top: 24px; }
 .mstappen { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
 .mstappen .datum { color: var(--ink); font-variant-numeric: tabular-nums; margin-right: 4px; }
 /* fasen van een wetsvoorstel (Wetgeving, zoals tweedekamer.nl): lijn boven elk woord, inkt tot en met de huidige fase */
