@@ -76,6 +76,31 @@
   ]
  },
  {
+  "Id": "f27dabe0-53b1-45a7-bb7d-2419dfbca26b",
+  "Nummer": "2026A09052",
+  "Soort": "Commissiedebat",
+  "Onderwerp": "Energieraad (formeel)",
+  "Datum": "2027-06-02T10:00:00+02:00",
+  "Aanvangstijd": "2027-06-02T10:00:00+02:00",
+  "Eindtijd": "2027-06-02T13:15:00+02:00",
+  "Locatie": null,
+  "Status": "Gepland",
+  "Voortouwnaam": "vaste commissie voor Klimaat en Groene Groei",
+  "Voortouwafkorting": "K&GG",
+  "Besloten": false,
+  "Noot": null,
+  "SoortWeergave": "Commissiedebat",
+  "agendapunten": [],
+  "bewindspersonen": [],
+  "voorzitter": null,
+  "deelnemers": [],
+  "zaal": "Thorbeckezaal",
+  "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A09052",
+  "sectoren": [
+   "klimaat-energie"
+  ]
+ },
+ {
   "Id": "299bc15b-3e1a-47f1-8d8c-3fe839ff2c84",
   "Nummer": "2026A07688",
   "Soort": "Commissiedebat",
@@ -169,6 +194,36 @@
       "ondertekenaar": "V.P.G. Karremans",
       "functie": "minister van Infrastructuur en Waterstaat",
       "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z23792&did=2026D54902"
+     }
+    ]
+   },
+   {
+    "volgorde": 4,
+    "onderwerp": "Antwoorden op vragen commissie over vliegveiligheid (Kamerstuk 31936-1296)",
+    "stukken": [
+     {
+      "kamerstuk": null,
+      "soort": "Verslag van een schriftelijk overleg",
+      "datum": "2026-11-18",
+      "onderwerp": "Verslag van een schriftelijk overleg over vliegveiligheid (Kamerstuk 31936-1296)",
+      "ondertekenaar": "R.A. Huizenga",
+      "functie": "voorzitter van de vaste commissie voor Infrastructuur en Waterstaat",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z25574&did=2026D59138"
+     }
+    ]
+   },
+   {
+    "volgorde": 5,
+    "onderwerp": "Reactie op verzoek commissie over Lelystad Airport",
+    "stukken": [
+     {
+      "kamerstuk": null,
+      "soort": "Brief regering",
+      "datum": "2026-11-16",
+      "onderwerp": "Reactie op verzoek commissie over Lelystad Airport",
+      "ondertekenaar": "V.P.G. Karremans",
+      "functie": "minister van Infrastructuur en Waterstaat",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z25140&did=2026D58097"
      }
     ]
    }
@@ -1861,6 +1916,26 @@
     "naam": "H. Vermeer",
     "fractie": "BBB",
     "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "I. Kostić",
+    "fractie": "PvdD",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "J.M. Zwinkels",
+    "fractie": "CDA",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "M.C.A. Vellinga-Beemsterboer",
+    "fractie": "D66",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "A. Zalinyan",
+    "fractie": "PRO",
+    "functie": "Tweede Kamerlid"
    }
   ],
   "zaal": "Wttewaall van Stoetwegenzaal",
@@ -2322,16 +2397,16 @@
   "Id": "d5a45ccf-bb5f-4f4f-a69c-b62280fdc03a",
   "Nummer": "2026A04782",
   "Soort": "Commissiedebat",
-  "Onderwerp": "Landbouw- en Visserijraad (december)",
+  "Onderwerp": "Landbouw- en Visserijraad (december) - OMGEZET in een schriftelijk overleg met inbrengtermijn maandag 7 december 2026 om 12.00 uur",
   "Datum": "2026-12-08T17:00:00+01:00",
   "Aanvangstijd": "2026-12-08T17:00:00+01:00",
   "Eindtijd": "2026-12-08T21:00:00+01:00",
   "Locatie": null,
-  "Status": "Gepland",
+  "Status": "Geannuleerd",
   "Voortouwnaam": "vaste commissie voor Landbouw, Visserij, Voedselzekerheid en Natuur",
   "Voortouwafkorting": "LVVN",
   "Besloten": false,
-  "Noot": "<div>SPREEKTIJD EERSTE TERMIJN 4  MINUTEN</div>Indien u naar aanleiding van dit commissiedebat een tweeminutendebat inclusief stemmingen wenst te voeren voorafgaand aan de Landbouw- en Visserijraad dan kan dit debat inclusief stemmingen uiterlijk plaatsvinden op 10 december 2026.<br /><br /> ",
+  "Noot": "Het commissiedebat is OMGEZET in een schriftelijk overleg op 7 december 2026.",
   "SoortWeergave": "Commissiedebat",
   "agendapunten": [
    {
@@ -2355,7 +2430,7 @@
    "fractie": "CDA"
   },
   "deelnemers": [],
-  "zaal": "Groen van Prinstererzaal",
+  "zaal": null,
   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A04782",
   "sectoren": [
    "natuur-stikstof-landbouw"
@@ -2531,6 +2606,67 @@
    "klimaat-energie"
   ],
   "besluitenlijst": null
+ },
+ {
+  "Id": "66506cf6-d9b9-4487-bc31-51a9033bc7d5",
+  "Nummer": "2026A09055",
+  "Soort": "Inbreng schriftelijk overleg",
+  "Onderwerp": "Landbouw- en Visserijraad (december)",
+  "Datum": "2026-12-07T12:00:00+01:00",
+  "Aanvangstijd": "2026-12-07T12:00:00+01:00",
+  "Eindtijd": "2026-12-07T12:00:00+01:00",
+  "Locatie": null,
+  "Status": "Gepland",
+  "Voortouwnaam": "vaste commissie voor Landbouw, Visserij, Voedselzekerheid en Natuur",
+  "Voortouwafkorting": "LVVN",
+  "Besloten": true,
+  "Noot": "<span style=\"font-size:12px\">Indien u naar aanleiding van dit schriftelijk overleg een tweeminutendebat inclusief stemmingen wenst te voeren voorafgaand aan de Landbouw- en Visserijraad dan kan dit debat inclusief stemmingen uiterlijk plaatsvinden op donderdag 10 december 2026.</span>",
+  "SoortWeergave": "Inbreng schriftelijk overleg",
+  "agendapunten": [
+   {
+    "volgorde": 1,
+    "onderwerp": "Geannoteerde agenda Landbouw- en Visserijraad (december)",
+    "stukken": []
+   },
+   {
+    "volgorde": 2,
+    "onderwerp": "Kwartaalrapportage lopende EU-wetgevingsvoorstellen derde kwartaal 2026",
+    "stukken": [
+     {
+      "kamerstuk": null,
+      "soort": "Brief regering",
+      "datum": "2026-11-24",
+      "onderwerp": "Kwartaalrapportage lopende EU-wetgevingsvoorstellen derde kwartaal 2026",
+      "ondertekenaar": "J. van Essen",
+      "functie": "minister van Landbouw, Visserij, Voedselzekerheid en Natuur",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z26115&did=2026D60569"
+     }
+    ]
+   },
+   {
+    "volgorde": 3,
+    "onderwerp": "Voortgang Gemeenschappelijk Landbouwbeleid 2026",
+    "stukken": [
+     {
+      "kamerstuk": null,
+      "soort": "Brief regering",
+      "datum": "2026-11-25",
+      "onderwerp": "Voortgang Gemeenschappelijk Landbouwbeleid 2026",
+      "ondertekenaar": "J. van Essen",
+      "functie": "minister van Landbouw, Visserij, Voedselzekerheid en Natuur",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z26161&did=2026D60656"
+     }
+    ]
+   }
+  ],
+  "bewindspersonen": [],
+  "voorzitter": null,
+  "deelnemers": [],
+  "zaal": null,
+  "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A09055",
+  "sectoren": [
+   "natuur-stikstof-landbouw"
+  ]
  },
  {
   "Id": "7723d161-13d3-4bc6-8e51-de40d0a4e311",
@@ -3049,7 +3185,7 @@
   "Aanvangstijd": "2026-12-02T11:15:00+01:00",
   "Eindtijd": "2026-12-02T12:15:00+01:00",
   "Locatie": null,
-  "Status": "Gepland",
+  "Status": "Uitgevoerd",
   "Voortouwnaam": "vaste commissie voor Landbouw, Visserij, Voedselzekerheid en Natuur",
   "Voortouwafkorting": "LVVN",
   "Besloten": false,
@@ -3062,8 +3198,10 @@
     "zaken": [
      "2026Z26161"
     ],
-    "besluiten": [],
-    "voorstel": true,
+    "besluiten": [
+     "Agenderen voor het schriftelijk overleg Landbouw- en Visserijraad (december) op 7 december 2026."
+    ],
+    "voorstel": false,
     "stukken": []
    },
    {
@@ -3073,7 +3211,7 @@
      "2026Z25611"
     ],
     "besluiten": [],
-    "voorstel": true,
+    "voorstel": false,
     "stukken": []
    },
    {
@@ -3083,7 +3221,7 @@
      "2026Z26085"
     ],
     "besluiten": [],
-    "voorstel": true,
+    "voorstel": false,
     "stukken": []
    },
    {
@@ -3122,8 +3260,10 @@
     "zaken": [
      "2026Z26153"
     ],
-    "besluiten": [],
-    "voorstel": true,
+    "besluiten": [
+     "Voor kennisgeving aangenomen."
+    ],
+    "voorstel": false,
     "stukken": []
    },
    {
@@ -73900,7 +74040,7 @@
     "onderwerp": "Dialoog in de klimaat en energietransitie",
     "stukken": [
      {
-      "kamerstuk": null,
+      "kamerstuk": "32813-1599",
       "soort": "Brief regering",
       "datum": "2026-11-11",
       "onderwerp": "Dialoog in de klimaat en energietransitie",
