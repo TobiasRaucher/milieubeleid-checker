@@ -1,5 +1,93 @@
 [
  {
+  "id": "7f3b0aef-d378-4013-b772-48e2d6556dec",
+  "nummer": "2026Z27133",
+  "soort": "Amendement",
+  "titel": "Vaststelling van de begrotingsstaten van Klimaat en Groene Groei (XXIII) voor het jaar 2027",
+  "onderwerp": "Gewijzigd amendement van het lid El Abassi ter vervanging van nr. 52 over middelen voor een een jaarlijkse Monitor Betaalbare Energie",
+  "citeertitel": null,
+  "gestartOp": "2026-12-02",
+  "vergaderjaar": "2026-2027",
+  "afgedaan": false,
+  "kabinetsappreciatie": "Niet beschikbaar bij gewijzigde moties en/of amendementen",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 37020,
+    "toevoeging": "XXIII",
+    "titel": "Vaststelling van de begrotingsstaten van Klimaat en Groene Groei (XXIII) voor het jaar 2027"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "I. el Abassi",
+    "fractie": "DENK",
+    "relatie": "Indiener"
+   }
+  ],
+  "besluiten": [],
+  "uitslag": "in behandeling",
+  "stemtelling": null,
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "document": "2026D62946",
+  "docId": "af77ffa2-3429-4b1a-b04d-488c8500a163",
+  "bestand": "DOCX",
+  "volgnummer": 60,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z27133&did=2026D62946",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z27133"
+ },
+ {
+  "id": "36351fe8-74f4-45e7-8517-a2284969b127",
+  "nummer": "2026Z27132",
+  "soort": "Amendement",
+  "titel": "Vaststelling van de begrotingsstaten van Klimaat en Groene Groei (XXIII) voor het jaar 2027",
+  "onderwerp": "Gewijzigd amendement van het lid Grinwis c.s. ter vervanging van nr. 10 over middelen voor het verlagen van de energielasten voor huishoudens in Caribisch Nederland",
+  "citeertitel": null,
+  "gestartOp": "2026-12-02",
+  "vergaderjaar": "2026-2027",
+  "afgedaan": false,
+  "kabinetsappreciatie": "Niet beschikbaar bij gewijzigde moties en/of amendementen",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 37020,
+    "toevoeging": "XXIII",
+    "titel": "Vaststelling van de begrotingsstaten van Klimaat en Groene Groei (XXIII) voor het jaar 2027"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "P.A. Grinwis",
+    "fractie": "ChristenUnie",
+    "relatie": "Indiener"
+   },
+   {
+    "naam": "H.L.O. (Heera) Dijk",
+    "fractie": "D66",
+    "relatie": "Medeindiener"
+   },
+   {
+    "naam": "D.G.M. Ceder",
+    "fractie": "ChristenUnie",
+    "relatie": "Medeindiener"
+   }
+  ],
+  "besluiten": [],
+  "uitslag": "in behandeling",
+  "stemtelling": null,
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "document": "2026D62945",
+  "docId": "859de7d3-dcbe-4868-89ca-862187c03e8d",
+  "bestand": "DOCX",
+  "volgnummer": 59,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z27132&did=2026D62945",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z27132"
+ },
+ {
   "id": "86d48cf8-de96-4cf7-afd2-8560f329d8e0",
   "nummer": "2026Z27052",
   "soort": "Amendement",
@@ -14341,7 +14429,7 @@
   "citeertitel": null,
   "gestartOp": "2026-11-11",
   "vergaderjaar": "2026-2027",
-  "afgedaan": false,
+  "afgedaan": true,
   "kabinetsappreciatie": "Nog niet bekend",
   "behandelstatus": null,
   "dossiers": [
@@ -14359,7 +14447,7 @@
    }
   ],
   "besluiten": [],
-  "uitslag": "in behandeling",
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "klimaat-energie"
@@ -28930,7 +29018,7 @@
   "citeertitel": null,
   "gestartOp": "2026-11-04",
   "vergaderjaar": "2026-2027",
-  "afgedaan": false,
+  "afgedaan": true,
   "kabinetsappreciatie": "Ontraden",
   "behandelstatus": null,
   "dossiers": [
@@ -28953,7 +29041,7 @@
    }
   ],
   "besluiten": [],
-  "uitslag": "in behandeling",
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "klimaat-energie"

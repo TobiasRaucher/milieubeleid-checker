@@ -127,6 +127,59 @@
   ]
  },
  {
+  "id": "2026D62943",
+  "docId": "28600dc4-8321-4130-941c-bad15acd4fc2",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-02",
+  "titel": null,
+  "onderwerp": "Reactie op verzoek commissie over reactie Atelier Wolfstone m.b.t. gevolgen van PPWR voor pico -en nano ondernemers",
+  "zaak": "2026Z27131",
+  "ministerie": "Klimaat en Groene Groei",
+  "ondertekenaar": "S. van Veldhoven-van der Meer",
+  "functie": "minister van Klimaat en Groene Groei",
+  "kamerstuk": null,
+  "dossiers": [],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z27131&did=2026D62943",
+  "bijlagen": [
+   {
+    "id": "2026D62944",
+    "titel": "Beslisnota bij Kamerbrief over reactie op verzoek commissie over reactie Atelier Wolfstone m.b.t. gevolgen van PPWR voor pico -en nano ondernemers",
+    "bestand": "PDF",
+    "docId": "12605d66-0d28-43bc-b21c-a62878fe221a",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D62944"
+   }
+  ]
+ },
+ {
+  "id": "kst-1283226",
+  "kamer": "Eerste Kamer",
+  "soort": "Brief regering",
+  "ekSoort": "Verslag",
+  "datum": "2026-12-02",
+  "titel": null,
+  "onderwerp": "Verslag van een schriftelijk overleg met de staatssecretaris van Financiën over het maatregelenpakket energieschok",
+  "zaak": null,
+  "ministerie": "Financiën",
+  "ondertekenaar": null,
+  "functie": null,
+  "kamerstuk": "36933-D",
+  "dossiers": [
+   {
+    "nummer": "36933",
+    "toevoeging": null,
+    "titel": "Noodpakket energie, mobiliteit en economie"
+   }
+  ],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": "https://zoek.officielebekendmakingen.nl/kst-1283226.html"
+ },
+ {
   "id": "2026D62445",
   "docId": "cd21ed89-61d0-4203-ab74-0bc9f56e273c",
   "bestand": "DOCX",
@@ -19358,7 +19411,7 @@
   "titel": null,
   "onderwerp": "Het door staatssecretaris Erkens ‘totaal wereldvreemd’ verklaren van bezorgde burgers die een rechtszaak aanspannen of een begrafenis voor een wolf organiseren",
   "zaak": "2026Z17704",
-  "ministerie": null,
+  "ministerie": "Algemene Zaken",
   "ondertekenaar": "R.A.A. Jetten",
   "functie": "minister-president",
   "kamerstuk": null,
@@ -19367,7 +19420,9 @@
    "natuur-stikstof-landbouw"
   ],
   "link": "https://www.tweedekamer.nl/kamerstukken/kamervragen/detail?id=2026Z17704&did=2026D40476",
-  "ministeries": [],
+  "ministeries": [
+   "Algemene Zaken"
+  ],
   "indieners": [
    {
     "naam": "I. Kostić",
@@ -24795,7 +24850,7 @@
   "titel": null,
   "onderwerp": "De urgentie van klimaatactie, aanhoudende hitte en de noodzaak van een klimaatpersconferentie",
   "zaak": "2026Z15998",
-  "ministerie": "Klimaat en Groene Groei",
+  "ministerie": "Algemene Zaken",
   "ondertekenaar": "R.A.A. Jetten",
   "functie": "minister-president",
   "kamerstuk": null,
@@ -24805,6 +24860,7 @@
   ],
   "link": "https://www.tweedekamer.nl/kamerstukken/kamervragen/detail?id=2026Z15998&did=2026D36163",
   "ministeries": [
+   "Algemene Zaken",
    "Klimaat en Groene Groei"
   ],
   "indieners": [
@@ -35562,7 +35618,7 @@
   "titel": null,
   "onderwerp": "De kosten van adviesraden, Commissies en non-gouvernementele organisaties van Ministeries",
   "zaak": "2026Z11806",
-  "ministerie": "Sociale Zaken en Werkgelegenheid",
+  "ministerie": "Algemene Zaken",
   "ondertekenaar": "R.A.A. Jetten",
   "functie": "minister-president",
   "kamerstuk": null,
@@ -35572,6 +35628,7 @@
   ],
   "link": "https://www.tweedekamer.nl/kamerstukken/kamervragen/detail?id=2026Z11806&did=2026D26999",
   "ministeries": [
+   "Algemene Zaken",
    "Sociale Zaken en Werkgelegenheid",
    "Binnenlandse Zaken en Koninkrijksrelaties",
    "Buitenlandse Handel en Ontwikkelingssamenwerking",
@@ -40164,7 +40221,7 @@
   "titel": null,
   "onderwerp": "Bescherming van Bonaire tegen de klimaatcrisis",
   "zaak": "2026Z09585",
-  "ministerie": "Klimaat en Groene Groei",
+  "ministerie": "Algemene Zaken",
   "ondertekenaar": "R.A.A. Jetten",
   "functie": "minister-president",
   "kamerstuk": null,
@@ -40174,6 +40231,7 @@
   ],
   "link": "https://www.tweedekamer.nl/kamerstukken/kamervragen/detail?id=2026Z09585&did=2026D21659",
   "ministeries": [
+   "Algemene Zaken",
    "Klimaat en Groene Groei"
   ],
   "indieners": [
