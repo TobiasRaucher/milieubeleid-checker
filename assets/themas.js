@@ -333,12 +333,14 @@
 
   // Eigen lijstpagina met die rij(en, gescheiden door een komma) opengeklapt; op een themapagina de tabel van dat thema
   // (#themas/<slug>?type=<param>&open=<sleutel>). Eén regel voor Net binnen, Komt eraan, Agenda en de zoekresultaten.
-  const LIJST_PAGINA = { moties: "moties", amendementen: "amendementen", kamerbrieven: "brieven", kamervragen: "vragen" };
+  const LIJST_PAGINA = { moties: "moties", amendementen: "amendementen", kamerbrieven: "brieven", kamervragen: "vragen", wetten: "wetgeving" };
   const lijstHref = (param, sleutel, slug) => {
     const open = sleutel ? `open=${sleutel.split(",").map(encodeURIComponent).join(",")}` : "";
     return slug ? `#themas/${slug}?type=${param}${open ? "&" + open : ""}` : `#${LIJST_PAGINA[param]}${open ? "?" + open : ""}`;
   };
   const motieHref = (z, slug) => lijstHref(z.soort === "Amendement" ? "amendementen" : "moties", z.nummer, slug);
+  // de pagina van een wetsvoorstel (#wetgeving/<Kamerstuknummer>)
+  const wetHref = (z) => `#wetgeving/${encodeURIComponent(String(z.dossiers?.[0]?.nummer || ""))}`;
   // achternaam met tussenvoegsel, zoals in de tabellen: "J.P. (Jimmy) Dijk" -> "Dijk", "A. de Jong" -> "de Jong"
   const achternaam = (n) => String(n || "").replace(/^(?:[A-ZÀ-Ýa-z]{1,3}\.)+\s*(?:\([^)]*\)\s*)?/, "");
 
@@ -351,5 +353,5 @@
     return `https://www.tweedekamer.nl/zoeken?q=${encodeURIComponent(z.nummer)}`;
   }
 
-  return { THEMAS, SOORTEN, maak, tkUrl, kerndocumenten, kerndocReeksen, metRapport, norm, agendaSleutel, bronItems, themasVoor, sortKey, onthoud, samenvattingPerActiviteit, eigenAgenda, lijstHref, motieHref, achternaam, korteTitel, stukTitel, stukSoort, kamerstukLabel, verzoekTitel, typeNaam, kamerstuk, fractie, isDebat, dagNL };
+  return { THEMAS, SOORTEN, maak, tkUrl, kerndocumenten, kerndocReeksen, metRapport, norm, agendaSleutel, bronItems, themasVoor, sortKey, onthoud, samenvattingPerActiviteit, eigenAgenda, lijstHref, motieHref, wetHref, achternaam, korteTitel, stukTitel, stukSoort, kamerstukLabel, verzoekTitel, typeNaam, kamerstuk, fractie, isDebat, dagNL };
 });

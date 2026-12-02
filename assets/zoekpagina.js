@@ -37,7 +37,8 @@
   // geplande stemming over een motie of amendement zonder uitslag
   // een wetsvoorstel toont in de zoekresultaten zijn fase, zoals op Wetgeving
   const zoekStatus = (d) => { const z = d.cat === "wetgeving" && zaakVanNr(d.nummer); return z ? S.regels.wetStatus(z) : d.uitslag; };
-  const stemOp = (d) => (d.cat === "moties" && !d.uitslag ? (S.data.stemmingen || {})[d.nummer] : "") || "";
+  // ("in behandeling" is geen uitslag: S.regels.stemStand)
+  const stemOp = (d) => { const z = d.cat === "moties" && zaakVanNr(d.nummer), st = z && S.regels.stemStand(z, VANDAAG); return st && st.gepland ? st.dag : ""; };
   // wanneer iets gebeurt: geplande stemming, anders de datum; agenda zonder datum telt als toekomst
   const zoekWanneer = (d) => { const st = stemOp(d); return st >= VANDAAG ? st : d.datum ? sortKey(d.datum) : d.cat === "agenda" ? "9999" : ""; };
   const zoekDatum = (d) => (d.datum === VANDAAG ? `<span class="badge alarm">Vandaag</span>` : d.datum ? `<span class="datum">${fmtKort(d.datum)}</span>` : d.cat === "agenda" ? `<span class="datum">datum volgt</span>` : "");

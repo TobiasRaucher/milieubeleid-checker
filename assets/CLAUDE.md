@@ -2,14 +2,14 @@
 
 Geldt naast de root `CLAUDE.md` en `DESIGN.md` (lees die eerst bij elke wijziging aan het uiterlijk).
 Alleen desktop. Functies staan in `app.js` tenzij anders vermeld. Regels zonder DOM (fase van een wetsvoorstel,
-de stappen `wetStappen()`, `motieKoppeling()`, `samenvattingVan()`, de items van Agenda `tijdlijn()` en `stemItems()`, Komt eraan
+de stappen `wetStappen()`, waar een motie is ingediend `ingediendBij()` en de moties bij een vergadering `motiesBij()`, waar een motie staat in de stemming `stemStand()`, Net binnen `netBinnen()`, `samenvattingVan()`, de items van Agenda `tijdlijn()` en `stemItems()`, Komt eraan
 `komend()`, wetten en EU-recht in een titel `wetDelen()`, de rijen van Kamervragen `vraagRijen()` met hun termijn `vraagStand()` en
 de rij van een stuk `stukRij()`) staan in `regels.js` en worden getest met `node tests/regelstest.js`; gedeelde
 helpers (`korteTitel`, `kamerstuk`, `fractie`, `typeNaam`, `stukSoort`, `agendaSleutel`, `eigenAgenda`, `samenvattingPerActiviteit`,
-`sortKey`, `achternaam`, en de links naar een rij op de site: `lijstHref`, `motieHref`) in `themas.js`. Een samenvatting hoort alleen
+`sortKey`, `achternaam`, en de links naar een rij op de site: `lijstHref`, `motieHref`, `wetHref`) in `themas.js`. Een samenvatting hoort alleen
 op activiteitnummer bij een vergadering; zonder nummer staat ze los op de Agenda. Bouwstenen die meer pagina's gebruiken (de toestand
-`S` met `S.T`, `S.TH` en `S.regels`, `esc`, datums, `uitslagPill`, `stemStatus`, `themaChips`, `zaakVanNr`, `stukVanId`, `stukHref`,
-`laadTeksten`, indieners en appreciatie van moties, `naar()`) staan in `kern.js` (`window.MRKern`). Het tabelpatroon en de werkbalk
+`S` met `S.T`, `S.TH` en `S.regels`, `esc`, datums, `uitslagPill`, `stemStatus`, `themaChips`, `zaakVanNr`, `stukHref`,
+`laadTeksten`, indieners (`indienerKort`, `naamFractie`) en appreciatie van moties, `naar()`) staan in `kern.js` (`window.MRKern`). Het tabelpatroon en de werkbalk
 staan in `tabel.js`, de Agenda en Komt eraan in `agenda.js`, de documentweergave en de tekst van moties in `document.js`,
 de zoekpagina in `zoekpagina.js`. Ministeries van een Kameractiviteit komen uit de pipeline (`ministeries`).
 Een pagina geeft html terug, of `{ html, bind }` als er na het tekenen nog iets moet gebeuren (`route()` roept `bind` aan).
@@ -98,13 +98,16 @@ Filters, zoekterm en volgorde staan in de URL. Regels: DESIGN.md, "Tables".
 - Tekst (`tekstBlok()`/`tekstHtml()`): overwegingen in ink-2, het besluitende deel in inkt; bij een amendement eerst de
   Toelichting, de wijziging ingeklapt. `data/tk/teksten.json` wordt pas geladen als iemand een rij openklapt.
 - Uitslag "Vervangen" (sinds 19 nov 2026, grijze stip): een amendement dat door een gewijzigde versie is vervangen (pipeline).
-- Moties zonder uitslag tonen de stemmingsdatum ("Stemming di 17 nov") uit `S.data.stemmingen` (`{zaak: datum}`) en
-  `S.data.stemActiviteit`.
-- Koppeling aan vergaderingen (`motieKoppeling()`; sinds 2 dec 2026 gaat `ingediendBij.nummer` uit de pipeline voor de datumregels; staat die vergadering niet op de site, dan toont `vergaderRegels()` haar naam met een link naar tweedekamer.nl, en bij een gewijzigde motie de tekst van de Kamer):
-  - Moties: op datum (dag zelf of dag ervoor) plus Kamerstukdossier op de agenda; tweeminutendebat "X (CD d/m)" aan commissiedebat X.
+- Moties zonder uitslag tonen de stemmingsdatum ("Stemming di 17 nov"): `S.regels.stemStand(z, vandaag)` (`uitslag`, "in behandeling" telt niet;
+  `dag`, `gestemd`, `gepland`, `activiteit`) is de enige plek die dat bepaalt; `stemStatus()`, `vergaderRegels()`, zoeken en Agenda lezen het.
+- Koppeling aan vergaderingen (`ingediendBij(z)` in `regels.js`: `{ act, opSite, cd }`, `{ tekst }` of `null`; de vijf tabellen erachter blijven in `regels.js`):
+  - Zegt de Kamer zelf waar een motie is ingediend (`z.ingediendBij` uit de pipeline, sinds 2 dec 2026), dan geldt dat; staat die vergadering
+    niet op de site, dan toont `vergaderRegels()` haar naam met een link naar tweedekamer.nl (`tkLink`), en bij een gewijzigde motie de tekst van de Kamer.
+  - Anders moties: op datum (dag zelf, anders de dag ervoor) plus Kamerstukdossier op de agenda; tweeminutendebat "X (CD d/m)" aan commissiedebat X (`cd`).
   - Amendementen (alleen voor "Ingediend bij", niet in de motielijst van een vergadering): de eerste plenaire vergadering,
     wetgevings- of notaoverleg vanaf de dag voor indienen tot en met de stemming met het Kamerstukdossier op de agenda,
-    alleen als er op die dag precies één is (`actVanZaak`).
+    alleen als er op die dag precies één is.
+  - `motiesBij(nummers)`: de moties bij vergaderingen, bij een commissiedebat ook die van zijn tweeminutendebatten (Agenda).
 
 ## Kamervragen en Kamerbrieven (`#vragen`, `#brieven`; twee pagina's sinds 17 nov 2026)
 
@@ -224,15 +227,15 @@ ontbreekt; voetnoten in een kaartje bij het cijfer; vanaf 3 tussenkoppen een inh
 - Komt eraan: de eerstvolgende plenaire stemming (`komendeStemming()`): aantal moties en amendementen zonder uitslag
   met een stemmingsdatum vanaf vandaag, als link naar die dag op de Agenda; dan agendaregels tot 15, op datum en tijd (`agendaKey()`; de stemming op haar begintijd, zonder tijd achteraan haar dag), na het tekenen ingekort tot de kaart niet langer is dan Net binnen (`passKomtEraan()`). Op een themapagina alleen die van het
   thema; geen stemming gepland, dan geen regel.
-- Net binnen (`netBinnen()`): de 10 nieuwste items in één chronologische lijst: stukken (`datum`), stemmingen over moties en
+- Net binnen (`S.regels.netBinnen(vandaag, slug)` in `regels.js` kiest, groepeert en ordent; `netBinnenHtml()` in `app.js` tekent met `NET_HTML` per soort): de 10 nieuwste items in één chronologische lijst: stukken (`datum`), stemmingen over moties en
   amendementen (`stemtelling.datum`) en wetgeving (`gestartOp`). Alleen ISO-datums op de dag nauwkeurig en niet in de
   toekomst; binnen één dag gaat Wetgeving voor Stemming voor Ingediend voor Stuk.
 - Ingediende moties en amendementen zonder stemming (sinds 20 nov 2026): één regel per vergadering (of dag) en soort,
   "19 moties ingediend". Sinds 2 dec 2026 klapt de regel uit (`klapLi()`, `.klapknop`; één luisteraar op `document`) tot de moties zelf
   (`MRAgenda.motieItems()`, links naar hun opengeklapte rij) en een link naar precies die rijen, opengeklapt in de tabel
   (`?open=<nr>,<nr>`, sinds 24 nov 2026; op een themapagina de tabel van dat thema).
-- Meer nieuw dan de tien regels (sinds 2 dec 2026): `netBinnen()` geeft `{ items, rest }`; `rest` zijn de items na de eerste tien die nog
-  nieuw zijn (vanaf `NIEUW_VANAF`). `netBinnenHtml()` zet er een laatste regel `li.nognieuw` voor: "Nog 23 nieuw sinds dinsdag 1 dec: 12 moties, 6 Kamervragen",
+- Meer nieuw dan de tien regels (sinds 2 dec 2026): `netBinnenHtml()` telt de items na de eerste tien die nog
+  nieuw zijn (vanaf `NIEUW_VANAF`) per lijstpagina (`param`, `n`). `netBinnenHtml()` zet er een laatste regel `li.nognieuw` voor: "Nog 23 nieuw sinds dinsdag 1 dec: 12 moties, 6 Kamervragen",
   elk aantal een link naar die pagina (op een themapagina naar de tabel van dat thema).
 - Titels in Net binnen en Komt eraan linken naar de eigen site (`lijstHref()`, `agendaLi()`): een motie, brief of vraag naar
   haar lijstpagina met `?open=`, op een themapagina naar de tabel van dat thema; een Kameractiviteit naar `#agenda/a-<nummer>`

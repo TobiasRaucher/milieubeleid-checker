@@ -2,7 +2,7 @@
    en opzoeken van zaken. Gebruikt door app.js en de paginabestanden (tabel.js, agenda.js, zoekpagina.js, document.js); laadt na themas.js. */
 (function () {
   "use strict";
-  const { dagNL, sortKey, achternaam, lijstHref, motieHref, onthoud } = window.MRThemas;
+  const { dagNL, sortKey, achternaam, lijstHref, onthoud } = window.MRThemas;
   // data, T (thema's), TH (thema's per item) en regels (MRRegels.maak) worden in init() van app.js gezet
   const S = { data: null, T: null, TH: null, regels: null, zoekMax: 30, zoekKomendAlles: false };
   const $ = (sel, el = document) => el.querySelector(sel);
@@ -89,17 +89,13 @@
   const zaakVanNr = (n) => (_zaakNr ||= new Map((S.data.zaken || []).map((z) => [z.nummer, z]))).get(n);
   let _actNr = null;
   const actVanNr = (n) => (_actNr ||= new Map((S.data.activiteiten || []).map((a) => [a.Nummer, a]))).get(n);
-  let _stukId = null;
-  const stukVanId = (id) => (_stukId ||= new Map((S.data.stukken || []).map((x) => [x.id, x]))).get(id);
   // "di 17 nov"
   const dagKort = (dag) => `${WEEKDAGEN[new Date(dag + "T12:00:00").getDay()].slice(0, 2).toLowerCase()} ${+dag.slice(8)} ${MAANDEN_KORT[+dag.slice(5, 7) - 1]}`;
-  // uitslag als die er is, anders de stemmingsdatum uit de agenda van de plenaire Stemmingen
+  // uitslag als die er is, anders de stemmingsdatum (S.regels.stemStand)
   function stemStatus(nr, uitslag) {
-    // "in behandeling" is geen uitslag: dan liever de stemmingsdatum
-    const u = [uitslag, nr && zaakVanNr(nr)?.uitslag].find((x) => x && x !== "in behandeling");
-    if (u) return uitslagPill(u);
-    const dag = nr && (S.data.stemmingen || {})[nr];
-    if (dag) return `<span class="status"><span class="dot" aria-hidden="true"></span>${dag >= VANDAAG ? "Stemming" : "Gestemd"} ${esc(dagKort(dag))}</span>`;
+    const z = nr && zaakVanNr(nr), st = S.regels.stemStand({ ...z, nummer: nr, uitslag: uitslag && uitslag !== "in behandeling" ? uitslag : z?.uitslag }, VANDAAG);
+    if (st.uitslag) return uitslagPill(st.uitslag);
+    if (st.dag) return `<span class="status"><span class="dot" aria-hidden="true"></span>${st.gepland ? "Stemming" : "Gestemd"} ${esc(dagKort(st.dag))}</span>`;
     return "";
   }
 
@@ -112,7 +108,6 @@
       : `<span class="tchip">${esc(S.T.naam(id))}</span>`).join("")}</span>`;
   }
   const opAgenda = () => location.hash.slice(1).split(/[/?]/)[0] === "agenda";
-  const arr = (x) => (Array.isArray(x) ? x : x ? [x] : []);
 
   // status van een toezegging uit het register van de Kamer; zonder status komt de toezegging uit onze samenvatting
   function statusPill(s) {
@@ -129,13 +124,9 @@
 
   /* ---------- moties en amendementen in een regel (tabellen, Net binnen, Agenda) ---------- */
   const motiesEnAmendementen = () => S.data.zaken.filter((z) => (z.soort === "Motie" || z.soort === "Amendement"));
+  // "J. de Vries (PVV)"
+  const naamFractie = (i) => `${esc(i.naam)}${i.fractie ? ` (${esc(i.fractie)})` : ""}`;
   const eersteIndiener = (z) => z.indieners.find((i) => /^indiener|eerste/i.test(i.relatie || "")) || z.indieners[0];
-  function indienersTekst(z) {
-    const eerste = eersteIndiener(z);
-    if (!eerste) return "";
-    const mede = z.indieners.length - 1;
-    return `${esc(eerste.naam)}${eerste.fractie ? ` (${esc(eerste.fractie)})` : ""}${mede > 0 ? ` c.s. (+${mede})` : ""}`;
-  }
   // "I. el Abassi" -> "el Abassi"; "J.P. (Jimmy) Dijk" -> "Dijk"
   function indienerKort(z) {
     const i = eersteIndiener(z);
@@ -152,12 +143,8 @@
     if (/^verzocht/i.test(a)) return "Verzocht aan te houden";
     return APPRECIATIES.includes(a) ? a : "";
   }
-  const motieA = (z, extern) => (z && (z.soort === "Motie" || z.soort === "Amendement")
-    ? `<a href="${esc(motieHref(z))}">`
-    : `<a href="${esc(extern)}" target="_blank" rel="noopener">`);
-  // de rij van een Kamerbrief, vraag of antwoord op de site (MRRegels.stukRij; regels.js laadt na dit bestand, dus pas bij gebruik)
-  let _stukRij = null;
-  const stukHref = (x, slug) => lijstHref(...(_stukRij ||= window.MRRegels.stukRij(S.data.stukken))(x), slug);
+  // de rij van een Kamerbrief, vraag of antwoord op de site (S.regels.rijVan)
+  const stukHref = (x, slug) => lijstHref(...S.regels.rijVan(x), slug);
 
-  window.MRKern = Object.assign(K, { S, $, esc, MAANDEN_KORT, MAANDEN, VANDAAG, NIEUW_VANAF, grensIndex, termijn, WEEKDAGEN, GRENS_LABEL, fmtDatum, fmtKort, fmtTijdstip, nl, hoofd, klein, ico, sortKey, load, uitslagPill, uniek, soortTag, extLink, zaakVanNr, actVanNr, stukVanId, dagKort, stemStatus, themaChips, opAgenda, arr, statusPill, onthoud, laadTeksten, motiesEnAmendementen, eersteIndiener, indienersTekst, indienerKort, APPRECIATIES, appreciatie, motieA, stukHref });
+  window.MRKern = Object.assign(K, { S, $, esc, MAANDEN_KORT, MAANDEN, VANDAAG, NIEUW_VANAF, grensIndex, termijn, WEEKDAGEN, GRENS_LABEL, fmtDatum, fmtKort, fmtTijdstip, nl, hoofd, klein, ico, sortKey, load, uitslagPill, uniek, soortTag, extLink, zaakVanNr, actVanNr, dagKort, stemStatus, themaChips, opAgenda, statusPill, onthoud, laadTeksten, motiesEnAmendementen, eersteIndiener, naamFractie, indienerKort, APPRECIATIES, appreciatie, stukHref });
 })();

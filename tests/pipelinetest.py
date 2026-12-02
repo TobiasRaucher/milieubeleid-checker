@@ -118,9 +118,22 @@ gelijk(fetch_tk.alleen_gevolgd(None, []), None, "stemmingen mislukt")
 K = fetch_tk.kies_ingediend_bij
 ap = lambda o, soort=None, d="2026-11-26T10:00:00Z", nr="A1": {"Onderwerp": o, "Activiteit": {"Nummer": nr, "Soort": soort, "Onderwerp": "X ", "Datum": d} if soort else None}
 gelijk(K([ap("Moties ingediend bij de Vaststelling van", "Stemmingen", "2026-12-01T10:00:00Z", "A9"), ap("Moties ingediend tijdens het debat", "Plenair debat (wetgeving)")]),
-       {"nummer": "A1", "soort": "Plenair debat (wetgeving)", "onderwerp": "X", "datum": "2026-11-26"}, "ingediend bij: debat gaat voor Stemmingen")
+       {"Nummer": "A1", "Soort": "Plenair debat (wetgeving)", "Onderwerp": "X", "Datum": "2026-11-26T10:00:00Z",
+        "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=A1"}, "ingediend bij: debat gaat voor Stemmingen")
 gelijk(K([ap("Moties ingediend bij het tweeminutendebat X", "Stemmingen")]), {"tekst": "Moties ingediend bij het tweeminutendebat X"}, "ingediend bij: alleen Stemmingen")
 gelijk([K([]), K([ap("Moties ingediend tijdens het debat")])], [None, None], "ingediend bij: niets")
+# alleen agendapunten "Moties ingediend ...": een amendement dat is ingetrokken of een aangehouden motie bij de Regeling niet
+gelijk(K([ap("Ingetrokken amendement", "Plenair debat (wetgeving)"), ap("Opnieuw aanhouden moties", "Regeling van werkzaamheden")]), None, "ingediend bij: ander agendapunt")
+gelijk(fetch_tk.tk_link("A1", False), "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=A1", "tk_link commissie")
+
+# relevantiepoort: wat bij de review geen thema kreeg gaat eruit, een vraag met haar antwoord samen; zonder mapping niets
+zs = {"Z1": {"nummer": "Z1"}, "Z2": {"nummer": "Z2"}}
+st = [{"id": "D1", "zaak": "Z9", "soort": "Schriftelijke vragen"}, {"id": "D2", "zaak": "Z9", "soort": "Antwoord schriftelijke vragen"}, {"id": "D3", "zaak": "Z8", "soort": "Brief regering"}]
+uit = fetch_tk.relevantiepoort(zs, st, [], {"zaak:Z2": {"themas": []}, "stuk:D1": {"themas": []}, "stuk:D3": {"themas": ["klimaat"]}})
+gelijk([sorted(uit[0]), [x["id"] for x in uit[1]], uit[3]], [["Z1"], ["D3"], {"zaken": 1, "stukken": 2, "verzoeken": 0}], "relevantiepoort")
+gelijk(fetch_tk.relevantiepoort(zs, st, [], {})[3], {}, "relevantiepoort zonder mapping")
+# Sectoren.schoon: namen van indieners tellen niet als trefwoord
+gelijk(S.schoon("Motie van het lid Klimaat over water"), "water", "schoon zonder indiener")
 
 # schrijf(): een lege lijst laat het bestand staan en telt wat erin staat
 import tempfile  # noqa: E402

@@ -66,7 +66,9 @@ het GitHub-issue met label `controle` bij; bij een alarm wordt de run rood en st
 
 | Pad | Wat | Wie schrijft |
 |---|---|---|
-| `pipeline/fetch_tk.py` | Haalt activiteiten, zaken, stukken, stemmingen, toezeggingen, begrotingen op; Eerste Kamer-stukken en Staatsblad via officielebekendmakingen.nl (SRU) | script |
+| `pipeline/fetch_tk.py` | Haalt activiteiten, zaken, stukken, stemmingen, toezeggingen, begrotingen op | script |
+| `pipeline/eerstekamer.py` | Eerste Kamer-stukken en Staatsblad via officielebekendmakingen.nl (SRU); draait in `fetch_tk.py` | |
+| `pipeline/selectie.py` | Sectoren uit `config.json` (`Sectoren`: dossier, trefwoord, `schoon()`); zonder netwerk | |
 | `pipeline/teksten.py` | Teksten van moties en amendementen (draait in `fetch_tk.py`) | script |
 | `pipeline/bron.py` | Ophalen bij de bronnen (OData, SRU, documenten) met één beleid voor opnieuw proberen; tekst uit pdf en Word | |
 | `pipeline/kamerstuk.py` | Kamerstuknummers (`label`, `sleutels`, `is_wet`) | |
@@ -198,7 +200,7 @@ Use these installed skills whenever the situation fits. You don't need to be ask
 - In deze repo (`graphify-out/graph.json`; code in assets/*.js, pipeline/, tests/, de Action, plus CLAUDE.md, DESIGN.md,
   README.md en index.html; niet `data/tk/`, `assets/vendor/`, `data/debatten.json`, `data/themas-mapping.json`, `data/dossiers.json`):
   - Code: eerst `graphify query "<vraag>"`, dan alleen de aangewezen regels lezen. Verband: `graphify path "A" "B"`;
-    één begrip: `graphify explain "motieKoppeling"`.
+    één begrip: `graphify explain "ingediendBij"`.
   - Regels uit CLAUDE.md of DESIGN.md: `graphify query` geeft bestand en regel; lees dan alleen dat stuk met Read en offset.
   - Inhoud van de data (welke moties, welke debatten): niet de graaf, maar de JSON (`python3 -c` of `jq`).
   - `graphify-out/GRAPH_REPORT.md` alleen voor een breed overzicht.

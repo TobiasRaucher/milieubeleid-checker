@@ -35,18 +35,47 @@ is(fase(wet({ uitslag: "verworpen" })), 4, "verworpen");
 
 // motie hoort bij de enige plenaire vergadering met haar dossier op de dag van indienen of de dag ervoor
 const motie = { nummer: "M1", soort: "Motie", gestartOp: "2026-11-11", dossiers: [{ nummer: 36000 }] };
-const koppel = (acts) => R.maak({ zaken: [motie], activiteiten: acts, stemmingen: {} }).motieKoppeling().actVanMotie.get("M1")?.Nummer || null;
+const bij = (m, acts) => R.maak({ zaken: [m], activiteiten: acts, stemmingen: {} }).ingediendBij(m);
+const koppel = (acts, m = motie) => bij(m, acts)?.act?.Nummer || null;
 is(koppel([debat]), "A1", "motie gekoppeld");
 is(koppel([debat, { ...debat, Nummer: "A2" }]), null, "twijfel: twee vergaderingen");
 is(koppel([{ ...debat, Datum: "2026-11-08T10:00:00+01:00" }]), null, "te vroeg");
 // de dag zelf gaat voor de dag ervoor (een begroting die twee dagen duurt)
 is(koppel([debat, { ...debat, Nummer: "A2", Datum: "2026-11-11T10:00:00+01:00" }]), "A2", "dag zelf gaat voor dag ervoor");
-// waar de Kamer zelf zegt dat de motie is ingediend gaat voor de datum; staat die vergadering niet op de site, dan geen gok
-const koppelZaak = (m, acts) => R.maak({ zaken: [m], activiteiten: acts, stemmingen: {} }).motieKoppeling().actVanZaak.get(m.nummer)?.Nummer || null;
-is(koppelZaak({ ...motie, ingediendBij: { nummer: "A2" } }, [debat, { ...debat, Nummer: "A2", Datum: "2026-11-01T10:00:00+01:00" }]), "A2", "ingediendBij gaat voor de datum");
-is(koppelZaak({ ...motie, ingediendBij: { nummer: "A9" } }, [debat]), null, "ingediendBij buiten de site: geen gok");
-is(koppelZaak({ ...motie, ingediendBij: { tekst: "Moties ingediend bij de Vaststelling ..." } }, [debat]), null, "ingediendBij als tekst: geen gok");
-is(koppelZaak({ ...motie, soort: "Amendement", gestartOp: "2026-11-01", ingediendBij: { nummer: "A1" } }, [debat]), "A1", "amendement via ingediendBij");
+// amendement: de eerste vergadering met het dossier vanaf de dag voor het indienen
+is(koppel([debat], { ...motie, soort: "Amendement", gestartOp: "2026-11-01" }), "A1", "amendement op datum");
+// waar de Kamer zelf zegt dat de motie is ingediend gaat voor de datum; staat die vergadering niet op de site, dan haar eigen gegevens
+const extern = { Nummer: "A9", Soort: "Wetgevingsoverleg", Onderwerp: "Begroting", Datum: "2026-11-10T10:00:00+01:00", tkLink: "https://x" };
+is(koppel([debat, { ...debat, Nummer: "A2", Datum: "2026-11-01T10:00:00+01:00" }], { ...motie, ingediendBij: { ...extern, Nummer: "A2" } }), "A2", "ingediendBij gaat voor de datum");
+is(bij({ ...motie, ingediendBij: extern }, [debat]), { act: extern, opSite: false }, "ingediendBij buiten de site: geen gok");
+is(bij({ ...motie, ingediendBij: { tekst: "Moties ingediend bij de Vaststelling" } }, [debat]), { tekst: "Moties ingediend bij de Vaststelling" }, "ingediendBij als tekst: geen gok");
+is(bij({ ...motie, gestartOp: "2026-12-01" }, [debat]), null, "niets bekend");
+// tweeminutendebat: ook het commissiedebat, en de motie staat bij het commissiedebat in de lijst
+{
+  const cd = { Nummer: "C1", Soort: "Commissiedebat", Datum: "2026-11-05T10:00:00+01:00", Onderwerp: "Klimaat en energie" };
+  const tmd = { Nummer: "T1", Soort: "Plenair debat", Datum: "2026-11-11T10:00:00+01:00", Onderwerp: "Tweeminutendebat Klimaat en energie (CD 5/11)" };
+  const r = R.maak({ zaken: [{ ...motie, ingediendBij: tmd }], activiteiten: [cd, tmd], stemmingen: {} });
+  is(r.ingediendBij({ ...motie, ingediendBij: tmd }).cd?.Nummer, "C1", "tweeminutendebat bij commissiedebat");
+  is(r.motiesBij(["C1"]).map((z) => z.nummer), ["M1"], "moties bij het commissiedebat");
+}
+// stemStand: "in behandeling" is geen uitslag; gepland vanaf vandaag; met telling gestemd
+{
+  const r = R.maak({ zaken: [], activiteiten: [], stemmingen: { M1: "2026-12-08" }, stemActiviteit: { M1: "2026A9" } });
+  is(r.stemStand({ ...motie, uitslag: "in behandeling" }, "2026-12-02"), { uitslag: null, dag: "2026-12-08", gestemd: false, gepland: true, activiteit: "2026A9" }, "stemStand gepland");
+  is(r.stemStand({ ...motie, uitslag: "in behandeling" }, "2026-12-09").gepland, false, "stemStand voorbij");
+  is(r.stemStand({ ...motie, uitslag: "aangenomen", stemtelling: { datum: "2026-12-01" } }, "2026-12-02"), { uitslag: "aangenomen", dag: "2026-12-01", gestemd: true, gepland: false, activiteit: "2026A9" }, "stemStand gestemd");
+}
+
+// Net binnen: binnen één dag Wetgeving, Stemming, Ingediend, Stuk; ingediende moties per vergadering één item; niets uit de toekomst
+{
+  const TH = { zaak: () => [], stuk: () => [] }, dag = "2026-12-01", bijA = { Nummer: "A7", Soort: "Plenair debat", Datum: dag + "T10:00:00+01:00", tkLink: "x" };
+  const zaken = [{ nummer: "M1", soort: "Motie", gestartOp: dag, dossiers: [], stemtelling: { datum: dag } },
+    { nummer: "M2", soort: "Motie", gestartOp: dag, dossiers: [], ingediendBij: bijA }, { nummer: "M3", soort: "Motie", gestartOp: dag, dossiers: [], ingediendBij: bijA },
+    { nummer: "M4", soort: "Motie", gestartOp: "2026-12-09", dossiers: [] }, { nummer: "W1", soort: "Wetgeving", gestartOp: dag, dossiers: [] }];
+  const nb = R.maak({ zaken, activiteiten: [], stukken: [{ id: "D1", soort: "Brief regering", datum: dag }] }, TH).netBinnen("2026-12-02");
+  is(nb.map((i) => [i.soort, i.param, i.n]), [["Wetgeving", "wetten", 1], ["Stemming", "moties", 1], ["Ingediend", "moties", 2], ["Stuk", "kamerbrieven", 1]], "netBinnen volgorde en groepen");
+  is(nb[2].bij.act.Nummer, "A7", "netBinnen: ingediend bij");
+}
 
 // echte data: elke status bestaat
 const lees = (p) => JSON.parse(fs.readFileSync(path.join(__dirname, "..", p), "utf8"));

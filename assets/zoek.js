@@ -165,7 +165,7 @@
         indiener: (() => { const i = (z.indieners || []).find((x) => /^indiener|eerste/i.test(x.relatie || "")) || (z.indieners || [])[0]; return i ? `${hoofdletter(MRThemas.achternaam(i.naam))}${i.fractie ? ` (${i.fractie})` : ""}${z.indieners.length > 1 ? " c.s." : ""}` : ""; })(),
         kamerstuk: MRThemas.kamerstukLabel(z.dossiers), nummer: z.nummer,
         // wetsvoorstel: de eigen pagina per Kamerstuk; moties en amendementen: hun rij op Moties of Amendementen, opengeklapt
-        link: isWet ? (z.dossiers?.[0] ? `#wetgeving/${z.dossiers[0].nummer}` : MRThemas.tkUrl(z)) : MRThemas.motieHref(z),
+        link: isWet ? (z.dossiers?.[0] ? MRThemas.wetHref(z) : MRThemas.tkUrl(z)) : MRThemas.motieHref(z),
         extern: isWet && !z.dossiers?.[0], uitslag: z.uitslag, themas: TH && TH.zaak(z),
       });
     }

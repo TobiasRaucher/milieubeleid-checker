@@ -21,6 +21,8 @@ Geldt naast de root `CLAUDE.md`. Selectie aanpassen gebeurt in `config.json`, no
   milieu bij de themareview niet op leeg: dan haalt de relevantiepoort ze weg.
 - Soorten activiteiten: `ACTIVITEIT_SOORTEN` in `fetch_tk.py`, inclusief inbrengtermijnen
   (Inbreng schriftelijk overleg, Inbreng verslag, Inbreng feitelijke vragen).
+- Een stuk bij een agendapunt (`_stuk()`) heeft `zaak` en `document` (sinds 2 dec 2026): de Agenda vindt er de motie of de brief op de site mee.
+- De link naar een activiteit op tweedekamer.nl komt overal uit `tk_link()`.
 - Elke activiteit krijgt `ministeries`: de ministeries van de bewindspersonen en van de stukken op de agenda
   (`ministerie_uit_functie()`: "minister van X" wordt X, de minister-president Algemene Zaken, wie geen bewindspersoon is niets;
   "minister voor X" is een portefeuille en wordt het ministerie uit `portefeuilles` in `config.json`).
@@ -37,7 +39,7 @@ Geldt naast de root `CLAUDE.md`. Selectie aanpassen gebeurt in `config.json`, no
   maar geen milieubeleid zijn (vuurwerk, energietoeslag, volkshuisvesting).
 - **Moties en amendementen** alleen uit de huidige Kamerperiode (`startdatum`), als ze:
   - uit een vast dossier komen; of
-  - een sector-trefwoord in het onderwerp hebben (namen van indieners tellen niet; `schone_tekst()`); of
+  - een sector-trefwoord in het onderwerp hebben (namen van indieners tellen niet; `Sectoren.schoon()` in `selectie.py`); of
   - bij een gevolgd wetsvoorstel horen; of
   - (sinds 17 nov 2026) zijn ingediend tijdens een gevolgde vergadering (commissiedebat, wetgevingsoverleg, notaoverleg
     of tweeminutendebat; `motiesViaVergadering` in `config.json`), ook zonder trefwoord (bv. "1 mol per hectare" bij het
@@ -94,11 +96,12 @@ Het toezeggingenregister van de Kamer, alleen bij gevolgde activiteiten plus de 
 - `debatten` bij elk wetsvoorstel (`wet_debatten()`): plenaire debatten, wetgevings- en notaoverleggen met die zaak op de
   agenda, alle datums en commissies (`Nummer`, `Soort`, `Datum`, `Status`, `tkLink`). Voor de fase op Wetgeving; `activiteiten.json`
   heeft alleen de huidige Kamerperiode en de gevolgde commissies.
-- `ingediendBij` bij elke motie en elk amendement (`ingediend_bij()`, sinds 2 dec 2026): het debat waarbij de Kamer zelf de zaak heeft
-  ingediend, uit het agendapunt "Moties ingediend tijdens het debat" (`{nummer, soort, onderwerp, datum}`); een gewijzigde motie heeft
-  alleen een agendapunt bij Stemmingen, dan `{tekst}`; zonder koppeling `null`. Het staat ook voor debatten die niet in
+- `ingediendBij` bij elke motie (`ingediend_bij()`, sinds 2 dec 2026): het debat waarbij de Kamer zelf de motie heeft
+  ingediend, alleen uit agendapunten "Moties ingediend ..." (niet "Opnieuw aanhouden moties" of "Ingetrokken amendement"), in de vorm van
+  een activiteit (`Nummer`, `Soort`, `Onderwerp`, `Datum`, `tkLink`); een gewijzigde motie heeft alleen een agendapunt bij Stemmingen,
+  dan `{tekst}`; zonder koppeling `null`. Amendementen niet: die hebben zo'n agendapunt niet (6 van 250, en dan het verkeerde). Het staat ook voor debatten die niet in
   `activiteiten.json` staan (bv. een wetgevingsoverleg over een begroting). Wat al bekend was, blijft staan; zaken van de laatste
-  14 dagen (zonder koppeling 90 dagen) worden opnieuw gevraagd, omdat de Kamer de koppeling soms later legt. `motieKoppeling()` gaat hierop
+  14 dagen (zonder koppeling 90 dagen) worden opnieuw gevraagd, omdat de Kamer de koppeling soms later legt. `ingediendBij()` in `regels.js` gaat hierop
   vóór de datumregel; met alleen `{tekst}` gebruikt de site de datumregel niet (die ziet alle begrotingen als dossier 37020).
 - Uitslag `vervangen` (`markeer_vervangen()`): een amendement zonder uitslag waarvoor een later amendement "ter vervanging van
   nr. X" in hetzelfde Kamerstuk is ingediend. Daar wordt niet meer over gestemd.
@@ -109,7 +112,7 @@ Het toezeggingenregister van de Kamer, alleen bij gevolgde activiteiten plus de 
 koninklijke boodschap, voorstel van wet, memorie van toelichting, advies Raad van State, verslag, nota's, brieven. Met
 `docId`/`bestand` voor de documentweergave en `link` naar tweedekamer.nl. Moties en amendementen niet (die staan in `zaken.json`).
 
-## Eerste Kamer (sinds 23 nov 2026, `eerste_kamer()`)
+## Eerste Kamer (sinds 23 nov 2026, `eerste_kamer()` in `eerstekamer.py`)
 
 De Eerste Kamer heeft geen OData zoals de Tweede Kamer; haar Kamerstukken komen uit de SRU-zoekdienst van
 officielebekendmakingen.nl (`repository.overheid.nl/sru`, `sru()`). Alleen Kamerstukken (`kst-`, geen bijlagen), één per
