@@ -31,11 +31,11 @@
   "sectoren": [
    "ruimte-mobiliteit"
   ],
-  "document": null,
-  "docId": null,
-  "bestand": null,
-  "volgnummer": null,
-  "tkLink": null,
+  "document": "2026D62686",
+  "docId": "f342f35d-9fff-4f7e-af20-3a294f68fb11",
+  "bestand": "DOCX",
+  "volgnummer": 16,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z27052&did=2026D62686",
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z27052"
  },
  {
@@ -84800,6 +84800,13 @@
   ],
   "besluiten": [
    {
+    "soort": null,
+    "tekst": null,
+    "stemmingssoort": null,
+    "datum": "2026-12-08",
+    "stemmen": []
+   },
+   {
     "soort": "Inbreng - verslag wetsvoorstel",
     "tekst": "Inbrengdatum voor het verslag vaststellen op 1 oktober 2026 te 14.00 uur.",
     "stemmingssoort": null,
@@ -167516,8 +167523,8 @@
     "stemmen": []
    },
    {
-    "soort": null,
-    "tekst": null,
+    "soort": "Leveren inbreng",
+    "tekst": "Inbreng geleverd.",
     "stemmingssoort": null,
     "datum": "2026-04-02",
     "stemmen": []

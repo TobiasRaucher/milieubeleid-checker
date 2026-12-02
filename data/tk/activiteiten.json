@@ -1599,17 +1599,88 @@
   "Id": "27ecdd13-725e-4b7e-99bc-6687036f23a8",
   "Nummer": "2026A02828",
   "Soort": "Commissiedebat",
-  "Onderwerp": "Externe veiligheid",
+  "Onderwerp": "Externe veiligheid - omgezet in een schriftelijk overleg",
   "Datum": "2026-12-10T13:00:00+01:00",
   "Aanvangstijd": "2026-12-10T13:00:00+01:00",
   "Eindtijd": "2026-12-10T17:00:00+01:00",
   "Locatie": null,
-  "Status": "Gepland",
+  "Status": "Geannuleerd",
   "Voortouwnaam": "vaste commissie voor Infrastructuur en Waterstaat",
   "Voortouwafkorting": "I&W",
   "Besloten": false,
-  "Noot": "HERZIENE CONVOCATIE<br /><strong>Agendapunt toegevoegd</strong><br /><br />In de eerste termijn geldt een indicatieve spreektijd van maximaal 5 minuten per fractie.",
+  "Noot": null,
   "SoortWeergave": "Commissiedebat",
+  "agendapunten": [],
+  "bewindspersonen": [
+   {
+    "naam": "A.W.H. Bertram",
+    "functie": "staatssecretaris van Infrastructuur en Waterstaat"
+   }
+  ],
+  "voorzitter": null,
+  "deelnemers": [],
+  "zaal": null,
+  "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A02828",
+  "sectoren": [
+   "circulair-vervuiling"
+  ]
+ },
+ {
+  "Id": "92e8087e-a897-4e0d-a39e-25b47e063bad",
+  "Nummer": "2026A08735",
+  "Soort": "Inbreng schriftelijk overleg",
+  "Onderwerp": "Reactie van het kabinet op het advies van het IGH inzake klimaatverandering",
+  "Datum": "2026-12-10T12:00:00+01:00",
+  "Aanvangstijd": "2026-12-10T12:00:00+01:00",
+  "Eindtijd": "2026-12-10T12:00:00+01:00",
+  "Locatie": null,
+  "Status": "Gepland",
+  "Voortouwnaam": "vaste commissie voor Klimaat en Groene Groei",
+  "Voortouwafkorting": "K&GG",
+  "Besloten": true,
+  "Noot": null,
+  "SoortWeergave": "Inbreng schriftelijk overleg",
+  "agendapunten": [
+   {
+    "volgorde": 1,
+    "onderwerp": "Reactie van het kabinet op het advies van het IGH inzake klimaatverandering",
+    "stukken": [
+     {
+      "kamerstuk": null,
+      "soort": "Brief regering",
+      "datum": "2026-11-16",
+      "onderwerp": "Reactie van het kabinet op het advies van het IGH inzake klimaatverandering",
+      "ondertekenaar": "T.B.W. Berendsen",
+      "functie": "minister van Buitenlandse Zaken",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z25127&did=2026D58055"
+     }
+    ]
+   }
+  ],
+  "bewindspersonen": [],
+  "voorzitter": null,
+  "deelnemers": [],
+  "zaal": null,
+  "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A08735",
+  "sectoren": [
+   "klimaat-energie"
+  ]
+ },
+ {
+  "Id": "92f3a908-6494-43de-a0ba-909d30c4d338",
+  "Nummer": "2026A09046",
+  "Soort": "Inbreng schriftelijk overleg",
+  "Onderwerp": "Externe veiligheid",
+  "Datum": "2026-12-10T12:00:00+01:00",
+  "Aanvangstijd": "2026-12-10T12:00:00+01:00",
+  "Eindtijd": "2026-12-10T12:00:00+01:00",
+  "Locatie": null,
+  "Status": "Gepland",
+  "Voortouwnaam": "vaste commissie voor Infrastructuur en Waterstaat",
+  "Voortouwafkorting": "I&W",
+  "Besloten": true,
+  "Noot": null,
+  "SoortWeergave": "Inbreng schriftelijk overleg",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -1732,59 +1803,13 @@
     ]
    }
   ],
-  "bewindspersonen": [
-   {
-    "naam": "A.W.H. Bertram",
-    "functie": "staatssecretaris van Infrastructuur en Waterstaat"
-   }
-  ],
-  "voorzitter": null,
-  "deelnemers": [],
-  "zaal": "Suze Groenewegzaal",
-  "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A02828",
-  "sectoren": [
-   "circulair-vervuiling"
-  ]
- },
- {
-  "Id": "92e8087e-a897-4e0d-a39e-25b47e063bad",
-  "Nummer": "2026A08735",
-  "Soort": "Inbreng schriftelijk overleg",
-  "Onderwerp": "Reactie van het kabinet op het advies van het IGH inzake klimaatverandering",
-  "Datum": "2026-12-10T12:00:00+01:00",
-  "Aanvangstijd": "2026-12-10T12:00:00+01:00",
-  "Eindtijd": "2026-12-10T12:00:00+01:00",
-  "Locatie": null,
-  "Status": "Gepland",
-  "Voortouwnaam": "vaste commissie voor Klimaat en Groene Groei",
-  "Voortouwafkorting": "K&GG",
-  "Besloten": true,
-  "Noot": null,
-  "SoortWeergave": "Inbreng schriftelijk overleg",
-  "agendapunten": [
-   {
-    "volgorde": 1,
-    "onderwerp": "Reactie van het kabinet op het advies van het IGH inzake klimaatverandering",
-    "stukken": [
-     {
-      "kamerstuk": null,
-      "soort": "Brief regering",
-      "datum": "2026-11-16",
-      "onderwerp": "Reactie van het kabinet op het advies van het IGH inzake klimaatverandering",
-      "ondertekenaar": "T.B.W. Berendsen",
-      "functie": "minister van Buitenlandse Zaken",
-      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z25127&did=2026D58055"
-     }
-    ]
-   }
-  ],
   "bewindspersonen": [],
   "voorzitter": null,
   "deelnemers": [],
   "zaal": null,
-  "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A08735",
+  "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A09046",
   "sectoren": [
-   "klimaat-energie"
+   "circulair-vervuiling"
   ]
  },
  {
@@ -2484,6 +2509,17 @@
     "besluiten": [],
     "voorstel": true,
     "stukken": []
+   },
+   {
+    "volgorde": 26,
+    "onderwerp": "Regels in verband met de toepassing van tweerichtingscontracten ter verrekening van verschillen ter uitvoering van artikel 19 quinquies van Verordening (EU) 2019/943 en ten behoeve van andere activiteiten die bijdragen aan de vermindering van broeikasgassen (Wet toepassing tweerichtingscontracten ter verrekening van verschillen voor klimaat en energie)",
+    "zaken": [
+     "2026Z14605",
+     "2026Z27053"
+    ],
+    "besluiten": [],
+    "voorstel": true,
+    "stukken": []
    }
   ],
   "bewindspersonen": [],
@@ -3143,8 +3179,10 @@
     "zaken": [
      "2026Z25188"
     ],
-    "besluiten": [],
-    "voorstel": true,
+    "besluiten": [
+     "Desgewenst betrekken bij de stemming over de aangehouden motie-Van Oosterhout/Kröger (Kamerstuk 21501-08, nr. 1055)."
+    ],
+    "voorstel": false,
     "stukken": []
    },
    {
@@ -7027,6 +7065,21 @@
       "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z21342&did=2026D49281"
      }
     ]
+   },
+   {
+    "volgorde": 22,
+    "onderwerp": "Onderzoek gedeeltelijk PFAS-lozingsverbod en vervolg",
+    "stukken": [
+     {
+      "kamerstuk": null,
+      "soort": "Brief regering",
+      "datum": "2026-11-19",
+      "onderwerp": "Onderzoek gedeeltelijk PFAS-lozingsverbod en vervolg",
+      "ondertekenaar": "V.P.G. Karremans",
+      "functie": "minister van Infrastructuur en Waterstaat",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z25719&did=2026D59483"
+     }
+    ]
    }
   ],
   "bewindspersonen": [
@@ -8265,7 +8318,7 @@
     "onderwerp": "SCoPAFF-vergadering gewasbeschermingsmiddelen november 2026",
     "stukken": [
      {
-      "kamerstuk": null,
+      "kamerstuk": "27858-779",
       "soort": "Brief regering",
       "datum": "2026-11-11",
       "onderwerp": "SCoPAFF-vergadering gewasbeschermingsmiddelen november 2026",
@@ -75664,7 +75717,7 @@
     "onderwerp": "Openstelling subsidieregeling 'Innovatie in de visserij'",
     "stukken": [
      {
-      "kamerstuk": null,
+      "kamerstuk": "29675-245",
       "soort": "Brief regering",
       "datum": "2026-11-11",
       "onderwerp": "Openstelling subsidieregeling 'Innovatie in de visserij'",
