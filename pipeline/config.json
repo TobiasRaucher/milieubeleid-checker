@@ -783,6 +783,18 @@
       "VII"
     ]
   },
+  "_portefeuilles_uitleg": "Een \"minister voor X\" heeft een portefeuille binnen een ministerie; voor het filter Ministerie telt dat ministerie (ministerie_uit_functie in fetch_tk.py).",
+  "portefeuilles": {
+    "Natuur en Stikstof": "Landbouw, Natuur en Voedselkwaliteit",
+    "Klimaat en Energie": "Economische Zaken en Klimaat",
+    "Volkshuisvesting en Ruimtelijke Ordening": "Binnenlandse Zaken en Koninkrijksrelaties",
+    "Buitenlandse Handel en Ontwikkelingssamenwerking": "Buitenlandse Zaken",
+    "Medische Zorg": "Volksgezondheid, Welzijn en Sport",
+    "Primair en Voortgezet Onderwijs": "Onderwijs, Cultuur en Wetenschap",
+    "Rechtsbescherming": "Justitie en Veiligheid",
+    "Langdurige Zorg en Sport": "Volksgezondheid, Welzijn en Sport",
+    "Armoedebeleid, Participatie en Pensioenen": "Sociale Zaken en Werkgelegenheid"
+  },
   "rapporten": {
     "_uitleg": "Bijlagen bij Kamerbrieven die op een rapport lijken (onderzoek, evaluatie, advies, monitor). fetch_tk.py zet bij zo'n bijlage rapport: true; de site toont dan het label Met rapport bij de brief. Claude beoordeelt de kandidaten in data/rapporten.json (criteria: agent_docs/rapporten.md); alleen goedgekeurde staan op de pagina Rapporten. Regex, hoofdletterongevoelig, op de titel van de bijlage.",
     "titel": "\\b(rapport|rapportage|eindrapport|onderzoek|evaluatie|ibo|doorrekening|monitor|analyse|verkenning|advies|studie|balans)",

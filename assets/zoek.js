@@ -16,16 +16,15 @@
    - alle woorden moeten voorkomen; levert dat niets op, dan volstaat een deel van de woorden.
 */
 (function (root, factory) {
-  if (typeof module === "object" && module.exports) module.exports = factory(require("./vendor/minisearch.min.js"), require("./themas.js"));
-  else root.MRZoek = factory(root.MiniSearch, root.MRThemas);
-})(typeof self !== "undefined" ? self : this, function (MiniSearch, MRThemas) {
+  if (typeof module === "object" && module.exports) module.exports = factory(require("./vendor/minisearch.min.js"), require("./themas.js"), require("./regels.js"));
+  else root.MRZoek = factory(root.MiniSearch, root.MRThemas, root.MRRegels);
+})(typeof self !== "undefined" ? self : this, function (MiniSearch, MRThemas, MRRegels) {
   "use strict";
 
   /* ---------- normalisatie ---------- */
+  // MRThemas.norm (kleine letters zonder accenten), plus I&W, Kamerstuknummers en apostroffen
   function norm(s) {
-    return String(s ?? "")
-      .normalize("NFKD").replace(/[̀-ͯ]/g, "")
-      .toLowerCase()
+    return MRThemas.norm(s)
       .replace(/i\s*&\s*w/g, "ienw")
       .replace(/\b(\d{2}) (\d{3})\b/g, "$1$2")
       .replace(/[’']/g, "");
@@ -134,12 +133,11 @@
       docs.push(doc);
     };
     const actPerNr = new Map((D.activiteiten || []).map((a) => [a.Nummer, a]));
-    const samengevat = new Set();
+    const samengevat = MRThemas.samenvattingPerActiviteit(D.debatten);
 
     for (const d of D.debatten || []) {
       const s = d.samenvatting || {};
       const a = actPerNr.get(d.activiteit) || {};
-      [d.activiteit, ...(d.extraActiviteiten || [])].filter(Boolean).forEach((n) => samengevat.add(n));
       add({
         id: "debat:" + d.id, cat: "debatten", menu: "agenda", soort: d.type || "Debat", datum: d.datum, sectoren: d.sector ? [d.sector] : [],
         titel: d.titel, kern: j([d.gist, d.aanzet]),
@@ -172,7 +170,7 @@
       });
     }
     // de rij van een stuk op Kamerbrieven of Kamervragen (een vraag en haar antwoorden delen één rij)
-    const rij = MRThemas.stukRij(D.stukken || []);
+    const rij = MRRegels.stukRij(D.stukken || []);
     for (const x of D.stukken || []) {
       add({
         id: "stuk:" + x.id, cat: "stukken", menu: x.soort === "Brief regering" ? "kamerbrieven" : "kamervragen", soort: MRThemas.stukSoort(x), datum: x.datum, sectoren: x.sectoren || [],
@@ -210,9 +208,7 @@
         link: t.activiteit ? "#agenda/a-" + t.activiteit : "#agenda?terugblik=1", status: t.status,
       });
     }
-    const actSleutels = new Set((D.activiteiten || []).filter((a) => a.Datum).map((a) => MRThemas.agendaSleutel(dag(a.Datum), a.Onderwerp)));
-    for (const i of D.agenda || []) {
-      if (actSleutels.has(MRThemas.agendaSleutel(i.datum, i.titel))) continue;
+    for (const i of MRThemas.eigenAgenda(D)) {
       add({
         id: "agenda:" + (i.datum || "") + ":" + (i.titel || "").slice(0, 40), cat: "agenda", menu: "agenda", soort: i.type || "Agenda", datum: i.datum,
         sectoren: i.sectoren || (i.sector ? [i.sector] : []), titel: i.titel, tekst: i.toelichting || "", link: i.url, extern: !!i.url, themas: TH && TH.agenda(i),

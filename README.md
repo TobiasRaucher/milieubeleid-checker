@@ -27,7 +27,7 @@ flowchart TD
     OB["officielebekendmakingen.nl<br/>Eerste Kamer, Staatsblad"] --> FETCH
     ACT --> FETCH
     FETCH --> TKDATA["data/tk/*.json"]
-    TKDATA --> ICS["maak_ics.py: data/agenda.ics"]
+    TKDATA --> ICS["maak_ics.js: data/agenda.ics"]
     TKDATA --> NOS["themas_noscript.js en versie.js:<br/>index.html"]
   end
   subgraph HAND["Na opdracht"]

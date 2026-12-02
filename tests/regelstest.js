@@ -23,6 +23,15 @@ is(fase(wet({}), { stemmingen: { W1: "2026-11-17" } }), 2, "stemming");
 is(fase(wet({ uitslag: "aangenomen" })), 3, "Eerste Kamer");
 is(fase(wet({ uitslag: "aangenomen" }), { wetstukken: { 36000: [{ kamer: "Staatsblad" }] } }), 4, "Staatsblad");
 is(fase(wet({ uitslag: "verworpen" })), 4, "verworpen");
+// stappen: een verstreken inbrengtermijn valt weg (staat als besluit), de volgende stap is de geplande stemming
+{
+  const inbreng = { Nummer: "A2", Soort: "Inbreng verslag (wetsvoorstel)", Status: "Gepland", Datum: "2026-11-01T14:00:00+01:00", Onderwerp: "Wijziging (36 000)" };
+  const z = wet({ gestartOp: "2026-10-01", besluiten: [{ soort: "Leveren inbreng", datum: "2026-11-01" }, { soort: "Ter informatie", datum: "2026-11-02", tekst: "x" }] });
+  const st = R.maak({ zaken: [z], activiteiten: [debat, inbreng], wetstukken: {}, stemmingen: { W1: "2026-12-08" }, stemActiviteit: { W1: "2026A9" } }).wetStappen(z, "2026-12-02");
+  is(st.map((x) => [x.datum, x.soort, x.tekst]), [["2026-10-01", "ingediend", "Wetsvoorstel ingediend."], ["2026-11-01", "besluit", "Inbreng voor het verslag geleverd."],
+    ["2026-11-10", "activiteit", "Plenair debat"], ["2026-12-08", "stemming", "Stemmingen"]], "wetStappen");
+  is(st.find((x) => x.gepland).activiteit, "2026A9", "volgende stap");
+}
 
 // motie hoort bij de enige plenaire vergadering met haar dossier op de dag van indienen of de dag ervoor
 const motie = { nummer: "M1", soort: "Motie", gestartOp: "2026-11-11", dossiers: [{ nummer: 36000 }] };
@@ -46,12 +55,31 @@ const data = { zaken: lees("data/tk/zaken.json"), activiteiten: lees("data/tk/ac
   ];
   const debatten = [{ id: "s1", activiteit: "A3", extraActiviteiten: ["A4"], datum: "2026-11-05" }];
   const agenda = [{ datum: "2026-11-05", titel: "Water" }, { datum: "2026-Q4", titel: "Consultatie" }];
-  const { vast, vaag } = R.maak({ activiteiten: acts, debatten, agenda }).tijdlijn(TH);
+  const { vast, vaag } = R.maak({ activiteiten: acts, debatten, agenda }, TH).tijdlijn();
   const per = Object.fromEntries(vast.map((i) => [i.a ? i.a.Nummer : i.titel, i]));
   is(per.A1.tijd, "tot 14:00", "inbreng tot");
   is("A2" in per, false, "zonder datum niet op de agenda");
   is([per.A3.id, per.A4.id, per.A4.tijd], ["d-s1", "a-A4", ""], "samenvatting bij hoofdactiviteit, 00:00 is geen tijd");
   is([vast.length, vaag.map((i) => i.titel)], [3, ["Consultatie"]], "eigen mijlpaal één keer");
+}
+
+// Komt eraan en Agenda: dezelfde volgorde (k); een vage mijlpaal op haar plek, een eigen tijd telt, de eerstvolgende stemming erbij;
+// een samenvatting zonder activiteitnummer hoort bij geen vergadering
+{
+  const TH = { act: () => ["x"], debat: () => ["x"], agenda: () => ["x"], zaak: (z) => (z.nummer === "M2" ? ["y"] : ["x"]) };
+  const act = (n, datum, extra = {}) => ({ Nummer: n, Soort: "Commissiedebat", Status: "Gepland", Datum: datum, Aanvangstijd: datum, Onderwerp: "Debat " + n, ...extra });
+  const acts = [act("B1", "2027-01-12T10:00:00+01:00"), act("B2", "2026-12-03T10:00:00+01:00"), act("B3", "2026-12-03T00:00:00+01:00"),
+    act("B4", "2026-12-03T10:00:00+01:00", { Soort: "Inbreng schriftelijk overleg" }), act("B5", "2026-10-14T10:00:00+01:00", { Status: "Uitgevoerd" })];
+  const agenda = [{ datum: "2026-Q4", titel: "Consultatie" }, { datum: "2026-12-03", tijd: "15:00", titel: "Deadline" }];
+  const debatten = [{ id: "los", datum: "2026-10-14", type: "Commissiedebat", titel: "Niet in onze data" }];
+  const zaken = [{ nummer: "M1", soort: "Motie" }, { nummer: "M2", soort: "Amendement" }, { nummer: "M3", soort: "Motie", uitslag: "aangenomen" }];
+  const M = R.maak({ activiteiten: acts, agenda, debatten, zaken, stemmingen: { M1: "2026-12-08", M2: "2026-12-08", M3: "2026-12-08" }, stemTijd: { M1: "15:00" } }, TH);
+  const titels = (l) => l.map((i) => i.titel);
+  is(titels(M.komend("2026-12-01")), ["Debat B4", "Debat B2", "Deadline", "Debat B3", "1 motie en 1 amendement", "Consultatie", "Debat B1"], "Komt eraan in Agenda-volgorde");
+  is(titels(M.komend("2026-12-01", "y")), ["1 amendement"], "Komt eraan per thema, ook de stemming");
+  const dag = M.tijdlijn().vast.filter((i) => i.datum === "2026-12-03");
+  is(titels(dag), ["Debat B4", "Debat B2", "Deadline", "Debat B3"], "Agenda: zelfde volgorde op een dag");
+  is([M.samenvattingVan(acts[4]), M.tijdlijn().vast.some((i) => i.id === "d-los")], [undefined, true], "samenvatting zonder nummer staat los");
 }
 
 // wetten en EU-recht in een titel: Geldende wetten en EUR-Lex (CELEX: jaar/nummer of, bij oude verordeningen, nummer/jaar)
@@ -67,7 +95,22 @@ const data = { zaken: lees("data/tk/zaken.json"), activiteiten: lees("data/tk/ac
     ["Open", "Termijn verstreken", "Uitstel gemeld", "Beantwoord"], "vraagStand");
 }
 
-const M = R.maak(data), toegestaan = new Set([...R.WET_FASEN.slice(0, 3).map((f) => f.toLowerCase()), "Eerste Kamer", ...R.AFGEDAAN]);
+// Kamervragen: vraag en antwoorden in één rij, zonder vraag het eerste antwoord; een verzoek is nooit open; links gaan naar die rij
+{
+  const stukken = [
+    { id: "D1", zaak: "Z1", soort: "Schriftelijke vragen", datum: "2026-11-01", onderwerp: "Vraag over water" },
+    { id: "D2", zaak: "Z1", soort: "Antwoord schriftelijke vragen", datum: "2026-11-20" },
+    { id: "D4", zaak: "Z2", soort: "Antwoord schriftelijke vragen (nader)", datum: "2026-11-25", onderwerp: "Antwoord op vragen van het lid A.B. Jansen over lucht" },
+    { id: "D3", zaak: "Z2", soort: "Antwoord schriftelijke vragen", datum: "2026-11-10", onderwerp: "Antwoord op vragen van het lid A.B. Jansen over lucht" },
+    { id: "D5", zaak: "Z3", soort: "Brief regering", datum: "2026-11-12" }];
+  const rijen = R.vraagRijen(stukken, [{ id: "V1", datum: "2026-11-30", antwoorden: [], ministeries: [] }], "2026-12-02");
+  is(rijen.map((r) => [r.id, r.status]), [["V1", R.GEEN_ANTWOORD], ["D3", "Beantwoord"], ["D1", "Beantwoord"]], "vraagRijen");
+  is(rijen[1].indieners, [{ naam: "Jansen" }], "vragensteller uit de titel");
+  const rij = R.stukRij(stukken);
+  is([rij(stukken[1]), rij(stukken[2]), rij(stukken[4])], [["kamervragen", "D1"], ["kamervragen", "D3"], ["kamerbrieven", "D5"]], "stukRij volgt vraagRijen");
+}
+
+const M = R.maak(data, {}), toegestaan = new Set([...R.WET_FASEN.slice(0, 3).map((f) => f.toLowerCase()), "Eerste Kamer", ...R.AFGEDAAN]);
 const wetten = data.zaken.filter((z) => /wetgeving/i.test(z.soort));
 for (const z of wetten) if (!toegestaan.has(M.wetStatus(z))) { fout++; console.log(`FOUT status ${z.nummer}: ${M.wetStatus(z)}`); }
 

@@ -9,8 +9,7 @@
   // vaste volgorde in een filtermenu; onbekende waarden achteraan
   const opVolgorde = (vast) => (vs) => [...vast.filter((v) => vs.has(v)), ...[...vs].filter((v) => !vast.includes(v)).sort(nlSort.compare)];
   const leegCel = (t) => `<span class="leeg" title="${esc(t)}"><span aria-hidden="true">–</span><span class="sr-only">${esc(t)}</span></span>`;
-  // titels altijd met een hoofdletter (zinsvorm, ook als de bron met een kleine letter begint)
-  // titel van een rij: tekst; een klik erop klapt de rij uit, de bron staat als knop of link in de details (Tobias, 23 nov 2026)
+  // titel van een rij (altijd met een hoofdletter): tekst; een klik erop klapt de rij uit, de bron staat als knop of link in de details (Tobias, 23 nov 2026)
   const rijTitel = (t) => `<span class="ltitel">${esc(hoofd(t))}</span>`;
   const statusPunt = (woord, cls) => `<span class="status ${cls}"><span class="dot" aria-hidden="true"></span>${esc(woord)}</span>`;
   // ?k=a,b: elke waarde apart gecodeerd, dus een komma in een waarde ("Landbouw, Visserij, ...") blijft heel
@@ -31,8 +30,6 @@
   };
   const themaKolom = (themasVan) => ({ filter: "thema", tdCls: "thema hide-sm", cel: (z) => { const th = themasVan(z); return th.length ? themaCel(th) : leegCel("Geen thema"); } });
   const themaFilter = (themasVan) => ({ label: "Thema", waarden: (z) => (themasVan(z).length ? themasVan(z) : [""]), orde: (vs) => opVolgorde([...S.T.lijst.map((t) => t.slug), ""])(vs), tekst: (v) => esc(v ? S.T.naam(v) : "Geen thema") });
-  // thema's per rij onthouden: de aantallen in het filtermenu vragen ze voor elke rij opnieuw
-
 
   function tabelStaat(def) {
     const q = hashQuery();
@@ -217,6 +214,17 @@
     knoppen.forEach((k) => k.click());
     if (knoppen.length) setTimeout(() => knoppen[0].closest("tr").scrollIntoView({ block: "center" }), 0);
   }
+
+  // Escape sluit een open filtermenu en zet de focus terug op de knop; een klik erbuiten sluit het
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    const open = document.querySelector("details.facet[open]");
+    if (open) { open.open = false; open.querySelector("summary").focus(); }
+  });
+  document.addEventListener("click", (e) => {
+    if (e.target.closest("details.facet")) return;
+    document.querySelectorAll("details.facet[open]").forEach((d) => { d.open = false; });
+  });
 
   window.MRTabel = { nlSort, opVolgorde, leegCel, rijTitel, statusPunt, hashQuery, themaKolom, themaFilter, tabelStaat, tabelQuery, tabelPast, tabelGefilterd,
     werkbalk, tekenWerkbalk, bindWerkbalk, meldAantal, tabelPagina, paginaKop, schakelaar };

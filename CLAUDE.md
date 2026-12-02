@@ -43,20 +43,20 @@ Naslag (lees bij de taak):
 | Kandidaten: brieven bij openstaande toezeggingen | `python3 pipeline/toezeggingbrieven.py <vanaf JJJJ-MM-DD>` |
 | Openstaand werk en alarm (geen AI; zelftest met `--test`) | `python3 pipeline/controle.py <uitvoer.md>` |
 | Alleen begrotingen (Kerndocumenten) | `python3 pipeline/fetch_tk.py --begrotingen` |
-| Agendafeed `data/agenda.ics` | `python3 pipeline/maak_ics.py` |
+| Agendafeed `data/agenda.ics` | `node pipeline/maak_ics.js` |
 | Thema's in het `<noscript>`-blok van `index.html` | `node pipeline/themas_noscript.js` |
 | Versies `?v=<hash>` in `index.html` (na elke wijziging in `assets/`) | `node pipeline/versie.js` |
 | Zoektest | `node tests/zoektest.js` |
 | Ontwerptest (maten, letters, kleuren volgens DESIGN.md) | `node tests/ontwerptest.js` |
 | Test selectie commissieverzoeken en rapporten | `python3 tests/verzoektest.py` |
-| Test fase wetsvoorstel, moties bij vergaderingen (`assets/regels.js`) | `node tests/regelstest.js` |
+| Test fase en stappen van een wetsvoorstel, moties bij vergaderingen, Agenda en Komt eraan, Kamervragen (`assets/regels.js`) | `node tests/regelstest.js` |
 | Test pipeline-bouwstenen (sectoren, Kamerstuknummers, ministerie, samenvoegen, opnieuw proberen; geen netwerk) | `python3 tests/pipelinetest.py` |
 | Themareview: CSV met nieuwe items | `node pipeline/themas_review.js --nieuw` |
 | Themareview: nagekeken CSV in de mapping | `node pipeline/themas_review.js --import <csv>` |
 | Site lokaal (poort 8765) | `preview_start` met naam `site` (`.claude/launch.json`) |
 
 De Action `.github/workflows/update.yml` draait op werkdagen elk uur van 8 tot 19 (gestart door cron-job.org, zie `agent_docs/elk-uur.md`; GitHub-schema 05:17 en 17:17 UTC als vangnet) `fetch_tk.py`,
-`maak_ics.py`, `themas_noscript.js` en `versie.js`, en commit `data/tk`, `data/agenda.ics` en `index.html`.
+`maak_ics.js`, `themas_noscript.js` en `versie.js`, en commit `data/tk`, `data/agenda.ics` en `index.html`.
 De Action `.github/workflows/controle.yml` draait op werkdagen `controle.py` (data te oud of gekrompen, tests, openstaand werk, agenda, dode links) en werkt
 het GitHub-issue met label `controle` bij; bij een alarm wordt de run rood en stuurt GitHub een mail.
 `fetch_tk.py` heeft `pypdf` nodig (voorlopige teksten uit pdf).
@@ -85,10 +85,10 @@ het GitHub-issue met label `controle` bij; bij een alarm wordt de run rood en st
 | `assets/tabel.js` | Tabelpatroon (`tabelPagina`, `bindTabel`) en de werkbalk met filters, ook op Agenda (`window.MRTabel`) | |
 | `assets/agenda.js` | Agenda `#agenda` en Komt eraan (`window.MRAgenda`) | |
 | `assets/zoekpagina.js` | Zoekpagina `#zoeken` en het zoekveld met suggesties | |
-| `assets/regels.js` | Fase van een wetsvoorstel, moties bij vergaderingen, samenvatting bij een vergadering, items van de Agenda, wetten en EU-recht in titels, termijn van Kamervragen (`MRRegels.maak(data)`; ook in node) | |
+| `assets/regels.js` | Fase en stappen van een wetsvoorstel, moties bij vergaderingen, samenvatting bij een vergadering, items van de Agenda en Komt eraan (één volgorde) met de plenaire stemmingen, rijen van Kamervragen en hun termijn, wetten en EU-recht in titels (`MRRegels.maak(data, TH)`; ook in node: tests, `maak_ics.js`) | |
 | `assets/document.js` | Documentweergave: pdf en Word in een venster (`docKnop`, `docRegel`, `mlinks`); tekst van moties en amendementen (`tekstBlok`, `vulTeksten`) | |
-| `assets/themas.js` | `THEMAS`, thematoekenning (`themasVoor`: één bron voor site, zoeken en review), `MRThemas.bronItems`, `tkUrl`, `kerndocumenten()`; gedeelde helpers (`korteTitel`, `kamerstuk`, `kamerstukLabel`, `stukSoort`, `agendaSleutel`, `sortKey`, `achternaam`, `lijstHref`, `motieHref`, `stukRij`, `fractie`, `isDebat`, `typeNaam`, `dagNL`) | |
-| `assets/zoek.js` | Zoekindex (MiniSearch) | |
+| `assets/themas.js` | `THEMAS`, thematoekenning (`themasVoor`: één bron voor site, zoeken en review), `MRThemas.bronItems`, `tkUrl`, `kerndocumenten()`; gedeelde helpers (`korteTitel`, `kamerstuk`, `kamerstukLabel`, `stukSoort`, `agendaSleutel`, `eigenAgenda`, `samenvattingPerActiviteit`, `onthoud`, `sortKey`, `achternaam`, `lijstHref`, `motieHref`, `fractie`, `isDebat`, `typeNaam`, `dagNL`) | |
+| `assets/zoek.js` | Zoekindex (MiniSearch); gebruikt `themas.js` en `regels.js` | |
 | `assets/milieu.js` | Grafiek "Wat Nederland uitstoot" | |
 | `assets/style.css` | Ontwerpknoppen (tokens) bovenaan | |
 | `assets/vendor/` | MiniSearch, pdf.js, docx-preview, JSZip (niet wijzigen) | |
@@ -99,7 +99,7 @@ het GitHub-issue met label `controle` bij; bij een alarm wordt de run rood en st
 Bij "werk de checker bij" (of "werk MilieuRadar bij"):
 
 0. Lees het issue: `gh issue list --label controle` (wat staat open, dode links, verlopen agenda-items).
-1. `git pull`, dan `python3 pipeline/fetch_tk.py` en `python3 pipeline/maak_ics.py`. Controleer `data/tk/meta.json` op fouten.
+1. `git pull`, dan `python3 pipeline/fetch_tk.py` en `node pipeline/maak_ics.js`. Controleer `data/tk/meta.json` op fouten.
 2. Zoek nieuwe debatten: activiteiten met Status `Uitgevoerd` (relevante soorten) in `data/tk/activiteiten.json`
    die nog niet in `data/debatten.json` staan (koppeling op datum + soort). Sla procedurevergaderingen over.
 3. Vat elk nieuw relevant debat samen volgens `agent_docs/samenvatten.md`. Staan er veel open, meld dan aan Tobias hoeveel.
@@ -174,7 +174,7 @@ Bij "werk de checker bij" (of "werk MilieuRadar bij"):
 - De Titel van een motie in de TK-data is de titel van het dossier; zoektermen kijken daarom alleen naar het onderwerp.
 - graphify kent alleen `function`-declaraties: helpers als `const esc = …` (138 in app.js, ook in zoek.js, themas.js,
   milieu.js) staan niet in de graaf. Zoek die met grep. Verbanden van app.js naar `esc()` in `themas_noscript.js`
-  of `maak_ics.py` zijn daardoor fout.
+  zijn daardoor fout.
 - Zie je een wijziging niet op de site: eerst hard herladen (Cmd+Shift+R); controleer of `versie.js` is gedraaid.
 - `themas-review*.csv` en `graphify-out/` staan niet in git.
 

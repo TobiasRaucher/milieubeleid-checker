@@ -2,10 +2,12 @@
 
 Geldt naast de root `CLAUDE.md` en `DESIGN.md` (lees die eerst bij elke wijziging aan het uiterlijk).
 Alleen desktop. Functies staan in `app.js` tenzij anders vermeld. Regels zonder DOM (fase van een wetsvoorstel,
-`motieKoppeling()`, `samenvattingVan()`, de items van Agenda en Komt eraan `tijdlijn()`, wetten en EU-recht in een titel
-`wetDelen()`, de termijn van Kamervragen `vraagStand()`) staan in `regels.js` en worden getest met `node tests/regelstest.js`; gedeelde
-helpers (`korteTitel`, `kamerstuk`, `fractie`, `typeNaam`, `stukSoort`, `agendaSleutel`, `sortKey`, `achternaam`, en de links naar
-een rij op de site: `lijstHref`, `motieHref`, `stukRij`) in `themas.js`. Bouwstenen die meer pagina's gebruiken (de toestand
+de stappen `wetStappen()`, `motieKoppeling()`, `samenvattingVan()`, de items van Agenda `tijdlijn()` en `stemItems()`, Komt eraan
+`komend()`, wetten en EU-recht in een titel `wetDelen()`, de rijen van Kamervragen `vraagRijen()` met hun termijn `vraagStand()` en
+de rij van een stuk `stukRij()`) staan in `regels.js` en worden getest met `node tests/regelstest.js`; gedeelde
+helpers (`korteTitel`, `kamerstuk`, `fractie`, `typeNaam`, `stukSoort`, `agendaSleutel`, `eigenAgenda`, `samenvattingPerActiviteit`,
+`sortKey`, `achternaam`, en de links naar een rij op de site: `lijstHref`, `motieHref`) in `themas.js`. Een samenvatting hoort alleen
+op activiteitnummer bij een vergadering; zonder nummer staat ze los op de Agenda. Bouwstenen die meer pagina's gebruiken (de toestand
 `S` met `S.T`, `S.TH` en `S.regels`, `esc`, datums, `uitslagPill`, `stemStatus`, `themaChips`, `zaakVanNr`, `stukVanId`, `stukHref`,
 `laadTeksten`, indieners en appreciatie van moties, `naar()`) staan in `kern.js` (`window.MRKern`). Het tabelpatroon en de werkbalk
 staan in `tabel.js`, de Agenda en Komt eraan in `agenda.js`, de documentweergave en de tekst van moties in `document.js`,
@@ -145,7 +147,7 @@ ontbreekt; voetnoten in een kaartje bij het cijfer; vanaf 3 tussenkoppen een inh
 - Pagina per wetsvoorstel (`#wetgeving/<Kamerstuk>`, `wetPagina()`, sinds 19 nov 2026, ontworpen met Tobias): de titel in de
   tabel, Net binnen en de zoekresultaten gaan erheen. Kop (titel, Kamerstuk, ingediend, indiener, thema's), fase, links naar
   tweedekamer.nl en OpenTK, dan het Wetgevingsproces als tijdlijn per dag, oudste boven, per jaar onder een kop die blijft staan (met Kamerstuk en fase):
-  - stappen in gewone taal (`wetStappen()`, `STAP_WEG`, `STAP_TEKST`) en vergaderingen (`wetActiviteiten()`);
+  - stappen in gewone taal (`wetStappen()` met `STAP_WEG`, `STAP_TEKST` in `regels.js`; `stapHtml()` tekent ze) en vergaderingen (`wetActiviteiten()`);
   - Kamerstukken uit `data/tk/wetstukken.json` (titel naar tweedekamer.nl, nummer `37052-3`, Lees);
   - moties en amendementen per stemdag (of indiendag zonder stemming) als één blok (`stemBlokken()`); een regel klapt open
     met `motieDetail()` (tekst via `vulTeksten()`);
@@ -161,7 +163,8 @@ ontbreekt; voetnoten in een kaartje bij het cijfer; vanaf 3 tussenkoppen een inh
 
 - Eén tijdlijn per week en dag met geplande en gehouden Kameractiviteiten, samengevatte vergaderingen en eigen mijlpalen
   (`S.regels.tijdlijn()` in `regels.js`, `renderAgenda()` in `agenda.js`). Komt eraan neemt de geplande items daaruit
-  (`komendeItems()`), zodat tijd, inbrengtermijn ("tot 14:00") en dubbele mijlpalen overal hetzelfde zijn. De filters gebruiken
+  (`S.regels.komend()`), in dezelfde volgorde (`k`, `volgordeKey()`: zonder tijd achteraan de dag, een inbrengtermijn of stemming bij
+  gelijke tijd eerst), zodat tijd, volgorde, inbrengtermijn ("tot 14:00") en dubbele mijlpalen overal hetzelfde zijn. De filters gebruiken
   dezelfde stand als de tabellen (`tabelStaat()`/`tabelQuery()`/`tabelPast()`), plus `terugblik`.
 - Grote schakelaar in plaats van de titel: "Komend" (standaard) toont wat komt; "Geweest" (`terugblik=1`) wat is geweest,
   nieuwste eerst. De filters gaan mee. Schakelaar, filters en zoekveld op één rij (geen knop
@@ -169,7 +172,7 @@ ontbreekt; voetnoten in een kaartje bij het cijfer; vanaf 3 tussenkoppen een inh
 - Regel in drie kolommen: tijd (met de eindtijd eronder, "Eerstvolgend" (eerstvolgende vergadering of stemming, op begintijd), of "tot hh:mm" bij inbreng), inhoud (titel 18/500, daaronder meta met themalabels),
   rechts één uitklapknop (verticaal in het midden) en "Live op Debat Direct". Weekkop blijft staan bij scrollen. Alle lijnen even
   breed en overal 16px tussen lijn en tekst; binnen een dag op tijd, een inbrengtermijn bij gelijke tijd eerst.
-- Plenaire stemmingen per dag als regel (`stemmingenPerDag()`, ook voor Komt eraan), type Stemmingen, alleen in Komend; uitklapbaar
+- Plenaire stemmingen per dag als regel (`S.regels.stemItems()`, ook voor Komt eraan), type Stemmingen, alleen in Komend; uitklapbaar
   met alle moties per dossier (`stemBlok()`, `#agenda/s-<datum>`).
 - Termijnen (`termijn()`) staan sinds 24 nov 2026 alleen nog in "Volgende stap" (`faseBlok()`), niet op Agenda en in Komt eraan.
 - De titel van een regel die uitklapt is tekst en klapt uit; de link naar tweedekamer.nl staat in de inhoud.

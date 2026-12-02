@@ -31,7 +31,7 @@ jobs:
       - name: Data ophalen
         run: python3 pipeline/fetch_tk.py
       - name: Agendafeed maken
-        run: python3 pipeline/maak_ics.py
+        run: node pipeline/maak_ics.js
       # index.html (thema-lijst en versies) pas maken op de nieuwste main: tijdens het ophalen (9 minuten) kan er iets zijn gepusht
       - name: Wijzigingen opslaan
         run: |

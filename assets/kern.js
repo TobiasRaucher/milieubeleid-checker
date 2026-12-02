@@ -2,7 +2,7 @@
    en opzoeken van zaken. Gebruikt door app.js en de paginabestanden (tabel.js, agenda.js, zoekpagina.js, document.js); laadt na themas.js. */
 (function () {
   "use strict";
-  const { dagNL, sortKey, achternaam, lijstHref, motieHref } = window.MRThemas;
+  const { dagNL, sortKey, achternaam, lijstHref, motieHref, onthoud } = window.MRThemas;
   // data, T (thema's), TH (thema's per item) en regels (MRRegels.maak) worden in init() van app.js gezet
   const S = { data: null, T: null, TH: null, regels: null, zoekMax: 30, zoekKomendAlles: false };
   const $ = (sel, el = document) => el.querySelector(sel);
@@ -87,6 +87,8 @@
 
   let _zaakNr = null;
   const zaakVanNr = (n) => (_zaakNr ||= new Map((S.data.zaken || []).map((z) => [z.nummer, z]))).get(n);
+  let _actNr = null;
+  const actVanNr = (n) => (_actNr ||= new Map((S.data.activiteiten || []).map((a) => [a.Nummer, a]))).get(n);
   let _stukId = null;
   const stukVanId = (id) => (_stukId ||= new Map((S.data.stukken || []).map((x) => [x.id, x]))).get(id);
   // "di 17 nov"
@@ -102,10 +104,11 @@
   }
 
 
-  function themaChips(ids, klikbaar) {
+  // gekozen (een lijst, ook leeg): de chips zijn knoppen die de Agenda op dat thema filteren, ingedrukt als ze gekozen zijn
+  function themaChips(ids, gekozen) {
     if (!ids || !ids.length) return "";
-    return `<span class="tchips">${ids.map((id) => klikbaar
-      ? `<button type="button" class="tchip" data-vthema="${esc(id)}" aria-pressed="${!!(S.af && opAgenda() && S.af.thema.includes(id))}" title="Filter de agenda op ${esc(S.T.naam(id))}">${esc(S.T.naam(id))}</button>`
+    return `<span class="tchips">${ids.map((id) => gekozen
+      ? `<button type="button" class="tchip" data-vthema="${esc(id)}" aria-pressed="${gekozen.includes(id)}" title="Filter de agenda op ${esc(S.T.naam(id))}">${esc(S.T.naam(id))}</button>`
       : `<span class="tchip">${esc(S.T.naam(id))}</span>`).join("")}</span>`;
   }
   const opAgenda = () => location.hash.slice(1).split(/[/?]/)[0] === "agenda";
@@ -118,7 +121,6 @@
     return `<span class="status ${cls}"><span class="dot" aria-hidden="true"></span>${esc(hoofd(s.toLowerCase()))}</span>`;
   }
 
-  const onthoud = (fn, sleutel) => { const m = new Map(); return (z) => { const k = sleutel(z); let t = m.get(k); if (!t) m.set(k, (t = fn(z))); return t; }; };
   let tekstenBelofte = null;
   const laadTeksten = () => tekstenBelofte || (tekstenBelofte = load("data/tk/teksten.json", {}).then((t) => (S.data.teksten = t || {})));
 
@@ -153,9 +155,9 @@
   const motieA = (z, extern) => (z && (z.soort === "Motie" || z.soort === "Amendement")
     ? `<a href="${esc(motieHref(z))}">`
     : `<a href="${esc(extern)}" target="_blank" rel="noopener">`);
-  // de rij van een Kamerbrief, vraag of antwoord op de site (MRThemas.stukRij)
+  // de rij van een Kamerbrief, vraag of antwoord op de site (MRRegels.stukRij; regels.js laadt na dit bestand, dus pas bij gebruik)
   let _stukRij = null;
-  const stukHref = (x, slug) => lijstHref(...(_stukRij ||= window.MRThemas.stukRij(S.data.stukken))(x), slug);
+  const stukHref = (x, slug) => lijstHref(...(_stukRij ||= window.MRRegels.stukRij(S.data.stukken))(x), slug);
 
-  window.MRKern = Object.assign(K, { S, $, esc, MAANDEN_KORT, MAANDEN, VANDAAG, NIEUW_VANAF, grensIndex, overDagen, termijn, WEEKDAGEN, GRENS_LABEL, fmtDatum, fmtKort, fmtTijdstip, nl, hoofd, klein, ico, sortKey, load, uitslagPill, uniek, SOORT_PAGINA, soortTag, extLink, zaakVanNr, stukVanId, dagKort, stemStatus, themaChips, opAgenda, arr, statusPill, onthoud, laadTeksten, motiesEnAmendementen, eersteIndiener, indienersTekst, indienerKort, APPRECIATIES, appreciatie, motieA, stukHref });
+  window.MRKern = Object.assign(K, { S, $, esc, MAANDEN_KORT, MAANDEN, VANDAAG, grensIndex, termijn, WEEKDAGEN, GRENS_LABEL, fmtDatum, fmtKort, fmtTijdstip, nl, hoofd, klein, ico, sortKey, load, uitslagPill, uniek, soortTag, extLink, zaakVanNr, actVanNr, stukVanId, dagKort, stemStatus, themaChips, opAgenda, arr, statusPill, onthoud, laadTeksten, motiesEnAmendementen, eersteIndiener, indienersTekst, indienerKort, APPRECIATIES, appreciatie, motieA, stukHref });
 })();

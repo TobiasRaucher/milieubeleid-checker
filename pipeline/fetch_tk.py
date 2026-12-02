@@ -329,7 +329,7 @@ def procedurevergaderingen(com_sectoren, start, relevant):
                                      "Voortouwnaam", "Voortouwafkorting", "Besloten", "Noot"]}
         doc = next(iter(a.get("Document") or []), None)
         tk_link = f"https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id={a.get('Nummer')}"
-        out.update({"SoortWeergave": "Procedurevergadering", "agendapunten": punten, "bewindspersonen": [], "voorzitter": None,
+        out.update({"agendapunten": punten, "bewindspersonen": [], "voorzitter": None,
                     "deelnemers": [], "zaal": a.get("Locatie"), "tkLink": tk_link,
                     "sectoren": com_sectoren[a.get("Voortouwafkorting")],
                     "besluitenlijst": {"docId": doc["Id"], "id": doc.get("DocumentNummer"), "bestand": bestandssoort(doc.get("ContentType")),
@@ -444,14 +444,7 @@ def normaliseer_activiteit(a):
                 zalen.append(x["Naam"])
     zaal = a.get("Locatie") or next((z for z in zalen if z), None) or ("Plenaire zaal" if (a.get("Soort") or "").startswith("Plenair") else None)
     out = {k: a.get(k) for k in ["Id", "Nummer", "Soort", "Onderwerp", "Datum", "Aanvangstijd", "Eindtijd", "Locatie", "Status", "Voortouwnaam", "Voortouwafkorting", "Besloten", "Noot"]}
-    # naam voor de lezer; dezelfde namen als typeNaam() in assets/themas.js (de site) en de titels in agenda.ics
-    weergave = {"Plenair debat (initiatiefwetgeving)": "Plenair debat (wetgeving)", "Inbreng verslag (wetsvoorstel)": "Inbreng verslag"}.get(a.get("Soort"), a.get("Soort"))
-    m = re.match(r"Plenair debat \((.+)\)", weergave or "")
-    if m:
-        sub = m.group(1).lower()
-        weergave = "Plenair debat" if sub == "debat" else (sub.capitalize() if sub.endswith("debat") or sub == "interpellatie" else f"Plenair debat ({sub})")
     out.update({
-        "SoortWeergave": weergave,
         "agendapunten": agendapunten,
         "bewindspersonen": bewinds,
         # ministeries van de bewindspersonen en van de stukken op de agenda (filter Ministerie op Agenda)
@@ -562,8 +555,12 @@ def ministerie_uit_functie(functie):
     f = (functie or "").strip()
     if re.match(r"minister-president", f, re.I):
         return "Algemene Zaken"
-    m = re.match(r"(?:minister|staatssecretaris)(?: van staat)? (?:van|voor) (.+)$", f, re.I)
-    return re.sub(r"^(de|het) ", "", m[1], flags=re.I) if m else None
+    m = re.match(r"(?:minister|staatssecretaris)(?: van staat)? (van|voor) (.+)$", f, re.I)
+    if not m:
+        return None
+    naam = re.sub(r"^(de|het) ", "", m[2], flags=re.I)
+    # "minister voor X" is een portefeuille binnen een ministerie (config.json, "portefeuilles"); onbekend: de portefeuille zelf
+    return (CONFIG.get("portefeuilles") or {}).get(naam, naam) if m[1].lower() == "voor" else naam
 
 
 def stukken(start):

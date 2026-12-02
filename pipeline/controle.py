@@ -15,9 +15,15 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from maak_ics import agenda_sleutel
+import unicodedata
 
 ROOT = Path(__file__).resolve().parent.parent
+
+
+def agenda_sleutel(datum, titel):
+    """Zelfde regel als MRThemas.agendaSleutel (assets/themas.js): kleine letters zonder accenten, de eerste 20 tekens."""
+    t = "".join(c for c in unicodedata.normalize("NFKD", titel or "") if not "\u0300" <= c <= "\u036f").lower()
+    return f"{datum or ''}|{t[:20]}"
 NL = ZoneInfo("Europe/Amsterdam")
 MAX_UREN = 24          # langer geen nieuwe data: alarm
 MAX_DALING = 0.10      # grotere daling van een aantal in meta.json in een dag: alarm

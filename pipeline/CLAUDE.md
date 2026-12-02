@@ -22,7 +22,8 @@ Geldt naast de root `CLAUDE.md`. Selectie aanpassen gebeurt in `config.json`, no
 - Soorten activiteiten: `ACTIVITEIT_SOORTEN` in `fetch_tk.py`, inclusief inbrengtermijnen
   (Inbreng schriftelijk overleg, Inbreng verslag, Inbreng feitelijke vragen).
 - Elke activiteit krijgt `ministeries`: de ministeries van de bewindspersonen en van de stukken op de agenda
-  (`ministerie_uit_functie()`: "minister van X" wordt X, de minister-president Algemene Zaken, wie geen bewindspersoon is niets).
+  (`ministerie_uit_functie()`: "minister van X" wordt X, de minister-president Algemene Zaken, wie geen bewindspersoon is niets;
+  "minister voor X" is een portefeuille en wordt het ministerie uit `portefeuilles` in `config.json`).
   De site leest dit veld (filter Ministerie op Agenda).
 - `meta.json` telt wat na de run in de bestanden staat (`schrijf()` geeft dat aantal): mislukt een stap, dan blijft de vorige
   data staan, telt die mee en staat de fout in `fouten`.
@@ -125,7 +126,7 @@ Elk met het hoofddocument (memorie van toelichting of jaarverslag) met `zaak`, `
 
 ## Overige scripts
 
-- `maak_ics.py`: `data/agenda.ics` met geplande en recente activiteiten plus mijlpalen met vaste datum; inbrengtermijnen
+- `maak_ics.js`: `data/agenda.ics` met geplande en recente activiteiten plus mijlpalen met vaste datum, met de regels van de site (`themas.js`, `regels.js`); inbrengtermijnen
   als hele dag. De abonneerknop is weg, de feed blijft voor bestaande abonnementen.
 - `themas_noscript.js`: thema's met tellingen in het `<noscript>`-blok van `index.html`.
 - `themas_review.js`: wekelijkse review (zie `assets/CLAUDE.md`, Thema's).

@@ -35,8 +35,13 @@
   // tekst in kleine letters zonder accenten; de regels in data/themas.json gaan daarvan uit
   const norm = (s) => String(s ?? "").normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase();
   // een eigen agendaregel (data/agenda.json) en een Kameractiviteit op dezelfde dag met hetzelfde begin van de titel zijn hetzelfde;
-  // zelfde regel in pipeline/maak_ics.py (agenda_sleutel)
+  // zelfde regel in pipeline/controle.py (agenda_sleutel)
   const agendaSleutel = (datum, titel) => `${datum || ""}|${norm(titel).slice(0, 20)}`;
+  // fn(x) één keer per sleutel k(x)
+  const onthoud = (fn, k) => { const m = new Map(); return (x) => { const id = k(x); if (!m.has(id)) m.set(id, fn(x)); return m.get(id); }; };
+  // samenvatting (data/debatten.json) per activiteitnummer (activiteit en extraActiviteiten). Alleen op nummer: een samenvatting
+  // zonder nummer hoort bij geen activiteit. Eén regel voor Agenda, thema's en zoeken (ook maak_ics.js en controle.py koppelen zo).
+  const samenvattingPerActiviteit = (debatten) => new Map([...(debatten || [])].reverse().flatMap((d) => [d.activiteit, ...(d.extraActiviteiten || [])].filter(Boolean).map((n) => [n, d])));
   const sleutel = {
     zaak: (z) => "zaak:" + z.nummer,
     stuk: (s) => "stuk:" + s.id,
@@ -130,7 +135,7 @@
   const fractie = (f) => { const n = String(f || "").replace(/\s*\(.*\)\s*$/, "").replace(/^Lid\s+/i, "").trim(); return FRACTIE_ALIAS[norm(n).trim()] || n; };
   const DEBAT_SOORTEN = ["Commissiedebat", "Plenair debat", "Tweeminutendebat", "Wetgevingsoverleg", "Notaoverleg", "Rondetafelgesprek", "Technische briefing", "Hoorzitting", "Dertigledendebat", "Debat"];
   const isDebat = (a) => DEBAT_SOORTEN.includes(a.Soort) || (a.Soort || "").startsWith("Plenair debat");
-  // naam van een soort vergadering; fetch_tk.py geeft activiteiten dezelfde naam als SoortWeergave (ook voor agenda.ics)
+  // naam van een soort vergadering voor de lezer (site, zoeken en agenda.ics)
   const TYPE_NORM = { "Plenair debat (tweeminutendebat)": "Tweeminutendebat", "Plenair debat (interpellatie)": "Interpellatie", "Plenair debat (debat)": "Plenair debat", "Plenair debat (dertigledendebat)": "Dertigledendebat", "Plenair debat (initiatiefwetgeving)": "Plenair debat (wetgeving)", "Inbreng verslag (wetsvoorstel)": "Inbreng verslag" };
   const typeNaam = (s) => TYPE_NORM[s] || s || "Overig";
 
@@ -208,6 +213,14 @@
     return [...per.values()].map((l) => { l.sort((a, b) => sl(b).localeCompare(sl(a))); return { ...l[0], eerder: l.slice(1) }; });
   }
 
+  // eigen mijlpalen (data/agenda.json) die niet al als Kameractiviteit (gepland of uitgevoerd) of samenvatting op die dag staan
+  // (agendaSleutel); één regel voor Agenda, thema's, zoeken en agenda.ics
+  function eigenAgenda(data) {
+    const bekend = new Set([...(data.activiteiten || []).filter((a) => a.Datum && (a.Status === "Gepland" || a.Status === "Uitgevoerd")).map((a) => agendaSleutel(dagNL(a.Datum), a.Onderwerp)),
+      ...(data.debatten || []).map((d) => agendaSleutel(d.datum, d.titel))]);
+    return (data.agenda || []).filter((i) => !bekend.has(agendaSleutel(i.datum, i.titel)));
+  }
+
   // commissieverzoek zonder aanhef: "Aan de minister van X - Verzoek om ..." -> "Verzoek om ..."
   const verzoekTitel = (v) => String(v.onderwerp || "").replace(/^Aan [^-]+?\s*-\s*/i, "");
 
@@ -237,27 +250,22 @@
     }
     // vergaderingen: samenvattingen en uitgevoerde activiteiten zonder samenvatting
     const perNummer = new Map(acts.map((a) => [a.Nummer, a]));
-    const samengevat = new Set(debatten.flatMap((d) => [d.activiteit, ...(d.extraActiviteiten || [])]).filter(Boolean));
-    const losSamengevat = debatten.filter((d) => !d.activiteit);
-    const isSamengevat = (a) => samengevat.has(a.Nummer) || losSamengevat.some((d) => d.datum === dagNL(a.Datum) && d.type === a.Soort);
+    const samengevat = samenvattingPerActiviteit(debatten);
     for (const d of debatten) {
       const a = perNummer.get(d.activiteit);
       uit.push({ sleutel: sleutel.debat(d.activiteit || d.id), soort: "vergadering", datum: d.datum, titel: d.titel, overig: agendapunten(a), ref: d, vanThema: "debat", momenten: [] });
     }
     for (const a of acts) {
-      if (!isDebat(a) || a.Status !== "Uitgevoerd" || !a.Datum || isSamengevat(a)) continue;
+      if (!isDebat(a) || a.Status !== "Uitgevoerd" || !a.Datum || samengevat.has(a.Nummer)) continue;
       uit.push({ sleutel: sleutel.debat(a.Nummer), soort: "vergadering", datum: dagNL(a.Datum), titel: a.Onderwerp, overig: agendapunten(a), ref: a, vanThema: "act", momenten: [] });
     }
-    // agenda: geplande activiteiten en eigen mijlpalen (zelfde ontdubbeling als de tab Agenda)
-    const gezien = new Set();
+    // agenda: geplande activiteiten en eigen mijlpalen (eigenAgenda)
     for (const a of acts) {
       if (a.Status !== "Gepland") continue;
       const datum = dagNL(a.Datum);
-      gezien.add(agendaSleutel(datum, a.Onderwerp));
       uit.push({ sleutel: sleutel.debat(a.Nummer), soort: "agenda", datum, titel: a.Onderwerp, overig: agendapunten(a), ref: a, vanThema: "act", momenten: datum ? [{ label: typeNaam(a.Soort), datum, titel: a.Onderwerp }] : [] });
     }
-    for (const i of data.agenda || []) {
-      if (gezien.has(agendaSleutel(i.datum, i.titel))) continue;
+    for (const i of eigenAgenda(data)) {
       uit.push({ sleutel: sleutel.agenda(i), soort: "agenda", datum: i.datum, titel: i.titel, overig: [], ref: i, vanThema: "agenda", momenten: i.datum ? [{ label: i.type || "Mijlpaal", datum: i.datum, titel: i.titel }] : [] });
     }
     // kerndocumenten: alleen de nieuwste editie per reeks (de eerdere staan erbij op de tab Kerndocumenten)
@@ -275,7 +283,6 @@
     const onderwerpen = (a) => ((a && a.agendapunten) || []).map((ap) => ap.onderwerp);
     const geldig = (l) => sorteer(l.filter((s) => PER_SLUG.has(s)));
     let actPerNr = null, stukPerZaak = null;
-    const onthoud = (fn, k) => { const m = new Map(); return (x) => { const id = k(x); if (!m.has(id)) m.set(id, fn(x)); return m.get(id); }; };
     const TH = {
       zaak: onthoud((z) => T.item(sleutel.zaak(z), korteTitel(z), [], ds(z)), (z) => z.nummer),
       stuk: onthoud((x) => T.item(sleutel.stuk(x), stukTitel(x), [], ds(x)), (x) => x.id),
@@ -332,16 +339,6 @@
     return slug ? `#themas/${slug}?type=${param}${open ? "&" + open : ""}` : `#${LIJST_PAGINA[param]}${open ? "?" + open : ""}`;
   };
   const motieHref = (z, slug) => lijstHref(z.soort === "Amendement" ? "amendementen" : "moties", z.nummer, slug);
-  // rij van een stuk: een Kamerbrief op Kamerbrieven; een vraag of antwoord in de rij van zijn zaak op Kamervragen, met als
-  // sleutel de vraag, anders het eerste antwoord (zoals vraagRijen() in app.js). Geeft (x) => [param, sleutel] voor lijstHref.
-  function stukRij(stukken) {
-    const rij = new Map();
-    for (const x of [...stukken].sort((a, b) => (a.datum || "").localeCompare(b.datum || ""))) {
-      if (!x.zaak || x.soort === "Brief regering") continue;
-      if (x.soort === "Schriftelijke vragen" || !rij.has(x.zaak)) rij.set(x.zaak, x.id);
-    }
-    return (x) => (x.soort === "Brief regering" ? ["kamerbrieven", x.id] : ["kamervragen", rij.get(x.zaak) || x.id]);
-  }
   // achternaam met tussenvoegsel, zoals in de tabellen: "J.P. (Jimmy) Dijk" -> "Dijk", "A. de Jong" -> "de Jong"
   const achternaam = (n) => String(n || "").replace(/^(?:[A-ZÀ-Ýa-z]{1,3}\.)+\s*(?:\([^)]*\)\s*)?/, "");
 
@@ -354,5 +351,5 @@
     return `https://www.tweedekamer.nl/zoeken?q=${encodeURIComponent(z.nummer)}`;
   }
 
-  return { THEMAS, SOORTEN, maak, tkUrl, kerndocumenten, kerndocReeksen, metRapport, norm, sleutel, agendaSleutel, bronItems, themasVoor, sortKey, lijstHref, motieHref, stukRij, achternaam, korteTitel, stukTitel, stukSoort, kamerstukLabel, verzoekTitel, typeNaam, kamerstuk, fractie, isDebat, dagNL };
+  return { THEMAS, SOORTEN, maak, tkUrl, kerndocumenten, kerndocReeksen, metRapport, norm, agendaSleutel, bronItems, themasVoor, sortKey, onthoud, samenvattingPerActiviteit, eigenAgenda, lijstHref, motieHref, achternaam, korteTitel, stukTitel, stukSoort, kamerstukLabel, verzoekTitel, typeNaam, kamerstuk, fractie, isDebat, dagNL };
 });

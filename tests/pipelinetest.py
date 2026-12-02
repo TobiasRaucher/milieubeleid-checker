@@ -104,8 +104,8 @@ gelijk(bron.odata("Zaak", {"$expand": "zwaar"}, terugval={}), [1], "terugval na 
 # ministerie uit een functie (ook de filter Ministerie op Agenda)
 M = fetch_tk.ministerie_uit_functie
 gelijk([M("minister van Klimaat en Groene Groei"), M("minister-president"), M("Tweede Kamerlid"), M(None),
-        M("voorzitter van de vaste commissie voor Financiën"), M("minister voor de Volkshuisvesting")],
-       ["Klimaat en Groene Groei", "Algemene Zaken", None, None, None, "Volkshuisvesting"], "ministerie_uit_functie")
+        M("voorzitter van de vaste commissie voor Financiën"), M("minister voor de Volkshuisvesting"), M("minister voor Natuur en Stikstof"), M("minister van Volkshuisvesting en Ruimtelijke Ordening")],
+       ["Klimaat en Groene Groei", "Algemene Zaken", None, None, None, "Volkshuisvesting", "Landbouw, Natuur en Voedselkwaliteit", "Volkshuisvesting en Ruimtelijke Ordening"], "ministerie_uit_functie")
 
 # samenvoegen in main(): uitstel bij Kamervragen, stemmingen alleen van gevolgde zaken
 vr = [{"soort": "Schriftelijke vragen", "zaak": "Z1"}, {"soort": "Brief regering", "zaak": "Z1"}]
