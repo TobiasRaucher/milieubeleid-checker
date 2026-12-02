@@ -1,5 +1,44 @@
 [
  {
+  "id": "86d48cf8-de96-4cf7-afd2-8560f329d8e0",
+  "nummer": "2026Z27052",
+  "soort": "Amendement",
+  "titel": "Vaststelling van de begrotingsstaten van Volkshuisvesting en Ruimtelijke Ordening (XXII) voor het jaar 2027",
+  "onderwerp": "Amendement van het lid Flach over middelen voor de aanpak van regeldruk binnen volkshuisvesting en ruimtelijke ordening",
+  "citeertitel": null,
+  "gestartOp": "2026-12-02",
+  "vergaderjaar": "2026-2027",
+  "afgedaan": false,
+  "kabinetsappreciatie": "Nog niet bekend",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 37020,
+    "toevoeging": "XXII",
+    "titel": "Vaststelling van de begrotingsstaten van Volkshuisvesting en Ruimtelijke Ordening (XXII) voor het jaar 2027"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "A.J. Flach",
+    "fractie": "SGP",
+    "relatie": "Indiener"
+   }
+  ],
+  "besluiten": [],
+  "uitslag": "in behandeling",
+  "stemtelling": null,
+  "sectoren": [
+   "ruimte-mobiliteit"
+  ],
+  "document": null,
+  "docId": null,
+  "bestand": null,
+  "volgnummer": null,
+  "tkLink": null,
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z27052"
+ },
+ {
   "id": "f1ef08de-4f61-4d94-8173-7bea0d6231e3",
   "nummer": "2026Z26992",
   "soort": "Amendement",
