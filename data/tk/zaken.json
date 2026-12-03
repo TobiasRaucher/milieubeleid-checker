@@ -134,11 +134,11 @@
   "sectoren": [
    "ruimte-mobiliteit"
   ],
-  "document": null,
-  "docId": null,
-  "bestand": null,
-  "volgnummer": null,
-  "tkLink": null,
+  "document": "2026D63116",
+  "docId": "982cce22-3046-443d-8afc-6130fc62e982",
+  "bestand": "DOCX",
+  "volgnummer": 18,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z27209&did=2026D63116",
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z27209"
  },
  {
@@ -33613,8 +33613,8 @@
     "stemmen": []
    },
    {
-    "soort": null,
-    "tekst": null,
+    "soort": "Leveren inbreng",
+    "tekst": "Inbreng geleverd.",
     "stemmingssoort": null,
     "datum": "2026-12-03",
     "stemmen": []

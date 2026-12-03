@@ -1816,7 +1816,7 @@
   "Noot": null,
   "agendapunten": [
    {
-    "volgorde": 10,
+    "volgorde": 13,
     "onderwerp": "Kwartaalrapportage lopende EU-dossiers milieu en transport – derde kwartaal 2026",
     "zaken": [
      "2026Z26799"
@@ -1826,7 +1826,7 @@
     "stukken": []
    },
    {
-    "volgorde": 13,
+    "volgorde": 16,
     "onderwerp": "Appreciaties van moties ingediend tijdens het wetgevingsoverleg Water van 24 november 2026",
     "zaken": [
      "2026Z26792"
@@ -3028,6 +3028,23 @@
       "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z26161&did=2026D60656"
      }
     ]
+   },
+   {
+    "volgorde": 4,
+    "onderwerp": "Geannoteerde agenda Landbouw- en Visserijraad 14 en 15 december 2026",
+    "stukken": [
+     {
+      "kamerstuk": null,
+      "soort": "Brief regering",
+      "datum": "2026-12-03",
+      "onderwerp": "Geannoteerde agenda Landbouw- en Visserijraad 14 en 15 december 2026",
+      "ondertekenaar": "J. van Essen",
+      "functie": "minister van Landbouw, Visserij, Voedselzekerheid en Natuur",
+      "zaak": "2026Z27203",
+      "document": "2026D63102",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z27203&did=2026D63102"
+     }
+    ]
    }
   ],
   "bewindspersonen": [],
@@ -3051,7 +3068,7 @@
   "Aanvangstijd": "2026-12-03T14:00:00+01:00",
   "Eindtijd": "2026-12-03T14:00:00+01:00",
   "Locatie": null,
-  "Status": "Gepland",
+  "Status": "Uitgevoerd",
   "Voortouwnaam": "vaste commissie voor Klimaat en Groene Groei",
   "Voortouwafkorting": "K&GG",
   "Besloten": true,
@@ -3184,6 +3201,331 @@
       "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z27075&did=2026D62758"
      }
     ]
+   },
+   {
+    "volgorde": 6,
+    "onderwerp": "Moties ingediend tijdens het debat",
+    "stukken": [
+     {
+      "kamerstuk": "37020-XXII-26",
+      "soort": "Motie",
+      "datum": "2026-12-03",
+      "onderwerp": "Motie van het lid Nobel c.s.",
+      "ondertekenaar": "J.N.J. Nobel",
+      "functie": "Tweede Kamerlid",
+      "zaak": "2026Z27235",
+      "document": "2026D63155",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z27235&did=2026D63155"
+     },
+     {
+      "kamerstuk": "37020-XXII-43",
+      "soort": "Motie",
+      "datum": "2026-12-03",
+      "onderwerp": "Motie van het lid Beckerman",
+      "ondertekenaar": "S.M. Beckerman",
+      "functie": "Tweede Kamerlid",
+      "zaak": "2026Z27256",
+      "document": "2026D63194",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z27256&did=2026D63194"
+     },
+     {
+      "kamerstuk": "37020-XXII-28",
+      "soort": "Motie",
+      "datum": "2026-12-03",
+      "onderwerp": "Motie van het lid Clemminck",
+      "ondertekenaar": "D.R.F. Clemminck",
+      "functie": "Tweede Kamerlid",
+      "zaak": "2026Z27237",
+      "document": "2026D63157",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z27237&did=2026D63157"
+     },
+     {
+      "kamerstuk": "37020-XXII-24",
+      "soort": "Motie",
+      "datum": "2026-12-03",
+      "onderwerp": "Motie van het lid De Hoop c.s.",
+      "ondertekenaar": "H.E. de Hoop",
+      "functie": "Tweede Kamerlid",
+      "zaak": "2026Z27232",
+      "document": "2026D63152",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z27232&did=2026D63152"
+     },
+     {
+      "kamerstuk": "37020-XXII-30",
+      "soort": "Motie",
+      "datum": "2026-12-03",
+      "onderwerp": "Motie van het lid Steen c.s.",
+      "ondertekenaar": "H.S. Steen",
+      "functie": "Tweede Kamerlid",
+      "zaak": "2026Z27239",
+      "document": "2026D63159",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z27239&did=2026D63159"
+     },
+     {
+      "kamerstuk": "37020-XXII-19",
+      "soort": "Motie",
+      "datum": "2026-12-03",
+      "onderwerp": "Motie van het lid Mooiman c.s.",
+      "ondertekenaar": "J. Mooiman",
+      "functie": "Tweede Kamerlid",
+      "zaak": "2026Z27226",
+      "document": "2026D63145",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z27226&did=2026D63145"
+     },
+     {
+      "kamerstuk": "37020-XXII-25",
+      "soort": "Motie",
+      "datum": "2026-12-03",
+      "onderwerp": "Motie van het lid De Hoop c.s.",
+      "ondertekenaar": "H.E. de Hoop",
+      "functie": "Tweede Kamerlid",
+      "zaak": "2026Z27234",
+      "document": "2026D63154",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z27234&did=2026D63154"
+     },
+     {
+      "kamerstuk": "37020-XXII-45",
+      "soort": "Motie",
+      "datum": "2026-12-03",
+      "onderwerp": "Motie van het lid Beckerman",
+      "ondertekenaar": "S.M. Beckerman",
+      "functie": "Tweede Kamerlid",
+      "zaak": "2026Z27259",
+      "document": "2026D63197",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z27259&did=2026D63197"
+     },
+     {
+      "kamerstuk": "37020-XXII-31",
+      "soort": "Motie",
+      "datum": "2026-12-03",
+      "onderwerp": "Motie van de leden Van Houwelingen en Russcher",
+      "ondertekenaar": "P. van Houwelingen",
+      "functie": "Tweede Kamerlid",
+      "zaak": "2026Z27242",
+      "document": "2026D63168",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z27242&did=2026D63168"
+     },
+     {
+      "kamerstuk": "37020-XXII-47",
+      "soort": "Motie",
+      "datum": "2026-12-03",
+      "onderwerp": "Motie van het lid Wiersma c.s.",
+      "ondertekenaar": "F.M. Wiersma",
+      "functie": "Tweede Kamerlid",
+      "zaak": "2026Z27261",
+      "document": "2026D63199",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z27261&did=2026D63199"
+     },
+     {
+      "kamerstuk": "37020-XXII-40",
+      "soort": "Motie",
+      "datum": "2026-12-03",
+      "onderwerp": "Motie van het lid Grinwis c.s.",
+      "ondertekenaar": "P.A. Grinwis",
+      "functie": "Tweede Kamerlid",
+      "zaak": "2026Z27252",
+      "document": "2026D63188",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z27252&did=2026D63188"
+     },
+     {
+      "kamerstuk": "37020-XXII-41",
+      "soort": "Motie",
+      "datum": "2026-12-03",
+      "onderwerp": "Motie van het lid Grinwis c.s.",
+      "ondertekenaar": "P.A. Grinwis",
+      "functie": "Tweede Kamerlid",
+      "zaak": "2026Z27254",
+      "document": "2026D63192",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z27254&did=2026D63192"
+     },
+     {
+      "kamerstuk": "37020-XXII-38",
+      "soort": "Motie",
+      "datum": "2026-12-03",
+      "onderwerp": "Motie van het lid Mathijsen",
+      "ondertekenaar": "D.D. Mathijsen",
+      "functie": "Tweede Kamerlid",
+      "zaak": "2026Z27250",
+      "document": "2026D63185",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z27250&did=2026D63185"
+     },
+     {
+      "kamerstuk": "37020-XXII-27",
+      "soort": "Motie",
+      "datum": "2026-12-03",
+      "onderwerp": "Motie van de leden Clemminck en Steen",
+      "ondertekenaar": "D.R.F. Clemminck",
+      "functie": "Tweede Kamerlid",
+      "zaak": "2026Z27236",
+      "document": "2026D63156",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z27236&did=2026D63156"
+     },
+     {
+      "kamerstuk": "37020-XXII-42",
+      "soort": "Motie",
+      "datum": "2026-12-03",
+      "onderwerp": "Motie van het lid Beckerman",
+      "ondertekenaar": "S.M. Beckerman",
+      "functie": "Tweede Kamerlid",
+      "zaak": "2026Z27255",
+      "document": "2026D63193",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z27255&did=2026D63193"
+     },
+     {
+      "kamerstuk": "37020-XXII-46",
+      "soort": "Motie",
+      "datum": "2026-12-03",
+      "onderwerp": "Motie van het lid Beckerman",
+      "ondertekenaar": "S.M. Beckerman",
+      "functie": "Tweede Kamerlid",
+      "zaak": "2026Z27260",
+      "document": "2026D63198",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z27260&did=2026D63198"
+     },
+     {
+      "kamerstuk": "37020-XXII-23",
+      "soort": "Motie",
+      "datum": "2026-12-03",
+      "onderwerp": "Motie van het lid Mooiman c.s.",
+      "ondertekenaar": "J. Mooiman",
+      "functie": "Tweede Kamerlid",
+      "zaak": "2026Z27231",
+      "document": "2026D63151",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z27231&did=2026D63151"
+     },
+     {
+      "kamerstuk": "37020-XXII-44",
+      "soort": "Motie",
+      "datum": "2026-12-03",
+      "onderwerp": "Motie van het lid Beckerman",
+      "ondertekenaar": "S.M. Beckerman",
+      "functie": "Tweede Kamerlid",
+      "zaak": "2026Z27258",
+      "document": "2026D63196",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z27258&did=2026D63196"
+     },
+     {
+      "kamerstuk": "37020-XXII-21",
+      "soort": "Motie",
+      "datum": "2026-12-03",
+      "onderwerp": "Motie van het lid Mooiman c.s.",
+      "ondertekenaar": "J. Mooiman",
+      "functie": "Tweede Kamerlid",
+      "zaak": "2026Z27229",
+      "document": "2026D63148",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z27229&did=2026D63148"
+     },
+     {
+      "kamerstuk": "37020-XXII-29",
+      "soort": "Motie",
+      "datum": "2026-12-03",
+      "onderwerp": "Motie van het lid Clemminck",
+      "ondertekenaar": "D.R.F. Clemminck",
+      "functie": "Tweede Kamerlid",
+      "zaak": "2026Z27238",
+      "document": "2026D63158",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z27238&did=2026D63158"
+     },
+     {
+      "kamerstuk": "37020-XXII-20",
+      "soort": "Motie",
+      "datum": "2026-12-03",
+      "onderwerp": "Motie van de leden Mooiman en Clemminck",
+      "ondertekenaar": "J. Mooiman",
+      "functie": "Tweede Kamerlid",
+      "zaak": "2026Z27227",
+      "document": "2026D63146",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z27227&did=2026D63146"
+     },
+     {
+      "kamerstuk": "37020-XXII-32",
+      "soort": "Motie",
+      "datum": "2026-12-03",
+      "onderwerp": "Motie van het lid El Abassi",
+      "ondertekenaar": "I. el Abassi",
+      "functie": "Tweede Kamerlid",
+      "zaak": "2026Z27243",
+      "document": "2026D63170",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z27243&did=2026D63170"
+     },
+     {
+      "kamerstuk": "37020-XXII-33",
+      "soort": "Motie",
+      "datum": "2026-12-03",
+      "onderwerp": "Motie van het lid El Abassi",
+      "ondertekenaar": "I. el Abassi",
+      "functie": "Tweede Kamerlid",
+      "zaak": "2026Z27244",
+      "document": "2026D63171",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z27244&did=2026D63171"
+     },
+     {
+      "kamerstuk": "37020-XXII-35",
+      "soort": "Motie",
+      "datum": "2026-12-03",
+      "onderwerp": "Motie van de leden Flach en Grinwis",
+      "ondertekenaar": "A.J. Flach",
+      "functie": "Tweede Kamerlid",
+      "zaak": "2026Z27246",
+      "document": "2026D63176",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z27246&did=2026D63176"
+     },
+     {
+      "kamerstuk": "37020-XXII-34",
+      "soort": "Motie",
+      "datum": "2026-12-03",
+      "onderwerp": "Motie van het lid El Abassi",
+      "ondertekenaar": "I. el Abassi",
+      "functie": "Tweede Kamerlid",
+      "zaak": "2026Z27245",
+      "document": "2026D63172",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z27245&did=2026D63172"
+     },
+     {
+      "kamerstuk": "37020-XXII-22",
+      "soort": "Motie",
+      "datum": "2026-12-03",
+      "onderwerp": "Motie van het lid Mooiman c.s.",
+      "ondertekenaar": "J. Mooiman",
+      "functie": "Tweede Kamerlid",
+      "zaak": "2026Z27230",
+      "document": "2026D63149",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z27230&did=2026D63149"
+     },
+     {
+      "kamerstuk": "37020-XXII-36",
+      "soort": "Motie",
+      "datum": "2026-12-03",
+      "onderwerp": "Motie van het lid Mathijsen",
+      "ondertekenaar": "D.D. Mathijsen",
+      "functie": "Tweede Kamerlid",
+      "zaak": "2026Z27247",
+      "document": "2026D63178",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z27247&did=2026D63178"
+     },
+     {
+      "kamerstuk": "37020-XXII-39",
+      "soort": "Motie",
+      "datum": "2026-12-03",
+      "onderwerp": "Motie van de leden Grinwis en De Hoop",
+      "ondertekenaar": "P.A. Grinwis",
+      "functie": "Tweede Kamerlid",
+      "zaak": "2026Z27251",
+      "document": "2026D63186",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z27251&did=2026D63186"
+     },
+     {
+      "kamerstuk": "37020-XXII-37",
+      "soort": "Motie",
+      "datum": "2026-12-03",
+      "onderwerp": "Motie van het lid Mathijsen",
+      "ondertekenaar": "D.D. Mathijsen",
+      "functie": "Tweede Kamerlid",
+      "zaak": "2026Z27249",
+      "document": "2026D63183",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z27249&did=2026D63183"
+     }
+    ]
    }
   ],
   "bewindspersonen": [
@@ -3293,7 +3635,7 @@
   "Aanvangstijd": "2026-12-03T10:00:00+01:00",
   "Eindtijd": "2026-12-03T14:00:00+01:00",
   "Locatie": null,
-  "Status": "Gepland",
+  "Status": "Uitgevoerd",
   "Voortouwnaam": "vaste commissie voor Klimaat en Groene Groei",
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
