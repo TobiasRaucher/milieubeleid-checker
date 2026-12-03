@@ -4,6 +4,16 @@ Analysis of 2 Dec 2026 (desktop, 1440 wide, Chrome). It compares https://ikregee
 Read this before any UX or layout work that this file names. Line numbers (`~613`) are from `1c9fb8b`; a refactor of `regels.js`/`app.js` was in progress that day (Net binnen and the motie koppeling moved to `regels.js` as `netBinnen()` and `ingediendBij()`, `indienerKort` to `kern.js`), so find code by function name first (`graphify query` or grep). It is advice, not a rule: `DESIGN.md` and the root `CLAUDE.md` still win.
 Every recommendation says whether it fits the current rules or needs Tobias first.
 
+## Status (3 Dec 2026)
+
+Tobias chose on 2 Dec 2026: build everything except A7, A8, B4 and B6.
+- **Built:** A1 to A6, A9, A11, B1, B2, B3, B5, B7 and C1 to C11. DESIGN.md and `assets/CLAUDE.md` describe the result; this file keeps the reasoning.
+  For C7, the first option was chosen: meta at 13 muted, titles at 15/500.
+- **Not built:**
+  - A7, A8, B4 and B6 (rejected).
+  - A12, because it depends on A8.
+  - A10 (measured: the whole Overzicht render, chart included, takes about 30 ms after the data is in; the wait is the JSON, which the lists need themselves, so drawing the lists first gains far less than the 300 ms threshold).
+
 ## How to use this file (for agents)
 
 - Work one recommendation per commit, in the order of the tables below. Each one names its files, what "done" looks like and how to check it.
