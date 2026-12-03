@@ -340,8 +340,9 @@ button.tchip[aria-pressed="true"] { background: var(--accent); border-color: var
 .kopbalk > .kop > h1:last-child { margin-bottom: calc(var(--t-30) * -0.23); } /* de basislijn van de titel op de onderrand van het zoekveld, niet op de tekst erin (Tobias, 2 dec 2026); 0,23 em is de ruimte onder de basislijn bij regelhoogte 1,15 */
 .kopbalk > .werkbalk { flex: 0 0 auto; max-width: 100%; margin: 24px 0 0 auto; }
 .kopbalk > .werkbalk input[type=search] { width: 440px; } /* anders telt de werkbalk het zoekveld te smal en breekt hij binnen zichzelf af */
-.kopbalk > .werkbalk:has(> .schakelaar.klein) { flex-basis: 100%; flex-wrap: nowrap; } /* themapagina: zoekveld naast de onderdelen, in de breedte die overblijft (Tobias, 26 nov 2026) */
-.kopbalk > .werkbalk:has(> .schakelaar.klein) input[type=search] { width: auto; flex: 1 1 0; min-width: 160px; max-width: 440px; height: calc(var(--h-klein) + 10px); font-size: var(--t-18); letter-spacing: var(--sp-18); } /* even hoog als de schakelaar (36 + 2x4 + 2x1 rand), tekst als zijn knoppen */
+.kopbalk > .werkbalk:has(> .schakelaar) { flex-basis: 100%; flex-wrap: nowrap; margin-top: var(--ruimte-kop); }
+.kopbalk:has(> .werkbalk > .schakelaar) > .kop > h1:last-child { margin-bottom: 0; } /* de werkbalk staat eronder: gewoon 16 van de titel */ /* themapagina en Wetgeving: schakelaar links onder de titel, zoekveld rechts in de breedte die overblijft (Tobias, 26 nov 2026; Wetgeving sinds 3 dec 2026) */
+.kopbalk > .werkbalk:has(> .schakelaar) input[type=search] { width: auto; flex: 1 1 0; min-width: 160px; max-width: 440px; height: calc(var(--h-klein) + 10px); font-size: var(--t-18); letter-spacing: var(--sp-18); } /* even hoog als de schakelaar (36 + 2x4 + 2x1 rand), tekst als zijn knoppen */
 .kopbalk > .actieve-filters { flex-basis: 100%; margin: var(--ruimte-kop) 0 0; } /* geen ondermarge: de tabel eronder geeft de 16 */
 .kopbalk + .tablewrap { margin-top: var(--ruimte-kop); } /* werkbalk of actieve filters tot de inhoud: 16 op elke pagina */
 .facetten:empty { display: none; }
@@ -491,8 +492,7 @@ tbody tr.row .ltitel:focus-visible { outline: 2px solid var(--accent); outline-o
 .klap .body > :first-child { margin-top: 16px; }
 .list .motielijst li { padding: 0; border-top: 0; } /* de lijst in een uitgeklapte regel is geen Net binnen-regel */
 /* onderaan Net binnen: wat nog meer nieuw is na de eerste tien, met een rode lijn zoals de scheiding "Nieuw sinds" */
-.list li.nognieuw { margin: var(--s-16) calc(-1 * var(--kaart-pad)) 0; padding: var(--s-8) var(--kaart-pad) 0; border-top: 2px solid var(--alarm); color: var(--alarm-tekst); font-size: var(--t-12); line-height: 16px; }
-.list li.nognieuw a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.list li.nognieuw { margin: var(--s-16) calc(-1 * var(--kaart-pad)) 0; padding: var(--s-8) var(--kaart-pad) 0; border-top: 1px solid var(--line); color: var(--ink-2); /* rood blijft voor de grens; dit is een verwijzing (3 dec 2026) */ font-size: var(--t-12); line-height: 16px; }
 tbody tr.grens > td, .list li.grens { padding: 8px 0 0; border-top: 0; color: var(--alarm-tekst); font-size: var(--t-12); line-height: 16px; }
 .list li.grens { margin: 0 calc(-1 * var(--kaart-pad)); }
 /* "↑ Nieuw sinds ..." boven de lijn, "Eerder ↓" eronder */
@@ -562,8 +562,8 @@ tr.detail .wp-stap { background: var(--page); }
 .wtl > li > .datum { color: var(--ink); font-variant-numeric: tabular-nums; }
 .wtl > li > ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; color: var(--ink-2); }
 .wtl-zaken { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 4px; font-size: var(--t-14); }
-.wtl-zaak { margin: 0 -8px; }
-.wtl-zaak summary { display: grid; grid-template-columns: 144px minmax(0, 1fr); align-items: baseline; gap: 8px; padding: 4px 8px 4px 16px; cursor: pointer; list-style: none; color: var(--ink); }
+.wtl-zaak { margin: 0 calc(-1 * var(--s-16)); } /* tekst op de lijn van de regels erboven; de streep valt in de ruimte ervoor */
+.wtl-zaak summary { display: grid; grid-template-columns: 144px minmax(0, 1fr); align-items: baseline; gap: 8px; padding: var(--s-4) var(--s-16); cursor: pointer; list-style: none; color: var(--ink); }
 .wtl-zaak summary::-webkit-details-marker { display: none; }
 .wtl-zaak summary:hover, .wtl-zaak[open] { box-shadow: inset 4px 0 var(--accent); }
 .wtl-zaak summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 0; }

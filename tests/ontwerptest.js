@@ -5,7 +5,7 @@ const lees = (f) => fs.readFileSync(path.join(__dirname, "..", f), "utf8");
 
 const RUIMTE = new Set([0, 1, 2, 4, 8, 16, 24, 32, 48, 64, 96, 128]); // schaal van 8 (4 binnen kleine onderdelen); 1 en 2 alleen als bijstelling (3 dec 2026)
 // Bestaande uitzonderingen: plaats voor een icoon of uitlijning op een andere rand. Nieuwe alleen na overleg met Tobias.
-const UITZONDERING = [/^form\.zoek input$/, /^\.filters select$/, /^\.kopf \.facet > summary$/, /^\.motietabel thead \.schakelaar$/,
+const UITZONDERING = [/^form\.zoek input$/, /^\.filters select$/, /^\.kopf \.facet > summary$/,
   /^ol\.agendapunten$/, /^\.motietabel \.uitklap$/]; // .uitklap: top 11 zet het midden van de knop (32) op de eerste titelregel (16 + 22/2 - 32/2)
 const KLEUR_OK = /^#fff$/; // papier in de documentviewer, tekst op de skiplink
 

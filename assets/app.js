@@ -85,6 +85,12 @@
   MENU.addEventListener("mouseleave", () => MENU.classList.remove("dicht"));
   MENU.addEventListener("mouseenter", () => { if (!MENU.classList.contains("open")) MENU.classList.remove("dicht"); });
   MKNOP.addEventListener("click", () => zetMenu(!MENU.classList.contains("open")));
+  // "Alle …" boven een detailpagina: kwam je van die lijst, dan terug in de geschiedenis, met filters en scrollpositie (3 dec 2026)
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest(".terug a[href^='#']");
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey || !_hashVoor) return;
+    if (_hashVoor.split("?")[0] === a.getAttribute("href").split("?")[0]) { e.preventDefault(); _klik = false; history.back(); } // geen gewone klik: de scrollpositie komt terug
+  });
   MENU.addEventListener("keydown", (e) => {
     const items = MITEMS(), i = items.indexOf(document.activeElement);
     if (e.key === "Escape") { e.preventDefault(); zetMenu(false); MKNOP.focus(); }
@@ -131,7 +137,7 @@
   window.addEventListener("scroll", () => { _scrollBij.set(location.hash || "#overzicht", window.scrollY); }, { passive: true });
 
   let _overzichtGezien = false;
-  let _vorigeTab = null, _vorigPad = null;
+  let _vorigeTab = null, _vorigPad = null, _hashNu = null, _hashVoor = null; // _hashVoor: waar "Alle …" naar terug kan
   // Oude adressen: Vergaderingen (ook #debatten), Toezeggingen en Per fractie zijn opgegaan in de Agenda; wetsdossiers bestaan niet meer;
   // Stukken heet sinds 13 nov 2026 Vragen & Brieven (#vragen en #brieven); Kerndocumenten staan sinds 17 nov 2026 op #kerndocumenten/<groep>.
   function oudeRoute(tab, pad) {
@@ -198,7 +204,7 @@
       if (bewaard != null) setTimeout(() => window.scrollTo(0, bewaard), 0);
       else window.scrollTo(0, 0);
     }
-    _vorigPad = pad;
+    _vorigPad = pad; _hashVoor = _hashNu; _hashNu = location.hash;
     _klik = false;
     zetBoven();
     if (bind) bind();
@@ -266,7 +272,7 @@
         <section aria-labelledby="${id}-binnen"><div class="card"><div class="kaartkop"><h2 id="${id}-binnen">Net binnen</h2></div><ul class="list">
           ${netBinnenHtml(slug)}
         </ul><div class="kaartvoet">${voetBinnen}</div></div></section>
-        <section aria-labelledby="${id}-komt"><div class="card"><div class="kaartkop"><h2 id="${id}-komt">Komt eraan</h2></div><ul class="list">
+        <section aria-labelledby="${id}-komt"><div class="card"><div class="kaartkop"><h2 id="${id}-komt">Komt eraan</h2></div><ul class="list" data-totaal="${S.regels.komend(VANDAAG, slug).length}">
           ${komtEraan(slug)}
         </ul><div class="kaartvoet">${voetKomt}</div></div></section>
       </div>`;
@@ -276,6 +282,9 @@
       if (!b || !k || !b.lastElementChild) continue;
       const onder = b.lastElementChild.getBoundingClientRect().bottom;
       while (k.children.length > 1 && k.lastElementChild.getBoundingClientRect().bottom > onder + 8) k.lastElementChild.remove();
+      // de voetknop zegt hoeveel er niet in de kaart past (3 dec 2026)
+      const knop = k.closest(".card").querySelector(".kaartvoet a"), rest = Number(k.dataset.totaal) - k.querySelectorAll(":scope > li:not(.empty)").length;
+      if (knop) { knop.dataset.label ??= knop.textContent; knop.textContent = rest > 0 ? `${knop.dataset.label} (${nl(rest)} meer)` : knop.dataset.label; }
     }
   }
   const OV_INTRO = `<header class="ov-intro"><h1 class="ov-lead">Volg het Nederlandse milieubeleid in de Tweede Kamer.</h1>
@@ -351,7 +360,6 @@
     const adres = `#themas/${esc(t.slug)}`;
     const schak = `<nav class="schakelaar klein" aria-label="Onderdelen van dit thema">
         <a href="${adres}"${actief ? "" : ' aria-current="page"'}>Overzicht</a>
-        <a href="#agenda?thema=${encodeURIComponent(t.slug)}">Agenda${ico("pijlrechts")}</a>
         ${tabs.map((tb) => `<a href="${adres}?type=${tb.param}"${tb === actief ? ' aria-current="page"' : ""}>${esc(tb.label)}</a>`).join("")}
       </nav>`;
     const kop = `<p class="small terug"><a href="#themas">Alle thema's</a></p>
@@ -553,14 +561,13 @@
     const wetten = location.hash.slice(1).split("?")[0] === "wetgeving/wetten";
     const schak = schakelaar("Wetsvoorstellen of geldende wetten", [["wetgeving", "Wetsvoorstellen"], ["wetgeving/wetten", "Geldende wetten"]], wetten ? "wetgeving/wetten" : "wetgeving");
     const kop = paginaKop("Wetgeving");
-    // de schakelaar staat in de kop van de titelkolom (Tobias, 23 nov 2026)
-    const metSchak = (def) => ({ ...def, kolommen: def.kolommen.map((c) => (c.titel ? { ...c, kop: schak } : c)) });
-    if (wetten) return tabelPagina(metSchak(wettenDef()), kop,
+    // de schakelaar staat links in de werkbalk, zoals op Agenda en de themapagina (3 dec 2026; stond in de kop van de titelkolom)
+    if (wetten) return tabelPagina(wettenDef(), kop,
       "Geldende wetten die het kader vormen voor het milieubeleid; de knop in een uitgeklapte wet opent de geldende tekst op wetten.overheid.nl.",
-      "Zoek op naam of BWBR-nummer");
-    return tabelPagina(metSchak(WET_DEF), kop,
+      "Zoek op naam of BWBR-nummer", schak);
+    return tabelPagina(WET_DEF, kop,
       "Wetsvoorstellen sinds 2019 over milieu, klimaat, energie, water, natuur en leefomgeving, rechtstreeks uit de open data van de Tweede Kamer.",
-      "Zoek op titel, Kamerstuknummer of indiener");
+      "Zoek op titel, Kamerstuknummer of indiener", schak);
   }
 
   /* ---------- Moties en amendementen ---------- */

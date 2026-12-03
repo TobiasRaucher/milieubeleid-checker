@@ -144,7 +144,7 @@ ontbreekt; voetnoten in een kaartje bij het cijfer; vanaf 3 tussenkoppen een inh
 
 ## Wetgeving (`#wetgeving`, `#wetgeving/wetten`, `#wetgeving/<Kamerstuk>`)
 
-- Schakelaar (sinds 17 nov 2026): Wetsvoorstellen en Geldende wetten, sinds 23 nov 2026 als kop van de titelkolom (`metSchak` in `wetgeving()`).
+- Schakelaar (sinds 17 nov 2026): Wetsvoorstellen en Geldende wetten, sinds 3 dec 2026 links in de werkbalk (`links` van `tabelPagina()`, zoals de themapagina); van 23 nov tot 3 dec 2026 was hij de kop van de titelkolom.
 - Wetsvoorstellen: uit `zaken.json` (soort Wetgeving of Initiatiefwetgeving) als tabel: Wetsvoorstel, Status, Ingediend door,
   Thema, Kamerstuk, Ingediend.
 - Status (sinds 19 nov 2026): de fase zoals op tweedekamer.nl (Voorbereiding, Debat, Stemming, Eerste Kamer, Afgedaan), maar afgeleid uit
