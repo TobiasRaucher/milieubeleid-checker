@@ -98,6 +98,43 @@
   ]
  },
  {
+  "id": "2026D63331",
+  "docId": "efac0dab-751e-4833-bd6f-fa7a4d5f2510",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-03",
+  "titel": null,
+  "onderwerp": "Publicatie CRa ‘Water en Bodem als basis’",
+  "zaak": "2026Z27308",
+  "ministerie": "Infrastructuur en Waterstaat",
+  "ondertekenaar": "V.P.G. Karremans",
+  "functie": "minister van Infrastructuur en Waterstaat",
+  "kamerstuk": null,
+  "dossiers": [],
+  "sectoren": [
+   "water-adaptatie",
+   "circulair-vervuiling"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z27308&did=2026D63331",
+  "bijlagen": [
+   {
+    "id": "2026D63333",
+    "titel": "Beslisnota bij Kamerbrief over publicatie CRa ‘Water en Bodem als basis’",
+    "bestand": "PDF",
+    "docId": "69aeda82-3e18-4c54-93c7-d87af5dc3faa",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D63333"
+   },
+   {
+    "id": "2026D63332",
+    "titel": "Rapport Water en bodem als basis",
+    "bestand": "PDF",
+    "docId": "36ddacea-bdba-46f0-ad3c-2809175b4823",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D63332",
+    "rapport": true
+   }
+  ]
+ },
+ {
   "id": "2026D62700",
   "docId": "2e43f677-d1e6-43a8-956a-082b779896f1",
   "bestand": "DOCX",
