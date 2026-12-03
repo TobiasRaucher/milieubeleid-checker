@@ -625,7 +625,6 @@
     </div>`;
   }
   // stemverhouding in zetels met een balk (voor inkt, tegen lijn), dan per fractie op alfabet (gelijk gewicht) wat ze stemde
-  const STEM_WOORD = { Voor: "Voor", Tegen: "Tegen", "Niet deelgenomen": "Niet deelgenomen" };
   function stemmingBlok(z) {
     const b = [...z.besluiten].reverse().find((x) => x.stemmen.length), t = z.stemtelling;
     if (!b || !t) return S.regels.stemStand(z, VANDAAG).dag ? "" : `<p class="muted">Nog niet gestemd</p>`;
@@ -637,7 +636,7 @@
       f[st.soort] = (f[st.soort] || 0) + (st.zetels || 1);
     }
     const niet = [...per.values()].reduce((n, f) => n + (f["Niet deelgenomen"] || 0), 0);
-    const woord = (f) => { const ks = Object.keys(f); return ks.length === 1 ? STEM_WOORD[ks[0]] || ks[0] : `Verdeeld: ${ks.map((k) => `${nl(f[k])} ${k.toLowerCase()}`).join(", ")}`; };
+    const woord = (f) => { const ks = Object.keys(f); return ks.length === 1 ? ks[0] : `Verdeeld: ${ks.map((k) => `${nl(f[k])} ${k.toLowerCase()}`).join(", ")}`; };
     const zetels = (f) => Object.values(f).reduce((a, x) => a + x, 0);
     return `<div class="mstemming">
       <div class="stembalk-kop"><span>Voor ${nl(t.voor)}</span>${niet ? `<span class="muted">${nl(niet)} niet deelgenomen</span>` : ""}<span>Tegen ${nl(t.tegen)}</span></div>
