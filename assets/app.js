@@ -449,9 +449,11 @@
     },
   };
   function faseBlok(z) {
-    const fase = S.regels.wetFase(z), volgende = wetStappen(z).find((x) => x.gepland);
+    const fase = S.regels.wetFase(z), volgende = wetStappen(z).find((x) => x.gepland), dat = S.regels.wetFaseDatums(z);
+    // onder een afgeronde fase de dag waarop die begon; onder de huidige de volgende datum als die bekend is
+    const onder = (i) => (i === fase && fase < 4 ? (volgende ? `volgende: ${fmtKort(volgende.datum)}` : "") : dat[i] ? fmtKort(dat[i]) : "");
     return `<div class="mstemming">
-      <ol class="wfasen" aria-label="Fase">${WET_FASEN.map((f, i) => `<li class="${i < fase || fase === 4 ? "klaar" : i === fase ? "nu" : ""}"${i === fase ? ` aria-current="step"` : ""}>${f}</li>`).join("")}</ol>
+      <ol class="wfasen" aria-label="Fase">${WET_FASEN.map((f, i) => `<li class="${i < fase || fase === 4 ? "klaar" : i === fase ? "nu" : ""}"${i === fase ? ` aria-current="step"` : ""}>${f}${onder(i) ? `<span class="wf-datum">${onder(i)}</span>` : ""}</li>`).join("")}</ol>
       ${volgende ? `<div class="wp-stap"><p class="k">Volgende stap</p><p class="wp-stapnaam">${volgende.html}</p>
         <p class="wp-stapmeta"><span class="datum">${hoofd(dagKort(volgende.datum))}${volgende.tijd ? ` ${volgende.tijd}` : ""}</span>${volgende.wie ? `<span>${esc(volgende.wie)}</span>` : ""}${volgende.label || termijn("", volgende.datum)}</p></div>`
         : fase === 3 ? `<p>Aangenomen door de Tweede Kamer; nu bij de Eerste Kamer.</p>`
@@ -511,9 +513,14 @@
     // de nieuwste leesbare tekst van het voorstel (ook "Gewijzigd voorstel van wet")
     const voorstel = [...(S.data.wetstukken[nr] || [])].filter((d) => /voorstel van wet/i.test(d.titel) && docKnop(d, "x")).sort((a, b) => b.datum.localeCompare(a.datum))[0];
     const door = z.soort === "Initiatiefwetgeving" ? opsomming(z.indieners.map(naamFractie)) : "Regering";
+    // kerncijfers: één strook, het getal eerst; moties en amendementen openen hun tabel gefilterd op het Kamerstuk
+    const mea = motiesEnAmendementen().filter((x) => x.dossiers.some((d) => String(d.nummer) === nr)), am = mea.filter((x) => x.soort === "Amendement").length;
+    const cijfer = (n, een, meer, href) => `<${href ? `a href="${href}"` : "div"} class="stat"><div class="num">${nl(n)}</div><div class="lbl">${n === 1 ? een : meer}</div></${href ? "a" : "div"}>`;
+    const stats = `<div class="stats vier wp-stats">${cijfer(wetStappen(z).filter((x) => x.soort === "stuk").length, "Kamerstuk", "Kamerstukken")}${cijfer(mea.length - am, "motie", "moties", `#moties?q=${nr}`)}${cijfer(am, "amendement", "amendementen", `#amendementen?q=${nr}`)}${cijfer(vragen.length, "Kamervraag", "Kamervragen")}</div>`;
     return `${terug}
       <h1 class="wp-titel">${wetTitel(z, "")}</h1>
       <p class="wp-meta"><span>Kamerstuk <span class="mono">${esc(kamerstukLabel(z.dossiers))}</span></span><span>ingediend ${fmtKort(z.gestartOp)}</span><span>${esc(door)}</span>${themaChips(S.TH.zaak(z))}</p>
+      ${stats}
       <div class="wp-fase">${faseBlok(z)}</div>
       ${mlinks(voorstel ? docKnop({ ...voorstel, id: voorstel.document }, "Lees het wetsvoorstel", "") : "", `${extLink(tkUrl(z), "Bekijk op tweedekamer.nl")}${extLink(z.link, "Bekijk op OpenTK")}`, " wp-links")}
       <h2>Wetgevingsproces</h2>

@@ -203,6 +203,16 @@
       if (soorten.includes("Behandeling wordt voortgezet") || wetActiviteiten(z).some((a) => /^Plenair debat|^Wetgevingsoverleg|^Notaoverleg/.test(a.Soort) && a.Status === "Uitgevoerd")) return 1;
       return 0;
     }
+    // De dag waarop een wetsvoorstel elke fase (WET_FASEN) bereikte; "" voor een fase die (nog) niet bereikt of onbekend is
+    function wetFaseDatums(z) {
+      const fase = wetFase(z), b = (rx) => z.besluiten.filter((x) => x.datum && rx.test(x.soort || "")).map((x) => x.datum).sort()[0] || "";
+      const eerst = (...ds) => ds.filter(Boolean).sort()[0] || "";
+      const debat = wetActiviteiten(z).filter((a) => /^Plenair debat|^Wetgevingsoverleg|^Notaoverleg/.test(a.Soort) && a.Status === "Uitgevoerd").map((a) => dagNL(new Date(a.Datum)));
+      const stem = b(/^Stemmen - (aangenomen|verworpen|zonder)/);
+      const d = [z.gestartOp || "", eerst(b(/^Behandeling wordt voortgezet/), ...debat), eerst(b(/^Agenderen - stemmingen|^Stemmen - uitstellen/), stem),
+        z.uitslag === "aangenomen" ? stem : "", wetStb(z)?.datum || (AFGEDAAN.includes(z.uitslag) && z.uitslag !== "aangenomen" ? stem : "")];
+      return d.map((x, i) => (i <= fase ? x : ""));
+    }
     // De stappen van een wetsvoorstel als data (app.js tekent ze): Kamerstukken (of "ingediend"), besluiten, vergaderingen
     // en de geplande stemming. soort: ingediend, stuk, eerstekamer, staatsblad, besluit, activiteit of stemming. Oudste eerst.
     let _acts = null;
@@ -399,7 +409,7 @@
         .filter((i) => !slug || i.thema.includes(slug)).sort(opK);
     }
 
-    return { wetStb, wetActiviteiten, wetFase, wetStatus, wetStappen, ingediendBij, motiesBij, stemStand, rijVan, netBinnen, samenvattingVan, tijdlijn, stemItems, komend };
+    return { wetStb, wetActiviteiten, wetFase, wetFaseDatums, wetStatus, wetStappen, ingediendBij, motiesBij, stemStand, rijVan, netBinnen, samenvattingVan, tijdlijn, stemItems, komend };
   }
 
   return { maak, volgordeKey, opK, stemTabellen, kamerstukkenVan, plusDagen, tijdNL, actTijd, commissieNaam, tkActLink, tkPlenair, wetDelen, ANTWOORD_TERMIJN, dagenTot, vraagStand, zonderVoorletters, GEEN_ANTWOORD, isVraag, vraagRijen, stukRij, WET_FASEN, AFGEDAAN };

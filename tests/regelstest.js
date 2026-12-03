@@ -23,6 +23,12 @@ is(fase(wet({}), { stemmingen: { W1: "2026-11-17" } }), 2, "stemming");
 is(fase(wet({ uitslag: "aangenomen" })), 3, "Eerste Kamer");
 is(fase(wet({ uitslag: "aangenomen" }), { wetstukken: { 36000: [{ kamer: "Staatsblad" }] } }), 4, "Staatsblad");
 is(fase(wet({ uitslag: "verworpen" })), 4, "verworpen");
+// de dag waarop elke fase begon: debat op de dag van het debat, stemming en Eerste Kamer op de stemdag, niets voor een latere fase
+{
+  const z = wet({ gestartOp: "2026-09-01", uitslag: "aangenomen", besluiten: [{ soort: "Stemmen - aangenomen", datum: "2026-11-17" }, { soort: "Agenderen - stemmingen", datum: "2026-11-12" }] });
+  is(R.maak({ zaken: [z], activiteiten: [debat], wetstukken: {}, stemmingen: {} }).wetFaseDatums(z), ["2026-09-01", "2026-11-10", "2026-11-12", "2026-11-17", ""], "wetFaseDatums");
+  is(R.maak({ zaken: [], activiteiten: [], wetstukken: {}, stemmingen: {} }).wetFaseDatums(wet({ gestartOp: "2026-09-01" })), ["2026-09-01", "", "", "", ""], "wetFaseDatums voorbereiding");
+}
 // stappen: een verstreken inbrengtermijn valt weg (staat als besluit), de volgende stap is de geplande stemming
 {
   const inbreng = { Nummer: "A2", Soort: "Inbreng verslag (wetsvoorstel)", Status: "Gepland", Datum: "2026-11-01T14:00:00+01:00", Onderwerp: "Wijziging (36 000)" };

@@ -48,7 +48,7 @@
     const groep = new Map(), uit = [];
     const nieuwer = (a, b) => (zoekWanneer(a.doc) || "").localeCompare(zoekWanneer(b.doc) || "");
     for (const r of res) {
-      if (r.doc.cat !== "moties") { uit.push(r); continue; }
+      if (r.doc.cat !== "moties" || r.exact) { uit.push(r); continue; }
       const k = r.doc.soort + "|" + window.MRZoek.tokens(r.doc.titel).join(" ");
       const g = groep.get(k);
       if (!g) { const n = { ...r, ook: [] }; groep.set(k, n); uit.push(n); continue; }
@@ -109,6 +109,9 @@
     form.addEventListener("submit", (e) => {
       e.preventDefault(); clearTimeout(timer);
       if (!lijst.hidden && actief >= 0) { open(opties[actief]); return; }
+      // een exact nummer (37052, 2026Z26588, 2026D61503) opent meteen zijn item
+      const ex = !opZoekpagina() && zoekIndex().zoek(veld.value).resultaten[0];
+      if (ex?.exact) { open({ href: ex.doc.link, extern: ex.doc.extern }); return; }
       if (opZoekpagina()) toon(); else naarResultaten(veld.value.trim());
     });
     veld.addEventListener("keydown", (e) => {

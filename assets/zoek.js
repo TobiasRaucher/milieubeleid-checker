@@ -368,6 +368,9 @@
       }).sort((a, b) => b.score - a.score);
     }
 
+    const exactDoc = (nr) => (/^\d{5}$/.test(nr) ? docs.find((d) => d.cat === "wetgeving" && d.link === "#wetgeving/" + nr)
+      : /^\d{4}Z\d+$/.test(nr) ? perId.get("zaak:" + nr) || docs.find((d) => d.zaak === nr)
+      : /^\d{4}D\d+$/.test(nr) ? perId.get("stuk:" + nr) : null);
     function zoek(q, opts = {}) {
       const sector = opts.sector || "alle";
       const frasen = [...String(q).matchAll(/"([^"]+)"/g)].map((m) => tokens(m[1]).join(" ")).filter(Boolean);
@@ -422,6 +425,9 @@
       const tikfout = resultaten.length > 0 && resultaten.every((r) => r.zwak);
       if (!tikfout) resultaten = resultaten.filter((r) => !r.zwak);
       if (naam) resultaten.sort((a, b) => b.doc.wie.includes(naam.k) - a.doc.wie.includes(naam.k));
+      // precies een nummer (Kamerstuk van een wetsvoorstel, zaak of document): dat item voorop, als "exact" (Enter opent het)
+      const nr = String(q).trim().toUpperCase(), ex = exactDoc(nr);
+      if (ex) resultaten = [{ doc: ex, score: Infinity, termen: new Set([nr.toLowerCase()]), inTitel: false, zwak: false, exact: true }, ...resultaten.filter((r) => r.doc !== ex)];
       return { modus, frasen, typeFilter, wieOpties, wie, resultaten, tikfout };
     }
 

@@ -119,6 +119,10 @@ const extra = [
   ["energieverkenning geen energierekening", () => { const r = z.zoek("klimaat- en energieverkenning").resultaten; return r.length > 0 && !r.some((x) => /energierekening/i.test(x.doc.titel)); }],
   ["tikfout in één woord blijft werken", () => z.zoek("stiksof water").resultaten.length > 0],
   // synoniemen tellen één keer: een stuk met kernenergie in de titel staat in de top 10
+  // een exact nummer zet zijn item voorop: Kamerstuk van een wetsvoorstel, zaak, document
+  ["Kamerstuk 37052 -> wetsvoorstel", () => { const r = z.zoek("37052").resultaten[0]; return r?.exact && r.doc.link === "#wetgeving/37052"; }],
+  ["zaaknummer -> die motie", () => { const m = D.zaken.find((x) => x.soort === "Motie"); const r = z.zoek(m.nummer.toLowerCase()).resultaten[0]; return r?.exact && r.doc.id === "zaak:" + m.nummer; }],
+  ["documentnummer -> dat stuk", () => { const x = D.stukken[0]; const r = z.zoek(x.id).resultaten[0]; return r?.exact && r.doc.id === "stuk:" + x.id; }],
   ["kernenergie: titeltreffers bovenaan", () => z.zoek("kernenergie").resultaten.slice(0, 10).filter((r) => r.inTitel).length >= 8],
 ];
 for (const [naam, f] of extra) {

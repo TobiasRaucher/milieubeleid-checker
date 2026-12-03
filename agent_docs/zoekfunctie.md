@@ -45,3 +45,6 @@ Alle keuzes staan in de URL: `#zoeken?q=…&cat=moties&periode=maand&wie=f:pvv`.
 
 Altijd zichtbaar (sinds 17 nov 2026). Buiten de zoekpagina een lijst met zes suggesties en "Toon alle n resultaten" (combobox, pijltjes en Enter); op de
 zoekpagina werkt de pagina direct bij.
+Precies een nummer (3 dec 2026, naar ikregeer.nl): het Kamerstuk van een wetsvoorstel op de site (`37052`), een zaak (`2026Z26588`) of een
+document (`2026D61503`) zet dat item voorop (`exact: true` in `zoek()`, `exactDoc`), en Enter in de kop opent het meteen. Zo'n item wordt
+niet samengevoegd met moties van dezelfde titel. Test: drie regels in `tests/zoektest.js`.
