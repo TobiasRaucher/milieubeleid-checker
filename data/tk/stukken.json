@@ -126,6 +126,31 @@
   ]
  },
  {
+  "id": "kst-1283275",
+  "kamer": "Eerste Kamer",
+  "soort": "Brief regering",
+  "ekSoort": "Verslag",
+  "datum": "2026-12-02",
+  "titel": null,
+  "onderwerp": "Verslag van een nader schriftelijk overleg met de minister van KGG over voortgang energiebesparing",
+  "zaak": null,
+  "ministerie": "Klimaat en Groene Groei",
+  "ondertekenaar": null,
+  "functie": null,
+  "kamerstuk": "29023-BB",
+  "dossiers": [
+   {
+    "nummer": "29023",
+    "toevoeging": null,
+    "titel": "Voorzienings- en leveringszekerheid energie"
+   }
+  ],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": "https://zoek.officielebekendmakingen.nl/kst-1283275.html"
+ },
+ {
   "id": "kst-1283226",
   "kamer": "Eerste Kamer",
   "soort": "Brief regering",
@@ -1916,6 +1941,16 @@
     "docId": "6ba3f6cc-a384-42e9-9390-e63681ff9b6c",
     "link": "https://www.tweedekamer.nl/downloads/document?id=2026D59494"
    }
+  ],
+  "besluiten": [
+   {
+    "datum": "2026-12-02",
+    "activiteit": "2026A04231",
+    "commissie": "LVVN",
+    "teksten": [
+     "Betrokken bij de Begrotingsbehandeling LVVN 2027."
+    ]
+   }
   ]
  },
  {
@@ -2284,6 +2319,16 @@
     "bestand": "PDF",
     "docId": "2024985f-437b-4808-af90-cef0e59a8071",
     "link": "https://www.tweedekamer.nl/downloads/document?id=2026D58365"
+   }
+  ],
+  "besluiten": [
+   {
+    "datum": "2026-12-02",
+    "activiteit": "2026A04231",
+    "commissie": "LVVN",
+    "teksten": [
+     "Betrokken bij de Begrotingsbehandeling LVVN 2027."
+    ]
    }
   ]
  },

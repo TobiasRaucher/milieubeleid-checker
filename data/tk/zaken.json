@@ -324,7 +324,7 @@
   ],
   "document": "2026D62271",
   "docId": "630d93be-c212-4fe8-8dd6-7fad05587085",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "volgnummer": 27,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z26898&did=2026D62271",
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z26898",
@@ -220278,6 +220278,13 @@
     "stemmen": []
    },
    {
+    "soort": "Behandeling wordt voortgezet",
+    "tekst": "Behandeling wordt voortgezet.",
+    "stemmingssoort": null,
+    "datum": "2026-12-02",
+    "stemmen": []
+   },
+   {
     "soort": "Agenderen - plenair debat",
     "tekst": "Agenderen voor plenair debat.",
     "stemmingssoort": null,
@@ -220288,7 +220295,7 @@
     "soort": null,
     "tekst": null,
     "stemmingssoort": null,
-    "datum": "2026-12-02",
+    "datum": null,
     "stemmen": []
    },
    {
@@ -220350,7 +220357,7 @@
     "Nummer": "2026A07452",
     "Soort": "Plenair debat (wetgeving)",
     "Datum": "2026-12-02T18:30:00+01:00",
-    "Status": "Gepland",
+    "Status": "Uitgevoerd",
     "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A07452"
    }
   ]
