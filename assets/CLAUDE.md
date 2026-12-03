@@ -57,8 +57,7 @@ Een pagina geeft html terug, of `{ html, bind }` als er na het tekenen nog iets 
   gebruiken het allemaal, dus ze tellen hetzelfde. Een procedurevergadering krijgt de thema's van de brieven op haar agenda.
 - `#themas` (sinds 14 nov 2026): alleen de tien namen als 5 x 2 tegels (geen telling en geen "Nieuw": geprobeerd en weg, 23 nov 2026).
 - `#themas/<slug>`: onder de beschrijving een ingeklapt blok "Welke termen horen bij dit thema" met de trefwoorden uit
-  `data/themas.json` als leesbare termen (`themaTermen()`, `leesbareTermen()`). Daarna een schakelaar met Overzicht (Net binnen en Komt eraan voor dit thema; standaard), "Agenda →" (link naar
-  `#agenda?thema=<slug>`), Wetten, Amendementen, Moties, Kamerbrieven, Kamervragen (met antwoorden) en Kerndocumenten. De
+  `data/themas.json` als leesbare termen (`themaTermen()`, `leesbareTermen()`). Daarna een schakelaar met Overzicht (Net binnen en Komt eraan voor dit thema; standaard), Wetten, Amendementen, Moties, Kamerbrieven, Kamervragen (met antwoorden) en Kerndocumenten. De
   documentsoorten zijn dezelfde tabellen als op hun eigen pagina, zonder Themakolom (`themaDef()`).
   Adres: `#themas/<slug>?type=<param>` plus filters.
 - Elke lijstpagina heeft een themafilter (in de kolomkop Thema; op Agenda in de werkbalk) (Agenda, Wetgeving, Moties, Amendementen, Kamervragen, Kamerbrieven,
@@ -144,7 +143,7 @@ ontbreekt; voetnoten in een kaartje bij het cijfer; vanaf 3 tussenkoppen een inh
 
 ## Wetgeving (`#wetgeving`, `#wetgeving/wetten`, `#wetgeving/<Kamerstuk>`)
 
-- Schakelaar (sinds 17 nov 2026): Wetsvoorstellen en Geldende wetten, sinds 3 dec 2026 links in de werkbalk (`links` van `tabelPagina()`, zoals de themapagina); van 23 nov tot 3 dec 2026 was hij de kop van de titelkolom.
+- Schakelaar (sinds 17 nov 2026): Wetsvoorstellen en Geldende wetten, sinds 3 dec 2026 op een eigen rij onder de titel (`links` van `tabelPagina()` wordt `.kopschakelaar`, zoals de themapagina); het zoekveld blijft op de titelrij, even groot als overal. Van 23 nov tot 3 dec 2026 was hij de kop van de titelkolom.
 - Wetsvoorstellen: uit `zaken.json` (soort Wetgeving of Initiatiefwetgeving) als tabel: Wetsvoorstel, Status, Ingediend door,
   Thema, Kamerstuk, Ingediend.
 - Status (sinds 19 nov 2026): de fase zoals op tweedekamer.nl (Voorbereiding, Debat, Stemming, Eerste Kamer, Afgedaan), maar afgeleid uit
@@ -177,7 +176,8 @@ ontbreekt; voetnoten in een kaartje bij het cijfer; vanaf 3 tussenkoppen een inh
 - Grote schakelaar in plaats van de titel: "Komend" (standaard) toont wat komt; "Geweest" (`terugblik=1`) wat is geweest,
   nieuwste eerst. De filters gaan mee. Schakelaar, filters en zoekveld op één rij (geen knop
   "Eerdere vergaderingen" sinds 23 nov 2026); "Naar komende vergaderingen" onder Geweest.
-- Datumkolom: de dag op één regel (`dagKort()`, "do 3 dec"), vandaag rood met "Vandaag" eronder (sinds 3 dec 2026).
+- Datumkolom: de dag op één regel (`dagKort()`, "do 3 dec"), vandaag rood met "Vandaag" eronder (sinds 3 dec 2026); grijs (`.klaar`) zodra de laatste vergadering van vandaag voorbij is.
+- Voorbij is ook een vergadering van vandaag waarvan de eindtijd verstreken is, terwijl de Kamer nog "Gepland" zegt (`nuVoorbij()`): grijs, in Geweest, niet meer in Komt eraan (`komendNu()`, ook voor de telling in de voetknop).
 - Regel in drie kolommen: tijd (als bereik "10:00–14:00" via `tijdHtml()`, een inbrengtermijn als "uiterlijk 14:00"; de regels houden "tot 14:00"; "Eerstvolgend" eronder (eerstvolgende vergadering of stemming, op begintijd)), inhoud (titel 18/500, daaronder meta met themalabels),
   rechts één uitklapknop (verticaal in het midden) en "Live op Debat Direct". Weekkop blijft staan bij scrollen. Alle lijnen even
   breed en overal 16px tussen lijn en tekst; binnen een dag op tijd, een inbrengtermijn bij gelijke tijd eerst.
@@ -241,15 +241,15 @@ ontbreekt; voetnoten in een kaartje bij het cijfer; vanaf 3 tussenkoppen een inh
   (`MRAgenda.motieItems()`, links naar hun opengeklapte rij) en een link naar precies die rijen, opengeklapt in de tabel
   (`?open=<nr>,<nr>`, sinds 24 nov 2026; op een themapagina de tabel van dat thema).
 - Meer nieuw dan de tien regels (sinds 2 dec 2026): `netBinnenHtml()` telt de items na de eerste tien die nog
-  nieuw zijn (vanaf `NIEUW_VANAF`) per lijstpagina (`param`, `n`). `netBinnenHtml()` zet er een laatste regel `li.nognieuw` voor: "Nog 23 nieuw sinds dinsdag 1 dec: 12 moties, 6 Kamervragen",
-  elk aantal een link naar die pagina (op een themapagina naar de tabel van dat thema).
+  nieuw zijn (vanaf `NIEUW_VANAF`) per lijstpagina (`param`, `n`). `netBinnenHtml()` tekent die regels verborgen (`li[data-extra]`) met als laatste regel `li.nognieuw`: een knop rechts
+  "Nog 23 nieuw sinds dinsdag 1 dec 2026: 12 moties, 6 Kamervragen" met het pijltje rechts; een klik zet `.alles` op de lijst en de lijst wordt langer (3 dec 2026).
 - Titels in Net binnen en Komt eraan linken naar de eigen site (`lijstHref()`, `agendaLi()`): een motie, brief of vraag naar
   haar lijstpagina met `?open=`, op een themapagina naar de tabel van dat thema; een Kameractiviteit naar `#agenda/a-<nummer>`
   (op een themapagina met `?thema=`). Alleen een eigen mijlpaal zonder Kameractiviteit gaat naar zijn bron.
 - Rode lijn (sinds 20 nov 2026): in Net binnen en in elke tabel met Datum aflopend staat boven het eerste item van vóór de
   vorige werkdag (op maandag: vrijdag) een eigen scheidingsregel (`li.grens` of `tr.grens`, geen `.row`) met een 2px `--alarm`-lijn over de
   hele breedte en de labels uit `GRENS_LABEL` (`NIEUW_VANAF`, `grensIndex()`); geen lijn als er niets nieuws is.
-- Elk item volgt de regelopbouw (DESIGN.md, Do 6): soort (link naar de lijstpagina; `soortTag()`), datum en context; de
+- Elk item volgt de regelopbouw (DESIGN.md, Rules, Typography 6): soort (link naar de lijstpagina; `soortTag()`), datum en context; de
   titel op een eigen regel; een staart met indiener zonder voorletters, Voor/Tegen of Kamerstuk. Voorletters in titels weg (`zonderVoorletters`).
 
 ## Zoeken

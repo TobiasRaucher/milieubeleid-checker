@@ -8,7 +8,7 @@
   // regels over wetsvoorstellen, moties en vergaderingen (assets/regels.js); de functies met data worden in init() gezet
   const { WET_FASEN, AFGEDAAN, ANTWOORD_TERMIJN, dagenTot, zonderVoorletters, GEEN_ANTWOORD, isVraag, vraagRijen: maakVraagRijen, tkPlenair } = window.MRRegels;
   const { zoeken, bindZoekveld, zoekVraag } = window.MRZoekpagina;
-  const { agenda, komtEraan, motieItems } = window.MRAgenda;
+  const { agenda, komtEraan, komendNu, motieItems } = window.MRAgenda;
   // S.TH en S.regels worden pas in init() gezet: definities die bij het laden worden gemaakt (WET_DEF, BRIEF_DEF) lezen ze daarom in een pijlfunctie
   async function init() {
     // shortcut: alle data in één keer (17 nov 2026: ~8 MB, ~0,8 MB met gzip, zaken.json parsen ~30 ms); per pagina laden pas
@@ -234,7 +234,7 @@
   }
   document.addEventListener("click", (e) => {
     const k = e.target.closest(".klapknop");
-    if (k) k.setAttribute("aria-expanded", String(k.closest("li.klap").classList.toggle("open")));
+    if (k) k.setAttribute("aria-expanded", String(k.closest("li.klap, ul.list").classList.toggle(k.matches(".nogknop") ? "alles" : "open")));
   });
   const feedMeta = (html) => (html ? `<span>${html}</span>` : "");
   const NET_HTML = {
@@ -263,16 +263,18 @@
     const per = new Map();
     for (const i of rest) per.set(i.param, (per.get(i.param) || 0) + i.n);
     const totaal = rest.reduce((t, i) => t + i.n, 0);
-    const meer = totaal ? `<li class="nognieuw"><span>↓ Nog ${nl(totaal)} nieuw sinds ${WEEKDAGEN[new Date(NIEUW_VANAF + "T12:00:00").getDay()].toLowerCase()} ${fmtKort(NIEUW_VANAF)}: ${
-      [...per].sort((a, b) => b[1] - a[1]).map(([param, n]) => `<a href="${esc(lijstHref(param, "", slug))}">${aantal(param, n)}</a>`).join(", ")}</span></li>` : "";
-    return items.map((i, n) => (oud > 0 && n === oud ? `<li class="grens" role="separator">${GRENS_LABEL}</li>` : "") + NET_HTML[i.soort](i, slug)).join("") + meer || `<li class="empty">Nog niets binnen</li>`;
+    // de rest staat er al, verborgen; de knop rechtsonder klapt hem uit en de lijst wordt langer (3 dec 2026)
+    const extra = rest.map((i) => NET_HTML[i.soort](i, slug).replace(/^<li/, "<li data-extra")).join("");
+    const meer = totaal ? `<li class="nognieuw"><button type="button" class="klapknop nogknop" aria-expanded="false">Nog ${nl(totaal)} nieuw sinds ${WEEKDAGEN[new Date(NIEUW_VANAF + "T12:00:00").getDay()].toLowerCase()} ${fmtKort(NIEUW_VANAF)}: ${
+      [...per].sort((a, b) => b[1] - a[1]).map(([param, n]) => aantal(param, n)).join(", ")}${ico("chevron")}</button></li>` : "";
+    return items.map((i, n) => (oud > 0 && n === oud ? `<li class="grens" role="separator">${GRENS_LABEL}</li>` : "") + NET_HTML[i.soort](i, slug)).join("") + extra + meer || `<li class="empty">Nog niets binnen</li>`;
   }
   // Net binnen en Komt eraan naast elkaar, op de voorpagina en (slug: alleen dat thema) op een themapagina
   const ovOnder = (slug, id, voetBinnen, voetKomt) => `<div class="ov-onder${slug ? " thema-ov" : ""}">
         <section aria-labelledby="${id}-binnen"><div class="card"><div class="kaartkop"><h2 id="${id}-binnen">Net binnen</h2></div><ul class="list">
           ${netBinnenHtml(slug)}
         </ul><div class="kaartvoet">${voetBinnen}</div></div></section>
-        <section aria-labelledby="${id}-komt"><div class="card"><div class="kaartkop"><h2 id="${id}-komt">Komt eraan</h2></div><ul class="list" data-totaal="${S.regels.komend(VANDAAG, slug).length}">
+        <section aria-labelledby="${id}-komt"><div class="card"><div class="kaartkop"><h2 id="${id}-komt">Komt eraan</h2></div><ul class="list" data-totaal="${komendNu(slug).length}">
           ${komtEraan(slug)}
         </ul><div class="kaartvoet">${voetKomt}</div></div></section>
       </div>`;
@@ -561,7 +563,7 @@
     const wetten = location.hash.slice(1).split("?")[0] === "wetgeving/wetten";
     const schak = schakelaar("Wetsvoorstellen of geldende wetten", [["wetgeving", "Wetsvoorstellen"], ["wetgeving/wetten", "Geldende wetten"]], wetten ? "wetgeving/wetten" : "wetgeving");
     const kop = paginaKop("Wetgeving");
-    // de schakelaar staat links in de werkbalk, zoals op Agenda en de themapagina (3 dec 2026; stond in de kop van de titelkolom)
+    // de schakelaar staat op een eigen rij onder de titel, zoals op de themapagina; het zoekveld op de titelrij (3 dec 2026)
     if (wetten) return tabelPagina(wettenDef(), kop,
       "Geldende wetten die het kader vormen voor het milieubeleid; de knop in een uitgeklapte wet opent de geldende tekst op wetten.overheid.nl.",
       "Zoek op naam of BWBR-nummer", schak);

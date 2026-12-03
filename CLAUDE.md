@@ -132,7 +132,7 @@ Bij "werk de checker bij" (of "werk MilieuRadar bij"):
   en volgorde staan in de URL. Zie `assets/CLAUDE.md` en DESIGN.md, "Tables".
 - Ontwerpwaarden alleen als tokens uit `assets/style.css`; geen inline `style=""`.
 - Links naar documenten gaan naar tweedekamer.nl (`MRThemas.tkUrl`), nooit naar `downloads/document` (dat slaat het bestand op).
-- Teksten op de site: datums als `11 nov 2026`, cijfers in Nederlandse notatie (DESIGN.md, regel 7).
+- Teksten op de site: datums als `11 nov 2026`, cijfers in Nederlandse notatie (DESIGN.md, Rules, Typography 7).
 
 ## Grenzen
 

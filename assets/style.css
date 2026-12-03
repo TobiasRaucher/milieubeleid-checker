@@ -330,13 +330,11 @@ button.tchip[aria-pressed="true"] { background: var(--accent); border-color: var
 .kopbalk { display: flex; flex-wrap: wrap; align-items: flex-end; column-gap: 32px; }
 .kopbalk > .kop { flex: 1 1 320px; }
 .kopbalk > .kop > :last-child { margin-bottom: 0; }
-.kopbalk > .kop > h1:last-child { margin-bottom: calc(var(--t-30) * -0.23); } /* de basislijn van de titel op de onderrand van het zoekveld, niet op de tekst erin (Tobias, 2 dec 2026); 0,23 em is de ruimte onder de basislijn bij regelhoogte 1,15 */
+.kopbalk > .kop > h1:last-child { margin-bottom: calc(-1 * var(--s-8)); } /* de basislijn van de titel op de onderrand van het zoekveld, niet op de tekst erin (Tobias, 2 dec 2026); 8 is de ruimte onder de basislijn van DM Sans 30 bij regelhoogte 36 (gemeten: basislijn en onderrand op dezelfde pixel) */
 .kopbalk > .werkbalk { flex: 0 0 auto; max-width: 100%; margin: 24px 0 0 auto; }
 .kopbalk > .werkbalk input[type=search] { width: 440px; } /* anders telt de werkbalk het zoekveld te smal en breekt hij binnen zichzelf af */
-.kopbalk > .werkbalk:has(> .schakelaar) { flex-basis: 100%; flex-wrap: nowrap; margin-top: var(--ruimte-kop); }
-.kopbalk:has(> .werkbalk > .schakelaar) > .kop > h1:last-child { margin-bottom: 0; } /* de werkbalk staat eronder: gewoon 16 van de titel */ /* themapagina en Wetgeving: schakelaar links onder de titel, zoekveld rechts in de breedte die overblijft (Tobias, 26 nov 2026; Wetgeving sinds 3 dec 2026) */
-.kopbalk > .werkbalk:has(> .schakelaar) input[type=search] { width: auto; flex: 1 1 0; min-width: 160px; max-width: 440px; height: calc(var(--h-klein) + 10px); font-size: var(--t-18); letter-spacing: var(--sp-18); } /* even hoog als de schakelaar (36 + 2x4 + 2x1 rand), tekst als zijn knoppen */
-.kopbalk > .actieve-filters { flex-basis: 100%; margin: var(--ruimte-kop) 0 0; } /* geen ondermarge: de tabel eronder geeft de 16 */
+.kopbalk > .kopschakelaar { flex-basis: 100%; margin-top: var(--ruimte-kop); } /* themapagina en Wetgeving: de schakelaar op een eigen rij onder de titel; het zoekveld blijft op de titelrij, even groot als overal (3 dec 2026) */
+.kopbalk > .actieve-filters { flex-basis: 100%; order: 1; margin: var(--ruimte-kop) 0 0; } /* geen ondermarge: de tabel eronder geeft de 16 */
 .kopbalk + .tablewrap { margin-top: var(--ruimte-kop); } /* werkbalk of actieve filters tot de inhoud: 16 op elke pagina */
 .facetten:empty { display: none; }
 .werkbalk input[type=search] { flex: 0 1 440px; min-width: 240px; height: var(--h-15); box-shadow: var(--schaduw-1); font: inherit; font-size: var(--t-15); color: var(--ink); background: var(--page); border: 1px solid var(--knop-rand); border-radius: var(--r-control); padding: 0 16px; transition: border-color var(--d-kort) var(--ease), box-shadow var(--d-kort) var(--ease); }
@@ -485,7 +483,10 @@ tbody tr.row .ltitel:focus-visible { outline: 2px solid var(--accent); outline-o
 .klap .body > :first-child { margin-top: 16px; }
 .list .motielijst li { padding: 0; border-top: 0; } /* de lijst in een uitgeklapte regel is geen Net binnen-regel */
 /* onderaan Net binnen: wat nog meer nieuw is na de eerste tien, met een rode lijn zoals de scheiding "Nieuw sinds" */
-.list li.nognieuw { margin: var(--s-16) calc(-1 * var(--kaart-pad)) 0; padding: var(--s-8) var(--kaart-pad) 0; border-top: 1px solid var(--line); color: var(--ink-2); /* rood blijft voor de grens; dit is een verwijzing (3 dec 2026) */ font-size: var(--t-12); line-height: 16px; }
+.list li.nognieuw { display: flex; justify-content: flex-end; margin: var(--s-16) calc(-1 * var(--kaart-pad)) 0; padding: var(--s-8) var(--kaart-pad) 0; border-top: 1px solid var(--line); }
+/* rechts uitgelijnd, pijltje rechts zoals de andere uitklapregels; klapt de verborgen rest van de lijst uit (3 dec 2026) */
+.nogknop { display: inline-flex; align-items: center; gap: var(--s-8); padding: 0; border: 0; background: none; font: inherit; font-size: var(--t-13); line-height: 18px; color: var(--ink-2); cursor: pointer; }
+.list:not(.alles) > li[data-extra] { display: none; }
 tbody tr.grens > td, .list li.grens { padding: 8px 0 0; border-top: 0; color: var(--alarm-tekst); font-size: var(--t-12); line-height: 16px; }
 .list li.grens { margin: 0 calc(-1 * var(--kaart-pad)); }
 /* "↑ Nieuw sinds ..." boven de lijn, "Eerder ↓" eronder */
@@ -706,6 +707,9 @@ ul.stukken .stukstem .status { font-size: var(--t-13); }
 .tl-dag.vandaag { box-shadow: inset 2px 0 0 var(--alarm); }
 .tl-dag.vandaag .dag { color: var(--alarm-tekst); }
 .tl-dag.verleden .tl-datum .dag { color: var(--ink-2); }
+/* vandaag en alles is geweest: geen aandacht meer nodig; "Vandaag" blijft als plaats, in grijs (3 dec 2026) */
+.tl-dag.vandaag.klaar { box-shadow: none; }
+.tl-dag.vandaag.klaar :is(.dag, .vandaag-label) { color: var(--ink-2); }
 .tl-lijst { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
 /* overal 16px tussen lijn en tekst; tussen vergaderingen op dezelfde dag een lijn zo breed als de daglijn
    (112 = dagkolom 112 + gap 16 - marge 16; Tobias, 23 nov 2026) */

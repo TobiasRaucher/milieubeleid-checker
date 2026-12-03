@@ -30,7 +30,10 @@
   const agendaTypeTag = (type) => soortTag(type, `#agenda?type=${encodeURIComponent(type)}`);
   // Komt eraan (MRRegels komend()): ruim gevuld (KOMT_MAX); na het tekenen haalt passKomtEraan() regels weg tot de kaart niet langer is dan Net binnen.
   const KOMT_MAX = 15;
-  const komtEraan = (slug) => S.regels.komend(VANDAAG, slug).slice(0, KOMT_MAX).map((i) => agendaLi(i, slug)).join("") || `<li class="empty">Niets gepland</li>`;
+  // vandaag en de eindtijd (of het tijdstip van de stemmingen) is voorbij: geweest, ook als de Kamer hem nog op Gepland heeft staan (3 dec 2026)
+  const nuVoorbij = (i, nu = new Date()) => i.datum === VANDAAG && (i.a ? new Date(i.a.Eindtijd || i.a.Datum) < nu : !!(i.stem && i.tijd && i.tijd < tijdNL(nu)));
+  const komendNu = (slug) => S.regels.komend(VANDAAG, slug).filter((i) => !nuVoorbij(i));
+  const komtEraan = (slug) => komendNu(slug).slice(0, KOMT_MAX).map((i) => agendaLi(i, slug)).join("") || `<li class="empty">Niets gepland</li>`;
   /* ---------- Debatten ---------- */
   const activiteitVan = (d) => actVanNr(d.activiteit);
 
@@ -73,7 +76,7 @@
   function maandagVan(dag) { const d = new Date(dag + "T12:00:00"); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return dagNL(d); }
   function weekNr(dag) { const d = new Date(dag + "T12:00:00"); d.setDate(d.getDate() + 3 - ((d.getDay() + 6) % 7)); const j = new Date(d.getFullYear(), 0, 4); return 1 + Math.round(((d - j) / 864e5 - 3 + ((j.getDay() + 6) % 7)) / 7); }
   const tijdlijnItems = () => S.regels.tijdlijn();
-  const geweest = (i) => i.datum < VANDAAG || (!i.gepland && !i.eigen);
+  const geweest = (i) => i.datum < VANDAAG || (!i.gepland && !i.eigen) || nuVoorbij(i);
 
   // filters van de werkbalk; thema's in de vaste volgorde uit THEMAS, de rest op aantal
   const opAantal = (vs, tel) => [...vs].sort((a, b) => tel.get(b) - tel.get(a) || nlSort.compare(a, b));
@@ -291,7 +294,7 @@
     const volgorde = (a, b) => (terug ? b.localeCompare(a) : a.localeCompare(b));
     // een regel: tijd (met Eerstvolgend), inhoud (meta met thema's, titel) en rechts de uitklapknop; de uitgeklapte inhoud over de volle breedte
     const regel = (i) => {
-      const voorbij = !i.gepland && !i.eigen;
+      const voorbij = (!i.gepland && !i.eigen) || nuVoorbij(i, nu);
       const extern = i.url && !i.url.startsWith("#");
       const metSam = !!(i.sam && i.samHier);
       const ms = !i.sam && !i.gepland && i.a ? S.regels.motiesBij([i.a.Nummer]) : [];
@@ -319,7 +322,9 @@
         <h3 class="tl-weekkop">Week ${weekNr(w)}${label ? ` <span class="weeklabel">${label}</span>` : ""} <span class="muted">${+w.slice(8)} ${MAANDEN_KORT[+w.slice(5, 7) - 1]} t/m ${+eind.slice(8)} ${MAANDEN_KORT[+eind.slice(5, 7) - 1]} ${eind.slice(0, 4)}</span> <span class="muted small">${n} ${n === 1 ? "item" : "items"}</span></h3>
         ${[...dagen.entries()].sort((a, b) => volgorde(a[0], b[0])).map(([dag, l]) => {
           const isV = dag === VANDAAG;
-          return `<div class="tl-dag ${isV ? "vandaag" : ""} ${dag < VANDAAG ? "verleden" : ""}" ${isV ? 'id="vandaag"' : ""}>
+          // rood alleen zolang er vandaag nog iets komt
+          const klaar = isV && l.every((i) => (!i.gepland && !i.eigen) || nuVoorbij(i, nu));
+          return `<div class="tl-dag ${isV ? "vandaag" : ""}${klaar ? " klaar" : ""} ${dag < VANDAAG ? "verleden" : ""}" ${isV ? 'id="vandaag"' : ""}>
             <div class="tl-datum"><span class="dag">${dagKort(dag)}</span>${isV ? `<span class="vandaag-label">Vandaag</span>` : ""}</div>
             <ul class="tl-lijst">${l.length ? l.sort(opK).map(regel).join("") : `<li class="tl-item leeg muted">${afGefilterd() ? "Niets met deze filters vandaag" : "Geen vergaderingen vandaag"}</li>`}</ul>
           </div>`;
@@ -368,5 +373,5 @@
     } else location.hash = `#agenda?thema=${encodeURIComponent(id)}`;
   }, true);
 
-  window.MRAgenda = { agenda, komtEraan, motieItems };
+  window.MRAgenda = { agenda, komtEraan, komendNu, motieItems };
 })();
