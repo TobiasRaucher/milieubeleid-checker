@@ -3,7 +3,7 @@
 const fs = require("fs"), path = require("path");
 const lees = (f) => fs.readFileSync(path.join(__dirname, "..", f), "utf8");
 
-const RUIMTE = new Set([0, 1, 2, 4, 8, 12, 16, 20, 24, 32, 40, 48, 64]); // 4px-raster; 1 en 2 alleen als bijstelling
+const RUIMTE = new Set([0, 1, 2, 4, 8, 16, 24, 32, 48, 64, 96, 128]); // schaal van 8 (4 binnen kleine onderdelen); 1 en 2 alleen als bijstelling (3 dec 2026)
 // Bestaande uitzonderingen: plaats voor een icoon of uitlijning op een andere rand. Nieuwe alleen na overleg met Tobias.
 const UITZONDERING = [/^form\.zoek input$/, /^\.filters select$/, /^\.kopf \.facet > summary$/, /^\.motietabel thead \.schakelaar$/,
   /^ol\.agendapunten$/];
@@ -38,7 +38,7 @@ function controleer(css) {
 // zelftest: elke soort fout wordt gevonden, en goede regels niet
 for (const r of ["font-size: 17px", "font-weight: 700", "color: #123456", "border-radius: 9px", "padding: 10px", "font-size: var(--t-18)", "font-size: var(--t-15); letter-spacing: var(--sp-18)"])
   if (controleer(`a { ${r} }`).length !== 1) throw new Error("zelftest mist: " + r);
-if (controleer("a { padding: 8px 12px; font-size: var(--t-15); border-radius: 4px }").length) throw new Error("zelftest: valse melding");
+if (controleer("a { padding: 8px 16px; font-size: var(--t-15); border-radius: 4px }").length) throw new Error("zelftest: valse melding");
 
 const fouten = controleer(lees("assets/style.css"));
 for (const f of ["assets/app.js", "assets/milieu.js", "assets/zoek.js", "assets/themas.js", "index.html"])

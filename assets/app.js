@@ -263,10 +263,10 @@
   }
   // Net binnen en Komt eraan naast elkaar, op de voorpagina en (slug: alleen dat thema) op een themapagina
   const ovOnder = (slug, id, voetBinnen, voetKomt) => `<div class="ov-onder${slug ? " thema-ov" : ""}">
-        <section aria-labelledby="${id}-binnen"><h2 id="${id}-binnen">Net binnen</h2><div class="card"><ul class="list">
+        <section aria-labelledby="${id}-binnen"><div class="card"><div class="kaartkop"><h2 id="${id}-binnen">Net binnen</h2></div><ul class="list">
           ${netBinnenHtml(slug)}
         </ul><div class="kaartvoet">${voetBinnen}</div></div></section>
-        <section aria-labelledby="${id}-komt"><h2 id="${id}-komt">Komt eraan</h2><div class="card"><ul class="list">
+        <section aria-labelledby="${id}-komt"><div class="card"><div class="kaartkop"><h2 id="${id}-komt">Komt eraan</h2></div><ul class="list">
           ${komtEraan(slug)}
         </ul><div class="kaartvoet">${voetKomt}</div></div></section>
       </div>`;

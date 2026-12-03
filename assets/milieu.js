@@ -339,8 +339,8 @@
 
   /* ---------- koppeling met app.js ---------- */
   window.MRMilieu = {
-    // een kop met een kaart eronder, zoals Net binnen en Komt eraan (sinds 16 nov 2026)
-    sectieHtml: () => `<section class="mi-sectie" id="mi-uitstoot" aria-labelledby="mi-uitstoot-kop"><div class="mi-kop"><h2 id="mi-uitstoot-kop">Hoe staan we er voor?</h2><div class="schakelaar mi-wetten mi-jaren" role="group" aria-label="Doeljaar"></div></div><div class="card mi-inhoud"><div class="sk sk-kaart"></div></div></section>`,
+    // een kaart met de kop erin, zoals Net binnen en Komt eraan (sinds 3 dec 2026)
+    sectieHtml: () => `<section class="mi-sectie" id="mi-uitstoot" aria-labelledby="mi-uitstoot-kop"><div class="card"><div class="kaartkop mi-kop"><h2 id="mi-uitstoot-kop">Hoe staan we er voor?</h2><div class="schakelaar mi-wetten mi-jaren" role="group" aria-label="Doeljaar"></div></div><div class="mi-inhoud"><div class="sk sk-kaart"></div></div></div></section>`,
     vul() {
       const u = document.querySelector("#mi-uitstoot .mi-inhoud"); if (u) vulUitstoot(u);
     },
