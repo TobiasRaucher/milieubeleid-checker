@@ -176,6 +176,31 @@
   "link": "https://zoek.officielebekendmakingen.nl/kst-1283226.html"
  },
  {
+  "id": "kst-1283329",
+  "kamer": "Eerste Kamer",
+  "soort": "Brief regering",
+  "ekSoort": "Verslag",
+  "datum": "2026-12-02",
+  "titel": null,
+  "onderwerp": "Verslag van een schriftelijk overleg met de minister en de staatssecretaris van LVVN over de Commissiemededeling: EU-strategie voor de veehouderij",
+  "zaak": null,
+  "ministerie": "Landbouw, Visserij, Voedselzekerheid en Natuur",
+  "ondertekenaar": null,
+  "functie": null,
+  "kamerstuk": "28973-AC",
+  "dossiers": [
+   {
+    "nummer": "28973",
+    "toevoeging": null,
+    "titel": "Toekomst veehouderij"
+   }
+  ],
+  "sectoren": [
+   "natuur-stikstof-landbouw"
+  ],
+  "link": "https://zoek.officielebekendmakingen.nl/kst-1283329.html"
+ },
+ {
   "id": "2026D62445",
   "docId": "cd21ed89-61d0-4203-ab74-0bc9f56e273c",
   "bestand": "DOCX",
@@ -1164,7 +1189,7 @@
  {
   "id": "2026D60402",
   "docId": "fe088fc1-7851-4b3a-9c38-5ae1310d2c05",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "soort": "Schriftelijke vragen",
   "datum": "2026-11-24",
   "titel": null,
@@ -6276,7 +6301,7 @@
  {
   "id": "2026D54531",
   "docId": "38eb5cf2-5f7e-462f-a860-12acbaa5e80f",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "soort": "Antwoord schriftelijke vragen",
   "datum": "2026-10-30",
   "titel": null,

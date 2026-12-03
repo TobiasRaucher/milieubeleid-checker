@@ -1,5 +1,49 @@
 [
  {
+  "id": "70546f53-6ae6-4ab1-bb5c-54f2b14c1e21",
+  "nummer": "2026Z27147",
+  "soort": "Amendement",
+  "titel": "Vaststelling van de begrotingsstaten van Klimaat en Groene Groei (XXIII) voor het jaar 2027",
+  "onderwerp": "Amendement van de leden Clemminck en Van den Berg ter vervanging van nr. 56 over het bieden van dekking voor een amendement over het Nationaal Fonds Betaalbare Koopwoningen",
+  "citeertitel": null,
+  "gestartOp": "2026-12-03",
+  "vergaderjaar": "2026-2027",
+  "afgedaan": false,
+  "kabinetsappreciatie": "Niet beschikbaar bij gewijzigde moties en/of amendementen",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 37020,
+    "toevoeging": "XXIII",
+    "titel": "Vaststelling van de begrotingsstaten van Klimaat en Groene Groei (XXIII) voor het jaar 2027"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "D.R.F. Clemminck",
+    "fractie": "JA21",
+    "relatie": "Indiener"
+   },
+   {
+    "naam": "D.J. van den Berg",
+    "fractie": "JA21",
+    "relatie": "Medeindiener"
+   }
+  ],
+  "besluiten": [],
+  "uitslag": "in behandeling",
+  "stemtelling": null,
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "document": "2026D62983",
+  "docId": "9f09febf-d3f8-4caf-a571-9054dc1fd884",
+  "bestand": "DOCX",
+  "volgnummer": 61,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z27147&did=2026D62983",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z27147"
+ },
+ {
   "id": "7f3b0aef-d378-4013-b772-48e2d6556dec",
   "nummer": "2026Z27133",
   "soort": "Amendement",
@@ -636,7 +680,7 @@
   "citeertitel": null,
   "gestartOp": "2026-11-30",
   "vergaderjaar": "2026-2027",
-  "afgedaan": false,
+  "afgedaan": true,
   "kabinetsappreciatie": "Nog niet bekend",
   "behandelstatus": null,
   "dossiers": [
@@ -659,7 +703,7 @@
    }
   ],
   "besluiten": [],
-  "uitslag": "in behandeling",
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "klimaat-energie"

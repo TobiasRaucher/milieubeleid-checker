@@ -159,7 +159,7 @@
   "Id": "82ea894a-f6ca-4955-9ae9-3ae7883c7e13",
   "Nummer": "2026A09050",
   "Soort": "Commissiedebat",
-  "Onderwerp": "Energieraad (informele) ",
+  "Onderwerp": "Energieraad (informeel) ",
   "Datum": "2027-05-12T10:00:00+02:00",
   "Aanvangstijd": "2027-05-12T10:00:00+02:00",
   "Eindtijd": "2027-05-12T13:15:00+02:00",
@@ -1816,7 +1816,7 @@
   "Noot": null,
   "agendapunten": [
    {
-    "volgorde": 5,
+    "volgorde": 10,
     "onderwerp": "Kwartaalrapportage lopende EU-dossiers milieu en transport – derde kwartaal 2026",
     "zaken": [
      "2026Z26799"
@@ -1826,7 +1826,7 @@
     "stukken": []
    },
    {
-    "volgorde": 8,
+    "volgorde": 13,
     "onderwerp": "Appreciaties van moties ingediend tijdens het wetgevingsoverleg Water van 24 november 2026",
     "zaken": [
      "2026Z26792"
@@ -2443,6 +2443,23 @@
       "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z23916&did=2026D55239"
      }
     ]
+   },
+   {
+    "volgorde": 13,
+    "onderwerp": "Verzamelbrief Natuur november 2026",
+    "stukken": [
+     {
+      "kamerstuk": null,
+      "soort": "Brief regering",
+      "datum": "2026-11-24",
+      "onderwerp": "Verzamelbrief Natuur november 2026",
+      "ondertekenaar": "J. van Essen",
+      "functie": "minister van Landbouw, Visserij, Voedselzekerheid en Natuur",
+      "zaak": "2026Z26085",
+      "document": "2026D60506",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z26085&did=2026D60506"
+     }
+    ]
    }
   ],
   "bewindspersonen": [
@@ -2823,6 +2840,46 @@
    },
    {
     "volgorde": 12,
+    "onderwerp": "Advies seismisch risicobeheersing gezamenlijke adviseurs",
+    "zaken": [
+     "2026Z26960"
+    ],
+    "besluiten": [],
+    "voorstel": true,
+    "stukken": []
+   },
+   {
+    "volgorde": 13,
+    "onderwerp": "Planningsbrief Klimaat en Groene Groei (KGG) 2027",
+    "zaken": [
+     "2026Z26989"
+    ],
+    "besluiten": [],
+    "voorstel": true,
+    "stukken": []
+   },
+   {
+    "volgorde": 14,
+    "onderwerp": "Eerste beeld nationale risico-evaluatie en stand van zaken ten aanzien van winningsplannen Norg en Grijpskerk",
+    "zaken": [
+     "2026Z26984"
+    ],
+    "besluiten": [],
+    "voorstel": true,
+    "stukken": []
+   },
+   {
+    "volgorde": 15,
+    "onderwerp": "Reactie op verzoek commissie over reactie Atelier Wolfstone m.b.t. gevolgen van PPWR voor pico -en nano ondernemers",
+    "zaken": [
+     "2026Z27131"
+    ],
+    "besluiten": [],
+    "voorstel": true,
+    "stukken": []
+   },
+   {
+    "volgorde": 16,
     "onderwerp": "Stukken vervallen dertigledendebat over de gerechtelijke uitspraak inzake de klimaatzaak Bonaire",
     "zaken": [
      "2026Z16482",
@@ -2834,37 +2891,7 @@
     "stukken": []
    },
    {
-    "volgorde": 13,
-    "onderwerp": "Advies seismisch risicobeheersing gezamenlijke adviseurs",
-    "zaken": [
-     "2026Z26960"
-    ],
-    "besluiten": [],
-    "voorstel": true,
-    "stukken": []
-   },
-   {
-    "volgorde": 14,
-    "onderwerp": "Planningsbrief Klimaat en Groene Groei (KGG) 2027",
-    "zaken": [
-     "2026Z26989"
-    ],
-    "besluiten": [],
-    "voorstel": true,
-    "stukken": []
-   },
-   {
-    "volgorde": 15,
-    "onderwerp": "Eerste beeld nationale risico-evaluatie en stand van zaken ten aanzien van winningsplannen Norg en Grijpskerk",
-    "zaken": [
-     "2026Z26984"
-    ],
-    "besluiten": [],
-    "voorstel": true,
-    "stukken": []
-   },
-   {
-    "volgorde": 19,
+    "volgorde": 22,
     "onderwerp": "Reactie op de brief van het presidium over een adviesaanvraag aan de Wetenschappelijke Klimaatraad over de opschaling van groene ketens",
     "zaken": [
      "2026Z25831"
@@ -2874,7 +2901,7 @@
     "stukken": []
    },
    {
-    "volgorde": 20,
+    "volgorde": 23,
     "onderwerp": "Verzoek van het lid Van den Berg (JA21) om het ontwerpbesluit tot actualisatie van de energiebesparingsplicht (30196, nr. 863) en het verslag van het schriftelijk overleg daarover (30196, nr. 865) te agenderen voor het commissiedebat Verduurzaming Industrie op donderdag 17 december 2026",
     "zaken": [
      "2026Z26890"
@@ -2884,7 +2911,7 @@
     "stukken": []
    },
    {
-    "volgorde": 25,
+    "volgorde": 28,
     "onderwerp": "Wijziging van de begrotingsstaten van het Ministerie van Klimaat en Groene Groei (XXIII) voor het jaar 2026 (wijziging samenhangende met de Najaarsnota)",
     "zaken": [
      "2026Z24386"
@@ -2894,7 +2921,7 @@
     "stukken": []
    },
    {
-    "volgorde": 26,
+    "volgorde": 29,
     "onderwerp": "Appreciatie gewijzigde motie van het lid Van den Berg over een SMR- of AMR-projectafspraak sluiten met de regio (t.v.v. 32645-180)",
     "zaken": [
      "2026Z26925"
@@ -3354,7 +3381,43 @@
    "naam": "J.M. Zwinkels",
    "fractie": "CDA"
   },
-  "deelnemers": [],
+  "deelnemers": [
+   {
+    "naam": "D.J. van den Berg",
+    "fractie": "JA21",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "P.A. Grinwis",
+    "fractie": "ChristenUnie",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "H. Vermeer",
+    "fractie": "BBB",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "H.G. Jumelet",
+    "fractie": "CDA",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "F.C.O. Klos",
+    "fractie": "D66",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "A.S. van Oosterhout",
+    "fractie": "PRO",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "A.S. Müller",
+    "fractie": "VVD",
+    "functie": "Tweede Kamerlid"
+   }
+  ],
   "zaal": "Thorbeckezaal",
   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A07640",
   "sectoren": [
@@ -81592,6 +81655,23 @@
       "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z23281&did=2026D53681"
      }
     ]
+   },
+   {
+    "volgorde": 4,
+    "onderwerp": "Gesprekken Fair2Breed en Raad van Beheer",
+    "stukken": [
+     {
+      "kamerstuk": null,
+      "soort": "Brief regering",
+      "datum": "2026-11-23",
+      "onderwerp": "Gesprekken Fair2Breed en Raad van Beheer",
+      "ondertekenaar": "S.P.A. Erkens",
+      "functie": "staatssecretaris van Landbouw, Visserij, Voedselzekerheid en Natuur",
+      "zaak": "2026Z26007",
+      "document": "2026D60294",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z26007&did=2026D60294"
+     }
+    ]
    }
   ],
   "bewindspersonen": [],
@@ -81815,6 +81895,85 @@
   ]
  },
  {
+  "Id": "8e9178d4-6f05-4f69-b222-e471bf46b923",
+  "Nummer": "2026A09097",
+  "Soort": "Commissiedebat",
+  "Onderwerp": "Stikstof en Mestbeleid",
+  "Datum": null,
+  "Aanvangstijd": null,
+  "Eindtijd": null,
+  "Locatie": null,
+  "Status": "Gepland",
+  "Voortouwnaam": "vaste commissie voor Landbouw, Visserij, Voedselzekerheid en Natuur",
+  "Voortouwafkorting": "LVVN",
+  "Besloten": false,
+  "Noot": null,
+  "agendapunten": [
+   {
+    "volgorde": 1,
+    "onderwerp": "Voortgang diverse onderwerpen mestbeleid",
+    "stukken": [
+     {
+      "kamerstuk": null,
+      "soort": "Brief regering",
+      "datum": "2026-11-24",
+      "onderwerp": "Voortgang diverse onderwerpen mestbeleid",
+      "ondertekenaar": "J. van Essen",
+      "functie": "minister van Landbouw, Visserij, Voedselzekerheid en Natuur",
+      "zaak": "2026Z26034",
+      "document": "2026D60380",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z26034&did=2026D60380"
+     }
+    ]
+   },
+   {
+    "volgorde": 2,
+    "onderwerp": "Voor- en nadelen systemen ammoniaknormen en antwoord op vragen van het lid Bromet over ammoniaknormen",
+    "stukken": [
+     {
+      "kamerstuk": null,
+      "soort": "Brief regering",
+      "datum": "2026-11-24",
+      "onderwerp": "Voor- en nadelen systemen ammoniaknormen en antwoord op vragen van het lid Bromet over ammoniaknormen",
+      "ondertekenaar": "J. van Essen",
+      "functie": "minister van Landbouw, Visserij, Voedselzekerheid en Natuur",
+      "zaak": "2026Z26033",
+      "document": "2026D60377",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z26033&did=2026D60377"
+     }
+    ]
+   },
+   {
+    "volgorde": 3,
+    "onderwerp": "Publicatie derde kwartaalrapportage 2026 CBS-monitor fosfaat- en stikstofexcretie",
+    "stukken": [
+     {
+      "kamerstuk": null,
+      "soort": "Brief regering",
+      "datum": "2026-11-18",
+      "onderwerp": "Publicatie derde kwartaalrapportage 2026 CBS-monitor fosfaat- en stikstofexcretie",
+      "ondertekenaar": "J. van Essen",
+      "functie": "minister van Landbouw, Visserij, Voedselzekerheid en Natuur",
+      "zaak": "2026Z25464",
+      "document": "2026D58868",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z25464&did=2026D58868"
+     }
+    ]
+   }
+  ],
+  "bewindspersonen": [],
+  "ministeries": [
+   "Landbouw, Visserij, Voedselzekerheid en Natuur"
+  ],
+  "voorzitter": null,
+  "deelnemers": [],
+  "zaal": null,
+  "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A09097",
+  "sectoren": [
+   "natuur-stikstof-landbouw"
+  ]
+ },
+ {
   "Id": "2e6f7e9e-5813-45a6-9a26-eeb3f5cc0080",
   "Nummer": "2026A06897",
   "Soort": "Commissiedebat",
@@ -81928,6 +82087,23 @@
       "zaak": "2026Z24824",
       "document": "2026D57288",
       "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z24824&did=2026D57288"
+     }
+    ]
+   },
+   {
+    "volgorde": 7,
+    "onderwerp": "Reactie op burgerbrief over bescherming van de paling",
+    "stukken": [
+     {
+      "kamerstuk": null,
+      "soort": "Brief regering",
+      "datum": "2026-11-17",
+      "onderwerp": "Reactie op burgerbrief over bescherming van de paling",
+      "ondertekenaar": "S.P.A. Erkens",
+      "functie": "staatssecretaris van Landbouw, Visserij, Voedselzekerheid en Natuur",
+      "zaak": "2026Z25397",
+      "document": "2026D58716",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z25397&did=2026D58716"
      }
     ]
    }
