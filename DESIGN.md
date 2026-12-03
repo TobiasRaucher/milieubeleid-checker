@@ -2,7 +2,7 @@
 
 The design rules for this site. Every change to the look of milieuradar starts here. The values live as tokens at the top of `assets/style.css`; this file says what they are for and what is not allowed. If a rule here and the code disagree, the code is wrong. Start with "Standard sizes".
 
-Desktop only (Tobias, 14 Nov 2026): the phone rules below describe what the code already does; new parts are not designed or checked at phone width.
+Desktop only (Tobias, 14 Nov 2026): nothing is designed or checked at phone width; the phone-width CSS was removed on 3 Dec 2026, and any phone remark left below is history.
 
 Set in the unslop pass of 13 Nov 2026 (method: unslop by Damir Sokolovsky, [@heydamir](https://x.com/heydamir), CC BY 4.0).
 
@@ -155,6 +155,7 @@ lucide, inline SVG through `ico()` in `assets/app.js` (class `.ico`): **16px, st
 
 - One curve: `--ease` = `cubic-bezier(0.22, 1, 0.36, 1)`.
 - Durations: `--d-kort` 150ms (hover, press, toggles), `--d-menu` 200ms (menus, tooltips), `--d-lang` 320ms (page entrance, expand, tab indicator).
+- Keyboard (since 3 Dec 2026): the Documenten button is a disclosure (`aria-expanded`, `aria-controls`, no `aria-haspopup`): Enter, Space or arrow down opens it, arrows move through the pages, Escape closes it; a column filter menu closes when focus leaves it with Tab. In search suggestions the option chosen with the arrow keys has a forest edge and the one under the mouse a `--line-sterk` edge, so two never look chosen. The document viewer shows "Document laden" in the middle of its body while it loads.
 - Press: `scale(0.97)` on everything that looks like a button, also filter options, suggestions and back to top (since 25 Nov 2026, Tobias); not on text links and rows. Menus rise 4px and fade. Page entrance: 8px rise and fade, only when the tab changes.
 - Leave the way you came (since 19 Nov 2026): an expanded table row, a filter menu and the document viewer fade out (`--d-kort`/`--d-menu`) instead of vanishing. The document viewer grows from the button that opened it (`scale(0.96)`, `--dv-oorsprong`) and shrinks back there. Exit fades use `@starting-style`/`allow-discrete`; browsers without them close instantly.
 - The Documenten menu opens on hover after 100ms (passing over it does not flash it open); a click, Enter or arrow down opens it at once. Any route change closes it.

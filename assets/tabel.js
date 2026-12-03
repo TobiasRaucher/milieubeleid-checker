@@ -238,6 +238,11 @@
     if (e.target.closest("details.facet")) return;
     document.querySelectorAll("details.facet[open]").forEach((d) => { d.open = false; });
   });
+  // met Tab uit het menu: dicht, zodat het niet over de tabel blijft hangen (3 dec 2026)
+  document.addEventListener("focusout", (e) => {
+    const d = e.target.closest?.("details.facet[open]");
+    if (d && e.relatedTarget && !d.contains(e.relatedTarget)) d.open = false;
+  });
 
   window.MRTabel = { nlSort, opVolgorde, leegCel, rijTitel, statusPunt, hashQuery, themaKolom, themaFilter, tabelStaat, tabelQuery, tabelPast, tabelGefilterd,
     werkbalk, tekenWerkbalk, bindWerkbalk, meldAantal, tabelPagina, paginaKop, schakelaar };
