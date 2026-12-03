@@ -44,6 +44,16 @@ is(koppel([{ ...debat, Datum: "2026-11-08T10:00:00+01:00" }]), null, "te vroeg")
 is(koppel([debat, { ...debat, Nummer: "A2", Datum: "2026-11-11T10:00:00+01:00" }]), "A2", "dag zelf gaat voor dag ervoor");
 // amendement: de eerste vergadering met het dossier vanaf de dag voor het indienen
 is(koppel([debat], { ...motie, soort: "Amendement", gestartOp: "2026-11-01" }), "A1", "amendement op datum");
+// begrotingen zijn allemaal 37020: met toevoeging telt die (stuk 37020-XIV-42 of "(37020-XXII)" in het onderwerp); alleen het nummer telt als de vergadering geen toevoeging noemt
+{
+  const am = { nummer: "AM1", soort: "Amendement", gestartOp: "2026-11-24", dossiers: [{ nummer: 37020, toevoeging: "XXIII" }] };
+  const vro = { ...debat, Nummer: "V", Datum: "2026-12-01T10:00:00+01:00", Onderwerp: "Begroting VRO (37020-XXII)" };
+  const kgg = { ...debat, Nummer: "K", Datum: "2026-11-25T10:00:00+01:00", Onderwerp: "Begroting KGG", agendapunten: [{ stukken: [{ kamerstuk: "37020-XXIII-12" }] }] };
+  is([koppel([vro], am), koppel([vro, kgg], am), koppel([{ ...vro, Onderwerp: "Begrotingen (37020)" }], am)], [null, "K", "V"], "begroting: toevoeging telt");
+  // een gewijzigd amendement na het debat hoort bij het debat van het amendement dat het vervangt
+  const org = { ...am, volgnummer: 12 }, gew = { ...am, nummer: "AM2", gestartOp: "2026-12-02", onderwerp: "Gewijzigd amendement ter vervanging van nr. 12" };
+  is(R.maak({ zaken: [org, gew], activiteiten: [kgg], stemmingen: {} }).ingediendBij(gew)?.act?.Nummer, "K", "gewijzigd amendement: debat van het origineel");
+}
 // waar de Kamer zelf zegt dat de motie is ingediend gaat voor de datum; staat die vergadering niet op de site, dan haar eigen gegevens
 const extern = { Nummer: "A9", Soort: "Wetgevingsoverleg", Onderwerp: "Begroting", Datum: "2026-11-10T10:00:00+01:00", tkLink: "https://x" };
 is(koppel([debat, { ...debat, Nummer: "A2", Datum: "2026-11-01T10:00:00+01:00" }], { ...motie, ingediendBij: { ...extern, Nummer: "A2" } }), "A2", "ingediendBij gaat voor de datum");

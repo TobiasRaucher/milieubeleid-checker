@@ -99,7 +99,8 @@ Het toezeggingenregister van de Kamer, alleen bij gevolgde activiteiten plus de 
 - `ingediendBij` bij elke motie (`ingediend_bij()`, sinds 2 dec 2026): het debat waarbij de Kamer zelf de motie heeft
   ingediend, alleen uit agendapunten "Moties ingediend ..." (niet "Opnieuw aanhouden moties" of "Ingetrokken amendement"), in de vorm van
   een activiteit (`Nummer`, `Soort`, `Onderwerp`, `Datum`, `tkLink`); een gewijzigde motie heeft alleen een agendapunt bij Stemmingen,
-  dan `{tekst}`; zonder koppeling `null`. Amendementen niet: die hebben zo'n agendapunt niet (6 van 250, en dan het verkeerde). Het staat ook voor debatten die niet in
+  dan het debat van de motie die ze vervangt ("t.v.v. 37020-XIV-83", `origineel_debat()`, sinds 3 dec 2026: eerst onze zaken, anders bij de Kamer),
+  en lukt dat niet `{tekst}`; zonder koppeling `null`. Amendementen niet: die hebben zo'n agendapunt niet (6 van 250, en dan het verkeerde). Het staat ook voor debatten die niet in
   `activiteiten.json` staan (bv. een wetgevingsoverleg over een begroting). Wat al bekend was, blijft staan; zaken van de laatste
   14 dagen (zonder koppeling 90 dagen) worden opnieuw gevraagd, omdat de Kamer de koppeling soms later legt. `ingediendBij()` in `regels.js` gaat hierop
   vóór de datumregel; met alleen `{tekst}` gebruikt de site de datumregel niet (die ziet alle begrotingen als dossier 37020).

@@ -106,7 +106,9 @@ Filters, zoekterm en volgorde staan in de URL. Regels: DESIGN.md, "Tables".
   - Anders moties: op datum (dag zelf, anders de dag ervoor) plus Kamerstukdossier op de agenda; tweeminutendebat "X (CD d/m)" aan commissiedebat X (`cd`).
   - Amendementen (alleen voor "Ingediend bij", niet in de motielijst van een vergadering): de eerste plenaire vergadering,
     wetgevings- of notaoverleg vanaf de dag voor indienen tot en met de stemming met het Kamerstukdossier op de agenda,
-    alleen als er op die dag precies één is.
+    alleen als er op die dag precies één is. Een gewijzigd amendement ("ter vervanging van nr. 52") zonder eigen vergadering krijgt die van nr. 52.
+  - De datumregel kijkt naar het dossier met toevoeging (`dossierOpAgenda()`; sinds 3 dec 2026): alle begrotingen zijn 37020, dus een
+    KGG-amendement (37020-XXIII) hoort niet bij de begroting VRO (37020-XXII). Noemt een vergadering alleen het nummer, dan telt dat.
   - `motiesBij(nummers)`: de moties bij vergaderingen, bij een commissiedebat ook die van zijn tweeminutendebatten (Agenda).
 
 ## Kamervragen en Kamerbrieven (`#vragen`, `#brieven`; twee pagina's sinds 17 nov 2026)

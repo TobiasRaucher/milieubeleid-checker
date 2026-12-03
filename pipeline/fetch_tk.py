@@ -988,7 +988,32 @@ def ingediend_bij(zaken_lijst, batch=15):
             "$expand": "Agendapunt($filter=Verwijderd eq false;$select=Onderwerp;$expand=Activiteit($select=Nummer,Soort,Onderwerp,Datum))"})}
         for z in deel:
             z["ingediendBij"] = kies_ingediend_bij((rec.get(z["id"]) or {}).get("Agendapunt") or [])
+    origineel_debat(zaken_lijst)
     log(f"== ingediend bij: {len(todo)} opgehaald, {sum(1 for z in zaken_lijst if z.get('ingediendBij'))} moties met een debat")
+
+
+# "(t.v.v. 37020-XIV-83)" in het onderwerp van een gewijzigde motie: dossier, toevoeging (kan ontbreken) en volgnummer van het origineel
+TVV = re.compile(r"t\.v\.v\.\s*(\d+)-(?:([A-Za-z0-9]+)-)?(\d+)")
+
+
+def origineel_debat(zaken_lijst):
+    """Een gewijzigde motie heeft alleen een agendapunt bij de Stemmingen ({tekst}); het debat is dat van de motie die ze vervangt
+    (t.v.v. in het onderwerp). Eerst onze eigen zaken, anders die motie bij de Kamer opvragen. Lukt het niet, dan blijft de tekst."""
+    eigen = {(d["nummer"], d.get("toevoeging"), z.get("volgnummer")): z for z in zaken_lijst for d in z.get("dossiers") or []}
+    for z in zaken_lijst:
+        m = TVV.search(z.get("onderwerp") or "")
+        if not m or "tekst" not in (z.get("ingediendBij") or {}):
+            continue
+        nr, toev, vnr = int(m[1]), m[2], int(m[3])
+        b = (eigen.get((nr, toev, vnr)) or {}).get("ingediendBij")
+        if not (b or {}).get("Nummer"):
+            dos = f"k/Nummer eq {nr} and " + (f"k/Toevoeging eq '{toev}'" if toev else "k/Toevoeging eq null")
+            b = next((kies_ingediend_bij(zk.get("Agendapunt") or []) for d in odata("Document", {
+                "$filter": f"Verwijderd eq false and Volgnummer eq {vnr} and Kamerstukdossier/any(k: {dos})", "$select": "Id",
+                "$expand": "Zaak($select=Id;$expand=Agendapunt($filter=Verwijderd eq false;$select=Onderwerp;$expand=Activiteit($select=Nummer,Soort,Onderwerp,Datum)))"})
+                for zk in d.get("Zaak") or []), None)
+        if (b or {}).get("Nummer"):
+            z["ingediendBij"] = b
 
 
 def wetstukken(nummers, batch=10):

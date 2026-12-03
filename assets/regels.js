@@ -34,13 +34,21 @@
   const volgordeKey = (dag, tijd = "", eerst = false) => `${dag}T${String(tijd).replace(/^tot /, "") || "~"}${eerst ? "" : "~"}`;
   const opK = (a, b) => (a.k < b.k ? -1 : a.k > b.k ? 1 : 0);
 
-  // Kamerstuknummers op de agenda van een vergadering (stukken bij de agendapunten en "36 936" of "36936" in het onderwerp)
+  // Kamerstuknummers op de agenda van een vergadering (stukken bij de agendapunten en "36 936" of "36936" in het onderwerp),
+  // met toevoeging erbij als die bekend is ("37020" en "37020-XIV" voor stuk 37020-XIV-42 of "(37020-XIV)" in het onderwerp)
   function kamerstukkenVan(a) {
     const s = new Set();
-    for (const ap of a.agendapunten || []) for (const st of ap.stukken || []) if (st.kamerstuk) s.add(st.kamerstuk.split("-")[0]);
-    for (const m of (a.Onderwerp || "").replace(/(\d{2}) (\d{3})/g, "$1$2").matchAll(/\b(\d{5})\b/g)) s.add(m[1]);
+    for (const ap of a.agendapunten || []) for (const st of ap.stukken || []) if (st.kamerstuk) {
+      const d = st.kamerstuk.split("-");
+      s.add(d[0]); if (d.length === 3) s.add(`${d[0]}-${d[1]}`);
+    }
+    for (const m of (a.Onderwerp || "").replace(/(\d{2}) (\d{3})/g, "$1$2").matchAll(/\b(\d{5})(?!\d)(?:-([A-Za-z0-9]+)\b(?!-))?/g)) { s.add(m[1]); if (m[2]) s.add(`${m[1]}-${m[2]}`); }
     return s;
   }
+  // staat dossier d (een zaak) op de agenda (kamerstukkenVan)? Met toevoeging telt die: alle begrotingen zijn 37020.
+  // Noemt de vergadering alleen het nummer, zonder enige toevoeging, dan telt het nummer.
+  const dossierOpAgenda = (ks, d) => !d.toevoeging ? ks.has(String(d.nummer))
+    : ks.has(`${d.nummer}-${d.toevoeging}`) || (ks.has(String(d.nummer)) && ![...ks].some((k) => k.startsWith(`${d.nummer}-`)));
 
   // Fasen zoals op tweedekamer.nl; welke fase geldt volgt uit onze besluiten, vergaderingen en stemmingen
   // (de Kamer zelf zet elk open wetsvoorstel op Voorbereiding).
@@ -224,7 +232,7 @@
     const wetStatus = (z) => { const f = wetFase(z); return f === 4 ? z.uitslag : f === 3 ? WET_FASEN[3] : WET_FASEN[f].toLowerCase(); };
 
     // Waar een motie of amendement is ingediend. Zegt de Kamer het zelf (z.ingediendBij uit de pipeline, ook alleen als tekst),
-    // dan geldt dat: de datumregel vergelijkt alleen het dossiernummer, en alle begrotingen zijn 37020. Anders:
+    // dan geldt dat. Anders (met de toevoeging van het dossier erbij: alle begrotingen zijn 37020):
     // - een motie hoort bij een plenaire vergadering (of wetgevings-/notaoverleg) op de dag van indienen, of anders de dag ervoor,
     //   als het Kamerstukdossier van de motie op de agenda van die vergadering staat;
     // - een amendement (meestal dagen voor het debat ingediend) bij de eerste zo'n vergadering vanaf de dag voor het indienen,
@@ -238,9 +246,9 @@
       for (const a of plenair) { const d = dagNL(a.Datum); if (!perDag.has(d)) perDag.set(d, []); perDag.get(d).push(a); }
       const dagen = [...perDag.keys()].sort();
       const actNr = new Map(activiteiten.map((a) => [a.Nummer, a]));
-      const opDag = (d, dn) => (perDag.get(d) || []).filter((a) => [...kamerstukkenVan(a)].some((n) => dn.has(n)));
+      const opDag = (d, dn) => (perDag.get(d) || []).filter((a) => { const ks = kamerstukkenVan(a); return dn.some((x) => dossierOpAgenda(ks, x)); });
       const opDatum = (z) => {
-        const dn = new Set(z.dossiers.map((x) => String(x.nummer)));
+        const dn = z.dossiers;
         if (z.soort === "Motie") { const zelf = opDag(z.gestartOp, dn); return zelf.length ? zelf : opDag(plusDagen(z.gestartOp, -1), dn); }
         const van = plusDagen(z.gestartOp, -1), tot = stemmingen[z.nummer] || "9999";
         for (const d of dagen) { if (d < van || d > tot) continue; const hit = opDag(d, dn); if (hit.length) return hit; }
@@ -254,6 +262,13 @@
         actVanZaak.set(z.nummer, hit[0]);
         // de motielijst van een vergadering: alleen moties (een amendement staat bij zijn wetsvoorstel)
         if (z.soort === "Motie") { if (!perAct.has(hit[0].Nummer)) perAct.set(hit[0].Nummer, []); perAct.get(hit[0].Nummer).push(z); }
+      }
+      // een gewijzigd amendement "ter vervanging van nr. 52" zonder eigen vergadering hoort bij die van nr. 52 (zelfde dossier)
+      const opVolgnr = new Map(zaken.filter((z) => z.volgnummer).flatMap((z) => z.dossiers.map((d) => [`${d.nummer}-${d.toevoeging || ""}-${z.volgnummer}`, z])));
+      for (const z of zaken) {
+        const m = z.soort === "Amendement" && !actVanZaak.has(z.nummer) && /ter vervanging van nr\. (\d+)/.exec(z.onderwerp || "");
+        const d = m && z.dossiers[0], org = d && opVolgnr.get(`${d.nummer}-${d.toevoeging || ""}-${m[1]}`);
+        if (org && actVanZaak.has(org.nummer)) actVanZaak.set(z.nummer, actVanZaak.get(org.nummer));
       }
       // tweeminutendebat -> commissiedebat
       const tmdNaarCd = new Map(), cdNaarTmd = new Map();

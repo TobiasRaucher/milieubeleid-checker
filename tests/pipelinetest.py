@@ -124,6 +124,8 @@ gelijk(K([ap("Moties ingediend bij het tweeminutendebat X", "Stemmingen")]), {"t
 gelijk([K([]), K([ap("Moties ingediend tijdens het debat")])], [None, None], "ingediend bij: niets")
 # alleen agendapunten "Moties ingediend ...": een amendement dat is ingetrokken of een aangehouden motie bij de Regeling niet
 gelijk(K([ap("Ingetrokken amendement", "Plenair debat (wetgeving)"), ap("Opnieuw aanhouden moties", "Regeling van werkzaamheden")]), None, "ingediend bij: ander agendapunt")
+# gewijzigde motie: het origineel uit "(t.v.v. ...)", met of zonder toevoeging
+gelijk([fetch_tk.TVV.search(t).groups() for t in ("over x (t.v.v. 37020-XIV-83)", "over y (t.v.v. 29383-412) ")], [("37020", "XIV", "83"), ("29383", None, "412")], "t.v.v.")
 gelijk(fetch_tk.tk_link("A1", False), "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=A1", "tk_link commissie")
 
 # relevantiepoort: wat bij de review geen thema kreeg gaat eruit, een vraag met haar antwoord samen; zonder mapping niets
