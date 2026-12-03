@@ -2646,14 +2646,20 @@
   "bestand": "DOCX",
   "soort": "Brief regering",
   "datum": "2026-11-16",
-  "titel": null,
+  "titel": "Nota Ruimte",
   "onderwerp": "Nota Ruimte: Nederland wordt niet groter, wel ruimer",
   "zaak": "2026Z25082",
   "ministerie": "Volkshuisvesting en Ruimtelijke Ordening",
   "ondertekenaar": "E. Boekholt-O’Sullivan",
   "functie": "minister van Volkshuisvesting en Ruimtelijke Ordening",
-  "kamerstuk": null,
-  "dossiers": [],
+  "kamerstuk": "29435-326",
+  "dossiers": [
+   {
+    "nummer": 29435,
+    "toevoeging": null,
+    "titel": "Nota Ruimte"
+   }
+  ],
   "sectoren": [
    "ruimte-mobiliteit"
   ],
