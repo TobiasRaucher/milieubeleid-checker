@@ -44,6 +44,55 @@
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z27147"
  },
  {
+  "id": "12e822ed-a1ba-48d9-9912-786dd765b50f",
+  "nummer": "2026Z27188",
+  "soort": "Motie",
+  "titel": "Voorzienings- en leveringszekerheid energie",
+  "onderwerp": "Gewijzigde motie van het lid Van den Berg c.s. over in de uitwerking van het NPE vastleggen welke nog operationele productie-, import- en opslagcapaciteit voor aardgas nodig blijft (t.v.v. 29023-742)",
+  "citeertitel": null,
+  "gestartOp": "2026-12-03",
+  "vergaderjaar": "2026-2027",
+  "afgedaan": false,
+  "kabinetsappreciatie": "Niet beschikbaar bij gewijzigde moties en/of amendementen",
+  "behandelstatus": null,
+  "dossiers": [],
+  "indieners": [
+   {
+    "naam": "T.K. Russcher",
+    "fractie": "FVD",
+    "relatie": "Medeindiener"
+   },
+   {
+    "naam": "D.J. van den Berg",
+    "fractie": "JA21",
+    "relatie": "Indiener"
+   },
+   {
+    "naam": "A.J. Flach",
+    "fractie": "SGP",
+    "relatie": "Medeindiener"
+   },
+   {
+    "naam": "H. Vermeer",
+    "fractie": "BBB",
+    "relatie": "Medeindiener"
+   }
+  ],
+  "besluiten": [],
+  "uitslag": "in behandeling",
+  "stemtelling": null,
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "document": "2026D63071",
+  "docId": "d9f7a431-bc15-461c-9b20-3d264b82c756",
+  "bestand": "DOCX",
+  "volgnummer": null,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z27188&did=2026D63071",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z27188",
+  "ingediendBij": null
+ },
+ {
   "id": "7f3b0aef-d378-4013-b772-48e2d6556dec",
   "nummer": "2026Z27133",
   "soort": "Amendement",
@@ -7211,6 +7260,13 @@
     "soort": null,
     "tekst": null,
     "stemmingssoort": null,
+    "datum": "2026-12-17",
+    "stemmen": []
+   },
+   {
+    "soort": "Inbreng - verslag wetsvoorstel",
+    "tekst": "Inbrengdatum voor het verslag vaststellen op 17 december 2026 om 14.00 uur en de regering verzoeken de nota n.a.v. het verslag uiterlijk 21 januari 2027 aan de Kamer te doen toekomen.",
+    "stemmingssoort": null,
     "datum": "2026-12-03",
     "stemmen": []
    }
@@ -7259,6 +7315,13 @@
    {
     "soort": null,
     "tekst": null,
+    "stemmingssoort": null,
+    "datum": "2026-12-17",
+    "stemmen": []
+   },
+   {
+    "soort": "Inbreng - verslag wetsvoorstel",
+    "tekst": "Inbrengdatum voor het verslag vaststellen op 17 december 2026 om 14.00 uur en de regering verzoeken de nota n.a.v. het verslag uiterlijk 21 januari 2027 aan de Kamer te doen toekomen.",
     "stemmingssoort": null,
     "datum": "2026-12-03",
     "stemmen": []
@@ -33728,7 +33791,7 @@
   "citeertitel": null,
   "gestartOp": "2026-10-26",
   "vergaderjaar": "2026-2027",
-  "afgedaan": false,
+  "afgedaan": true,
   "kabinetsappreciatie": "Ontijdig",
   "behandelstatus": null,
   "dossiers": [
@@ -54441,7 +54504,7 @@
   "citeertitel": null,
   "gestartOp": "2026-09-24",
   "vergaderjaar": "2026-2027",
-  "afgedaan": false,
+  "afgedaan": true,
   "kabinetsappreciatie": "Verzocht motie aan te houden",
   "behandelstatus": null,
   "dossiers": [
