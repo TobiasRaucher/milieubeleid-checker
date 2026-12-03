@@ -6,7 +6,7 @@ const lees = (f) => fs.readFileSync(path.join(__dirname, "..", f), "utf8");
 const RUIMTE = new Set([0, 1, 2, 4, 8, 16, 24, 32, 48, 64, 96, 128]); // schaal van 8 (4 binnen kleine onderdelen); 1 en 2 alleen als bijstelling (3 dec 2026)
 // Bestaande uitzonderingen: plaats voor een icoon of uitlijning op een andere rand. Nieuwe alleen na overleg met Tobias.
 const UITZONDERING = [/^form\.zoek input$/, /^\.filters select$/, /^\.kopf \.facet > summary$/, /^\.motietabel thead \.schakelaar$/,
-  /^ol\.agendapunten$/];
+  /^ol\.agendapunten$/, /^\.motietabel \.uitklap$/]; // .uitklap: top 11 zet het midden van de knop (32) op de eerste titelregel (16 + 22/2 - 32/2)
 const KLEUR_OK = /^#fff$/; // papier in de documentviewer, tekst op de skiplink
 
 function controleer(css) {
@@ -26,7 +26,9 @@ function controleer(css) {
       if (e === "font-weight" && /\b([7-9]00|bold)\b/.test(w)) meld("nooit zwaarder dan 600");
       for (const k of w.replace(/url\([^)]*\)/g, "").match(/#[0-9a-f]{3,8}\b/gi) || []) if (!KLEUR_OK.test(k)) meld("gebruik een kleurtoken");
       if (/radius/.test(e) && (w.match(/[\d.]+px/g) || []).some((p) => parseFloat(p) > 4)) meld("gebruik --r-*");
-      if (/^(padding|margin|gap|row-gap|column-gap)/.test(e) && !UITZONDERING.some((r) => r.test(keuze)))
+      // rgba alleen in :root, doorzichtig (alfa 0), of op een browseroppervlak (::backdrop, ::selection)
+      if (/rgba?\(/.test(w) && !/::(backdrop|selection)/.test(keuze) && (w.match(/rgba?\([^)]*\)/g) || []).some((c) => !/,\s*0\)$/.test(c))) meld("gebruik een kleurtoken");
+      if (/^(padding|margin|gap|row-gap|column-gap|top|right|bottom|left|inset|scroll-margin)/.test(e) && !UITZONDERING.some((r) => r.test(keuze)))
         for (const p of w.match(/[\d.]+px/g) || []) if (!RUIMTE.has(parseFloat(p))) meld("niet op het raster");
     }
   }
@@ -36,7 +38,7 @@ function controleer(css) {
 }
 
 // zelftest: elke soort fout wordt gevonden, en goede regels niet
-for (const r of ["font-size: 17px", "font-weight: 700", "color: #123456", "border-radius: 9px", "padding: 10px", "font-size: var(--t-18)", "font-size: var(--t-15); letter-spacing: var(--sp-18)"])
+for (const r of ["font-size: 17px", "font-weight: 700", "color: #123456", "color: rgba(0, 0, 0, .5)", "border-radius: 9px", "padding: 10px", "top: 12px", "font-size: var(--t-18)", "font-size: var(--t-15); letter-spacing: var(--sp-18)"])
   if (controleer(`a { ${r} }`).length !== 1) throw new Error("zelftest mist: " + r);
 if (controleer("a { padding: 8px 16px; font-size: var(--t-15); border-radius: 4px }").length) throw new Error("zelftest: valse melding");
 
