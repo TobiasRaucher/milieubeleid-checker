@@ -97580,6 +97580,13 @@
     "stemmen": []
    },
    {
+    "soort": null,
+    "tekst": null,
+    "stemmingssoort": null,
+    "datum": "2026-12-03",
+    "stemmen": []
+   },
+   {
     "soort": "Stemmen - aangehouden",
     "tekst": "Aangehouden.",
     "stemmingssoort": null,

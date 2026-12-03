@@ -86,7 +86,7 @@
   "Onderwerp": "Energieraad (formeel)",
   "Datum": "2027-06-02T10:00:00+02:00",
   "Aanvangstijd": "2027-06-02T10:00:00+02:00",
-  "Eindtijd": "2027-06-02T13:15:00+02:00",
+  "Eindtijd": "2027-06-02T13:00:00+02:00",
   "Locatie": null,
   "Status": "Gepland",
   "Voortouwnaam": "vaste commissie voor Klimaat en Groene Groei",
@@ -162,7 +162,7 @@
   "Onderwerp": "Energieraad (informeel) ",
   "Datum": "2027-05-12T10:00:00+02:00",
   "Aanvangstijd": "2027-05-12T10:00:00+02:00",
-  "Eindtijd": "2027-05-12T13:15:00+02:00",
+  "Eindtijd": "2027-05-12T13:00:00+02:00",
   "Locatie": null,
   "Status": "Gepland",
   "Voortouwnaam": "vaste commissie voor Klimaat en Groene Groei",
@@ -343,7 +343,7 @@
   ],
   "voorzitter": null,
   "deelnemers": [],
-  "zaal": null,
+  "zaal": "Suze Groenewegzaal",
   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A09048",
   "sectoren": [
    "klimaat-energie"
@@ -1709,15 +1709,15 @@
   "Nummer": "2026A07540",
   "Soort": "Notaoverleg",
   "Onderwerp": "Nota Ruimte",
-  "Datum": "2026-12-16T17:00:00+01:00",
-  "Aanvangstijd": "2026-12-16T17:00:00+01:00",
+  "Datum": "2026-12-16T16:00:00+01:00",
+  "Aanvangstijd": "2026-12-16T16:00:00+01:00",
   "Eindtijd": "2026-12-16T21:00:00+01:00",
   "Locatie": null,
   "Status": "Gepland",
   "Voortouwnaam": "vaste commissie voor Volkshuisvesting en Ruimtelijke Ordening",
   "Voortouwafkorting": "VRO",
   "Besloten": false,
-  "Noot": "<strong>HERZIENE CONVOCATIE </strong><br />(i.v.m. verlenging en aangepaste spreektijden)<br /><br />Spreektijden per fractie 1ste en 2de termijn:<ul><li>D66: 8 en 4 minuten</li><li>VVD: 7 en 4 minuten</li><li>PRO: 7 en 4 minuten</li><li>PVV: 7 en 3 minuten</li><li>CDA: 7 en 3 minuten</li><li>JA21: 5 en 2 minuten</li><li>FVD: 5 en 2 minuten</li><li>Groep Markuszower: 5 en 2 minuten</li><li>DENK: 3 en 2 minuten</li><li>SGP: 3 en 2 minuten</li><li>PvdD: 3 en 2 minuten</li><li>CU: 3 en 2 minuten</li><li>SP: 3 en 2 minuten</li><li>BBB: 3 en 2 minuten</li><li>50PLUS: 3 en 2 minuten</li><li>Volt: 3 en 1 minuten</li><li>Lid Keijzer: 3 en 1 minuten</li></ul>",
+  "Noot": "<strong>2e HERZIENE CONVOCATIE </strong><br />(i.v.m. aangepaste tijdstip*)<br /><br />Spreektijden per fractie 1ste en 2de termijn:<ul><li>D66: 8 en 4 minuten</li><li>VVD: 7 en 4 minuten</li><li>PRO: 7 en 4 minuten</li><li>PVV: 7 en 3 minuten</li><li>CDA: 7 en 3 minuten</li><li>JA21: 5 en 2 minuten</li><li>FVD: 5 en 2 minuten</li><li>Groep Markuszower: 5 en 2 minuten</li><li>DENK: 3 en 2 minuten</li><li>SGP: 3 en 2 minuten</li><li>PvdD: 3 en 2 minuten</li><li>CU: 3 en 2 minuten</li><li>SP: 3 en 2 minuten</li><li>BBB: 3 en 2 minuten</li><li>50PLUS: 3 en 2 minuten</li><li>Volt: 3 en 1 minuten</li><li>Lid Keijzer: 3 en 1 minuten</li></ul>",
   "agendapunten": [
    {
     "volgorde": 2,
@@ -2777,7 +2777,7 @@
   "Noot": null,
   "agendapunten": [
    {
-    "volgorde": 6,
+    "volgorde": 7,
     "onderwerp": "Nahang Besluit afgifteplicht afgedankte elektrische en elektronische apparatuur (AEEA)",
     "zaken": [
      "2026Z25920"
@@ -2787,7 +2787,7 @@
     "stukken": []
    },
    {
-    "volgorde": 7,
+    "volgorde": 8,
     "onderwerp": "Wijziging van de Wet milieubeheer ten behoeve van de implementatie van de Verordening (EU) 2024/3012 van het Europees Parlement en de Raad van 27 november 2024 tot vaststelling van een certificeringskader van de Unie voor permanente koolstofverwijderingen, koolstoflandbeheer en koolstofopslag in producten (Uitvoeringswet verordening certificeringskader voor permanente koolstofverwijderingen, koolstoflandbeheer en koolstofopslag in producten)",
     "zaken": [
      "2026Z26097",
@@ -2798,7 +2798,7 @@
     "stukken": []
    },
    {
-    "volgorde": 8,
+    "volgorde": 9,
     "onderwerp": "Regels in verband met de toepassing van tweerichtingscontracten ter verrekening van verschillen ter uitvoering van artikel 19 quinquies van Verordening (EU) 2019/943 en ten behoeve van andere activiteiten die bijdragen aan de vermindering van broeikasgassen (Wet toepassing tweerichtingscontracten ter verrekening van verschillen voor klimaat en energie)",
     "zaken": [
      "2026Z14605",
@@ -2809,7 +2809,7 @@
     "stukken": []
    },
    {
-    "volgorde": 9,
+    "volgorde": 10,
     "onderwerp": "Amortisatie waterstoftransportnetwerk",
     "zaken": [
      "2026Z26150"
@@ -2819,7 +2819,7 @@
     "stukken": []
    },
    {
-    "volgorde": 10,
+    "volgorde": 11,
     "onderwerp": "Uitvoering ETS2 opt-in glastuinbouw",
     "zaken": [
      "2026Z26693"
@@ -2829,7 +2829,7 @@
     "stukken": []
    },
    {
-    "volgorde": 11,
+    "volgorde": 12,
     "onderwerp": "Voortgang periodieke rapportage Circulaire Economie en toezegging budgetten en instrumenten",
     "zaken": [
      "2026Z26834"
@@ -2839,7 +2839,7 @@
     "stukken": []
    },
    {
-    "volgorde": 12,
+    "volgorde": 13,
     "onderwerp": "Advies seismisch risicobeheersing gezamenlijke adviseurs",
     "zaken": [
      "2026Z26960"
@@ -2849,20 +2849,10 @@
     "stukken": []
    },
    {
-    "volgorde": 13,
+    "volgorde": 14,
     "onderwerp": "Planningsbrief Klimaat en Groene Groei (KGG) 2027",
     "zaken": [
      "2026Z26989"
-    ],
-    "besluiten": [],
-    "voorstel": true,
-    "stukken": []
-   },
-   {
-    "volgorde": 14,
-    "onderwerp": "Eerste beeld nationale risico-evaluatie en stand van zaken ten aanzien van winningsplannen Norg en Grijpskerk",
-    "zaken": [
-     "2026Z26984"
     ],
     "besluiten": [],
     "voorstel": true,
@@ -2925,6 +2915,16 @@
     "onderwerp": "Appreciatie gewijzigde motie van het lid Van den Berg over een SMR- of AMR-projectafspraak sluiten met de regio (t.v.v. 32645-180)",
     "zaken": [
      "2026Z26925"
+    ],
+    "besluiten": [],
+    "voorstel": true,
+    "stukken": []
+   },
+   {
+    "volgorde": 30,
+    "onderwerp": "Eerste beeld nationale risico-evaluatie en stand van zaken ten aanzien van winningsplannen Norg en Grijpskerk",
+    "zaken": [
+     "2026Z26984"
     ],
     "besluiten": [],
     "voorstel": true,
@@ -3731,7 +3731,13 @@
   "sectoren": [
    "natuur-stikstof-landbouw"
   ],
-  "besluitenlijst": null
+  "besluitenlijst": {
+   "docId": "027abe04-ee1a-4241-837d-b6b6e539ba30",
+   "id": "2026D63029",
+   "bestand": "PDF",
+   "titel": "Procedurevergadering Landbouw, Visserij, Voedselzekerheid en Natuur",
+   "link": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A04231"
+  }
  },
  {
   "Id": "4c33f09b-c672-4ffe-9d12-b020d9531896",

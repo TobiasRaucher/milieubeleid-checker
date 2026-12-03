@@ -201,6 +201,31 @@
   "link": "https://zoek.officielebekendmakingen.nl/kst-1283329.html"
  },
  {
+  "id": "kst-1283338",
+  "kamer": "Eerste Kamer",
+  "soort": "Brief regering",
+  "ekSoort": "Verslag",
+  "datum": "2026-12-02",
+  "titel": null,
+  "onderwerp": "Verslag van een schriftelijk overleg met de minister van LVVN over de evaluatie van de Nitraatrichtlijn",
+  "zaak": null,
+  "ministerie": "Landbouw, Visserij, Voedselzekerheid en Natuur",
+  "ondertekenaar": null,
+  "functie": null,
+  "kamerstuk": "33037-BV",
+  "dossiers": [
+   {
+    "nummer": "33037",
+    "toevoeging": null,
+    "titel": "Mestbeleid"
+   }
+  ],
+  "sectoren": [
+   "natuur-stikstof-landbouw"
+  ],
+  "link": "https://zoek.officielebekendmakingen.nl/kst-1283338.html"
+ },
+ {
   "id": "2026D62445",
   "docId": "cd21ed89-61d0-4203-ab74-0bc9f56e273c",
   "bestand": "DOCX",
@@ -12477,7 +12502,7 @@
  {
   "id": "2026D47163",
   "docId": "3392bd25-6418-46b9-a584-6e9ab7bf9bcd",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "soort": "Brief regering",
   "datum": "2026-09-29",
   "titel": "Problematiek rondom stikstof en PFAS",
