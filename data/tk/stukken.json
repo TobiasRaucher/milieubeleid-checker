@@ -1,5 +1,103 @@
 [
  {
+  "id": "2026D63259",
+  "docId": "1e94cdaa-4fa8-4131-8b90-01fdd52d244c",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-03",
+  "titel": null,
+  "onderwerp": "Geborgd natuurherstel en beheer",
+  "zaak": "2026Z27280",
+  "ministerie": "Landbouw, Visserij, Voedselzekerheid en Natuur",
+  "ondertekenaar": "J. van Essen",
+  "functie": "minister van Landbouw, Visserij, Voedselzekerheid en Natuur",
+  "kamerstuk": null,
+  "dossiers": [],
+  "sectoren": [
+   "natuur-stikstof-landbouw"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z27280&did=2026D63259",
+  "bijlagen": [
+   {
+    "id": "2026D63261",
+    "titel": "Beslisnota bij Kamerbrief over geborgd natuurherstel en beheer",
+    "bestand": "PDF",
+    "docId": "69e5e574-5310-4683-a053-b3097b71bbf4",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D63261"
+   },
+   {
+    "id": "2026D63260",
+    "titel": "Staatsbosbeheer; Doelsturing in natuurbeheer",
+    "bestand": "PDF",
+    "docId": "24a06012-cf1c-4a05-a056-53a3d80a8e6c",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D63260"
+   }
+  ]
+ },
+ {
+  "id": "2026D63265",
+  "docId": "95cc173e-28f7-4a03-b55a-51f67587175b",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-03",
+  "titel": null,
+  "onderwerp": "Planning definitief Natuurplan",
+  "zaak": "2026Z27282",
+  "ministerie": "Landbouw, Visserij, Voedselzekerheid en Natuur",
+  "ondertekenaar": "J. van Essen",
+  "functie": "minister van Landbouw, Visserij, Voedselzekerheid en Natuur",
+  "kamerstuk": null,
+  "dossiers": [],
+  "sectoren": [
+   "natuur-stikstof-landbouw"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z27282&did=2026D63265",
+  "bijlagen": [
+   {
+    "id": "2026D63266",
+    "titel": "Beslisnota bij Kamerbrief over planning definitief Natuurplan",
+    "bestand": "PDF",
+    "docId": "7a3bb9ca-31a4-4ee5-8ace-6aac758cd3bb",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D63266"
+   }
+  ]
+ },
+ {
+  "id": "2026D63268",
+  "docId": "0497bdfc-e8a4-435e-af77-7c26ae11a36f",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-03",
+  "titel": null,
+  "onderwerp": "Twaalfde Voortgangsrapportage Natuur",
+  "zaak": "2026Z27283",
+  "ministerie": "Landbouw, Visserij, Voedselzekerheid en Natuur",
+  "ondertekenaar": "J. van Essen",
+  "functie": "minister van Landbouw, Visserij, Voedselzekerheid en Natuur",
+  "kamerstuk": null,
+  "dossiers": [],
+  "sectoren": [
+   "natuur-stikstof-landbouw"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z27283&did=2026D63268",
+  "bijlagen": [
+   {
+    "id": "2026D63270",
+    "titel": "Beslisnota bij Kamerbrief over de Twaalfde Voortgangsrapportage Natuur",
+    "bestand": "PDF",
+    "docId": "8a674942-afb1-476b-ba13-ee87cf57fed7",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D63270"
+   },
+   {
+    "id": "2026D63269",
+    "titel": "Natuur in Nederland; Stand van zaken eind 2025",
+    "bestand": "PDF",
+    "docId": "892500b0-bb7c-4bfe-8315-010ccd4ffc62",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D63269"
+   }
+  ]
+ },
+ {
   "id": "2026D62700",
   "docId": "2e43f677-d1e6-43a8-956a-082b779896f1",
   "bestand": "DOCX",
@@ -3106,14 +3204,20 @@
   "bestand": "DOCX",
   "soort": "Brief regering",
   "datum": "2026-11-12",
-  "titel": null,
+  "titel": "Evaluatie Schipholbeleid",
   "onderwerp": "Reactie op het het NRC-artikel over de nieuwe geluidgrenswaarden rond Schiphol",
   "zaak": "2026Z25001",
   "ministerie": "Infrastructuur en Waterstaat",
   "ondertekenaar": "V.P.G. Karremans",
   "functie": "minister van Infrastructuur en Waterstaat",
-  "kamerstuk": null,
-  "dossiers": [],
+  "kamerstuk": "29665-666",
+  "dossiers": [
+   {
+    "nummer": 29665,
+    "toevoeging": null,
+    "titel": "Evaluatie Schipholbeleid"
+   }
+  ],
   "sectoren": [
    "ruimte-mobiliteit"
   ],

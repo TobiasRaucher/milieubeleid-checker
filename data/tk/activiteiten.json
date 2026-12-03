@@ -213,7 +213,7 @@
     "onderwerp": "Reactie op het het NRC-artikel over de nieuwe geluidgrenswaarden rond Schiphol",
     "stukken": [
      {
-      "kamerstuk": null,
+      "kamerstuk": "29665-666",
       "soort": "Brief regering",
       "datum": "2026-11-12",
       "onderwerp": "Reactie op het het NRC-artikel over de nieuwe geluidgrenswaarden rond Schiphol",
@@ -619,7 +619,13 @@
   "bewindspersonen": [],
   "ministeries": [],
   "voorzitter": null,
-  "deelnemers": [],
+  "deelnemers": [
+   {
+    "naam": "W.P.J. van Eijk",
+    "fractie": "VVD",
+    "functie": "Tweede Kamerlid"
+   }
+  ],
   "zaal": "Groen van Prinstererzaal",
   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A08962",
   "sectoren": [
@@ -2811,6 +2817,16 @@
   "Noot": null,
   "agendapunten": [
    {
+    "volgorde": 1,
+    "onderwerp": "Overzicht verzoeken commissie-regeling van werkzaamheden",
+    "zaken": [
+     "2026Z26890"
+    ],
+    "besluiten": [],
+    "voorstel": true,
+    "stukken": []
+   },
+   {
     "volgorde": 7,
     "onderwerp": "Nahang Besluit afgifteplicht afgedankte elektrische en elektronische apparatuur (AEEA)",
     "zaken": [
@@ -2926,9 +2942,9 @@
    },
    {
     "volgorde": 23,
-    "onderwerp": "Verzoek van het lid Van den Berg (JA21) om het ontwerpbesluit tot actualisatie van de energiebesparingsplicht (30196, nr. 863) en het verslag van het schriftelijk overleg daarover (30196, nr. 865) te agenderen voor het commissiedebat Verduurzaming Industrie op donderdag 17 december 2026",
+    "onderwerp": "Uitnodiging Ambassadeursconferentie op 28 januari 2027",
     "zaken": [
-     "2026Z26890"
+     "2026Z27257"
     ],
     "besluiten": [],
     "voorstel": true,
@@ -7086,13 +7102,18 @@
   "voorzitter": null,
   "deelnemers": [
    {
-    "naam": "L. Bromet",
-    "fractie": "PRO",
+    "naam": "A. Podt",
+    "fractie": "D66",
     "functie": "Tweede Kamerlid"
    },
    {
     "naam": "R. den Hollander",
     "fractie": "VVD",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "L. Bromet",
+    "fractie": "PRO",
     "functie": "Tweede Kamerlid"
    },
    {
@@ -7106,6 +7127,26 @@
     "functie": "Tweede Kamerlid"
    },
    {
+    "naam": "M. Goudzwaard",
+    "fractie": "JA21",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "C.A.M. van der Plas",
+    "fractie": "BBB",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "A.J. Flach",
+    "fractie": "SGP",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "E. Ouwehand",
+    "fractie": "PvdD",
+    "functie": "Tweede Kamerlid"
+   },
+   {
     "naam": "P.A. Grinwis",
     "fractie": "ChristenUnie",
     "functie": "Tweede Kamerlid"
@@ -7113,11 +7154,6 @@
    {
     "naam": "T. ten Hove",
     "fractie": "Groep Markuszower",
-    "functie": "Tweede Kamerlid"
-   },
-   {
-    "naam": "A. Podt",
-    "fractie": "D66",
     "functie": "Tweede Kamerlid"
    }
   ],
