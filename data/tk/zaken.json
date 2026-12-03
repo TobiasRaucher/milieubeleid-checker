@@ -93,6 +93,55 @@
   "ingediendBij": null
  },
  {
+  "id": "a765fa45-c59f-4283-84f9-ee09288ea461",
+  "nummer": "2026Z27209",
+  "soort": "Amendement",
+  "titel": "Vaststelling van de begrotingsstaten van Volkshuisvesting en Ruimtelijke Ordening (XXII) voor het jaar 2027",
+  "onderwerp": "Amendement van het lid Flach c.s. ter vervanging van nr. 16 over middelen voor de aanpak van regeldruk binnen volkshuisvesting en ruimtelijke ordening",
+  "citeertitel": null,
+  "gestartOp": "2026-12-03",
+  "vergaderjaar": "2026-2027",
+  "afgedaan": false,
+  "kabinetsappreciatie": "Niet beschikbaar bij gewijzigde moties en/of amendementen",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 37020,
+    "toevoeging": "XXII",
+    "titel": "Vaststelling van de begrotingsstaten van Volkshuisvesting en Ruimtelijke Ordening (XXII) voor het jaar 2027"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "J.N.J. Nobel",
+    "fractie": "VVD",
+    "relatie": "Medeindiener"
+   },
+   {
+    "naam": "A.J. Flach",
+    "fractie": "SGP",
+    "relatie": "Indiener"
+   },
+   {
+    "naam": "P.A. Grinwis",
+    "fractie": "ChristenUnie",
+    "relatie": "Medeindiener"
+   }
+  ],
+  "besluiten": [],
+  "uitslag": "in behandeling",
+  "stemtelling": null,
+  "sectoren": [
+   "ruimte-mobiliteit"
+  ],
+  "document": null,
+  "docId": null,
+  "bestand": null,
+  "volgnummer": null,
+  "tkLink": null,
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z27209"
+ },
+ {
   "id": "7f3b0aef-d378-4013-b772-48e2d6556dec",
   "nummer": "2026Z27133",
   "soort": "Amendement",
@@ -189,7 +238,7 @@
   "citeertitel": null,
   "gestartOp": "2026-12-02",
   "vergaderjaar": "2026-2027",
-  "afgedaan": false,
+  "afgedaan": true,
   "kabinetsappreciatie": "Nog niet bekend",
   "behandelstatus": null,
   "dossiers": [
@@ -207,7 +256,7 @@
    }
   ],
   "besluiten": [],
-  "uitslag": "in behandeling",
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "ruimte-mobiliteit"
