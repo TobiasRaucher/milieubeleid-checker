@@ -1047,7 +1047,7 @@
  {
   "id": "2026D60763",
   "docId": "e1f126da-2f99-45d6-af82-9af502916c7f",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "soort": "Schriftelijke vragen",
   "datum": "2026-11-25",
   "titel": null,
@@ -2637,14 +2637,20 @@
   "bestand": "DOCX",
   "soort": "Brief regering",
   "datum": "2026-11-16",
-  "titel": null,
-  "onderwerp": "Reactie van het kabinet op het advies van het IGH inzake klimaatverandering",
+  "titel": "Internationale klimaatafspraken ",
+  "onderwerp": "Reactie van het kabinet op het advies van het Internationaal Gerechtshof (IGH) inzake klimaatverandering",
   "zaak": "2026Z25127",
   "ministerie": "Buitenlandse Zaken",
   "ondertekenaar": "T.B.W. Berendsen",
   "functie": "minister van Buitenlandse Zaken",
-  "kamerstuk": null,
-  "dossiers": [],
+  "kamerstuk": "31793-311",
+  "dossiers": [
+   {
+    "nummer": 31793,
+    "toevoeging": null,
+    "titel": "Internationale klimaatafspraken "
+   }
+  ],
   "sectoren": [
    "klimaat-energie"
   ],

@@ -448,6 +448,31 @@
   ]
  },
  {
+  "Id": "8e071bd8-2b1b-49a3-90d7-609209686cd8",
+  "Nummer": "2026A07979",
+  "Soort": "Procedurevergadering",
+  "Onderwerp": "Procedurevergadering commissie Klimaat en Groene Groei",
+  "Datum": "2027-02-17T10:00:00+01:00",
+  "Aanvangstijd": "2027-02-17T10:00:00+01:00",
+  "Eindtijd": "2027-02-17T10:30:00+01:00",
+  "Locatie": null,
+  "Status": "Gepland",
+  "Voortouwnaam": "vaste commissie voor Klimaat en Groene Groei",
+  "Voortouwafkorting": "K&GG",
+  "Besloten": false,
+  "Noot": null,
+  "agendapunten": [],
+  "bewindspersonen": [],
+  "voorzitter": null,
+  "deelnemers": [],
+  "zaal": null,
+  "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A07979",
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "besluitenlijst": null
+ },
+ {
   "Id": "a34ebe05-5d45-4253-b9ba-9a6e595c7190",
   "Nummer": "2026A05152",
   "Soort": "Commissiedebat",
@@ -1952,10 +1977,10 @@
     "onderwerp": "Reactie van het kabinet op het advies van het IGH inzake klimaatverandering",
     "stukken": [
      {
-      "kamerstuk": null,
+      "kamerstuk": "31793-311",
       "soort": "Brief regering",
       "datum": "2026-11-16",
-      "onderwerp": "Reactie van het kabinet op het advies van het IGH inzake klimaatverandering",
+      "onderwerp": "Reactie van het kabinet op het advies van het Internationaal Gerechtshof (IGH) inzake klimaatverandering",
       "ondertekenaar": "T.B.W. Berendsen",
       "functie": "minister van Buitenlandse Zaken",
       "zaak": "2026Z25127",
