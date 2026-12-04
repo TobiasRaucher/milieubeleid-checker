@@ -1,7 +1,7 @@
 {
- "bijgewerkt": "2026-12-04T20:24:15+00:00",
- "status": "gedeeltelijk",
- "aantalZaken": 1573,
+ "bijgewerkt": "2026-12-04T21:14:01+00:00",
+ "status": "ok",
+ "aantalZaken": 1574,
  "aantalActiviteiten": 625,
  "aantalStukken": 1794,
  "aantalVerzoeken": 128,
@@ -15,10 +15,6 @@
   "ob": 1362,
   "pdf": 92
  },
- "fouten": [
-  "dossier 34534: Mislukt na 4 pogingen: https://gegevensmagazijn.tweedekamer.nl/OData/v4/2.0/Zaak?$filter=Verwijderd%20eq%20false%20and%20(Soort%20eq%20'Wetgeving'%20or%20Soort%20eq%20'Initiatiefwetgeving'%20or%20Soort%20eq%20'Motie'%20or%20Soort%20eq%20'Amendement')%20and%20(Kamerstukdossier/any(k:%20k/Nummer%20eq%2034534)%20and%20((Soort%20eq%20'Wetgeving'%20or%20Soort%20eq%20'Initiatiefwetgeving')%20or%20GestartOp%20ge%202025-11-12T00:00:00Z))&$expand=Document($filter%3DVerwijderd%20eq%20false%3B$select%3DId,DocumentNummer,Soort,Datum,Volgnummer,ContentType),ZaakActor($filter%3DVerwijderd%20eq%20false),Kamerstukdossier($select%3DNummer,Toevoeging,Titel),Besluit($filter%3DVerwijderd%20eq%20false%3B$expand%3DStemming($filter%3DVerwijderd%20eq%20false),Agendapunt($select%3DId%3B$expand%3DActiviteit($select%3DDatum,Soort,Onderwerp)))",
-  "dossier 35953: Mislukt na 4 pogingen: https://gegevensmagazijn.tweedekamer.nl/OData/v4/2.0/Zaak?$filter=Verwijderd%20eq%20false%20and%20(Soort%20eq%20'Wetgeving'%20or%20Soort%20eq%20'Initiatiefwetgeving'%20or%20Soort%20eq%20'Motie'%20or%20Soort%20eq%20'Amendement')%20and%20(Kamerstukdossier/any(k:%20k/Nummer%20eq%2035953)%20and%20((Soort%20eq%20'Wetgeving'%20or%20Soort%20eq%20'Initiatiefwetgeving')%20or%20GestartOp%20ge%202025-11-12T00:00:00Z))&$expand=Document($filter%3DVerwijderd%20eq%20false%3B$select%3DId,DocumentNummer,Soort,Datum,Volgnummer,ContentType),ZaakActor($filter%3DVerwijderd%20eq%20false),Kamerstukdossier($select%3DNummer,Toevoeging,Titel),Besluit($filter%3DVerwijderd%20eq%20false%3B$expand%3DStemming($filter%3DVerwijderd%20eq%20false),Agendapunt($select%3DId%3B$expand%3DActiviteit($select%3DDatum,Soort,Onderwerp)))",
-  "dossier 36169: Mislukt na 4 pogingen: https://gegevensmagazijn.tweedekamer.nl/OData/v4/2.0/Zaak?$filter=Verwijderd%20eq%20false%20and%20(Soort%20eq%20'Wetgeving'%20or%20Soort%20eq%20'Initiatiefwetgeving'%20or%20Soort%20eq%20'Motie'%20or%20Soort%20eq%20'Amendement')%20and%20(Kamerstukdossier/any(k:%20k/Nummer%20eq%2036169)%20and%20((Soort%20eq%20'Wetgeving'%20or%20Soort%20eq%20'Initiatiefwetgeving')%20or%20GestartOp%20ge%202025-11-12T00:00:00Z))&$expand=Document($filter%3DVerwijderd%20eq%20false%3B$select%3DId,DocumentNummer,Soort,Datum,Volgnummer,ContentType),ZaakActor($filter%3DVerwijderd%20eq%20false),Kamerstukdossier($select%3DNummer,Toevoeging,Titel),Besluit($filter%3DVerwijderd%20eq%20false%3B$expand%3DStemming($filter%3DVerwijderd%20eq%20false),Agendapunt($select%3DId%3B$expand%3DActiviteit($select%3DDatum,Soort,Onderwerp)))"
- ],
+ "fouten": [],
  "bron": "Tweede Kamer open data (gegevensmagazijn.tweedekamer.nl); Eerste Kamer en Staatsblad via officielebekendmakingen.nl"
 }

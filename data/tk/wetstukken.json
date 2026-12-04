@@ -1,4 +1,230 @@
 {
+ "34534": [
+  {
+   "volgnummer": 1,
+   "soort": "Geleidende brief",
+   "titel": "Geleidende brief",
+   "datum": "2016-09-12",
+   "document": "2016D33697",
+   "docId": "fb462061-c8d2-4cbd-9bf9-6b07f0e9839f",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2016Z16372&did=2016D33697"
+  },
+  {
+   "volgnummer": 2,
+   "soort": "Voorstel van wet (initiatiefvoorstel)",
+   "titel": "Voorstel van wet",
+   "datum": "2016-09-12",
+   "document": "2016D33703",
+   "docId": "df276980-5c14-4b49-9f55-285b3e94a1cc",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2016Z16372&did=2016D33703"
+  },
+  {
+   "volgnummer": 3,
+   "soort": "Memorie van toelichting (initiatiefvoorstel)",
+   "titel": "Memorie van toelichting",
+   "datum": "2016-09-12",
+   "document": "2016D33706",
+   "docId": "d4e60630-3137-48ce-9bf7-52bedc83d83b",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2016Z16372&did=2016D33706"
+  },
+  {
+   "volgnummer": 4,
+   "soort": "Brief lid / fractie",
+   "titel": "Brief van het lid Klaver inzake overname van de verdediging van het initiatiefvoorstel",
+   "datum": "2017-01-27",
+   "document": "2017D02669",
+   "docId": "aa0d9b4a-83c3-4afe-9a25-dac3d568c4b0",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2016Z16372&did=2017D02669"
+  },
+  {
+   "volgnummer": 5,
+   "soort": "Advies Afdeling advisering Raad van State en Reactie van de initiatiefnemer(s)",
+   "titel": "Advies Afdeling advisering Raad van State en Reactie van de initiatiefnemers",
+   "datum": "2017-01-27",
+   "document": "2017D02673",
+   "docId": "b1c8c350-b16a-4965-a1b2-29064bdc1dac",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2016Z16372&did=2017D02673"
+  },
+  {
+   "volgnummer": 6,
+   "soort": "Voorstel van wet (initiatiefvoorstel)",
+   "titel": "Voorstel van wet zoals gewijzigd naar aanleiding van het Advies Afdeling advisering Raad van State",
+   "datum": "2017-01-27",
+   "document": "2017D02674",
+   "docId": "55a88777-75c4-40fd-8da6-fa1d24782ab2",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2016Z16372&did=2017D02674"
+  },
+  {
+   "volgnummer": 7,
+   "soort": "Memorie van toelichting (initiatiefvoorstel)",
+   "titel": "Memorie van toelichting zoals gewijzigd naar aanleiding van het Advies Afdeling advisering Raad van State",
+   "datum": "2017-01-27",
+   "document": "2017D02675",
+   "docId": "80856de8-de3f-4e51-b6ff-68d77009c739",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2016Z16372&did=2017D02675"
+  },
+  {
+   "volgnummer": 8,
+   "soort": "Brief lid / fractie",
+   "titel": "Brief van de leden Klaver, Kuiken en Dik Faber inzake overname van de verdediging van het initiatiefvoorstel",
+   "datum": "2018-06-27",
+   "document": "2018D36619",
+   "docId": "266531cf-7e19-4b2a-82e7-ea7d35a76070",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2016Z16372&did=2018D36619"
+  },
+  {
+   "volgnummer": 9,
+   "soort": "Brief lid / fractie",
+   "titel": "Begeleidende brief bij de nota van wijziging",
+   "datum": "2018-06-27",
+   "document": "2018D36636",
+   "docId": "7980344f-ba6b-47c1-89b1-eec35074be5d",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2016Z16372&did=2018D36636"
+  },
+  {
+   "volgnummer": 10,
+   "soort": "Nota van wijziging (initiatiefvoorstel)",
+   "titel": "Nota van wijziging",
+   "datum": "2018-06-27",
+   "document": "2018D36637",
+   "docId": "4d8ea19c-068e-4de4-81bc-0fb250f1da17",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2016Z16372&did=2018D36637"
+  },
+  {
+   "volgnummer": 11,
+   "soort": "Advies Afdeling advisering Raad van State en Reactie van de initiatiefnemer(s)",
+   "titel": "Advies Afdeling advisering Raad van State en Reactie van de initiatiefnemers inzake de nota van wijziging",
+   "datum": "2018-10-04",
+   "document": "2018D47621",
+   "docId": "fe797574-4faf-49eb-a139-e8e5ebba18a6",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2016Z16372&did=2018D47621"
+  },
+  {
+   "volgnummer": 12,
+   "soort": "Verslag (initiatief)wetsvoorstel (nader)",
+   "titel": "Verslag",
+   "datum": "2018-11-06",
+   "document": "2018D52829",
+   "docId": "98ddfb8f-5fa5-4276-8c62-bff96a3d36e4",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2016Z16372&did=2018D52829"
+  },
+  {
+   "volgnummer": 13,
+   "soort": "Nota n.a.v. het (nader/tweede nader/enz.) verslag",
+   "titel": "Nota naar aanleiding van het verslag",
+   "datum": "2018-11-22",
+   "document": "2018D56083",
+   "docId": "bdbca5e9-e81a-4c41-9553-4b73f8c0a118",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2016Z16372&did=2018D56083"
+  },
+  {
+   "volgnummer": 14,
+   "soort": "Brief regering",
+   "titel": "Kabinetsappreciatie initiatief Klimaatwet",
+   "datum": "2018-11-30",
+   "document": "2018D57643",
+   "docId": "91b33cab-a1e3-4228-818d-531f7c53f245",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2018Z22723&did=2018D57643"
+  },
+  {
+   "volgnummer": 36,
+   "soort": "Brief lid / fractie",
+   "titel": "Brief van de leden Klaver, Asscher, Beckerman, Jetten, Dik-Faber, Yeşilgöz-Zegerius en Agnes Mulder inzake mede-verdediging van het initiatiefvoorstel door het lid Geleijnse",
+   "datum": "2018-12-18",
+   "document": "2018D60597",
+   "docId": "90395c45-c69b-4105-84c9-a69a1bcd3c5f",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2016Z16372&did=2018D60597"
+  },
+  {
+   "volgnummer": 37,
+   "soort": "Nota van wijziging (initiatiefvoorstel)",
+   "titel": "Tweede nota van wijziging",
+   "datum": "2018-12-18",
+   "document": "2018D60598",
+   "docId": "4244ebc9-bd28-466f-b0cb-25c35b4b5cd1",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2016Z16372&did=2018D60598"
+  },
+  {
+   "volgnummer": "A",
+   "soort": "Voorstel van wet",
+   "titel": "Gewijzigd voorstel van wet",
+   "datum": "2018-12-20",
+   "link": "https://zoek.officielebekendmakingen.nl/kst-34534-A.html",
+   "kamer": "Eerste Kamer"
+  },
+  {
+   "volgnummer": "B",
+   "soort": "Verslag",
+   "titel": "Voorlopig verslag",
+   "datum": "2019-02-05",
+   "link": "https://zoek.officielebekendmakingen.nl/kst-34534-B.html",
+   "kamer": "Eerste Kamer"
+  },
+  {
+   "volgnummer": "C",
+   "soort": "Overig",
+   "titel": "Memorie van antwoord",
+   "datum": "2019-03-12",
+   "link": "https://zoek.officielebekendmakingen.nl/kst-34534-C.html",
+   "kamer": "Eerste Kamer"
+  },
+  {
+   "volgnummer": "D",
+   "soort": "Brief",
+   "titel": "Brief van de minister van EZK met de beantwoording van aan de regering gestelde vragen in het voorlopig verslag",
+   "datum": "2019-03-22",
+   "link": "https://zoek.officielebekendmakingen.nl/kst-34534-D.html",
+   "kamer": "Eerste Kamer"
+  },
+  {
+   "volgnummer": "E",
+   "soort": "Verslag",
+   "titel": "Verslag",
+   "datum": "2019-04-12",
+   "link": "https://zoek.officielebekendmakingen.nl/kst-34534-E.html",
+   "kamer": "Eerste Kamer"
+  },
+  {
+   "volgnummer": "F",
+   "soort": "Overig",
+   "titel": "Nota naar aanleiding van het verslag",
+   "datum": "2019-04-18",
+   "link": "https://zoek.officielebekendmakingen.nl/kst-34534-F.html",
+   "kamer": "Eerste Kamer"
+  },
+  {
+   "volgnummer": "G",
+   "soort": "Brief",
+   "titel": "Brief van de minister van EZK inzake beantwoording vragen over de Klimaatwet",
+   "datum": "2019-04-18",
+   "link": "https://zoek.officielebekendmakingen.nl/kst-34534-G.html",
+   "kamer": "Eerste Kamer"
+  },
+  {
+   "volgnummer": null,
+   "soort": "Staatsblad",
+   "titel": "Wet van 2 juli 2019, houdende een kader voor het ontwikkelen van beleid gericht op onomkeerbaar en stapsgewijs terugdringen van de Nederlandse emissies van broeikasgassen teneinde wereldwijde opwarming van de aarde en de verandering van het klimaat te beperken (Klimaatwet)",
+   "datum": "2019-07-10",
+   "link": "https://zoek.officielebekendmakingen.nl/stb-2019-253.html",
+   "kamer": "Staatsblad"
+  }
+ ],
  "35121": [
   {
    "volgnummer": 1,
