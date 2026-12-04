@@ -88,6 +88,71 @@
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z27147"
  },
  {
+  "id": "0a6fba80-a11d-4b44-b8c6-7dc92670fda4",
+  "nummer": "2026Z27261",
+  "soort": "Motie",
+  "titel": "Vaststelling van de begrotingsstaten van Volkshuisvesting en Ruimtelijke Ordening (XXII) voor het jaar 2027",
+  "onderwerp": "Motie van het lid Wiersma c.s. over onderdelen van de Nota Ruimte die voorzienbaarheid creëren niet definitief vastleggen zolang niet is geborgd dat grondeigenaren voor schaduwschade kunnen worden gecompenseerd ",
+  "citeertitel": null,
+  "gestartOp": "2026-12-03",
+  "vergaderjaar": "2026-2027",
+  "afgedaan": false,
+  "kabinetsappreciatie": "Nog niet bekend",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 37020,
+    "toevoeging": "XXII",
+    "titel": "Vaststelling van de begrotingsstaten van Volkshuisvesting en Ruimtelijke Ordening (XXII) voor het jaar 2027"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "A.J. Flach",
+    "fractie": "SGP",
+    "relatie": "Medeindiener"
+   },
+   {
+    "naam": "P.A. Grinwis",
+    "fractie": "ChristenUnie",
+    "relatie": "Medeindiener"
+   },
+   {
+    "naam": "F.M. Wiersma",
+    "fractie": "BBB",
+    "relatie": "Indiener"
+   }
+  ],
+  "besluiten": [
+   {
+    "soort": "Ingediend",
+    "tekst": "Ingediend",
+    "stemmingssoort": null,
+    "datum": "2026-12-03",
+    "stemmen": []
+   }
+  ],
+  "uitslag": "in behandeling",
+  "stemtelling": null,
+  "sectoren": [
+   "ruimte-mobiliteit"
+  ],
+  "document": "2026D63199",
+  "docId": "4d9b54a5-7e25-4d46-b66a-baa1171cdd2c",
+  "bestand": "PDF",
+  "volgnummer": 47,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z27261&did=2026D63199",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z27261",
+  "zoekterm": "Nota Ruimte",
+  "ingediendBij": {
+   "Nummer": "2026A08908",
+   "Soort": "Plenair debat (wetgeving)",
+   "Onderwerp": "Begroting Volkshuisvesting en Ruimtelijke Ordening (37020-XXII) voortzettting",
+   "Datum": "2026-12-03T10:16:00+01:00",
+   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A08908"
+  }
+ },
+ {
   "id": "6793b76b-3c68-4ba1-bffc-0009900075a1",
   "nummer": "2026Z27272",
   "soort": "Amendement",
@@ -169,8 +234,8 @@
   ],
   "besluiten": [
    {
-    "soort": null,
-    "tekst": null,
+    "soort": "Ingediend",
+    "tekst": "Ingediend",
     "stemmingssoort": null,
     "datum": "2026-12-03",
     "stemmen": []
@@ -187,6 +252,154 @@
   "volgnummer": 25,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z27234&did=2026D63154",
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z27234",
+  "ingediendBij": {
+   "Nummer": "2026A08908",
+   "Soort": "Plenair debat (wetgeving)",
+   "Onderwerp": "Begroting Volkshuisvesting en Ruimtelijke Ordening (37020-XXII) voortzettting",
+   "Datum": "2026-12-03T10:16:00+01:00",
+   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A08908"
+  }
+ },
+ {
+  "id": "ea1c98a7-8726-41f7-a3eb-6e74c229c3c9",
+  "nummer": "2026Z27338",
+  "soort": "Motie",
+  "titel": "Vaststelling van de begrotingsstaten van het Ministerie van Sociale Zaken en Werkgelegenheid (XV) voor het jaar 2027",
+  "onderwerp": "Motie van het lid Ergin c.s. over een meerjarig energiearmoedeoffensief uitwerken ",
+  "citeertitel": null,
+  "gestartOp": "2026-12-03",
+  "vergaderjaar": "2026-2027",
+  "afgedaan": false,
+  "kabinetsappreciatie": "Nog niet bekend",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 37020,
+    "toevoeging": "XV",
+    "titel": "Vaststelling van de begrotingsstaten van het Ministerie van Sociale Zaken en Werkgelegenheid (XV) voor het jaar 2027"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "L.A.J.M. Dassen",
+    "fractie": "Volt",
+    "relatie": "Medeindiener"
+   },
+   {
+    "naam": "A.N. Biekman",
+    "fractie": "D66",
+    "relatie": "Medeindiener"
+   },
+   {
+    "naam": "W.D. Bolhuis",
+    "fractie": "PRO",
+    "relatie": "Medeindiener"
+   },
+   {
+    "naam": "D.G.M. Ceder",
+    "fractie": "ChristenUnie",
+    "relatie": "Medeindiener"
+   },
+   {
+    "naam": "D.A. Ergin",
+    "fractie": "DENK",
+    "relatie": "Indiener"
+   },
+   {
+    "naam": "C.M. van Brenk",
+    "fractie": "50PLUS",
+    "relatie": "Medeindiener"
+   },
+   {
+    "naam": "S. Hamstra",
+    "fractie": "CDA",
+    "relatie": "Medeindiener"
+   },
+   {
+    "naam": "I. Kostić",
+    "fractie": "PvdD",
+    "relatie": "Medeindiener"
+   }
+  ],
+  "besluiten": [
+   {
+    "soort": "Ingediend",
+    "tekst": "Ingediend",
+    "stemmingssoort": null,
+    "datum": "2026-12-03",
+    "stemmen": []
+   }
+  ],
+  "uitslag": "in behandeling",
+  "stemtelling": null,
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "document": "2026D63366",
+  "docId": "a9dd0c4d-ab10-4323-a6ca-a170d3a14ee8",
+  "bestand": "PDF",
+  "volgnummer": 74,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z27338&did=2026D63366",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z27338",
+  "ingediendBij": {
+   "Nummer": "2026A08909",
+   "Soort": "Plenair debat (wetgeving)",
+   "Onderwerp": "Begroting Sociale Zaken en Werkgelegenheid (37020-XV) voortzetting",
+   "Datum": "2026-12-03T15:30:00+01:00",
+   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A08909"
+  }
+ },
+ {
+  "id": "9a2fa325-c10b-41c0-8c41-73ba91cd151b",
+  "nummer": "2026Z27242",
+  "soort": "Motie",
+  "titel": "Vaststelling van de begrotingsstaten van Volkshuisvesting en Ruimtelijke Ordening (XXII) voor het jaar 2027",
+  "onderwerp": "Motie van de leden Van Houwelingen en Russcher over het schrappen van de ambities ten aanzien van zero-emissiegebouwen",
+  "citeertitel": null,
+  "gestartOp": "2026-12-03",
+  "vergaderjaar": "2026-2027",
+  "afgedaan": false,
+  "kabinetsappreciatie": "Nog niet bekend",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 37020,
+    "toevoeging": "XXII",
+    "titel": "Vaststelling van de begrotingsstaten van Volkshuisvesting en Ruimtelijke Ordening (XXII) voor het jaar 2027"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "T.K. Russcher",
+    "fractie": "FVD",
+    "relatie": "Medeindiener"
+   },
+   {
+    "naam": "P. van Houwelingen",
+    "fractie": "FVD",
+    "relatie": "Indiener"
+   }
+  ],
+  "besluiten": [
+   {
+    "soort": "Ingediend",
+    "tekst": "Ingediend",
+    "stemmingssoort": null,
+    "datum": "2026-12-03",
+    "stemmen": []
+   }
+  ],
+  "uitslag": "in behandeling",
+  "stemtelling": null,
+  "sectoren": [
+   "ruimte-mobiliteit"
+  ],
+  "document": "2026D63168",
+  "docId": "d8bfaed0-c9ba-4aac-b2a5-af327f724c27",
+  "bestand": "PDF",
+  "volgnummer": 31,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z27242&did=2026D63168",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z27242",
   "ingediendBij": {
    "Nummer": "2026A08908",
    "Soort": "Plenair debat (wetgeving)",
@@ -292,6 +505,60 @@
   "volgnummer": 18,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z27209&did=2026D63116",
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z27209"
+ },
+ {
+  "id": "933d87fe-c114-475d-88e5-f09073bbf23c",
+  "nummer": "2026Z27247",
+  "soort": "Motie",
+  "titel": "Vaststelling van de begrotingsstaten van Volkshuisvesting en Ruimtelijke Ordening (XXII) voor het jaar 2027",
+  "onderwerp": "Motie van het lid Mathijsen over het uitfaseren van energielabel C en D meenemen in gesprekken over de herijking van de Nationale Prestatieafspraken ",
+  "citeertitel": null,
+  "gestartOp": "2026-12-03",
+  "vergaderjaar": "2026-2027",
+  "afgedaan": false,
+  "kabinetsappreciatie": "Nog niet bekend",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 37020,
+    "toevoeging": "XXII",
+    "titel": "Vaststelling van de begrotingsstaten van Volkshuisvesting en Ruimtelijke Ordening (XXII) voor het jaar 2027"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "D.D. Mathijsen",
+    "fractie": "PvdD",
+    "relatie": "Indiener"
+   }
+  ],
+  "besluiten": [
+   {
+    "soort": "Ingediend",
+    "tekst": "Ingediend",
+    "stemmingssoort": null,
+    "datum": "2026-12-03",
+    "stemmen": []
+   }
+  ],
+  "uitslag": "in behandeling",
+  "stemtelling": null,
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "document": "2026D63178",
+  "docId": "3dc2bc85-8b19-43b9-a7f9-98a862505d31",
+  "bestand": "PDF",
+  "volgnummer": 36,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z27247&did=2026D63178",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z27247",
+  "ingediendBij": {
+   "Nummer": "2026A08908",
+   "Soort": "Plenair debat (wetgeving)",
+   "Onderwerp": "Begroting Volkshuisvesting en Ruimtelijke Ordening (37020-XXII) voortzettting",
+   "Datum": "2026-12-03T10:16:00+01:00",
+   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A08908"
+  }
  },
  {
   "id": "7f3b0aef-d378-4013-b772-48e2d6556dec",
@@ -1039,7 +1306,7 @@
   ],
   "document": "2026D62209",
   "docId": "3a413e49-49b9-48ac-bf87-1e5e0a27a724",
-  "bestand": "PDF",
+  "bestand": "DOCX",
   "volgnummer": 56,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z26862&did=2026D62209",
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z26862",
@@ -1093,7 +1360,7 @@
   ],
   "document": "2026D62206",
   "docId": "4e7d1c09-9093-4fe9-a176-f5f4231173e2",
-  "bestand": "PDF",
+  "bestand": "DOCX",
   "volgnummer": 53,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z26859&did=2026D62206",
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z26859",
@@ -97905,7 +98172,7 @@
   "citeertitel": null,
   "gestartOp": "2026-06-18",
   "vergaderjaar": "2025-2026",
-  "afgedaan": false,
+  "afgedaan": true,
   "kabinetsappreciatie": "Ontijdig",
   "behandelstatus": null,
   "dossiers": [
@@ -97936,8 +98203,8 @@
     "stemmen": []
    },
    {
-    "soort": null,
-    "tekst": null,
+    "soort": "Termijn - vervallen in verband met verstrijken termijn",
+    "tekst": "Vervallen in verband met verstrijken termijn.",
     "stemmingssoort": null,
     "datum": "2026-12-03",
     "stemmen": []
@@ -97957,7 +98224,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "aangehouden",
+  "uitslag": "vervallen",
   "stemtelling": null,
   "sectoren": [
    "klimaat-energie"
