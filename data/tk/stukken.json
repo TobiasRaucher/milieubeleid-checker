@@ -1017,7 +1017,7 @@
  {
   "id": "2026D60757",
   "docId": "07351882-e4a3-460b-bd97-61897df3668e",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "soort": "Schriftelijke vragen",
   "datum": "2026-11-25",
   "titel": null,
@@ -2819,14 +2819,20 @@
   "bestand": "DOCX",
   "soort": "Brief regering",
   "datum": "2026-11-16",
-  "titel": null,
+  "titel": "Integrale visie op de woningmarkt",
   "onderwerp": "Interdepartementaal Beleidsonderzoek (IBO) energietransitie woningvoorraad 2050",
   "zaak": "2026Z25117",
   "ministerie": "Volkshuisvesting en Ruimtelijke Ordening",
   "ondertekenaar": "E. Boekholt-O’Sullivan",
   "functie": "minister van Volkshuisvesting en Ruimtelijke Ordening",
-  "kamerstuk": null,
-  "dossiers": [],
+  "kamerstuk": "32847-1518",
+  "dossiers": [
+   {
+    "nummer": 32847,
+    "toevoeging": null,
+    "titel": "Integrale visie op de woningmarkt"
+   }
+  ],
   "sectoren": [
    "klimaat-energie"
   ],
