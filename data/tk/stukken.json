@@ -29,6 +29,85 @@
   ]
  },
  {
+  "id": "2026D63662",
+  "docId": "8332fdb4-081f-4cd6-811d-b7a1db6eaf6c",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-04",
+  "titel": null,
+  "onderwerp": "Kabinetsreactie IBO nieuwe energie",
+  "zaak": "2026Z27485",
+  "ministerie": "Volkshuisvesting en Ruimtelijke Ordening",
+  "ondertekenaar": "E. Boekholt-O’Sullivan",
+  "functie": "minister van Volkshuisvesting en Ruimtelijke Ordening",
+  "kamerstuk": null,
+  "dossiers": [],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z27485&did=2026D63662",
+  "bijlagen": [
+   {
+    "id": "2026D63665",
+    "titel": "Beslisnota bij Kamerbrief over kabinetsreactie IBO nieuwe energie",
+    "bestand": "PDF",
+    "docId": "73c50a9f-b800-4294-b5d7-cc7a2da041e7",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D63665"
+   },
+   {
+    "id": "2026D63664",
+    "titel": "Rapport IBO energietransitie van de woningvoorraad",
+    "bestand": "PDF",
+    "docId": "273eb464-0a27-469b-ae51-58bc3d447161",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D63664",
+    "rapport": true
+   },
+   {
+    "id": "2026D63663",
+    "titel": "SEO Rapport Brede welvaart analyse energietransitie woningen",
+    "bestand": "PDF",
+    "docId": "322c936b-7b9a-4dcd-96cd-57a537d9eaa9",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D63663",
+    "rapport": true
+   }
+  ]
+ },
+ {
+  "id": "2026D63696",
+  "docId": "2c866fd2-47a9-4e48-ac51-c03554bab9a2",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-04",
+  "titel": null,
+  "onderwerp": "Ontwerpbesluit tot wijziging van het Besluit energie-audit en enkele andere besluiten in verband met de implementatie van richtlijn nr. (EU) 2023/1791 van het Europees Parlement en de Raad van 13 september 2023 betreffende energie-efficiëntie en tot wijziging van Verordening (EU) 2023/955 (herschikking) (Pb EU 2023, L 231)",
+  "zaak": "2026Z27497",
+  "ministerie": "Klimaat en Groene Groei",
+  "ondertekenaar": "S. van Veldhoven-van der Meer",
+  "functie": "minister van Klimaat en Groene Groei",
+  "kamerstuk": null,
+  "dossiers": [],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z27497&did=2026D63696",
+  "bijlagen": [
+   {
+    "id": "2026D63698",
+    "titel": "Beslisnota bij Kamerbrief over ontwerpbesluit tot wijziging van het Besluit energie-audit en enkele andere besluiten in verband met de implementatie van richtlijn nr. (EU) 2023/1791 van het Europees Parlement en de Raad van 13 september 2023 betreffende energie-efficiëntie en tot wijziging van Verordening (EU) 2023/955 (herschikking) (Pb EU 2023, L 231)",
+    "bestand": "PDF",
+    "docId": "a4f20273-eb15-4f1c-846b-1163d15f5aec",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D63698"
+   },
+   {
+    "id": "2026D63697",
+    "titel": "Besluit tot wijziging van het Besluit energie-audit en enkele andere besluiten",
+    "bestand": "PDF",
+    "docId": "dbb62779-0a54-4b29-ad9c-931abba469aa",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D63697"
+   }
+  ]
+ },
+ {
   "id": "2026D63259",
   "docId": "1e94cdaa-4fa8-4131-8b90-01fdd52d244c",
   "bestand": "DOCX",
@@ -3145,6 +3224,15 @@
     "naam": "J.C. Koorevaar",
     "fractie": "CDA",
     "relatie": "Eerste ondertekenaar"
+   }
+  ],
+  "uitstel": [
+   {
+    "id": "2026D63553",
+    "docId": "969645fd-f6ca-45e6-8d72-c7b8832da8c7",
+    "bestand": "DOCX",
+    "datum": "2026-12-04",
+    "link": "https://www.tweedekamer.nl/kamerstukken/kamervragen/detail?id=2026Z25144&did=2026D63553"
    }
   ]
  },
