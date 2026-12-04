@@ -132,6 +132,70 @@
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z27272"
  },
  {
+  "id": "b0e7745a-516c-4096-a2f6-4c268d42bdd8",
+  "nummer": "2026Z27234",
+  "soort": "Motie",
+  "titel": "Vaststelling van de begrotingsstaten van Volkshuisvesting en Ruimtelijke Ordening (XXII) voor het jaar 2027",
+  "onderwerp": "Motie van het lid De Hoop c.s. over objectsubsidies, lagere btw-tarieven en belastingvrijstelling expliciet laten onderzoeken als duurzame financieringsopties voor corporaties ",
+  "citeertitel": null,
+  "gestartOp": "2026-12-03",
+  "vergaderjaar": "2026-2027",
+  "afgedaan": false,
+  "kabinetsappreciatie": "Nog niet bekend",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 37020,
+    "toevoeging": "XXII",
+    "titel": "Vaststelling van de begrotingsstaten van Volkshuisvesting en Ruimtelijke Ordening (XXII) voor het jaar 2027"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "S.M. Beckerman",
+    "fractie": "SP",
+    "relatie": "Medeindiener"
+   },
+   {
+    "naam": "H.E. de Hoop",
+    "fractie": "PRO",
+    "relatie": "Indiener"
+   },
+   {
+    "naam": "P.A. Grinwis",
+    "fractie": "ChristenUnie",
+    "relatie": "Medeindiener"
+   }
+  ],
+  "besluiten": [
+   {
+    "soort": null,
+    "tekst": null,
+    "stemmingssoort": null,
+    "datum": "2026-12-03",
+    "stemmen": []
+   }
+  ],
+  "uitslag": "in behandeling",
+  "stemtelling": null,
+  "sectoren": [
+   "financien"
+  ],
+  "document": "2026D63154",
+  "docId": "cb0b9bd1-fd0d-4e97-8433-c539d91d77d7",
+  "bestand": "PDF",
+  "volgnummer": 25,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z27234&did=2026D63154",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z27234",
+  "ingediendBij": {
+   "Nummer": "2026A08908",
+   "Soort": "Plenair debat (wetgeving)",
+   "Onderwerp": "Begroting Volkshuisvesting en Ruimtelijke Ordening (37020-XXII) voortzettting",
+   "Datum": "2026-12-03T10:16:00+01:00",
+   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A08908"
+  }
+ },
+ {
   "id": "12e822ed-a1ba-48d9-9912-786dd765b50f",
   "nummer": "2026Z27188",
   "soort": "Motie",
