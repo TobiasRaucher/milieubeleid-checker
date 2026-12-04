@@ -2725,6 +2725,39 @@
   ]
  },
  {
+  "Id": "a1e1e5b0-bc6f-4f41-9110-83a53046ab3a",
+  "Nummer": "2026A09195",
+  "Soort": "Plenair debat (tweeminutendebat)",
+  "Onderwerp": "(onder voorbehoud) Tweeminutendebat Energieraad (formeel) d.d. 10 december 2026 en klimaatonderwerpen Milieuraad (formeel) d.d. 11 december 2026 (CD 8/12)",
+  "Datum": "2026-12-09T10:15:00+01:00",
+  "Aanvangstijd": "2026-12-09T10:15:00+01:00",
+  "Eindtijd": "2026-12-09T10:40:00+01:00",
+  "Locatie": null,
+  "Status": "Gepland",
+  "Voortouwnaam": "TK",
+  "Voortouwafkorting": "TK",
+  "Besloten": false,
+  "Noot": "<a href=\"https://parlisweb.tweedekamer.nl/Parlis/activiteit.aspx?id=bc450b7a-5b98-45db-ae15-ff866b20e6b7\">CD 8/12</a>",
+  "agendapunten": [],
+  "bewindspersonen": [
+   {
+    "naam": "S. van Veldhoven-van der Meer",
+    "functie": "minister van Klimaat en Groene Groei"
+   }
+  ],
+  "ministeries": [
+   "Klimaat en Groene Groei"
+  ],
+  "voorzitter": null,
+  "deelnemers": [],
+  "zaal": "Plenaire zaal",
+  "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A09195",
+  "sectoren": [
+   "circulair-vervuiling",
+   "klimaat-energie"
+  ]
+ },
+ {
   "Id": "d9faaa89-f542-4ea4-a89d-e6d768e070b1",
   "Nummer": "2026A04755",
   "Soort": "Commissiedebat",
@@ -3068,6 +3101,56 @@
    "klimaat-energie"
   ],
   "besluitenlijst": null
+ },
+ {
+  "Id": "3fdb3676-dbdb-4fc5-ad70-fca5d64f5452",
+  "Nummer": "2026A09193",
+  "Soort": "Plenair debat (tweeminutendebat)",
+  "Onderwerp": "(onder voorbehoud) Tweeminutendebat Milieuraad d.d. 11 december 2026 (2026Z26018)",
+  "Datum": "2026-12-08T16:15:00+01:00",
+  "Aanvangstijd": "2026-12-08T16:15:00+01:00",
+  "Eindtijd": "2026-12-08T16:35:00+01:00",
+  "Locatie": null,
+  "Status": "Gepland",
+  "Voortouwnaam": "TK",
+  "Voortouwafkorting": "TK",
+  "Besloten": false,
+  "Noot": null,
+  "agendapunten": [
+   {
+    "volgorde": 1,
+    "onderwerp": "Geannoteerde Agenda Milieuraad 11 december 2026 (klimaatonderwerpen)",
+    "stukken": [
+     {
+      "kamerstuk": null,
+      "soort": "Brief regering",
+      "datum": "2026-11-24",
+      "onderwerp": "Geannoteerde Agenda Milieuraad 11 december 2026",
+      "ondertekenaar": "A.W.H. Bertram",
+      "functie": "staatssecretaris van Infrastructuur en Waterstaat",
+      "zaak": "2026Z26018",
+      "document": "2026D60341",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z26018&did=2026D60341"
+     }
+    ]
+   }
+  ],
+  "bewindspersonen": [
+   {
+    "naam": "A.W.H. Bertram",
+    "functie": "staatssecretaris van Infrastructuur en Waterstaat"
+   }
+  ],
+  "ministeries": [
+   "Infrastructuur en Waterstaat"
+  ],
+  "voorzitter": null,
+  "deelnemers": [],
+  "zaal": "Plenaire zaal",
+  "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A09193",
+  "sectoren": [
+   "circulair-vervuiling"
+  ]
  },
  {
   "Id": "66506cf6-d9b9-4487-bc31-51a9033bc7d5",
