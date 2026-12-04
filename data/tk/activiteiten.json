@@ -1468,6 +1468,106 @@
   ]
  },
  {
+  "Id": "93249401-37e3-4489-a614-c032f1a06a7e",
+  "Nummer": "2026A09084",
+  "Soort": "Plenair debat (wetgeving)",
+  "Onderwerp": "Voorstel van wet van het lid Ouwehand tot wijziging van de Wet dieren en de Wet op de economische delicten in verband met het waarborgen van de beloofde omslag naar een dierwaardige veehouderij (De nieuwe dierenwet) (36562) voortzetting",
+  "Datum": "2027-01-11T00:00:00+01:00",
+  "Aanvangstijd": null,
+  "Eindtijd": null,
+  "Locatie": null,
+  "Status": "Gepland",
+  "Voortouwnaam": "TK",
+  "Voortouwafkorting": "TK",
+  "Besloten": false,
+  "Noot": null,
+  "agendapunten": [
+   {
+    "volgorde": 1,
+    "onderwerp": "Voorstel van wet van het lid Ouwehand tot wijziging van de Wet dieren en de Wet op de economische delicten in verband met het uitfaseren van de bio-industrie en het waarborgen van een dierwaardige veehouderij",
+    "stukken": [
+     {
+      "kamerstuk": "36562-14",
+      "soort": "Brief lid / fractie",
+      "datum": "2026-11-26",
+      "onderwerp": "Brief van de initiatiefnemer over de HUF-toets die door de Nederlandse Voedsel- en Warenautoriteit (NVWA) is uitgevoerd ten behoeve van het initiatiefwetsvoorstel van het lid Ouwehand tot wijziging van de Wet dieren en de Wet op de economische delicten in verband met het uitfaseren van de bio-industrie en het waarborgen van een dierwaardige veehouderij",
+      "ondertekenaar": "E. Ouwehand",
+      "functie": "Tweede Kamerlid",
+      "zaak": "2024Z09210",
+      "document": "2026D61088",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2024Z09210&did=2026D61088"
+     }
+    ]
+   }
+  ],
+  "bewindspersonen": [
+   {
+    "naam": "E. Ouwehand",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "S.P.A. Erkens",
+    "functie": "staatssecretaris van Landbouw, Visserij, Voedselzekerheid en Natuur"
+   }
+  ],
+  "ministeries": [
+   "Landbouw, Visserij, Voedselzekerheid en Natuur"
+  ],
+  "voorzitter": null,
+  "deelnemers": [
+   {
+    "naam": "C.A.M. van der Plas",
+    "fractie": "BBB",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "I. Kostić",
+    "fractie": "PvdD",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "S.M. Beckerman",
+    "fractie": "SP",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "A. Podt",
+    "fractie": "D66",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "L. Bromet",
+    "fractie": "PRO",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "D.A. Ergin",
+    "fractie": "DENK",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "D.J.G. Graus",
+    "fractie": "PVV",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "R. den Hollander",
+    "fractie": "VVD",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "J.C. Koorevaar",
+    "fractie": "CDA",
+    "functie": "Tweede Kamerlid"
+   }
+  ],
+  "zaal": "Plenaire zaal",
+  "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A09084",
+  "sectoren": [
+   "natuur-stikstof-landbouw"
+  ]
+ },
+ {
   "Id": "72da4199-b2ec-4f4e-9a19-53071d8e1ab4",
   "Nummer": "2026A02571",
   "Soort": "Commissiedebat",
@@ -82990,106 +83090,6 @@
   ],
   "zaal": "Plenaire zaal",
   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A06701",
-  "sectoren": [
-   "natuur-stikstof-landbouw"
-  ]
- },
- {
-  "Id": "93249401-37e3-4489-a614-c032f1a06a7e",
-  "Nummer": "2026A09084",
-  "Soort": "Plenair debat (wetgeving)",
-  "Onderwerp": "Voorstel van wet van het lid Ouwehand tot wijziging van de Wet dieren en de Wet op de economische delicten in verband met het waarborgen van de beloofde omslag naar een dierwaardige veehouderij (De nieuwe dierenwet) (36562) voortzetting",
-  "Datum": null,
-  "Aanvangstijd": null,
-  "Eindtijd": null,
-  "Locatie": null,
-  "Status": "Gepland",
-  "Voortouwnaam": "TK",
-  "Voortouwafkorting": "TK",
-  "Besloten": false,
-  "Noot": null,
-  "agendapunten": [
-   {
-    "volgorde": 1,
-    "onderwerp": "Voorstel van wet van het lid Ouwehand tot wijziging van de Wet dieren en de Wet op de economische delicten in verband met het uitfaseren van de bio-industrie en het waarborgen van een dierwaardige veehouderij",
-    "stukken": [
-     {
-      "kamerstuk": "36562-14",
-      "soort": "Brief lid / fractie",
-      "datum": "2026-11-26",
-      "onderwerp": "Brief van de initiatiefnemer over de HUF-toets die door de Nederlandse Voedsel- en Warenautoriteit (NVWA) is uitgevoerd ten behoeve van het initiatiefwetsvoorstel van het lid Ouwehand tot wijziging van de Wet dieren en de Wet op de economische delicten in verband met het uitfaseren van de bio-industrie en het waarborgen van een dierwaardige veehouderij",
-      "ondertekenaar": "E. Ouwehand",
-      "functie": "Tweede Kamerlid",
-      "zaak": "2024Z09210",
-      "document": "2026D61088",
-      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2024Z09210&did=2026D61088"
-     }
-    ]
-   }
-  ],
-  "bewindspersonen": [
-   {
-    "naam": "E. Ouwehand",
-    "functie": "Tweede Kamerlid"
-   },
-   {
-    "naam": "S.P.A. Erkens",
-    "functie": "staatssecretaris van Landbouw, Visserij, Voedselzekerheid en Natuur"
-   }
-  ],
-  "ministeries": [
-   "Landbouw, Visserij, Voedselzekerheid en Natuur"
-  ],
-  "voorzitter": null,
-  "deelnemers": [
-   {
-    "naam": "C.A.M. van der Plas",
-    "fractie": "BBB",
-    "functie": "Tweede Kamerlid"
-   },
-   {
-    "naam": "I. Kostić",
-    "fractie": "PvdD",
-    "functie": "Tweede Kamerlid"
-   },
-   {
-    "naam": "S.M. Beckerman",
-    "fractie": "SP",
-    "functie": "Tweede Kamerlid"
-   },
-   {
-    "naam": "A. Podt",
-    "fractie": "D66",
-    "functie": "Tweede Kamerlid"
-   },
-   {
-    "naam": "L. Bromet",
-    "fractie": "PRO",
-    "functie": "Tweede Kamerlid"
-   },
-   {
-    "naam": "D.A. Ergin",
-    "fractie": "DENK",
-    "functie": "Tweede Kamerlid"
-   },
-   {
-    "naam": "D.J.G. Graus",
-    "fractie": "PVV",
-    "functie": "Tweede Kamerlid"
-   },
-   {
-    "naam": "R. den Hollander",
-    "fractie": "VVD",
-    "functie": "Tweede Kamerlid"
-   },
-   {
-    "naam": "J.C. Koorevaar",
-    "fractie": "CDA",
-    "functie": "Tweede Kamerlid"
-   }
-  ],
-  "zaal": "Plenaire zaal",
-  "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A09084",
   "sectoren": [
    "natuur-stikstof-landbouw"
   ]
