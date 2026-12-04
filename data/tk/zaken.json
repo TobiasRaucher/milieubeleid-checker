@@ -473,7 +473,7 @@
   ],
   "document": "2026D63366",
   "docId": "a9dd0c4d-ab10-4323-a6ca-a170d3a14ee8",
-  "bestand": "PDF",
+  "bestand": "DOCX",
   "volgnummer": 74,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z27338&did=2026D63366",
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z27338",
@@ -221359,6 +221359,13 @@
     "Datum": "2026-12-02T18:30:00+01:00",
     "Status": "Uitgevoerd",
     "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A07452"
+   },
+   {
+    "Nummer": "2026A09084",
+    "Soort": "Plenair debat (wetgeving)",
+    "Datum": "2027-01-11T00:00:00+01:00",
+    "Status": "Gepland",
+    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A09084"
    }
   ]
  },
