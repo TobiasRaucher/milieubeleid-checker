@@ -2929,8 +2929,20 @@
   "agendapunten": [
    {
     "volgorde": 1,
-    "onderwerp": "Nog te ontvangen geannoteerde agenda",
-    "stukken": []
+    "onderwerp": "Geannoteerde agenda voor de formele Energieraad van 10 december 2026",
+    "stukken": [
+     {
+      "kamerstuk": null,
+      "soort": "Brief regering",
+      "datum": "2026-12-04",
+      "onderwerp": "Geannoteerde agenda voor de formele Energieraad van 10 december 2026",
+      "ondertekenaar": "S. van Veldhoven-van der Meer",
+      "functie": "minister van Klimaat en Groene Groei",
+      "zaak": "2026Z27512",
+      "document": "2026D63725",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z27512&did=2026D63725"
+     }
+    ]
    },
    {
     "volgorde": 2,
@@ -3093,7 +3105,7 @@
     "stukken": []
    },
    {
-    "volgorde": 7,
+    "volgorde": 8,
     "onderwerp": "Nahang Besluit afgifteplicht afgedankte elektrische en elektronische apparatuur (AEEA)",
     "zaken": [
      "2026Z25920"
@@ -3103,7 +3115,7 @@
     "stukken": []
    },
    {
-    "volgorde": 8,
+    "volgorde": 9,
     "onderwerp": "Wijziging van de Wet milieubeheer ten behoeve van de implementatie van de Verordening (EU) 2024/3012 van het Europees Parlement en de Raad van 27 november 2024 tot vaststelling van een certificeringskader van de Unie voor permanente koolstofverwijderingen, koolstoflandbeheer en koolstofopslag in producten (Uitvoeringswet verordening certificeringskader voor permanente koolstofverwijderingen, koolstoflandbeheer en koolstofopslag in producten)",
     "zaken": [
      "2026Z26097",
@@ -3114,7 +3126,7 @@
     "stukken": []
    },
    {
-    "volgorde": 9,
+    "volgorde": 10,
     "onderwerp": "Regels in verband met de toepassing van tweerichtingscontracten ter verrekening van verschillen ter uitvoering van artikel 19 quinquies van Verordening (EU) 2019/943 en ten behoeve van andere activiteiten die bijdragen aan de vermindering van broeikasgassen (Wet toepassing tweerichtingscontracten ter verrekening van verschillen voor klimaat en energie)",
     "zaken": [
      "2026Z14605",
@@ -3125,7 +3137,17 @@
     "stukken": []
    },
    {
-    "volgorde": 10,
+    "volgorde": 11,
+    "onderwerp": "Ontwerpbesluit tot wijziging van het Besluit energie-audit en enkele andere besluiten in verband met de implementatie van richtlijn nr. (EU) 2023/1791 van het Europees Parlement en de Raad van 13 september 2023 betreffende energie-efficiëntie en tot wijziging van Verordening (EU) 2023/955 (herschikking) (Pb EU 2023, L 231)",
+    "zaken": [
+     "2026Z27497"
+    ],
+    "besluiten": [],
+    "voorstel": true,
+    "stukken": []
+   },
+   {
+    "volgorde": 12,
     "onderwerp": "Amortisatie waterstoftransportnetwerk",
     "zaken": [
      "2026Z26150"
@@ -3135,7 +3157,7 @@
     "stukken": []
    },
    {
-    "volgorde": 11,
+    "volgorde": 13,
     "onderwerp": "Uitvoering ETS2 opt-in glastuinbouw",
     "zaken": [
      "2026Z26693"
@@ -3145,7 +3167,7 @@
     "stukken": []
    },
    {
-    "volgorde": 12,
+    "volgorde": 14,
     "onderwerp": "Voortgang periodieke rapportage Circulaire Economie en toezegging budgetten en instrumenten",
     "zaken": [
      "2026Z26834"
@@ -3155,7 +3177,7 @@
     "stukken": []
    },
    {
-    "volgorde": 13,
+    "volgorde": 15,
     "onderwerp": "Advies seismisch risicobeheersing gezamenlijke adviseurs",
     "zaken": [
      "2026Z26960"
@@ -3165,7 +3187,7 @@
     "stukken": []
    },
    {
-    "volgorde": 14,
+    "volgorde": 16,
     "onderwerp": "Planningsbrief Klimaat en Groene Groei (KGG) 2027",
     "zaken": [
      "2026Z26989"
@@ -3175,7 +3197,7 @@
     "stukken": []
    },
    {
-    "volgorde": 15,
+    "volgorde": 17,
     "onderwerp": "Reactie op verzoek commissie over reactie Atelier Wolfstone m.b.t. gevolgen van PPWR voor pico -en nano ondernemers",
     "zaken": [
      "2026Z27131"
@@ -3185,7 +3207,17 @@
     "stukken": []
    },
    {
-    "volgorde": 16,
+    "volgorde": 18,
+    "onderwerp": "Klimaatzaak Bonaire",
+    "zaken": [
+     "2026Z27509"
+    ],
+    "besluiten": [],
+    "voorstel": true,
+    "stukken": []
+   },
+   {
+    "volgorde": 19,
     "onderwerp": "Stukken vervallen dertigledendebat over de gerechtelijke uitspraak inzake de klimaatzaak Bonaire",
     "zaken": [
      "2026Z16482",
@@ -3197,7 +3229,7 @@
     "stukken": []
    },
    {
-    "volgorde": 22,
+    "volgorde": 25,
     "onderwerp": "Reactie op de brief van het presidium over een adviesaanvraag aan de Wetenschappelijke Klimaatraad over de opschaling van groene ketens",
     "zaken": [
      "2026Z25831"
@@ -3207,7 +3239,7 @@
     "stukken": []
    },
    {
-    "volgorde": 23,
+    "volgorde": 26,
     "onderwerp": "Uitnodiging Ambassadeursconferentie op 28 januari 2027",
     "zaken": [
      "2026Z27257"
@@ -3217,17 +3249,18 @@
     "stukken": []
    },
    {
-    "volgorde": 28,
+    "volgorde": 31,
     "onderwerp": "Wijziging van de begrotingsstaten van het Ministerie van Klimaat en Groene Groei (XXIII) voor het jaar 2026 (wijziging samenhangende met de Najaarsnota)",
     "zaken": [
-     "2026Z24386"
+     "2026Z24386",
+     "2026Z27505"
     ],
     "besluiten": [],
     "voorstel": true,
     "stukken": []
    },
    {
-    "volgorde": 29,
+    "volgorde": 32,
     "onderwerp": "Appreciatie gewijzigde motie van het lid Van den Berg over een SMR- of AMR-projectafspraak sluiten met de regio (t.v.v. 32645-180)",
     "zaken": [
      "2026Z26925"
@@ -3237,10 +3270,20 @@
     "stukken": []
    },
    {
-    "volgorde": 30,
+    "volgorde": 33,
     "onderwerp": "Eerste beeld nationale risico-evaluatie en stand van zaken ten aanzien van winningsplannen Norg en Grijpskerk",
     "zaken": [
      "2026Z26984"
+    ],
+    "besluiten": [],
+    "voorstel": true,
+    "stukken": []
+   },
+   {
+    "volgorde": 34,
+    "onderwerp": "Geannoteerde agenda voor de formele Energieraad van 10 december 2026",
+    "zaken": [
+     "2026Z27512"
     ],
     "besluiten": [],
     "voorstel": true,
