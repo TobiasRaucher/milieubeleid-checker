@@ -1,5 +1,44 @@
 [
  {
+  "id": "279fa059-3e68-477e-ab3e-6fff667da4eb",
+  "nummer": "2026Z27378",
+  "soort": "Amendement",
+  "titel": "Vaststelling van de begrotingsstaten van het Ministerie van Justitie en Veiligheid (VI) voor het jaar 2027",
+  "onderwerp": "Amendement van het lid Ellian over middelen voor het Justitieel Complex Schiphol",
+  "citeertitel": null,
+  "gestartOp": "2026-12-04",
+  "vergaderjaar": "2026-2027",
+  "afgedaan": false,
+  "kabinetsappreciatie": "Nog niet bekend",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 37020,
+    "toevoeging": "VI",
+    "titel": "Vaststelling van de begrotingsstaten van het Ministerie van Justitie en Veiligheid (VI) voor het jaar 2027"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "U. Ellian",
+    "fractie": "VVD",
+    "relatie": "Indiener"
+   }
+  ],
+  "besluiten": [],
+  "uitslag": "in behandeling",
+  "stemtelling": null,
+  "sectoren": [
+   "ruimte-mobiliteit"
+  ],
+  "document": "2026D63443",
+  "docId": "5d3fb647-a311-4ba3-b1d7-a1277e243b08",
+  "bestand": "DOCX",
+  "volgnummer": 89,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z27378&did=2026D63443",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z27378"
+ },
+ {
   "id": "5443d3c9-6258-4947-bd1f-130b4d2b1814",
   "nummer": "2026Z27273",
   "soort": "Amendement",
@@ -97,7 +136,7 @@
   "gestartOp": "2026-12-03",
   "vergaderjaar": "2026-2027",
   "afgedaan": false,
-  "kabinetsappreciatie": "Nog niet bekend",
+  "kabinetsappreciatie": "Ontraden",
   "behandelstatus": null,
   "dossiers": [
    {
@@ -162,7 +201,7 @@
   "gestartOp": "2026-12-03",
   "vergaderjaar": "2026-2027",
   "afgedaan": false,
-  "kabinetsappreciatie": "Niet beschikbaar bij gewijzigde moties en/of amendementen",
+  "kabinetsappreciatie": "Geen (expliciete) appreciatie",
   "behandelstatus": null,
   "dossiers": [
    {
@@ -206,7 +245,7 @@
   "gestartOp": "2026-12-03",
   "vergaderjaar": "2026-2027",
   "afgedaan": false,
-  "kabinetsappreciatie": "Nog niet bekend",
+  "kabinetsappreciatie": "Oordeel Kamer",
   "behandelstatus": null,
   "dossiers": [
    {
@@ -248,7 +287,7 @@
   ],
   "document": "2026D63154",
   "docId": "cb0b9bd1-fd0d-4e97-8433-c539d91d77d7",
-  "bestand": "PDF",
+  "bestand": "DOCX",
   "volgnummer": 25,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z27234&did=2026D63154",
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z27234",
@@ -270,7 +309,7 @@
   "gestartOp": "2026-12-03",
   "vergaderjaar": "2026-2027",
   "afgedaan": false,
-  "kabinetsappreciatie": "Nog niet bekend",
+  "kabinetsappreciatie": "Oordeel Kamer",
   "behandelstatus": null,
   "dossiers": [
    {
@@ -359,7 +398,7 @@
   "gestartOp": "2026-12-03",
   "vergaderjaar": "2026-2027",
   "afgedaan": false,
-  "kabinetsappreciatie": "Nog niet bekend",
+  "kabinetsappreciatie": "Ontraden",
   "behandelstatus": null,
   "dossiers": [
    {
@@ -396,7 +435,7 @@
   ],
   "document": "2026D63168",
   "docId": "d8bfaed0-c9ba-4aac-b2a5-af327f724c27",
-  "bestand": "PDF",
+  "bestand": "DOCX",
   "volgnummer": 31,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z27242&did=2026D63168",
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z27242",
@@ -467,7 +506,7 @@
   "gestartOp": "2026-12-03",
   "vergaderjaar": "2026-2027",
   "afgedaan": false,
-  "kabinetsappreciatie": "Niet beschikbaar bij gewijzigde moties en/of amendementen",
+  "kabinetsappreciatie": "Oordeel Kamer",
   "behandelstatus": null,
   "dossiers": [
    {
@@ -516,7 +555,7 @@
   "gestartOp": "2026-12-03",
   "vergaderjaar": "2026-2027",
   "afgedaan": false,
-  "kabinetsappreciatie": "Nog niet bekend",
+  "kabinetsappreciatie": "Oordeel Kamer",
   "behandelstatus": null,
   "dossiers": [
    {
@@ -548,7 +587,7 @@
   ],
   "document": "2026D63178",
   "docId": "3dc2bc85-8b19-43b9-a7f9-98a862505d31",
-  "bestand": "PDF",
+  "bestand": "DOCX",
   "volgnummer": 36,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z27247&did=2026D63178",
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z27247",
@@ -658,7 +697,7 @@
   "gestartOp": "2026-12-02",
   "vergaderjaar": "2026-2027",
   "afgedaan": true,
-  "kabinetsappreciatie": "Nog niet bekend",
+  "kabinetsappreciatie": "Oordeel Kamer",
   "behandelstatus": null,
   "dossiers": [
    {
@@ -1122,7 +1161,7 @@
   "gestartOp": "2026-12-01",
   "vergaderjaar": "2026-2027",
   "afgedaan": true,
-  "kabinetsappreciatie": "Nog niet bekend",
+  "kabinetsappreciatie": "Ontraden",
   "behandelstatus": null,
   "dossiers": [
    {
@@ -1306,7 +1345,7 @@
   ],
   "document": "2026D62209",
   "docId": "3a413e49-49b9-48ac-bf87-1e5e0a27a724",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "volgnummer": 56,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z26862&did=2026D62209",
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z26862",
@@ -1360,7 +1399,7 @@
   ],
   "document": "2026D62206",
   "docId": "4e7d1c09-9093-4fe9-a176-f5f4231173e2",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "volgnummer": 53,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z26859&did=2026D62206",
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z26859",
@@ -30620,7 +30659,7 @@
   "gestartOp": "2026-11-05",
   "vergaderjaar": "2026-2027",
   "afgedaan": false,
-  "kabinetsappreciatie": "Nog niet bekend",
+  "kabinetsappreciatie": "Ontraden",
   "behandelstatus": null,
   "dossiers": [
    {
