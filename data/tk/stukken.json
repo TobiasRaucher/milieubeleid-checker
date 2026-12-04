@@ -29,6 +29,69 @@
   ]
  },
  {
+  "id": "2026D63717",
+  "docId": "58566d24-b969-4a61-8afb-266f93f2d24b",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-04",
+  "titel": null,
+  "onderwerp": "Klimaatzaak Bonaire",
+  "zaak": "2026Z27509",
+  "ministerie": "Klimaat en Groene Groei",
+  "ondertekenaar": "S. van Veldhoven-van der Meer",
+  "functie": "minister van Klimaat en Groene Groei",
+  "kamerstuk": null,
+  "dossiers": [],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z27509&did=2026D63717",
+  "bijlagen": [
+   {
+    "id": "2026D63718",
+    "titel": "Beslisnota bij Kamerbrief over klimaatzaak Bonaire",
+    "bestand": "PDF",
+    "docId": "145046fd-a7d2-4674-b50e-77224a55ca55",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D63718"
+   }
+  ]
+ },
+ {
+  "id": "2026D63725",
+  "docId": "37c1740e-cc91-4801-a4d2-53bf7ed53363",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-04",
+  "titel": null,
+  "onderwerp": "Geannoteerde agenda voor de formele Energieraad van 10 december 2026",
+  "zaak": "2026Z27512",
+  "ministerie": "Klimaat en Groene Groei",
+  "ondertekenaar": "S. van Veldhoven-van der Meer",
+  "functie": "minister van Klimaat en Groene Groei",
+  "kamerstuk": null,
+  "dossiers": [],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z27512&did=2026D63725",
+  "bijlagen": [
+   {
+    "id": "2026D63727",
+    "titel": "Beslisnota bij de geannoteerde agenda voor de formele Energieraad van 10 december 2026",
+    "bestand": "PDF",
+    "docId": "65ac6b9f-c554-48ce-8055-2e4fd32eaf3f",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D63727"
+   },
+   {
+    "id": "2026D63726",
+    "titel": "NL paper export oplossing",
+    "bestand": "PDF",
+    "docId": "d9619667-cba5-4e23-b44c-68fc742317b7",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D63726"
+   }
+  ]
+ },
+ {
   "id": "2026D63662",
   "docId": "8332fdb4-081f-4cd6-811d-b7a1db6eaf6c",
   "bestand": "DOCX",
@@ -12700,7 +12763,7 @@
  {
   "id": "2026D46931",
   "docId": "ce6dad00-0c75-4251-a49c-576e021286e8",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "soort": "Brief regering",
   "datum": "2026-09-29",
   "titel": "Voorzienings- en leveringszekerheid energie",

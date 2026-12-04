@@ -2025,7 +2025,7 @@
   "Noot": null,
   "agendapunten": [
    {
-    "volgorde": 4,
+    "volgorde": 5,
     "onderwerp": "Klimaatbewuster doorbouwen met Routekaart wlc-gwp (whole-life-cycle global-warming-potential)",
     "zaken": [
      "2026Z26677"
@@ -81242,6 +81242,11 @@
    {
     "naam": "M.E.E. de Beer",
     "fractie": "VVD",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "S.J. Neijenhuis",
+    "fractie": "D66",
     "functie": "Tweede Kamerlid"
    }
   ],
