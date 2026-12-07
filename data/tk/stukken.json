@@ -7,7 +7,7 @@
   "datum": "2026-12-07",
   "titel": null,
   "onderwerp": "Antwoord op vragen van het lid Müller over het bericht 'Europa speelt met vuur: ruzie over uitstel methaanregels splijt lidstaten tot op het bot'",
-  "zaak": null,
+  "zaak": "2026Z23397",
   "ministerie": "Klimaat en Groene Groei",
   "ondertekenaar": "S. van Veldhoven-van der Meer",
   "functie": "minister van Klimaat en Groene Groei",
@@ -16,7 +16,7 @@
   "sectoren": [
    "klimaat-energie"
   ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?did=2026D64052",
+  "link": "https://www.tweedekamer.nl/kamerstukken/kamervragen/detail?id=2026Z23397&did=2026D64052",
   "bijlagen": [
    {
     "id": "2026D64053",
@@ -177,7 +177,7 @@
   "soort": "Verslag houdende een lijst van vragen en antwoorden",
   "datum": "2026-12-04",
   "titel": null,
-  "onderwerp": "37060-J Verslag houdende een lijst van vragen en antwoorden inzake wijziging van de begrotingsstaat van het Deltafonds voor het jaar 2026 (wijziging samenhangende met de Najaarsnota) ",
+  "onderwerp": "Vragen en antwoorden over wijziging van de begrotingsstaat van het Deltafonds voor het jaar 2026 (wijziging samenhangende met de Najaarsnota)",
   "zaak": "2026Z27520",
   "ministerie": "Infrastructuur en Waterstaat",
   "ondertekenaar": "V.P.G. Karremans",
@@ -196,7 +196,7 @@
   "soort": "Verslag houdende een lijst van vragen en antwoorden",
   "datum": "2026-12-04",
   "titel": null,
-  "onderwerp": "37060-XXIII Verslag houdende een lijst en antwoorden van vragen inzake wijziging van de begrotingsstaten van het Ministerie van Klimaat en Groene Groei (XXIII) voor het jaar 2026 (wijziging samenhangende met de Najaarsnota) ",
+  "onderwerp": "Vragen en antwoorden over wijziging van de begrotingsstaten van het Ministerie van Klimaat en Groene Groei (XXIII) voor het jaar 2026 (wijziging samenhangende met de Najaarsnota)",
   "zaak": "2026Z27505",
   "ministerie": "Klimaat en Groene Groei",
   "ondertekenaar": "S. van Veldhoven-van der Meer",
@@ -6723,7 +6723,7 @@
  {
   "id": "2026D54885",
   "docId": "1081ec58-1736-4a7f-a368-7077ba608def",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "soort": "Antwoord schriftelijke vragen",
   "datum": "2026-11-02",
   "titel": null,
@@ -15296,7 +15296,7 @@
   ]
  },
  {
-  "id": "kst-1271636",
+  "id": "kst-32645-Z",
   "kamer": "Eerste Kamer",
   "soort": "Brief regering",
   "ekSoort": "Brief",
@@ -15318,7 +15318,7 @@
   "sectoren": [
    "klimaat-energie"
   ],
-  "link": "https://zoek.officielebekendmakingen.nl/kst-1271636.html"
+  "link": "https://zoek.officielebekendmakingen.nl/kst-32645-Z.html"
  },
  {
   "id": "2026D45398",
