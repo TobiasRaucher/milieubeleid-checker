@@ -61,7 +61,7 @@ ZAAK_SOORTEN = ["Wetgeving", "Initiatiefwetgeving", "Motie", "Amendement"]
 ACTIVITEIT_SOORTEN = [
     "Commissiedebat", "Plenair debat", "Tweeminutendebat", "Wetgevingsoverleg",
     "Notaoverleg", "Rondetafelgesprek", "Technische briefing", "Hoorzitting",
-    "Notaoverleg (wetgeving)", "Debat", "Dertigledendebat", "Interpellatie",
+    "Notaoverleg (wetgeving)", "Debat", "Dertigledendebat", "Interpellatie", "Gesprek",
 ]
 # termijnen voor schriftelijke inbreng (Inbreng schriftelijk overleg, verslag, feitelijke vragen; de tijd is het einde
 # van de termijn). Een eigen query met startswith: nog drie soorten in de of-lijst overschrijdt de limiet van 100 knopen.
@@ -1187,7 +1187,8 @@ def main():
     def procedure():
         relevant = ({x["zaak"] for x in stuk_lijst} | {x["zaak"] for x in verzoek_lijst}
                     | {z["nummer"] for z in alle_zaken.values()})
-        pv = procedurevergaderingen(sect.commissies, start, relevant)
+        zonder = set((CONFIG.get("procedurevergaderingen") or {}).get("uitsluiten", []))
+        pv = procedurevergaderingen({c: s for c, s in sect.commissies.items() if c not in zonder}, start, relevant)
         for a in pv:
             alle_act[a["Id"]] = a
         besluiten_bij_stukken(stuk_lijst, pv)

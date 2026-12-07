@@ -1,5 +1,39 @@
 [
  {
+  "id": "62db0f62-475d-491e-b523-80aefeae68ab",
+  "nummer": "2026Z27604",
+  "soort": "Motie",
+  "titel": "Landbouw- en Visserijraad",
+  "onderwerp": "Gewijzigde motie van het lid Van der Plas over onderzoeken hoe ook de SumWing en innovatieve visborden in aanmerking kunnen komen voor middelen voor verduurzaming (t.v.v. 21501-32-1855)",
+  "citeertitel": null,
+  "gestartOp": "2026-12-07",
+  "vergaderjaar": "2026-2027",
+  "afgedaan": false,
+  "kabinetsappreciatie": "Niet beschikbaar bij gewijzigde moties en/of amendementen",
+  "behandelstatus": null,
+  "dossiers": [],
+  "indieners": [
+   {
+    "naam": "C.A.M. van der Plas",
+    "fractie": "BBB",
+    "relatie": "Indiener"
+   }
+  ],
+  "besluiten": [],
+  "uitslag": "in behandeling",
+  "stemtelling": null,
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "document": "2026D63957",
+  "docId": "4b0daff7-5f49-4ea4-a371-d6c0ba27c74f",
+  "bestand": "DOCX",
+  "volgnummer": null,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z27604&did=2026D63957",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z27604",
+  "ingediendBij": null
+ },
+ {
   "id": "279fa059-3e68-477e-ab3e-6fff667da4eb",
   "nummer": "2026Z27378",
   "soort": "Amendement",
@@ -8399,7 +8433,7 @@
   "citeertitel": null,
   "gestartOp": "2026-11-19",
   "vergaderjaar": "2026-2027",
-  "afgedaan": false,
+  "afgedaan": true,
   "kabinetsappreciatie": "Verzocht motie aan te houden",
   "behandelstatus": null,
   "dossiers": [

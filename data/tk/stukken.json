@@ -78,6 +78,42 @@
   ]
  },
  {
+  "id": "2026D63973",
+  "docId": "4f9e8c54-8893-4956-8aa4-9d6cb4ec65ed",
+  "bestand": "DOCX",
+  "soort": "Schriftelijke vragen",
+  "datum": "2026-12-07",
+  "titel": null,
+  "onderwerp": "De behandeling van afvalzaken door de Afdeling bestuursrechtspraak van de Raad van State",
+  "zaak": "2026Z27569",
+  "ministerie": "Infrastructuur en Waterstaat",
+  "ondertekenaar": "A.W.H. Bertram",
+  "functie": "staatssecretaris van Infrastructuur en Waterstaat",
+  "kamerstuk": null,
+  "dossiers": [],
+  "sectoren": [
+   "circulair-vervuiling"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/kamervragen/detail?id=2026Z27569&did=2026D63973",
+  "ministeries": [
+   "Infrastructuur en Waterstaat",
+   "Binnenlandse Zaken en Koninkrijksrelaties",
+   "Justitie en Veiligheid"
+  ],
+  "indieners": [
+   {
+    "naam": "J.C. Sneller",
+    "fractie": "D66",
+    "relatie": "Eerste ondertekenaar"
+   },
+   {
+    "naam": "D.J. Huidekooper",
+    "fractie": "D66",
+    "relatie": "Mede ondertekenaar"
+   }
+  ]
+ },
+ {
   "id": "2026D63602",
   "docId": "03508973-b99e-405d-9ee0-0d10a1d7f297",
   "bestand": "DOCX",
@@ -720,6 +756,41 @@
     "naam": "A.S. van Oosterhout",
     "fractie": "PRO",
     "relatie": "Mede ondertekenaar"
+   }
+  ]
+ },
+ {
+  "id": "2026D62460",
+  "docId": "9f6510ce-4bef-4234-9b2e-639b95924d7c",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-01",
+  "titel": null,
+  "onderwerp": "Actieagenda publiek belang internationale verbondenheid: Connect NL",
+  "zaak": "2026Z26964",
+  "ministerie": "Infrastructuur en Waterstaat",
+  "ondertekenaar": "V.P.G. Karremans",
+  "functie": "minister van Infrastructuur en Waterstaat",
+  "kamerstuk": null,
+  "dossiers": [],
+  "sectoren": [
+   "ruimte-mobiliteit"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z26964&did=2026D62460",
+  "bijlagen": [
+   {
+    "id": "2026D62462",
+    "titel": "Beslisnota bij Kamerbrief over actieagenda publiek belang internationale verbondenheid: Connect NL",
+    "bestand": "PDF",
+    "docId": "8c31c71d-d952-4272-b2f9-cab95cac8c88",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D62462"
+   },
+   {
+    "id": "2026D62461",
+    "titel": "Slidedeck Connect NL",
+    "bestand": "PDF",
+    "docId": "dad7275b-559a-44d5-a239-4fb0fb523328",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D62461"
    }
   ]
  },
@@ -1457,15 +1528,22 @@
   "bestand": "DOCX",
   "soort": "Brief regering",
   "datum": "2026-11-24",
-  "titel": null,
+  "titel": "Milieuraad",
   "onderwerp": "Geannoteerde Agenda Milieuraad 11 december 2026",
   "zaak": "2026Z26018",
   "ministerie": "Infrastructuur en Waterstaat",
   "ondertekenaar": "A.W.H. Bertram",
   "functie": "staatssecretaris van Infrastructuur en Waterstaat",
-  "kamerstuk": null,
-  "dossiers": [],
+  "kamerstuk": "21501-08-1065",
+  "dossiers": [
+   {
+    "nummer": 21501,
+    "toevoeging": "08",
+    "titel": "Milieuraad"
+   }
+  ],
   "sectoren": [
+   "klimaat-energie",
    "circulair-vervuiling"
   ],
   "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z26018&did=2026D60341",
@@ -1480,7 +1558,7 @@
    {
     "id": "2026D60342",
     "titel": "Geannoteerde Agenda Milieuraad 11 december 2026",
-    "bestand": "PDF",
+    "bestand": "DOCX",
     "docId": "4752a97f-7c90-44fb-a006-3dbe82813621",
     "link": "https://www.tweedekamer.nl/downloads/document?id=2026D60342"
    }
@@ -2741,14 +2819,20 @@
   "bestand": "DOCX",
   "soort": "Brief regering",
   "datum": "2026-11-17",
-  "titel": null,
+  "titel": "Vaststelling van de begrotingsstaten van het Ministerie van Landbouw, Visserij, Voedselzekerheid en Natuur (XIV) en het Diergezondheidsfonds (F) voor het jaar 2027",
   "onderwerp": "Verzamelbrief moties, toezeggingen, en verzoeken LVVN-commissie met betrekking tot aanpak landbouw, natuur en stikstof ",
   "zaak": "2026Z25255",
   "ministerie": "Landbouw, Visserij, Voedselzekerheid en Natuur",
   "ondertekenaar": "J. van Essen",
   "functie": "minister van Landbouw, Visserij, Voedselzekerheid en Natuur",
-  "kamerstuk": null,
-  "dossiers": [],
+  "kamerstuk": "37020-XIV-94",
+  "dossiers": [
+   {
+    "nummer": 37020,
+    "toevoeging": "XIV",
+    "titel": "Vaststelling van de begrotingsstaten van het Ministerie van Landbouw, Visserij, Voedselzekerheid en Natuur (XIV) en het Diergezondheidsfonds (F) voor het jaar 2027"
+   }
+  ],
   "sectoren": [
    "natuur-stikstof-landbouw"
   ],

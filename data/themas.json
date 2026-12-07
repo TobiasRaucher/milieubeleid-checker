@@ -4,6 +4,7 @@
     "energie-klimaat": {
       "trefwoorden": [
         "klimaat(?!adaptatie|bestendig|robuust)",
+        "eurocommissaris hoekstra",
         "\\bco2",
         "broeikas",
         "\\bets ?2?\\b",
@@ -198,6 +199,7 @@
         "vliegveld",
         "luchthaven",
         "schiphol",
+        "connect.?nl\\b",
         "lelystad airport",
         "eindhoven airport",
         "vliegtaks",

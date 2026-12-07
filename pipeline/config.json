@@ -645,7 +645,8 @@
         "\\bduurzame (mobiliteit|luchtvaart|scheepvaart)",
         "\\bwalstroom",
         "\\bvrachtwagenheffing",
-        "\\bvliegbelasting|\\bvliegtaks"
+        "\\bvliegbelasting|\\bvliegtaks",
+        "\\bConnect.?NL\\b"
       ],
       "activiteitTrefwoorden": [
         "\\bNota Ruimte",
@@ -653,9 +654,10 @@
         "\\bOmgevingswet",
         "\\bSchiphol",
         "\\bluchtvaart",
-        "\\bduurzame",
+        "\\bduurza",
         "\\bgeluid",
-        "\\bemissie"
+        "\\bemissie",
+        "\\bmaritiem"
       ],
       "plenaireZoektermen": [
         "Ruimtelijke Ordening",
@@ -721,6 +723,17 @@
         "Staatsdeelnemingen",
         "xportkrediet"
       ]
+    },
+    "europa": {
+      "_uitleg": "Alleen gesprekken met Eurocommissaris Hoekstra (klimaat) bij de commissie EU (Tobias, 7 dec 2026). EU-documenten in het algemeen komen later.",
+      "naam": "Europa",
+      "actief": true,
+      "commissies": ["EU"],
+      "kamerstukdossiers": [],
+      "zoektermen": [],
+      "stukDossiers": [],
+      "trefwoorden": [],
+      "activiteitTrefwoorden": ["\\bHoekstra\\b"]
     }
   },
   "verzoeken": {
@@ -761,7 +774,8 @@
     ]
   },
   "procedurevergaderingen": {
-    "_uitleg": "Procedurevergaderingen van de commissies van de sectoren, met het besluit per agendapunt (sinds 27 nov 2026). Bij de commissies in allePunten alle punten met een besluit; bij de andere (brede) commissies alleen punten over een zaak die de checker volgt.",
+    "_uitleg": "Procedurevergaderingen van de commissies van de sectoren, met het besluit per agendapunt (sinds 27 nov 2026). Bij de commissies in allePunten alle punten met een besluit; bij de andere (brede) commissies alleen punten over een zaak die de checker volgt. Commissies in uitsluiten nooit (EU: overzichten van BNC-fiches zijn EU-documenten, die komen later; Tobias, 7 dec 2026).",
+    "uitsluiten": ["EU"],
     "allePunten": ["K&GG"]
   },
   "toezeggingen": {
