@@ -1,5 +1,33 @@
 [
  {
+  "id": "2026D64052",
+  "docId": "60e66b4a-ef69-410f-b741-606a8aaca2f5",
+  "bestand": "DOCX",
+  "soort": "Antwoord schriftelijke vragen",
+  "datum": "2026-12-07",
+  "titel": null,
+  "onderwerp": "Antwoord op vragen van het lid Müller over het bericht 'Europa speelt met vuur: ruzie over uitstel methaanregels splijt lidstaten tot op het bot'",
+  "zaak": null,
+  "ministerie": "Klimaat en Groene Groei",
+  "ondertekenaar": "S. van Veldhoven-van der Meer",
+  "functie": "minister van Klimaat en Groene Groei",
+  "kamerstuk": null,
+  "dossiers": [],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/detail?did=2026D64052",
+  "bijlagen": [
+   {
+    "id": "2026D64053",
+    "titel": "Beslisnota bij antwoord op vragen van het lid Müller over het bericht 'Europa speelt met vuur: ruzie over uitstel methaanregels splijt lidstaten tot op het bot'",
+    "bestand": "PDF",
+    "docId": "c4eb665e-2196-4e6e-83ee-13484bd21cc8",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D64053"
+   }
+  ]
+ },
+ {
   "id": "2026D63848",
   "docId": "c1fc3394-f0b7-4ee0-b0fc-877ef2e07f27",
   "bestand": "DOCX",
@@ -760,6 +788,41 @@
   ]
  },
  {
+  "id": "2026D62460",
+  "docId": "9f6510ce-4bef-4234-9b2e-639b95924d7c",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-01",
+  "titel": null,
+  "onderwerp": "Actieagenda publiek belang internationale verbondenheid: Connect NL",
+  "zaak": "2026Z26964",
+  "ministerie": "Infrastructuur en Waterstaat",
+  "ondertekenaar": "V.P.G. Karremans",
+  "functie": "minister van Infrastructuur en Waterstaat",
+  "kamerstuk": null,
+  "dossiers": [],
+  "sectoren": [
+   "ruimte-mobiliteit"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z26964&did=2026D62460",
+  "bijlagen": [
+   {
+    "id": "2026D62462",
+    "titel": "Beslisnota bij Kamerbrief over actieagenda publiek belang internationale verbondenheid: Connect NL",
+    "bestand": "PDF",
+    "docId": "8c31c71d-d952-4272-b2f9-cab95cac8c88",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D62462"
+   },
+   {
+    "id": "2026D62461",
+    "titel": "Slidedeck Connect NL",
+    "bestand": "PDF",
+    "docId": "dad7275b-559a-44d5-a239-4fb0fb523328",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D62461"
+   }
+  ]
+ },
+ {
   "id": "2026D62495",
   "docId": "ac38d3dc-831a-4155-858c-659ddaf9ec3d",
   "bestand": "DOCX",
@@ -1233,7 +1296,7 @@
  {
   "id": "2026D61123",
   "docId": "f2009134-8874-48d7-aecb-fd02ed8798c4",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "soort": "Schriftelijke vragen",
   "datum": "2026-11-26",
   "titel": null,
@@ -2775,6 +2838,40 @@
     "bestand": "PDF",
     "docId": "a7755313-d1b1-47d4-a53d-dc3dd7f6a1af",
     "link": "https://www.tweedekamer.nl/downloads/document?id=2026D58610"
+   }
+  ]
+ },
+ {
+  "id": "2026D58391",
+  "docId": "5d07f259-84f6-4f56-898a-960e5ea9a12a",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-11-17",
+  "titel": "Raad voor Vervoer, Telecommunicatie en Energie",
+  "onderwerp": "Geannoteerde Agenda Formele Telecomraad 1 december 2026",
+  "zaak": "2026Z25264",
+  "ministerie": "Economische Zaken en Klimaat",
+  "ondertekenaar": "W.J.M. Aerdts",
+  "functie": "staatssecretaris van Economische Zaken en Klimaat",
+  "kamerstuk": "21501-33-1271",
+  "dossiers": [
+   {
+    "nummer": 21501,
+    "toevoeging": "33",
+    "titel": "Raad voor Vervoer, Telecommunicatie en Energie"
+   }
+  ],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z25264&did=2026D58391",
+  "bijlagen": [
+   {
+    "id": "2026D58392",
+    "titel": "Beslisnota bij Kamerbrief over geannoteerde Agenda Formele Telecomraad 1 december 2026",
+    "bestand": "PDF",
+    "docId": "2a85a8bd-39cd-422f-ab19-1bef39757d53",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D58392"
    }
   ]
  },
@@ -11293,7 +11390,7 @@
  {
   "id": "2026D48541",
   "docId": "49fc5f1d-c9c5-4085-8803-2feba71256b3",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "soort": "Brief regering",
   "datum": "2026-10-05",
   "titel": "Natuurbeleid",

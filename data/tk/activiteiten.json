@@ -448,6 +448,56 @@
   ]
  },
  {
+  "Id": "e23264f9-7750-47e0-aae6-c98fb2b3d190",
+  "Nummer": "2026A07678",
+  "Soort": "Commissiedebat",
+  "Onderwerp": "Maritiem",
+  "Datum": "2027-02-10T10:00:00+01:00",
+  "Aanvangstijd": "2027-02-10T10:00:00+01:00",
+  "Eindtijd": "2027-02-10T13:00:00+01:00",
+  "Locatie": null,
+  "Status": "Gepland",
+  "Voortouwnaam": "vaste commissie voor Infrastructuur en Waterstaat",
+  "Voortouwafkorting": "I&W",
+  "Besloten": false,
+  "Noot": "<br /><span style=\"font-size:12px\">In de eerste termijn geldt een indicatieve spreektijd van maximaal 4 minuten per fractie.</span>",
+  "agendapunten": [
+   {
+    "volgorde": 1,
+    "onderwerp": "Vlootvernieuwingsprogramma Rijksrederij",
+    "stukken": [
+     {
+      "kamerstuk": "31409-520",
+      "soort": "Brief regering",
+      "datum": "2026-10-26",
+      "onderwerp": "Vlootvernieuwingsprogramma Rijksrederij",
+      "ondertekenaar": "V.P.G. Karremans",
+      "functie": "minister van Infrastructuur en Waterstaat",
+      "zaak": "2026Z22975",
+      "document": "2026D52885",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z22975&did=2026D52885"
+     }
+    ]
+   }
+  ],
+  "bewindspersonen": [
+   {
+    "naam": "V.P.G. Karremans",
+    "functie": "minister van Infrastructuur en Waterstaat"
+   }
+  ],
+  "ministeries": [
+   "Infrastructuur en Waterstaat"
+  ],
+  "voorzitter": null,
+  "deelnemers": [],
+  "zaal": "Suze Groenewegzaal",
+  "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A07678",
+  "sectoren": [
+   "ruimte-mobiliteit"
+  ]
+ },
+ {
   "Id": "a34ebe05-5d45-4253-b9ba-9a6e595c7190",
   "Nummer": "2026A05152",
   "Soort": "Commissiedebat",
@@ -782,6 +832,73 @@
   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A06444",
   "sectoren": [
    "klimaat-energie"
+  ]
+ },
+ {
+  "Id": "920f4093-a5be-4182-9e57-32c353b1a675",
+  "Nummer": "2026A07631",
+  "Soort": "Commissiedebat",
+  "Onderwerp": "Duurzaam vervoer",
+  "Datum": "2027-01-27T14:00:00+01:00",
+  "Aanvangstijd": "2027-01-27T14:00:00+01:00",
+  "Eindtijd": "2027-01-27T17:00:00+01:00",
+  "Locatie": null,
+  "Status": "Gepland",
+  "Voortouwnaam": "vaste commissie voor Infrastructuur en Waterstaat",
+  "Voortouwafkorting": "I&W",
+  "Besloten": false,
+  "Noot": "HERZIENE CONVOCATIE<br /><strong>Agendapunten toegevoegd</strong><br /><br /><span style=\"font-size:12px\">In de eerste termijn geldt een indicatieve spreektijd van maximaal 4 minuten per fractie.</span>",
+  "agendapunten": [
+   {
+    "volgorde": 1,
+    "onderwerp": "Rapportage hernieuwbare energie voor vervoer 2025",
+    "stukken": [
+     {
+      "kamerstuk": "32813-1589",
+      "soort": "Brief regering",
+      "datum": "2026-10-16",
+      "onderwerp": "Rapportage hernieuwbare energie voor vervoer 2025",
+      "ondertekenaar": "A.W.H. Bertram",
+      "functie": "staatssecretaris van Infrastructuur en Waterstaat",
+      "zaak": "2026Z22574",
+      "document": "2026D51896",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z22574&did=2026D51896"
+     }
+    ]
+   },
+   {
+    "volgorde": 2,
+    "onderwerp": "Negende monitoringsbrief zero-emissiezones",
+    "stukken": [
+     {
+      "kamerstuk": "30175-488",
+      "soort": "Brief regering",
+      "datum": "2026-10-14",
+      "onderwerp": "Negende monitoringsbrief zero-emissiezones",
+      "ondertekenaar": "A.W.H. Bertram",
+      "functie": "staatssecretaris van Infrastructuur en Waterstaat",
+      "zaak": "2026Z22192",
+      "document": "2026D51120",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z22192&did=2026D51120"
+     }
+    ]
+   }
+  ],
+  "bewindspersonen": [
+   {
+    "naam": "A.W.H. Bertram",
+    "functie": "staatssecretaris van Infrastructuur en Waterstaat"
+   }
+  ],
+  "ministeries": [
+   "Infrastructuur en Waterstaat"
+  ],
+  "voorzitter": null,
+  "deelnemers": [],
+  "zaal": "Suze Groenewegzaal",
+  "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A07631",
+  "sectoren": [
+   "ruimte-mobiliteit"
   ]
  },
  {
@@ -1952,6 +2069,16 @@
   "Noot": null,
   "agendapunten": [
    {
+    "volgorde": 9,
+    "onderwerp": "Actieagenda publiek belang internationale verbondenheid: Connect NL",
+    "zaken": [
+     "2026Z26964"
+    ],
+    "besluiten": [],
+    "voorstel": true,
+    "stukken": []
+   },
+   {
     "volgorde": 15,
     "onderwerp": "Kwartaalrapportage lopende EU-dossiers milieu en transport – derde kwartaal 2026",
     "zaken": [
@@ -2039,6 +2166,78 @@
    "ruimte-mobiliteit"
   ],
   "besluitenlijst": null
+ },
+ {
+  "Id": "ff6f239f-a466-49cc-9640-097088ae4e08",
+  "Nummer": "2026A07873",
+  "Soort": "Gesprek",
+  "Onderwerp": "Eurocommissaris Hoekstra",
+  "Datum": "2026-12-10T16:00:00+01:00",
+  "Aanvangstijd": "2026-12-10T16:00:00+01:00",
+  "Eindtijd": "2026-12-10T17:30:00+01:00",
+  "Locatie": null,
+  "Status": "Gepland",
+  "Voortouwnaam": "vaste commissie voor Europese Zaken",
+  "Voortouwafkorting": "EU",
+  "Besloten": false,
+  "Noot": null,
+  "agendapunten": [
+   {
+    "volgorde": 1,
+    "onderwerp": "Commissie Werkprogramma 2027: Europese Unie - opkomen voor elkaar",
+    "stukken": [
+     {
+      "kamerstuk": null,
+      "soort": "EU-voorstel",
+      "datum": "2026-11-05",
+      "onderwerp": "EU-voorstel: Commissie Werkprogramma 2027: Europese Unie - opkomen voor elkaar (COM(2026)710) (Engelstalige versie)",
+      "ondertekenaar": "Europese Commissie",
+      "functie": "Organisatie",
+      "zaak": "2026Z24090",
+      "document": "2026D55684",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z24090&did=2026D55684"
+     }
+    ]
+   }
+  ],
+  "bewindspersonen": [],
+  "ministeries": [],
+  "voorzitter": {
+   "naam": "R.F. van Meetelen",
+   "fractie": "PVV"
+  },
+  "deelnemers": [
+   {
+    "naam": "F.C.O. Klos",
+    "fractie": "D66",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "N.C.J. Maes",
+    "fractie": "VVD",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "A.S. van Oosterhout",
+    "fractie": "PRO",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "H.G. Jumelet",
+    "fractie": "CDA",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "D.J. van den Berg",
+    "fractie": "JA21",
+    "functie": "Tweede Kamerlid"
+   }
+  ],
+  "zaal": "Groen van Prinstererzaal",
+  "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A07873",
+  "sectoren": [
+   "europa"
+  ]
  },
  {
   "Id": "27ecdd13-725e-4b7e-99bc-6687036f23a8",
@@ -2411,7 +2610,7 @@
      "2026Z27556"
     ],
     "besluiten": [],
-    "voorstel": false,
+    "voorstel": true,
     "stukken": []
    }
   ],
@@ -2668,7 +2867,7 @@
      {
       "kamerstuk": "29659-168",
       "soort": "Brief regering",
-      "datum": "2026-11-16",
+      "datum": "2026-11-12",
       "onderwerp": "Reactie op verzoek commissie over verzoek om aandacht voor de voorgenomen sluiting van bezoekerscentra Staatsbosbeheer",
       "ondertekenaar": "J. van Essen",
       "functie": "minister van Landbouw, Visserij, Voedselzekerheid en Natuur",
@@ -3023,7 +3222,7 @@
    "fractie": "CDA"
   },
   "deelnemers": [],
-  "zaal": "Wttewaall van Stoetwegenzaal",
+  "zaal": "Groen van Prinstererzaal",
   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A04755",
   "sectoren": [
    "klimaat-energie"
@@ -10783,6 +10982,71 @@
   ]
  },
  {
+  "Id": "e2f90291-9939-4873-8a87-75411bdf5004",
+  "Nummer": "2026A08234",
+  "Soort": "Gesprek",
+  "Onderwerp": "Deelnemers van het Nationaal Burgerberaad Klimaat (GEANNULEERD vanwege samenloop met (stemmingen over) het Belastingplan)",
+  "Datum": "2026-11-12T17:15:00+01:00",
+  "Aanvangstijd": "2026-11-12T17:15:00+01:00",
+  "Eindtijd": "2026-11-12T18:00:00+01:00",
+  "Locatie": null,
+  "Status": "Geannuleerd",
+  "Voortouwnaam": "vaste commissie voor Klimaat en Groene Groei",
+  "Voortouwafkorting": "K&GG",
+  "Besloten": false,
+  "Noot": null,
+  "agendapunten": [
+   {
+    "volgorde": 1,
+    "onderwerp": "Gesprek met deelnemers van het Nationaal Burgerberaad Klimaat",
+    "stukken": []
+   }
+  ],
+  "bewindspersonen": [],
+  "ministeries": [],
+  "voorzitter": {
+   "naam": "J.M. Zwinkels",
+   "fractie": "CDA"
+  },
+  "deelnemers": [
+   {
+    "naam": "H. Vermeer",
+    "fractie": "BBB",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "C. Teunissen",
+    "fractie": "PvdD",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "A.S. van Oosterhout",
+    "fractie": "PRO",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "H.G. Jumelet",
+    "fractie": "CDA",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "A.S. Müller",
+    "fractie": "VVD",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "F.C.O. Klos",
+    "fractie": "D66",
+    "functie": "Tweede Kamerlid"
+   }
+  ],
+  "zaal": null,
+  "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A08234",
+  "sectoren": [
+   "klimaat-energie"
+  ]
+ },
+ {
   "Id": "d57c0d39-b2cd-4625-beaf-2c18f4be93ae",
   "Nummer": "2026A08376",
   "Soort": "Plenair debat (wetgeving)",
@@ -13341,6 +13605,75 @@
   ]
  },
  {
+  "Id": "d489d574-724b-45cb-865f-75a6344eab6e",
+  "Nummer": "2026A06891",
+  "Soort": "Gesprek",
+  "Onderwerp": "Deltacommissaris",
+  "Datum": "2026-11-04T11:30:00+01:00",
+  "Aanvangstijd": "2026-11-04T11:30:00+01:00",
+  "Eindtijd": "2026-11-04T12:30:00+01:00",
+  "Locatie": null,
+  "Status": "Uitgevoerd",
+  "Voortouwnaam": "vaste commissie voor Infrastructuur en Waterstaat",
+  "Voortouwafkorting": "I&W",
+  "Besloten": false,
+  "Noot": "<br />De volgende leden hebben zich aangemeld: Vellinga-Beemsterboer (D66), Schutz (VVD), Bromet (PRO), Boelsma-Hoekstra (CDA) en Grinwis (ChristenUnie).",
+  "agendapunten": [
+   {
+    "volgorde": 1,
+    "onderwerp": "Kabinetsreactie op Deltaprogramma 2027",
+    "stukken": [
+     {
+      "kamerstuk": "37020-J-4",
+      "soort": "Brief regering",
+      "datum": "2026-09-15",
+      "onderwerp": "Kabinetsreactie op Deltaprogramma 2027",
+      "ondertekenaar": "V.P.G. Karremans",
+      "functie": "minister van Infrastructuur en Waterstaat",
+      "zaak": "2026Z18921",
+      "document": "2026D43640",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z18921&did=2026D43640"
+     }
+    ]
+   }
+  ],
+  "bewindspersonen": [],
+  "ministeries": [
+   "Infrastructuur en Waterstaat"
+  ],
+  "voorzitter": {
+   "naam": "R.A. Huizenga",
+   "fractie": "D66"
+  },
+  "deelnemers": [
+   {
+    "naam": "B.A. Schutz",
+    "fractie": "VVD",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "A. Zalinyan",
+    "fractie": "PRO",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "L. Boelsma-Hoekstra",
+    "fractie": "CDA",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "F.M. Wiersma",
+    "fractie": "BBB",
+    "functie": "Tweede Kamerlid"
+   }
+  ],
+  "zaal": "Wttewaall van Stoetwegenzaal",
+  "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A06891",
+  "sectoren": [
+   "water-adaptatie"
+  ]
+ },
+ {
   "Id": "f4d1f05b-a60a-423a-8c0d-7fdf438c17b8",
   "Nummer": "2026A04229",
   "Soort": "Procedurevergadering",
@@ -15003,6 +15336,66 @@
   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A07122",
   "sectoren": [
    "natuur-stikstof-landbouw"
+  ]
+ },
+ {
+  "Id": "f7ec73de-37e6-49a5-aef8-a153ab780434",
+  "Nummer": "2026A07197",
+  "Soort": "Gesprek",
+  "Onderwerp": "NGO-observers bij COP31 (GEANNULEERD)",
+  "Datum": "2026-10-29T13:30:00+01:00",
+  "Aanvangstijd": "2026-10-29T13:30:00+01:00",
+  "Eindtijd": "2026-10-29T14:45:00+01:00",
+  "Locatie": null,
+  "Status": "Geannuleerd",
+  "Voortouwnaam": "vaste commissie voor Klimaat en Groene Groei",
+  "Voortouwafkorting": "K&GG",
+  "Besloten": false,
+  "Noot": null,
+  "agendapunten": [
+   {
+    "volgorde": 1,
+    "onderwerp": "Gesprek met NGO-observers bij COP31",
+    "stukken": []
+   },
+   {
+    "volgorde": 2,
+    "onderwerp": "Deelnemers:",
+    "stukken": []
+   }
+  ],
+  "bewindspersonen": [],
+  "ministeries": [],
+  "voorzitter": {
+   "naam": "J.M. Zwinkels",
+   "fractie": "CDA"
+  },
+  "deelnemers": [
+   {
+    "naam": "H. Vermeer",
+    "fractie": "BBB",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "F.C.O. Klos",
+    "fractie": "D66",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "A.S. Müller",
+    "fractie": "VVD",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "A.S. van Oosterhout",
+    "fractie": "PRO",
+    "functie": "Tweede Kamerlid"
+   }
+  ],
+  "zaal": null,
+  "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A07197",
+  "sectoren": [
+   "klimaat-energie"
   ]
  },
  {
@@ -22521,6 +22914,66 @@
   ]
  },
  {
+  "Id": "7115da64-30d8-456b-afda-063631bda5cb",
+  "Nummer": "2026A05205",
+  "Soort": "Gesprek",
+  "Onderwerp": "ILT, Omgevingsdienst NL en Milieujurist over het staalslakkenbeleid",
+  "Datum": "2026-10-01T10:00:00+02:00",
+  "Aanvangstijd": "2026-10-01T10:00:00+02:00",
+  "Eindtijd": "2026-10-01T11:30:00+02:00",
+  "Locatie": null,
+  "Status": "Uitgevoerd",
+  "Voortouwnaam": "vaste commissie voor Infrastructuur en Waterstaat",
+  "Voortouwafkorting": "I&W",
+  "Besloten": false,
+  "Noot": "<br />De volgende leden hebben zich aangemeld: Bikkers (VVD), Zalinyan (PRO), Van der Plas <em>of </em>Wiersma (BBB) en Kostic (PvdD).",
+  "agendapunten": [
+   {
+    "volgorde": 1,
+    "onderwerp": "ILT, Omgevingsdienst NL en Milieujurist over het staalslakkenbeleid",
+    "stukken": []
+   }
+  ],
+  "bewindspersonen": [],
+  "ministeries": [],
+  "voorzitter": {
+   "naam": "R.A. Huizenga",
+   "fractie": "D66"
+  },
+  "deelnemers": [
+   {
+    "naam": "B.T. Bikkers",
+    "fractie": "VVD",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "A. Zalinyan",
+    "fractie": "PRO",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "C.A. (Chris) Jansen",
+    "fractie": "PVV",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "C.A.M. van der Plas",
+    "fractie": "BBB",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "I. Kostić",
+    "fractie": "PvdD",
+    "functie": "Tweede Kamerlid"
+   }
+  ],
+  "zaal": "Wttewaall van Stoetwegenzaal",
+  "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A05205",
+  "sectoren": [
+   "circulair-vervuiling"
+  ]
+ },
+ {
   "Id": "36981b8c-e142-455d-bf38-4a5b727a0d0c",
   "Nummer": "2026A04849",
   "Soort": "Inbreng verslag (wetsvoorstel)",
@@ -22887,6 +23340,262 @@
   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A06430",
   "sectoren": [
    "natuur-stikstof-landbouw"
+  ]
+ },
+ {
+  "Id": "42c18445-f528-4898-a1ac-052ac66ef8a7",
+  "Nummer": "2026A02089",
+  "Soort": "Commissiedebat",
+  "Onderwerp": "Maritiem",
+  "Datum": "2026-09-30T13:00:00+02:00",
+  "Aanvangstijd": "2026-09-30T13:00:00+02:00",
+  "Eindtijd": "2026-09-30T16:00:00+02:00",
+  "Locatie": null,
+  "Status": "Uitgevoerd",
+  "Voortouwnaam": "vaste commissie voor Infrastructuur en Waterstaat",
+  "Voortouwafkorting": "I&W",
+  "Besloten": false,
+  "Noot": "HERZIENE CONVOCATIE<br /><strong>Agendapunten toegevoegd</strong><br /><br />In de eerste termijn geldt een indicatieve spreektijd van maximaal 4 minuten per fractie.",
+  "agendapunten": [
+   {
+    "volgorde": 1,
+    "onderwerp": "Onderzoek klein vaarbewijs",
+    "stukken": [
+     {
+      "kamerstuk": "31409-505",
+      "soort": "Brief regering",
+      "datum": "2026-04-15",
+      "onderwerp": "Onderzoek klein vaarbewijs",
+      "ondertekenaar": "V.P.G. Karremans",
+      "functie": "minister van Infrastructuur en Waterstaat",
+      "zaak": "2026Z07922",
+      "document": "2026D17851",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z07922&did=2026D17851"
+     }
+    ]
+   },
+   {
+    "volgorde": 2,
+    "onderwerp": "Rapport “Het vlagregister en het woonlandbeginsel, economische en strategische waarde”",
+    "stukken": [
+     {
+      "kamerstuk": null,
+      "soort": "Brief commissie aan bewindspersoon",
+      "datum": "2026-03-13",
+      "onderwerp": "Aan de minister van Infrastructuur en Waterstaat - Verzoek om reactie op rapport “Het vlagregister en het woonlandbeginsel, economische en strategische waarde”",
+      "ondertekenaar": "M. Schukkink",
+      "functie": "griffier",
+      "zaak": "2026Z03461",
+      "document": "2026D11629",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z03461&did=2026D11629"
+     }
+    ]
+   },
+   {
+    "volgorde": 3,
+    "onderwerp": "Reactie rapport \"Het vlagregister en het woonlandbeginsel, economische en strategische waarde\"",
+    "stukken": [
+     {
+      "kamerstuk": "31409-503",
+      "soort": "Brief regering",
+      "datum": "2026-04-07",
+      "onderwerp": "Reactie rapport \"Het vlagregister en het woonlandbeginsel, economische en strategische waarde\"",
+      "ondertekenaar": "V.P.G. Karremans",
+      "functie": "minister van Infrastructuur en Waterstaat",
+      "zaak": "2026Z07216",
+      "document": "2026D16263",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z07216&did=2026D16263"
+     }
+    ]
+   },
+   {
+    "volgorde": 4,
+    "onderwerp": "Nota Noodhulp op de Noordzee 2026-2030",
+    "stukken": [
+     {
+      "kamerstuk": "30490-47",
+      "soort": "Brief regering",
+      "datum": "2026-04-24",
+      "onderwerp": "Nota Noodhulp op de Noordzee 2026-2030",
+      "ondertekenaar": "V.P.G. Karremans",
+      "functie": "minister van Infrastructuur en Waterstaat",
+      "zaak": "2026Z09054",
+      "document": "2026D20260",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z09054&did=2026D20260"
+     }
+    ]
+   },
+   {
+    "volgorde": 5,
+    "onderwerp": "Ongevalscijfers scheepvaart 2025",
+    "stukken": [
+     {
+      "kamerstuk": "31409-507",
+      "soort": "Brief regering",
+      "datum": "2026-06-25",
+      "onderwerp": "Ongevalscijfers scheepvaart 2025",
+      "ondertekenaar": "V.P.G. Karremans",
+      "functie": "minister van Infrastructuur en Waterstaat",
+      "zaak": "2026Z14631",
+      "document": "2026D32730",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z14631&did=2026D32730"
+     }
+    ]
+   },
+   {
+    "volgorde": 6,
+    "onderwerp": "Reactie op de brief  van Twente Board inzake oproep tot duidelijkheid en ondersteuning bij stremming Twentekanalen",
+    "stukken": [
+     {
+      "kamerstuk": "31409-509",
+      "soort": "Brief regering",
+      "datum": "2026-08-26",
+      "onderwerp": "Reactie op de brief  van Twente Board inzake oproep tot duidelijkheid en ondersteuning bij stremming Twentekanalen",
+      "ondertekenaar": "V.P.G. Karremans",
+      "functie": "minister van Infrastructuur en Waterstaat",
+      "zaak": "2026Z17284",
+      "document": "2026D39398",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z17284&did=2026D39398"
+     }
+    ]
+   },
+   {
+    "volgorde": 7,
+    "onderwerp": "Stand van zaken van diverse onderzoekstrajecten binnen de maritieme sector en invulling van openstaande toezeggingen",
+    "stukken": [
+     {
+      "kamerstuk": "31409-508",
+      "soort": "Brief regering",
+      "datum": "2026-07-07",
+      "onderwerp": "Stand van zaken van diverse onderzoekstrajecten binnen de maritieme sector en invulling van openstaande toezeggingen",
+      "ondertekenaar": "V.P.G. Karremans",
+      "functie": "minister van Infrastructuur en Waterstaat",
+      "zaak": "2026Z15937",
+      "document": "2026D35920",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z15937&did=2026D35920"
+     }
+    ]
+   },
+   {
+    "volgorde": 8,
+    "onderwerp": "Resultaten Onderzoek Adviescollege ICT-toetsing naar vervanging BESW (Bediening- en Besturingssysteem Waterweg)",
+    "stukken": [
+     {
+      "kamerstuk": "37020-J-5",
+      "soort": "Brief regering",
+      "datum": "2026-09-18",
+      "onderwerp": "Resultaten Onderzoek Adviescollege ICT-toetsing naar vervanging BESW (Bediening- en Besturingssysteem Waterweg)",
+      "ondertekenaar": "V.P.G. Karremans",
+      "functie": "minister van Infrastructuur en Waterstaat",
+      "zaak": "2026Z19241",
+      "document": "2026D44500",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z19241&did=2026D44500"
+     }
+    ]
+   },
+   {
+    "volgorde": 9,
+    "onderwerp": "Reactie op brief dorpsbelangen van Jistrum - Skûlenboarch en Eastermar over brug Skûlenboarch ",
+    "stukken": [
+     {
+      "kamerstuk": "29385-148",
+      "soort": "Brief regering",
+      "datum": "2026-09-08",
+      "onderwerp": "Reactie op brief dorpsbelangen van Jistrum - Skûlenboarch en Eastermar over brug Skûlenboarch ",
+      "ondertekenaar": "V.P.G. Karremans",
+      "functie": "minister van Infrastructuur en Waterstaat",
+      "zaak": "2026Z18205",
+      "document": "2026D41609",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z18205&did=2026D41609"
+     }
+    ]
+   },
+   {
+    "volgorde": 10,
+    "onderwerp": "Voortgang Actieplan Strategie ter bescherming Noordzee infrastructuur",
+    "stukken": [
+     {
+      "kamerstuk": "33450-143",
+      "soort": "Brief regering",
+      "datum": "2026-09-15",
+      "onderwerp": "Voortgang Actieplan Strategie ter bescherming Noordzee infrastructuur",
+      "ondertekenaar": "V.P.G. Karremans",
+      "functie": "minister van Infrastructuur en Waterstaat",
+      "zaak": "2026Z18916",
+      "document": "2026D43619",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z18916&did=2026D43619"
+     }
+    ]
+   },
+   {
+    "volgorde": 11,
+    "onderwerp": "Verzamelbrief Maritieme Zaken",
+    "stukken": [
+     {
+      "kamerstuk": "31409-510",
+      "soort": "Brief regering",
+      "datum": "2026-09-23",
+      "onderwerp": "Verzamelbrief Maritieme Zaken",
+      "ondertekenaar": "V.P.G. Karremans",
+      "functie": "minister van Infrastructuur en Waterstaat",
+      "zaak": "2026Z19723",
+      "document": "2026D45685",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z19723&did=2026D45685"
+     }
+    ]
+   }
+  ],
+  "bewindspersonen": [
+   {
+    "naam": "V.P.G. Karremans",
+    "functie": "minister van Infrastructuur en Waterstaat"
+   }
+  ],
+  "ministeries": [
+   "Infrastructuur en Waterstaat"
+  ],
+  "voorzitter": null,
+  "deelnemers": [
+   {
+    "naam": "M.C.A. Vellinga-Beemsterboer",
+    "fractie": "D66",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "B.A. Schutz",
+    "fractie": "VVD",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "L. Boelsma-Hoekstra",
+    "fractie": "CDA",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "M. Goudzwaard",
+    "fractie": "JA21",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "F.M. Wiersma",
+    "fractie": "BBB",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "C. Stoffer",
+    "fractie": "SGP",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "H.D. Heutink",
+    "fractie": "Groep Markuszower",
+    "functie": "Tweede Kamerlid"
+   }
+  ],
+  "zaal": "Suze Groenewegzaal",
+  "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A02089",
+  "sectoren": [
+   "ruimte-mobiliteit"
   ]
  },
  {
@@ -23986,6 +24695,330 @@
   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A06696",
   "sectoren": [
    "water-adaptatie"
+  ]
+ },
+ {
+  "Id": "397d5573-43dc-4e6a-b61a-ca3b96a878b2",
+  "Nummer": "2026A01144",
+  "Soort": "Commissiedebat",
+  "Onderwerp": "Duurzaam vervoer",
+  "Datum": "2026-09-24T14:00:00+02:00",
+  "Aanvangstijd": "2026-09-24T14:00:00+02:00",
+  "Eindtijd": "2026-09-24T17:00:00+02:00",
+  "Locatie": null,
+  "Status": "Uitgevoerd",
+  "Voortouwnaam": "vaste commissie voor Infrastructuur en Waterstaat",
+  "Voortouwafkorting": "I&W",
+  "Besloten": false,
+  "Noot": "HERZIENE CONVOCATIE <br /><strong>Agendapunten toegevoegd</strong><br /><br /><span style=\"font-size:12px\">In de eerste termijn geldt een indicatieve spreektijd van maximaal 4 minuten per fractie.</span>",
+  "agendapunten": [
+   {
+    "volgorde": 1,
+    "onderwerp": "Zesde tweemaandelijkse monitoringsbrief zero- emissiezones",
+    "stukken": [
+     {
+      "kamerstuk": "30175-482",
+      "soort": "Brief regering",
+      "datum": "2026-03-19",
+      "onderwerp": "Zesde tweemaandelijkse monitoringsbrief zero- emissiezones",
+      "ondertekenaar": "A.W.H. Bertram",
+      "functie": "staatssecretaris van Infrastructuur en Waterstaat",
+      "zaak": "2026Z05545",
+      "document": "2026D12739",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z05545&did=2026D12739"
+     }
+    ]
+   },
+   {
+    "volgorde": 2,
+    "onderwerp": "Mogelijke maatregelen en oplossingsrichtingen voor het stimuleren van de tweedehandsmarkt voor volledig elektrische auto’s",
+    "stukken": [
+     {
+      "kamerstuk": "31305-537",
+      "soort": "Brief regering",
+      "datum": "2026-05-13",
+      "onderwerp": "Mogelijke maatregelen en oplossingsrichtingen voor het stimuleren van de tweedehandsmarkt voor volledig elektrische auto’s",
+      "ondertekenaar": "A.W.H. Bertram",
+      "functie": "staatssecretaris van Infrastructuur en Waterstaat",
+      "zaak": "2026Z09901",
+      "document": "2026D22257",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z09901&did=2026D22257"
+     }
+    ]
+   },
+   {
+    "volgorde": 3,
+    "onderwerp": "Zevende tweemaandelijkse monitoringsbrief zero- emissiezones",
+    "stukken": [
+     {
+      "kamerstuk": "30175-483",
+      "soort": "Brief regering",
+      "datum": "2026-05-11",
+      "onderwerp": "Zevende tweemaandelijkse monitoringsbrief zero- emissiezones",
+      "ondertekenaar": "A.W.H. Bertram",
+      "functie": "staatssecretaris van Infrastructuur en Waterstaat",
+      "zaak": "2026Z09461",
+      "document": "2026D21302",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z09461&did=2026D21302"
+     }
+    ]
+   },
+   {
+    "volgorde": 4,
+    "onderwerp": "Afronding RED-III-implementatie",
+    "stukken": [
+     {
+      "kamerstuk": "32813-1560",
+      "soort": "Brief regering",
+      "datum": "2026-05-07",
+      "onderwerp": "Afronding RED-III-implementatie",
+      "ondertekenaar": "A.W.H. Bertram",
+      "functie": "staatssecretaris van Infrastructuur en Waterstaat",
+      "zaak": "2026Z09358",
+      "document": "2026D21045",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z09358&did=2026D21045"
+     }
+    ]
+   },
+   {
+    "volgorde": 5,
+    "onderwerp": "Besluit van 19 mei 2026 tot wijziging van het Besluit energie vervoer en het Besluit brandstoffen luchtverontreiniging (Stb. 2026, 102) in verband met de implementatie van Richtlijn (EU) 2023/2413 (RED III)",
+    "stukken": [
+     {
+      "kamerstuk": "32813-1563",
+      "soort": "Brief regering",
+      "datum": "2026-05-29",
+      "onderwerp": "Besluit van 19 mei 2026 tot wijziging van het Besluit energie vervoer en het Besluit brandstoffen luchtverontreiniging (Stb. 2026, 102) in verband met de implementatie van Richtlijn (EU) 2023/2413 (RED III)",
+      "ondertekenaar": "A.W.H. Bertram",
+      "functie": "staatssecretaris van Infrastructuur en Waterstaat",
+      "zaak": "2026Z11396",
+      "document": "2026D25902",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z11396&did=2026D25902"
+     }
+    ]
+   },
+   {
+    "volgorde": 6,
+    "onderwerp": "Uitvoeringsagenda 2026-2027 Schoon en Emissieloos Bouwen (SEB)",
+    "stukken": [
+     {
+      "kamerstuk": "31209-267",
+      "soort": "Brief regering",
+      "datum": "2026-06-01",
+      "onderwerp": "Uitvoeringsagenda 2026-2027 Schoon en Emissieloos Bouwen (SEB)",
+      "ondertekenaar": "A.W.H. Bertram",
+      "functie": "staatssecretaris van Infrastructuur en Waterstaat",
+      "zaak": "2026Z11593",
+      "document": "2026D26444",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z11593&did=2026D26444"
+     }
+    ]
+   },
+   {
+    "volgorde": 7,
+    "onderwerp": "Regionale uitrol laadinfrastructuur",
+    "stukken": [
+     {
+      "kamerstuk": "31305-541",
+      "soort": "Brief regering",
+      "datum": "2026-06-22",
+      "onderwerp": "Regionale uitrol laadinfrastructuur",
+      "ondertekenaar": "A.W.H. Bertram",
+      "functie": "staatssecretaris van Infrastructuur en Waterstaat",
+      "zaak": "2026Z14132",
+      "document": "2026D31669",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z14132&did=2026D31669"
+     }
+    ]
+   },
+   {
+    "volgorde": 8,
+    "onderwerp": "Achtste monitoringsbrief zero-emissiezones",
+    "stukken": [
+     {
+      "kamerstuk": "30175-484",
+      "soort": "Brief regering",
+      "datum": "2026-06-22",
+      "onderwerp": "Achtste monitoringsbrief zero-emissiezones",
+      "ondertekenaar": "A.W.H. Bertram",
+      "functie": "staatssecretaris van Infrastructuur en Waterstaat",
+      "zaak": "2026Z14013",
+      "document": "2026D31427",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z14013&did=2026D31427"
+     }
+    ]
+   },
+   {
+    "volgorde": 9,
+    "onderwerp": "Besluit zero-emissiezone autobus",
+    "stukken": [
+     {
+      "kamerstuk": "30175-485",
+      "soort": "Brief regering",
+      "datum": "2026-09-01",
+      "onderwerp": "Besluit zero-emissiezone autobus",
+      "ondertekenaar": "A.W.H. Bertram",
+      "functie": "staatssecretaris van Infrastructuur en Waterstaat",
+      "zaak": "2026Z17557",
+      "document": "2026D40188",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z17557&did=2026D40188"
+     }
+    ]
+   },
+   {
+    "volgorde": 10,
+    "onderwerp": "Reactie op CE Delft-rapport Chain of custody systemen voor bio-LNG en toelichting op de stand van zaken",
+    "stukken": [
+     {
+      "kamerstuk": "32813-1567",
+      "soort": "Brief regering",
+      "datum": "2026-06-29",
+      "onderwerp": "Reactie op CE Delft-rapport Chain of custody systemen voor bio-LNG en toelichting op de stand van zaken",
+      "ondertekenaar": "A.W.H. Bertram",
+      "functie": "staatssecretaris van Infrastructuur en Waterstaat",
+      "zaak": "2026Z14924",
+      "document": "2026D33491",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z14924&did=2026D33491"
+     }
+    ]
+   },
+   {
+    "volgorde": 11,
+    "onderwerp": "Voortgang deelmobiliteit juni 2026",
+    "stukken": [
+     {
+      "kamerstuk": "31305-561",
+      "soort": "Brief regering",
+      "datum": "2026-06-30",
+      "onderwerp": "Voortgang deelmobiliteit juni 2026",
+      "ondertekenaar": "V.P.G. Karremans",
+      "functie": "minister van Infrastructuur en Waterstaat",
+      "zaak": "2026Z15069",
+      "document": "2026D33920",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z15069&did=2026D33920"
+     }
+    ]
+   },
+   {
+    "volgorde": 12,
+    "onderwerp": "Nationale actieagenda batterijsystemen",
+    "stukken": [
+     {
+      "kamerstuk": "31209-270",
+      "soort": "Brief regering",
+      "datum": "2026-09-18",
+      "onderwerp": "Nationale actieagenda batterijsystemen",
+      "ondertekenaar": "A.W.H. Bertram",
+      "functie": "staatssecretaris van Infrastructuur en Waterstaat",
+      "zaak": "2026Z19279",
+      "document": "2026D44621",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z19279&did=2026D44621"
+     }
+    ]
+   },
+   {
+    "volgorde": 13,
+    "onderwerp": "Invulling van de motie van het lid Van Leijen over bestaande fiscale regelingen voor woon-werkverkeer uitzoeken en daarbij bezien hoe fietsgebruik en het ov aantrekkelijker gemaakt kunnen worden (Kamerstuk 23645-894)",
+    "stukken": [
+     {
+      "kamerstuk": "23645-907",
+      "soort": "Brief regering",
+      "datum": "2026-09-18",
+      "onderwerp": "Invulling van de motie van het lid Van Leijen over bestaande fiscale regelingen voor woon-werkverkeer uitzoeken en daarbij bezien hoe fietsgebruik en het ov aantrekkelijker gemaakt kunnen worden (Kamerstuk 23645-894)",
+      "ondertekenaar": "A.W.H. Bertram",
+      "functie": "staatssecretaris van Infrastructuur en Waterstaat",
+      "zaak": "2026Z19291",
+      "document": "2026D44663",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z19291&did=2026D44663"
+     }
+    ]
+   },
+   {
+    "volgorde": 14,
+    "onderwerp": "Duurzaam vervoer",
+    "stukken": [
+     {
+      "kamerstuk": "31305-566",
+      "soort": "Brief regering",
+      "datum": "2026-09-21",
+      "onderwerp": "Duurzaam vervoer",
+      "ondertekenaar": "A.W.H. Bertram",
+      "functie": "staatssecretaris van Infrastructuur en Waterstaat",
+      "zaak": "2026Z19415",
+      "document": "2026D45009",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z19415&did=2026D45009"
+     }
+    ]
+   },
+   {
+    "volgorde": 15,
+    "onderwerp": "Plug-in Hybride bedrijfsvoertuigen en zero-emissiezones",
+    "stukken": [
+     {
+      "kamerstuk": "31305-567",
+      "soort": "Brief regering",
+      "datum": "2026-09-23",
+      "onderwerp": "Plug-in Hybride bedrijfsvoertuigen en zero-emissiezones",
+      "ondertekenaar": "A.W.H. Bertram",
+      "functie": "staatssecretaris van Infrastructuur en Waterstaat",
+      "zaak": "2026Z19731",
+      "document": "2026D45710",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z19731&did=2026D45710"
+     }
+    ]
+   }
+  ],
+  "bewindspersonen": [
+   {
+    "naam": "A.W.H. Bertram",
+    "functie": "staatssecretaris van Infrastructuur en Waterstaat"
+   }
+  ],
+  "ministeries": [
+   "Infrastructuur en Waterstaat"
+  ],
+  "voorzitter": null,
+  "deelnemers": [
+   {
+    "naam": "M. Goudzwaard",
+    "fractie": "JA21",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "R.M. van Leijen",
+    "fractie": "D66",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "B.T. Bikkers",
+    "fractie": "VVD",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "H.E. de Hoop",
+    "fractie": "PRO",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "E.C. Prickaertz",
+    "fractie": "PVV",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "J.M. Zwinkels",
+    "fractie": "CDA",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "C. Stoffer",
+    "fractie": "SGP",
+    "functie": "Tweede Kamerlid"
+   }
+  ],
+  "zaal": "Suze Groenewegzaal",
+  "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A01144",
+  "sectoren": [
+   "ruimte-mobiliteit"
   ]
  },
  {
@@ -36027,6 +37060,46 @@
   ]
  },
  {
+  "Id": "9b6f2db2-e22f-4a5d-af64-b3d475c2384e",
+  "Nummer": "2026A05276",
+  "Soort": "Gesprek",
+  "Onderwerp": "Gesprek met een delegatie van de Franse Algemene Raad voor Voedsel, Landbouw en Landelijke gebieden (CGAAER) (D8.75 )",
+  "Datum": "2026-06-24T15:30:00+02:00",
+  "Aanvangstijd": "2026-06-24T15:30:00+02:00",
+  "Eindtijd": "2026-06-24T16:00:00+02:00",
+  "Locatie": null,
+  "Status": "Uitgevoerd",
+  "Voortouwnaam": "vaste commissie voor Landbouw, Visserij, Voedselzekerheid en Natuur",
+  "Voortouwafkorting": "LVVN",
+  "Besloten": true,
+  "Noot": null,
+  "agendapunten": [
+   {
+    "volgorde": 1,
+    "onderwerp": "Gesprek met een delegatie van de Franse Algemene Raad voor Voedsel, Landbouw en Landelijke gebieden (CGAAER) (D8.75 )",
+    "stukken": []
+   }
+  ],
+  "bewindspersonen": [],
+  "ministeries": [],
+  "voorzitter": {
+   "naam": "H.S. Steen",
+   "fractie": "CDA"
+  },
+  "deelnemers": [
+   {
+    "naam": "C.A.M. van der Plas",
+    "fractie": "BBB",
+    "functie": "Tweede Kamerlid"
+   }
+  ],
+  "zaal": null,
+  "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A05276",
+  "sectoren": [
+   "natuur-stikstof-landbouw"
+  ]
+ },
+ {
   "Id": "96153084-ec84-4163-8d7a-45bb5651a0c3",
   "Nummer": "2026A02523",
   "Soort": "Commissiedebat",
@@ -39306,6 +40379,66 @@
   ]
  },
  {
+  "Id": "99466685-b85e-4233-9c86-673f0b374ee6",
+  "Nummer": "2026A04348",
+  "Soort": "Gesprek",
+  "Onderwerp": "Ontvangst Vietnamese delegatie",
+  "Datum": "2026-06-17T16:00:00+02:00",
+  "Aanvangstijd": "2026-06-17T16:00:00+02:00",
+  "Eindtijd": "2026-06-17T17:00:00+02:00",
+  "Locatie": null,
+  "Status": "Uitgevoerd",
+  "Voortouwnaam": "vaste commissie voor Klimaat en Groene Groei",
+  "Voortouwafkorting": "K&GG",
+  "Besloten": true,
+  "Noot": null,
+  "agendapunten": [
+   {
+    "volgorde": 1,
+    "onderwerp": "Verzoek Ambassade van Vietnam, namens delegatie van Vietnamese parlement, om gesprek d.d. 17 of 18 juni 2026",
+    "stukken": []
+   }
+  ],
+  "bewindspersonen": [],
+  "ministeries": [],
+  "voorzitter": {
+   "naam": "J.M. Zwinkels",
+   "fractie": "CDA"
+  },
+  "deelnemers": [
+   {
+    "naam": "R. den Hollander",
+    "fractie": "VVD",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "B.A. Schutz",
+    "fractie": "VVD",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "A.S. van Oosterhout",
+    "fractie": "PRO",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "H.G. Jumelet",
+    "fractie": "CDA",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "A.S. Müller",
+    "fractie": "VVD",
+    "functie": "Tweede Kamerlid"
+   }
+  ],
+  "zaal": "Klompézaal",
+  "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A04348",
+  "sectoren": [
+   "klimaat-energie"
+  ]
+ },
+ {
   "Id": "5570a198-6f5d-408c-98b0-4deb63da6234",
   "Nummer": "2026A03947",
   "Soort": "Rondetafelgesprek",
@@ -42122,6 +43255,43 @@
   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A00694",
   "sectoren": [
    "natuur-stikstof-landbouw"
+  ]
+ },
+ {
+  "Id": "6701ebdc-dd9f-4713-8936-b729e5627596",
+  "Nummer": "2026A04414",
+  "Soort": "Gesprek",
+  "Onderwerp": "Gesprek met een delegatie van de Indonesische senaat over Ruimtelijke Ordening - Koffiekamer ",
+  "Datum": "2026-06-11T10:00:00+02:00",
+  "Aanvangstijd": "2026-06-11T10:00:00+02:00",
+  "Eindtijd": "2026-06-11T11:00:00+02:00",
+  "Locatie": null,
+  "Status": "Uitgevoerd",
+  "Voortouwnaam": "vaste commissie voor Volkshuisvesting en Ruimtelijke Ordening",
+  "Voortouwafkorting": "VRO",
+  "Besloten": true,
+  "Noot": "HERZIENE CONVOCATIE<br />(i.v.m. wijziging datum en locatie*)<br /> ",
+  "agendapunten": [
+   {
+    "volgorde": 1,
+    "onderwerp": "Gesprek met delegatie van Indonesische senaat",
+    "stukken": []
+   }
+  ],
+  "bewindspersonen": [],
+  "ministeries": [],
+  "voorzitter": null,
+  "deelnemers": [
+   {
+    "naam": "J. Mooiman",
+    "fractie": "PVV",
+    "functie": "Tweede Kamerlid"
+   }
+  ],
+  "zaal": null,
+  "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A04414",
+  "sectoren": [
+   "ruimte-mobiliteit"
   ]
  },
  {
@@ -47757,6 +48927,85 @@
   ],
   "zaal": "Suze Groenewegzaal",
   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A02080",
+  "sectoren": [
+   "klimaat-energie"
+  ]
+ },
+ {
+  "Id": "1ba004f7-e9fd-4e65-bd8e-1363bfeddef4",
+  "Nummer": "2026A03371",
+  "Soort": "Gesprek",
+  "Onderwerp": "Deelnemers van het Nationaal Burgerberaad Klimaat n.a.v. het advies",
+  "Datum": "2026-05-21T11:30:00+02:00",
+  "Aanvangstijd": "2026-05-21T11:30:00+02:00",
+  "Eindtijd": "2026-05-21T12:30:00+02:00",
+  "Locatie": null,
+  "Status": "Uitgevoerd",
+  "Voortouwnaam": "vaste commissie voor Klimaat en Groene Groei",
+  "Voortouwafkorting": "K&GG",
+  "Besloten": true,
+  "Noot": null,
+  "agendapunten": [
+   {
+    "volgorde": 1,
+    "onderwerp": "Adviesrapport Nationaal Burgerberaad Klimaat",
+    "stukken": [
+     {
+      "kamerstuk": "32813-1542",
+      "soort": "Brief regering",
+      "datum": "2025-12-01",
+      "onderwerp": "Adviesrapport Nationaal Burgerberaad Klimaat",
+      "ondertekenaar": "S.T.M. Hermans",
+      "functie": "minister van Klimaat en Groene Groei",
+      "zaak": "2025Z20873",
+      "document": "2025D49226",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025Z20873&did=2025D49226"
+     }
+    ]
+   }
+  ],
+  "bewindspersonen": [],
+  "ministeries": [
+   "Klimaat en Groene Groei"
+  ],
+  "voorzitter": {
+   "naam": "J.M. Zwinkels",
+   "fractie": "CDA"
+  },
+  "deelnemers": [
+   {
+    "naam": "C. Teunissen",
+    "fractie": "PvdD",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "A.S. van Oosterhout",
+    "fractie": "GroenLinks-PvdA",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "T.A. (Tijs) van den Brink",
+    "fractie": "CDA",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "H.G. Jumelet",
+    "fractie": "CDA",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "A.S. Müller",
+    "fractie": "VVD",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "F.C.O. Klos",
+    "fractie": "D66",
+    "functie": "Tweede Kamerlid"
+   }
+  ],
+  "zaal": "Thorbeckezaal",
+  "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A03371",
   "sectoren": [
    "klimaat-energie"
   ]
@@ -58592,6 +59841,75 @@
   ]
  },
  {
+  "Id": "6bf215af-d5c6-4fe8-8561-b8c0b33ecc39",
+  "Nummer": "2025A08284",
+  "Soort": "Gesprek",
+  "Onderwerp": "Speciaal Regeringsvertegenwoordiger Circulaire Economie (SRCE), dhr. Steven van Eijck",
+  "Datum": "2026-03-26T10:00:00+01:00",
+  "Aanvangstijd": "2026-03-26T10:00:00+01:00",
+  "Eindtijd": "2026-03-26T11:00:00+01:00",
+  "Locatie": null,
+  "Status": "Uitgevoerd",
+  "Voortouwnaam": "vaste commissie voor Infrastructuur en Waterstaat",
+  "Voortouwafkorting": "I&W",
+  "Besloten": false,
+  "Noot": "HERZIENE CONVOCATIE<br /><strong>Stukken toegevoegd</strong><br /><br />De volgende leden hebben zich aangemeld: Huidekooper (D66), Schutz (VVD), Zalinyan (GroenLinks-PvdA) en Zwinkels (CDA).",
+  "agendapunten": [
+   {
+    "volgorde": 1,
+    "onderwerp": "Speciaal Regeringsvertegenwoordiger Circulaire Economie (SRCE), dhr. Steven van Eijck",
+    "stukken": [
+     {
+      "kamerstuk": null,
+      "soort": "Overig (openbaar)",
+      "datum": "2026-03-25",
+      "onderwerp": "Werkdossiers speciaal regeringsvertegenwoordiger Circulaire economie",
+      "ondertekenaar": null,
+      "functie": null,
+      "zaak": "2026Z06096",
+      "document": "2026D13838",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z06096&did=2026D13838"
+     }
+    ]
+   },
+   {
+    "volgorde": 2,
+    "onderwerp": "Aanbod Ministerie van Infrastructuur en Waterstaat, namens SRCE, voor technische briefing over Circulaire Economie",
+    "stukken": []
+   }
+  ],
+  "bewindspersonen": [],
+  "ministeries": [],
+  "voorzitter": null,
+  "deelnemers": [
+   {
+    "naam": "D.J. Huidekooper",
+    "fractie": "D66",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "A. Zalinyan",
+    "fractie": "GroenLinks-PvdA",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "J.M. Zwinkels",
+    "fractie": "CDA",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "B.A. Schutz",
+    "fractie": "VVD",
+    "functie": "Tweede Kamerlid"
+   }
+  ],
+  "zaal": "Aletta Jacobszaal",
+  "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2025A08284",
+  "sectoren": [
+   "circulair-vervuiling"
+  ]
+ },
+ {
   "Id": "0cea37f2-77ee-4c1d-9078-70cade1f5d49",
   "Nummer": "2026A00779",
   "Soort": "Technische briefing",
@@ -59637,6 +60955,121 @@
   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A02186",
   "sectoren": [
    "financien"
+  ]
+ },
+ {
+  "Id": "bfe08afd-dde4-469d-96c1-c6b1900b1d5d",
+  "Nummer": "2025A08281",
+  "Soort": "Gesprek",
+  "Onderwerp": "Expertgroep Gezondheid IJmond en Commissie mer over de gezondheidseffecten van de Joint Letter of Intent met Tata Steel",
+  "Datum": "2026-03-19T11:30:00+01:00",
+  "Aanvangstijd": "2026-03-19T11:30:00+01:00",
+  "Eindtijd": "2026-03-19T13:00:00+01:00",
+  "Locatie": null,
+  "Status": "Uitgevoerd",
+  "Voortouwnaam": "vaste commissie voor Infrastructuur en Waterstaat",
+  "Voortouwafkorting": "I&W",
+  "Besloten": false,
+  "Noot": "<br />De volgende leden hebben zich aangemeld: Huidekooper (D66), Zalinyan (GroenLinks-PvdA), Goudzwaard (JA21) en Kostić (Partij voor de Dieren).",
+  "agendapunten": [
+   {
+    "volgorde": 1,
+    "onderwerp": "Joint Letter of Intent Tata Steel",
+    "stukken": [
+     {
+      "kamerstuk": "29826-266",
+      "soort": "Brief regering",
+      "datum": "2025-09-29",
+      "onderwerp": "Joint Letter of Intent Tata Steel",
+      "ondertekenaar": "S.T.M. Hermans",
+      "functie": "minister van Klimaat en Groene Groei",
+      "zaak": "2025Z18109",
+      "document": "2025D42345",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025Z18109&did=2025D42345"
+     }
+    ]
+   },
+   {
+    "volgorde": 2,
+    "onderwerp": "Position paper Commissie m.e.r. t.b.v. gesprek Expertgroep Gezondheid IJmond en Commissie mer over de gezondheidseffecten van de Joint Letter of Intent met Tata Steel d.d. 19 maart 2026",
+    "stukken": [
+     {
+      "kamerstuk": null,
+      "soort": "Position paper",
+      "datum": "2026-03-13",
+      "onderwerp": "Position paper Commissie m.e.r. t.b.v. gesprek Expertgroep Gezondheid IJmond en Commissie mer over de gezondheidseffecten van de Joint Letter of Intent met Tata Steel d.d. 19 maart 2026",
+      "ondertekenaar": null,
+      "functie": null,
+      "zaak": "2026Z05158",
+      "document": "2026D11752",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z05158&did=2026D11752"
+     }
+    ]
+   },
+   {
+    "volgorde": 3,
+    "onderwerp": "Position paper Expertgroep Gezondheid IJmond t.b.v. gesprek Expertgroep Gezondheid IJmond en Commissie mer over de gezondheidseffecten van de Joint Letter of Intent met Tata Steel d.d. 19 maart 2026",
+    "stukken": [
+     {
+      "kamerstuk": null,
+      "soort": "Brief commissie aan bewindspersoon",
+      "datum": "2026-03-26",
+      "onderwerp": "Aan de staatssecretaris van Infrastructuur en Waterstaat - Verzoek om reactie op position papers Commissie m.e.r. en Expertgroep Gezondheid IJmond m.b.t. Joint Letter of Intent met Tata Steel",
+      "ondertekenaar": "M. Schukkink",
+      "functie": "griffier",
+      "zaak": "2026Z04965",
+      "document": "2026D13988",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z04965&did=2026D13988"
+     }
+    ]
+   }
+  ],
+  "bewindspersonen": [],
+  "ministeries": [
+   "Klimaat en Groene Groei"
+  ],
+  "voorzitter": null,
+  "deelnemers": [
+   {
+    "naam": "A.S. van Oosterhout",
+    "fractie": "GroenLinks-PvdA",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "F.C.O. Klos",
+    "fractie": "D66",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "B.T. Bikkers",
+    "fractie": "VVD",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "A. Zalinyan",
+    "fractie": "GroenLinks-PvdA",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "J.M. Zwinkels",
+    "fractie": "CDA",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "D.J. van den Berg",
+    "fractie": "JA21",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "C. Teunissen",
+    "fractie": "PvdD",
+    "functie": "Tweede Kamerlid"
+   }
+  ],
+  "zaal": "Troelstrazaal",
+  "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2025A08281",
+  "sectoren": [
+   "circulair-vervuiling"
   ]
  },
  {
@@ -60795,6 +62228,71 @@
   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2025A05309",
   "sectoren": [
    "natuur-stikstof-landbouw"
+  ]
+ },
+ {
+  "Id": "a1a784d8-491d-4bc5-9078-8e42021dd38d",
+  "Nummer": "2026A00630",
+  "Soort": "Gesprek",
+  "Onderwerp": "Kennismakingsgesprek Commissie Mijnbouwschade",
+  "Datum": "2026-03-12T11:30:00+01:00",
+  "Aanvangstijd": "2026-03-12T11:30:00+01:00",
+  "Eindtijd": "2026-03-12T12:30:00+01:00",
+  "Locatie": null,
+  "Status": "Uitgevoerd",
+  "Voortouwnaam": "vaste commissie voor Klimaat en Groene Groei",
+  "Voortouwafkorting": "K&GG",
+  "Besloten": false,
+  "Noot": null,
+  "agendapunten": [
+   {
+    "volgorde": 1,
+    "onderwerp": "Verzoek Commissie Mijnbouwschade om kennismakingsgesprek",
+    "stukken": []
+   },
+   {
+    "volgorde": 2,
+    "onderwerp": "Het gesprek wordt gevoerd met:",
+    "stukken": []
+   }
+  ],
+  "bewindspersonen": [],
+  "ministeries": [],
+  "voorzitter": {
+   "naam": "S.C. Kröger",
+   "fractie": "GroenLinks-PvdA"
+  },
+  "deelnemers": [
+   {
+    "naam": "H. Vermeer",
+    "fractie": "BBB",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "A.S. Müller",
+    "fractie": "VVD",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "A.S. van Oosterhout",
+    "fractie": "GroenLinks-PvdA",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "D.J. van den Berg",
+    "fractie": "JA21",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "U.I. Köse",
+    "fractie": "D66",
+    "functie": "Tweede Kamerlid"
+   }
+  ],
+  "zaal": "Suze Groenewegzaal",
+  "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A00630",
+  "sectoren": [
+   "klimaat-energie"
   ]
  },
  {
@@ -63094,6 +64592,83 @@
   ]
  },
  {
+  "Id": "acdcf1ce-180c-4374-a3da-7cd6209ac889",
+  "Nummer": "2026A00015",
+  "Soort": "Gesprek",
+  "Onderwerp": "Eurocommissaris Hoekstra",
+  "Datum": "2026-03-05T12:45:00+01:00",
+  "Aanvangstijd": "2026-03-05T12:45:00+01:00",
+  "Eindtijd": "2026-03-05T14:00:00+01:00",
+  "Locatie": null,
+  "Status": "Uitgevoerd",
+  "Voortouwnaam": "vaste commissie voor Europese Zaken",
+  "Voortouwafkorting": "EU",
+  "Besloten": false,
+  "Noot": null,
+  "agendapunten": [
+   {
+    "volgorde": 1,
+    "onderwerp": "Gesprek met Eurocommissaris Wopke Hoekstra over het werkprogramma van de Europese Commissie 2026 en zijn eigen portefeuille",
+    "stukken": []
+   }
+  ],
+  "bewindspersonen": [],
+  "ministeries": [],
+  "voorzitter": null,
+  "deelnemers": [
+   {
+    "naam": "T.M.T. van der Lee",
+    "fractie": "GroenLinks-PvdA",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "F.C.O. Klos",
+    "fractie": "D66",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "B. Becker",
+    "fractie": "VVD",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "A.S. van Oosterhout",
+    "fractie": "GroenLinks-PvdA",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "T.S.M. Stöteler",
+    "fractie": "PVV",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "H.G. Jumelet",
+    "fractie": "CDA",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "M.P. Hoogeveen",
+    "fractie": "JA21",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "H. Vermeer",
+    "fractie": "BBB",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "J.A. Struijs",
+    "fractie": "50PLUS",
+    "functie": "Tweede Kamerlid"
+   }
+  ],
+  "zaal": "Groen van Prinstererzaal",
+  "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A00015",
+  "sectoren": [
+   "europa"
+  ]
+ },
+ {
   "Id": "97fd94f1-5e22-44ef-8ee7-48e7363db4bc",
   "Nummer": "2026A00226",
   "Soort": "Rondetafelgesprek",
@@ -63487,6 +65062,43 @@
   ],
   "zaal": "Thorbeckezaal",
   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A00328",
+  "sectoren": [
+   "klimaat-energie"
+  ]
+ },
+ {
+  "Id": "980c783c-f948-48c3-97d8-be39a1a109af",
+  "Nummer": "2026A00804",
+  "Soort": "Gesprek",
+  "Onderwerp": "Kennismakingsgesprek Rathenau Instituut (GEANNULEERD wegens onvoldoende aanmeldingen)",
+  "Datum": "2026-03-04T11:30:00+01:00",
+  "Aanvangstijd": "2026-03-04T11:30:00+01:00",
+  "Eindtijd": "2026-03-04T12:30:00+01:00",
+  "Locatie": null,
+  "Status": "Geannuleerd",
+  "Voortouwnaam": "vaste commissie voor Klimaat en Groene Groei",
+  "Voortouwafkorting": "K&GG",
+  "Besloten": false,
+  "Noot": null,
+  "agendapunten": [
+   {
+    "volgorde": 1,
+    "onderwerp": "Aanbod Rathenau Instituut voor werkbezoek/kennismaking met nieuwe commissie K&GG",
+    "stukken": []
+   }
+  ],
+  "bewindspersonen": [],
+  "ministeries": [],
+  "voorzitter": null,
+  "deelnemers": [
+   {
+    "naam": "F.C.O. Klos",
+    "fractie": "D66",
+    "functie": "Tweede Kamerlid"
+   }
+  ],
+  "zaal": null,
+  "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A00804",
   "sectoren": [
    "klimaat-energie"
   ]
@@ -66527,6 +68139,68 @@
   }
  },
  {
+  "Id": "6198f969-58e3-422e-9d14-21ddc52db968",
+  "Nummer": "2026A00877",
+  "Soort": "Gesprek",
+  "Onderwerp": "Gesprek met VNG en Unie van Waterschappen over de ontwerp-Nota Ruimte",
+  "Datum": "2026-02-04T10:30:00+01:00",
+  "Aanvangstijd": "2026-02-04T10:30:00+01:00",
+  "Eindtijd": "2026-02-04T11:30:00+01:00",
+  "Locatie": null,
+  "Status": "Uitgevoerd",
+  "Voortouwnaam": "vaste commissie voor Volkshuisvesting en Ruimtelijke Ordening",
+  "Voortouwafkorting": "VRO",
+  "Besloten": false,
+  "Noot": "<strong>HERZIENE CONVOCATIE</strong><br />Toevoeging agendapunten*)",
+  "agendapunten": [
+   {
+    "volgorde": 1,
+    "onderwerp": "Commentaar VNG t.b.v. gesprek met VNG en Unie van Waterschappen over de ontwerp-Nota Ruimte d.d. 4 februari 2026",
+    "stukken": []
+   },
+   {
+    "volgorde": 2,
+    "onderwerp": "Commentaar UvW t.b.v. gesprek met VNG en Unie van Waterschappen over de ontwerp-Nota Ruimte d.d. 4 februari 2026",
+    "stukken": []
+   }
+  ],
+  "bewindspersonen": [],
+  "ministeries": [],
+  "voorzitter": null,
+  "deelnemers": [
+   {
+    "naam": "R.J. van Asten",
+    "fractie": "D66",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "R. den Hollander",
+    "fractie": "VVD",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "H.S. Steen",
+    "fractie": "CDA",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "J. Mooiman",
+    "fractie": "PVV",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "A. Zalinyan",
+    "fractie": "GroenLinks-PvdA",
+    "functie": "Tweede Kamerlid"
+   }
+  ],
+  "zaal": "Groen van Prinstererzaal",
+  "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A00877",
+  "sectoren": [
+   "ruimte-mobiliteit"
+  ]
+ },
+ {
   "Id": "5576cfe4-22ce-4560-95e9-e12cc06c5b6a",
   "Nummer": "2025A05530",
   "Soort": "Procedurevergadering",
@@ -69197,6 +70871,327 @@
   ]
  },
  {
+  "Id": "50663637-11b2-478e-a5a8-71474f97e540",
+  "Nummer": "2025A07824",
+  "Soort": "Gesprek",
+  "Onderwerp": "Eurocommissaris Hoekstra (wordt verplaatst naar nieuwe datum)",
+  "Datum": "2026-01-29T11:15:00+01:00",
+  "Aanvangstijd": "2026-01-29T11:15:00+01:00",
+  "Eindtijd": "2026-01-29T12:15:00+01:00",
+  "Locatie": null,
+  "Status": "Verplaatst",
+  "Voortouwnaam": "vaste commissie voor Europese Zaken",
+  "Voortouwafkorting": "EU",
+  "Besloten": false,
+  "Noot": null,
+  "agendapunten": [],
+  "bewindspersonen": [],
+  "ministeries": [],
+  "voorzitter": null,
+  "deelnemers": [],
+  "zaal": null,
+  "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2025A07824",
+  "sectoren": [
+   "europa"
+  ]
+ },
+ {
+  "Id": "b12e89bf-4a36-4836-8882-90fcd284de7e",
+  "Nummer": "2025A05694",
+  "Soort": "Commissiedebat",
+  "Onderwerp": "Maritiem",
+  "Datum": "2026-01-29T10:00:00+01:00",
+  "Aanvangstijd": "2026-01-29T10:00:00+01:00",
+  "Eindtijd": "2026-01-29T13:00:00+01:00",
+  "Locatie": null,
+  "Status": "Uitgevoerd",
+  "Voortouwnaam": "vaste commissie voor Infrastructuur en Waterstaat",
+  "Voortouwafkorting": "I&W",
+  "Besloten": false,
+  "Noot": "HERZIENE CONVOCATIE<br /><strong>Agendapunten toegevoegd</strong><br /><br />In de eerste termijn geldt een indicatieve spreektijd van maximaal 4 minuten per fractie.",
+  "agendapunten": [
+   {
+    "volgorde": 1,
+    "onderwerp": "Uitkomst IMO Klimaatonderhandelingen Internationale Zeevaart",
+    "stukken": [
+     {
+      "kamerstuk": "32813-1517",
+      "soort": "Brief regering",
+      "datum": "2025-06-16",
+      "onderwerp": "Uitkomst IMO Klimaatonderhandelingen Internationale Zeevaart",
+      "ondertekenaar": "S.T.M. Hermans",
+      "functie": "minister van Infrastructuur en Waterstaat",
+      "zaak": "2025Z12286",
+      "document": "2025D28066",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025Z12286&did=2025D28066"
+     }
+    ]
+   },
+   {
+    "volgorde": 2,
+    "onderwerp": "Ongevalscijfers scheepvaart 2024",
+    "stukken": [
+     {
+      "kamerstuk": "31409-485",
+      "soort": "Brief regering",
+      "datum": "2025-08-18",
+      "onderwerp": "Ongevalscijfers scheepvaart 2024",
+      "ondertekenaar": "R. Tieman",
+      "functie": "minister van Infrastructuur en Waterstaat",
+      "zaak": "2025Z15195",
+      "document": "2025D35096",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025Z15195&did=2025D35096"
+     }
+    ]
+   },
+   {
+    "volgorde": 3,
+    "onderwerp": "Evaluatie Nederlandse Maritieme Autoriteit",
+    "stukken": [
+     {
+      "kamerstuk": "31409-486",
+      "soort": "Brief regering",
+      "datum": "2025-08-26",
+      "onderwerp": "Evaluatie Nederlandse Maritieme Autoriteit",
+      "ondertekenaar": "R. Tieman",
+      "functie": "minister van Infrastructuur en Waterstaat",
+      "zaak": "2025Z15431",
+      "document": "2025D35693",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025Z15431&did=2025D35693"
+     }
+    ]
+   },
+   {
+    "volgorde": 4,
+    "onderwerp": "Non-paper Europese havenstrategie",
+    "stukken": [
+     {
+      "kamerstuk": "22112-4100",
+      "soort": "Brief regering",
+      "datum": "2025-07-10",
+      "onderwerp": "Non-paper Europese havenstrategie",
+      "ondertekenaar": "R. Tieman",
+      "functie": "minister van Infrastructuur en Waterstaat",
+      "zaak": "2025Z14532",
+      "document": "2025D33267",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025Z14532&did=2025D33267"
+     }
+    ]
+   },
+   {
+    "volgorde": 5,
+    "onderwerp": "Onderzoeksraad voor Veiligheid (OvV) rapport n.a.v. ongeval Nieuw Amsterdam",
+    "stukken": [
+     {
+      "kamerstuk": "31409-488",
+      "soort": "Brief regering",
+      "datum": "2025-10-21",
+      "onderwerp": "Onderzoeksraad voor Veiligheid (OvV) rapport n.a.v. ongeval Nieuw Amsterdam",
+      "ondertekenaar": "R. Tieman",
+      "functie": "minister van Infrastructuur en Waterstaat",
+      "zaak": "2025Z19143",
+      "document": "2025D44629",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025Z19143&did=2025D44629"
+     }
+    ]
+   },
+   {
+    "volgorde": 6,
+    "onderwerp": "Fiche: Investeringsplan duurzaam Vervoer",
+    "stukken": [
+     {
+      "kamerstuk": "22112-4222",
+      "soort": "Brief regering",
+      "datum": "2025-12-12",
+      "onderwerp": "Fiche: Investeringsplan duurzaam Vervoer",
+      "ondertekenaar": "D.M. van Weel",
+      "functie": "minister van Buitenlandse Zaken",
+      "zaak": "2025Z21962",
+      "document": "2025D51939",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025Z21962&did=2025D51939"
+     }
+    ]
+   },
+   {
+    "volgorde": 7,
+    "onderwerp": "Landelijke Monitor Nautische Veiligheid Binnenwateren 2014-2023",
+    "stukken": [
+     {
+      "kamerstuk": "31409-493",
+      "soort": "Brief regering",
+      "datum": "2025-12-10",
+      "onderwerp": "Landelijke Monitor Nautische Veiligheid Binnenwateren 2014-2023",
+      "ondertekenaar": "R. Tieman",
+      "functie": "minister van Infrastructuur en Waterstaat",
+      "zaak": "2025Z21700",
+      "document": "2025D51330",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025Z21700&did=2025D51330"
+     }
+    ]
+   },
+   {
+    "volgorde": 8,
+    "onderwerp": "Voortgang Strategie ter bescherming Noordzee Infrastructuur",
+    "stukken": [
+     {
+      "kamerstuk": "33450-136",
+      "soort": "Brief regering",
+      "datum": "2025-12-02",
+      "onderwerp": "Voortgang Strategie ter bescherming Noordzee Infrastructuur",
+      "ondertekenaar": "R. Tieman",
+      "functie": "minister van Infrastructuur en Waterstaat",
+      "zaak": "2025Z20985",
+      "document": "2025D49562",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025Z20985&did=2025D49562"
+     }
+    ]
+   },
+   {
+    "volgorde": 9,
+    "onderwerp": "Jaarlijkse voortgangsrapportage MSC Zoe 2025",
+    "stukken": [
+     {
+      "kamerstuk": "31409-489",
+      "soort": "Brief regering",
+      "datum": "2025-12-01",
+      "onderwerp": "Jaarlijkse voortgangsrapportage MSC Zoe 2025",
+      "ondertekenaar": "R. Tieman",
+      "functie": "minister van Infrastructuur en Waterstaat",
+      "zaak": "2025Z20925",
+      "document": "2025D49402",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025Z20925&did=2025D49402"
+     }
+    ]
+   },
+   {
+    "volgorde": 10,
+    "onderwerp": "Rapport verkenning veiligheidsaspecten op afstand bestuurd varen",
+    "stukken": [
+     {
+      "kamerstuk": "31409-494",
+      "soort": "Brief regering",
+      "datum": "2025-12-16",
+      "onderwerp": "Rapport verkenning veiligheidsaspecten op afstand bestuurd varen",
+      "ondertekenaar": "R. Tieman",
+      "functie": "minister van Infrastructuur en Waterstaat",
+      "zaak": "2025Z22156",
+      "document": "2025D52438",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025Z22156&did=2025D52438"
+     }
+    ]
+   },
+   {
+    "volgorde": 11,
+    "onderwerp": "Stand van zaken aanpak schaduwvloot",
+    "stukken": [
+     {
+      "kamerstuk": "36124-57",
+      "soort": "Brief regering",
+      "datum": "2026-01-28",
+      "onderwerp": "Stand van zaken aanpak schaduwvloot",
+      "ondertekenaar": "R. Tieman",
+      "functie": "minister van Infrastructuur en Waterstaat",
+      "zaak": "2026Z01690",
+      "document": "2026D04042",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z01690&did=2026D04042"
+     }
+    ]
+   },
+   {
+    "volgorde": 12,
+    "onderwerp": "MARIN onderzoek naar een veilige vaarsnelheid op de Waddenzee in het donker",
+    "stukken": [
+     {
+      "kamerstuk": "29684-297",
+      "soort": "Brief regering",
+      "datum": "2026-01-27",
+      "onderwerp": "MARIN onderzoek naar een veilige vaarsnelheid op de Waddenzee in het donker",
+      "ondertekenaar": "R. Tieman",
+      "functie": "minister van Infrastructuur en Waterstaat",
+      "zaak": "2026Z01480",
+      "document": "2026D03568",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z01480&did=2026D03568"
+     }
+    ]
+   },
+   {
+    "volgorde": 13,
+    "onderwerp": "Verzamelbrief Maritieme Zaken",
+    "stukken": [
+     {
+      "kamerstuk": "31409-495",
+      "soort": "Brief regering",
+      "datum": "2026-01-26",
+      "onderwerp": "Verzamelbrief Maritieme Zaken",
+      "ondertekenaar": "R. Tieman",
+      "functie": "minister van Infrastructuur en Waterstaat",
+      "zaak": "2026Z01335",
+      "document": "2026D03193",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z01335&did=2026D03193"
+     }
+    ]
+   }
+  ],
+  "bewindspersonen": [
+   {
+    "naam": "R. Tieman",
+    "functie": "minister van Infrastructuur en Waterstaat"
+   }
+  ],
+  "ministeries": [
+   "Buitenlandse Zaken",
+   "Infrastructuur en Waterstaat"
+  ],
+  "voorzitter": null,
+  "deelnemers": [
+   {
+    "naam": "S.C. Kröger",
+    "fractie": "GroenLinks-PvdA",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "M.C.A. Vellinga-Beemsterboer",
+    "fractie": "D66",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "B.A. Schutz",
+    "fractie": "VVD",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "L. Boelsma-Hoekstra",
+    "fractie": "CDA",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "M. Goudzwaard",
+    "fractie": "JA21",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "P. van Duijvenvoorde",
+    "fractie": "FVD",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "H.D. Heutink",
+    "fractie": "Groep Markuszower",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "C. Stoffer",
+    "fractie": "SGP",
+    "functie": "Tweede Kamerlid"
+   }
+  ],
+  "zaal": "Troelstrazaal",
+  "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2025A05694",
+  "sectoren": [
+   "ruimte-mobiliteit"
+  ]
+ },
+ {
   "Id": "35c15c74-a7b2-4d5d-9015-daaceb99b491",
   "Nummer": "2025A06764",
   "Soort": "Procedurevergadering",
@@ -71149,6 +73144,90 @@
   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A00065",
   "sectoren": [
    "natuur-stikstof-landbouw"
+  ]
+ },
+ {
+  "Id": "116cd1b9-6953-41f5-adaa-d751e0ab65be",
+  "Nummer": "2025A06412",
+  "Soort": "Gesprek",
+  "Onderwerp": "Deltacommissaris ",
+  "Datum": "2026-01-21T13:00:00+01:00",
+  "Aanvangstijd": "2026-01-21T13:00:00+01:00",
+  "Eindtijd": "2026-01-21T14:00:00+01:00",
+  "Locatie": null,
+  "Status": "Uitgevoerd",
+  "Voortouwnaam": "vaste commissie voor Infrastructuur en Waterstaat",
+  "Voortouwafkorting": "I&W",
+  "Besloten": false,
+  "Noot": "<br />De volgende leden hebben zich aangemeld: Van Asten (D66), Vellinga-Beemsterboer (D66), Heutink (PVV), Schutz (VVD), Bromet (GL-PvdA), Zalinyan (GL-PvdA), Boelsma-Hoekstra (CDA) en Steen (CDA).",
+  "agendapunten": [
+   {
+    "volgorde": 1,
+    "onderwerp": "Kabinetsreactie op Deltaprogramma 2026",
+    "stukken": [
+     {
+      "kamerstuk": "36800-J-3",
+      "soort": "Brief regering",
+      "datum": "2025-09-16",
+      "onderwerp": "Kabinetsreactie op Deltaprogramma 2026",
+      "ondertekenaar": "R. Tieman",
+      "functie": "minister van Infrastructuur en Waterstaat",
+      "zaak": "2025Z16950",
+      "document": "2025D39414",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025Z16950&did=2025D39414"
+     }
+    ]
+   }
+  ],
+  "bewindspersonen": [],
+  "ministeries": [
+   "Infrastructuur en Waterstaat"
+  ],
+  "voorzitter": {
+   "naam": "P.C. (Peter) de Groot",
+   "fractie": "VVD"
+  },
+  "deelnemers": [
+   {
+    "naam": "M.C.A. Vellinga-Beemsterboer",
+    "fractie": "D66",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "R.J. van Asten",
+    "fractie": "D66",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "B.A. Schutz",
+    "fractie": "VVD",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "A. Zalinyan",
+    "fractie": "GroenLinks-PvdA",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "L. Boelsma-Hoekstra",
+    "fractie": "CDA",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "H.S. Steen",
+    "fractie": "CDA",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "P. van Duijvenvoorde",
+    "fractie": "FVD",
+    "functie": "Tweede Kamerlid"
+   }
+  ],
+  "zaal": "Klompézaal",
+  "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2025A06412",
+  "sectoren": [
+   "water-adaptatie"
   ]
  },
  {
@@ -73832,6 +75911,313 @@
   ]
  },
  {
+  "Id": "4fef8896-493f-4cdb-9ae2-506f3e61f401",
+  "Nummer": "2025A05693",
+  "Soort": "Commissiedebat",
+  "Onderwerp": "Duurzaam vervoer",
+  "Datum": "2026-01-14T10:00:00+01:00",
+  "Aanvangstijd": "2026-01-14T10:00:00+01:00",
+  "Eindtijd": "2026-01-14T13:00:00+01:00",
+  "Locatie": null,
+  "Status": "Uitgevoerd",
+  "Voortouwnaam": "vaste commissie voor Infrastructuur en Waterstaat",
+  "Voortouwafkorting": "I&W",
+  "Besloten": false,
+  "Noot": "HERZIENE CONVOCATIE<br /><strong>Agendapunt toegevoegd</strong><br /><br />In de eerste termijn geldt een indicatieve spreektijd van maximaal 4 minuten per fractie.",
+  "agendapunten": [
+   {
+    "volgorde": 1,
+    "onderwerp": "Tweemaandelijkse rapportage zero-emissiezones en de gevolgen voor ondernemers",
+    "stukken": [
+     {
+      "kamerstuk": "30175-475",
+      "soort": "Brief regering",
+      "datum": "2025-04-29",
+      "onderwerp": "Tweemaandelijkse rapportage zero-emissiezones en de gevolgen voor ondernemers",
+      "ondertekenaar": "C.A. Jansen",
+      "functie": "staatssecretaris van Infrastructuur en Waterstaat",
+      "zaak": "2025Z08566",
+      "document": "2025D19626",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025Z08566&did=2025D19626"
+     }
+    ]
+   },
+   {
+    "volgorde": 2,
+    "onderwerp": "Vierde voortgangsbrief implementatie RED-III vervoer",
+    "stukken": [
+     {
+      "kamerstuk": "32813-1511",
+      "soort": "Brief regering",
+      "datum": "2025-04-25",
+      "onderwerp": "Vierde voortgangsbrief implementatie RED-III vervoer",
+      "ondertekenaar": "C.A. Jansen",
+      "functie": "staatssecretaris van Infrastructuur en Waterstaat",
+      "zaak": "2025Z08464",
+      "document": "2025D19283",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025Z08464&did=2025D19283"
+     }
+    ]
+   },
+   {
+    "volgorde": 3,
+    "onderwerp": "Rapportage hernieuwbare energie voor vervoer 2024",
+    "stukken": [
+     {
+      "kamerstuk": "32813-1527",
+      "soort": "Brief regering",
+      "datum": "2025-07-11",
+      "onderwerp": "Rapportage hernieuwbare energie voor vervoer 2024",
+      "ondertekenaar": "A.A. Aartsen",
+      "functie": "staatssecretaris van Infrastructuur en Waterstaat",
+      "zaak": "2025Z14595",
+      "document": "2025D33439",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025Z14595&did=2025D33439"
+     }
+    ]
+   },
+   {
+    "volgorde": 4,
+    "onderwerp": "Regionale Uitrol Laadinfrastructuur",
+    "stukken": [
+     {
+      "kamerstuk": "31305-523",
+      "soort": "Brief regering",
+      "datum": "2025-08-26",
+      "onderwerp": "Regionale Uitrol Laadinfrastructuur",
+      "ondertekenaar": "A.A. Aartsen",
+      "functie": "staatssecretaris van Infrastructuur en Waterstaat",
+      "zaak": "2025Z15432",
+      "document": "2025D35695",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025Z15432&did=2025D35695"
+     }
+    ]
+   },
+   {
+    "volgorde": 5,
+    "onderwerp": "Voortgang deelmobiliteit juni 2025",
+    "stukken": [
+     {
+      "kamerstuk": "31305-522",
+      "soort": "Brief regering",
+      "datum": "2025-07-09",
+      "onderwerp": "Voortgang deelmobiliteit juni 2025",
+      "ondertekenaar": "R. Tieman",
+      "functie": "minister van Infrastructuur en Waterstaat",
+      "zaak": "2025Z14461",
+      "document": "2025D33058",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025Z14461&did=2025D33058"
+     }
+    ]
+   },
+   {
+    "volgorde": 6,
+    "onderwerp": "Tweemaandelijkse rapportage zero-emissiezones en de gevolgen voor ondernemers",
+    "stukken": [
+     {
+      "kamerstuk": "30175-476",
+      "soort": "Brief regering",
+      "datum": "2025-06-30",
+      "onderwerp": "Tweemaandelijkse rapportage zero-emissiezones en de gevolgen voor ondernemers",
+      "ondertekenaar": "A.A. Aartsen",
+      "functie": "staatssecretaris van Infrastructuur en Waterstaat",
+      "zaak": "2025Z13662",
+      "document": "2025D30973",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025Z13662&did=2025D30973"
+     }
+    ]
+   },
+   {
+    "volgorde": 7,
+    "onderwerp": "Voortgang duurzaam vervoer",
+    "stukken": [
+     {
+      "kamerstuk": "31305-524",
+      "soort": "Brief regering",
+      "datum": "2025-09-08",
+      "onderwerp": "Voortgang duurzaam vervoer",
+      "ondertekenaar": "A.A. Aartsen",
+      "functie": "staatssecretaris van Infrastructuur en Waterstaat",
+      "zaak": "2025Z16336",
+      "document": "2025D37749",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025Z16336&did=2025D37749"
+     }
+    ]
+   },
+   {
+    "volgorde": 8,
+    "onderwerp": "Rapportage zakelijk en woon-werkverkeer",
+    "stukken": [
+     {
+      "kamerstuk": "32637-718",
+      "soort": "Brief regering",
+      "datum": "2025-11-20",
+      "onderwerp": "Rapportage zakelijk en woon-werkverkeer",
+      "ondertekenaar": "A.A. Aartsen",
+      "functie": "staatssecretaris van Infrastructuur en Waterstaat",
+      "zaak": "2025Z20231",
+      "document": "2025D47572",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025Z20231&did=2025D47572"
+     }
+    ]
+   },
+   {
+    "volgorde": 9,
+    "onderwerp": "Voortgang deelmobiliteit oktober 2025",
+    "stukken": [
+     {
+      "kamerstuk": "31305-525",
+      "soort": "Brief regering",
+      "datum": "2025-11-20",
+      "onderwerp": "Voortgang deelmobiliteit oktober 2025",
+      "ondertekenaar": "R. Tieman",
+      "functie": "minister van Infrastructuur en Waterstaat",
+      "zaak": "2025Z20232",
+      "document": "2025D47576",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025Z20232&did=2025D47576"
+     }
+    ]
+   },
+   {
+    "volgorde": 10,
+    "onderwerp": "Tweemaandelijkse rapportage zero-emissiezones en de gevolgen voor ondernemers",
+    "stukken": [
+     {
+      "kamerstuk": "30175-478",
+      "soort": "Brief regering",
+      "datum": "2025-09-29",
+      "onderwerp": "Tweemaandelijkse rapportage zero-emissiezones en de gevolgen voor ondernemers",
+      "ondertekenaar": "A.A. Aartsen",
+      "functie": "staatssecretaris van Infrastructuur en Waterstaat",
+      "zaak": "2025Z18104",
+      "document": "2025D42331",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025Z18104&did=2025D42331"
+     }
+    ]
+   },
+   {
+    "volgorde": 11,
+    "onderwerp": "Vijfde voortgangsbrief implementatie RED-III vervoer",
+    "stukken": [
+     {
+      "kamerstuk": "32813-1546",
+      "soort": "Brief regering",
+      "datum": "2025-12-10",
+      "onderwerp": "Vijfde voortgangsbrief implementatie RED-III vervoer",
+      "ondertekenaar": "A.A. Aartsen",
+      "functie": "staatssecretaris van Infrastructuur en Waterstaat",
+      "zaak": "2025Z21660",
+      "document": "2025D51229",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025Z21660&did=2025D51229"
+     }
+    ]
+   },
+   {
+    "volgorde": 12,
+    "onderwerp": "Evaluatie SEBA en Convenant en Routekaart SEB",
+    "stukken": [
+     {
+      "kamerstuk": "31305-527",
+      "soort": "Brief regering",
+      "datum": "2025-12-08",
+      "onderwerp": "Evaluatie SEBA en Convenant en Routekaart SEB",
+      "ondertekenaar": "A.A. Aartsen",
+      "functie": "staatssecretaris van Infrastructuur en Waterstaat",
+      "zaak": "2025Z21435",
+      "document": "2025D50717",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025Z21435&did=2025D50717"
+     }
+    ]
+   },
+   {
+    "volgorde": 13,
+    "onderwerp": "Vijfde tweemaandelijkse monitoringsbrief zero-emissiezones",
+    "stukken": [
+     {
+      "kamerstuk": "30175-480",
+      "soort": "Brief regering",
+      "datum": "2025-12-08",
+      "onderwerp": "Vijfde tweemaandelijkse monitoringsbrief zero-emissiezones",
+      "ondertekenaar": "A.A. Aartsen",
+      "functie": "staatssecretaris van Infrastructuur en Waterstaat",
+      "zaak": "2025Z21396",
+      "document": "2025D50566",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025Z21396&did=2025D50566"
+     }
+    ]
+   },
+   {
+    "volgorde": 14,
+    "onderwerp": "Zesde voortgangsbrief implementatie RED-III vervoer",
+    "stukken": [
+     {
+      "kamerstuk": "32813-1549",
+      "soort": "Brief regering",
+      "datum": "2025-12-19",
+      "onderwerp": "Zesde voortgangsbrief implementatie RED-III vervoer",
+      "ondertekenaar": "A.A. Aartsen",
+      "functie": "staatssecretaris van Infrastructuur en Waterstaat",
+      "zaak": "2025Z22593",
+      "document": "2025D53661",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025Z22593&did=2025D53661"
+     }
+    ]
+   }
+  ],
+  "bewindspersonen": [
+   {
+    "naam": "A.A. Aartsen",
+    "functie": "staatssecretaris van Infrastructuur en Waterstaat"
+   }
+  ],
+  "ministeries": [
+   "Infrastructuur en Waterstaat"
+  ],
+  "voorzitter": null,
+  "deelnemers": [
+   {
+    "naam": "H.E. de Hoop",
+    "fractie": "GroenLinks-PvdA",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "R.J. van Asten",
+    "fractie": "D66",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "H.D. Heutink",
+    "fractie": "PVV",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "B.A. Schutz",
+    "fractie": "VVD",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "J.M. Zwinkels",
+    "fractie": "CDA",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "M. Goudzwaard",
+    "fractie": "JA21",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "C.A.M. van der Plas",
+    "fractie": "BBB",
+    "functie": "Tweede Kamerlid"
+   }
+  ],
+  "zaal": "Groen van Prinstererzaal",
+  "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2025A05693",
+  "sectoren": [
+   "ruimte-mobiliteit"
+  ]
+ },
+ {
   "Id": "3a58ceb0-5bb5-4a11-b809-ae0107253033",
   "Nummer": "2025A06454",
   "Soort": "Plenair debat (wetgeving)",
@@ -75162,6 +77548,90 @@
   ]
  },
  {
+  "Id": "ac2ed7f2-eabe-464a-af32-8a80cc358dd0",
+  "Nummer": "2025A07447",
+  "Soort": "Gesprek",
+  "Onderwerp": "Omwonendenorganisaties Tata Steel: Frisse Wind.nu, Dorpsraad Wijk aan Zee en Gezondheid op 1 ",
+  "Datum": "2025-12-17T12:30:00+01:00",
+  "Aanvangstijd": "2025-12-17T12:30:00+01:00",
+  "Eindtijd": "2025-12-17T13:30:00+01:00",
+  "Locatie": null,
+  "Status": "Uitgevoerd",
+  "Voortouwnaam": "vaste commissie voor Klimaat en Groene Groei",
+  "Voortouwafkorting": "K&GG",
+  "Besloten": false,
+  "Noot": null,
+  "agendapunten": [
+   {
+    "volgorde": 1,
+    "onderwerp": "Joint Letter of Intent Tata Steel",
+    "stukken": [
+     {
+      "kamerstuk": "29826-266",
+      "soort": "Brief regering",
+      "datum": "2025-09-29",
+      "onderwerp": "Joint Letter of Intent Tata Steel",
+      "ondertekenaar": "S.T.M. Hermans",
+      "functie": "minister van Klimaat en Groene Groei",
+      "zaak": "2025Z18109",
+      "document": "2025D42345",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025Z18109&did=2025D42345"
+     }
+    ]
+   }
+  ],
+  "bewindspersonen": [],
+  "ministeries": [
+   "Klimaat en Groene Groei"
+  ],
+  "voorzitter": {
+   "naam": "S.C. Kröger",
+   "fractie": "GroenLinks-PvdA"
+  },
+  "deelnemers": [
+   {
+    "naam": "F.C.O. Klos",
+    "fractie": "D66",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "L.A.J.M. Dassen",
+    "fractie": "Volt",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "A.S. van Oosterhout",
+    "fractie": "GroenLinks-PvdA",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "H.G. Jumelet",
+    "fractie": "CDA",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "B.A. Schutz",
+    "fractie": "VVD",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "D.J. Huidekooper",
+    "fractie": "D66",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "I. Kostić",
+    "fractie": "PvdD",
+    "functie": "Tweede Kamerlid"
+   }
+  ],
+  "zaal": "Suze Groenewegzaal",
+  "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2025A07447",
+  "sectoren": [
+   "klimaat-energie"
+  ]
+ },
+ {
   "Id": "84a5f58d-976b-4d23-a2b7-218444e1c66a",
   "Nummer": "2025A03115",
   "Soort": "Procedurevergadering",
@@ -75584,6 +78054,58 @@
   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2024A08921",
   "sectoren": [
    "natuur-stikstof-landbouw"
+  ]
+ },
+ {
+  "Id": "27338a9b-98b4-41d4-acc9-b20a807df9d5",
+  "Nummer": "2025A07218",
+  "Soort": "Gesprek",
+  "Onderwerp": "Eilandsraad van Sint Eustatius over wetsvoorstel tot wijziging van de Luchtvaartwet BES en openbare dienstverplichting",
+  "Datum": "2025-12-10T12:30:00+01:00",
+  "Aanvangstijd": "2025-12-10T12:30:00+01:00",
+  "Eindtijd": "2025-12-10T13:30:00+01:00",
+  "Locatie": null,
+  "Status": "Uitgevoerd",
+  "Voortouwnaam": "vaste commissie voor Infrastructuur en Waterstaat",
+  "Voortouwafkorting": "I&W",
+  "Besloten": true,
+  "Noot": "<br />De volgende leden hebben zich aangemeld: Van Asten (D66), Moinat (PVV), Kröger (GL-PvdA) en Van Duijvenvoorde (FVD).",
+  "agendapunten": [
+   {
+    "volgorde": 1,
+    "onderwerp": "Besloten gesprek met de Eilandsraad van Sint Eustatius over het wetsvoorstel tot wijziging van de Luchtvaartwet BES inzake de invoering van een grondslag voor een openbare dienstverplichting",
+    "stukken": []
+   }
+  ],
+  "bewindspersonen": [],
+  "ministeries": [],
+  "voorzitter": null,
+  "deelnemers": [
+   {
+    "naam": "N. Moinat",
+    "fractie": "PVV",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "R.J. van Asten",
+    "fractie": "D66",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "S.C. Kröger",
+    "fractie": "GroenLinks-PvdA",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "P. van Duijvenvoorde",
+    "fractie": "FVD",
+    "functie": "Tweede Kamerlid"
+   }
+  ],
+  "zaal": "Suze Groenewegzaal",
+  "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2025A07218",
+  "sectoren": [
+   "ruimte-mobiliteit"
   ]
  },
  {
@@ -80665,6 +83187,31 @@
   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2024A08924",
   "sectoren": [
    "natuur-stikstof-landbouw"
+  ]
+ },
+ {
+  "Id": "dfc6b315-8386-4daa-9c8c-8cd25e57c57f",
+  "Nummer": "2025A03881",
+  "Soort": "Commissiedebat",
+  "Onderwerp": "Maritiem - wordt verplaatst naar n.t.b. datum",
+  "Datum": "2025-11-12T10:00:00+01:00",
+  "Aanvangstijd": "2025-11-12T10:00:00+01:00",
+  "Eindtijd": "2025-11-12T13:00:00+01:00",
+  "Locatie": null,
+  "Status": "Verplaatst",
+  "Voortouwnaam": "vaste commissie voor Infrastructuur en Waterstaat",
+  "Voortouwafkorting": "I&W",
+  "Besloten": false,
+  "Noot": "<br />In de eerste termijn geldt een indicatieve spreektijd van maximaal 4 minuten per fractie.",
+  "agendapunten": [],
+  "bewindspersonen": [],
+  "ministeries": [],
+  "voorzitter": null,
+  "deelnemers": [],
+  "zaal": null,
+  "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2025A03881",
+  "sectoren": [
+   "ruimte-mobiliteit"
   ]
  },
  {
