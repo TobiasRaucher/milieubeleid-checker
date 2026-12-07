@@ -2516,7 +2516,7 @@
   "Onderwerp": "Expertgroep Gezondheid IJmond over haar derde advies",
   "Datum": "2026-12-10T11:15:00+01:00",
   "Aanvangstijd": "2026-12-10T11:15:00+01:00",
-  "Eindtijd": "2026-12-10T12:15:00+01:00",
+  "Eindtijd": "2026-12-10T12:00:00+01:00",
   "Locatie": null,
   "Status": "Gepland",
   "Voortouwnaam": "vaste commissie voor Klimaat en Groene Groei",
@@ -2606,7 +2606,7 @@
   "Noot": "<em>Deze procedurevergadering vindt direct aansluitend aan de procedurevergadering van de commissie voor de Rijksuitgaven plaats.</em>",
   "agendapunten": [
    {
-    "volgorde": 13,
+    "volgorde": 14,
     "onderwerp": "Derde vervolgonderzoek monitoren grenseffecten verlaging brandstofaccijns",
     "zaken": [
      "2026Z26122"
@@ -2616,7 +2616,7 @@
     "stukken": []
    },
    {
-    "volgorde": 15,
+    "volgorde": 16,
     "onderwerp": "Voorkomen dubbele energiebelasting bij thuisbatterijen",
     "zaken": [
      "2026Z27556"
