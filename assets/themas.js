@@ -128,7 +128,7 @@
   const kamerstuk = (d) => `${d.nummer}${d.toevoeging ? "-" + d.toevoeging : ""}`;
   const kamerstukLabel = (ds) => (ds || []).map(kamerstuk).join(", ");
   // soort van een Kamerbrief of Kamervraag voor de lezer: "Kamerbrief", "Antwoord Kamervragen", "Kamerbrief, Eerste Kamer"
-  const STUK_SOORT = { "Brief regering": "Kamerbrief", "Schriftelijke vragen": "Kamervragen", "Antwoord schriftelijke vragen": "Antwoord Kamervragen", "Antwoord schriftelijke vragen (nader)": "Antwoord Kamervragen" };
+  const STUK_SOORT = { "Brief regering": "Kamerbrief", "Schriftelijke vragen": "Kamervragen", "Antwoord schriftelijke vragen": "Antwoord Kamervragen", "Antwoord schriftelijke vragen (nader)": "Antwoord Kamervragen", "Verslag houdende een lijst van vragen en antwoorden": "Vragen en antwoorden" };
   const stukSoort = (x) => (x.kamer ? `${STUK_SOORT[x.soort]}, ${x.kamer}` : STUK_SOORT[x.soort] || x.soort);
   // GroenLinks-PvdA (en de oude losse namen) is voortgezet als PRO en telt daarom mee bij PRO; "Lid X" en "(…)" vallen weg
   const FRACTIE_ALIAS = { "groenlinks-pvda": "PRO", "gl-pvda": "PRO", groenlinks: "PRO", pvda: "PRO" };
@@ -242,7 +242,7 @@
     }
     // stukken
     for (const s of stukken) {
-      uit.push({ sleutel: sleutel.stuk(s), soort: /antwoord/i.test(s.soort) ? "antwoord" : s.soort === "Schriftelijke vragen" ? "vraag" : "brief", datum: s.datum, titel: stukTitel(s), overig: [], dossiers: (s.dossiers || []).map((d) => d.titel), ref: s, vanThema: "stuk", momenten: [] });
+      uit.push({ sleutel: sleutel.stuk(s), soort: /^antwoord/i.test(s.soort) ? "antwoord" : s.soort === "Schriftelijke vragen" ? "vraag" : "brief", datum: s.datum, titel: stukTitel(s), overig: [], dossiers: (s.dossiers || []).map((d) => d.titel), ref: s, vanThema: "stuk", momenten: [] });
     }
     // commissieverzoeken staan in de tabel Kamervragen en tellen daar mee
     for (const v of data.verzoeken || []) {

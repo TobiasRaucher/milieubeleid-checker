@@ -122,7 +122,7 @@ Filters, zoekterm en volgorde staan in de URL. Regels: DESIGN.md, "Tables".
   `verzoekDetail()`, thema via sleutel `verzoek:<id>`. Status alleen Beantwoord (Kamerbrief gekoppeld door de Kamer) of "Geen antwoord bekend",
   nooit Open of Termijn verstreken: er is geen termijn en de koppeling is niet volledig. In de details van een Kamerbrief: "Op verzoek van".
   Niet in Net binnen.
-- `#brieven`: Kamerbrieven. Geen introtekst boven de tabel. Kolom en filter "Rapport?" (vinkje of streepje; tot 23 nov 2026 het label
+- `#brieven`: Kamerbrieven. Geen introtekst boven de tabel. Ook de feitelijke vragen met antwoorden van een commissie (`isBrief()` in `regels.js`: alles wat geen vraag of antwoord is; Tobias, 7 dec 2026). Kolom en filter "Rapport?" (vinkje of streepje; tot 23 nov 2026 het label
   "Met rapport") als een bijlage een rapport is (`MRThemas.metRapport()`: herkend door de pipeline en niet afgewezen
   in `data/rapporten.json`); in het bijlagenblok staan beslisnota's bovenaan en daarna rapporten, met het label "Rapport:" (15).
   Sinds 23 nov 2026 ook brieven en verslagen aan de Eerste Kamer (`kamer: "Eerste Kamer"` in `stukken.json`): kolom en

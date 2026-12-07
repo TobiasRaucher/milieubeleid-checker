@@ -171,6 +171,53 @@
   ]
  },
  {
+  "id": "2026D63750",
+  "docId": "3c9db100-7574-4b57-93f4-0e5e2d610070",
+  "bestand": "DOCX",
+  "soort": "Verslag houdende een lijst van vragen en antwoorden",
+  "datum": "2026-12-04",
+  "titel": null,
+  "onderwerp": "37060-J Verslag houdende een lijst van vragen en antwoorden inzake wijziging van de begrotingsstaat van het Deltafonds voor het jaar 2026 (wijziging samenhangende met de Najaarsnota) ",
+  "zaak": "2026Z27520",
+  "ministerie": "Infrastructuur en Waterstaat",
+  "ondertekenaar": "V.P.G. Karremans",
+  "functie": "minister van Infrastructuur en Waterstaat",
+  "kamerstuk": null,
+  "dossiers": [],
+  "sectoren": [
+   "water-adaptatie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z27520&did=2026D63750"
+ },
+ {
+  "id": "2026D63711",
+  "docId": "7711fd47-59ef-498e-91a5-1b6c1e05a863",
+  "bestand": "DOCX",
+  "soort": "Verslag houdende een lijst van vragen en antwoorden",
+  "datum": "2026-12-04",
+  "titel": null,
+  "onderwerp": "37060-XXIII Verslag houdende een lijst en antwoorden van vragen inzake wijziging van de begrotingsstaten van het Ministerie van Klimaat en Groene Groei (XXIII) voor het jaar 2026 (wijziging samenhangende met de Najaarsnota) ",
+  "zaak": "2026Z27505",
+  "ministerie": "Klimaat en Groene Groei",
+  "ondertekenaar": "S. van Veldhoven-van der Meer",
+  "functie": "minister van Klimaat en Groene Groei",
+  "kamerstuk": null,
+  "dossiers": [],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z27505&did=2026D63711",
+  "bijlagen": [
+   {
+    "id": "2026D63712",
+    "titel": "Beslisnota bij verslag houdende een lijst en antwoorden van vragen inzake wijziging van de begrotingsstaten van het Ministerie van Klimaat en Groene Groei (XXIII) voor het jaar 2026 (wijziging samenhangende met de Najaarsnota) (Kamerstuk 37060-XXIII)",
+    "bestand": "PDF",
+    "docId": "19e570da-3cfb-42ea-a4f2-e4d423a0c1e5",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D63712"
+   }
+  ]
+ },
+ {
   "id": "2026D63717",
   "docId": "58566d24-b969-4a61-8afb-266f93f2d24b",
   "bestand": "DOCX",
@@ -920,6 +967,31 @@
     "rapport": true
    }
   ]
+ },
+ {
+  "id": "kst-1283937",
+  "kamer": "Eerste Kamer",
+  "soort": "Brief regering",
+  "ekSoort": "Brief",
+  "datum": "2026-12-01",
+  "titel": null,
+  "onderwerp": "Brief van de staatssecretaris van I&W en de minister van J&V over implementatie van de Wet veilige jaarwisseling en uitwerking van de gestelde voorwaarden",
+  "zaak": null,
+  "ministerie": "Infrastructuur en Waterstaat",
+  "ondertekenaar": null,
+  "functie": null,
+  "kamerstuk": "35386-U",
+  "dossiers": [
+   {
+    "nummer": "35386",
+    "toevoeging": null,
+    "titel": "Voorstel van wet van de leden Klaver en Ouwehand tot wijziging van de Wet milieubeheer en de Wet op de economische delicten in verband met de invoering van een vuurwerkverbod voor consumenten (Wet veilige jaarwisseling)"
+   }
+  ],
+  "sectoren": [
+   "circulair-vervuiling"
+  ],
+  "link": "https://zoek.officielebekendmakingen.nl/kst-1283937.html"
  },
  {
   "id": "2026D62144",
@@ -4657,6 +4729,59 @@
   ]
  },
  {
+  "id": "2026D56426",
+  "docId": "46aab49a-ccc4-4b22-a488-66e8ed123dbc",
+  "bestand": "DOCX",
+  "soort": "Verslag houdende een lijst van vragen en antwoorden",
+  "datum": "2026-11-09",
+  "titel": "Vaststelling van de begrotingsstaat van het Deltafonds voor het jaar 2027",
+  "onderwerp": "Vragen en antwoorden over vaststelling van de begrotingsstaat van het Deltafonds voor het jaar 2027",
+  "zaak": "2026Z17081",
+  "ministerie": "Infrastructuur en Waterstaat",
+  "ondertekenaar": "V.P.G. Karremans",
+  "functie": "minister van Infrastructuur en Waterstaat",
+  "kamerstuk": "37020-J-25",
+  "dossiers": [
+   {
+    "nummer": 37020,
+    "toevoeging": "J",
+    "titel": "Vaststelling van de begrotingsstaat van het Deltafonds voor het jaar 2027"
+   }
+  ],
+  "sectoren": [
+   "water-adaptatie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z17081&did=2026D56426",
+  "bijlagen": [
+   {
+    "id": "2026D56427",
+    "titel": "Beslisnota bij het verslag houdende een lijst van vragen en antwoorden over vaststelling van de begrotingsstaat van het Deltafonds voor het jaar 2027 (Kamerstuk 37020-J)",
+    "bestand": "PDF",
+    "docId": "d4ae50d9-388d-49c5-80bd-2b7124742458",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D56427"
+   }
+  ],
+  "besluiten": [
+   {
+    "datum": "2026-09-23",
+    "activiteit": "2026A01346",
+    "commissie": "I&W",
+    "teksten": [
+     "Het behandelpad is reeds vastgesteld in de vorige procedurevergadering."
+    ]
+   },
+   {
+    "datum": "2026-11-18",
+    "activiteit": "2026A01349",
+    "commissie": "I&W",
+    "teksten": [
+     "Ter informatie.",
+     "Reeds geagendeerd voor het wetgevingsoverleg Water op maandag 23 november 2026."
+    ]
+   }
+  ]
+ },
+ {
   "id": "2026D56513",
   "docId": "80fe9a1b-69d3-41ba-8a80-933ef2e6331b",
   "bestand": "DOCX",
@@ -6877,6 +7002,50 @@
   ]
  },
  {
+  "id": "2026D53950",
+  "docId": "58c03362-7564-4f66-be6e-02b185938141",
+  "bestand": "DOCX",
+  "soort": "Verslag houdende een lijst van vragen en antwoorden",
+  "datum": "2026-10-30",
+  "titel": "Vaststelling van de begrotingsstaten van Klimaat en Groene Groei (XXIII) voor het jaar 2027",
+  "onderwerp": "Vragen en antwoorden over vaststelling van de begrotingsstaten van Klimaat en Groene Groei (XXIII) voor het jaar 2027",
+  "zaak": "2026Z23412",
+  "ministerie": "Klimaat en Groene Groei",
+  "ondertekenaar": "S. van Veldhoven-van der Meer",
+  "functie": "minister van Klimaat en Groene Groei",
+  "kamerstuk": "37020-XXIII-53",
+  "dossiers": [
+   {
+    "nummer": 37020,
+    "toevoeging": "XXIII",
+    "titel": "Vaststelling van de begrotingsstaten van Klimaat en Groene Groei (XXIII) voor het jaar 2027"
+   }
+  ],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z23412&did=2026D53950",
+  "bijlagen": [
+   {
+    "id": "2026D53951",
+    "titel": "Beslisnota bij het verslag houdende een lijst van vragen en antwoorden inzake vaststelling van de begrotingsstaten van Klimaat en Groene Groei (XXIII) voor het jaar 2027 (Kamerstuk 37020-XXIII)",
+    "bestand": "PDF",
+    "docId": "7b8b298f-2195-4c28-98a4-320116e77f39",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D53951"
+   }
+  ],
+  "besluiten": [
+   {
+    "datum": "2026-11-10",
+    "activiteit": "2026A04784",
+    "commissie": "K&GG",
+    "teksten": [
+     "Betrokken bij de begrotingsbehandeling op 4 en 5 november 2026."
+    ]
+   }
+  ]
+ },
+ {
   "id": "2026D54492",
   "docId": "4a4ba34a-9190-4145-9226-0f739b0795f9",
   "bestand": "DOCX",
@@ -6945,6 +7114,67 @@
     "bestand": "PDF",
     "docId": "aa51b4d9-c34a-4873-97dc-4c1864928ce0",
     "link": "https://www.tweedekamer.nl/downloads/document?id=2026D54532"
+   }
+  ]
+ },
+ {
+  "id": "2026D53947",
+  "docId": "5b5bed59-a072-49dd-ad91-aba567f7e650",
+  "bestand": "DOCX",
+  "soort": "Verslag houdende een lijst van vragen en antwoorden",
+  "datum": "2026-10-30",
+  "titel": "Vaststelling van de begrotingsstaat van het Klimaat- en Energiefonds voor het jaar 2027",
+  "onderwerp": "Vragen en antwoorden over vaststelling van de begrotingsstaat van het Klimaat- en Energiefonds voor het jaar 2027",
+  "zaak": "2026Z17073",
+  "ministerie": "Klimaat en Groene Groei",
+  "ondertekenaar": "S. van Veldhoven-van der Meer",
+  "functie": "minister van Klimaat en Groene Groei",
+  "kamerstuk": "37020-M-6",
+  "dossiers": [
+   {
+    "nummer": 37020,
+    "toevoeging": "M",
+    "titel": "Vaststelling van de begrotingsstaat van het Klimaat- en Energiefonds voor het jaar 2027"
+   }
+  ],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z17073&did=2026D53947",
+  "bijlagen": [
+   {
+    "id": "2026D53948",
+    "titel": "Beslisnota bij het verslag houdende een lijst van vragen en antwoorden inzake vaststelling van de begrotingsstaat van het Klimaat- en Energiefonds voor het jaar 2027",
+    "bestand": "PDF",
+    "docId": "b7ec82c3-2be9-4b1f-b5da-7e65db068d4f",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D53948"
+   }
+  ],
+  "besluiten": [
+   {
+    "datum": "2026-09-22",
+    "activiteit": "2026A04780",
+    "commissie": "K&GG",
+    "teksten": [
+     "Inbrengdatum feitelijke vragen t.b.v. het verslag reeds vastgesteld op 7 oktober 2026."
+    ]
+   },
+   {
+    "datum": "2026-11-10",
+    "activiteit": "2026A04784",
+    "commissie": "K&GG",
+    "teksten": [
+     "Betrokken bij de begrotingsbehandeling op 4 en 5 november 2026."
+    ]
+   },
+   {
+    "datum": "2026-11-24",
+    "activiteit": "2026A04785",
+    "commissie": "K&GG",
+    "teksten": [
+     "Ter informatie.",
+     "Betrekken bij de verdere behandeling van het wetsvoorstel."
+    ]
    }
   ]
  },
@@ -11044,6 +11274,113 @@
   ]
  },
  {
+  "id": "2026D46409",
+  "docId": "7a58298d-91c9-4dc2-a9da-26d0cffc50a5",
+  "bestand": "DOCX",
+  "soort": "Verslag houdende een lijst van vragen en antwoorden",
+  "datum": "2026-10-06",
+  "titel": "Wijziging van de begrotingsstaat van het Klimaatfonds voor het jaar 2026 (wijziging samenhangende met de Miljoenennota)",
+  "onderwerp": "Vragen en antwoorden over wijziging van de begrotingsstaat van het Klimaatfonds voor het jaar 2026 (wijziging samenhangende met de Miljoenennota)",
+  "zaak": "2026Z17116",
+  "ministerie": "Klimaat en Groene Groei",
+  "ondertekenaar": "S. van Veldhoven-van der Meer",
+  "functie": "minister van Klimaat en Groene Groei",
+  "kamerstuk": "37035-M-3",
+  "dossiers": [
+   {
+    "nummer": 37035,
+    "toevoeging": "M",
+    "titel": "Wijziging van de begrotingsstaat van het Klimaatfonds voor het jaar 2026 (wijziging samenhangende met de Miljoenennota)"
+   }
+  ],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z17116&did=2026D46409",
+  "bijlagen": [
+   {
+    "id": "2026D46410",
+    "titel": "Beslisnota bij Verslag houdende een lijst van vragen en antwoorden over wijziging van de begrotingsstaat van het Klimaatfonds voor het jaar 2026 (Kamerstuk 37035-M)",
+    "bestand": "PDF",
+    "docId": "3e54bdd5-1aa7-4c44-bbf6-de549088eb51",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D46410"
+   }
+  ],
+  "besluiten": [
+   {
+    "datum": "2026-09-22",
+    "activiteit": "2026A04780",
+    "commissie": "K&GG",
+    "teksten": [
+     "Inbrengdatum feitelijke vragen t.b.v. het verslag centraal vastgesteld op 21 september 2026."
+    ]
+   },
+   {
+    "datum": "2026-10-06",
+    "activiteit": "2026A04781",
+    "commissie": "K&GG",
+    "teksten": [
+     "Desgewenst betrokken bij de Algemene Financiële Beschouwingen op 30 september en 1 oktober 2026.",
+     "Betrekken bij de verdere behandeling van het wetvoorstel."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "2026D46401",
+  "docId": "5b03f44b-058a-4cc2-a565-2f3013e1a968",
+  "bestand": "DOCX",
+  "soort": "Verslag houdende een lijst van vragen en antwoorden",
+  "datum": "2026-10-06",
+  "titel": "Wijziging van de begrotingsstaten van het Ministerie van Klimaat en Groene Groei (XXIII) voor het jaar 2026 (wijziging samenhangende met de Miljoenennota)",
+  "onderwerp": "Vragen en antwoorden over wijziging van de begrotingsstaten van het Ministerie van Klimaat en Groene Groei (XXIII) voor het jaar 2026 (wijziging samenhangende met de Miljoenennota)",
+  "zaak": "2026Z17096",
+  "ministerie": "Klimaat en Groene Groei",
+  "ondertekenaar": "S. van Veldhoven-van der Meer",
+  "functie": "minister van Klimaat en Groene Groei",
+  "kamerstuk": "37035-XXIII-4",
+  "dossiers": [
+   {
+    "nummer": 37035,
+    "toevoeging": "XXIII",
+    "titel": "Wijziging van de begrotingsstaten van het Ministerie van Klimaat en Groene Groei (XXIII) voor het jaar 2026 (wijziging samenhangende met de Miljoenennota)"
+   }
+  ],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z17096&did=2026D46401",
+  "bijlagen": [
+   {
+    "id": "2026D46402",
+    "titel": "Beslisnota bij Verslag houdende een lijst van vragen en antwoorden over wijziging van de begrotingsstaten van het Ministerie van Klimaat en Groene Groei (XXIII) voor het jaar 2026 (Kamerstuk 37035-XXIII)",
+    "bestand": "PDF",
+    "docId": "c85306b3-a076-4cc6-beba-2d671eecac94",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D46402"
+   }
+  ],
+  "besluiten": [
+   {
+    "datum": "2026-09-22",
+    "activiteit": "2026A04780",
+    "commissie": "K&GG",
+    "teksten": [
+     "Inbrengdatum feitelijke vragen t.b.v. het verslag centraal vastgesteld op 21 september 2026."
+    ]
+   },
+   {
+    "datum": "2026-10-06",
+    "activiteit": "2026A04781",
+    "commissie": "K&GG",
+    "teksten": [
+     "Betrekken bij de verdere behandeling van het wetvoorstel.",
+     "Betrekken bij de verdere behandeling van het wetsvoorstel.",
+     "Desgewenst betrokken bij de Algemene Financiële Beschouwingen op 30 september en 1 oktober 2026."
+    ]
+   }
+  ]
+ },
+ {
   "id": "2026D48937",
   "docId": "b2c07ce4-a422-4794-80e2-79267c79be09",
   "bestand": "DOCX",
@@ -12482,6 +12819,41 @@
     "bestand": "DOCX",
     "datum": "2026-10-15",
     "link": "https://www.tweedekamer.nl/kamerstukken/kamervragen/detail?id=2026Z20888&did=2026D51400"
+   }
+  ]
+ },
+ {
+  "id": "2026D46471",
+  "docId": "66569a9d-05fe-48e8-a092-15b6c0bd2920",
+  "bestand": "PDF",
+  "soort": "Verslag houdende een lijst van vragen en antwoorden",
+  "datum": "2026-10-01",
+  "titel": "Wijziging van de begrotingsstaat van het Deltafonds voor het jaar 2026 (wijziging samenhangende met de Miljoenennota)",
+  "onderwerp": "Vragen en antwoorden over wijziging van de begrotingsstaat van het Deltafonds voor het jaar 2026 (wijziging samenhangende met de Miljoenennota)",
+  "zaak": "2026Z20118",
+  "ministerie": "Infrastructuur en Waterstaat",
+  "ondertekenaar": "V.P.G. Karremans",
+  "functie": "minister van Infrastructuur en Waterstaat",
+  "kamerstuk": "37035-J-3",
+  "dossiers": [
+   {
+    "nummer": 37035,
+    "toevoeging": "J",
+    "titel": "Wijziging van de begrotingsstaat van het Deltafonds voor het jaar 2026 (wijziging samenhangende met de Miljoenennota)"
+   }
+  ],
+  "sectoren": [
+   "water-adaptatie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z20118&did=2026D46471",
+  "besluiten": [
+   {
+    "datum": "2026-10-14",
+    "activiteit": "2026A07137",
+    "commissie": "I&W",
+    "teksten": [
+     "Desgewenst betrokken bij de Algemene Financiële Beschouwingen op woensdag 30 september en donderdag 1 oktober jl. en de stemmingen over de september-suppletoire begrotingen op dinsdag 6 oktober jl."
+    ]
    }
   ]
  },
@@ -34699,6 +35071,41 @@
   ]
  },
  {
+  "id": "2026D28760",
+  "docId": "ded10008-4396-41b4-9d4e-c2678cde9b25",
+  "bestand": "PDF",
+  "soort": "Verslag houdende een lijst van vragen en antwoorden",
+  "datum": "2026-06-11",
+  "titel": "Jaarverslag en slotwet Deltafonds 2025",
+  "onderwerp": "Vragen en antwoorden over jaarverslag en slotwet Deltafonds 2025",
+  "zaak": "2026Z08548",
+  "ministerie": "Infrastructuur en Waterstaat",
+  "ondertekenaar": "V.P.G. Karremans",
+  "functie": "minister van Infrastructuur en Waterstaat",
+  "kamerstuk": "36945-J-7",
+  "dossiers": [
+   {
+    "nummer": 36945,
+    "toevoeging": "J",
+    "titel": "Jaarverslag en slotwet Deltafonds 2025"
+   }
+  ],
+  "sectoren": [
+   "water-adaptatie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z08548&did=2026D28760",
+  "besluiten": [
+   {
+    "datum": "2026-06-03",
+    "activiteit": "2025A05539",
+    "commissie": "I&W",
+    "teksten": [
+     "Het behandelschema is reeds vastgesteld."
+    ]
+   }
+  ]
+ },
+ {
   "id": "2026D29174",
   "docId": "69a8ee5b-3938-40a0-8c42-c3eb28b4ed48",
   "bestand": "PDF",
@@ -34738,6 +35145,50 @@
     "commissie": "LVVN",
     "teksten": [
      "Reeds betrokken bij het tweeminutendebat Natuur (CD 4/6) op 16 juni 2026."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "2026D28431",
+  "docId": "b58b4704-2869-44e6-a3b2-c5eac0df1ae7",
+  "bestand": "PDF",
+  "soort": "Verslag houdende een lijst van vragen en antwoorden",
+  "datum": "2026-06-11",
+  "titel": "Jaarverslag en slotwet Ministerie van Klimaat en Groene Groei 2025",
+  "onderwerp": "Vragen en antwoorden over jaarverslag en slotwet Ministerie van Klimaat en Groene Groei 2025",
+  "zaak": "2026Z08457",
+  "ministerie": "Klimaat en Groene Groei",
+  "ondertekenaar": "S. van Veldhoven-van der Meer",
+  "functie": "minister van Klimaat en Groene Groei",
+  "kamerstuk": "36945-XXIII-7",
+  "dossiers": [
+   {
+    "nummer": 36945,
+    "toevoeging": "XXIII",
+    "titel": "Jaarverslag en slotwet Ministerie van Klimaat en Groene Groei 2025"
+   }
+  ],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z08457&did=2026D28431",
+  "besluiten": [
+   {
+    "datum": "2026-06-02",
+    "activiteit": "2025A06611",
+    "commissie": "K&GG",
+    "teksten": [
+     "Reeds geagendeerd voor feitelijke vragenronde op 27 mei 2026."
+    ]
+   },
+   {
+    "datum": "2026-06-16",
+    "activiteit": "2025A06614",
+    "commissie": "K&GG",
+    "teksten": [
+     "Aanmelden voor plenaire behandeling.",
+     "Betrekken bij de verdere behandeling van het het wetsvoorstel."
     ]
    }
   ]
@@ -39570,6 +40021,51 @@
   ]
  },
  {
+  "id": "2026D18612",
+  "docId": "8184101e-ff72-4b7c-93ab-180e8108b114",
+  "bestand": "PDF",
+  "soort": "Verslag houdende een lijst van vragen en antwoorden",
+  "datum": "2026-05-19",
+  "titel": "Wijziging van de begrotingsstaten van het Ministerie van Klimaat en Groene Groei (XXIII) voor het jaar 2026 (wijziging samenhangende met de Voorjaarsnota)",
+  "onderwerp": "Vragen en antwoorden over wijziging van de begrotingsstaten van het Ministerie van Klimaat en Groene Groei (XXIII) voor het jaar 2026 (wijziging samenhangende met de Voorjaarsnota)",
+  "zaak": "2026Z08309",
+  "ministerie": "Klimaat en Groene Groei",
+  "ondertekenaar": "S. van Veldhoven-van der Meer",
+  "functie": "minister van Klimaat en Groene Groei",
+  "kamerstuk": "36915-XXIII-5",
+  "dossiers": [
+   {
+    "nummer": 36915,
+    "toevoeging": "XXIII",
+    "titel": "Wijziging van de begrotingsstaten van het Ministerie van Klimaat en Groene Groei (XXIII) voor het jaar 2026 (wijziging samenhangende met de Voorjaarsnota)"
+   }
+  ],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z08309&did=2026D18612",
+  "bijlagen": [
+   {
+    "id": "2026D18613",
+    "titel": "Beslisnota bij Verslag houdende een lijst van vragen en antwoorden over de Wijziging van de begrotingsstaten van het Ministerie van Klimaat en Groene Groei (XXIII) voor het jaar 2026 (wijziging samenhangende met de Voorjaarsnota)(Kamerstuk 36915-XXIII)",
+    "bestand": "PDF",
+    "docId": "f1a70fb0-84c8-4598-a4b9-a15fa26fe7c2",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D18613"
+   }
+  ],
+  "besluiten": [
+   {
+    "datum": "2026-05-19",
+    "activiteit": "2025A06610",
+    "commissie": "K&GG",
+    "teksten": [
+     "Aanmelden voor plenaire behandeling als hamerstuk.",
+     "Betrekken bij de verdere behandeling van het wetsvoorstel."
+    ]
+   }
+  ]
+ },
+ {
   "id": "2026D23033",
   "docId": "ff7d24a9-06e0-47dc-b079-4557c071c06f",
   "bestand": "PDF",
@@ -39677,6 +40173,68 @@
     "bestand": "PDF",
     "docId": "df722dfd-587e-48ad-8fd1-9a4fe8179628",
     "link": "https://www.tweedekamer.nl/downloads/document?id=2026D22944"
+   }
+  ]
+ },
+ {
+  "id": "2026D18644",
+  "docId": "556a4390-906f-4da3-a976-879f875d8b28",
+  "bestand": "PDF",
+  "soort": "Verslag houdende een lijst van vragen en antwoorden",
+  "datum": "2026-05-19",
+  "titel": "Wijziging van de begrotingsstaat van het Klimaatfonds voor het jaar 2026 (wijziging samenhangende met de Voorjaarsnota)",
+  "onderwerp": "Vragen en antwoorden over wijziging van de begrotingsstaat van het Klimaatfonds voor het jaar 2026 (wijziging samenhangende met de Voorjaarsnota)",
+  "zaak": "2026Z04503",
+  "ministerie": "Klimaat en Groene Groei",
+  "ondertekenaar": "S. van Veldhoven-van der Meer",
+  "functie": "minister van Klimaat en Groene Groei",
+  "kamerstuk": "36915-M-4",
+  "dossiers": [
+   {
+    "nummer": 36915,
+    "toevoeging": "M",
+    "titel": "Wijziging van de begrotingsstaat van het Klimaatfonds voor het jaar 2026 (wijziging samenhangende met de Voorjaarsnota)"
+   }
+  ],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z04503&did=2026D18644",
+  "bijlagen": [
+   {
+    "id": "2026D18645",
+    "titel": "Beslisnota bij Kamerbrief Verslag houdende een lijst van vragen en antwoorden over de Wijziging van de begrotingsstaat van het Klimaatfonds voor het jaar 2026 (wijziging samenhangende met de Voorjaarsnota)(Kamerstuk 36915-M)",
+    "bestand": "PDF",
+    "docId": "f0c474c0-e523-4592-a659-d95de0615c97",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D18645"
+   }
+  ],
+  "besluiten": [
+   {
+    "datum": "2026-04-08",
+    "activiteit": "2026A02958",
+    "commissie": "K&GG",
+    "teksten": [
+     "Inbreng feitelijke vragen t.b.v. het verslag centraal vastgesteld op 9 april 2026."
+    ]
+   },
+   {
+    "datum": "2026-05-19",
+    "activiteit": "2025A06610",
+    "commissie": "K&GG",
+    "teksten": [
+     "Betrekken bij de verdere behandeling van het wetsvoorstel.",
+     "Aanmelden voor plenaire behandeling als hamerstuk."
+    ]
+   },
+   {
+    "datum": "2026-06-02",
+    "activiteit": "2025A06611",
+    "commissie": "K&GG",
+    "teksten": [
+     "Reeds aangemeld.",
+     "Betrekken bij de verdere behandeling van het wetsvoorstel."
+    ]
    }
   ]
  },
@@ -44074,6 +44632,42 @@
     "naam": "A. Zalinyan",
     "fractie": "GroenLinks-PvdA",
     "relatie": "Eerste ondertekenaar"
+   }
+  ]
+ },
+ {
+  "id": "2026D18698",
+  "docId": "ca1400ef-5789-43e0-9ee7-7e3a8ebd55a1",
+  "bestand": "PDF",
+  "soort": "Verslag houdende een lijst van vragen en antwoorden",
+  "datum": "2026-04-21",
+  "titel": "Wijziging van de begrotingsstaat van het Deltafonds voor het jaar 2026 (wijziging samenhangende met de Voorjaarsnota)",
+  "onderwerp": "Vragen en antwoorden over wijziging van de begrotingsstaat van het Deltafonds voor het jaar 2026 (wijziging samenhangende met de Voorjaarsnota)",
+  "zaak": "2026Z08338",
+  "ministerie": "Infrastructuur en Waterstaat",
+  "ondertekenaar": "V.P.G. Karremans",
+  "functie": "minister van Infrastructuur en Waterstaat",
+  "kamerstuk": "36915-J-3",
+  "dossiers": [
+   {
+    "nummer": 36915,
+    "toevoeging": "J",
+    "titel": "Wijziging van de begrotingsstaat van het Deltafonds voor het jaar 2026 (wijziging samenhangende met de Voorjaarsnota)"
+   }
+  ],
+  "sectoren": [
+   "water-adaptatie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z08338&did=2026D18698",
+  "besluiten": [
+   {
+    "datum": "2026-04-22",
+    "activiteit": "2025A05535",
+    "commissie": "I&W",
+    "teksten": [
+     "Agenderen voor wetgevingsoverleg over de wijziging van de begrotingsstaten op IenW-terrein voor het jaar 2026 (wijziging samenhangende met de Voorjaarsnota) op maandag 18 mei 2026.",
+     "Ter informatie."
+    ]
    }
   ]
  },
@@ -64197,6 +64791,65 @@
   ]
  },
  {
+  "id": "2025D50396",
+  "docId": "8a147b4d-a59f-487d-aedc-4239b1748572",
+  "bestand": "PDF",
+  "soort": "Verslag houdende een lijst van vragen en antwoorden",
+  "datum": "2025-12-22",
+  "titel": "Wijziging van de begrotingsstaat van het Ministerie van Klimaat en Groene Groei (XXIII) voor het jaar 2025 (Incidentele suppletoire begroting inzake Ternaard)",
+  "onderwerp": "Vragen en antwoorden over wijziging van de begrotingsstaat van het Ministerie van Klimaat en Groene Groei (XXIII) voor het jaar 2025 (Incidentele suppletoire begroting inzake Ternaard)",
+  "zaak": "2025Z21325",
+  "ministerie": "Klimaat en Groene Groei",
+  "ondertekenaar": "S.T.M. Hermans",
+  "functie": "minister van Klimaat en Groene Groei",
+  "kamerstuk": "36861-4",
+  "dossiers": [
+   {
+    "nummer": 36861,
+    "toevoeging": null,
+    "titel": "Wijziging van de begrotingsstaat van het Ministerie van Klimaat en Groene Groei (XXIII) voor het jaar 2025 (Incidentele suppletoire begroting inzake Ternaard)"
+   }
+  ],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025Z21325&did=2025D50396",
+  "bijlagen": [
+   {
+    "id": "2025D50399",
+    "titel": "Beslisnota bij 36861 Verslag houdende een lijst van vragen en antwoorden inzake Wijziging van de begrotingsstaat van het Ministerie van Klimaat en Groene Groei (XXIII) voor het jaar 2025 (Incidentele suppletoire begroting inzake Ternaard)",
+    "bestand": "PDF",
+    "docId": "06782d44-a36b-40d5-99d6-0087a8d2b821",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2025D50399"
+   },
+   {
+    "id": "2025D50398",
+    "titel": "Brief van TNO over informatieverzoek gasvolumes Ternaard",
+    "bestand": "PDF",
+    "docId": "f3412cf4-74ea-4230-b655-16edfe3ab24f",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2025D50398"
+   },
+   {
+    "id": "2025D50397",
+    "titel": "Indicatieve toetsing van de waardering van het gasveld bij Ternaard",
+    "bestand": "PDF",
+    "docId": "688dd29f-a969-4944-854a-89e57561e884",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2025D50397"
+   }
+  ],
+  "besluiten": [
+   {
+    "datum": "2026-01-20",
+    "activiteit": "2025A06577",
+    "commissie": "K&GG",
+    "teksten": [
+     "Betrokken bij de behandeling van de incidentele suppletoire begroting inzake Ternaard.",
+     "Reeds afgehandeld."
+    ]
+   }
+  ]
+ },
+ {
   "id": "2025D53919",
   "docId": "bb0db182-38bd-4025-b447-f5fecd0fd061",
   "bestand": "PDF",
@@ -65705,6 +66358,59 @@
   "link": "https://zoek.officielebekendmakingen.nl/kst-36512-H.html"
  },
  {
+  "id": "2025D51957",
+  "docId": "4c7a5b62-5e08-4cb8-86c3-0026df3d393d",
+  "bestand": "PDF",
+  "soort": "Verslag houdende een lijst van vragen en antwoorden",
+  "datum": "2025-12-18",
+  "titel": "Wijziging van de begrotingsstaat van het Ministerie van Klimaat en Groene Groei (XXIII) voor het jaar 2025 (wijziging samenhangende met de Najaarsnota)",
+  "onderwerp": "Vragen en antwoorden over wijziging van de begrotingsstaat van het Ministerie van Klimaat en Groene Groei (XXIII) voor het jaar 2025 (wijziging samenhangende met de Najaarsnota)",
+  "zaak": "2025Z19766",
+  "ministerie": "Klimaat en Groene Groei",
+  "ondertekenaar": "S.T.M. Hermans",
+  "functie": "minister van Klimaat en Groene Groei",
+  "kamerstuk": "36850-XXIII-6",
+  "dossiers": [
+   {
+    "nummer": 36850,
+    "toevoeging": "XXIII",
+    "titel": "Wijziging van de begrotingsstaat van het Ministerie van Klimaat en Groene Groei (XXIII) voor het jaar 2025 (wijziging samenhangende met de Najaarsnota)"
+   }
+  ],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025Z19766&did=2025D51957",
+  "bijlagen": [
+   {
+    "id": "2025D51958",
+    "titel": "Beslisnota bij 36850-XXIII Verslag houdende een lijst van vragen en antwoorden inzake Wijziging van de begrotingsstaat van het Ministerie van Klimaat en Groene Groei (XXIII) voor het jaar 2025 (wijziging samenhangende met de Najaarsnota)",
+    "bestand": "PDF",
+    "docId": "d67eaf78-fe21-47c2-b359-983002cd1d80",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2025D51958"
+   }
+  ],
+  "besluiten": [
+   {
+    "datum": "2025-12-09",
+    "activiteit": "2025A02395",
+    "commissie": "K&GG",
+    "teksten": [
+     "Reeds geagendeerd voor inbreng feitelijke vragen t.b.v. het verslag op 8 december 2025 (centraal vastgesteld)."
+    ]
+   },
+   {
+    "datum": "2026-01-20",
+    "activiteit": "2025A06577",
+    "commissie": "K&GG",
+    "teksten": [
+     "Afgehandeld op 18 december 2025.",
+     "Betrokken bij de behandeling van de suppletoire begroting."
+    ]
+   }
+  ]
+ },
+ {
   "id": "2025D53226",
   "docId": "990e6803-8037-41fc-be20-12ad8d5bad78",
   "bestand": "PDF",
@@ -66705,6 +67411,50 @@
   "link": "https://zoek.officielebekendmakingen.nl/kst-27625-O.html"
  },
  {
+  "id": "2025D52167",
+  "docId": "92b5ab63-27b4-4279-9898-259484c825c4",
+  "bestand": "PDF",
+  "soort": "Verslag houdende een lijst van vragen en antwoorden",
+  "datum": "2025-12-16",
+  "titel": "Wijziging van de begrotingsstaat van het Deltafonds voor het jaar 2025 (wijziging samenhangende met de Najaarsnota)",
+  "onderwerp": "Vragen en antwoorden over wijziging van de begrotingsstaat van het Deltafonds voor het jaar 2025 (wijziging samenhangende met de Najaarsnota)",
+  "zaak": "2025Z19746",
+  "ministerie": "Infrastructuur en Waterstaat",
+  "ondertekenaar": "R. Tieman",
+  "functie": "minister van Infrastructuur en Waterstaat",
+  "kamerstuk": "36850-J-3",
+  "dossiers": [
+   {
+    "nummer": 36850,
+    "toevoeging": "J",
+    "titel": "Wijziging van de begrotingsstaat van het Deltafonds voor het jaar 2025 (wijziging samenhangende met de Najaarsnota)"
+   }
+  ],
+  "sectoren": [
+   "water-adaptatie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025Z19746&did=2025D52167",
+  "besluiten": [
+   {
+    "datum": "2025-12-03",
+    "activiteit": "2024A09186",
+    "commissie": "I&W",
+    "teksten": [
+     "Het behandelschema is reeds vastgesteld."
+    ]
+   },
+   {
+    "datum": "2025-12-17",
+    "activiteit": "2024A09188",
+    "commissie": "I&W",
+    "teksten": [
+     "Desgewenst betrekken bij de plenaire behandeling van de Najaarsnota 2025 op woensdag 17 december 2025.",
+     "Ter informatie."
+    ]
+   }
+  ]
+ },
+ {
   "id": "2025D52447",
   "docId": "0b16c5cc-0dba-47e2-bec2-786e95e9df41",
   "bestand": "PDF",
@@ -66914,6 +67664,60 @@
   ]
  },
  {
+  "id": "2025D53091",
+  "docId": "85f9d17f-ac7f-4d11-b12b-d97b25f17bdb",
+  "bestand": "PDF",
+  "soort": "Verslag houdende een lijst van vragen en antwoorden",
+  "datum": "2025-12-16",
+  "titel": "Vaststelling van de begrotingsstaat van het Klimaatfonds voor het jaar 2026",
+  "onderwerp": "Vragen en antwoorden over vaststelling van de begrotingsstaat van het Klimaatfonds voor het jaar 2026",
+  "zaak": "2025Z15678",
+  "ministerie": "Klimaat en Groene Groei",
+  "ondertekenaar": "S.T.M. Hermans",
+  "functie": "minister van Klimaat en Groene Groei",
+  "kamerstuk": "36800-M-4",
+  "dossiers": [
+   {
+    "nummer": 36800,
+    "toevoeging": "M",
+    "titel": "Vaststelling van de begrotingsstaat van het Klimaatfonds voor het jaar 2026"
+   }
+  ],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025Z15678&did=2025D53091",
+  "besluiten": [
+   {
+    "datum": "2025-11-25",
+    "activiteit": "2025A02394",
+    "commissie": "K&GG",
+    "teksten": [
+     "Aanmelden voor plenaire behandeling, gezamenlijk met de begroting van het ministerie van Klimaat en Groene Groei.",
+     "Betrekken bij de verdere behandeling van het wetsvoorstel."
+    ]
+   },
+   {
+    "datum": "2026-01-20",
+    "activiteit": "2025A06577",
+    "commissie": "K&GG",
+    "teksten": [
+     "Betrekken bij de behandeling van de begroting.",
+     "Aanmelden voor plenaire behandeling."
+    ]
+   },
+   {
+    "datum": "2026-02-04",
+    "activiteit": "2026A01035",
+    "commissie": "K&GG",
+    "teksten": [
+     "Betrekken bij de verdere behandeling van het wetsvoorstel.",
+     "Reeds aangemeld voor plenaire behandeling."
+    ]
+   }
+  ]
+ },
+ {
   "id": "2025D52491",
   "docId": "e049da54-3719-4cb9-96a9-d9ff1de2fa60",
   "bestand": "PDF",
@@ -67002,6 +67806,69 @@
     "teksten": [
      "Niet controversieel verklaren.",
      "Agenderen voor het commissiedebat Leefomgeving op donderdag 2 april 2026."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "2025D52468",
+  "docId": "ba15dbed-3218-400f-a2e2-fdcae2958b15",
+  "bestand": "PDF",
+  "soort": "Verslag houdende een lijst van vragen en antwoorden",
+  "datum": "2025-12-16",
+  "titel": "Vaststelling van de begrotingsstaten van het Ministerie van Klimaat en Groene Groei (XXIII) voor het jaar 2026",
+  "onderwerp": "Vragen en antwoorden over vaststelling van de begrotingsstaten van het Ministerie van Klimaat en Groene Groei (XXIII) voor het jaar 2026",
+  "zaak": "2025Z15652",
+  "ministerie": "Klimaat en Groene Groei",
+  "ondertekenaar": "S.T.M. Hermans",
+  "functie": "minister van Klimaat en Groene Groei",
+  "kamerstuk": "36800-XXIII-8",
+  "dossiers": [
+   {
+    "nummer": 36800,
+    "toevoeging": "XXIII",
+    "titel": "Vaststelling van de begrotingsstaten van het Ministerie van Klimaat en Groene Groei (XXIII) voor het jaar 2026"
+   }
+  ],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025Z15652&did=2025D52468",
+  "bijlagen": [
+   {
+    "id": "2025D52469",
+    "titel": "Beslisnota bij 36800-XXIII Verslag houdende een lijst van vragen en antwoorden inzake Vaststelling van de begrotingsstaten van het Ministerie van Klimaat en Groene Groei (XXIII) voor het jaar 2026",
+    "bestand": "PDF",
+    "docId": "31436407-e0d4-4469-8496-518df634d2fb",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2025D52469"
+   }
+  ],
+  "besluiten": [
+   {
+    "datum": "2025-11-25",
+    "activiteit": "2025A02394",
+    "commissie": "K&GG",
+    "teksten": [
+     "Betrekken bij de verdere behandeling van het wetsvoorstel.",
+     "Ter informatie."
+    ]
+   },
+   {
+    "datum": "2026-01-20",
+    "activiteit": "2025A06577",
+    "commissie": "K&GG",
+    "teksten": [
+     "Aanmelden voor plenaire behandeling.",
+     "Betrekken bij de plenaire behandeling van de begroting."
+    ]
+   },
+   {
+    "datum": "2026-03-10",
+    "activiteit": "2025A06582",
+    "commissie": "K&GG",
+    "teksten": [
+     "Betrekken bij de verdere behandeling van het wetsvoorstel.",
+     "Ter informatie."
     ]
    }
   ]
@@ -72248,6 +73115,31 @@
     ]
    }
   ]
+ },
+ {
+  "id": "2025D47306",
+  "docId": "2829f762-48cf-4f04-b84a-1414e534e1c2",
+  "bestand": "PDF",
+  "soort": "Verslag houdende een lijst van vragen en antwoorden",
+  "datum": "2025-11-21",
+  "titel": "Vaststelling van de begrotingsstaat van het Deltafonds voor het jaar 2026",
+  "onderwerp": "Vragen en antwoorden over vaststelling van de begrotingsstaat van het Deltafonds voor het jaar 2026",
+  "zaak": "2025Z15682",
+  "ministerie": "Infrastructuur en Waterstaat",
+  "ondertekenaar": "R. Tieman",
+  "functie": "minister van Infrastructuur en Waterstaat",
+  "kamerstuk": "36800-J-6",
+  "dossiers": [
+   {
+    "nummer": 36800,
+    "toevoeging": "J",
+    "titel": "Vaststelling van de begrotingsstaat van het Deltafonds voor het jaar 2026"
+   }
+  ],
+  "sectoren": [
+   "water-adaptatie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025Z15682&did=2025D47306"
  },
  {
   "id": "2025D47697",

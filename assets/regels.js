@@ -143,6 +143,8 @@
   // een verzoek heeft geen termijn, en de koppeling met een antwoord is niet volledig: dus nooit "open" of "verstreken"
   const GEEN_ANTWOORD = "Geen antwoord bekend";
   const isVraag = (x) => x.soort === "Schriftelijke vragen";
+  // Kamerbrief: alles wat geen vraag of antwoord is (ook "Verslag houdende een lijst van vragen en antwoorden" van een commissie)
+  const isBrief = (x) => !isVraag(x) && !/^Antwoord/.test(x.soort || "");
   // De tabel Kamervragen: een vraag en haar antwoorden (zelfde zaak) in één rij, met als id de vraag, anders het eerste antwoord;
   // plus een rij per commissieverzoek. Nieuwste eerst.
   function vraagRijen(stukken, verzoeken, vandaag) {
@@ -179,7 +181,7 @@
   // Geeft (x) => [param, sleutel] voor MRThemas.lijstHref.
   function stukRij(stukken) {
     const rij = new Map(vraagRijen(stukken, [], "").flatMap((r) => [r.vraag, ...r.antwoorden].filter(Boolean).map((x) => [x.id, r.id])));
-    return (x) => (x.soort === "Brief regering" ? ["kamerbrieven", x.id] : ["kamervragen", rij.get(x.id) || x.id]);
+    return (x) => (isBrief(x) ? ["kamerbrieven", x.id] : ["kamervragen", rij.get(x.id) || x.id]);
   }
 
   const FEED_ORDE = { Wetgeving: 0, Stemming: 1, Ingediend: 2, Stuk: 3 };
@@ -412,5 +414,5 @@
     return { wetStb, wetActiviteiten, wetFase, wetFaseDatums, wetStatus, wetStappen, ingediendBij, motiesBij, stemStand, rijVan, netBinnen, samenvattingVan, tijdlijn, stemItems, komend };
   }
 
-  return { maak, volgordeKey, opK, stemTabellen, kamerstukkenVan, plusDagen, tijdNL, actTijd, commissieNaam, tkActLink, tkPlenair, wetDelen, ANTWOORD_TERMIJN, dagenTot, vraagStand, zonderVoorletters, GEEN_ANTWOORD, isVraag, vraagRijen, stukRij, WET_FASEN, AFGEDAAN };
+  return { maak, volgordeKey, opK, stemTabellen, kamerstukkenVan, plusDagen, tijdNL, actTijd, commissieNaam, tkActLink, tkPlenair, wetDelen, ANTWOORD_TERMIJN, dagenTot, vraagStand, zonderVoorletters, GEEN_ANTWOORD, isVraag, isBrief, vraagRijen, stukRij, WET_FASEN, AFGEDAAN };
 });

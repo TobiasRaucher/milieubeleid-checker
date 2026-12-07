@@ -67,6 +67,15 @@ doc = lambda soort, functie, onderwerp="Brief over klimaat": {"Soort": soort, "O
 gelijk(fetch_tk.stuk_uit_document(doc("Brief regering", "voorzitter van de commissie"), St, None, {}), None, "brief van een commissievoorzitter")
 b = fetch_tk.stuk_uit_document(doc("Brief regering", "minister van Klimaat en Groene Groei"), St, None, {})
 gelijk((b["ministerie"], b["sectoren"], b["kamerstuk"]), ("Klimaat en Groene Groei", ["klimaat"], "36169-3"), "brief van een minister")
+fv = doc("Verslag houdende een lijst van vragen en antwoorden", "voorzitter van de vaste commissie")
+fv["Kamerstukdossier"] = [{"Nummer": 37020, "Titel": "Vaststelling van de begrotingsstaten"}]
+fv["Zaak"] = fv_zaak = [{"Nummer": "Z2", "ZaakActor": [{"Relatie": "Indiener", "Functie": "minister van Klimaat en Groene Groei", "ActorNaam": "Y"}]}]
+fv = fetch_tk.stuk_uit_document(fv, St, None, {})
+gelijk(fv["onderwerp"], "Vragen en antwoorden over vaststelling van de begrotingsstaten", "feitelijke vragen: onderwerp uit het dossier")
+zd = doc("Verslag houdende een lijst van vragen en antwoorden", "voorzitter", "37060-J Verslag houdende een lijst van vragen en antwoorden inzake Wijziging van het Deltafonds ")
+zd["Kamerstukdossier"] = []; zd["Zaak"] = fv_zaak
+gelijk(fetch_tk.stuk_uit_document(zd, St, None, {"Klimaat en Groene Groei": "klimaat"})["onderwerp"], "Vragen en antwoorden over wijziging van het Deltafonds", "feitelijke vragen zonder dossier")
+gelijk((fv["ministerie"], fv["ondertekenaar"], fv["link"]), ("Klimaat en Groene Groei", "Y", "https://www.tweedekamer.nl/kamerstukken/detail?id=Z2&did=D1"), "feitelijke vragen: ministerie van de indiener")
 paar = fetch_tk.koppel_vraag_antwoord([{"zaak": "Z", "soort": "Schriftelijke vragen", "sectoren": []}, {"zaak": "Z", "soort": "Antwoord schriftelijke vragen", "sectoren": ["water"]}])
 gelijk([x["sectoren"] for x in paar], [["water"], ["water"]], "vraag en antwoord samen")
 

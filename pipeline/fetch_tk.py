@@ -556,6 +556,9 @@ def stuk_uit_document(d, sect, uit, altijd):
         functie = (gericht[0].get("Functie") if gericht else None) or ""
         ondertekenaar = gericht[0].get("ActorNaam") if gericht else None
     else:
+        if (soort or "").startswith("Verslag houdende"):
+            # feitelijke vragen: de commissie ondertekent, de bewindspersoon die de zaak indiende antwoordt
+            eerste = next((a for a in zaak_obj.get("ZaakActor") or [] if a.get("Relatie") == "Indiener"), None)
         functie = (eerste or {}).get("Functie") or ""
         if not re.match(r"(minister|staatssecretaris)", functie, re.I):
             return None  # bv. een commissievoorzitter
@@ -565,8 +568,13 @@ def stuk_uit_document(d, sect, uit, altijd):
     tekst = sect.schoon(f"{d.get('Titel') or ''} {onderwerp}")
     sectoren = sect.met_ministeries(sect.voor(kamerstuk.sleutels(dossiers), tekst), ministeries or [ministerie], altijd)
     ks = dossiers[0] if dossiers else None
+    if (soort or "").startswith("Verslag houdende"):
+        # het onderwerp is meestal alleen "Verslag houdende een lijst van vragen en antwoorden" (of "37060-J Verslag ... inzake X"): zeg waarover
+        over = ks["titel"] if ks and ks.get("titel") else re.sub(r"^.*?\binzake\s+", "", onderwerp, count=1, flags=re.I) if re.search(r"\binzake\b", onderwerp, re.I) else None
+        if over:
+            onderwerp = "Vragen en antwoorden over " + over[:1].lower() + over[1:].strip()
     ks_nr = kamerstuk.label(ks, d["Volgnummer"]) if ks and d.get("Volgnummer") not in (None, -1) else None
-    pad = "brieven_regering" if soort == "Brief regering" else "kamervragen"
+    pad = {"Brief regering": "brieven_regering/"}.get(soort, "kamervragen/" if vraag_of_antwoord(soort) else "")
     item = {
         "id": d.get("DocumentNummer"),
         "docId": d.get("Id"),
@@ -582,7 +590,7 @@ def stuk_uit_document(d, sect, uit, altijd):
         "kamerstuk": ks_nr,
         "dossiers": dossiers,
         "sectoren": sectoren,
-        "link": (f"https://www.tweedekamer.nl/kamerstukken/{pad}/detail?id={zaak}&did={d.get('DocumentNummer')}" if zaak
+        "link": (f"https://www.tweedekamer.nl/kamerstukken/{pad}detail?id={zaak}&did={d.get('DocumentNummer')}" if zaak
                  else f"https://www.tweedekamer.nl/kamerstukken/detail?did={d.get('DocumentNummer')}"),
     }
     if vraag:

@@ -173,7 +173,7 @@
     const rij = MRRegels.stukRij(D.stukken || []);
     for (const x of D.stukken || []) {
       add({
-        id: "stuk:" + x.id, cat: "stukken", menu: x.soort === "Brief regering" ? "kamerbrieven" : "kamervragen", soort: MRThemas.stukSoort(x), datum: x.datum, sectoren: x.sectoren || [],
+        id: "stuk:" + x.id, cat: "stukken", menu: MRRegels.isBrief(x) ? "kamerbrieven" : "kamervragen", soort: MRThemas.stukSoort(x), datum: x.datum, sectoren: x.sectoren || [],
         titel: x.onderwerp || x.titel, tekst: j([x.titel !== (x.onderwerp || x.titel) ? x.titel : "", x.kamerstuk, x.id, x.ministerie && "ministerie van " + x.ministerie, ...(x.bijlagen || []).map((b) => b.titel)]),
         dossier: dossierTekst(x.dossiers),
         personen: j([x.ondertekenaar, x.functie, ...(x.indieners || []).map((i) => `${i.naam} ${i.fractie || ""}`)]), ministerie: x.ministerie,

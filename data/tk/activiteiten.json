@@ -2069,6 +2069,18 @@
   "Noot": null,
   "agendapunten": [
    {
+    "volgorde": 7,
+    "onderwerp": "Beantwoording feitelijke vragen bij tweede suppletoire begrotingswetten IenW (XII), Mobiliteitsfonds (A) en Deltafonds (J), samenhangende met de Najaarsnota 2026",
+    "zaken": [
+     "2026Z27516",
+     "2026Z27520",
+     "2026Z27515"
+    ],
+    "besluiten": [],
+    "voorstel": true,
+    "stukken": []
+   },
+   {
     "volgorde": 9,
     "onderwerp": "Actieagenda publiek belang internationale verbondenheid: Connect NL",
     "zaken": [
@@ -9758,6 +9770,20 @@
   "Besloten": false,
   "Noot": null,
   "agendapunten": [
+   {
+    "volgorde": 5,
+    "onderwerp": "Beantwoording feitelijke vragen over ontwerpbegroting Deltafonds 2027 ",
+    "zaken": [
+     "2026Z17081",
+     "2026Z24447"
+    ],
+    "besluiten": [
+     "Ter informatie.",
+     "Reeds geagendeerd voor het wetgevingsoverleg Water op maandag 23 november 2026."
+    ],
+    "voorstel": false,
+    "stukken": []
+   },
    {
     "volgorde": 9,
     "onderwerp": "Aanvaarding BBNJ-overeenkomst met goedkeuring door de Staten-Generaal achteraf",
@@ -18577,6 +18603,20 @@
   "Noot": null,
   "agendapunten": [
    {
+    "volgorde": 9,
+    "onderwerp": "Beantwoording feitelijke vragen September-suppletoire begrotingen Infrastructuur en Waterstaat (XII), Mobiliteitsfonds (A) en Deltafonds (J) 2026",
+    "zaken": [
+     "2026Z20114",
+     "2026Z20118",
+     "2026Z20112"
+    ],
+    "besluiten": [
+     "Desgewenst betrokken bij de Algemene Financiële Beschouwingen op woensdag 30 september en donderdag 1 oktober jl. en de stemmingen over de september-suppletoire begrotingen op dinsdag 6 oktober jl."
+    ],
+    "voorstel": false,
+    "stukken": []
+   },
+   {
     "volgorde": 10,
     "onderwerp": "Voorhang Wijziging Regeling stimulering schoon en emissieloos bouwen voor medeoverheden 2027",
     "zaken": [
@@ -26850,6 +26890,20 @@
      "Conform voorstel.",
      "Het lid Kostić (PvdD) stelde voor op korte termijn de in deze brief aangeboden vertrouwelijke technische briefing over de onderhandelingen over de Milieuomnibus in te plannen. Na een gedachtewisseling in de procedurevergadering is dit voorstel ingetrokken.",
      "Conform voorstel, met dien verstande dat inmiddels gebleken is dat het commissiedebat Stikstof is verplaatst, waardoor het oorspronkelijke tijdstip van het rondetafelgesprek kan worden gehandhaafd."
+    ],
+    "voorstel": false,
+    "stukken": []
+   },
+   {
+    "volgorde": 5,
+    "onderwerp": "Ontwerpbegrotingen 2027 op IenW-terrein",
+    "zaken": [
+     "2026Z17068",
+     "2026Z17081",
+     "2026Z17065"
+    ],
+    "besluiten": [
+     "Het behandelpad is reeds vastgesteld in de vorige procedurevergadering."
     ],
     "voorstel": false,
     "stukken": []
@@ -46415,6 +46469,26 @@
   "Noot": null,
   "agendapunten": [
    {
+    "volgorde": 6,
+    "onderwerp": "Verantwoordingsstukken over begrotingsjaar 2025 op IenW-terrein",
+    "zaken": [
+     "2026Z08458",
+     "2026Z08541",
+     "2026Z08460",
+     "2026Z08546",
+     "2026Z08452",
+     "2026Z08548",
+     "2026Z08542",
+     "2026Z08544",
+     "2026Z08545"
+    ],
+    "besluiten": [
+     "Het behandelschema is reeds vastgesteld."
+    ],
+    "voorstel": false,
+    "stukken": []
+   },
+   {
     "volgorde": 7,
     "onderwerp": "Nahang Besluit tot wijziging van het Besluit energie vervoer en het Besluit brandstoffen luchtverontreiniging in verband met de implementatie van de RED III-richtlijn",
     "zaken": [
@@ -53776,6 +53850,24 @@
     "besluiten": [
      "Agenderen voor een wetgevingsoverleg in mei/juni 2026.",
      "Betrekken bij de verdere behandeling van het wetsvoorstel."
+    ],
+    "voorstel": false,
+    "stukken": []
+   },
+   {
+    "volgorde": 7,
+    "onderwerp": "Beantwoording feitelijke vragen bij de eerste suppletoire begrotingswetten op IenW-terrein, samenhangende met de Voorjaarsnota 2026",
+    "zaken": [
+     "2026Z08338",
+     "2026Z08336",
+     "2026Z04491",
+     "2026Z08339",
+     "2026Z04500",
+     "2026Z04509"
+    ],
+    "besluiten": [
+     "Agenderen voor wetgevingsoverleg over de wijziging van de begrotingsstaten op IenW-terrein voor het jaar 2026 (wijziging samenhangende met de Voorjaarsnota) op maandag 18 mei 2026.",
+     "Ter informatie."
     ],
     "voorstel": false,
     "stukken": []
@@ -77797,6 +77889,24 @@
     "stukken": []
    },
    {
+    "volgorde": 9,
+    "onderwerp": "Beantwoording feitelijke vragen inzake tweede suppletoire begrotingswetten op IenW-terrein, samenhangende met de Najaarsnota 2025",
+    "zaken": [
+     "2025Z19746",
+     "2025Z19735",
+     "2025Z22065",
+     "2025Z22067",
+     "2025Z19756",
+     "2025Z22064"
+    ],
+    "besluiten": [
+     "Desgewenst betrekken bij de plenaire behandeling van de Najaarsnota 2025 op woensdag 17 december 2025.",
+     "Ter informatie."
+    ],
+    "voorstel": false,
+    "stukken": []
+   },
+   {
     "volgorde": 12,
     "onderwerp": "Reactie op verzoek commissie over de planning ten aanzien van Schiphol in het kader van het Luchthavenverkeerbesluit Schiphol (LVB)",
     "zaken": [
@@ -80420,6 +80530,20 @@
   "Besloten": false,
   "Noot": null,
   "agendapunten": [
+   {
+    "volgorde": 14,
+    "onderwerp": "Tweede suppletoire begrotingen samenhangende met de Najaarsnota 2025",
+    "zaken": [
+     "2025Z19746",
+     "2025Z19735",
+     "2025Z19756"
+    ],
+    "besluiten": [
+     "Het behandelschema is reeds vastgesteld."
+    ],
+    "voorstel": false,
+    "stukken": []
+   },
    {
     "volgorde": 18,
     "onderwerp": "Nahang besluit tot wijziging van het begrip landelijk afvalbeheerplan in circulair materialenplan, de invoering van een verstrekkingsverplichting en het nader invulling geven aan het begrip doelmatig beheer van afvalstoffen",

@@ -61,6 +61,8 @@ Wat bij de themareview bewust geen thema kreeg (`themas: []` in `data/themas-map
 
 - Kamerbrieven, Kamervragen (soort `Schriftelijke vragen`, met `indieners` en de ministeries waaraan ze gericht zijn) en
   antwoorden die bij een sector horen (KGG altijd).
+- Feitelijke vragen met antwoorden (sinds 7 dec 2026, soort `Verslag houdende een lijst van vragen en antwoorden`, bv. over een
+  suppletoire begroting): met dezelfde selectie als brieven; op de site bij Kamerbrieven (`isBrief()` in `regels.js`), label "Vragen en antwoorden".
 - Uitstel (sinds 24 nov 2026): documenten `Mededeling (uitstel antwoord)` komen op zaaknummer in `uitstel` bij de vraag (`uitstellen()`), niet als los stuk.
 - Elk stuk heeft een `zaak`; een vraag en haar antwoord delen die en komen er altijd samen in.
 - Te ruim of te krap: `stukDossiers`/`trefwoorden` of `stukken.uitsluiten` in `config.json`.
