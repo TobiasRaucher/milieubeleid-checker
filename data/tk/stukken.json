@@ -1,5 +1,83 @@
 [
  {
+  "id": "2026D63848",
+  "docId": "c1fc3394-f0b7-4ee0-b0fc-877ef2e07f27",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-07",
+  "titel": null,
+  "onderwerp": "Voorkomen dubbele energiebelasting bij thuisbatterijen",
+  "zaak": "2026Z27556",
+  "ministerie": "Financiën",
+  "ondertekenaar": "E. Eerenberg",
+  "functie": "staatssecretaris van Financiën",
+  "kamerstuk": null,
+  "dossiers": [],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z27556&did=2026D63848",
+  "bijlagen": [
+   {
+    "id": "2026D63850",
+    "titel": "Beslisnota's bij Kamerbrief over voorkomen dubbele energiebelasting bij thuisbatterijen",
+    "bestand": "PDF",
+    "docId": "7f77436a-f167-43a9-b9c0-3ae93ed3f6ae",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D63850"
+   },
+   {
+    "id": "2026D63849",
+    "titel": "Rapportage workshops dubbele energiebelasting bij thuisbatterijen",
+    "bestand": "PDF",
+    "docId": "c17a3e2c-97e3-4172-93b7-5464526596ef",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D63849",
+    "rapport": true
+   }
+  ]
+ },
+ {
+  "id": "2026D63859",
+  "docId": "9826d41f-6369-41a8-aca6-92de3f60025b",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-07",
+  "titel": null,
+  "onderwerp": "Afschrift van de beantwoording vragen van de Eerste Kamer over de implementatie van de Europese Asbestrichtlijn",
+  "zaak": "2026Z27560",
+  "ministerie": "Werk en Participatie",
+  "ondertekenaar": "A.A. Aartsen",
+  "functie": "minister van Werk en Participatie",
+  "kamerstuk": null,
+  "dossiers": [],
+  "sectoren": [
+   "circulair-vervuiling"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z27560&did=2026D63859",
+  "bijlagen": [
+   {
+    "id": "2026D63862",
+    "titel": "Beslisnota bij Kamerbrief over afschrift van de beantwoording vragen van de Eerste Kamer over de implementatie van de Europese Asbestrichtlijn",
+    "bestand": "PDF",
+    "docId": "0a534c5d-6ac5-4020-a165-c2b632101719",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D63862"
+   },
+   {
+    "id": "2026D63860",
+    "titel": "Afschrift Beantwoording vragen EK over de implementatie van de Europese Asbestrichtlijn",
+    "bestand": "DOCX",
+    "docId": "0c1b23f1-830b-4fd7-85d2-f6bf17b753f3",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D63860"
+   },
+   {
+    "id": "2026D63861",
+    "titel": "Beantwoording vragen over de implementatie van de Europese Asbestrichtlijn",
+    "bestand": "DOCX",
+    "docId": "aa519069-ea8e-4b96-8d46-684051d45793",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D63861"
+   }
+  ]
+ },
+ {
   "id": "2026D63602",
   "docId": "03508973-b99e-405d-9ee0-0d10a1d7f297",
   "bestand": "DOCX",
@@ -2865,7 +2943,7 @@
    {
     "id": "2026D58056",
     "titel": "Juridische analyse Advies Internationaal Gerechtshof Klimaatverandering en Internationaal Recht",
-    "bestand": "DOCX",
+    "bestand": "PDF",
     "docId": "3008234e-2b23-4613-b2f6-425b57743efa",
     "link": "https://www.tweedekamer.nl/downloads/document?id=2026D58056",
     "rapport": true
@@ -3129,14 +3207,20 @@
   "bestand": "DOCX",
   "soort": "Brief regering",
   "datum": "2026-11-16",
-  "titel": null,
+  "titel": "Luchtvaartbeleid",
   "onderwerp": "Appreciatie moties ingediend tijdens het commissiedebat Milieuraad op 7 oktober 2026 over luchtvaart",
   "zaak": "2026Z25188",
   "ministerie": "Infrastructuur en Waterstaat",
   "ondertekenaar": "V.P.G. Karremans",
   "functie": "minister van Infrastructuur en Waterstaat",
-  "kamerstuk": null,
-  "dossiers": [],
+  "kamerstuk": "31936-1338",
+  "dossiers": [
+   {
+    "nummer": 31936,
+    "toevoeging": null,
+    "titel": "Luchtvaartbeleid"
+   }
+  ],
   "sectoren": [
    "circulair-vervuiling"
   ],
