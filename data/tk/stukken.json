@@ -1,5 +1,48 @@
 [
  {
+  "id": "2026D64206",
+  "docId": "1aedba17-7dae-4765-b7af-2411d55c12f6",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-07",
+  "titel": null,
+  "onderwerp": "IOB-evaluatie Nederlandse programma’s op drinkwater, sanitaire voorzieningen en hygiëne (WASH-beleid)",
+  "zaak": "2026Z27705",
+  "ministerie": "Buitenlandse Handel en Ontwikkelingssamenwerking",
+  "ondertekenaar": "S.W. Sjoerdsma",
+  "functie": "minister van Buitenlandse Handel en Ontwikkelingssamenwerking",
+  "kamerstuk": null,
+  "dossiers": [],
+  "sectoren": [
+   "water-adaptatie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z27705&did=2026D64206",
+  "bijlagen": [
+   {
+    "id": "2026D64209",
+    "titel": "Beslisnota bij Kamerbrief over IOB-evaluatie Nederlandse programma’s op drinkwater, sanitaire voorzieningen en hygiëne (WASH-beleid)",
+    "bestand": "PDF",
+    "docId": "986fafda-da5e-415c-89d6-b3388184e382",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D64209"
+   },
+   {
+    "id": "2026D64207",
+    "titel": "IOB Evaluation WASH Policy",
+    "bestand": "PDF",
+    "docId": "4712e178-1ee5-446f-bdee-377a74445459",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D64207",
+    "rapport": true
+   },
+   {
+    "id": "2026D64208",
+    "titel": "Management Summary WASH Evaluation",
+    "bestand": "PDF",
+    "docId": "da2ceb43-a6e2-4680-92f1-1cba1305077e",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D64208"
+   }
+  ]
+ },
+ {
   "id": "2026D64052",
   "docId": "60e66b4a-ef69-410f-b741-606a8aaca2f5",
   "bestand": "DOCX",
@@ -2743,14 +2786,20 @@
   "bestand": "DOCX",
   "soort": "Brief regering",
   "datum": "2026-11-18",
-  "titel": null,
-  "onderwerp": "Verslag Energieraad 29 oktober 2026 (Luxemburg)",
+  "titel": "Raad voor Vervoer, Telecommunicatie en Energie",
+  "onderwerp": "Verslag van de Energieraad van 29 oktober 2026 te Luxemburg",
   "zaak": "2026Z25462",
   "ministerie": "Klimaat en Groene Groei",
   "ondertekenaar": "S. van Veldhoven-van der Meer",
   "functie": "minister van Klimaat en Groene Groei",
-  "kamerstuk": null,
-  "dossiers": [],
+  "kamerstuk": "21501-33-1272",
+  "dossiers": [
+   {
+    "nummer": 21501,
+    "toevoeging": "33",
+    "titel": "Raad voor Vervoer, Telecommunicatie en Energie"
+   }
+  ],
   "sectoren": [
    "klimaat-energie"
   ],
@@ -2758,7 +2807,7 @@
   "bijlagen": [
    {
     "id": "2026D58864",
-    "titel": "Beslisnota bij Kamerbrief over verslag Energieraad 29 oktober 2026 (Luxemburg)",
+    "titel": "Beslisnota bij Kamerbrief over het verslag van de Energieraad van 29 oktober 2026 te Luxemburg",
     "bestand": "PDF",
     "docId": "0da957e2-fdc8-4fb5-88b1-5a4895b3b3a7",
     "link": "https://www.tweedekamer.nl/downloads/document?id=2026D58864"
@@ -2864,14 +2913,20 @@
   "bestand": "DOCX",
   "soort": "Brief regering",
   "datum": "2026-11-18",
-  "titel": null,
+  "titel": "Mestbeleid",
   "onderwerp": "Publicatie derde kwartaalrapportage 2026 CBS-monitor fosfaat- en stikstofexcretie",
   "zaak": "2026Z25464",
   "ministerie": "Landbouw, Visserij, Voedselzekerheid en Natuur",
   "ondertekenaar": "J. van Essen",
   "functie": "minister van Landbouw, Visserij, Voedselzekerheid en Natuur",
-  "kamerstuk": null,
-  "dossiers": [],
+  "kamerstuk": "33037-651",
+  "dossiers": [
+   {
+    "nummer": 33037,
+    "toevoeging": null,
+    "titel": "Mestbeleid"
+   }
+  ],
   "sectoren": [
    "natuur-stikstof-landbouw"
   ],
