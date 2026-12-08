@@ -3195,7 +3195,7 @@
   "Aanvangstijd": "2026-12-08T18:00:00+01:00",
   "Eindtijd": "2026-12-08T21:00:00+01:00",
   "Locatie": null,
-  "Status": "Gepland",
+  "Status": "Uitgevoerd",
   "Voortouwnaam": "vaste commissie voor Klimaat en Groene Groei",
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
@@ -3301,7 +3301,28 @@
    "naam": "J.M. Zwinkels",
    "fractie": "CDA"
   },
-  "deelnemers": [],
+  "deelnemers": [
+   {
+    "naam": "A.S. Müller",
+    "fractie": "VVD",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "A.S. van Oosterhout",
+    "fractie": "PRO",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "F.C.O. Klos",
+    "fractie": "D66",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "D.J. van den Berg",
+    "fractie": "JA21",
+    "functie": "Tweede Kamerlid"
+   }
+  ],
   "zaal": "Groen van Prinstererzaal",
   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A04755",
   "sectoren": [
