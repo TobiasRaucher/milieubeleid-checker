@@ -3157,7 +3157,7 @@
   "Id": "a1e1e5b0-bc6f-4f41-9110-83a53046ab3a",
   "Nummer": "2026A09195",
   "Soort": "Plenair debat (tweeminutendebat)",
-  "Onderwerp": "(onder voorbehoud) Tweeminutendebat Energieraad (formeel) d.d. 10 december 2026 en klimaatonderwerpen Milieuraad (formeel) d.d. 11 december 2026 (CD 8/12)",
+  "Onderwerp": "Tweeminutendebat Energieraad (formeel) d.d. 10 december 2026 en klimaatonderwerpen Milieuraad (formeel) d.d. 11 december 2026 (CD 8/12)",
   "Datum": "2026-12-09T10:15:00+01:00",
   "Aanvangstijd": "2026-12-09T10:15:00+01:00",
   "Eindtijd": "2026-12-09T10:40:00+01:00",
@@ -84391,6 +84391,37 @@
   ],
   "zaal": "Plenaire zaal",
   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A08732",
+  "sectoren": [
+   "klimaat-energie"
+  ]
+ },
+ {
+  "Id": "f46425cf-bf5d-4126-acbb-b39604af4e4c",
+  "Nummer": "2026A09356",
+  "Soort": "Plenair debat (dertigledendebat)",
+  "Onderwerp": "Dertigledendebat over de kosten van het klimaatbeleid",
+  "Datum": null,
+  "Aanvangstijd": null,
+  "Eindtijd": null,
+  "Locatie": null,
+  "Status": "Gepland",
+  "Voortouwnaam": "TK",
+  "Voortouwafkorting": "TK",
+  "Besloten": false,
+  "Noot": "Aangevraagd tijdens de <a href=\"https://parlisweb.tweedekamer.nl/parlis/activiteit.aspx?id=8df0e09e-b835-46cd-a458-6667cc799174\">Regeling van werkzaamheden</a> van 8 december 2026",
+  "agendapunten": [],
+  "bewindspersonen": [],
+  "ministeries": [],
+  "voorzitter": null,
+  "deelnemers": [
+   {
+    "naam": "L.G. de Vos",
+    "fractie": "FVD",
+    "functie": "Tweede Kamerlid"
+   }
+  ],
+  "zaal": "Plenaire zaal",
+  "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A09356",
   "sectoren": [
    "klimaat-energie"
   ]
