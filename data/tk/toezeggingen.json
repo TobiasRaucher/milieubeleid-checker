@@ -463,15 +463,21 @@
  {
   "nummer": "TZ202611-023",
   "tekst": "De minister van Infrastructuur en Waterstaat zegt toe aan het lid Bikkers een gesprek te voeren met de VNG over de investeringsimpuls verkeersveiligheid, en informeert de Kamer hierover in de brief die wordt gestuurd voorafgaand aan het commissiedebat Verkeersveiligheid.",
-  "status": "Openstaand",
+  "status": "Afgedaan",
   "ministerie": "Infrastructuur en Waterstaat",
   "bewindspersoon": "V.P.G. Karremans",
   "functie": "Minister van Infrastructuur en Waterstaat",
   "activiteit": "2026A07734",
   "datum": "2026-11-06",
-  "nakoming": null,
-  "gewijzigd": "2026-11-06",
-  "brieven": []
+  "nakoming": "2026-12-03",
+  "gewijzigd": "2026-12-08",
+  "brieven": [
+   {
+    "id": "2026D62948",
+    "datum": "2026-12-03",
+    "onderwerp": "Aangescherpte aanpak verkeersveiligheid"
+   }
+  ]
  },
  {
   "nummer": "TZ202611-022",
@@ -2908,14 +2914,14 @@
  {
   "nummer": "TZ202606-047",
   "tekst": "De minister van LVVN zegt toe rond de zomer in een bredere brief over ANB aan te geven of hij voornemens is om een beheerpakket voor Voedselbossen op te stellen zodat deze in aanmerking kunnen komen voor een ANLB vergoeding. (Den Hollander) (31 augustus 2026)",
-  "status": "Openstaand",
+  "status": "Afgedaan",
   "ministerie": "Landbouw, Visserij, Voedselzekerheid en Natuur",
   "bewindspersoon": "J. van Essen",
   "functie": "Minister van Landbouw, Visserij, Voedselzekerheid en Natuur",
   "activiteit": "2026A00650",
   "datum": "2026-06-05",
   "nakoming": null,
-  "gewijzigd": "2026-06-05",
+  "gewijzigd": "2026-12-08",
   "brieven": []
  },
  {

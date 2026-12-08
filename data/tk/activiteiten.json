@@ -264,10 +264,10 @@
     "onderwerp": "Antwoorden op vragen commissie over vliegveiligheid (Kamerstuk 31936-1296)",
     "stukken": [
      {
-      "kamerstuk": null,
+      "kamerstuk": "31936-1339",
       "soort": "Verslag van een schriftelijk overleg",
       "datum": "2026-11-18",
-      "onderwerp": "Verslag van een schriftelijk overleg over vliegveiligheid (Kamerstuk 31936-1296)",
+      "onderwerp": "Verslag van een schriftelijk overleg over vliegveiligheid (o.a. Kamerstuk 31936-1296)",
       "ondertekenaar": "R.A. Huizenga",
       "functie": "voorzitter van de vaste commissie voor Infrastructuur en Waterstaat",
       "zaak": "2026Z25574",
@@ -2101,7 +2101,17 @@
     "stukken": []
    },
    {
-    "volgorde": 17,
+    "volgorde": 14,
+    "onderwerp": "Ontwikkelingen Aanschafsubsidieregeling Zero-Emissie Trucks (AanZET)",
+    "zaken": [
+     "2026Z27740"
+    ],
+    "besluiten": [],
+    "voorstel": true,
+    "stukken": []
+   },
+   {
+    "volgorde": 19,
     "onderwerp": "Kwartaalrapportage lopende EU-dossiers milieu en transport – derde kwartaal 2026",
     "zaken": [
      "2026Z26799"
@@ -2111,7 +2121,17 @@
     "stukken": []
    },
    {
-    "volgorde": 24,
+    "volgorde": 21,
+    "onderwerp": "Non-paper PFAS en onderzoeksrapport over de EU CO2-emmissienormen",
+    "zaken": [
+     "2026Z27736"
+    ],
+    "besluiten": [],
+    "voorstel": true,
+    "stukken": []
+   },
+   {
+    "volgorde": 28,
     "onderwerp": "Appreciaties van moties ingediend tijdens het wetgevingsoverleg Water van 24 november 2026",
     "zaken": [
      "2026Z26792"
@@ -3590,6 +3610,11 @@
    {
     "naam": "B.T. Bikkers",
     "fractie": "VVD",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "J.M. Zwinkels",
+    "fractie": "CDA",
     "functie": "Tweede Kamerlid"
    }
   ],
@@ -5372,15 +5397,15 @@
     "onderwerp": "Wijziging van de begrotingsstaten van het Ministerie van Volkshuisvesting en Ruimtelijke Ordening (XXII) voor het jaar 2026 (wijziging samenhangende met de Najaarsnota)",
     "stukken": [
      {
-      "kamerstuk": null,
-      "soort": "Lijst van vragen",
-      "datum": "2026-12-01",
-      "onderwerp": "Verslag houdende een lijst van vragen inzake wijziging van de begrotingsstaten van het Ministerie van Volkshuisvesting en Ruimtelijke Ordening (XXII) voor het jaar 2026 (wijziging samenhangende met de Najaarsnota)(Kamerstuk 37060-XXII)",
-      "ondertekenaar": "L. Bromet",
-      "functie": "voorzitter van de vaste commissie voor Volkshuisvesting en Ruimtelijke Ordening",
+      "kamerstuk": "37060-XXII-3",
+      "soort": "Nota van wijziging",
+      "datum": "2026-12-08",
+      "onderwerp": "Nota van wijziging",
+      "ondertekenaar": "E. Boekholt-O’Sullivan",
+      "functie": "minister van Volkshuisvesting en Ruimtelijke Ordening",
       "zaak": "2026Z24387",
-      "document": "2026D62440",
-      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z24387&did=2026D62440"
+      "document": "2026D64421",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z24387&did=2026D64421"
      }
     ]
    },
@@ -5389,21 +5414,23 @@
     "onderwerp": "Wijziging van de begrotingsstaten van het Ministerie van Volkshuisvesting en Ruimtelijke Ordening (XXII) voor het jaar 2026 (wijziging samenhangende met de Najaarsnota)",
     "stukken": [
      {
-      "kamerstuk": null,
-      "soort": "Lijst van vragen",
-      "datum": "2026-12-01",
-      "onderwerp": "Verslag houdende een lijst van vragen inzake wijziging van de begrotingsstaten van het Ministerie van Volkshuisvesting en Ruimtelijke Ordening (XXII) voor het jaar 2026 (wijziging samenhangende met de Najaarsnota)(Kamerstuk 37060-XXII)",
-      "ondertekenaar": "L. Bromet",
-      "functie": "voorzitter van de vaste commissie voor Volkshuisvesting en Ruimtelijke Ordening",
+      "kamerstuk": "37060-XXII-3",
+      "soort": "Nota van wijziging",
+      "datum": "2026-12-08",
+      "onderwerp": "Nota van wijziging",
+      "ondertekenaar": "E. Boekholt-O’Sullivan",
+      "functie": "minister van Volkshuisvesting en Ruimtelijke Ordening",
       "zaak": "2026Z24387",
-      "document": "2026D62440",
-      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z24387&did=2026D62440"
+      "document": "2026D64421",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z24387&did=2026D64421"
      }
     ]
    }
   ],
   "bewindspersonen": [],
-  "ministeries": [],
+  "ministeries": [
+   "Volkshuisvesting en Ruimtelijke Ordening"
+  ],
   "voorzitter": null,
   "deelnemers": [],
   "zaal": null,
