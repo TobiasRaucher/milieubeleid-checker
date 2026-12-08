@@ -1,5 +1,33 @@
 [
  {
+  "id": "2026D64603",
+  "docId": "ec6bc8bc-e2ab-41e2-baee-005b596faedf",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-08",
+  "titel": null,
+  "onderwerp": "Antwoord op vraag van het lid Van der Plas, gedaan tijdens de begrotingsbehandeling LVVN over de Unesco state of Conservation voor de Waddenzee",
+  "zaak": "2026Z27857",
+  "ministerie": "Landbouw, Visserij, Voedselzekerheid en Natuur",
+  "ondertekenaar": "J. van Essen",
+  "functie": "minister van Landbouw, Visserij, Voedselzekerheid en Natuur",
+  "kamerstuk": null,
+  "dossiers": [],
+  "sectoren": [
+   "water-adaptatie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z27857&did=2026D64603",
+  "bijlagen": [
+   {
+    "id": "2026D64604",
+    "titel": "Beslisnota bij Kamerbrief met antwoord op vraag van het lid Van der Plas, gedaan tijdens de begrotingsbehandeling LVVN over de Unesco state of Conservation voor de Waddenzee",
+    "bestand": "PDF",
+    "docId": "22be18f3-c03c-4ff0-ae9a-27767f422b62",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D64604"
+   }
+  ]
+ },
+ {
   "id": "2026D64457",
   "docId": "fc42fbe1-ad89-44e4-867c-0db520ffd010",
   "bestand": "DOCX",
@@ -24,6 +52,34 @@
     "bestand": "PDF",
     "docId": "a1612d82-701c-4e37-a7c5-a623ddb1be0c",
     "link": "https://www.tweedekamer.nl/downloads/document?id=2026D64458"
+   }
+  ]
+ },
+ {
+  "id": "2026D64599",
+  "docId": "9c30b6d9-b0af-41cd-af31-51f88b1d16ea",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-08",
+  "titel": null,
+  "onderwerp": "Toezegging stand van zaken milieuvergunningen Defensie",
+  "zaak": "2026Z27855",
+  "ministerie": "Infrastructuur en Waterstaat",
+  "ondertekenaar": "A.W.H. Bertram",
+  "functie": "staatssecretaris van Infrastructuur en Waterstaat",
+  "kamerstuk": null,
+  "dossiers": [],
+  "sectoren": [
+   "circulair-vervuiling"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z27855&did=2026D64599",
+  "bijlagen": [
+   {
+    "id": "2026D64600",
+    "titel": "Beslisnota bij Kamerbrief over toezegging stand van zaken milieuvergunningen Defensie",
+    "bestand": "PDF",
+    "docId": "eb8e67ee-61cd-4226-827c-e81737ef0709",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D64600"
    }
   ]
  },
@@ -124,6 +180,34 @@
     "bestand": "PDF",
     "docId": "f1a26fc3-20ca-4878-a35c-4bcda8454cf5",
     "link": "https://www.tweedekamer.nl/downloads/document?id=2026D64293"
+   }
+  ]
+ },
+ {
+  "id": "2026D64601",
+  "docId": "8a0a44cf-236d-4596-bdba-c3ca4a2f72ef",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-08",
+  "titel": null,
+  "onderwerp": "Koers “gezonde bodems”: Naar een gezonde bodem in Nederland",
+  "zaak": "2026Z27856",
+  "ministerie": "Infrastructuur en Waterstaat",
+  "ondertekenaar": "A.W.H. Bertram",
+  "functie": "staatssecretaris van Infrastructuur en Waterstaat",
+  "kamerstuk": null,
+  "dossiers": [],
+  "sectoren": [
+   "circulair-vervuiling"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z27856&did=2026D64601",
+  "bijlagen": [
+   {
+    "id": "2026D64602",
+    "titel": "Beslisnota bij Kamerbrief over koers “gezonde bodems”: Naar een gezonde bodem in Nederland",
+    "bestand": "PDF",
+    "docId": "6f1d8a74-586d-4980-90f4-b96a598d20dd",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D64602"
    }
   ]
  },
