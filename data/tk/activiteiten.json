@@ -1866,7 +1866,7 @@
     "onderwerp": "Onderbouwing stikstofmaatregelen industrie (3.1. CW)",
     "stukken": [
      {
-      "kamerstuk": null,
+      "kamerstuk": "37020-XXIII-63",
       "soort": "Brief regering",
       "datum": "2026-11-18",
       "onderwerp": "Onderbouwing stikstofmaatregelen industrie (3.1. CW)",
@@ -3520,7 +3520,7 @@
   "Id": "3fdb3676-dbdb-4fc5-ad70-fca5d64f5452",
   "Nummer": "2026A09193",
   "Soort": "Plenair debat (tweeminutendebat)",
-  "Onderwerp": "(onder voorbehoud) Tweeminutendebat Milieuraad d.d. 11 december 2026 (2026Z26018)",
+  "Onderwerp": "Tweeminutendebat Milieuraad d.d. 11 december 2026 (21 501-08, nr. 1066)",
   "Datum": "2026-12-08T16:15:00+01:00",
   "Aanvangstijd": "2026-12-08T16:15:00+01:00",
   "Eindtijd": "2026-12-08T16:35:00+01:00",
@@ -3576,7 +3576,23 @@
    "Infrastructuur en Waterstaat"
   ],
   "voorzitter": null,
-  "deelnemers": [],
+  "deelnemers": [
+   {
+    "naam": "A. Zalinyan",
+    "fractie": "PRO",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "D.D. Mathijsen",
+    "fractie": "PvdD",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "B.T. Bikkers",
+    "fractie": "VVD",
+    "functie": "Tweede Kamerlid"
+   }
+  ],
   "zaal": "Plenaire zaal",
   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A09193",
   "sectoren": [

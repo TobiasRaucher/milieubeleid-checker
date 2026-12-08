@@ -46,7 +46,7 @@
   ],
   "document": "2026D64193",
   "docId": "b6d70162-9f56-4289-bb30-fd6d21a28dab",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "volgnummer": 20,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z27697&did=2026D64193",
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z27697",
@@ -105626,6 +105626,13 @@
    }
   ],
   "besluiten": [
+   {
+    "soort": null,
+    "tekst": null,
+    "stemmingssoort": null,
+    "datum": "2026-12-08",
+    "stemmen": []
+   },
    {
     "soort": "Stemmen - aangehouden",
     "tekst": "Aangehouden.",

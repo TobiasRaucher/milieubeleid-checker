@@ -71,6 +71,41 @@
   ]
  },
  {
+  "id": "2026D64416",
+  "docId": "06d3ec0d-04c9-4f62-bc14-c880ae810856",
+  "bestand": "DOCX",
+  "soort": "Schriftelijke vragen",
+  "datum": "2026-12-08",
+  "titel": null,
+  "onderwerp": "De toegankelijkheid van het Noodfonds Energie voor mensen onder bewindvoering",
+  "zaak": "2026Z27787",
+  "ministerie": "Sociale Zaken en Werkgelegenheid",
+  "ondertekenaar": "J.A. Vijlbrief",
+  "functie": "minister van Sociale Zaken en Werkgelegenheid",
+  "kamerstuk": null,
+  "dossiers": [],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/kamervragen/detail?id=2026Z27787&did=2026D64416",
+  "ministeries": [
+   "Sociale Zaken en Werkgelegenheid",
+   "Klimaat en Groene Groei"
+  ],
+  "indieners": [
+   {
+    "naam": "H. Vermeer",
+    "fractie": "BBB",
+    "relatie": "Eerste ondertekenaar"
+   },
+   {
+    "naam": "F.M. Wiersma",
+    "fractie": "BBB",
+    "relatie": "Mede ondertekenaar"
+   }
+  ]
+ },
+ {
   "id": "2026D64294",
   "docId": "d2cbb08c-cc72-46f0-8c39-d8e314c8e0ad",
   "bestand": "DOCX",
@@ -2990,17 +3025,23 @@
   "bestand": "DOCX",
   "soort": "Brief regering",
   "datum": "2026-11-18",
-  "titel": null,
+  "titel": "Vaststelling van de begrotingsstaten van Klimaat en Groene Groei (XXIII) voor het jaar 2027",
   "onderwerp": "Onderbouwing stikstofmaatregelen industrie (3.1. CW)",
   "zaak": "2026Z25529",
   "ministerie": "Klimaat en Groene Groei",
   "ondertekenaar": "S. van Veldhoven-van der Meer",
   "functie": "minister van Klimaat en Groene Groei",
-  "kamerstuk": null,
-  "dossiers": [],
+  "kamerstuk": "37020-XXIII-63",
+  "dossiers": [
+   {
+    "nummer": 37020,
+    "toevoeging": "XXIII",
+    "titel": "Vaststelling van de begrotingsstaten van Klimaat en Groene Groei (XXIII) voor het jaar 2027"
+   }
+  ],
   "sectoren": [
-   "natuur-stikstof-landbouw",
-   "klimaat-energie"
+   "klimaat-energie",
+   "natuur-stikstof-landbouw"
   ],
   "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z25529&did=2026D59060",
   "bijlagen": [
