@@ -43,6 +43,34 @@
   ]
  },
  {
+  "id": "2026D64292",
+  "docId": "35df48d2-0917-48a8-93ed-ae02e8daa477",
+  "bestand": "DOCX",
+  "soort": "Antwoord schriftelijke vragen",
+  "datum": "2026-12-08",
+  "titel": null,
+  "onderwerp": "Antwoord op vragen van de leden Kops en Mooiman over de afstandsnorm voor windturbines",
+  "zaak": "2026Z17698",
+  "ministerie": "Infrastructuur en Waterstaat",
+  "ondertekenaar": "A.W.H. Bertram",
+  "functie": "staatssecretaris van Infrastructuur en Waterstaat",
+  "kamerstuk": null,
+  "dossiers": [],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/kamervragen/detail?id=2026Z17698&did=2026D64292",
+  "bijlagen": [
+   {
+    "id": "2026D64293",
+    "titel": "Beslisnota bij antwoord op vragen van de leden Kops en Mooiman over de afstandsnorm voor windturbines",
+    "bestand": "PDF",
+    "docId": "f1a26fc3-20ca-4878-a35c-4bcda8454cf5",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D64293"
+   }
+  ]
+ },
+ {
   "id": "2026D64294",
   "docId": "d2cbb08c-cc72-46f0-8c39-d8e314c8e0ad",
   "bestand": "DOCX",
@@ -11438,7 +11466,7 @@
  {
   "id": "2026D46409",
   "docId": "7a58298d-91c9-4dc2-a9da-26d0cffc50a5",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "soort": "Verslag houdende een lijst van vragen en antwoorden",
   "datum": "2026-10-06",
   "titel": "Wijziging van de begrotingsstaat van het Klimaatfonds voor het jaar 2026 (wijziging samenhangende met de Miljoenennota)",
@@ -12040,7 +12068,7 @@
  {
   "id": "2026D48672",
   "docId": "b1719117-5eca-4317-bef2-9a37ff7d9857",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "soort": "Brief regering",
   "datum": "2026-10-05",
   "titel": "Maatschappelijk verantwoord ondernemen",
