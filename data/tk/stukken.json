@@ -71,6 +71,35 @@
   ]
  },
  {
+  "id": "2026D64546",
+  "docId": "257d1fa1-806c-4261-a86d-6144b0fee50d",
+  "bestand": "DOCX",
+  "soort": "Antwoord schriftelijke vragen",
+  "datum": "2026-12-08",
+  "titel": null,
+  "onderwerp": "Antwoord op vragen van het lid Van Huidekooper over het dreigende verdwijnen van plastic melkflessen en de gevolgen voor hoogwaardige recycling",
+  "zaak": "2026Z26212",
+  "ministerie": "Klimaat en Groene Groei",
+  "ondertekenaar": "S. van Veldhoven-van der Meer",
+  "functie": "minister van Klimaat en Groene Groei",
+  "kamerstuk": null,
+  "dossiers": [],
+  "sectoren": [
+   "circulair-vervuiling",
+   "klimaat-energie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/kamervragen/detail?id=2026Z26212&did=2026D64546",
+  "bijlagen": [
+   {
+    "id": "2026D64547",
+    "titel": "Beslisnota bij antwoord op vragen van het lid Van Huidekooper over het dreigende verdwijnen van plastic melkflessen en de gevolgen voor hoogwaardige recycling",
+    "bestand": "PDF",
+    "docId": "5ef0bdc9-a2c1-42ff-a74f-dd454c2e9c8a",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D64547"
+   }
+  ]
+ },
+ {
   "id": "2026D64292",
   "docId": "35df48d2-0917-48a8-93ed-ae02e8daa477",
   "bestand": "DOCX",
@@ -885,7 +914,7 @@
  {
   "id": "2026D62704",
   "docId": "7563dee5-82ec-449e-b311-9eac14dd17be",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "soort": "Schriftelijke vragen",
   "datum": "2026-12-02",
   "titel": null,
@@ -2890,14 +2919,20 @@
   "bestand": "DOCX",
   "soort": "Brief regering",
   "datum": "2026-11-19",
-  "titel": null,
+  "titel": "Natuurbeleid",
   "onderwerp": "Uitwerking agrarisch natuurbeheer",
   "zaak": "2026Z25611",
   "ministerie": "Landbouw, Visserij, Voedselzekerheid en Natuur",
   "ondertekenaar": "J. van Essen",
   "functie": "minister van Landbouw, Visserij, Voedselzekerheid en Natuur",
-  "kamerstuk": null,
-  "dossiers": [],
+  "kamerstuk": "33576-581",
+  "dossiers": [
+   {
+    "nummer": 33576,
+    "toevoeging": null,
+    "titel": "Natuurbeleid"
+   }
+  ],
   "sectoren": [
    "natuur-stikstof-landbouw"
   ],

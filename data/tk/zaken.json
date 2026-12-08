@@ -1,49 +1,5 @@
 [
  {
-  "id": "285afcb3-995a-4fc7-aaa3-ae079afb5a41",
-  "nummer": "2026Z27835",
-  "soort": "Amendement",
-  "titel": "Vaststelling van de begrotingsstaten van Volkshuisvesting en Ruimtelijke Ordening (XXII) voor het jaar 2027",
-  "onderwerp": "Amendement van de leden Klaver en Dassen over aanvullende middelen voor de verduurzaming van huizen, via het SPUK Lokale Aanpak Isolatie",
-  "citeertitel": null,
-  "gestartOp": "2026-12-08",
-  "vergaderjaar": "2026-2027",
-  "afgedaan": false,
-  "kabinetsappreciatie": "Nog niet bekend",
-  "behandelstatus": null,
-  "dossiers": [
-   {
-    "nummer": 37020,
-    "toevoeging": "XXII",
-    "titel": "Vaststelling van de begrotingsstaten van Volkshuisvesting en Ruimtelijke Ordening (XXII) voor het jaar 2027"
-   }
-  ],
-  "indieners": [
-   {
-    "naam": "J.F. Klaver",
-    "fractie": "PRO",
-    "relatie": "Indiener"
-   },
-   {
-    "naam": "L.A.J.M. Dassen",
-    "fractie": "Volt",
-    "relatie": "Medeindiener"
-   }
-  ],
-  "besluiten": [],
-  "uitslag": "in behandeling",
-  "stemtelling": null,
-  "sectoren": [
-   "klimaat-energie"
-  ],
-  "document": "2026D64532",
-  "docId": "7b1e4d51-da5d-43ec-a092-606afdeb1475",
-  "bestand": "DOCX",
-  "volgnummer": 51,
-  "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z27835&did=2026D64532",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z27835"
- },
- {
   "id": "be2ab62c-8168-419e-bac9-d98822a84bfb",
   "nummer": "2026Z27836",
   "soort": "Amendement",
@@ -86,6 +42,355 @@
   "volgnummer": 64,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z27836&did=2026D64534",
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z27836"
+ },
+ {
+  "id": "73584ed2-49f5-4945-bef4-f09c91afaf4a",
+  "nummer": "2026Z27838",
+  "soort": "Amendement",
+  "titel": "Vaststelling van de begrotingsstaat van het Klimaat- en Energiefonds voor het jaar 2027",
+  "onderwerp": "Amendement van de leden Klaver en Dassen over dekking voor investeringen in de verduurzaming van woningen",
+  "citeertitel": null,
+  "gestartOp": "2026-12-08",
+  "vergaderjaar": "2026-2027",
+  "afgedaan": false,
+  "kabinetsappreciatie": "Nog niet bekend",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 37020,
+    "toevoeging": "M",
+    "titel": "Vaststelling van de begrotingsstaat van het Klimaat- en Energiefonds voor het jaar 2027"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "J.F. Klaver",
+    "fractie": "PRO",
+    "relatie": "Indiener"
+   },
+   {
+    "naam": "L.A.J.M. Dassen",
+    "fractie": "Volt",
+    "relatie": "Medeindiener"
+   }
+  ],
+  "besluiten": [],
+  "uitslag": "in behandeling",
+  "stemtelling": null,
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "document": "2026D64538",
+  "docId": "fdbbdecf-0f3e-48ae-a6b0-91613d889c34",
+  "bestand": "DOCX",
+  "volgnummer": 8,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z27838&did=2026D64538",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z27838"
+ },
+ {
+  "id": "aaecec05-ef88-490d-8060-46334256298a",
+  "nummer": "2026Z27841",
+  "soort": "Motie",
+  "titel": "Milieuraad",
+  "onderwerp": "Motie van het lid Mathijsen c.s.",
+  "citeertitel": null,
+  "gestartOp": "2026-12-08",
+  "vergaderjaar": "2026-2027",
+  "afgedaan": false,
+  "kabinetsappreciatie": "Nog niet bekend",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 21501,
+    "toevoeging": "08",
+    "titel": "Milieuraad"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "A. Zalinyan",
+    "fractie": "PRO",
+    "relatie": "Medeindiener"
+   },
+   {
+    "naam": "I. Kostić",
+    "fractie": "PvdD",
+    "relatie": "Medeindiener"
+   },
+   {
+    "naam": "D.D. Mathijsen",
+    "fractie": "PvdD",
+    "relatie": "Indiener"
+   }
+  ],
+  "besluiten": [
+   {
+    "soort": null,
+    "tekst": null,
+    "stemmingssoort": null,
+    "datum": "2026-12-08",
+    "stemmen": []
+   }
+  ],
+  "uitslag": "in behandeling",
+  "stemtelling": null,
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "document": "2026D64553",
+  "docId": "0ae01df7-b9df-476c-8b32-8c9ee2f57936",
+  "bestand": "PDF",
+  "volgnummer": 1068,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z27841&did=2026D64553",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z27841",
+  "ingediendBij": {
+   "Nummer": "2026A09193",
+   "Soort": "Plenair debat (tweeminutendebat)",
+   "Onderwerp": "Tweeminutendebat Milieuraad d.d. 11 december 2026 (21 501-08, nr. 1066)",
+   "Datum": "2026-12-08T16:15:00+01:00",
+   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A09193"
+  }
+ },
+ {
+  "id": "c11e2d64-b2c6-41a6-8984-786110dc383f",
+  "nummer": "2026Z27844",
+  "soort": "Motie",
+  "titel": "Milieuraad",
+  "onderwerp": "Motie van het lid Huidekooper c.s.",
+  "citeertitel": null,
+  "gestartOp": "2026-12-08",
+  "vergaderjaar": "2026-2027",
+  "afgedaan": false,
+  "kabinetsappreciatie": "Nog niet bekend",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 21501,
+    "toevoeging": "08",
+    "titel": "Milieuraad"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "D.J. Huidekooper",
+    "fractie": "D66",
+    "relatie": "Indiener"
+   },
+   {
+    "naam": "J.M. Zwinkels",
+    "fractie": "CDA",
+    "relatie": "Medeindiener"
+   },
+   {
+    "naam": "A. Zalinyan",
+    "fractie": "PRO",
+    "relatie": "Medeindiener"
+   }
+  ],
+  "besluiten": [
+   {
+    "soort": null,
+    "tekst": null,
+    "stemmingssoort": null,
+    "datum": "2026-12-08",
+    "stemmen": []
+   }
+  ],
+  "uitslag": "in behandeling",
+  "stemtelling": null,
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "document": "2026D64565",
+  "docId": "14d69abe-b335-4226-b4ca-739d3e3ca30a",
+  "bestand": "PDF",
+  "volgnummer": 1070,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z27844&did=2026D64565",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z27844",
+  "ingediendBij": {
+   "Nummer": "2026A09193",
+   "Soort": "Plenair debat (tweeminutendebat)",
+   "Onderwerp": "Tweeminutendebat Milieuraad d.d. 11 december 2026 (21 501-08, nr. 1066)",
+   "Datum": "2026-12-08T16:15:00+01:00",
+   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A09193"
+  }
+ },
+ {
+  "id": "54713ada-5ffa-4f25-9fbe-d339c635a748",
+  "nummer": "2026Z27842",
+  "soort": "Motie",
+  "titel": "Milieuraad",
+  "onderwerp": "Motie van het lid Mathijsen c.s.",
+  "citeertitel": null,
+  "gestartOp": "2026-12-08",
+  "vergaderjaar": "2026-2027",
+  "afgedaan": false,
+  "kabinetsappreciatie": "Nog niet bekend",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 21501,
+    "toevoeging": "08",
+    "titel": "Milieuraad"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "D.D. Mathijsen",
+    "fractie": "PvdD",
+    "relatie": "Indiener"
+   },
+   {
+    "naam": "A. Zalinyan",
+    "fractie": "PRO",
+    "relatie": "Medeindiener"
+   },
+   {
+    "naam": "I. Kostić",
+    "fractie": "PvdD",
+    "relatie": "Medeindiener"
+   }
+  ],
+  "besluiten": [
+   {
+    "soort": null,
+    "tekst": null,
+    "stemmingssoort": null,
+    "datum": "2026-12-08",
+    "stemmen": []
+   }
+  ],
+  "uitslag": "in behandeling",
+  "stemtelling": null,
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "document": "2026D64558",
+  "docId": "70acfe8e-d8c4-4cc2-ab2b-4522cfea2e10",
+  "bestand": "PDF",
+  "volgnummer": 1069,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z27842&did=2026D64558",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z27842",
+  "ingediendBij": {
+   "Nummer": "2026A09193",
+   "Soort": "Plenair debat (tweeminutendebat)",
+   "Onderwerp": "Tweeminutendebat Milieuraad d.d. 11 december 2026 (21 501-08, nr. 1066)",
+   "Datum": "2026-12-08T16:15:00+01:00",
+   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A09193"
+  }
+ },
+ {
+  "id": "0429e48c-83a9-4ee1-9a4f-fc4392da66db",
+  "nummer": "2026Z27840",
+  "soort": "Motie",
+  "titel": "Milieuraad",
+  "onderwerp": "Motie van het lid Zalinyan c.s.",
+  "citeertitel": null,
+  "gestartOp": "2026-12-08",
+  "vergaderjaar": "2026-2027",
+  "afgedaan": false,
+  "kabinetsappreciatie": "Nog niet bekend",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 21501,
+    "toevoeging": "08",
+    "titel": "Milieuraad"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "I. Kostić",
+    "fractie": "PvdD",
+    "relatie": "Medeindiener"
+   },
+   {
+    "naam": "A. Zalinyan",
+    "fractie": "PRO",
+    "relatie": "Indiener"
+   },
+   {
+    "naam": "A.S. van Oosterhout",
+    "fractie": "PRO",
+    "relatie": "Medeindiener"
+   },
+   {
+    "naam": "D.D. Mathijsen",
+    "fractie": "PvdD",
+    "relatie": "Medeindiener"
+   }
+  ],
+  "besluiten": [
+   {
+    "soort": null,
+    "tekst": null,
+    "stemmingssoort": null,
+    "datum": "2026-12-08",
+    "stemmen": []
+   }
+  ],
+  "uitslag": "in behandeling",
+  "stemtelling": null,
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "document": "2026D64552",
+  "docId": "999683f5-d326-4602-80a5-1cd22b4eb067",
+  "bestand": "PDF",
+  "volgnummer": 1067,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z27840&did=2026D64552",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z27840",
+  "ingediendBij": {
+   "Nummer": "2026A09193",
+   "Soort": "Plenair debat (tweeminutendebat)",
+   "Onderwerp": "Tweeminutendebat Milieuraad d.d. 11 december 2026 (21 501-08, nr. 1066)",
+   "Datum": "2026-12-08T16:15:00+01:00",
+   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A09193"
+  }
+ },
+ {
+  "id": "285afcb3-995a-4fc7-aaa3-ae079afb5a41",
+  "nummer": "2026Z27835",
+  "soort": "Amendement",
+  "titel": "Vaststelling van de begrotingsstaten van Volkshuisvesting en Ruimtelijke Ordening (XXII) voor het jaar 2027",
+  "onderwerp": "Amendement van de leden Klaver en Dassen over aanvullende middelen voor de verduurzaming van huizen, via het SPUK Lokale Aanpak Isolatie",
+  "citeertitel": null,
+  "gestartOp": "2026-12-08",
+  "vergaderjaar": "2026-2027",
+  "afgedaan": false,
+  "kabinetsappreciatie": "Nog niet bekend",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 37020,
+    "toevoeging": "XXII",
+    "titel": "Vaststelling van de begrotingsstaten van Volkshuisvesting en Ruimtelijke Ordening (XXII) voor het jaar 2027"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "J.F. Klaver",
+    "fractie": "PRO",
+    "relatie": "Indiener"
+   },
+   {
+    "naam": "L.A.J.M. Dassen",
+    "fractie": "Volt",
+    "relatie": "Medeindiener"
+   }
+  ],
+  "besluiten": [],
+  "uitslag": "in behandeling",
+  "stemtelling": null,
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "document": "2026D64532",
+  "docId": "7b1e4d51-da5d-43ec-a092-606afdeb1475",
+  "bestand": "DOCX",
+  "volgnummer": 51,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z27835&did=2026D64532",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z27835"
  },
  {
   "id": "a582aed6-caa4-488c-971f-0184ca57befa",
@@ -407,7 +712,7 @@
   "citeertitel": null,
   "gestartOp": "2026-12-03",
   "vergaderjaar": "2026-2027",
-  "afgedaan": false,
+  "afgedaan": true,
   "kabinetsappreciatie": "Ontraden",
   "behandelstatus": null,
   "dossiers": [
@@ -436,9 +741,9 @@
   ],
   "besluiten": [
    {
-    "soort": null,
-    "tekst": null,
-    "stemmingssoort": null,
+    "soort": "Stemmen - verworpen",
+    "tekst": "Verworpen.",
+    "stemmingssoort": "Met handopsteken",
     "datum": "2026-12-08",
     "stemmen": []
    },
@@ -450,7 +755,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "verworpen",
   "stemtelling": null,
   "sectoren": [
    "ruimte-mobiliteit"
@@ -683,7 +988,7 @@
   "citeertitel": null,
   "gestartOp": "2026-12-03",
   "vergaderjaar": "2026-2027",
-  "afgedaan": false,
+  "afgedaan": true,
   "kabinetsappreciatie": "Ontraden",
   "behandelstatus": null,
   "dossiers": [
@@ -714,14 +1019,14 @@
     "stemmen": []
    },
    {
-    "soort": null,
-    "tekst": null,
-    "stemmingssoort": null,
+    "soort": "Stemmen - verworpen",
+    "tekst": "Verworpen.",
+    "stemmingssoort": "Met handopsteken",
     "datum": "2026-12-08",
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "verworpen",
   "stemtelling": null,
   "sectoren": [
    "ruimte-mobiliteit"
@@ -6724,7 +7029,7 @@
   "citeertitel": null,
   "gestartOp": "2026-11-24",
   "vergaderjaar": "2026-2027",
-  "afgedaan": false,
+  "afgedaan": true,
   "kabinetsappreciatie": "Ontraden",
   "behandelstatus": null,
   "dossiers": [
@@ -6757,14 +7062,14 @@
     "stemmen": []
    },
    {
-    "soort": null,
-    "tekst": null,
-    "stemmingssoort": null,
+    "soort": "Stemmen - verworpen",
+    "tekst": "Verworpen.",
+    "stemmingssoort": "Met handopsteken",
     "datum": "2026-12-08",
     "stemmen": []
    }
   ],
-  "uitslag": "aangehouden",
+  "uitslag": "verworpen",
   "stemtelling": null,
   "sectoren": [
    "water-adaptatie"

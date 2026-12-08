@@ -2900,7 +2900,7 @@
     "onderwerp": "Uitwerking agrarisch natuurbeheer",
     "stukken": [
      {
-      "kamerstuk": null,
+      "kamerstuk": "33576-581",
       "soort": "Brief regering",
       "datum": "2026-11-19",
       "onderwerp": "Uitwerking agrarisch natuurbeheer",
@@ -3091,7 +3091,10 @@
   ],
   "bewindspersonen": [],
   "ministeries": [],
-  "voorzitter": null,
+  "voorzitter": {
+   "naam": "J.M. Zwinkels",
+   "fractie": "CDA"
+  },
   "deelnemers": [
    {
     "naam": "D.D. Mathijsen",
@@ -3594,6 +3597,56 @@
       "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z27737&did=2026D64283"
      }
     ]
+   },
+   {
+    "volgorde": 3,
+    "onderwerp": "Moties ingediend tijdens het debat",
+    "stukken": [
+     {
+      "kamerstuk": "21501-08-1068",
+      "soort": "Motie",
+      "datum": "2026-12-08",
+      "onderwerp": "Motie van het lid Mathijsen c.s.",
+      "ondertekenaar": "D.D. Mathijsen",
+      "functie": "Tweede Kamerlid",
+      "zaak": "2026Z27841",
+      "document": "2026D64553",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z27841&did=2026D64553"
+     },
+     {
+      "kamerstuk": "21501-08-1070",
+      "soort": "Motie",
+      "datum": "2026-12-08",
+      "onderwerp": "Motie van het lid Huidekooper c.s.",
+      "ondertekenaar": "D.J. Huidekooper",
+      "functie": "Tweede Kamerlid",
+      "zaak": "2026Z27844",
+      "document": "2026D64565",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z27844&did=2026D64565"
+     },
+     {
+      "kamerstuk": "21501-08-1069",
+      "soort": "Motie",
+      "datum": "2026-12-08",
+      "onderwerp": "Motie van het lid Mathijsen c.s.",
+      "ondertekenaar": "D.D. Mathijsen",
+      "functie": "Tweede Kamerlid",
+      "zaak": "2026Z27842",
+      "document": "2026D64558",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z27842&did=2026D64558"
+     },
+     {
+      "kamerstuk": "21501-08-1067",
+      "soort": "Motie",
+      "datum": "2026-12-08",
+      "onderwerp": "Motie van het lid Zalinyan c.s.",
+      "ondertekenaar": "A. Zalinyan",
+      "functie": "Tweede Kamerlid",
+      "zaak": "2026Z27840",
+      "document": "2026D64552",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z27840&did=2026D64552"
+     }
+    ]
    }
   ],
   "bewindspersonen": [
@@ -3625,6 +3678,11 @@
    {
     "naam": "J.M. Zwinkels",
     "fractie": "CDA",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "D.J. Huidekooper",
+    "fractie": "D66",
     "functie": "Tweede Kamerlid"
    }
   ],
