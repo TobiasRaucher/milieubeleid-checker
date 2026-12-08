@@ -15009,7 +15009,7 @@
    "datum": "2026-09-28",
    "document": "2026D46760",
    "docId": "f64dfc67-33b9-4468-a0d7-b96e1b3dac32",
-   "bestand": "DOCX",
+   "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z20215&did=2026D46760"
   },
   {
@@ -15108,6 +15108,14 @@
    "titel": "Nota naar aanleiding van het tweede verslag",
    "datum": "2026-11-27",
    "link": "https://zoek.officielebekendmakingen.nl/kst-1282531.html",
+   "kamer": "Eerste Kamer"
+  },
+  {
+   "volgnummer": "M",
+   "soort": "Brief",
+   "titel": "Brief van de minister van KGG over de stand van zaken en aanpak toezicht op mestregelgeving en informatievoorziening herkomst groen gas",
+   "datum": "2026-12-04",
+   "link": "https://zoek.officielebekendmakingen.nl/kst-1284136.html",
    "kamer": "Eerste Kamer"
   }
  ],
