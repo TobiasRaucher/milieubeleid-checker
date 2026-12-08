@@ -1,5 +1,76 @@
 [
  {
+  "id": "2026D64279",
+  "docId": "fbc14c66-5421-4dd7-bc99-579c0710bfa1",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-08",
+  "titel": null,
+  "onderwerp": "Non-paper PFAS en onderzoeksrapport over de EU CO2-emmissienormen",
+  "zaak": "2026Z27736",
+  "ministerie": "Infrastructuur en Waterstaat",
+  "ondertekenaar": "A.W.H. Bertram",
+  "functie": "staatssecretaris van Infrastructuur en Waterstaat",
+  "kamerstuk": null,
+  "dossiers": [],
+  "sectoren": [
+   "klimaat-energie",
+   "circulair-vervuiling"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z27736&did=2026D64279",
+  "bijlagen": [
+   {
+    "id": "2026D64282",
+    "titel": "Beslisnota bij Kamerbrief over non-paper PFAS en onderzoeksrapport over de EU CO2-emmissienormen",
+    "bestand": "PDF",
+    "docId": "d64177c3-9027-4e38-a2fa-ee49e5bc7083",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D64282"
+   },
+   {
+    "id": "2026D64281",
+    "titel": "Inschatting effecten EU en Nederland bij afzwakking EU-beleid (CO2-norm 2035)",
+    "bestand": "PDF",
+    "docId": "3f5b00cd-e22f-4ff3-aaf4-e255a1dbb2ad",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D64281"
+   },
+   {
+    "id": "2026D64280",
+    "titel": "Non-paper to take action on the PFAS restriction",
+    "bestand": "PDF",
+    "docId": "414086b0-1832-48d3-a9e6-d68fa6b96cf5",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D64280"
+   }
+  ]
+ },
+ {
+  "id": "2026D64294",
+  "docId": "d2cbb08c-cc72-46f0-8c39-d8e314c8e0ad",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-08",
+  "titel": null,
+  "onderwerp": "Ontwikkelingen Aanschafsubsidieregeling Zero-Emissie Trucks (AanZET)",
+  "zaak": "2026Z27740",
+  "ministerie": "Infrastructuur en Waterstaat",
+  "ondertekenaar": "V.P.G. Karremans",
+  "functie": "minister van Infrastructuur en Waterstaat",
+  "kamerstuk": null,
+  "dossiers": [],
+  "sectoren": [
+   "ruimte-mobiliteit"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z27740&did=2026D64294",
+  "bijlagen": [
+   {
+    "id": "2026D64295",
+    "titel": "Beslisnota bij Kamerbrief over ontwikkelingen Aanschafsubsidieregeling Zero-Emissie Trucks (AanZET)",
+    "bestand": "PDF",
+    "docId": "3de6b382-8598-40fe-abc0-8d9bfc7286cc",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D64295"
+   }
+  ]
+ },
+ {
   "id": "2026D64206",
   "docId": "1aedba17-7dae-4765-b7af-2411d55c12f6",
   "bestand": "DOCX",
@@ -10451,7 +10522,7 @@
  {
   "id": "2026D50171",
   "docId": "eda49069-713a-47b2-9f65-fa9d57534ea1",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "soort": "Brief regering",
   "datum": "2026-10-09",
   "titel": "Kabinetsaanpak Klimaatbeleid",

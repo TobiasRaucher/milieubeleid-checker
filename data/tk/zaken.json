@@ -222527,7 +222527,7 @@
      {
       "fractie": "Gündoğan",
       "naam": "Gündoğan",
-      "soort": "Voor",
+      "soort": "Niet deelgenomen",
       "zetels": 1
      },
      {
@@ -222623,7 +222623,7 @@
      {
       "fractie": "Ephraim",
       "naam": "Ephraim",
-      "soort": "Voor",
+      "soort": "Niet deelgenomen",
       "zetels": 1
      },
      {
@@ -222665,7 +222665,7 @@
   ],
   "uitslag": "aangenomen",
   "stemtelling": {
-   "voor": 111,
+   "voor": 109,
    "tegen": 39,
    "datum": "2023-10-26"
   },
