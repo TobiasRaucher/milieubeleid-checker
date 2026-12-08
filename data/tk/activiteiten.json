@@ -2631,6 +2631,31 @@
   ]
  },
  {
+  "Id": "5c85d98f-290e-4337-93d1-6f53b504e278",
+  "Nummer": "2026A09349",
+  "Soort": "Plenair debat (tweeminutendebat)",
+  "Onderwerp": "(onder voorbehoud) Tweeminutendebat Landbouw- en Visserijraad d.d. 14 en 15 december 2026 (2026Z27203)",
+  "Datum": "2026-12-10T10:15:00+01:00",
+  "Aanvangstijd": "2026-12-10T10:15:00+01:00",
+  "Eindtijd": "2026-12-10T10:40:00+01:00",
+  "Locatie": null,
+  "Status": "Gepland",
+  "Voortouwnaam": "TK",
+  "Voortouwafkorting": "TK",
+  "Besloten": false,
+  "Noot": null,
+  "agendapunten": [],
+  "bewindspersonen": [],
+  "ministeries": [],
+  "voorzitter": null,
+  "deelnemers": [],
+  "zaal": "Plenaire zaal",
+  "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A09349",
+  "sectoren": [
+   "natuur-stikstof-landbouw"
+  ]
+ },
+ {
   "Id": "cc6e9f2d-3c0e-4b7f-bca2-d3dfea829574",
   "Nummer": "2026A01514",
   "Soort": "Procedurevergadering",
