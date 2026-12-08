@@ -1,5 +1,64 @@
 [
  {
+  "id": "a582aed6-caa4-488c-971f-0184ca57befa",
+  "nummer": "2026Z27697",
+  "soort": "Motie",
+  "titel": "Vaststelling van de begrotingsstaat van het Mobiliteitsfonds voor het jaar 2027",
+  "onderwerp": "Motie van de leden Prickaertz en Grinwis over middelen uit de terugsluisregeling van de vrachtwagenheffing inzetten voor parkeerplaatsen en voorzieningen voor vrachtwagens",
+  "citeertitel": null,
+  "gestartOp": "2026-12-07",
+  "vergaderjaar": "2026-2027",
+  "afgedaan": false,
+  "kabinetsappreciatie": "Nog niet bekend",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 37020,
+    "toevoeging": "A",
+    "titel": "Vaststelling van de begrotingsstaat van het Mobiliteitsfonds voor het jaar 2027"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "E.C. Prickaertz",
+    "fractie": "PVV",
+    "relatie": "Indiener"
+   },
+   {
+    "naam": "P.A. Grinwis",
+    "fractie": "ChristenUnie",
+    "relatie": "Medeindiener"
+   }
+  ],
+  "besluiten": [
+   {
+    "soort": "Ingediend",
+    "tekst": "Ingediend",
+    "stemmingssoort": null,
+    "datum": "2026-12-07",
+    "stemmen": []
+   }
+  ],
+  "uitslag": "in behandeling",
+  "stemtelling": null,
+  "sectoren": [
+   "ruimte-mobiliteit"
+  ],
+  "document": "2026D64193",
+  "docId": "b6d70162-9f56-4289-bb30-fd6d21a28dab",
+  "bestand": "PDF",
+  "volgnummer": 20,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z27697&did=2026D64193",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z27697",
+  "ingediendBij": {
+   "Nummer": "2026A02983",
+   "Soort": "Notaoverleg",
+   "Onderwerp": "Meerjarenprogramma Infrastructuur, Ruimte en Transport (MIRT)",
+   "Datum": "2026-12-07T10:00:00+01:00",
+   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A02983"
+  }
+ },
+ {
   "id": "62db0f62-475d-491e-b523-80aefeae68ab",
   "nummer": "2026Z27604",
   "soort": "Motie",
