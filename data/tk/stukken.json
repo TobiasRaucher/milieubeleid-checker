@@ -383,6 +383,31 @@
   ]
  },
  {
+  "id": "kst-1284308",
+  "kamer": "Eerste Kamer",
+  "soort": "Brief regering",
+  "ekSoort": "Brief",
+  "datum": "2026-12-07",
+  "titel": null,
+  "onderwerp": "Brief van de minister van LVVN ter aanbieding van Rapport Doelbereik stikstofgevoelige natuur beschermd onder de Vogel- en Habitatrichtlijn",
+  "zaak": null,
+  "ministerie": "Landbouw, Visserij, Voedselzekerheid en Natuur",
+  "ondertekenaar": null,
+  "functie": null,
+  "kamerstuk": "35334-CR",
+  "dossiers": [
+   {
+    "nummer": "35334",
+    "toevoeging": null,
+    "titel": "Problematiek rondom stikstof en PFAS"
+   }
+  ],
+  "sectoren": [
+   "natuur-stikstof-landbouw"
+  ],
+  "link": "https://zoek.officielebekendmakingen.nl/kst-1284308.html"
+ },
+ {
   "id": "2026D63602",
   "docId": "03508973-b99e-405d-9ee0-0d10a1d7f297",
   "bestand": "DOCX",
@@ -791,7 +816,7 @@
  {
   "id": "2026D62700",
   "docId": "2e43f677-d1e6-43a8-956a-082b779896f1",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "soort": "Schriftelijke vragen",
   "datum": "2026-12-02",
   "titel": null,
@@ -5290,7 +5315,7 @@
  {
   "id": "2026D56166",
   "docId": "55db2bc2-dc31-44e3-a869-010b90357c9b",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "soort": "Antwoord schriftelijke vragen",
   "datum": "2026-11-06",
   "titel": null,
@@ -13382,7 +13407,7 @@
   ]
  },
  {
-  "id": "kst-1272649",
+  "id": "kst-36800-XIV-O",
   "kamer": "Eerste Kamer",
   "soort": "Brief regering",
   "ekSoort": "Brief",
@@ -13393,10 +13418,10 @@
   "ministerie": "Landbouw, Visserij, Voedselzekerheid en Natuur",
   "ondertekenaar": null,
   "functie": null,
-  "kamerstuk": "36800 XIV-O",
+  "kamerstuk": "36800-XIV-O",
   "dossiers": [
    {
-    "nummer": "36800 XIV",
+    "nummer": "36800-XIV",
     "toevoeging": null,
     "titel": "Vaststelling van de begrotingsstaten van het Ministerie van Landbouw, Visserij, Voedselzekerheid en Natuur (XIV) en het Diergezondheidsfonds (F) voor het jaar 2026"
    }
@@ -13405,7 +13430,7 @@
    "klimaat-energie",
    "natuur-stikstof-landbouw"
   ],
-  "link": "https://zoek.officielebekendmakingen.nl/kst-1272649.html"
+  "link": "https://zoek.officielebekendmakingen.nl/kst-36800-XIV-O.html"
  },
  {
   "id": "2026D47478",

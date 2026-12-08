@@ -1,5 +1,93 @@
 [
  {
+  "id": "285afcb3-995a-4fc7-aaa3-ae079afb5a41",
+  "nummer": "2026Z27835",
+  "soort": "Amendement",
+  "titel": "Vaststelling van de begrotingsstaten van Volkshuisvesting en Ruimtelijke Ordening (XXII) voor het jaar 2027",
+  "onderwerp": "Amendement van de leden Klaver en Dassen over aanvullende middelen voor de verduurzaming van huizen, via het SPUK Lokale Aanpak Isolatie",
+  "citeertitel": null,
+  "gestartOp": "2026-12-08",
+  "vergaderjaar": "2026-2027",
+  "afgedaan": false,
+  "kabinetsappreciatie": "Nog niet bekend",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 37020,
+    "toevoeging": "XXII",
+    "titel": "Vaststelling van de begrotingsstaten van Volkshuisvesting en Ruimtelijke Ordening (XXII) voor het jaar 2027"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "J.F. Klaver",
+    "fractie": "PRO",
+    "relatie": "Indiener"
+   },
+   {
+    "naam": "L.A.J.M. Dassen",
+    "fractie": "Volt",
+    "relatie": "Medeindiener"
+   }
+  ],
+  "besluiten": [],
+  "uitslag": "in behandeling",
+  "stemtelling": null,
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "document": "2026D64532",
+  "docId": "7b1e4d51-da5d-43ec-a092-606afdeb1475",
+  "bestand": "DOCX",
+  "volgnummer": 51,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z27835&did=2026D64532",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z27835"
+ },
+ {
+  "id": "be2ab62c-8168-419e-bac9-d98822a84bfb",
+  "nummer": "2026Z27836",
+  "soort": "Amendement",
+  "titel": "Vaststelling van de begrotingsstaten van Klimaat en Groene Groei (XXIII) voor het jaar 2027",
+  "onderwerp": "Amendement van de leden Klaver en Dassen over aanvullende middelen voor de verduurzaming van woningen, via een verhoging van de middelen voor de Investeringssubsidie duurzame energie en energiebesparing (ISDE)",
+  "citeertitel": null,
+  "gestartOp": "2026-12-08",
+  "vergaderjaar": "2026-2027",
+  "afgedaan": false,
+  "kabinetsappreciatie": "Nog niet bekend",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 37020,
+    "toevoeging": "XXIII",
+    "titel": "Vaststelling van de begrotingsstaten van Klimaat en Groene Groei (XXIII) voor het jaar 2027"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "J.F. Klaver",
+    "fractie": "PRO",
+    "relatie": "Indiener"
+   },
+   {
+    "naam": "L.A.J.M. Dassen",
+    "fractie": "Volt",
+    "relatie": "Medeindiener"
+   }
+  ],
+  "besluiten": [],
+  "uitslag": "in behandeling",
+  "stemtelling": null,
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "document": "2026D64534",
+  "docId": "010c0070-f77f-4380-af43-f9ed9d55cef5",
+  "bestand": "DOCX",
+  "volgnummer": 64,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z27836&did=2026D64534",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z27836"
+ },
+ {
   "id": "a582aed6-caa4-488c-971f-0184ca57befa",
   "nummer": "2026Z27697",
   "soort": "Motie",
@@ -67,7 +155,7 @@
   "citeertitel": null,
   "gestartOp": "2026-12-07",
   "vergaderjaar": "2026-2027",
-  "afgedaan": false,
+  "afgedaan": true,
   "kabinetsappreciatie": "Niet beschikbaar bij gewijzigde moties en/of amendementen",
   "behandelstatus": null,
   "dossiers": [],
@@ -80,14 +168,14 @@
   ],
   "besluiten": [
    {
-    "soort": null,
-    "tekst": null,
-    "stemmingssoort": null,
+    "soort": "Stemmen - aangenomen",
+    "tekst": "Aangenomen.",
+    "stemmingssoort": "Met handopsteken",
     "datum": "2026-12-08",
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "aangenomen",
   "stemtelling": null,
   "sectoren": [
    "klimaat-energie"
@@ -148,7 +236,7 @@
   "citeertitel": null,
   "gestartOp": "2026-12-04",
   "vergaderjaar": "2026-2027",
-  "afgedaan": false,
+  "afgedaan": true,
   "kabinetsappreciatie": "Niet beschikbaar bij gewijzigde moties en/of amendementen",
   "behandelstatus": null,
   "dossiers": [],
@@ -196,14 +284,14 @@
   ],
   "besluiten": [
    {
-    "soort": null,
-    "tekst": null,
-    "stemmingssoort": null,
+    "soort": "Stemmen - aangenomen",
+    "tekst": "Aangenomen.",
+    "stemmingssoort": "Met handopsteken",
     "datum": "2026-12-08",
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "aangenomen",
   "stemtelling": null,
   "sectoren": [
    "klimaat-energie"
@@ -435,7 +523,7 @@
   "citeertitel": null,
   "gestartOp": "2026-12-03",
   "vergaderjaar": "2026-2027",
-  "afgedaan": false,
+  "afgedaan": true,
   "kabinetsappreciatie": "Oordeel Kamer",
   "behandelstatus": null,
   "dossiers": [
@@ -471,14 +559,14 @@
     "stemmen": []
    },
    {
-    "soort": null,
-    "tekst": null,
-    "stemmingssoort": null,
+    "soort": "Stemmen - aangenomen",
+    "tekst": "Aangenomen.",
+    "stemmingssoort": "Met handopsteken",
     "datum": "2026-12-08",
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "aangenomen",
   "stemtelling": null,
   "sectoren": [
    "financien"
@@ -689,14 +777,14 @@
   ],
   "besluiten": [
    {
-    "soort": null,
-    "tekst": null,
+    "soort": "Stemmen - aangehouden",
+    "tekst": "Aangehouden.",
     "stemmingssoort": null,
     "datum": "2026-12-08",
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "aangehouden",
   "stemtelling": null,
   "sectoren": [
    "klimaat-energie"
@@ -767,7 +855,7 @@
   "citeertitel": null,
   "gestartOp": "2026-12-03",
   "vergaderjaar": "2026-2027",
-  "afgedaan": false,
+  "afgedaan": true,
   "kabinetsappreciatie": "Oordeel Kamer",
   "behandelstatus": null,
   "dossiers": [
@@ -793,14 +881,14 @@
     "stemmen": []
    },
    {
-    "soort": null,
-    "tekst": null,
-    "stemmingssoort": null,
+    "soort": "Stemmen - aangenomen",
+    "tekst": "Aangenomen.",
+    "stemmingssoort": "Met handopsteken",
     "datum": "2026-12-08",
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "aangenomen",
   "stemtelling": null,
   "sectoren": [
    "klimaat-energie"
@@ -1184,8 +1272,8 @@
   ],
   "besluiten": [
    {
-    "soort": null,
-    "tekst": null,
+    "soort": "Stemmen - aangehouden",
+    "tekst": "Aangehouden.",
     "stemmingssoort": null,
     "datum": "2026-12-08",
     "stemmen": []
@@ -1519,7 +1607,7 @@
   "citeertitel": null,
   "gestartOp": "2026-11-30",
   "vergaderjaar": "2026-2027",
-  "afgedaan": false,
+  "afgedaan": true,
   "kabinetsappreciatie": "Oordeel Kamer",
   "behandelstatus": null,
   "dossiers": [
@@ -1558,9 +1646,9 @@
   ],
   "besluiten": [
    {
-    "soort": null,
-    "tekst": null,
-    "stemmingssoort": null,
+    "soort": "Stemmen - aangenomen",
+    "tekst": "Aangenomen.",
+    "stemmingssoort": "Met handopsteken",
     "datum": "2026-12-08",
     "stemmen": []
    },
@@ -1572,7 +1660,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "aangenomen",
   "stemtelling": null,
   "sectoren": [
    "klimaat-energie"
@@ -1600,7 +1688,7 @@
   "citeertitel": null,
   "gestartOp": "2026-11-30",
   "vergaderjaar": "2026-2027",
-  "afgedaan": false,
+  "afgedaan": true,
   "kabinetsappreciatie": "Oordeel Kamer",
   "behandelstatus": null,
   "dossiers": [
@@ -1626,14 +1714,14 @@
     "stemmen": []
    },
    {
-    "soort": null,
-    "tekst": null,
-    "stemmingssoort": null,
+    "soort": "Stemmen - aangenomen",
+    "tekst": "Aangenomen.",
+    "stemmingssoort": "Met handopsteken",
     "datum": "2026-12-08",
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "aangenomen",
   "stemtelling": null,
   "sectoren": [
    "klimaat-energie"
@@ -34953,8 +35041,8 @@
     "stemmen": []
    },
    {
-    "soort": null,
-    "tekst": null,
+    "soort": "Stemmen - aangehouden",
+    "tekst": "Aangehouden.",
     "stemmingssoort": null,
     "datum": "2026-12-08",
     "stemmen": []
