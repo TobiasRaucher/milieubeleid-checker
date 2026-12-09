@@ -137,6 +137,13 @@ gelijk(K([ap("Ingetrokken amendement", "Plenair debat (wetgeving)"), ap("Opnieuw
 gelijk([fetch_tk.TVV.search(t).groups() for t in ("over x (t.v.v. 37020-XIV-83)", "over y (t.v.v. 29383-412) ")], [("37020", "XIV", "83"), ("29383", None, "412")], "t.v.v.")
 gelijk(fetch_tk.tk_link("A1", False), "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=A1", "tk_link commissie")
 
+# status uit het onderwerp: de Kamer past de titel eerder aan dan de Status
+gelijk([fetch_tk.act_status({"Status": "Gepland", "Onderwerp": o}) for o in (
+    "Verduurzaming Industrie (VERPLAATST NAAR 13 januari 2027 vanwege plenair debat)", "Mestbeleid  TOT NADER ORDER UITGESTELD",
+    "Externe veiligheid - omgezet in een schriftelijk overleg", "GEANNULEERD - Aanwijzen van Natura 2000-gebied", "Kernenergie ")]
+    + [fetch_tk.act_status({"Status": "Uitgevoerd", "Onderwerp": "Wadden - verplaatst naar 8 oktober 2026"})],
+    ["Verplaatst", "Verplaatst", "Geannuleerd", "Geannuleerd", "Gepland", "Uitgevoerd"], "act_status")
+
 # relevantiepoort: wat bij de review geen thema kreeg gaat eruit, een vraag met haar antwoord samen; zonder mapping niets
 zs = {"Z1": {"nummer": "Z1"}, "Z2": {"nummer": "Z2"}}
 st = [{"id": "D1", "zaak": "Z9", "soort": "Schriftelijke vragen"}, {"id": "D2", "zaak": "Z9", "soort": "Antwoord schriftelijke vragen"}, {"id": "D3", "zaak": "Z8", "soort": "Brief regering"}]
