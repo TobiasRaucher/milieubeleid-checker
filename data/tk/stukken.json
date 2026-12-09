@@ -764,6 +764,16 @@
     "docId": "dbb62779-0a54-4b29-ad9c-931abba469aa",
     "link": "https://www.tweedekamer.nl/downloads/document?id=2026D63697"
    }
+  ],
+  "besluiten": [
+   {
+    "datum": "2026-12-08",
+    "activiteit": "2026A04786",
+    "commissie": "K&GG",
+    "teksten": [
+     "Inbrengdatum voor het stellen van vragen t.b.v. een schriftelijk overleg vaststellen op 17 december te 12.00 uur."
+    ]
+   }
   ]
  },
  {
@@ -1298,6 +1308,16 @@
     "bestand": "PDF",
     "docId": "fdf69933-0d11-4154-924e-35150fd5bc76",
     "link": "https://www.tweedekamer.nl/downloads/document?id=2026D62496"
+   }
+  ],
+  "besluiten": [
+   {
+    "datum": "2026-12-08",
+    "activiteit": "2026A04786",
+    "commissie": "K&GG",
+    "teksten": [
+     "Betrekken bij het plenaire debat over de te maken keuzes ten aanzien van het Nederlandse gasbeleid"
+    ]
    }
   ]
  },
@@ -8836,7 +8856,7 @@
    {
     "id": "2026D56248",
     "docId": "0e6b70b2-995f-4c5b-8aad-fe9f53d78829",
-    "bestand": "DOCX",
+    "bestand": "PDF",
     "datum": "2026-11-06",
     "link": "https://www.tweedekamer.nl/kamerstukken/kamervragen/detail?id=2026Z22748&did=2026D56248"
    }
@@ -13098,7 +13118,7 @@
  {
   "id": "2026D48231",
   "docId": "cb80c304-b9ec-4f01-a2cc-a72753d176a2",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "soort": "Brief regering",
   "datum": "2026-10-02",
   "titel": "Maatschappelijk verantwoord ondernemen",
