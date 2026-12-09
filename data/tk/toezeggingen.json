@@ -2579,15 +2579,21 @@
  {
   "nummer": "TZ202606-126",
   "tekst": "De Kamer wordt schriftelijk geïnformeerd over de vraag of het ministerie een overzicht heeft van de nationale koppen op EU-regelgeving op het gebied van de externe veiligheid.",
-  "status": "Openstaand",
+  "status": "Afgedaan",
   "ministerie": "Infrastructuur en Waterstaat",
   "bewindspersoon": "A.W.H. Bertram",
   "functie": "Staatssecretaris van Infrastructuur en Waterstaat",
   "activiteit": "2025A07711",
   "datum": "2026-06-12",
-  "nakoming": null,
-  "gewijzigd": "2026-10-26",
-  "brieven": []
+  "nakoming": "2026-12-08",
+  "gewijzigd": "2026-12-09",
+  "brieven": [
+   {
+    "id": "2026D64608",
+    "datum": "2026-12-08",
+    "onderwerp": "Verzamelbrief omgevingsveiligheid 2026"
+   }
+  ]
  },
  {
   "nummer": "TZ202606-125",

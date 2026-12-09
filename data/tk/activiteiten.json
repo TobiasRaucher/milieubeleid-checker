@@ -118,6 +118,31 @@
   ]
  },
  {
+  "Id": "9ccfe127-741b-4f25-ad03-c650e1c731c0",
+  "Nummer": "2026A07987",
+  "Soort": "Procedurevergadering",
+  "Onderwerp": "Procedurevergadering commissie Klimaat en Groene Groei",
+  "Datum": "2027-05-19T10:00:00+02:00",
+  "Aanvangstijd": "2027-05-19T10:00:00+02:00",
+  "Eindtijd": "2027-05-19T11:00:00+02:00",
+  "Locatie": null,
+  "Status": "Gepland",
+  "Voortouwnaam": "vaste commissie voor Klimaat en Groene Groei",
+  "Voortouwafkorting": "K&GG",
+  "Besloten": false,
+  "Noot": null,
+  "agendapunten": [],
+  "bewindspersonen": [],
+  "voorzitter": null,
+  "deelnemers": [],
+  "zaal": null,
+  "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A07987",
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "besluitenlijst": null
+ },
+ {
   "Id": "299bc15b-3e1a-47f1-8d8c-3fe839ff2c84",
   "Nummer": "2026A07688",
   "Soort": "Commissiedebat",
@@ -192,6 +217,31 @@
   "sectoren": [
    "klimaat-energie"
   ]
+ },
+ {
+  "Id": "dc219928-b3a4-40be-a6f4-91fcca646566",
+  "Nummer": "2026A07985",
+  "Soort": "Procedurevergadering",
+  "Onderwerp": "Procedurevergadering commissie Klimaat en Groene Groei",
+  "Datum": "2027-04-21T10:00:00+02:00",
+  "Aanvangstijd": "2027-04-21T10:00:00+02:00",
+  "Eindtijd": "2027-04-21T11:00:00+02:00",
+  "Locatie": null,
+  "Status": "Gepland",
+  "Voortouwnaam": "vaste commissie voor Klimaat en Groene Groei",
+  "Voortouwafkorting": "K&GG",
+  "Besloten": false,
+  "Noot": null,
+  "agendapunten": [],
+  "bewindspersonen": [],
+  "voorzitter": null,
+  "deelnemers": [],
+  "zaal": null,
+  "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A07985",
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "besluitenlijst": null
  },
  {
   "Id": "caf7fd66-c258-47d7-8ed6-073ffad1d09f",
@@ -312,6 +362,56 @@
   ]
  },
  {
+  "Id": "3ae10b3f-f97e-4bfd-8b8c-2ed43d77e7d0",
+  "Nummer": "2026A07984",
+  "Soort": "Procedurevergadering",
+  "Onderwerp": "Procedurevergadering commissie Klimaat en Groene Groei",
+  "Datum": "2027-04-07T10:00:00+02:00",
+  "Aanvangstijd": "2027-04-07T10:00:00+02:00",
+  "Eindtijd": "2027-04-07T11:00:00+02:00",
+  "Locatie": null,
+  "Status": "Gepland",
+  "Voortouwnaam": "vaste commissie voor Klimaat en Groene Groei",
+  "Voortouwafkorting": "K&GG",
+  "Besloten": false,
+  "Noot": null,
+  "agendapunten": [],
+  "bewindspersonen": [],
+  "voorzitter": null,
+  "deelnemers": [],
+  "zaal": null,
+  "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A07984",
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "besluitenlijst": null
+ },
+ {
+  "Id": "4180c76a-3d85-49af-8d76-2626efa89af6",
+  "Nummer": "2026A07982",
+  "Soort": "Procedurevergadering",
+  "Onderwerp": "Procedurevergadering commissie Klimaat en Groene Groei",
+  "Datum": "2027-03-24T10:00:00+01:00",
+  "Aanvangstijd": "2027-03-24T10:00:00+01:00",
+  "Eindtijd": "2027-03-24T11:00:00+01:00",
+  "Locatie": null,
+  "Status": "Gepland",
+  "Voortouwnaam": "vaste commissie voor Klimaat en Groene Groei",
+  "Voortouwafkorting": "K&GG",
+  "Besloten": false,
+  "Noot": null,
+  "agendapunten": [],
+  "bewindspersonen": [],
+  "voorzitter": null,
+  "deelnemers": [],
+  "zaal": null,
+  "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A07982",
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "besluitenlijst": null
+ },
+ {
   "Id": "81086f26-5c9a-4094-897a-e591a4d306d2",
   "Nummer": "2026A09048",
   "Soort": "Commissiedebat",
@@ -388,6 +488,31 @@
   ]
  },
  {
+  "Id": "59109a3f-3a10-4d62-addb-05885ddf8bd6",
+  "Nummer": "2026A07981",
+  "Soort": "Procedurevergadering",
+  "Onderwerp": "Procedurevergadering commissie Klimaat en Groene Groei",
+  "Datum": "2027-03-10T10:00:00+01:00",
+  "Aanvangstijd": "2027-03-10T10:00:00+01:00",
+  "Eindtijd": "2027-03-10T11:00:00+01:00",
+  "Locatie": null,
+  "Status": "Gepland",
+  "Voortouwnaam": "vaste commissie voor Klimaat en Groene Groei",
+  "Voortouwafkorting": "K&GG",
+  "Besloten": false,
+  "Noot": null,
+  "agendapunten": [],
+  "bewindspersonen": [],
+  "voorzitter": null,
+  "deelnemers": [],
+  "zaal": null,
+  "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A07981",
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "besluitenlijst": null
+ },
+ {
   "Id": "aa3a998e-83ad-4661-a50c-04db61d61498",
   "Nummer": "2026A07947",
   "Soort": "Commissiedebat",
@@ -445,6 +570,239 @@
   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A07947",
   "sectoren": [
    "water-adaptatie"
+  ]
+ },
+ {
+  "Id": "8e071bd8-2b1b-49a3-90d7-609209686cd8",
+  "Nummer": "2026A07979",
+  "Soort": "Procedurevergadering",
+  "Onderwerp": "Procedurevergadering commissie Klimaat en Groene Groei",
+  "Datum": "2027-02-17T10:00:00+01:00",
+  "Aanvangstijd": "2027-02-17T10:00:00+01:00",
+  "Eindtijd": "2027-02-17T10:30:00+01:00",
+  "Locatie": null,
+  "Status": "Gepland",
+  "Voortouwnaam": "vaste commissie voor Klimaat en Groene Groei",
+  "Voortouwafkorting": "K&GG",
+  "Besloten": false,
+  "Noot": null,
+  "agendapunten": [],
+  "bewindspersonen": [],
+  "voorzitter": null,
+  "deelnemers": [],
+  "zaal": null,
+  "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A07979",
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "besluitenlijst": null
+ },
+ {
+  "Id": "a0da8593-46a8-4457-b68f-305bc6d848b2",
+  "Nummer": "2026A09407",
+  "Soort": "Commissiedebat",
+  "Onderwerp": "Mijnbouw ",
+  "Datum": "2027-02-10T10:00:00+01:00",
+  "Aanvangstijd": "2027-02-10T10:00:00+01:00",
+  "Eindtijd": "2027-02-10T14:00:00+01:00",
+  "Locatie": null,
+  "Status": "Gepland",
+  "Voortouwnaam": "vaste commissie voor Klimaat en Groene Groei",
+  "Voortouwafkorting": "K&GG",
+  "Besloten": false,
+  "Noot": "De spreektijd is vastgesteld op 5 minuten per fractie",
+  "agendapunten": [
+   {
+    "volgorde": 1,
+    "onderwerp": "Beantwoording vragen gesteld tijdens het commissiedebat Mijnbouw van 3 juni 2026, over het ontwerpbesluit Havenmond, de zoutwinning door Frisia onder de Waddenzee",
+    "stukken": [
+     {
+      "kamerstuk": "32849-314",
+      "soort": "Brief regering",
+      "datum": "2026-06-05",
+      "onderwerp": "Beantwoording vragen gesteld tijdens het commissiedebat Mijnbouw van 3 juni 2026, over het ontwerpbesluit Havenmond, de zoutwinning door Frisia onder de Waddenzee",
+      "ondertekenaar": "J. de Bat",
+      "functie": "staatssecretaris van Economische Zaken en Klimaat",
+      "zaak": "2026Z12209",
+      "document": "2026D27706",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z12209&did=2026D27706"
+     }
+    ]
+   },
+   {
+    "volgorde": 2,
+    "onderwerp": "Schadeafhandeling Geelbroek",
+    "stukken": [
+     {
+      "kamerstuk": "32849-315",
+      "soort": "Brief regering",
+      "datum": "2026-06-30",
+      "onderwerp": "Schadeafhandeling Geelbroek",
+      "ondertekenaar": "J. de Bat",
+      "functie": "staatssecretaris van Economische Zaken en Klimaat",
+      "zaak": "2026Z14966",
+      "document": "2026D33630",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z14966&did=2026D33630"
+     }
+    ]
+   },
+   {
+    "volgorde": 3,
+    "onderwerp": "Jaarverslag Delfstoffen en Aardwarmte",
+    "stukken": [
+     {
+      "kamerstuk": "36800-XXIII-59",
+      "soort": "Brief regering",
+      "datum": "2026-08-28",
+      "onderwerp": "Jaarverslag Delfstoffen en Aardwarmte",
+      "ondertekenaar": "S. van Veldhoven-van der Meer",
+      "functie": "minister van Klimaat en Groene Groei",
+      "zaak": "2026Z17385",
+      "document": "2026D39673",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z17385&did=2026D39673"
+     }
+    ]
+   },
+   {
+    "volgorde": 4,
+    "onderwerp": "Vervolg ruimtelijke samenhang windparken en mijnbouwactiviteiten op zee",
+    "stukken": [
+     {
+      "kamerstuk": "34682-255",
+      "soort": "Brief regering",
+      "datum": "2026-07-06",
+      "onderwerp": "Vervolg ruimtelijke samenhang windparken en mijnbouwactiviteiten op zee",
+      "ondertekenaar": "S. van Veldhoven-van der Meer",
+      "functie": "minister van Klimaat en Groene Groei",
+      "zaak": "2026Z15872",
+      "document": "2026D35714",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z15872&did=2026D35714"
+     }
+    ]
+   },
+   {
+    "volgorde": 5,
+    "onderwerp": "Subsidiebeschikking HyStock ondergrondse waterstofopslag",
+    "stukken": [
+     {
+      "kamerstuk": "29023-720",
+      "soort": "Brief regering",
+      "datum": "2026-07-03",
+      "onderwerp": "Subsidiebeschikking HyStock ondergrondse waterstofopslag",
+      "ondertekenaar": "S. van Veldhoven-van der Meer",
+      "functie": "minister van Klimaat en Groene Groei",
+      "zaak": "2026Z15783",
+      "document": "2026D35425",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z15783&did=2026D35425"
+     }
+    ]
+   },
+   {
+    "volgorde": 6,
+    "onderwerp": "Schadeafhandeling Geelbroek",
+    "stukken": [
+     {
+      "kamerstuk": "32849-325",
+      "soort": "Brief regering",
+      "datum": "2026-09-09",
+      "onderwerp": "Schadeafhandeling Geelbroek",
+      "ondertekenaar": "J. de Bat",
+      "functie": "staatssecretaris van Economische Zaken en Klimaat",
+      "zaak": "2026Z18353",
+      "document": "2026D41973",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z18353&did=2026D41973"
+     }
+    ]
+   },
+   {
+    "volgorde": 7,
+    "onderwerp": "Voortgang afhandeling mijnbouwschade Limburg",
+    "stukken": [
+     {
+      "kamerstuk": "32849-326",
+      "soort": "Brief regering",
+      "datum": "2026-09-29",
+      "onderwerp": "Voortgang afhandeling mijnbouwschade Limburg",
+      "ondertekenaar": "J. de Bat",
+      "functie": "staatssecretaris van Economische Zaken en Klimaat",
+      "zaak": "2026Z20388",
+      "document": "2026D47131",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z20388&did=2026D47131"
+     }
+    ]
+   },
+   {
+    "volgorde": 8,
+    "onderwerp": "Verbetering automatische detectie van aardbevingen door het KNMI",
+    "stukken": [
+     {
+      "kamerstuk": "32849-327",
+      "soort": "Brief regering",
+      "datum": "2026-11-02",
+      "onderwerp": "Verbetering automatische detectie van aardbevingen door het KNMI",
+      "ondertekenaar": "J. de Bat",
+      "functie": "staatssecretaris van Economische Zaken en Klimaat",
+      "zaak": "2026Z23795",
+      "document": "2026D54911",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z23795&did=2026D54911"
+     }
+    ]
+   },
+   {
+    "volgorde": 9,
+    "onderwerp": "Voortgangsrapportage sectorakkoord gaswinning in de energietransitie",
+    "stukken": [
+     {
+      "kamerstuk": "33529-1398",
+      "soort": "Brief regering",
+      "datum": "2026-11-10",
+      "onderwerp": "Voortgangsrapportage sectorakkoord gaswinning in de energietransitie",
+      "ondertekenaar": "S. van Veldhoven-van der Meer",
+      "functie": "minister van Klimaat en Groene Groei",
+      "zaak": "2026Z24595",
+      "document": "2026D56769",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z24595&did=2026D56769"
+     }
+    ]
+   },
+   {
+    "volgorde": 10,
+    "onderwerp": "Advies seismisch risicobeheersing gezamenlijke adviseurs",
+    "stukken": [
+     {
+      "kamerstuk": null,
+      "soort": "Brief regering",
+      "datum": "2026-12-01",
+      "onderwerp": "Advies seismisch risicobeheersing gezamenlijke adviseurs",
+      "ondertekenaar": "S. van Veldhoven-van der Meer",
+      "functie": "minister van Klimaat en Groene Groei",
+      "zaak": "2026Z26960",
+      "document": "2026D62445",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z26960&did=2026D62445"
+     }
+    ]
+   }
+  ],
+  "bewindspersonen": [
+   {
+    "naam": "J. de Bat",
+    "functie": "staatssecretaris van Economische Zaken en Klimaat"
+   },
+   {
+    "naam": "S. van Veldhoven-van der Meer",
+    "functie": "minister van Klimaat en Groene Groei"
+   }
+  ],
+  "ministeries": [
+   "Economische Zaken en Klimaat",
+   "Klimaat en Groene Groei"
+  ],
+  "voorzitter": null,
+  "deelnemers": [],
+  "zaal": "Troelstrazaal",
+  "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A09407",
+  "sectoren": [
+   "klimaat-energie"
   ]
  },
  {
@@ -1417,7 +1775,7 @@
   ]
  },
  {
-  "Id": "a0da8593-46a8-4457-b68f-305bc6d848b2",
+  "Id": "f0b9abd3-a2fb-418b-b406-08e97b4d2ae3",
   "Nummer": "2026A05097",
   "Soort": "Commissiedebat",
   "Onderwerp": "Mijnbouw (VERPLAATST NAAR 10 februari 2027)",
@@ -1425,349 +1783,30 @@
   "Aanvangstijd": "2027-01-13T10:00:00+01:00",
   "Eindtijd": "2027-01-13T14:00:00+01:00",
   "Locatie": null,
-  "Status": "Gepland",
+  "Status": "Verplaatst",
   "Voortouwnaam": "vaste commissie voor Klimaat en Groene Groei",
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
   "Noot": "De spreektijd is vastgesteld op 5 minuten per fractie",
-  "agendapunten": [
-   {
-    "volgorde": 1,
-    "onderwerp": "Beantwoording vragen gesteld tijdens het commissiedebat Mijnbouw van 3 juni 2026, over het ontwerpbesluit Havenmond, de zoutwinning door Frisia onder de Waddenzee",
-    "stukken": [
-     {
-      "kamerstuk": "32849-314",
-      "soort": "Brief regering",
-      "datum": "2026-06-05",
-      "onderwerp": "Beantwoording vragen gesteld tijdens het commissiedebat Mijnbouw van 3 juni 2026, over het ontwerpbesluit Havenmond, de zoutwinning door Frisia onder de Waddenzee",
-      "ondertekenaar": "J. de Bat",
-      "functie": "staatssecretaris van Economische Zaken en Klimaat",
-      "zaak": "2026Z12209",
-      "document": "2026D27706",
-      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z12209&did=2026D27706"
-     }
-    ]
-   },
-   {
-    "volgorde": 2,
-    "onderwerp": "Schadeafhandeling Geelbroek",
-    "stukken": [
-     {
-      "kamerstuk": "32849-315",
-      "soort": "Brief regering",
-      "datum": "2026-06-30",
-      "onderwerp": "Schadeafhandeling Geelbroek",
-      "ondertekenaar": "J. de Bat",
-      "functie": "staatssecretaris van Economische Zaken en Klimaat",
-      "zaak": "2026Z14966",
-      "document": "2026D33630",
-      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z14966&did=2026D33630"
-     }
-    ]
-   },
-   {
-    "volgorde": 3,
-    "onderwerp": "Jaarverslag Delfstoffen en Aardwarmte",
-    "stukken": [
-     {
-      "kamerstuk": "36800-XXIII-59",
-      "soort": "Brief regering",
-      "datum": "2026-08-28",
-      "onderwerp": "Jaarverslag Delfstoffen en Aardwarmte",
-      "ondertekenaar": "S. van Veldhoven-van der Meer",
-      "functie": "minister van Klimaat en Groene Groei",
-      "zaak": "2026Z17385",
-      "document": "2026D39673",
-      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z17385&did=2026D39673"
-     }
-    ]
-   },
-   {
-    "volgorde": 4,
-    "onderwerp": "Vervolg ruimtelijke samenhang windparken en mijnbouwactiviteiten op zee",
-    "stukken": [
-     {
-      "kamerstuk": "34682-255",
-      "soort": "Brief regering",
-      "datum": "2026-07-06",
-      "onderwerp": "Vervolg ruimtelijke samenhang windparken en mijnbouwactiviteiten op zee",
-      "ondertekenaar": "S. van Veldhoven-van der Meer",
-      "functie": "minister van Klimaat en Groene Groei",
-      "zaak": "2026Z15872",
-      "document": "2026D35714",
-      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z15872&did=2026D35714"
-     }
-    ]
-   },
-   {
-    "volgorde": 5,
-    "onderwerp": "Subsidiebeschikking HyStock ondergrondse waterstofopslag",
-    "stukken": [
-     {
-      "kamerstuk": "29023-720",
-      "soort": "Brief regering",
-      "datum": "2026-07-03",
-      "onderwerp": "Subsidiebeschikking HyStock ondergrondse waterstofopslag",
-      "ondertekenaar": "S. van Veldhoven-van der Meer",
-      "functie": "minister van Klimaat en Groene Groei",
-      "zaak": "2026Z15783",
-      "document": "2026D35425",
-      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z15783&did=2026D35425"
-     }
-    ]
-   },
-   {
-    "volgorde": 6,
-    "onderwerp": "Schadeafhandeling Geelbroek",
-    "stukken": [
-     {
-      "kamerstuk": "32849-325",
-      "soort": "Brief regering",
-      "datum": "2026-09-09",
-      "onderwerp": "Schadeafhandeling Geelbroek",
-      "ondertekenaar": "J. de Bat",
-      "functie": "staatssecretaris van Economische Zaken en Klimaat",
-      "zaak": "2026Z18353",
-      "document": "2026D41973",
-      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z18353&did=2026D41973"
-     }
-    ]
-   },
-   {
-    "volgorde": 7,
-    "onderwerp": "Voortgang afhandeling mijnbouwschade Limburg",
-    "stukken": [
-     {
-      "kamerstuk": "32849-326",
-      "soort": "Brief regering",
-      "datum": "2026-09-29",
-      "onderwerp": "Voortgang afhandeling mijnbouwschade Limburg",
-      "ondertekenaar": "J. de Bat",
-      "functie": "staatssecretaris van Economische Zaken en Klimaat",
-      "zaak": "2026Z20388",
-      "document": "2026D47131",
-      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z20388&did=2026D47131"
-     }
-    ]
-   },
-   {
-    "volgorde": 8,
-    "onderwerp": "Verbetering automatische detectie van aardbevingen door het KNMI",
-    "stukken": [
-     {
-      "kamerstuk": "32849-327",
-      "soort": "Brief regering",
-      "datum": "2026-11-02",
-      "onderwerp": "Verbetering automatische detectie van aardbevingen door het KNMI",
-      "ondertekenaar": "J. de Bat",
-      "functie": "staatssecretaris van Economische Zaken en Klimaat",
-      "zaak": "2026Z23795",
-      "document": "2026D54911",
-      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z23795&did=2026D54911"
-     }
-    ]
-   },
-   {
-    "volgorde": 9,
-    "onderwerp": "Voortgangsrapportage sectorakkoord gaswinning in de energietransitie",
-    "stukken": [
-     {
-      "kamerstuk": "33529-1398",
-      "soort": "Brief regering",
-      "datum": "2026-11-10",
-      "onderwerp": "Voortgangsrapportage sectorakkoord gaswinning in de energietransitie",
-      "ondertekenaar": "S. van Veldhoven-van der Meer",
-      "functie": "minister van Klimaat en Groene Groei",
-      "zaak": "2026Z24595",
-      "document": "2026D56769",
-      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z24595&did=2026D56769"
-     }
-    ]
-   }
-  ],
-  "bewindspersonen": [
-   {
-    "naam": "J. de Bat",
-    "functie": "staatssecretaris van Economische Zaken en Klimaat"
-   },
-   {
-    "naam": "S. van Veldhoven-van der Meer",
-    "functie": "minister van Klimaat en Groene Groei"
-   }
-  ],
-  "ministeries": [
-   "Economische Zaken en Klimaat",
-   "Klimaat en Groene Groei"
-  ],
+  "agendapunten": [],
+  "bewindspersonen": [],
+  "ministeries": [],
   "voorzitter": null,
   "deelnemers": [],
-  "zaal": "Thorbeckezaal",
+  "zaal": null,
   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A05097",
   "sectoren": [
    "klimaat-energie"
   ]
  },
  {
-  "Id": "d7d74ce7-aa28-44bc-a7ab-42609765b48e",
-  "Nummer": "2026A06382",
-  "Soort": "Plenair debat (wetgeving)",
-  "Onderwerp": "Wijziging van de Wet milieubeheer en de Wet op de economische delicten in verband met een jaarverplichting voor het vervangen van het waterstofgebruik door exploitanten van industriële installaties in de industrie door het gebruik van hernieuwbare brandstoffen van niet-biologische oorsprong ter ondersteuning van het behalen van het doel in de richtlijn (EU) 2018/2001 van het Europees Parlement en de Raad van 11 december 2018 ter bevordering van het gebruik van energie uit hernieuwbare bronnen (PbEU 2018, L 328) ter bevordering van het verbruik van hernieuwbare brandstoffen van niet-biologische oorsprong in de industrie (Wet jaarverplichting hernieuwbare brandstoffen van niet-biologische oorsprong in de industrie) (36936)",
-  "Datum": "2027-01-11T00:00:00+01:00",
-  "Aanvangstijd": null,
-  "Eindtijd": null,
-  "Locatie": null,
-  "Status": "Gepland",
-  "Voortouwnaam": "TK",
-  "Voortouwafkorting": "TK",
-  "Besloten": false,
-  "Noot": null,
-  "agendapunten": [
-   {
-    "volgorde": 1,
-    "onderwerp": "Wijziging van de Wet milieubeheer en de Wet op de economische delicten in verband met een jaarverplichting voor het vervangen van het waterstofgebruik door exploitanten van industriële installaties in de industrie door het gebruik van hernieuwbare brandstoffen van niet-biologische oorsprong ter ondersteuning van het behalen van het doel in de richtlijn (EU) 2018/2001 van het Europees Parlement en de Raad van 11 december 2018 ter bevordering van het gebruik van energie uit hernieuwbare bronnen (PbEU 2018, L 328) ter bevordering van het verbruik van hernieuwbare brandstoffen van niet-biologische oorsprong in de industrie (Wet jaarverplichting hernieuwbare brandstoffen van niet-biologische oorsprong in de industrie) (36936)",
-    "stukken": [
-     {
-      "kamerstuk": "36936-7",
-      "soort": "Nota van wijziging",
-      "datum": "2026-09-03",
-      "onderwerp": "Nota van wijziging",
-      "ondertekenaar": "S. van Veldhoven-van der Meer",
-      "functie": "minister van Klimaat en Groene Groei",
-      "zaak": "2026Z09131",
-      "document": "2026D40327",
-      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z09131&did=2026D40327"
-     }
-    ]
-   }
-  ],
-  "bewindspersonen": [],
-  "ministeries": [
-   "Klimaat en Groene Groei"
-  ],
-  "voorzitter": null,
-  "deelnemers": [
-   {
-    "naam": "P.A. Grinwis",
-    "fractie": "ChristenUnie",
-    "functie": "Tweede Kamerlid"
-   }
-  ],
-  "zaal": "Plenaire zaal",
-  "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A06382",
-  "sectoren": [
-   "circulair-vervuiling",
-   "klimaat-energie",
-   "water-adaptatie"
-  ]
- },
- {
-  "Id": "93249401-37e3-4489-a614-c032f1a06a7e",
-  "Nummer": "2026A09084",
-  "Soort": "Plenair debat (wetgeving)",
-  "Onderwerp": "Voorstel van wet van het lid Ouwehand tot wijziging van de Wet dieren en de Wet op de economische delicten in verband met het waarborgen van de beloofde omslag naar een dierwaardige veehouderij (De nieuwe dierenwet) (36562) voortzetting",
-  "Datum": "2027-01-11T00:00:00+01:00",
-  "Aanvangstijd": null,
-  "Eindtijd": null,
-  "Locatie": null,
-  "Status": "Gepland",
-  "Voortouwnaam": "TK",
-  "Voortouwafkorting": "TK",
-  "Besloten": false,
-  "Noot": null,
-  "agendapunten": [
-   {
-    "volgorde": 1,
-    "onderwerp": "Voorstel van wet van het lid Ouwehand tot wijziging van de Wet dieren en de Wet op de economische delicten in verband met het uitfaseren van de bio-industrie en het waarborgen van een dierwaardige veehouderij",
-    "stukken": [
-     {
-      "kamerstuk": "36562-14",
-      "soort": "Brief lid / fractie",
-      "datum": "2026-11-26",
-      "onderwerp": "Brief van de initiatiefnemer over de HUF-toets die door de Nederlandse Voedsel- en Warenautoriteit (NVWA) is uitgevoerd ten behoeve van het initiatiefwetsvoorstel van het lid Ouwehand tot wijziging van de Wet dieren en de Wet op de economische delicten in verband met het uitfaseren van de bio-industrie en het waarborgen van een dierwaardige veehouderij",
-      "ondertekenaar": "E. Ouwehand",
-      "functie": "Tweede Kamerlid",
-      "zaak": "2024Z09210",
-      "document": "2026D61088",
-      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2024Z09210&did=2026D61088"
-     }
-    ]
-   }
-  ],
-  "bewindspersonen": [
-   {
-    "naam": "E. Ouwehand",
-    "functie": "Tweede Kamerlid"
-   },
-   {
-    "naam": "S.P.A. Erkens",
-    "functie": "staatssecretaris van Landbouw, Visserij, Voedselzekerheid en Natuur"
-   }
-  ],
-  "ministeries": [
-   "Landbouw, Visserij, Voedselzekerheid en Natuur"
-  ],
-  "voorzitter": null,
-  "deelnemers": [
-   {
-    "naam": "C.A.M. van der Plas",
-    "fractie": "BBB",
-    "functie": "Tweede Kamerlid"
-   },
-   {
-    "naam": "I. Kostić",
-    "fractie": "PvdD",
-    "functie": "Tweede Kamerlid"
-   },
-   {
-    "naam": "S.M. Beckerman",
-    "fractie": "SP",
-    "functie": "Tweede Kamerlid"
-   },
-   {
-    "naam": "A. Podt",
-    "fractie": "D66",
-    "functie": "Tweede Kamerlid"
-   },
-   {
-    "naam": "L. Bromet",
-    "fractie": "PRO",
-    "functie": "Tweede Kamerlid"
-   },
-   {
-    "naam": "D.A. Ergin",
-    "fractie": "DENK",
-    "functie": "Tweede Kamerlid"
-   },
-   {
-    "naam": "D.J.G. Graus",
-    "fractie": "PVV",
-    "functie": "Tweede Kamerlid"
-   },
-   {
-    "naam": "R. den Hollander",
-    "fractie": "VVD",
-    "functie": "Tweede Kamerlid"
-   },
-   {
-    "naam": "J.C. Koorevaar",
-    "fractie": "CDA",
-    "functie": "Tweede Kamerlid"
-   }
-  ],
-  "zaal": "Plenaire zaal",
-  "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A09084",
-  "sectoren": [
-   "natuur-stikstof-landbouw"
-  ]
- },
- {
   "Id": "72da4199-b2ec-4f4e-9a19-53071d8e1ab4",
-  "Nummer": "2026A02571",
+  "Nummer": "2026A09409",
   "Soort": "Commissiedebat",
-  "Onderwerp": "Verduurzaming Industrie (VERPLAATST NAAR 13 JANUARI 2027)",
-  "Datum": "2026-12-17T13:00:00+01:00",
-  "Aanvangstijd": "2026-12-17T13:00:00+01:00",
-  "Eindtijd": "2026-12-17T17:00:00+01:00",
+  "Onderwerp": "Verduurzaming Industrie ",
+  "Datum": "2027-01-13T10:00:00+01:00",
+  "Aanvangstijd": "2027-01-13T10:00:00+01:00",
+  "Eindtijd": "2027-01-13T14:00:00+01:00",
   "Locatie": null,
   "Status": "Gepland",
   "Voortouwnaam": "vaste commissie voor Klimaat en Groene Groei",
@@ -2040,6 +2079,184 @@
   },
   "deelnemers": [],
   "zaal": "Thorbeckezaal",
+  "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A09409",
+  "sectoren": [
+   "klimaat-energie"
+  ]
+ },
+ {
+  "Id": "d7d74ce7-aa28-44bc-a7ab-42609765b48e",
+  "Nummer": "2026A06382",
+  "Soort": "Plenair debat (wetgeving)",
+  "Onderwerp": "Wijziging van de Wet milieubeheer en de Wet op de economische delicten in verband met een jaarverplichting voor het vervangen van het waterstofgebruik door exploitanten van industriële installaties in de industrie door het gebruik van hernieuwbare brandstoffen van niet-biologische oorsprong ter ondersteuning van het behalen van het doel in de richtlijn (EU) 2018/2001 van het Europees Parlement en de Raad van 11 december 2018 ter bevordering van het gebruik van energie uit hernieuwbare bronnen (PbEU 2018, L 328) ter bevordering van het verbruik van hernieuwbare brandstoffen van niet-biologische oorsprong in de industrie (Wet jaarverplichting hernieuwbare brandstoffen van niet-biologische oorsprong in de industrie) (36936)",
+  "Datum": "2027-01-11T00:00:00+01:00",
+  "Aanvangstijd": null,
+  "Eindtijd": null,
+  "Locatie": null,
+  "Status": "Gepland",
+  "Voortouwnaam": "TK",
+  "Voortouwafkorting": "TK",
+  "Besloten": false,
+  "Noot": null,
+  "agendapunten": [
+   {
+    "volgorde": 1,
+    "onderwerp": "Wijziging van de Wet milieubeheer en de Wet op de economische delicten in verband met een jaarverplichting voor het vervangen van het waterstofgebruik door exploitanten van industriële installaties in de industrie door het gebruik van hernieuwbare brandstoffen van niet-biologische oorsprong ter ondersteuning van het behalen van het doel in de richtlijn (EU) 2018/2001 van het Europees Parlement en de Raad van 11 december 2018 ter bevordering van het gebruik van energie uit hernieuwbare bronnen (PbEU 2018, L 328) ter bevordering van het verbruik van hernieuwbare brandstoffen van niet-biologische oorsprong in de industrie (Wet jaarverplichting hernieuwbare brandstoffen van niet-biologische oorsprong in de industrie) (36936)",
+    "stukken": [
+     {
+      "kamerstuk": "36936-7",
+      "soort": "Nota van wijziging",
+      "datum": "2026-09-03",
+      "onderwerp": "Nota van wijziging",
+      "ondertekenaar": "S. van Veldhoven-van der Meer",
+      "functie": "minister van Klimaat en Groene Groei",
+      "zaak": "2026Z09131",
+      "document": "2026D40327",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z09131&did=2026D40327"
+     }
+    ]
+   }
+  ],
+  "bewindspersonen": [],
+  "ministeries": [
+   "Klimaat en Groene Groei"
+  ],
+  "voorzitter": null,
+  "deelnemers": [
+   {
+    "naam": "P.A. Grinwis",
+    "fractie": "ChristenUnie",
+    "functie": "Tweede Kamerlid"
+   }
+  ],
+  "zaal": "Plenaire zaal",
+  "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A06382",
+  "sectoren": [
+   "circulair-vervuiling",
+   "klimaat-energie",
+   "water-adaptatie"
+  ]
+ },
+ {
+  "Id": "93249401-37e3-4489-a614-c032f1a06a7e",
+  "Nummer": "2026A09084",
+  "Soort": "Plenair debat (wetgeving)",
+  "Onderwerp": "Voorstel van wet van het lid Ouwehand tot wijziging van de Wet dieren en de Wet op de economische delicten in verband met het waarborgen van de beloofde omslag naar een dierwaardige veehouderij (De nieuwe dierenwet) (36562) voortzetting",
+  "Datum": "2027-01-11T00:00:00+01:00",
+  "Aanvangstijd": null,
+  "Eindtijd": null,
+  "Locatie": null,
+  "Status": "Gepland",
+  "Voortouwnaam": "TK",
+  "Voortouwafkorting": "TK",
+  "Besloten": false,
+  "Noot": null,
+  "agendapunten": [
+   {
+    "volgorde": 1,
+    "onderwerp": "Voorstel van wet van het lid Ouwehand tot wijziging van de Wet dieren en de Wet op de economische delicten in verband met het uitfaseren van de bio-industrie en het waarborgen van een dierwaardige veehouderij",
+    "stukken": [
+     {
+      "kamerstuk": "36562-14",
+      "soort": "Brief lid / fractie",
+      "datum": "2026-11-26",
+      "onderwerp": "Brief van de initiatiefnemer over de HUF-toets die door de Nederlandse Voedsel- en Warenautoriteit (NVWA) is uitgevoerd ten behoeve van het initiatiefwetsvoorstel van het lid Ouwehand tot wijziging van de Wet dieren en de Wet op de economische delicten in verband met het uitfaseren van de bio-industrie en het waarborgen van een dierwaardige veehouderij",
+      "ondertekenaar": "E. Ouwehand",
+      "functie": "Tweede Kamerlid",
+      "zaak": "2024Z09210",
+      "document": "2026D61088",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2024Z09210&did=2026D61088"
+     }
+    ]
+   }
+  ],
+  "bewindspersonen": [
+   {
+    "naam": "E. Ouwehand",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "S.P.A. Erkens",
+    "functie": "staatssecretaris van Landbouw, Visserij, Voedselzekerheid en Natuur"
+   }
+  ],
+  "ministeries": [
+   "Landbouw, Visserij, Voedselzekerheid en Natuur"
+  ],
+  "voorzitter": null,
+  "deelnemers": [
+   {
+    "naam": "C.A.M. van der Plas",
+    "fractie": "BBB",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "I. Kostić",
+    "fractie": "PvdD",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "S.M. Beckerman",
+    "fractie": "SP",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "A. Podt",
+    "fractie": "D66",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "L. Bromet",
+    "fractie": "PRO",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "D.A. Ergin",
+    "fractie": "DENK",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "D.J.G. Graus",
+    "fractie": "PVV",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "R. den Hollander",
+    "fractie": "VVD",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "J.C. Koorevaar",
+    "fractie": "CDA",
+    "functie": "Tweede Kamerlid"
+   }
+  ],
+  "zaal": "Plenaire zaal",
+  "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A09084",
+  "sectoren": [
+   "natuur-stikstof-landbouw"
+  ]
+ },
+ {
+  "Id": "a48b0848-320c-4a1a-b208-c796f8a64197",
+  "Nummer": "2026A02571",
+  "Soort": "Commissiedebat",
+  "Onderwerp": "Verduurzaming Industrie (VERPLAATST NAAR 13 JANUARI 2027)",
+  "Datum": "2026-12-17T13:00:00+01:00",
+  "Aanvangstijd": "2026-12-17T13:00:00+01:00",
+  "Eindtijd": "2026-12-17T17:00:00+01:00",
+  "Locatie": null,
+  "Status": "Verplaatst",
+  "Voortouwnaam": "vaste commissie voor Klimaat en Groene Groei",
+  "Voortouwafkorting": "K&GG",
+  "Besloten": false,
+  "Noot": "<span style=\"color:rgb(51, 51, 51); font-size:11px\">De spreektijd is vastgesteld op 5 minuten per fractie in eerste termijn</span>",
+  "agendapunten": [],
+  "bewindspersonen": [],
+  "ministeries": [],
+  "voorzitter": null,
+  "deelnemers": [],
+  "zaal": null,
   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A02571",
   "sectoren": [
    "klimaat-energie"
@@ -2284,7 +2501,7 @@
     "stukken": []
    },
    {
-    "volgorde": 20,
+    "volgorde": 19,
     "onderwerp": "Toezegging stand van zaken milieuvergunningen Defensie",
     "zaken": [
      "2026Z27855"
@@ -2859,7 +3076,23 @@
   "bewindspersonen": [],
   "ministeries": [],
   "voorzitter": null,
-  "deelnemers": [],
+  "deelnemers": [
+   {
+    "naam": "C.A.M. van der Plas",
+    "fractie": "BBB",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "E. Ouwehand",
+    "fractie": "PvdD",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "A. Podt",
+    "fractie": "D66",
+    "functie": "Tweede Kamerlid"
+   }
+  ],
   "zaal": "Plenaire zaal",
   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A09349",
   "sectoren": [
@@ -3246,7 +3479,7 @@
   "Aanvangstijd": "2026-12-09T13:00:00+01:00",
   "Eindtijd": "2026-12-09T15:15:00+01:00",
   "Locatie": null,
-  "Status": "Gepland",
+  "Status": "Uitgevoerd",
   "Voortouwnaam": "vaste commissie voor Klimaat en Groene Groei",
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
@@ -3344,11 +3577,6 @@
    },
    {
     "naam": "A.S. van Oosterhout",
-    "fractie": "PRO",
-    "functie": "Tweede Kamerlid"
-   },
-   {
-    "naam": "S.C. Kröger",
     "fractie": "PRO",
     "functie": "Tweede Kamerlid"
    },
@@ -3687,7 +3915,7 @@
      "2026Z27912"
     ],
     "besluiten": [
-     "Het commissiedebat Verduurzaming industrie uitstellen en kort na het kerstreces opnieuw inplannen.",
+     "Het commissiedebat Verduurzaming industrie uitstellen tot kort na het kerstreces, bij voorkeur plannen op 13 januari 2027 in plaats van het commissiedebat Mijnbouw.",
      "De minister zal worden verzocht ten behoeve van het plenaire debat over Energiearmoede een brief aan de Kamer te doen toekomen naar aanleiding van het bericht van de Autoriteit Consument en Markt  “ACM stelt maximumtarieven warmte 2027 vast”.",
      "De brief 'het ontwerpbesluit tot actualisatie van de energiebesparingsplicht' (30196, nr. 863) en het verslag van het schriftelijk overleg daarover (30196, nr. 865) agenderen voor het commissiedebat Verduurzaming Industrie",
      "De op het overzicht vermelde verzoeken bij de commissie-RvW die hieronder als apart agendapunt staan vermeld, zijn door een meerderheid van de commissie gesteund."
@@ -3728,8 +3956,11 @@
      "2026Z14605",
      "2026Z27053"
     ],
-    "besluiten": [],
-    "voorstel": true,
+    "besluiten": [
+     "Agenderen voor een wetgevingsoverleg met een duur van zes uur.",
+     "Betrekken bij de verdere behandeling van het wetsvoorstel."
+    ],
+    "voorstel": false,
     "stukken": []
    },
    {
@@ -3786,8 +4017,10 @@
     "zaken": [
      "2026Z26960"
     ],
-    "besluiten": [],
-    "voorstel": true,
+    "besluiten": [
+     "Agenderen voor het commissiedebat Mijnbouw op 13 januari 2027."
+    ],
+    "voorstel": false,
     "stukken": []
    },
    {
@@ -3796,8 +4029,10 @@
     "zaken": [
      "2026Z26989"
     ],
-    "besluiten": [],
-    "voorstel": true,
+    "besluiten": [
+     "Ten behoeve van de strategische procedurevergadering op 28 januari 2027 zal de voorbereidingsgroep Planning commissiedebatten, bestaande uit de leden Klos, Müller, Van Oosterhout en Zwinkels, mede op basis van de planningsbrief met een voorstel komen voor de planning van commissiedebatten tot het zomerreces 2027."
+    ],
+    "voorstel": false,
     "stukken": []
    },
    {
@@ -3818,8 +4053,10 @@
     "zaken": [
      "2026Z27509"
     ],
-    "besluiten": [],
-    "voorstel": true,
+    "besluiten": [
+     "De voorbereidingsgroep Planning commissiedebatten zal een voorstel doen voor de behandeling dit stuk."
+    ],
+    "voorstel": false,
     "stukken": []
    },
    {
@@ -3830,8 +4067,10 @@
      "2026Z15313",
      "2026Z07681"
     ],
-    "besluiten": [],
-    "voorstel": true,
+    "besluiten": [
+     "De voorbereidingsgroep Planning commissiedebatten zal een voorstel doen voor de behandeling dit stuk."
+    ],
+    "voorstel": false,
     "stukken": []
    },
    {
@@ -84052,7 +84291,7 @@
   "Aanvangstijd": null,
   "Eindtijd": null,
   "Locatie": null,
-  "Status": "Gepland",
+  "Status": "Verplaatst",
   "Voortouwnaam": "vaste commissie voor Klimaat en Groene Groei",
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
@@ -84149,7 +84388,7 @@
   "Aanvangstijd": null,
   "Eindtijd": null,
   "Locatie": null,
-  "Status": "Gepland",
+  "Status": "Verplaatst",
   "Voortouwnaam": "vaste commissie voor Klimaat en Groene Groei",
   "Voortouwafkorting": "K&GG",
   "Besloten": false,
@@ -85157,7 +85396,7 @@
   "Aanvangstijd": null,
   "Eindtijd": null,
   "Locatie": null,
-  "Status": "Gepland",
+  "Status": "Verplaatst",
   "Voortouwnaam": "vaste commissie voor Landbouw, Visserij, Voedselzekerheid en Natuur",
   "Voortouwafkorting": "LVVN",
   "Besloten": false,

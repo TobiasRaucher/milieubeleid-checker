@@ -245,6 +245,50 @@
   }
  },
  {
+  "id": "3624ac0d-98e0-4d9d-bfdb-e834073d137f",
+  "nummer": "2026Z28014",
+  "soort": "Amendement",
+  "titel": "Vaststelling van de begrotingsstaten van het Ministerie van Infrastructuur en Waterstaat (XII) voor het jaar 2027",
+  "onderwerp": "Amendement van de leden Goudzwaard en Van den Berg over het in plaats van stimulatie van waterstof inzetten op elektrisch aangedreven wegtransport",
+  "citeertitel": null,
+  "gestartOp": "2026-12-09",
+  "vergaderjaar": "2026-2027",
+  "afgedaan": false,
+  "kabinetsappreciatie": "Nog niet bekend",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 37020,
+    "toevoeging": "XII",
+    "titel": "Vaststelling van de begrotingsstaten van het Ministerie van Infrastructuur en Waterstaat (XII) voor het jaar 2027"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "M. Goudzwaard",
+    "fractie": "JA21",
+    "relatie": "Indiener"
+   },
+   {
+    "naam": "D.J. van den Berg",
+    "fractie": "JA21",
+    "relatie": "Medeindiener"
+   }
+  ],
+  "besluiten": [],
+  "uitslag": "in behandeling",
+  "stemtelling": null,
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "document": "2026D64922",
+  "docId": "495d1dfa-c3d2-4a44-9da1-d7ab8cd6a23e",
+  "bestand": "DOCX",
+  "volgnummer": 70,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z28014&did=2026D64922",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z28014"
+ },
+ {
   "id": "be2ab62c-8168-419e-bac9-d98822a84bfb",
   "nummer": "2026Z27836",
   "soort": "Amendement",
@@ -689,7 +733,7 @@
   ],
   "document": "2026D64649",
   "docId": "a92039ba-c92c-44ac-bf6a-9fe71281f012",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "volgnummer": 146,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z27896&did=2026D64649",
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z27896",
@@ -90849,8 +90893,8 @@
   ],
   "besluiten": [
    {
-    "soort": null,
-    "tekst": null,
+    "soort": "Agenderen - wetgevingsoverleg",
+    "tekst": "Agenderen voor een wetgevingsoverleg met een duur van zes uur.",
     "stemmingssoort": null,
     "datum": "2026-12-08",
     "stemmen": []

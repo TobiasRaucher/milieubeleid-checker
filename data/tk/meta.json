@@ -1,8 +1,8 @@
 {
- "bijgewerkt": "2026-12-09T13:12:04+00:00",
+ "bijgewerkt": "2026-12-09T14:15:11+00:00",
  "status": "ok",
- "aantalZaken": 1588,
- "aantalActiviteiten": 647,
+ "aantalZaken": 1589,
+ "aantalActiviteiten": 655,
  "aantalStukken": 1838,
  "aantalVerzoeken": 128,
  "aantalToezeggingen": 404,
@@ -12,7 +12,7 @@
   "verzoeken": 0
  },
  "teksten": {
-  "ob": 1368,
+  "ob": 1369,
   "pdf": 99
  },
  "fouten": [],
