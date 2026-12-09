@@ -61,7 +61,7 @@ function main() {
     const uid = `${d}-${i.titel || ""}`.toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 60);
     r.push("BEGIN:VEVENT", `UID:${uid}@milieuradar`, `DTSTAMP:${stempel}`, `DTSTART;VALUE=DATE:${d.replace(/-/g, "")}`, `DTEND;VALUE=DATE:${dagPlus(d, 1).replace(/-/g, "")}`,
       vouw(`SUMMARY:${esc(`${i.type || "Mijlpaal"}: ${i.titel || ""}`)}`));
-    if (i.url) r.push(vouw(`URL:${i.url}`), vouw(`DESCRIPTION:${esc(i.url)}`));
+    r.push(vouw(`URL:${i.url}`), vouw(`DESCRIPTION:${esc(`Volgens ${i.bron || "bron"} van ${i.brondatum}: ${i.citaat || ""}\n${i.url}`)}`));
     r.push("TRANSP:TRANSPARENT", "END:VEVENT");
   }
   r.push("END:VCALENDAR");
