@@ -1,5 +1,250 @@
 [
  {
+  "id": "e245c447-759d-476a-9b95-36e8c12c90b6",
+  "nummer": "2026Z27919",
+  "soort": "Motie",
+  "titel": "Raad voor Vervoer, Telecommunicatie en Energie",
+  "onderwerp": "Motie van het lid Van den Berg over de voorgestelde verlenging van de terugverdientijd bij de energiebesparingsplicht van vijf naar zeven jaar uitstellen",
+  "citeertitel": null,
+  "gestartOp": "2026-12-09",
+  "vergaderjaar": "2026-2027",
+  "afgedaan": false,
+  "kabinetsappreciatie": "Nog niet bekend",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 21501,
+    "toevoeging": "33",
+    "titel": "Raad voor Vervoer, Telecommunicatie en Energie"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "D.J. van den Berg",
+    "fractie": "JA21",
+    "relatie": "Indiener"
+   }
+  ],
+  "besluiten": [
+   {
+    "soort": null,
+    "tekst": null,
+    "stemmingssoort": null,
+    "datum": "2026-12-09",
+    "stemmen": []
+   },
+   {
+    "soort": null,
+    "tekst": null,
+    "stemmingssoort": null,
+    "datum": "2026-12-09",
+    "stemmen": []
+   }
+  ],
+  "uitslag": "in behandeling",
+  "stemtelling": null,
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "document": "2026D64708",
+  "docId": "ed72c30a-857e-401a-887f-7cc83391d098",
+  "bestand": "PDF",
+  "volgnummer": 1274,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z27919&did=2026D64708",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z27919",
+  "ingediendBij": {
+   "Nummer": "2026A09195",
+   "Soort": "Plenair debat (tweeminutendebat)",
+   "Onderwerp": "Tweeminutendebat Energieraad (formeel) d.d. 10 december 2026 en klimaatonderwerpen Milieuraad (formeel) d.d. 11 december 2026 (CD 8/12)",
+   "Datum": "2026-12-09T10:15:00+01:00",
+   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A09195"
+  }
+ },
+ {
+  "id": "92eeb776-1c1b-4658-aaa6-91e6bd98358b",
+  "nummer": "2026Z27920",
+  "soort": "Motie",
+  "titel": "Raad voor Vervoer, Telecommunicatie en Energie",
+  "onderwerp": "Motie van het lid Van den Berg over uiterlijk met de voorjaarsnota 2027 een besluit nemen over het opheffen van de nationale kop op de IKC-ETS",
+  "citeertitel": null,
+  "gestartOp": "2026-12-09",
+  "vergaderjaar": "2026-2027",
+  "afgedaan": false,
+  "kabinetsappreciatie": "Nog niet bekend",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 21501,
+    "toevoeging": "33",
+    "titel": "Raad voor Vervoer, Telecommunicatie en Energie"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "D.J. van den Berg",
+    "fractie": "JA21",
+    "relatie": "Indiener"
+   }
+  ],
+  "besluiten": [
+   {
+    "soort": null,
+    "tekst": null,
+    "stemmingssoort": null,
+    "datum": "2026-12-09",
+    "stemmen": []
+   },
+   {
+    "soort": null,
+    "tekst": null,
+    "stemmingssoort": null,
+    "datum": "2026-12-09",
+    "stemmen": []
+   }
+  ],
+  "uitslag": "in behandeling",
+  "stemtelling": null,
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "document": "2026D64709",
+  "docId": "42a472fc-97a0-40db-8a0f-e1040f07794c",
+  "bestand": "PDF",
+  "volgnummer": 1275,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z27920&did=2026D64709",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z27920",
+  "ingediendBij": {
+   "Nummer": "2026A09195",
+   "Soort": "Plenair debat (tweeminutendebat)",
+   "Onderwerp": "Tweeminutendebat Energieraad (formeel) d.d. 10 december 2026 en klimaatonderwerpen Milieuraad (formeel) d.d. 11 december 2026 (CD 8/12)",
+   "Datum": "2026-12-09T10:15:00+01:00",
+   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A09195"
+  }
+ },
+ {
+  "id": "a7be0dd8-18a7-4abc-badc-fae5d99b90f7",
+  "nummer": "2026Z27923",
+  "soort": "Motie",
+  "titel": "Raad voor Vervoer, Telecommunicatie en Energie",
+  "onderwerp": "Motie van het lid Van Oosterhout over pleiten voor een raffinagevisie in lijn met de Europese klimaatdoelen",
+  "citeertitel": null,
+  "gestartOp": "2026-12-09",
+  "vergaderjaar": "2026-2027",
+  "afgedaan": false,
+  "kabinetsappreciatie": "Nog niet bekend",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 21501,
+    "toevoeging": "33",
+    "titel": "Raad voor Vervoer, Telecommunicatie en Energie"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "A.S. van Oosterhout",
+    "fractie": "PRO",
+    "relatie": "Indiener"
+   }
+  ],
+  "besluiten": [
+   {
+    "soort": null,
+    "tekst": null,
+    "stemmingssoort": null,
+    "datum": "2026-12-09",
+    "stemmen": []
+   },
+   {
+    "soort": null,
+    "tekst": null,
+    "stemmingssoort": null,
+    "datum": "2026-12-09",
+    "stemmen": []
+   }
+  ],
+  "uitslag": "in behandeling",
+  "stemtelling": null,
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "document": "2026D64714",
+  "docId": "6dc0bf29-3893-4e47-bcb4-884e45be4128",
+  "bestand": "PDF",
+  "volgnummer": 1277,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z27923&did=2026D64714",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z27923",
+  "ingediendBij": {
+   "Nummer": "2026A09195",
+   "Soort": "Plenair debat (tweeminutendebat)",
+   "Onderwerp": "Tweeminutendebat Energieraad (formeel) d.d. 10 december 2026 en klimaatonderwerpen Milieuraad (formeel) d.d. 11 december 2026 (CD 8/12)",
+   "Datum": "2026-12-09T10:15:00+01:00",
+   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A09195"
+  }
+ },
+ {
+  "id": "aa5d15cf-5409-4430-b3e8-d1780ed630be",
+  "nummer": "2026Z27922",
+  "soort": "Motie",
+  "titel": "Raad voor Vervoer, Telecommunicatie en Energie",
+  "onderwerp": "Motie van het lid Van Oosterhout over de inzet op het gebied van vraagcreatie concretiseren en verder uitwerken in de onderhandelingsinzet van wetstrajecten",
+  "citeertitel": null,
+  "gestartOp": "2026-12-09",
+  "vergaderjaar": "2026-2027",
+  "afgedaan": false,
+  "kabinetsappreciatie": "Nog niet bekend",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 21501,
+    "toevoeging": "33",
+    "titel": "Raad voor Vervoer, Telecommunicatie en Energie"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "A.S. van Oosterhout",
+    "fractie": "PRO",
+    "relatie": "Indiener"
+   }
+  ],
+  "besluiten": [
+   {
+    "soort": null,
+    "tekst": null,
+    "stemmingssoort": null,
+    "datum": "2026-12-09",
+    "stemmen": []
+   },
+   {
+    "soort": null,
+    "tekst": null,
+    "stemmingssoort": null,
+    "datum": "2026-12-09",
+    "stemmen": []
+   }
+  ],
+  "uitslag": "in behandeling",
+  "stemtelling": null,
+  "sectoren": [
+   "circulair-vervuiling",
+   "klimaat-energie"
+  ],
+  "document": "2026D64712",
+  "docId": "09add7a8-e55a-4398-99a6-447300ac5e15",
+  "bestand": "PDF",
+  "volgnummer": 1276,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z27922&did=2026D64712",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z27922",
+  "ingediendBij": {
+   "Nummer": "2026A09195",
+   "Soort": "Plenair debat (tweeminutendebat)",
+   "Onderwerp": "Tweeminutendebat Energieraad (formeel) d.d. 10 december 2026 en klimaatonderwerpen Milieuraad (formeel) d.d. 11 december 2026 (CD 8/12)",
+   "Datum": "2026-12-09T10:15:00+01:00",
+   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A09195"
+  }
+ },
+ {
   "id": "be2ab62c-8168-419e-bac9-d98822a84bfb",
   "nummer": "2026Z27836",
   "soort": "Amendement",
@@ -125,6 +370,13 @@
   ],
   "besluiten": [
    {
+    "soort": null,
+    "tekst": null,
+    "stemmingssoort": null,
+    "datum": "2026-12-09",
+    "stemmen": []
+   },
+   {
     "soort": "Stemmen - aangehouden",
     "tekst": "Aangehouden.",
     "stemmingssoort": null,
@@ -140,7 +392,7 @@
   ],
   "document": "2026D64553",
   "docId": "0ae01df7-b9df-476c-8b32-8c9ee2f57936",
-  "bestand": "PDF",
+  "bestand": "DOCX",
   "volgnummer": 1068,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z27841&did=2026D64553",
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z27841",
@@ -195,6 +447,13 @@
     "stemmingssoort": null,
     "datum": "2026-12-08",
     "stemmen": []
+   },
+   {
+    "soort": null,
+    "tekst": null,
+    "stemmingssoort": null,
+    "datum": "2026-12-09",
+    "stemmen": []
    }
   ],
   "uitslag": "in behandeling",
@@ -205,7 +464,7 @@
   ],
   "document": "2026D64565",
   "docId": "14d69abe-b335-4226-b4ca-739d3e3ca30a",
-  "bestand": "PDF",
+  "bestand": "DOCX",
   "volgnummer": 1070,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z27844&did=2026D64565",
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z27844",
@@ -260,6 +519,13 @@
     "stemmingssoort": null,
     "datum": "2026-12-08",
     "stemmen": []
+   },
+   {
+    "soort": null,
+    "tekst": null,
+    "stemmingssoort": null,
+    "datum": "2026-12-09",
+    "stemmen": []
    }
   ],
   "uitslag": "in behandeling",
@@ -270,7 +536,7 @@
   ],
   "document": "2026D64558",
   "docId": "70acfe8e-d8c4-4cc2-ab2b-4522cfea2e10",
-  "bestand": "PDF",
+  "bestand": "DOCX",
   "volgnummer": 1069,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z27842&did=2026D64558",
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z27842",
@@ -325,6 +591,13 @@
   ],
   "besluiten": [
    {
+    "soort": null,
+    "tekst": null,
+    "stemmingssoort": null,
+    "datum": "2026-12-09",
+    "stemmen": []
+   },
+   {
     "soort": "Stemmen - aangehouden",
     "tekst": "Aangehouden.",
     "stemmingssoort": null,
@@ -339,7 +612,7 @@
   ],
   "document": "2026D64552",
   "docId": "999683f5-d326-4602-80a5-1cd22b4eb067",
-  "bestand": "PDF",
+  "bestand": "DOCX",
   "volgnummer": 1067,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z27840&did=2026D64552",
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z27840",
@@ -437,11 +710,112 @@
     "tekst": "Aangenomen.",
     "stemmingssoort": "Met handopsteken",
     "datum": "2026-12-08",
-    "stemmen": []
+    "stemmen": [
+     {
+      "fractie": "D66",
+      "naam": "D66",
+      "soort": "Tegen",
+      "zetels": 26
+     },
+     {
+      "fractie": "Volt",
+      "naam": "Volt",
+      "soort": "Tegen",
+      "zetels": 1
+     },
+     {
+      "fractie": "50PLUS",
+      "naam": "50PLUS",
+      "soort": "Voor",
+      "zetels": 2
+     },
+     {
+      "fractie": "BBB",
+      "naam": "BBB",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "SP",
+      "naam": "SP",
+      "soort": "Tegen",
+      "zetels": 3
+     },
+     {
+      "fractie": "PvdD",
+      "naam": "PvdD",
+      "soort": "Tegen",
+      "zetels": 3
+     },
+     {
+      "fractie": "JA21",
+      "naam": "JA21",
+      "soort": "Voor",
+      "zetels": 9
+     },
+     {
+      "fractie": "DENK",
+      "naam": "DENK",
+      "soort": "Tegen",
+      "zetels": 3
+     },
+     {
+      "fractie": "CDA",
+      "naam": "CDA",
+      "soort": "Voor",
+      "zetels": 18
+     },
+     {
+      "fractie": "PVV",
+      "naam": "PVV",
+      "soort": "Voor",
+      "zetels": 19
+     },
+     {
+      "fractie": "SGP",
+      "naam": "SGP",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "Keijzer",
+      "naam": "Keijzer",
+      "soort": "Voor",
+      "zetels": 1
+     },
+     {
+      "fractie": "VVD",
+      "naam": "VVD",
+      "soort": "Voor",
+      "zetels": 22
+     },
+     {
+      "fractie": "Groep Markuszower",
+      "naam": "Groep Markuszower",
+      "soort": "Voor",
+      "zetels": 7
+     },
+     {
+      "fractie": "PRO",
+      "naam": "PRO",
+      "soort": "Tegen",
+      "zetels": 20
+     },
+     {
+      "fractie": "ChristenUnie",
+      "naam": "ChristenUnie",
+      "soort": "Voor",
+      "zetels": 3
+     }
+    ]
    }
   ],
   "uitslag": "aangenomen",
-  "stemtelling": null,
+  "stemtelling": {
+   "voor": 87,
+   "tegen": 56,
+   "datum": "2026-12-08"
+  },
   "sectoren": [
    "klimaat-energie"
   ],
@@ -564,11 +938,118 @@
     "tekst": "Aangenomen.",
     "stemmingssoort": "Met handopsteken",
     "datum": "2026-12-08",
-    "stemmen": []
+    "stemmen": [
+     {
+      "fractie": "CDA",
+      "naam": "CDA",
+      "soort": "Voor",
+      "zetels": 18
+     },
+     {
+      "fractie": "PRO",
+      "naam": "PRO",
+      "soort": "Voor",
+      "zetels": 20
+     },
+     {
+      "fractie": "Keijzer",
+      "naam": "Keijzer",
+      "soort": "Tegen",
+      "zetels": 1
+     },
+     {
+      "fractie": "DENK",
+      "naam": "DENK",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "SP",
+      "naam": "SP",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "Groep Markuszower",
+      "naam": "Groep Markuszower",
+      "soort": "Voor",
+      "zetels": 7
+     },
+     {
+      "fractie": "VVD",
+      "naam": "VVD",
+      "soort": "Tegen",
+      "zetels": 22
+     },
+     {
+      "fractie": "50PLUS",
+      "naam": "50PLUS",
+      "soort": "Voor",
+      "zetels": 2
+     },
+     {
+      "fractie": "BBB",
+      "naam": "BBB",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "SGP",
+      "naam": "SGP",
+      "soort": "Tegen",
+      "zetels": 3
+     },
+     {
+      "fractie": "JA21",
+      "naam": "JA21",
+      "soort": "Tegen",
+      "zetels": 9
+     },
+     {
+      "fractie": "PVV",
+      "naam": "PVV",
+      "soort": "Voor",
+      "zetels": 19
+     },
+     {
+      "fractie": "PvdD",
+      "naam": "PvdD",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "Volt",
+      "naam": "Volt",
+      "soort": "Voor",
+      "zetels": 1
+     },
+     {
+      "fractie": "D66",
+      "naam": "D66",
+      "soort": "Voor",
+      "zetels": 26
+     },
+     {
+      "fractie": "ChristenUnie",
+      "naam": "ChristenUnie",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "FVD",
+      "naam": "FVD",
+      "soort": "Tegen",
+      "zetels": 7
+     }
+    ]
    }
   ],
   "uitslag": "aangenomen",
-  "stemtelling": null,
+  "stemtelling": {
+   "voor": 108,
+   "tegen": 42,
+   "datum": "2026-12-08"
+  },
   "sectoren": [
    "klimaat-energie"
   ],
@@ -97535,8 +98016,8 @@
     "stemmen": []
    },
    {
-    "soort": null,
-    "tekst": null,
+    "soort": "Aanmelden voor plenaire behandeling",
+    "tekst": "Aanmelden voor plenaire behandeling.",
     "stemmingssoort": null,
     "datum": "2026-12-08",
     "stemmen": []

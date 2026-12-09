@@ -1,5 +1,34 @@
 [
  {
+  "id": "2026D64756",
+  "docId": "e3b0503d-1b42-4924-a809-bedd530f5a9d",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-09",
+  "titel": null,
+  "onderwerp": "Appreciatie van de motie van het lid Mathijsen c.s. over pleiten voor een zo snel mogelijk Europees verbod op pfas-houdende bestrijdingsmiddelen (Kamerstuk 21501-08-1069)",
+  "zaak": "2026Z27948",
+  "ministerie": "Landbouw, Visserij, Voedselzekerheid en Natuur",
+  "ondertekenaar": "S.P.A. Erkens",
+  "functie": "staatssecretaris van Landbouw, Visserij, Voedselzekerheid en Natuur",
+  "kamerstuk": null,
+  "dossiers": [],
+  "sectoren": [
+   "natuur-stikstof-landbouw",
+   "circulair-vervuiling"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z27948&did=2026D64756",
+  "bijlagen": [
+   {
+    "id": "2026D64757",
+    "titel": "Beslisnota bij Kamerbrief over appreciatie van de motie van het lid Mathijsen c.s. over pleiten voor een zo snel mogelijk Europees verbod op pfas-houdende bestrijdingsmiddelen (Kamerstuk 21501-08-1069)",
+    "bestand": "PDF",
+    "docId": "1ab646da-911e-4cc3-bb36-08356c3cbd3b",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D64757"
+   }
+  ]
+ },
+ {
   "id": "2026D64603",
   "docId": "ec6bc8bc-e2ab-41e2-baee-005b596faedf",
   "bestand": "DOCX",
@@ -1060,6 +1089,16 @@
     "docId": "12605d66-0d28-43bc-b21c-a62878fe221a",
     "link": "https://www.tweedekamer.nl/downloads/document?id=2026D62944"
    }
+  ],
+  "besluiten": [
+   {
+    "datum": "2026-12-08",
+    "activiteit": "2026A04786",
+    "commissie": "K&GG",
+    "teksten": [
+     "Agenderen voor het commissiedebat Circulaire economie op 3 februari 2027."
+    ]
+   }
   ]
  },
  {
@@ -1444,6 +1483,16 @@
     "docId": "8c5bd710-2428-481d-a341-5eca4fbaf3c9",
     "link": "https://www.tweedekamer.nl/downloads/document?id=2026D62145"
    }
+  ],
+  "besluiten": [
+   {
+    "datum": "2026-12-08",
+    "activiteit": "2026A04786",
+    "commissie": "K&GG",
+    "teksten": [
+     "Agenderen voor het commissiedebat Circulaire economie op 3 februari 2027."
+    ]
+   }
   ]
  },
  {
@@ -1590,6 +1639,16 @@
     "bestand": "PDF",
     "docId": "538acc82-d502-4624-9cdf-371df1fd1d1b",
     "link": "https://www.tweedekamer.nl/downloads/document?id=2026D61807"
+   }
+  ],
+  "besluiten": [
+   {
+    "datum": "2026-12-08",
+    "activiteit": "2026A04786",
+    "commissie": "K&GG",
+    "teksten": [
+     "Agenderen voor het commissiedebat Verduurzaming industrie op 17 december 2026."
+    ]
    }
   ]
  },
@@ -1845,6 +1904,16 @@
     "bestand": "PDF",
     "docId": "6de57356-87f9-4971-9003-ca99e054f44a",
     "link": "https://www.tweedekamer.nl/downloads/document?id=2026D60627"
+   }
+  ],
+  "besluiten": [
+   {
+    "datum": "2026-12-08",
+    "activiteit": "2026A04786",
+    "commissie": "K&GG",
+    "teksten": [
+     "Agenderen voor het commissiedebat Duurzame energiedragers op 27 januari 2027."
+    ]
    }
   ]
  },
@@ -2574,6 +2643,16 @@
     "docId": "89e5ca8b-083c-42e6-88a3-8dc539486f1b",
     "link": "https://www.tweedekamer.nl/downloads/document?id=2026D60019"
    }
+  ],
+  "besluiten": [
+   {
+    "datum": "2026-12-08",
+    "activiteit": "2026A04786",
+    "commissie": "K&GG",
+    "teksten": [
+     "Voor kennisgeving aangenomen."
+    ]
+   }
   ]
  },
  {
@@ -3067,15 +3146,22 @@
   "bestand": "DOCX",
   "soort": "Brief regering",
   "datum": "2026-11-19",
-  "titel": null,
+  "titel": "Problematiek rondom stikstof en PFAS",
   "onderwerp": "Onderzoek gedeeltelijk PFAS-lozingsverbod en vervolg",
   "zaak": "2026Z25719",
   "ministerie": "Infrastructuur en Waterstaat",
   "ondertekenaar": "V.P.G. Karremans",
   "functie": "minister van Infrastructuur en Waterstaat",
-  "kamerstuk": null,
-  "dossiers": [],
+  "kamerstuk": "35334-493",
+  "dossiers": [
+   {
+    "nummer": 35334,
+    "toevoeging": null,
+    "titel": "Problematiek rondom stikstof en PFAS"
+   }
+  ],
   "sectoren": [
+   "natuur-stikstof-landbouw",
    "circulair-vervuiling"
   ],
   "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z25719&did=2026D59483",
@@ -11618,7 +11704,7 @@
  {
   "id": "2026D49472",
   "docId": "64f5a1e4-8767-41a1-808b-fb1384d00130",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "soort": "Brief regering",
   "datum": "2026-10-07",
   "titel": "Toekomst veehouderij",

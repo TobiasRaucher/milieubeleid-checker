@@ -2,15 +2,21 @@
  {
   "nummer": "TZ202612-041",
   "tekst": "De minister komt voor de stemmingen over de begroting Volkshuisvesting en Ruimtelijke Ordening met een brief over onderdelen van de Nota Ruimte die kunnen leiden tot voorzienbaarheid en daarmee gevolgen kunnen hebben voor de waarde van grond.",
-  "status": "Openstaand",
+  "status": "Afgedaan",
   "ministerie": "Binnenlandse Zaken en Koninkrijksrelaties",
   "bewindspersoon": "E.F. Boekholt-O’Sullivan",
   "functie": "Minister van Volkshuisvesting en Ruimtelijke Ordening",
   "activiteit": "2026A08908",
   "datum": "2026-12-03",
-  "nakoming": null,
-  "gewijzigd": "2026-12-03",
-  "brieven": []
+  "nakoming": "2026-12-08",
+  "gewijzigd": "2026-12-09",
+  "brieven": [
+   {
+    "id": "2026D64457",
+    "datum": "2026-12-08",
+    "onderwerp": "Toezegging, gedaan tijdens de begrotingsbehandeling Volkshuisvesting en Ruimtelijke Ordening op 3 december 2026, over veenweiden en Nota Ruimte"
+   }
+  ]
  },
  {
   "nummer": "TZ202611-194",
@@ -677,14 +683,14 @@
  {
   "nummer": "TZ202610-191",
   "tekst": "De Kamer het ontvangt alsnog - ten behoeve van het commissiedebat Verduurzaming luchtvaart -  het door de minister ingetrokken NLR-rapport over het CO2-plafond (Zwinkels). In deze brief zal de minister ook ingaan op de verschillen tússen en de aannames ín dit NLR-rapport en de KEV (Köse) In deze brief zal de minister ook een indicatie van een tijdlijn proberen te geven ten aanzien van de eventuele invoering van het CO2-plafond",
-  "status": "Afgedaan",
+  "status": "Deels Afgedaan",
   "ministerie": "Infrastructuur en Waterstaat",
   "bewindspersoon": "V.P.G. Karremans",
   "functie": "Minister van Infrastructuur en Waterstaat",
   "activiteit": "2026A02825",
   "datum": "2026-10-16",
   "nakoming": "2026-11-06",
-  "gewijzigd": "2026-11-16",
+  "gewijzigd": "2026-12-09",
   "brieven": [
    {
     "id": "2026D56295",
@@ -2444,15 +2450,21 @@
  {
   "nummer": "TZ202606-185",
   "tekst": "De minister van I&W deelt voor het geplande commissiedebat Ruimtelijke Ordening van 25 november aanstaande de resultaten van het onderzoek De Staat van Ons Water met de Kamer.",
-  "status": "Openstaand",
+  "status": "Afgedaan",
   "ministerie": "Infrastructuur en Waterstaat",
   "bewindspersoon": "V.P.G. Karremans",
   "functie": "Minister van Infrastructuur en Waterstaat",
   "activiteit": "2026A03018",
   "datum": "2026-06-22",
-  "nakoming": null,
-  "gewijzigd": "2026-06-23",
-  "brieven": []
+  "nakoming": "2026-12-03",
+  "gewijzigd": "2026-12-09",
+  "brieven": [
+   {
+    "id": "2026D63331",
+    "datum": "2026-12-03",
+    "onderwerp": "Publicatie CRa ‘Water en Bodem als basis’"
+   }
+  ]
  },
  {
   "nummer": "TZ202606-184",
@@ -2470,15 +2482,21 @@
  {
   "nummer": "TZ202606-183",
   "tekst": "Voorafgaand aan het geplande commissiedebat Ruimtelijke Ordening op 25 november aanstaande deelt de minister de concept-definitieve Nota Ruimte met de Kamer zodat de Leden inzicht kunnen krijgen in de uitwerking van de aangenomen moties.",
-  "status": "Openstaand",
+  "status": "Afgedaan",
   "ministerie": "Binnenlandse Zaken en Koninkrijksrelaties",
   "bewindspersoon": "E.F. Boekholt-O’Sullivan",
   "functie": "Minister van Volkshuisvesting en Ruimtelijke Ordening",
   "activiteit": "2026A03018",
   "datum": "2026-06-22",
-  "nakoming": null,
-  "gewijzigd": "2026-06-22",
-  "brieven": []
+  "nakoming": "2026-11-16",
+  "gewijzigd": "2026-12-09",
+  "brieven": [
+   {
+    "id": "2026D57925",
+    "datum": "2026-11-16",
+    "onderwerp": "Nota Ruimte: Nederland wordt niet groter, wel ruimer"
+   }
+  ]
  },
  {
   "nummer": "TZ202606-173",
@@ -2488,6 +2506,71 @@
   "bewindspersoon": "J. van Essen",
   "functie": "Minister van Landbouw, Visserij, Voedselzekerheid en Natuur",
   "activiteit": "2026A04798",
+  "datum": "2026-06-19",
+  "nakoming": null,
+  "gewijzigd": "2026-06-19",
+  "brieven": []
+ },
+ {
+  "nummer": "TZ202606-172",
+  "tekst": "De staatssecretaris deelt zo snel mogelijk de monitor van het effect van de hoogte van de kansspelbelasting met de Kamer.",
+  "status": "Openstaand",
+  "ministerie": "Financiën",
+  "bewindspersoon": "E. Eerenberg",
+  "functie": "Staatssecretaris van Financiën",
+  "activiteit": "2026A03850",
+  "datum": "2026-06-19",
+  "nakoming": null,
+  "gewijzigd": "2026-06-19",
+  "brieven": []
+ },
+ {
+  "nummer": "TZ202606-171",
+  "tekst": "De staatssecretaris deelt voorafgaand aan de behandeling van het Belastingplan 2027 het rapport over de impact van de vliegbelasting met de Kamer.",
+  "status": "Openstaand",
+  "ministerie": "Financiën",
+  "bewindspersoon": "E. Eerenberg",
+  "functie": "Staatssecretaris van Financiën",
+  "activiteit": "2026A03850",
+  "datum": "2026-06-19",
+  "nakoming": null,
+  "gewijzigd": "2026-06-19",
+  "brieven": []
+ },
+ {
+  "nummer": "TZ202606-170",
+  "tekst": "De staatssecretaris zal eind dit jaar het plan van aanpak over het aandeelhouderschap van de Staat in Nederlandse Loterij met de Kamer delen. Hierin zal hij ook specifiek ingaan op het instellen van een revolverend fonds voor sportaccommodaties met eventuele verkoopopbrengsten, conform de suggestie van het lid Inge van Dijk.",
+  "status": "Openstaand",
+  "ministerie": "Financiën",
+  "bewindspersoon": "E. Eerenberg",
+  "functie": "Staatssecretaris van Financiën",
+  "activiteit": "2026A03850",
+  "datum": "2026-06-19",
+  "nakoming": null,
+  "gewijzigd": "2026-06-19",
+  "brieven": []
+ },
+ {
+  "nummer": "TZ202606-169",
+  "tekst": "De minister zal in de vooruitkijkende brief over staatsdeelnemingen de Kamer op de hoogte brengen van de stand van zaken met betrekking tot de reguliere evaluatie van het deelnemingenbeleid en indien mogelijk ook over de reflectie op het RLI-advies over het formuleren van een eenduidige definitie van het begrip publiek belang.",
+  "status": "Openstaand",
+  "ministerie": "Financiën",
+  "bewindspersoon": "E. Heinen",
+  "functie": "Minister van Financiën",
+  "activiteit": "2026A03850",
+  "datum": "2026-06-19",
+  "nakoming": null,
+  "gewijzigd": "2026-06-19",
+  "brieven": []
+ },
+ {
+  "nummer": "TZ202606-168",
+  "tekst": "De minister reflecteert in de reguliere evaluatie van het deelnemingenbeleid op het RLI-advies over het formuleren van een eenduidige definitie van het begrip publiek belang.",
+  "status": "Openstaand",
+  "ministerie": "Financiën",
+  "bewindspersoon": "E. Heinen",
+  "functie": "Minister van Financiën",
+  "activiteit": "2026A03850",
   "datum": "2026-06-19",
   "nakoming": null,
   "gewijzigd": "2026-06-19",
@@ -4238,28 +4321,40 @@
  {
   "nummer": "TZ202604-024",
   "tekst": "De minister zegt toe na de zomer in de definitieve Nota Ruimte meer aandacht te besteden aan de ruimte voor het mkb.",
-  "status": "Openstaand",
+  "status": "Afgedaan",
   "ministerie": "Binnenlandse Zaken en Koninkrijksrelaties",
   "bewindspersoon": "E.F. Boekholt-O’Sullivan",
   "functie": "Minister van Volkshuisvesting en Ruimtelijke Ordening",
   "activiteit": "2026A02026",
   "datum": "2026-04-02",
-  "nakoming": null,
-  "gewijzigd": "2026-04-02",
-  "brieven": []
+  "nakoming": "2026-11-16",
+  "gewijzigd": "2026-12-09",
+  "brieven": [
+   {
+    "id": "2026D57925",
+    "datum": "2026-11-16",
+    "onderwerp": "Nota Ruimte: Nederland wordt niet groter, wel ruimer"
+   }
+  ]
  },
  {
   "nummer": "TZ202604-023",
   "tekst": "De minister zegt toe na de zomer in de definitieve Nota Ruimte meer aandacht te geven aan grondstofwinning en de bijbehorende ruimtevraag.",
-  "status": "Openstaand",
+  "status": "Afgedaan",
   "ministerie": "Binnenlandse Zaken en Koninkrijksrelaties",
   "bewindspersoon": "E.F. Boekholt-O’Sullivan",
   "functie": "Minister van Volkshuisvesting en Ruimtelijke Ordening",
   "activiteit": "2026A02026",
   "datum": "2026-04-02",
-  "nakoming": null,
-  "gewijzigd": "2026-04-02",
-  "brieven": []
+  "nakoming": "2026-11-16",
+  "gewijzigd": "2026-12-09",
+  "brieven": [
+   {
+    "id": "2026D57925",
+    "datum": "2026-11-16",
+    "onderwerp": "Nota Ruimte: Nederland wordt niet groter, wel ruimer"
+   }
+  ]
  },
  {
   "nummer": "TZ202604-022",
@@ -4283,15 +4378,21 @@
  {
   "nummer": "TZ202604-021",
   "tekst": "De minister gaat in gesprek met de deltacommissaris om zich te laten bijpraten over woningbouw op locaties die kwetsbaar zijn voor klimaatrisico's, en komt hier na de zomer in de definitieve Nota Ruimte op terug.",
-  "status": "Openstaand",
+  "status": "Afgedaan",
   "ministerie": "Binnenlandse Zaken en Koninkrijksrelaties",
   "bewindspersoon": "E.F. Boekholt-O’Sullivan",
   "functie": "Minister van Volkshuisvesting en Ruimtelijke Ordening",
   "activiteit": "2026A02026",
   "datum": "2026-04-02",
-  "nakoming": null,
-  "gewijzigd": "2026-04-02",
-  "brieven": []
+  "nakoming": "2026-11-16",
+  "gewijzigd": "2026-12-09",
+  "brieven": [
+   {
+    "id": "2026D57925",
+    "datum": "2026-11-16",
+    "onderwerp": "Nota Ruimte: Nederland wordt niet groter, wel ruimer"
+   }
+  ]
  },
  {
   "nummer": "TZ202604-020",
@@ -4482,6 +4583,214 @@
   "datum": "2026-03-31",
   "nakoming": null,
   "gewijzigd": "2026-08-27",
+  "brieven": []
+ },
+ {
+  "nummer": "TZ202603-054",
+  "tekst": "DE STAATSSECRETARIS ZAL DE KAMER BIJ PRINSJESDAG NADER INFORMEREN OVER DE COMPENSATIE ETS2 NA 2030.",
+  "status": "Openstaand",
+  "ministerie": "Financiën",
+  "bewindspersoon": "E. Eerenberg",
+  "functie": "Staatssecretaris van Financiën",
+  "activiteit": "2026A01040",
+  "datum": "2026-03-13",
+  "nakoming": null,
+  "gewijzigd": "2026-03-13",
+  "brieven": []
+ },
+ {
+  "nummer": "TZ202603-053",
+  "tekst": "DE STAATSSECRETARIS ZAL IN MEI DE KAMER NADER INFORMEREN OVER DE VOORNEMENS VOOR VEREENVOUDIGING VAN HET BELASTINGSTELSEL.",
+  "status": "Openstaand",
+  "ministerie": "Financiën",
+  "bewindspersoon": "E. Eerenberg",
+  "functie": "Staatssecretaris van Financiën",
+  "activiteit": "2026A01040",
+  "datum": "2026-03-13",
+  "nakoming": null,
+  "gewijzigd": "2026-03-13",
+  "brieven": []
+ },
+ {
+  "nummer": "TZ202603-052",
+  "tekst": "DE STAATSSECRETARIS ZAL HET RAPPORT OVER DE DERTIGJAARSTERMIJN IN APRIL AAN DE KAMER TOESTUREN.",
+  "status": "Openstaand",
+  "ministerie": "Financiën",
+  "bewindspersoon": "E. Eerenberg",
+  "functie": "Staatssecretaris van Financiën",
+  "activiteit": "2026A01040",
+  "datum": "2026-03-13",
+  "nakoming": null,
+  "gewijzigd": "2026-03-13",
+  "brieven": []
+ },
+ {
+  "nummer": "TZ202603-051",
+  "tekst": "DE STAATSSECRETARIS ZAL TEN AANZIEN VAN DE ANBI-REGELING DE KAMER OP KORTE TERMIJN NADER INFORMEREN.",
+  "status": "Openstaand",
+  "ministerie": "Financiën",
+  "bewindspersoon": "E. Eerenberg",
+  "functie": "Staatssecretaris van Financiën",
+  "activiteit": "2026A01040",
+  "datum": "2026-03-13",
+  "nakoming": null,
+  "gewijzigd": "2026-03-13",
+  "brieven": []
+ },
+ {
+  "nummer": "TZ202603-050",
+  "tekst": "DE STAATSSECRETARIS ZAL TEN AANZIEN VAN DE SCHENK- EN ERFBELASTING DE KAMER VOOR DE ZOMER NADER INFORMEREN OVER EEN REACTIE OP HET RAPPORT OVER DE FORFAITS DAT HIEROVER IS VERSCHENEN.",
+  "status": "Openstaand",
+  "ministerie": "Financiën",
+  "bewindspersoon": "E. Eerenberg",
+  "functie": "Staatssecretaris van Financiën",
+  "activiteit": "2026A01040",
+  "datum": "2026-03-13",
+  "nakoming": null,
+  "gewijzigd": "2026-03-13",
+  "brieven": []
+ },
+ {
+  "nummer": "TZ202603-049",
+  "tekst": "DE STAATSSECRETARIS ZAL DE KAMER VOOR DE ZOMER INFORMEREN OVER DE REACTIE OP HET EVALUATIERAPPORT OVER DE GOEDEDOELENREGELING.",
+  "status": "Openstaand",
+  "ministerie": "Financiën",
+  "bewindspersoon": "E. Eerenberg",
+  "functie": "Staatssecretaris van Financiën",
+  "activiteit": "2026A01040",
+  "datum": "2026-03-13",
+  "nakoming": null,
+  "gewijzigd": "2026-03-13",
+  "brieven": []
+ },
+ {
+  "nummer": "TZ202603-048",
+  "tekst": "DE STAATSSECRETARIS ZAL TEN AANZIEN VAN DE EVALUATIE VAN DE WERKKOSTENREGELING DE KAMER IN MEI NADER INFORMEREN OVER DE REACTIE OP DE AANBEVELINGEN",
+  "status": "Openstaand",
+  "ministerie": "Financiën",
+  "bewindspersoon": "E. Eerenberg",
+  "functie": "Staatssecretaris van Financiën",
+  "activiteit": "2026A01040",
+  "datum": "2026-03-13",
+  "nakoming": null,
+  "gewijzigd": "2026-03-13",
+  "brieven": []
+ },
+ {
+  "nummer": "TZ202603-047",
+  "tekst": "DE STAATSSECRETARIS ZAL DE KAMER MEDE NAMENS DE MINISTER VAN VRO NADER INFORMEREN OVER DE TOETS VOOR HET IN AANMERKING KOMEN VAN EEN PENSIOENFONDSVRIJSTELLING.",
+  "status": "Openstaand",
+  "ministerie": "Financiën",
+  "bewindspersoon": "E. Eerenberg",
+  "functie": "Staatssecretaris van Financiën",
+  "activiteit": "2026A01040",
+  "datum": "2026-03-13",
+  "nakoming": null,
+  "gewijzigd": "2026-03-13",
+  "brieven": []
+ },
+ {
+  "nummer": "TZ202603-046",
+  "tekst": "DE STAATSSECRETARIS ZAL DE EVALUATIE OVER TRAILING EN EXITHEFFINGEN IN HET NAJAAR AAN DE KAMER STUREN.",
+  "status": "Openstaand",
+  "ministerie": "Financiën",
+  "bewindspersoon": "E. Eerenberg",
+  "functie": "Staatssecretaris van Financiën",
+  "activiteit": "2026A01040",
+  "datum": "2026-03-13",
+  "nakoming": null,
+  "gewijzigd": "2026-03-13",
+  "brieven": []
+ },
+ {
+  "nummer": "TZ202603-045",
+  "tekst": "DE STAATSSECRETARIS ZAL DE KAMER NA DE ZOMER NADER INFORMEREN OVER DE SAMENVOEGING VAN DE EIA, MIA EN VAMIL.",
+  "status": "Openstaand",
+  "ministerie": "Financiën",
+  "bewindspersoon": "E. Eerenberg",
+  "functie": "Staatssecretaris van Financiën",
+  "activiteit": "2026A01040",
+  "datum": "2026-03-13",
+  "nakoming": null,
+  "gewijzigd": "2026-04-09",
+  "brieven": []
+ },
+ {
+  "nummer": "TZ202603-044",
+  "tekst": "DE STAATSSECRETARIS ZAL DE KAMER VOOR DE ZOMER NADER INFORMEREN OVER ONGEWENSTE NEVENEFFECTEN VAN DE PSEUDO-EINDHEFFING VOOR FOSSIELE BRANDSTOFAUTO’S.",
+  "status": "Openstaand",
+  "ministerie": "Financiën",
+  "bewindspersoon": "E. Eerenberg",
+  "functie": "Staatssecretaris van Financiën",
+  "activiteit": "2026A01040",
+  "datum": "2026-03-13",
+  "nakoming": null,
+  "gewijzigd": "2026-03-13",
+  "brieven": []
+ },
+ {
+  "nummer": "TZ202603-043",
+  "tekst": "DE STAATSSECRETARIS ZAL DE KAMER VOOR DE ZOMER INFORMEREN OVER HET PROCES VAN DE SUIKERBELASTING EN DE VERHOUDING TOT DE GEDIFFERENTIEERDE VERBRUIKSBELASTING EN DE SAMENHANG DAARTUSSEN.",
+  "status": "Openstaand",
+  "ministerie": "Financiën",
+  "bewindspersoon": "E. Eerenberg",
+  "functie": "Staatssecretaris van Financiën",
+  "activiteit": "2026A01040",
+  "datum": "2026-03-13",
+  "nakoming": null,
+  "gewijzigd": "2026-03-13",
+  "brieven": []
+ },
+ {
+  "nummer": "TZ202603-042",
+  "tekst": "DE STAATSSECRETARIS ZAL DIT VOORJAAR DE KAMER NADER INFORMEREN OVER HET ONDERZOEK NAAR DE GEDIFFERENTIEERDE VERBRUIKSBELASTING OP ALCOHOLVRIJE DRANKEN.",
+  "status": "Openstaand",
+  "ministerie": "Financiën",
+  "bewindspersoon": "E. Eerenberg",
+  "functie": "Staatssecretaris van Financiën",
+  "activiteit": "2026A01040",
+  "datum": "2026-03-13",
+  "nakoming": null,
+  "gewijzigd": "2026-03-13",
+  "brieven": []
+ },
+ {
+  "nummer": "TZ202603-041",
+  "tekst": "DE STAATSSECRETARIS ZAL DE KAMER VOOR DE ZOMER NADER INFORMEREN OVER DE RICHTINGEN VAN DE AANPASSING VAN HET BOX 3-STELSEL EN DE FINANCIËLE IMPLICATIES EN RAMINGEN EN DE MOGELIJKHEDEN VOOR EEN PROGRESSIEF STELSEL.",
+  "status": "Openstaand",
+  "ministerie": "Financiën",
+  "bewindspersoon": "E. Eerenberg",
+  "functie": "Staatssecretaris van Financiën",
+  "activiteit": "2026A01040",
+  "datum": "2026-03-13",
+  "nakoming": null,
+  "gewijzigd": "2026-03-13",
+  "brieven": []
+ },
+ {
+  "nummer": "TZ202603-040",
+  "tekst": "DE STAATSSECRETARIS ZAL TEN AANZIEN VAN HET ONDERZOEK NAAR DE MOGELIJKHEDEN VOOR BOX 3 EN COMPOUND INTEREST VOOR DE ZOMER DE KAMER NADER INFORMEREN.",
+  "status": "Openstaand",
+  "ministerie": "Financiën",
+  "bewindspersoon": "E. Eerenberg",
+  "functie": "Staatssecretaris van Financiën",
+  "activiteit": "2026A01040",
+  "datum": "2026-03-13",
+  "nakoming": null,
+  "gewijzigd": "2026-03-13",
+  "brieven": []
+ },
+ {
+  "nummer": "TZ202603-039",
+  "tekst": "DE STAATSSECRETARIS ZAL  DE RESULTATEN VAN HET ONDERZOEK NAAR FISCAAL STIMULEREN VAN BELEGGINGEN DIT JAAR  MET DE KAMER DELEN",
+  "status": "Openstaand",
+  "ministerie": "Financiën",
+  "bewindspersoon": "E. Eerenberg",
+  "functie": "Staatssecretaris van Financiën",
+  "activiteit": "2026A01040",
+  "datum": "2026-03-13",
+  "nakoming": null,
+  "gewijzigd": "2026-03-13",
   "brieven": []
  },
  {
