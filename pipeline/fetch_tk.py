@@ -218,6 +218,20 @@ ACT_EXPAND = (
 )
 
 
+# De Kamer zet "VERPLAATST NAAR ..." of "GEANNULEERD" vaak uren of dagen eerder in het onderwerp dan in de Status
+# (Verduurzaming Industrie, 9 dec 2026: 17 dec, titel al verplaatst naar 13 jan 2027, Status nog Gepland).
+VERPLAATST = re.compile(r"\b(verplaatst|uitgesteld)\b", re.I)
+GEANNULEERD = re.compile(r"\b(geannuleerd|omgezet)\b", re.I)
+
+
+def act_status(a):
+    """Status van een activiteit; bij 'Gepland' telt een onderwerp met VERPLAATST of GEANNULEERD mee."""
+    st, ond = a.get("Status"), a.get("Onderwerp") or ""
+    if st != "Gepland":
+        return st
+    return "Geannuleerd" if GEANNULEERD.search(ond) else "Verplaatst" if VERPLAATST.search(ond) else st
+
+
 def _act_query(filter_expr, max_pages=40):
     params = {"$filter": filter_expr, "$select": ACT_SELECT, "$expand": ACT_EXPAND, "$orderby": "Datum desc"}
     # terugval zonder agendapunten en deelnemers
@@ -257,7 +271,7 @@ def procedurevergaderingen(com_sectoren, start, relevant):
         "$select": ACT_SELECT, "$expand": PV_EXPAND, "$orderby": "Datum desc"}, max_pages=20)
     uit = []
     for a in rec:
-        if a.get("Status") in ("Geannuleerd", "Verplaatst"):
+        if act_status(a) in ("Geannuleerd", "Verplaatst"):
             continue
         alles = a.get("Voortouwafkorting") in cfg.get("allePunten", [])
         punten = []
@@ -397,6 +411,7 @@ def normaliseer_activiteit(a):
                 zalen.append(x["Naam"])
     zaal = a.get("Locatie") or next((z for z in zalen if z), None) or ("Plenaire zaal" if (a.get("Soort") or "").startswith("Plenair") else None)
     out = {k: a.get(k) for k in ["Id", "Nummer", "Soort", "Onderwerp", "Datum", "Aanvangstijd", "Eindtijd", "Locatie", "Status", "Voortouwnaam", "Voortouwafkorting", "Besloten", "Noot"]}
+    out["Status"] = act_status(a)
     out.update({
         "agendapunten": agendapunten,
         "bewindspersonen": bewinds,
@@ -941,13 +956,13 @@ def wet_debatten(zaken_lijst, batch=5):
         ids = " or ".join(f"z/Id eq {z['id']}" for z in deel)
         rec = odata("Activiteit", {
             "$filter": f"Verwijderd eq false and Agendapunt/any(a: a/Zaak/any(z: {ids}))",
-            "$select": "Nummer,Soort,Datum,Status",
+            "$select": "Nummer,Soort,Onderwerp,Datum,Status",
             "$expand": f"Agendapunt($select=Id;$expand=Zaak($select=Id;$filter={ids.replace('z/', '')}))"}, max_pages=5)
         for z in deel:
             z["debatten"] = sorted(({
-                "Nummer": a["Nummer"], "Soort": a["Soort"], "Datum": a["Datum"], "Status": a["Status"],
+                "Nummer": a["Nummer"], "Soort": a["Soort"], "Datum": a["Datum"], "Status": act_status(a),
                 "tkLink": tk_link(a["Nummer"], a["Soort"].startswith("Plenair")),
-            } for a in rec if a.get("Datum") and a.get("Status") not in ("Geannuleerd", "Verplaatst")
+            } for a in rec if a.get("Datum") and act_status(a) not in ("Geannuleerd", "Verplaatst")
                 and re.match(r"Plenair debat|Wetgevingsoverleg|Notaoverleg", a.get("Soort") or "")
                 and any(zz.get("Id") == z["id"] for ap in a.get("Agendapunt") or [] for zz in ap.get("Zaak") or [])),
                 key=lambda a: a["Datum"])
