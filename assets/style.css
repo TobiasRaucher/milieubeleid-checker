@@ -690,7 +690,7 @@ ul.stukken .stukstem .status { font-size: var(--t-13); }
 .party ul { margin: 4px 0 0; }
 .motielijst { list-style: none; padding: 0; margin: 8px 0 0; display: flex; flex-direction: column; gap: 8px; font-size: var(--t-14); }
 .motielijst.stemdag li { display: grid; gap: 0; }
-.motielijst li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
+.motielijst li { display: grid; justify-items: start; gap: 4px; } /* titel, indiener, stemming onder elkaar (9 dec 2026) */
 
 /* ===================== Agenda-tijdlijn ===================== */
 .tl-week { margin-bottom: 24px; }

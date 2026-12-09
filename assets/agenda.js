@@ -60,7 +60,8 @@
     return `<li><div class="regelmeta">${i.stem ? soortTag(i.type) : agendaTypeTag(i.type)}<span class="datum">${fmtKort(i.datum)}${i.tijd ? ` ${esc(tijdTekst(i))}` : ""}</span>${i.commissie ? `<span>${esc(i.commissie)}</span>` : ""}</div>${titel}</li>`;
   }
   // een motie of amendement opent op Moties of Amendementen (slug: op de tabel van dat thema) als opengeklapte rij; ook in Net binnen
-  const motieItems = (ms, slug) => ms.map((z) => `<li>${stemStatus(z.nummer, z.uitslag) || uitslagPill(z.uitslag)} <a href="${esc(motieHref(z, slug))}">${esc(hoofd(korteTitel(z)))}</a> <span class="small muted">${indienersTekst(z)}</span></li>`).join("");
+  // titel, indiener en daaronder de stemming of uitslag (Tobias, 9 dec 2026)
+  const motieItems = (ms, slug) => ms.map((z) => `<li><a href="${esc(motieHref(z, slug))}">${esc(hoofd(korteTitel(z)))}</a><span class="small muted">${indienersTekst(z)}</span>${stemStatus(z.nummer, z.uitslag) || uitslagPill(z.uitslag)}</li>`).join("");
   function motieLijst(ms) {
     if (!ms.length) return "";
     const aangenomen = ms.filter((z) => z.uitslag === "aangenomen").length;

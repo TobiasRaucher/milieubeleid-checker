@@ -60,6 +60,12 @@ is(koppel([debat], { ...motie, soort: "Amendement", gestartOp: "2026-11-01" }), 
   const org = { ...am, volgnummer: 12 }, gew = { ...am, nummer: "AM2", gestartOp: "2026-12-02", onderwerp: "Gewijzigd amendement ter vervanging van nr. 12" };
   is(R.maak({ zaken: [org, gew], activiteiten: [kgg], stemmingen: {} }).ingediendBij(gew)?.act?.Nummer, "K", "gewijzigd amendement: debat van het origineel");
 }
+// een gewijzigde motie zonder eigen vergadering: die van de motie die ze vervangt (ook als die alleen bij de Kamer staat)
+{
+  const org = { ...motie, nummer: "M0", volgnummer: 1855, dossiers: [{ nummer: 21501, toevoeging: "32" }], ingediendBij: { Nummer: "A9", tkLink: "https://x" } };
+  const gew = { ...org, nummer: "M2", gestartOp: "2026-12-08", volgnummer: 1861, ingediendBij: null, onderwerp: "Gewijzigde motie van het lid X over Y (t.v.v. 21501-32-1855)" };
+  is(R.maak({ zaken: [org, gew], activiteiten: [], stemmingen: {} }).ingediendBij(gew)?.act?.Nummer, "A9", "gewijzigde motie: vergadering van het origineel");
+}
 // waar de Kamer zelf zegt dat de motie is ingediend gaat voor de datum; staat die vergadering niet op de site, dan haar eigen gegevens
 const extern = { Nummer: "A9", Soort: "Wetgevingsoverleg", Onderwerp: "Begroting", Datum: "2026-11-10T10:00:00+01:00", tkLink: "https://x" };
 is(koppel([debat, { ...debat, Nummer: "A2", Datum: "2026-11-01T10:00:00+01:00" }], { ...motie, ingediendBij: { ...extern, Nummer: "A2" } }), "A2", "ingediendBij gaat voor de datum");
