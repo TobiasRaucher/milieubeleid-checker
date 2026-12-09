@@ -42,6 +42,8 @@
     const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(d || "");
     return m ? `${+m[3]} ${MAANDEN_KORT[+m[2] - 1]} ${m[1]}` : fmtDatum(d);
   }
+  // bron van een eigen mijlpaal: "volgens Kamerbrief van 4 dec 2026", met de zin zelf bij aanwijzen (data/agenda.json)
+  const bronSpan = (i) => (i.brondatum ? `<span${i.citaat ? ` title="${esc(i.citaat)}"` : ""}>volgens ${esc(i.bron || "bron")} van ${fmtKort(i.brondatum)}</span>` : "");
   // "12 nov 2026 21:59" in Nederlandse tijd (zelfde datumformaat als de rest van de site)
   function fmtTijdstip(d) {
     const p = Object.fromEntries(new Intl.DateTimeFormat("nl-NL", { timeZone: "Europe/Amsterdam", hour: "2-digit", minute: "2-digit", day: "2-digit", month: "2-digit", year: "numeric", hour12: false })
@@ -147,5 +149,5 @@
   // de rij van een Kamerbrief, vraag of antwoord op de site (S.regels.rijVan)
   const stukHref = (x, slug) => lijstHref(...S.regels.rijVan(x), slug);
 
-  window.MRKern = Object.assign(K, { S, $, esc, MAANDEN_KORT, MAANDEN, VANDAAG, NIEUW_VANAF, grensIndex, termijn, WEEKDAGEN, GRENS_LABEL, fmtDatum, fmtKort, fmtTijdstip, nl, hoofd, klein, ico, sortKey, load, uitslagPill, uniek, soortTag, extLink, zaakVanNr, actVanNr, dagKort, stemStatus, themaChips, opAgenda, statusPill, onthoud, laadTeksten, motiesEnAmendementen, eersteIndiener, naamFractie, indienerKort, APPRECIATIES, appreciatie, stukHref });
+  window.MRKern = Object.assign(K, { S, $, esc, MAANDEN_KORT, MAANDEN, VANDAAG, NIEUW_VANAF, grensIndex, termijn, WEEKDAGEN, GRENS_LABEL, fmtDatum, fmtKort, bronSpan, fmtTijdstip, nl, hoofd, klein, ico, sortKey, load, uitslagPill, uniek, soortTag, extLink, zaakVanNr, actVanNr, dagKort, stemStatus, themaChips, opAgenda, statusPill, onthoud, laadTeksten, motiesEnAmendementen, eersteIndiener, naamFractie, indienerKort, APPRECIATIES, appreciatie, stukHref });
 })();

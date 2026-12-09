@@ -211,7 +211,7 @@
     for (const i of MRThemas.eigenAgenda(D)) {
       add({
         id: "agenda:" + (i.datum || "") + ":" + (i.titel || "").slice(0, 40), cat: "agenda", menu: "agenda", soort: i.type || "Agenda", datum: i.datum,
-        sectoren: i.sectoren || (i.sector ? [i.sector] : []), titel: i.titel, tekst: i.toelichting || "", link: i.url, extern: !!i.url, themas: TH && TH.agenda(i),
+        sectoren: i.sectoren || (i.sector ? [i.sector] : []), titel: i.titel, tekst: [i.citaat, i.bron].filter(Boolean).join(" "), link: i.url, extern: !!i.url, themas: TH && TH.agenda(i),
       });
     }
     // kerndocumenten (alle edities; begrotingsstukken uit de Kamerdata inbegrepen)
