@@ -3178,7 +3178,18 @@
    "Klimaat en Groene Groei"
   ],
   "voorzitter": null,
-  "deelnemers": [],
+  "deelnemers": [
+   {
+    "naam": "A.S. van Oosterhout",
+    "fractie": "PRO",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "A.S. Müller",
+    "fractie": "VVD",
+    "functie": "Tweede Kamerlid"
+   }
+  ],
   "zaal": "Plenaire zaal",
   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A09195",
   "sectoren": [
@@ -3652,7 +3663,7 @@
       "kamerstuk": "21501-08-1068",
       "soort": "Motie",
       "datum": "2026-12-08",
-      "onderwerp": "Motie van het lid Mathijsen c.s.",
+      "onderwerp": "Motie van het lid Mathijsen c.s. over een lijst van nationale pfas-beperkingen bij de bron ",
       "ondertekenaar": "D.D. Mathijsen",
       "functie": "Tweede Kamerlid",
       "zaak": "2026Z27841",
@@ -3663,7 +3674,7 @@
       "kamerstuk": "21501-08-1070",
       "soort": "Motie",
       "datum": "2026-12-08",
-      "onderwerp": "Motie van het lid Huidekooper c.s.",
+      "onderwerp": "Motie van het lid Huidekooper c.s. over pleiten voor het zo snel mogelijk invoeren van pfas-restrictie ",
       "ondertekenaar": "D.J. Huidekooper",
       "functie": "Tweede Kamerlid",
       "zaak": "2026Z27844",
@@ -3674,7 +3685,7 @@
       "kamerstuk": "21501-08-1069",
       "soort": "Motie",
       "datum": "2026-12-08",
-      "onderwerp": "Motie van het lid Mathijsen c.s.",
+      "onderwerp": "Motie van het lid Mathijsen c.s. over pleiten voor een zo snel mogelijk Europees verbod op pfas-houdende bestrijdingsmiddelen ",
       "ondertekenaar": "D.D. Mathijsen",
       "functie": "Tweede Kamerlid",
       "zaak": "2026Z27842",
@@ -3685,7 +3696,7 @@
       "kamerstuk": "21501-08-1067",
       "soort": "Motie",
       "datum": "2026-12-08",
-      "onderwerp": "Motie van het lid Zalinyan c.s.",
+      "onderwerp": "Motie van het lid Zalinyan c.s. over inzetten op het Europese hitteplan en waterinitiatief, ook voor het Caribische deel van het Koninkrijk ",
       "ondertekenaar": "A. Zalinyan",
       "functie": "Tweede Kamerlid",
       "zaak": "2026Z27840",

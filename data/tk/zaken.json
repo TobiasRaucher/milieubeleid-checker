@@ -92,7 +92,7 @@
   "nummer": "2026Z27841",
   "soort": "Motie",
   "titel": "Milieuraad",
-  "onderwerp": "Motie van het lid Mathijsen c.s.",
+  "onderwerp": "Motie van het lid Mathijsen c.s. over een lijst van nationale pfas-beperkingen bij de bron ",
   "citeertitel": null,
   "gestartOp": "2026-12-08",
   "vergaderjaar": "2026-2027",
@@ -135,6 +135,7 @@
   "uitslag": "in behandeling",
   "stemtelling": null,
   "sectoren": [
+   "circulair-vervuiling",
    "klimaat-energie"
   ],
   "document": "2026D64553",
@@ -156,7 +157,7 @@
   "nummer": "2026Z27844",
   "soort": "Motie",
   "titel": "Milieuraad",
-  "onderwerp": "Motie van het lid Huidekooper c.s.",
+  "onderwerp": "Motie van het lid Huidekooper c.s. over pleiten voor het zo snel mogelijk invoeren van pfas-restrictie ",
   "citeertitel": null,
   "gestartOp": "2026-12-08",
   "vergaderjaar": "2026-2027",
@@ -199,6 +200,7 @@
   "uitslag": "in behandeling",
   "stemtelling": null,
   "sectoren": [
+   "circulair-vervuiling",
    "klimaat-energie"
   ],
   "document": "2026D64565",
@@ -220,7 +222,7 @@
   "nummer": "2026Z27842",
   "soort": "Motie",
   "titel": "Milieuraad",
-  "onderwerp": "Motie van het lid Mathijsen c.s.",
+  "onderwerp": "Motie van het lid Mathijsen c.s. over pleiten voor een zo snel mogelijk Europees verbod op pfas-houdende bestrijdingsmiddelen ",
   "citeertitel": null,
   "gestartOp": "2026-12-08",
   "vergaderjaar": "2026-2027",
@@ -263,6 +265,7 @@
   "uitslag": "in behandeling",
   "stemtelling": null,
   "sectoren": [
+   "circulair-vervuiling",
    "klimaat-energie"
   ],
   "document": "2026D64558",
@@ -284,7 +287,7 @@
   "nummer": "2026Z27840",
   "soort": "Motie",
   "titel": "Milieuraad",
-  "onderwerp": "Motie van het lid Zalinyan c.s.",
+  "onderwerp": "Motie van het lid Zalinyan c.s. over inzetten op het Europese hitteplan en waterinitiatief, ook voor het Caribische deel van het Koninkrijk ",
   "citeertitel": null,
   "gestartOp": "2026-12-08",
   "vergaderjaar": "2026-2027",
@@ -349,6 +352,54 @@
   }
  },
  {
+  "id": "62db0f62-475d-491e-b523-80aefeae68ab",
+  "nummer": "2026Z27604",
+  "soort": "Motie",
+  "titel": "Landbouw- en Visserijraad",
+  "onderwerp": "Gewijzigde motie van het lid Van der Plas over onderzoeken hoe ook de SumWing en innovatieve visborden in aanmerking kunnen komen voor middelen voor verduurzaming (t.v.v. 21501-32-1855)",
+  "citeertitel": null,
+  "gestartOp": "2026-12-08",
+  "vergaderjaar": "2026-2027",
+  "afgedaan": true,
+  "kabinetsappreciatie": "Niet beschikbaar bij gewijzigde moties en/of amendementen",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 21501,
+    "toevoeging": "32",
+    "titel": "Landbouw- en Visserijraad"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "C.A.M. van der Plas",
+    "fractie": "BBB",
+    "relatie": "Indiener"
+   }
+  ],
+  "besluiten": [
+   {
+    "soort": "Stemmen - aangenomen",
+    "tekst": "Aangenomen.",
+    "stemmingssoort": "Met handopsteken",
+    "datum": "2026-12-08",
+    "stemmen": []
+   }
+  ],
+  "uitslag": "aangenomen",
+  "stemtelling": null,
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "document": "2026D63957",
+  "docId": "4b0daff7-5f49-4ea4-a371-d6c0ba27c74f",
+  "bestand": "DOCX",
+  "volgnummer": 1861,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z27604&did=2026D63957",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z27604",
+  "ingediendBij": null
+ },
+ {
   "id": "285afcb3-995a-4fc7-aaa3-ae079afb5a41",
   "nummer": "2026Z27835",
   "soort": "Amendement",
@@ -393,158 +444,24 @@
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z27835"
  },
  {
-  "id": "a582aed6-caa4-488c-971f-0184ca57befa",
-  "nummer": "2026Z27697",
-  "soort": "Motie",
-  "titel": "Vaststelling van de begrotingsstaat van het Mobiliteitsfonds voor het jaar 2027",
-  "onderwerp": "Motie van de leden Prickaertz en Grinwis over middelen uit de terugsluisregeling van de vrachtwagenheffing inzetten voor parkeerplaatsen en voorzieningen voor vrachtwagens",
-  "citeertitel": null,
-  "gestartOp": "2026-12-07",
-  "vergaderjaar": "2026-2027",
-  "afgedaan": false,
-  "kabinetsappreciatie": "Ontraden",
-  "behandelstatus": null,
-  "dossiers": [
-   {
-    "nummer": 37020,
-    "toevoeging": "A",
-    "titel": "Vaststelling van de begrotingsstaat van het Mobiliteitsfonds voor het jaar 2027"
-   }
-  ],
-  "indieners": [
-   {
-    "naam": "E.C. Prickaertz",
-    "fractie": "PVV",
-    "relatie": "Indiener"
-   },
-   {
-    "naam": "P.A. Grinwis",
-    "fractie": "ChristenUnie",
-    "relatie": "Medeindiener"
-   }
-  ],
-  "besluiten": [
-   {
-    "soort": "Ingediend",
-    "tekst": "Ingediend",
-    "stemmingssoort": null,
-    "datum": "2026-12-07",
-    "stemmen": []
-   }
-  ],
-  "uitslag": "in behandeling",
-  "stemtelling": null,
-  "sectoren": [
-   "ruimte-mobiliteit"
-  ],
-  "document": "2026D64193",
-  "docId": "b6d70162-9f56-4289-bb30-fd6d21a28dab",
-  "bestand": "PDF",
-  "volgnummer": 20,
-  "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z27697&did=2026D64193",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z27697",
-  "ingediendBij": {
-   "Nummer": "2026A02983",
-   "Soort": "Notaoverleg",
-   "Onderwerp": "Meerjarenprogramma Infrastructuur, Ruimte en Transport (MIRT)",
-   "Datum": "2026-12-07T10:00:00+01:00",
-   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A02983"
-  }
- },
- {
-  "id": "62db0f62-475d-491e-b523-80aefeae68ab",
-  "nummer": "2026Z27604",
-  "soort": "Motie",
-  "titel": "Landbouw- en Visserijraad",
-  "onderwerp": "Gewijzigde motie van het lid Van der Plas over onderzoeken hoe ook de SumWing en innovatieve visborden in aanmerking kunnen komen voor middelen voor verduurzaming (t.v.v. 21501-32-1855)",
-  "citeertitel": null,
-  "gestartOp": "2026-12-07",
-  "vergaderjaar": "2026-2027",
-  "afgedaan": true,
-  "kabinetsappreciatie": "Niet beschikbaar bij gewijzigde moties en/of amendementen",
-  "behandelstatus": null,
-  "dossiers": [],
-  "indieners": [
-   {
-    "naam": "C.A.M. van der Plas",
-    "fractie": "BBB",
-    "relatie": "Indiener"
-   }
-  ],
-  "besluiten": [
-   {
-    "soort": "Stemmen - aangenomen",
-    "tekst": "Aangenomen.",
-    "stemmingssoort": "Met handopsteken",
-    "datum": "2026-12-08",
-    "stemmen": []
-   }
-  ],
-  "uitslag": "aangenomen",
-  "stemtelling": null,
-  "sectoren": [
-   "klimaat-energie"
-  ],
-  "document": "2026D63957",
-  "docId": "4b0daff7-5f49-4ea4-a371-d6c0ba27c74f",
-  "bestand": "DOCX",
-  "volgnummer": null,
-  "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z27604&did=2026D63957",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z27604",
-  "ingediendBij": null
- },
- {
-  "id": "279fa059-3e68-477e-ab3e-6fff667da4eb",
-  "nummer": "2026Z27378",
-  "soort": "Amendement",
-  "titel": "Vaststelling van de begrotingsstaten van het Ministerie van Justitie en Veiligheid (VI) voor het jaar 2027",
-  "onderwerp": "Amendement van het lid Ellian over middelen voor het Justitieel Complex Schiphol",
-  "citeertitel": null,
-  "gestartOp": "2026-12-04",
-  "vergaderjaar": "2026-2027",
-  "afgedaan": false,
-  "kabinetsappreciatie": "Nog niet bekend",
-  "behandelstatus": null,
-  "dossiers": [
-   {
-    "nummer": 37020,
-    "toevoeging": "VI",
-    "titel": "Vaststelling van de begrotingsstaten van het Ministerie van Justitie en Veiligheid (VI) voor het jaar 2027"
-   }
-  ],
-  "indieners": [
-   {
-    "naam": "U. Ellian",
-    "fractie": "VVD",
-    "relatie": "Indiener"
-   }
-  ],
-  "besluiten": [],
-  "uitslag": "in behandeling",
-  "stemtelling": null,
-  "sectoren": [
-   "ruimte-mobiliteit"
-  ],
-  "document": "2026D63443",
-  "docId": "5d3fb647-a311-4ba3-b1d7-a1277e243b08",
-  "bestand": "DOCX",
-  "volgnummer": 89,
-  "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z27378&did=2026D63443",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z27378"
- },
- {
   "id": "626cb386-3785-4c9a-ba04-c137a017620a",
   "nummer": "2026Z27388",
   "soort": "Motie",
   "titel": "Vaststelling van de begrotingsstaten van het Ministerie van Sociale Zaken en Werkgelegenheid (XV) voor het jaar 2027",
   "onderwerp": "Gewijzigde motie van het lid Ergin c.s. over een meerjarig energiearmoedeoffensief uitwerken (t.v.v. 37020-XV-74)",
   "citeertitel": null,
-  "gestartOp": "2026-12-04",
+  "gestartOp": "2026-12-08",
   "vergaderjaar": "2026-2027",
   "afgedaan": true,
   "kabinetsappreciatie": "Niet beschikbaar bij gewijzigde moties en/of amendementen",
   "behandelstatus": null,
-  "dossiers": [],
+  "dossiers": [
+   {
+    "nummer": 37020,
+    "toevoeging": "XV",
+    "titel": "Vaststelling van de begrotingsstaten van het Ministerie van Sociale Zaken en Werkgelegenheid (XV) voor het jaar 2027"
+   }
+  ],
   "indieners": [
    {
     "naam": "D.A. Ergin",
@@ -614,6 +531,104 @@
    "Datum": "2026-12-03T15:30:00+01:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A08909"
   }
+ },
+ {
+  "id": "a582aed6-caa4-488c-971f-0184ca57befa",
+  "nummer": "2026Z27697",
+  "soort": "Motie",
+  "titel": "Vaststelling van de begrotingsstaat van het Mobiliteitsfonds voor het jaar 2027",
+  "onderwerp": "Motie van de leden Prickaertz en Grinwis over middelen uit de terugsluisregeling van de vrachtwagenheffing inzetten voor parkeerplaatsen en voorzieningen voor vrachtwagens",
+  "citeertitel": null,
+  "gestartOp": "2026-12-07",
+  "vergaderjaar": "2026-2027",
+  "afgedaan": false,
+  "kabinetsappreciatie": "Ontraden",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 37020,
+    "toevoeging": "A",
+    "titel": "Vaststelling van de begrotingsstaat van het Mobiliteitsfonds voor het jaar 2027"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "E.C. Prickaertz",
+    "fractie": "PVV",
+    "relatie": "Indiener"
+   },
+   {
+    "naam": "P.A. Grinwis",
+    "fractie": "ChristenUnie",
+    "relatie": "Medeindiener"
+   }
+  ],
+  "besluiten": [
+   {
+    "soort": "Ingediend",
+    "tekst": "Ingediend",
+    "stemmingssoort": null,
+    "datum": "2026-12-07",
+    "stemmen": []
+   }
+  ],
+  "uitslag": "in behandeling",
+  "stemtelling": null,
+  "sectoren": [
+   "ruimte-mobiliteit"
+  ],
+  "document": "2026D64193",
+  "docId": "b6d70162-9f56-4289-bb30-fd6d21a28dab",
+  "bestand": "PDF",
+  "volgnummer": 20,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z27697&did=2026D64193",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z27697",
+  "ingediendBij": {
+   "Nummer": "2026A02983",
+   "Soort": "Notaoverleg",
+   "Onderwerp": "Meerjarenprogramma Infrastructuur, Ruimte en Transport (MIRT)",
+   "Datum": "2026-12-07T10:00:00+01:00",
+   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A02983"
+  }
+ },
+ {
+  "id": "279fa059-3e68-477e-ab3e-6fff667da4eb",
+  "nummer": "2026Z27378",
+  "soort": "Amendement",
+  "titel": "Vaststelling van de begrotingsstaten van het Ministerie van Justitie en Veiligheid (VI) voor het jaar 2027",
+  "onderwerp": "Amendement van het lid Ellian over middelen voor het Justitieel Complex Schiphol",
+  "citeertitel": null,
+  "gestartOp": "2026-12-04",
+  "vergaderjaar": "2026-2027",
+  "afgedaan": false,
+  "kabinetsappreciatie": "Nog niet bekend",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 37020,
+    "toevoeging": "VI",
+    "titel": "Vaststelling van de begrotingsstaten van het Ministerie van Justitie en Veiligheid (VI) voor het jaar 2027"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "U. Ellian",
+    "fractie": "VVD",
+    "relatie": "Indiener"
+   }
+  ],
+  "besluiten": [],
+  "uitslag": "in behandeling",
+  "stemtelling": null,
+  "sectoren": [
+   "ruimte-mobiliteit"
+  ],
+  "document": "2026D63443",
+  "docId": "5d3fb647-a311-4ba3-b1d7-a1277e243b08",
+  "bestand": "DOCX",
+  "volgnummer": 89,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z27378&did=2026D63443",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z27378"
  },
  {
   "id": "5443d3c9-6258-4947-bd1f-130b4d2b1814",
