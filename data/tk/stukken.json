@@ -623,6 +623,17 @@
     "docId": "19e570da-3cfb-42ea-a4f2-e4d423a0c1e5",
     "link": "https://www.tweedekamer.nl/downloads/document?id=2026D63712"
    }
+  ],
+  "besluiten": [
+   {
+    "datum": "2026-12-08",
+    "activiteit": "2026A04786",
+    "commissie": "K&GG",
+    "teksten": [
+     "Betrekken bij de verdere behandeling van het wetsvoorstel (debat over de najaarsnota 2026 op 9 december).",
+     "Inbrengdatum feitelijke vragen t.b.v. het verslag centraal vastgesteld op 1 december 2026."
+    ]
+   }
   ]
  },
  {
@@ -685,6 +696,16 @@
     "bestand": "PDF",
     "docId": "d9619667-cba5-4e23-b44c-68fc742317b7",
     "link": "https://www.tweedekamer.nl/downloads/document?id=2026D63726"
+   }
+  ],
+  "besluiten": [
+   {
+    "datum": "2026-12-08",
+    "activiteit": "2026A04786",
+    "commissie": "K&GG",
+    "teksten": [
+     "Reeds geagendeerd voor het commissiedebat Energieraad op 8 december 2026."
+    ]
    }
   ]
  },
@@ -3064,14 +3085,20 @@
   "bestand": "DOCX",
   "soort": "Brief regering",
   "datum": "2026-11-19",
-  "titel": null,
+  "titel": "Vaststelling van de begrotingsstaten van het Ministerie van Landbouw, Visserij, Voedselzekerheid en Natuur (XIV) en het Diergezondheidsfonds (F) voor het jaar 2027",
   "onderwerp": "Beantwoording resterende vragen gesteld tijdens het wetgevingsoverleg Fonds voor stikstof, landbouw en natuur van 16 november 2026",
   "zaak": "2026Z25722",
   "ministerie": "Landbouw, Visserij, Voedselzekerheid en Natuur",
   "ondertekenaar": "J. van Essen",
   "functie": "minister van Landbouw, Visserij, Voedselzekerheid en Natuur",
-  "kamerstuk": null,
-  "dossiers": [],
+  "kamerstuk": "37020-XIV-97",
+  "dossiers": [
+   {
+    "nummer": 37020,
+    "toevoeging": "XIV",
+    "titel": "Vaststelling van de begrotingsstaten van het Ministerie van Landbouw, Visserij, Voedselzekerheid en Natuur (XIV) en het Diergezondheidsfonds (F) voor het jaar 2027"
+   }
+  ],
   "sectoren": [
    "natuur-stikstof-landbouw"
   ],

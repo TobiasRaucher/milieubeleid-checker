@@ -275,7 +275,15 @@
     "relatie": "Medeindiener"
    }
   ],
-  "besluiten": [],
+  "besluiten": [
+   {
+    "soort": null,
+    "tekst": null,
+    "stemmingssoort": null,
+    "datum": "2026-12-10",
+    "stemmen": []
+   }
+  ],
   "uitslag": "in behandeling",
   "stemtelling": null,
   "sectoren": [
@@ -319,7 +327,15 @@
     "relatie": "Medeindiener"
    }
   ],
-  "besluiten": [],
+  "besluiten": [
+   {
+    "soort": null,
+    "tekst": null,
+    "stemmingssoort": null,
+    "datum": "2026-12-10",
+    "stemmen": []
+   }
+  ],
   "uitslag": "in behandeling",
   "stemtelling": null,
   "sectoren": [
@@ -652,6 +668,13 @@
   ],
   "besluiten": [
    {
+    "soort": null,
+    "tekst": null,
+    "stemmingssoort": null,
+    "datum": "2026-12-10",
+    "stemmen": []
+   },
+   {
     "soort": "Ingediend",
     "tekst": "Ingediend",
     "stemmingssoort": null,
@@ -858,7 +881,15 @@
     "relatie": "Medeindiener"
    }
   ],
-  "besluiten": [],
+  "besluiten": [
+   {
+    "soort": null,
+    "tekst": null,
+    "stemmingssoort": null,
+    "datum": "2026-12-10",
+    "stemmen": []
+   }
+  ],
   "uitslag": "in behandeling",
   "stemtelling": null,
   "sectoren": [
@@ -1152,7 +1183,15 @@
     "relatie": "Indiener"
    }
   ],
-  "besluiten": [],
+  "besluiten": [
+   {
+    "soort": null,
+    "tekst": null,
+    "stemmingssoort": null,
+    "datum": "2026-12-10",
+    "stemmen": []
+   }
+  ],
   "uitslag": "in behandeling",
   "stemtelling": null,
   "sectoren": [
@@ -1196,7 +1235,15 @@
     "relatie": "Medeindiener"
    }
   ],
-  "besluiten": [],
+  "besluiten": [
+   {
+    "soort": null,
+    "tekst": null,
+    "stemmingssoort": null,
+    "datum": "2026-12-10",
+    "stemmen": []
+   }
+  ],
   "uitslag": "in behandeling",
   "stemtelling": null,
   "sectoren": [
@@ -1240,7 +1287,15 @@
     "relatie": "Medeindiener"
    }
   ],
-  "besluiten": [],
+  "besluiten": [
+   {
+    "soort": null,
+    "tekst": null,
+    "stemmingssoort": null,
+    "datum": "2026-12-10",
+    "stemmen": []
+   }
+  ],
   "uitslag": "in behandeling",
   "stemtelling": null,
   "sectoren": [
@@ -1463,7 +1518,15 @@
     "relatie": "Indiener"
    }
   ],
-  "besluiten": [],
+  "besluiten": [
+   {
+    "soort": null,
+    "tekst": null,
+    "stemmingssoort": null,
+    "datum": "2026-12-10",
+    "stemmen": []
+   }
+  ],
   "uitslag": "in behandeling",
   "stemtelling": null,
   "sectoren": [
@@ -2009,7 +2072,15 @@
     "relatie": "Medeindiener"
    }
   ],
-  "besluiten": [],
+  "besluiten": [
+   {
+    "soort": null,
+    "tekst": null,
+    "stemmingssoort": null,
+    "datum": "2026-12-10",
+    "stemmen": []
+   }
+  ],
   "uitslag": "in behandeling",
   "stemtelling": null,
   "sectoren": [
@@ -2216,7 +2287,15 @@
     "relatie": "Indiener"
    }
   ],
-  "besluiten": [],
+  "besluiten": [
+   {
+    "soort": null,
+    "tekst": null,
+    "stemmingssoort": null,
+    "datum": "2026-12-10",
+    "stemmen": []
+   }
+  ],
   "uitslag": "in behandeling",
   "stemtelling": null,
   "sectoren": [
@@ -2265,7 +2344,15 @@
     "relatie": "Medeindiener"
    }
   ],
-  "besluiten": [],
+  "besluiten": [
+   {
+    "soort": null,
+    "tekst": null,
+    "stemmingssoort": null,
+    "datum": "2026-12-10",
+    "stemmen": []
+   }
+  ],
   "uitslag": "in behandeling",
   "stemtelling": null,
   "sectoren": [
@@ -2824,7 +2911,15 @@
     "relatie": "Medeindiener"
    }
   ],
-  "besluiten": [],
+  "besluiten": [
+   {
+    "soort": null,
+    "tekst": null,
+    "stemmingssoort": null,
+    "datum": "2026-12-10",
+    "stemmen": []
+   }
+  ],
   "uitslag": "in behandeling",
   "stemtelling": null,
   "sectoren": [
@@ -9679,7 +9774,15 @@
     "relatie": "Indiener"
    }
   ],
-  "besluiten": [],
+  "besluiten": [
+   {
+    "soort": null,
+    "tekst": null,
+    "stemmingssoort": null,
+    "datum": "2026-12-10",
+    "stemmen": []
+   }
+  ],
   "uitslag": "in behandeling",
   "stemtelling": null,
   "sectoren": [
@@ -9830,7 +9933,15 @@
     "relatie": "Indiener"
    }
   ],
-  "besluiten": [],
+  "besluiten": [
+   {
+    "soort": null,
+    "tekst": null,
+    "stemmingssoort": null,
+    "datum": "2026-12-10",
+    "stemmen": []
+   }
+  ],
   "uitslag": "in behandeling",
   "stemtelling": null,
   "sectoren": [
@@ -17619,7 +17730,15 @@
     "relatie": "Indiener"
    }
   ],
-  "besluiten": [],
+  "besluiten": [
+   {
+    "soort": null,
+    "tekst": null,
+    "stemmingssoort": null,
+    "datum": "2026-12-10",
+    "stemmen": []
+   }
+  ],
   "uitslag": "in behandeling",
   "stemtelling": null,
   "sectoren": [
@@ -17697,7 +17816,15 @@
     "relatie": "Indiener"
    }
   ],
-  "besluiten": [],
+  "besluiten": [
+   {
+    "soort": null,
+    "tekst": null,
+    "stemmingssoort": null,
+    "datum": "2026-12-10",
+    "stemmen": []
+   }
+  ],
   "uitslag": "in behandeling",
   "stemtelling": null,
   "sectoren": [
@@ -32382,7 +32509,15 @@
     "relatie": "Indiener"
    }
   ],
-  "besluiten": [],
+  "besluiten": [
+   {
+    "soort": null,
+    "tekst": null,
+    "stemmingssoort": null,
+    "datum": "2026-12-10",
+    "stemmen": []
+   }
+  ],
   "uitslag": "in behandeling",
   "stemtelling": null,
   "sectoren": [
@@ -32422,7 +32557,15 @@
     "relatie": "Indiener"
    }
   ],
-  "besluiten": [],
+  "besluiten": [
+   {
+    "soort": null,
+    "tekst": null,
+    "stemmingssoort": null,
+    "datum": "2026-12-10",
+    "stemmen": []
+   }
+  ],
   "uitslag": "in behandeling",
   "stemtelling": null,
   "sectoren": [
@@ -32615,7 +32758,15 @@
     "relatie": "Indiener"
    }
   ],
-  "besluiten": [],
+  "besluiten": [
+   {
+    "soort": null,
+    "tekst": null,
+    "stemmingssoort": null,
+    "datum": "2026-12-10",
+    "stemmen": []
+   }
+  ],
   "uitslag": "in behandeling",
   "stemtelling": null,
   "sectoren": [
@@ -32703,7 +32854,15 @@
     "relatie": "Indiener"
    }
   ],
-  "besluiten": [],
+  "besluiten": [
+   {
+    "soort": null,
+    "tekst": null,
+    "stemmingssoort": null,
+    "datum": "2026-12-10",
+    "stemmen": []
+   }
+  ],
   "uitslag": "in behandeling",
   "stemtelling": null,
   "sectoren": [
@@ -34697,7 +34856,15 @@
     "relatie": "Indiener"
    }
   ],
-  "besluiten": [],
+  "besluiten": [
+   {
+    "soort": null,
+    "tekst": null,
+    "stemmingssoort": null,
+    "datum": "2026-12-10",
+    "stemmen": []
+   }
+  ],
   "uitslag": "in behandeling",
   "stemtelling": null,
   "sectoren": [
@@ -34736,7 +34903,15 @@
     "relatie": "Indiener"
    }
   ],
-  "besluiten": [],
+  "besluiten": [
+   {
+    "soort": null,
+    "tekst": null,
+    "stemmingssoort": null,
+    "datum": "2026-12-10",
+    "stemmen": []
+   }
+  ],
   "uitslag": "in behandeling",
   "stemtelling": null,
   "sectoren": [
@@ -34948,7 +35123,15 @@
     "relatie": "Medeindiener"
    }
   ],
-  "besluiten": [],
+  "besluiten": [
+   {
+    "soort": null,
+    "tekst": null,
+    "stemmingssoort": null,
+    "datum": "2026-12-10",
+    "stemmen": []
+   }
+  ],
   "uitslag": "in behandeling",
   "stemtelling": null,
   "sectoren": [
@@ -56550,7 +56733,15 @@
     "relatie": "Indiener"
    }
   ],
-  "besluiten": [],
+  "besluiten": [
+   {
+    "soort": null,
+    "tekst": null,
+    "stemmingssoort": null,
+    "datum": "2026-12-10",
+    "stemmen": []
+   }
+  ],
   "uitslag": "in behandeling",
   "stemtelling": null,
   "sectoren": [

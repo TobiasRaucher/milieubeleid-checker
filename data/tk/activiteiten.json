@@ -1319,7 +1319,7 @@
   "Id": "a0da8593-46a8-4457-b68f-305bc6d848b2",
   "Nummer": "2026A05097",
   "Soort": "Commissiedebat",
-  "Onderwerp": "Mijnbouw",
+  "Onderwerp": "Mijnbouw (VERPLAATST NAAR 10 februari 2027)",
   "Datum": "2027-01-13T10:00:00+01:00",
   "Aanvangstijd": "2027-01-13T10:00:00+01:00",
   "Eindtijd": "2027-01-13T14:00:00+01:00",
@@ -1663,7 +1663,7 @@
   "Id": "72da4199-b2ec-4f4e-9a19-53071d8e1ab4",
   "Nummer": "2026A02571",
   "Soort": "Commissiedebat",
-  "Onderwerp": "Verduurzaming Industrie ",
+  "Onderwerp": "Verduurzaming Industrie (VERPLAATST NAAR 13 januari 2027 vanwege plenair debat)",
   "Datum": "2026-12-17T13:00:00+01:00",
   "Aanvangstijd": "2026-12-17T13:00:00+01:00",
   "Eindtijd": "2026-12-17T17:00:00+01:00",
@@ -2112,6 +2112,36 @@
    },
    {
     "volgorde": 19,
+    "onderwerp": "Appreciatie van de motie van het lid Mathijsen c.s. over pleiten voor een zo snel mogelijk Europees verbod op pfas-houdende bestrijdingsmiddelen (Kamerstuk 21501-08-1069)",
+    "zaken": [
+     "2026Z27948"
+    ],
+    "besluiten": [],
+    "voorstel": true,
+    "stukken": []
+   },
+   {
+    "volgorde": 21,
+    "onderwerp": "Koers “gezonde bodems”: Naar een gezonde bodem in Nederland",
+    "zaken": [
+     "2026Z27856"
+    ],
+    "besluiten": [],
+    "voorstel": true,
+    "stukken": []
+   },
+   {
+    "volgorde": 22,
+    "onderwerp": "Toezegging stand van zaken milieuvergunningen Defensie",
+    "zaken": [
+     "2026Z27855"
+    ],
+    "besluiten": [],
+    "voorstel": true,
+    "stukken": []
+   },
+   {
+    "volgorde": 23,
     "onderwerp": "Kwartaalrapportage lopende EU-dossiers milieu en transport – derde kwartaal 2026",
     "zaken": [
      "2026Z26799"
@@ -2121,7 +2151,7 @@
     "stukken": []
    },
    {
-    "volgorde": 23,
+    "volgorde": 27,
     "onderwerp": "Non-paper PFAS en onderzoeksrapport over de EU CO2-emmissienormen",
     "zaken": [
      "2026Z27736"
@@ -2131,7 +2161,7 @@
     "stukken": []
    },
    {
-    "volgorde": 30,
+    "volgorde": 34,
     "onderwerp": "Appreciaties van moties ingediend tijdens het wetgevingsoverleg Water van 24 november 2026",
     "zaken": [
      "2026Z26792"
@@ -3475,8 +3505,13 @@
      "2026Z27911",
      "2026Z27912"
     ],
-    "besluiten": [],
-    "voorstel": true,
+    "besluiten": [
+     "Het commissiedebat Verduurzaming industrie uitstellen en kort na het kerstreces opnieuw inplannen.",
+     "Reactie aan bewindspersoon vragen.",
+     "De brief 'het ontwerpbesluit tot actualisatie van de energiebesparingsplicht' (30196, nr. 863) en het verslag van het schriftelijk overleg daarover (30196, nr. 865) agenderen voor het commissiedebat Verduurzaming Industrie",
+     "De op het overzicht vermelde verzoeken bij de commissie-RvW die hieronder als apart agendapunt staan vermeld, zijn door een meerderheid van de commissie gesteund."
+    ],
+    "voorstel": false,
     "stukken": []
    },
    {
@@ -3647,8 +3682,11 @@
      "2026Z24386",
      "2026Z27505"
     ],
-    "besluiten": [],
-    "voorstel": true,
+    "besluiten": [
+     "Betrekken bij de verdere behandeling van het wetsvoorstel (debat over de najaarsnota 2026 op 9 december).",
+     "Inbrengdatum feitelijke vragen t.b.v. het verslag centraal vastgesteld op 1 december 2026."
+    ],
+    "voorstel": false,
     "stukken": []
    },
    {
@@ -3657,8 +3695,10 @@
     "zaken": [
      "2026Z26925"
     ],
-    "besluiten": [],
-    "voorstel": true,
+    "besluiten": [
+     "Betrokken bij de stemming over de motie op 1 december 2026."
+    ],
+    "voorstel": false,
     "stukken": []
    },
    {
@@ -3679,8 +3719,10 @@
     "zaken": [
      "2026Z27512"
     ],
-    "besluiten": [],
-    "voorstel": true,
+    "besluiten": [
+     "Reeds geagendeerd voor het commissiedebat Energieraad op 8 december 2026."
+    ],
+    "voorstel": false,
     "stukken": []
    }
   ],
@@ -85089,31 +85131,6 @@
   ]
  },
  {
-  "Id": "369748ee-5a0f-4f5d-8538-464f7f0fccdc",
-  "Nummer": "2026A08606",
-  "Soort": "Inbreng feitelijke vragen",
-  "Onderwerp": "Wijziging van de begrotingsstaten van het Ministerie van Landbouw, Visserij, Voedselzekerheid en Natuur (XIV) en het Diergezondheidsfonds (F) voor het jaar 2026 (wijziging samenhangende met de Najaarsnota).",
-  "Datum": null,
-  "Aanvangstijd": null,
-  "Eindtijd": null,
-  "Locatie": null,
-  "Status": "Gepland",
-  "Voortouwnaam": "vaste commissie voor Landbouw, Visserij, Voedselzekerheid en Natuur",
-  "Voortouwafkorting": "LVVN",
-  "Besloten": true,
-  "Noot": null,
-  "agendapunten": [],
-  "bewindspersonen": [],
-  "ministeries": [],
-  "voorzitter": null,
-  "deelnemers": [],
-  "zaal": null,
-  "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A08606",
-  "sectoren": [
-   "natuur-stikstof-landbouw"
-  ]
- },
- {
   "Id": "b5ad50c5-4089-48f6-8a84-3cce3d30fcdc",
   "Nummer": "2026A07579",
   "Soort": "Plenair debat (tweeminutendebat)",
@@ -85300,57 +85317,6 @@
   ],
   "zaal": "Plenaire zaal",
   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A07219",
-  "sectoren": [
-   "natuur-stikstof-landbouw"
-  ]
- },
- {
-  "Id": "899c9685-a671-4e1e-b103-a2ca509c7dd7",
-  "Nummer": "2026A06701",
-  "Soort": "Plenair debat (dertigledendebat)",
-  "Onderwerp": "Dertigledendebat over de AMvB dierwaardige veehouderij ",
-  "Datum": null,
-  "Aanvangstijd": null,
-  "Eindtijd": null,
-  "Locatie": null,
-  "Status": "Gepland",
-  "Voortouwnaam": "TK",
-  "Voortouwafkorting": "TK",
-  "Besloten": false,
-  "Noot": "Aangevraagd tijdens de <a href=\"https://parlisweb.tweedekamer.nl/parlis/activiteit.aspx?id=84437319-85df-4f98-9011-cc5111c60a37\">Regeling van werkzaamheden</a> van 16 september 2026",
-  "agendapunten": [],
-  "bewindspersonen": [],
-  "ministeries": [],
-  "voorzitter": null,
-  "deelnemers": [
-   {
-    "naam": "C.A.M. van der Plas",
-    "fractie": "BBB",
-    "functie": "Tweede Kamerlid"
-   },
-   {
-    "naam": "C.A.M. van der Plas",
-    "fractie": "BBB",
-    "functie": "Tweede Kamerlid"
-   },
-   {
-    "naam": "S.M. Beckerman",
-    "fractie": "SP",
-    "functie": "Tweede Kamerlid"
-   },
-   {
-    "naam": "L.A.J.M. Dassen",
-    "fractie": "Volt",
-    "functie": "Tweede Kamerlid"
-   },
-   {
-    "naam": "L. Bromet",
-    "fractie": "PRO",
-    "functie": "Tweede Kamerlid"
-   }
-  ],
-  "zaal": "Plenaire zaal",
-  "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A06701",
   "sectoren": [
    "natuur-stikstof-landbouw"
   ]
