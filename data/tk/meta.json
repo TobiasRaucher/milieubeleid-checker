@@ -1,20 +1,22 @@
 {
- "bijgewerkt": "2026-12-09T14:15:11+00:00",
- "status": "ok",
- "aantalZaken": 1589,
- "aantalActiviteiten": 655,
+ "bijgewerkt": "2026-12-09T15:22:10+00:00",
+ "status": "gedeeltelijk",
+ "aantalZaken": 1593,
+ "aantalActiviteiten": 604,
  "aantalStukken": 1838,
  "aantalVerzoeken": 128,
  "aantalToezeggingen": 404,
  "uitgesloten": {
   "zaken": 0,
-  "stukken": 22,
+  "stukken": 0,
   "verzoeken": 0
  },
  "teksten": {
-  "ob": 1369,
-  "pdf": 99
+  "ob": 1371,
+  "pdf": 101
  },
- "fouten": [],
+ "fouten": [
+  "stukken: Mislukt na 4 pogingen: https://gegevensmagazijn.tweedekamer.nl/OData/v4/2.0/Document?$filter=Verwijderd%20eq%20false%20and%20%28Soort%20eq%20%27Brief%20regering%27%20or%20Soort%20eq%20%27Antwoord%20schriftelijke%20vragen%27%20or%20Soort%20eq%20%27Antwoord%20schriftelijke%20vragen%20%28nader%29%27%20or%20Soort%20eq%20%27Schriftelijke%20vragen%27%20or%20Soort%20eq%20%27Verslag%20houdende%20een%20lijst%20van%20vragen%20en%20antwoorden%27%29%20and%20Datum%20ge%202025-11-12T00%3A00%3A00Z&$select=Id%2CSoort%2CDocumentNummer%2CTitel%2COnderwerp%2CDatum%2CVolgnummer%2CContentType&$expand=DocumentActor%28%24select%3DActorNaam%2CActorFractie%2CFunctie%2CRelatie%29%2CKamerstukdossier%28%24select%3DNummer%2CToevoeging%2CTitel%29%2CZaak%28%24select%3DNummer%2CSoort%3B%24expand%3DZaakActor%28%24select%3DActorNaam%2CFunctie%2CRelatie%29%29%2CBijlageDocument%28%24select%3DId%2CDocumentNummer%2COnderwerp%2CTitel%2CContentType%2CVerwijderd%29&$orderby=Datum%20desc&$skiptoken=Datum-2026-05-29T00%3A00%3A00%2B02%3A00,Id-a239c2e9-fa90-445a-993b-99ed5b36881b"
+ ],
  "bron": "Tweede Kamer open data (gegevensmagazijn.tweedekamer.nl); Eerste Kamer en Staatsblad via officielebekendmakingen.nl"
 }

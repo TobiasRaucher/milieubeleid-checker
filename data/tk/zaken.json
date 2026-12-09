@@ -1,5 +1,202 @@
 [
  {
+  "id": "e689394a-18e2-4ce7-948e-1db716f81458",
+  "nummer": "2026Z28019",
+  "soort": "Amendement",
+  "titel": "Vaststelling van de begrotingsstaten van Klimaat en Groene Groei (XXIII) voor het jaar 2027",
+  "onderwerp": "Gewijzigd amendement van de leden Flach en Van den Berg ter vervanging van nr. 55 over extra middelen voor Nederlandse deelname aan projecten met betrekking tot modulaire kernreactoren",
+  "citeertitel": null,
+  "gestartOp": "2026-12-09",
+  "vergaderjaar": "2026-2027",
+  "afgedaan": false,
+  "kabinetsappreciatie": "Niet beschikbaar bij gewijzigde moties en/of amendementen",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 37020,
+    "toevoeging": "XXIII",
+    "titel": "Vaststelling van de begrotingsstaten van Klimaat en Groene Groei (XXIII) voor het jaar 2027"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "A.J. Flach",
+    "fractie": "SGP",
+    "relatie": "Indiener"
+   },
+   {
+    "naam": "D.J. van den Berg",
+    "fractie": "JA21",
+    "relatie": "Medeindiener"
+   }
+  ],
+  "besluiten": [],
+  "uitslag": "in behandeling",
+  "stemtelling": null,
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "document": "2026D64933",
+  "docId": "f45d4f49-fcde-41de-9239-cf362e0f414b",
+  "bestand": "DOCX",
+  "volgnummer": 65,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z28019&did=2026D64933",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z28019"
+ },
+ {
+  "id": "07a577c3-5be2-4d83-94e3-6022a1410158",
+  "nummer": "2026Z28021",
+  "soort": "Amendement",
+  "titel": "Vaststelling van de begrotingsstaten van Klimaat en Groene Groei (XXIII) voor het jaar 2027",
+  "onderwerp": "Amendement van het lid Flach c.s. over een extra verlaging van de elektriciteitskosten in 2027 voor energie-intensieve bedrijven via het CISAF-steunkader",
+  "citeertitel": null,
+  "gestartOp": "2026-12-09",
+  "vergaderjaar": "2026-2027",
+  "afgedaan": false,
+  "kabinetsappreciatie": "Nog niet bekend",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 37020,
+    "toevoeging": "XXIII",
+    "titel": "Vaststelling van de begrotingsstaten van Klimaat en Groene Groei (XXIII) voor het jaar 2027"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "H.G. Jumelet",
+    "fractie": "CDA",
+    "relatie": "Medeindiener"
+   },
+   {
+    "naam": "A.S. Müller",
+    "fractie": "VVD",
+    "relatie": "Medeindiener"
+   },
+   {
+    "naam": "A.J. Flach",
+    "fractie": "SGP",
+    "relatie": "Indiener"
+   },
+   {
+    "naam": "D.J. van den Berg",
+    "fractie": "JA21",
+    "relatie": "Medeindiener"
+   }
+  ],
+  "besluiten": [],
+  "uitslag": "in behandeling",
+  "stemtelling": null,
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "document": "2026D64939",
+  "docId": "e2a5a684-4051-41f6-a914-d1a68ded1ff5",
+  "bestand": "DOCX",
+  "volgnummer": 66,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z28021&did=2026D64939",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z28021"
+ },
+ {
+  "id": "ff3a8fa3-0ac4-44c0-a408-ac902bc57ca0",
+  "nummer": "2026Z28026",
+  "soort": "Amendement",
+  "titel": "Vaststelling van de begrotingsstaat van het Klimaat- en Energiefonds voor het jaar 2027",
+  "onderwerp": "Amendement van het lid Flach c.s. over het in verband met een amendement op de begroting KGG op deze begroting verwerken van een tegengestelde kasschuif op de gereserveerde middelen voor Tata Steel Nederland",
+  "citeertitel": null,
+  "gestartOp": "2026-12-09",
+  "vergaderjaar": "2026-2027",
+  "afgedaan": false,
+  "kabinetsappreciatie": "Nog niet bekend",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 37020,
+    "toevoeging": "M",
+    "titel": "Vaststelling van de begrotingsstaat van het Klimaat- en Energiefonds voor het jaar 2027"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "D.J. van den Berg",
+    "fractie": "JA21",
+    "relatie": "Medeindiener"
+   },
+   {
+    "naam": "H.G. Jumelet",
+    "fractie": "CDA",
+    "relatie": "Medeindiener"
+   },
+   {
+    "naam": "A.J. Flach",
+    "fractie": "SGP",
+    "relatie": "Indiener"
+   },
+   {
+    "naam": "A.S. Müller",
+    "fractie": "VVD",
+    "relatie": "Medeindiener"
+   }
+  ],
+  "besluiten": [],
+  "uitslag": "in behandeling",
+  "stemtelling": null,
+  "sectoren": [
+   "circulair-vervuiling",
+   "klimaat-energie"
+  ],
+  "document": "2026D64945",
+  "docId": "c160c2ec-9664-46ba-96d7-1368353b034d",
+  "bestand": "DOCX",
+  "volgnummer": 10,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z28026&did=2026D64945",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z28026"
+ },
+ {
+  "id": "a1e41afd-5f14-4bb7-a5c7-e8583d41d8f6",
+  "nummer": "2026Z28022",
+  "soort": "Amendement",
+  "titel": "Vaststelling van de begrotingsstaat van het Klimaat- en Energiefonds voor het jaar 2027",
+  "onderwerp": "Amendement van de leden Flach en Van den Berg over het bieden van dekking voor een amendement op de begroting KGG over de IPCEI (Important Project of Common European Interest) Kernenergie",
+  "citeertitel": null,
+  "gestartOp": "2026-12-09",
+  "vergaderjaar": "2026-2027",
+  "afgedaan": false,
+  "kabinetsappreciatie": "Nog niet bekend",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 37020,
+    "toevoeging": "M",
+    "titel": "Vaststelling van de begrotingsstaat van het Klimaat- en Energiefonds voor het jaar 2027"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "D.J. van den Berg",
+    "fractie": "JA21",
+    "relatie": "Medeindiener"
+   },
+   {
+    "naam": "A.J. Flach",
+    "fractie": "SGP",
+    "relatie": "Indiener"
+   }
+  ],
+  "besluiten": [],
+  "uitslag": "in behandeling",
+  "stemtelling": null,
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "document": "2026D64940",
+  "docId": "4549df45-de95-4b1c-9cc5-faa6b97328a1",
+  "bestand": "DOCX",
+  "volgnummer": 9,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z28022&did=2026D64940",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z28022"
+ },
+ {
   "id": "e245c447-759d-476a-9b95-36e8c12c90b6",
   "nummer": "2026Z27919",
   "soort": "Motie",
@@ -1131,7 +1328,7 @@
   "document": "2026D63463",
   "docId": "38216ac8-2cda-4305-9072-f74e9884d551",
   "bestand": "DOCX",
-  "volgnummer": null,
+  "volgnummer": 88,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z27388&did=2026D63463",
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z27388",
   "ingediendBij": {
@@ -2933,7 +3130,7 @@
   "citeertitel": null,
   "gestartOp": "2026-11-30",
   "vergaderjaar": "2026-2027",
-  "afgedaan": false,
+  "afgedaan": true,
   "kabinetsappreciatie": "Niet beschikbaar bij gewijzigde moties en/of amendementen",
   "behandelstatus": null,
   "dossiers": [
@@ -2955,16 +3152,8 @@
     "relatie": "Medeindiener"
    }
   ],
-  "besluiten": [
-   {
-    "soort": null,
-    "tekst": null,
-    "stemmingssoort": null,
-    "datum": "2026-12-10",
-    "stemmen": []
-   }
-  ],
-  "uitslag": "in behandeling",
+  "besluiten": [],
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "klimaat-energie"
