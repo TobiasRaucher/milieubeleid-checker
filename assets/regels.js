@@ -302,7 +302,12 @@
     function ingediendBij(z) {
       const k = koppeling(), a = k.actVanZaak.get(z.nummer), b = z.ingediendBij;
       if (a) return { act: a, opSite: true, cd: k.tmdNaarCd.get(a.Nummer) || null };
-      return b?.Nummer ? { act: b, opSite: false } : b?.tekst ? { tekst: b.tekst } : null;
+      if (b?.Nummer) return { act: b, opSite: false };
+      if (b?.tekst) return { tekst: b.tekst };
+      // een gewijzigde motie "(t.v.v. 21501-32-1855)" zonder eigen vergadering hoort bij die van de motie die ze vervangt
+      const m = z.soort === "Motie" && /t\.v\.v\. (\d+)(?:-([A-Z0-9]+))?-(\d+)\)/.exec(z.onderwerp || "");
+      const org = m && zaken.find((o) => o !== z && String(o.volgnummer) === m[3] && o.dossiers.some((d) => String(d.nummer) === m[1] && String(d.toevoeging || "") === (m[2] || "")));
+      return org ? ingediendBij(org) : null;
     }
     // de moties die bij deze vergaderingen zijn ingediend; bij een commissiedebat ook die van zijn tweeminutendebatten
     function motiesBij(nummers) {
