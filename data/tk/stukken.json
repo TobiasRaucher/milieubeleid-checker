@@ -93,6 +93,34 @@
   ]
  },
  {
+  "id": "2026D64977",
+  "docId": "9aeba5b4-991d-4262-bac2-b583c80fedc7",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-09",
+  "titel": null,
+  "onderwerp": "Beleidsreactie op signalering 'In beweging komen. Over de invloed van klimaatverandering op migratie en wat dit betekent voor Nederland' van de Adviesraad Migratie en Wetenschappelijke Klimaatraad",
+  "zaak": "2026Z28046",
+  "ministerie": "Asiel en Migratie",
+  "ondertekenaar": "G. van den Brink",
+  "functie": "minister van Asiel en Migratie",
+  "kamerstuk": null,
+  "dossiers": [],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28046&did=2026D64977",
+  "bijlagen": [
+   {
+    "id": "2026D64978",
+    "titel": "Beslisnota bij Kamerbrief over beleidsreactie op signalering 'In beweging komen. Over de invloed van klimaatverandering op migratie en wat dit betekent voor Nederland' van de Adviesraad Migratie en Wetenschappelijke Klimaatraad",
+    "bestand": "PDF",
+    "docId": "b59228ae-b6b3-4d3e-8175-7bac6853b36e",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D64978"
+   }
+  ]
+ },
+ {
   "id": "2026D64756",
   "docId": "e3b0503d-1b42-4924-a809-bedd530f5a9d",
   "bestand": "DOCX",
@@ -924,7 +952,7 @@
     "activiteit": "2026A04786",
     "commissie": "K&GG",
     "teksten": [
-     "Inbrengdatum voor het stellen van vragen t.b.v. een schriftelijk overleg vaststellen op 17 december te 12.00 uur."
+     "Inbrengdatum voor het stellen van vragen t.b.v. een schriftelijk overleg vaststellen op 17 december 2026 te 12.00 uur."
     ]
    }
   ]
@@ -1791,7 +1819,7 @@
     "activiteit": "2026A04786",
     "commissie": "K&GG",
     "teksten": [
-     "Agenderen voor het commissiedebat Verduurzaming industrie op 17 december 2026."
+     "Agenderen voor het commissiedebat Verduurzaming industrie."
     ]
    }
   ]
@@ -5385,7 +5413,7 @@
  {
   "id": "2026D56325",
   "docId": "589aa709-e858-4041-8c12-417cbcbc7748",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "soort": "Antwoord schriftelijke vragen",
   "datum": "2026-11-09",
   "titel": null,
@@ -10371,7 +10399,7 @@
    {
     "id": "2026D56327",
     "docId": "b8d2d14b-a24c-4e5f-a18a-dff980bf6b90",
-    "bestand": "DOCX",
+    "bestand": "PDF",
     "datum": "2026-11-09",
     "link": "https://www.tweedekamer.nl/kamerstukken/kamervragen/detail?id=2026Z22278&did=2026D56327"
    }
