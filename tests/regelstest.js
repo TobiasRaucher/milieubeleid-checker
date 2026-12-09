@@ -113,13 +113,22 @@ const data = { zaken: lees("data/tk/zaken.json"), activiteiten: lees("data/tk/ac
     { Nummer: "A4", Soort: "Tweeminutendebat", Status: "Uitgevoerd", Datum: "2026-11-06T00:00:00+01:00", Onderwerp: "Water (CD 5/11)" },
   ];
   const debatten = [{ id: "s1", activiteit: "A3", extraActiviteiten: ["A4"], datum: "2026-11-05" }];
-  const agenda = [{ datum: "2026-11-05", titel: "Water" }, { datum: "2026-Q4", titel: "Consultatie" }];
-  const { vast, vaag } = R.maak({ activiteiten: acts, debatten, agenda }, TH).tijdlijn();
+  const bron = { url: "https://x", brondatum: "2026-11-01" };
+  const agenda = [{ datum: "2026-11-05", titel: "Water", ...bron }, { datum: "2026-Q4", titel: "Consultatie", ...bron }];
+  const { vast, vaag } = R.maak({ activiteiten: acts, debatten, agenda, vandaag: "2026-12-01" }, TH).tijdlijn();
   const per = Object.fromEntries(vast.map((i) => [i.a ? i.a.Nummer : i.titel, i]));
   is(per.A1.tijd, "tot 14:00", "inbreng tot");
   is("A2" in per, false, "zonder datum niet op de agenda");
   is([per.A3.id, per.A4.id, per.A4.tijd], ["d-s1", "a-A4", ""], "samenvatting bij hoofdactiviteit, 00:00 is geen tijd");
   is([vast.length, vaag.map((i) => i.titel)], [3, ["Consultatie"]], "eigen mijlpaal één keer");
+}
+
+// eigen mijlpaal: alleen met bron; een vage periode die voorbij is verdwijnt, een vaste datum blijft (Geweest)
+{
+  const bron = { url: "https://x", brondatum: "2026-11-01" };
+  const agenda = [{ datum: "2026-Q3", titel: "Q3", ...bron }, { datum: "2026-11", titel: "Nov", ...bron }, { datum: "2026-12", titel: "Dec", ...bron },
+    { datum: "2026-11-20", titel: "Vast", ...bron }, { datum: "2027-Q1", titel: "Zonder bron" }, { datum: "2027-Q1", titel: "Zonder brondatum", url: "https://x" }];
+  is(T.eigenAgenda({ agenda, vandaag: "2026-12-09" }).map((i) => i.titel), ["Dec", "Vast"], "mijlpaal: bron verplicht, voorbije periode weg");
 }
 
 // Komt eraan en Agenda: dezelfde volgorde (k); een vage mijlpaal op haar plek, een eigen tijd telt, de eerstvolgende stemming erbij;
@@ -129,10 +138,11 @@ const data = { zaken: lees("data/tk/zaken.json"), activiteiten: lees("data/tk/ac
   const act = (n, datum, extra = {}) => ({ Nummer: n, Soort: "Commissiedebat", Status: "Gepland", Datum: datum, Aanvangstijd: datum, Onderwerp: "Debat " + n, ...extra });
   const acts = [act("B1", "2027-01-12T10:00:00+01:00"), act("B2", "2026-12-03T10:00:00+01:00"), act("B3", "2026-12-03T00:00:00+01:00"),
     act("B4", "2026-12-03T10:00:00+01:00", { Soort: "Inbreng schriftelijk overleg" }), act("B5", "2026-10-14T10:00:00+01:00", { Status: "Uitgevoerd" })];
-  const agenda = [{ datum: "2026-Q4", titel: "Consultatie" }, { datum: "2026-12-03", tijd: "15:00", titel: "Deadline" }];
+  const bron = { url: "https://x", brondatum: "2026-11-01" };
+  const agenda = [{ datum: "2026-Q4", titel: "Consultatie", ...bron }, { datum: "2026-12-03", tijd: "15:00", titel: "Deadline", ...bron }];
   const debatten = [{ id: "los", datum: "2026-10-14", type: "Commissiedebat", titel: "Niet in onze data" }];
   const zaken = [{ nummer: "M1", soort: "Motie" }, { nummer: "M2", soort: "Amendement" }, { nummer: "M3", soort: "Motie", uitslag: "aangenomen" }];
-  const M = R.maak({ activiteiten: acts, agenda, debatten, zaken, stemmingen: { M1: "2026-12-08", M2: "2026-12-08", M3: "2026-12-08" }, stemTijd: { M1: "15:00" } }, TH);
+  const M = R.maak({ activiteiten: acts, agenda, debatten, zaken, vandaag: "2026-12-01", stemmingen: { M1: "2026-12-08", M2: "2026-12-08", M3: "2026-12-08" }, stemTijd: { M1: "15:00" } }, TH);
   const titels = (l) => l.map((i) => i.titel);
   is(titels(M.komend("2026-12-01")), ["Debat B4", "Debat B2", "Deadline", "Debat B3", "1 motie en 1 amendement", "Consultatie", "Debat B1"], "Komt eraan in Agenda-volgorde");
   is(titels(M.komend("2026-12-01", "y")), ["1 amendement"], "Komt eraan per thema, ook de stemming");

@@ -28,6 +28,7 @@ NL = ZoneInfo("Europe/Amsterdam")
 MAX_UREN = 24          # langer geen nieuwe data: alarm
 MAX_DALING = 0.10      # grotere daling van een aantal in meta.json in een dag: alarm
 TERUG_DAGEN = 30       # zo ver kijken we terug voor debatten zonder samenvatting of koppeling
+BRON_DAGEN = 120       # zo lang geldt een gecontroleerde bron van een eigen mijlpaal
 TESTS = [["node", "tests/zoektest.js"], ["node", "tests/ontwerptest.js"], ["node", "tests/regelstest.js"],
          [sys.executable, "tests/verzoektest.py"], [sys.executable, "tests/pipelinetest.py"]]
 
@@ -64,6 +65,30 @@ def verlopen(datum, vandaag):
         return False
     eind = "05" if m[2] == "voorjaar" else f"{int(m[2][1]) * 3:02d}"  # zoals sortKey() op de site: voorjaar loopt tot eind mei
     return f"{m[1]}-{eind}" < vandaag[:7]
+
+
+def mijlpalen(items, stukken, vandaag):
+    """Eigen mijlpalen (data/agenda.json): zonder volledige bron (de site toont ze dan niet), met een nieuwere brief over
+    hetzelfde (Kamerstuk of een woord uit "zoek" in titel of onderwerp), of met een bron die al lang niet is gecontroleerd.
+    "gecontroleerd" (JJJJ-MM-DD) zet je na het nalezen; tot die dag telt een brief niet als nieuwer."""
+    zonder, nieuwer, oud = [], [], []
+    grens = (datetime.fromisoformat(vandaag) - timedelta(days=BRON_DAGEN)).date().isoformat()
+    for i in items:
+        naam = f"{i.get('datum')} {netjes(i.get('titel'))}"
+        if not all(i.get(k) for k in ("url", "bron", "brondatum", "citaat")):
+            zonder.append(naam)
+            continue
+        sinds = max(i["brondatum"], i.get("gecontroleerd") or "")
+        if sinds < grens:
+            oud.append(f"{naam} (bron {i['brondatum']})")
+        woorden = [w.lower() for w in i.get("zoek", [])]
+        for s in stukken:
+            if s["datum"] <= sinds or not s["soort"].startswith("Brief") or s.get("link") == i["url"]:
+                continue
+            t = f"{s.get('titel') or ''} {s.get('onderwerp') or ''}".lower()
+            if (i.get("kamerstuk") and str(s.get("kamerstuk") or "").startswith(str(i["kamerstuk"]))) or any(w in t for w in woorden):
+                nieuwer.append(f"{naam}: brief van {s['datum']} {netjes(s.get('onderwerp') or s.get('titel'))} ({s.get('link')})")
+    return zonder, nieuwer, oud
 
 
 def meta_van_gisteren(nu):
@@ -129,6 +154,8 @@ def main(uitvoer):
     dubbel = [f"{i['datum']} {netjes(i['titel'])}" for i in items
               if i.get("datum") and agenda_sleutel(i["datum"], i["titel"]) in in_kamer]
 
+    m_zonder, m_nieuwer, m_oud = mijlpalen(items, lees("data/tk/stukken.json"), vandaag)
+
     urls = sorted({u for f in ("agenda", "kerndocumenten")
                    for u in re.findall(r'"(https?://[^"\s]+)"', (ROOT / f"data/{f}.json").read_text(encoding="utf-8"))})
     with ThreadPoolExecutor(4) as pool:
@@ -144,6 +171,9 @@ def main(uitvoer):
         blok("Themareview", [netjes(themas.stdout.split(" -> ")[0])]),
         blok("Agenda: verlopen", oud_item),
         blok("Agenda: staat ook in de Kamerdata", dubbel),
+        blok("Mijlpalen zonder volledige bron (niet op de site)", m_zonder),
+        blok("Mijlpalen: nieuwere brief, lees na en zet daarna gecontroleerd", m_nieuwer),
+        blok(f"Mijlpalen: bron langer dan {BRON_DAGEN} dagen niet gecontroleerd", m_oud),
         blok(f"Dode links ({len(urls)} gecontroleerd)", links("dood")),
         blok("Links die niet te controleren waren", links("onbekend")),
     ])
@@ -164,6 +194,14 @@ def test():
                    "2026-voorjaar": True, "2027-voorjaar": False, None: False}.items():
         assert verlopen(d, "2026-11-25") is uit, d
     assert verlopen("2026-voorjaar", "2026-06-01") and not verlopen("2026-voorjaar", "2026-05-31")  # voorjaar loopt tot eind mei
+    b = {"url": "u", "bron": "Kamerbrief", "brondatum": "2026-12-04", "citaat": "c"}
+    st = [{"datum": "2026-12-05", "soort": "Brief regering", "titel": "Klimaatzaak Bonaire", "link": "l1"},
+          {"datum": "2026-12-04", "soort": "Brief regering", "titel": "Klimaatzaak Bonaire", "link": "l2"},
+          {"datum": "2026-12-06", "soort": "Antwoord schriftelijke vragen", "titel": "Bonaire", "link": "l3"},
+          {"datum": "2026-12-07", "soort": "Brief regering", "titel": "Iets", "kamerstuk": "36169-12", "link": "l4"}]
+    z, n, o = mijlpalen([{**b, "titel": "A", "zoek": ["bonaire"], "kamerstuk": "36169"}, {"titel": "B"},
+                         {**b, "titel": "C", "zoek": ["bonaire"], "gecontroleerd": "2026-12-08"}, {**b, "titel": "D", "brondatum": "2026-01-01"}], st, "2026-12-09")
+    assert z == ["None B"] and len(n) == 2 and "(l1)" in n[0] and "(l4)" in n[1] and o == ["None D (bron 2026-01-01)"], (z, n, o)
     assert netjes("a@b [x](y)\n<i>") == "a@​b \\[x\\](y) \\<i\\>"
     print("controle: goed")
 

@@ -214,11 +214,15 @@
   }
 
   // eigen mijlpalen (data/agenda.json) die niet al als Kameractiviteit (gepland of uitgevoerd) of samenvatting op die dag staan
-  // (agendaSleutel); één regel voor Agenda, thema's, zoeken en agenda.ics
+  // (agendaSleutel); één regel voor Agenda, thema's, zoeken en agenda.ics. Alleen met bron (url en brondatum), en een vage
+  // datum ("2027-Q1") verdwijnt zodra die periode voorbij is: liever niets dan een verouderde verwachting (Tobias, 9 dec 2026).
+  // data.vandaag alleen voor de tests.
   function eigenAgenda(data) {
+    const vandaag = data.vandaag || dagNL(new Date());
     const bekend = new Set([...(data.activiteiten || []).filter((a) => a.Datum && (a.Status === "Gepland" || a.Status === "Uitgevoerd")).map((a) => agendaSleutel(dagNL(a.Datum), a.Onderwerp)),
       ...(data.debatten || []).map((d) => agendaSleutel(d.datum, d.titel))]);
-    return (data.agenda || []).filter((i) => !bekend.has(agendaSleutel(i.datum, i.titel)));
+    return (data.agenda || []).filter((i) => i.url && i.brondatum && !bekend.has(agendaSleutel(i.datum, i.titel))
+      && (/^\d{4}-\d{2}-\d{2}$/.test(i.datum || "") || sortKey(i.datum) >= vandaag));
   }
 
   // commissieverzoek zonder aanhef: "Aan de minister van X - Verzoek om ..." -> "Verzoek om ..."

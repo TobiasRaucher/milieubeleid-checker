@@ -143,6 +143,8 @@ Elk met het hoofddocument (memorie van toelichting of jaarverslag) met `zaak`, `
   als hele dag. De abonneerknop is weg, de feed blijft voor bestaande abonnementen.
 - `themas_noscript.js`: thema's met tellingen in het `<noscript>`-blok van `index.html`.
 - `themas_review.js`: wekelijkse review (zie `assets/CLAUDE.md`, Thema's).
+- `mijlpaalkandidaten.py`: zinnen in Kamerbrieven met een moment ("eerste kwartaal van 2027", "voor de zomer") en een stap
+  (consultatie, wetsvoorstel, besluit, strategie); print kandidaten, wijzigt niets. Leest de brieven via `bron.py` (netwerk).
 - `controle.py`: de controle in `controle.yml`; schrijft alleen het issue, niets in `data/`. Grenzen staan bovenin het script.
 - `versie.js`: zet `?v=<hash van de inhoud>` bij elk bestand uit `assets/` in `index.html`.
 

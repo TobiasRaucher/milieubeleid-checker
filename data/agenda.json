@@ -1,39 +1,64 @@
 {
-  "_uitleg": "Handmatig bijgehouden agenda-items en mijlpalen. Geplande Kameractiviteiten komen ook automatisch uit data/tk/activiteiten.json. Optioneel veld \"kamerstuk\" (bv. \"37052\"): de mijlpaal staat dan ook in de tijdlijn op de pagina van dat wetsvoorstel (#wetgeving/<kamerstuk>).",
-  "bijgewerkt": "2026-11-25T15:08:04Z",
+  "_uitleg": "Eigen mijlpalen: consultaties, besluiten, beleid dat koers zet en wettelijke termijnen die aan de regel in CLAUDE.md (\"Eigen mijlpalen\") voldoen. Geplande Kameractiviteiten komen automatisch uit data/tk/activiteiten.json en horen hier niet. Verplicht: datum (JJJJ-MM-DD, JJJJ-MM, JJJJ-Qn of JJJJ-voorjaar), type, titel, bron (soort stuk, bv. \"Kamerbrief\"), brondatum, url (de pagina van het stuk op tweedekamer.nl) en citaat (de zin uit de bron); zonder bron toont de site het item niet. Optioneel: zoek (woorden; een nieuwere brief met zo'n woord in titel of onderwerp meldt controle.py), kamerstuk (bv. \"37052\": ook op de pagina van dat wetsvoorstel en voor controle.py), gecontroleerd (JJJJ-MM-DD: na nalezen van een nieuwere brief). Een vage datum verdwijnt van de site zodra de periode voorbij is.",
+  "bijgewerkt": "2026-12-09T12:30:00Z",
   "items": [
     {
-      "datum": null,
-      "type": "Tweeminutendebat",
-      "titel": "Tweeminutendebat Voortgang klimaatbeleid (aangevraagd door Van Oosterhout, PRO); datum nog niet bekend",
+      "datum": "2027-Q1",
+      "type": "Consultatie",
+      "titel": "Internetconsultatie wetsvoorstel wijziging Klimaatwet (vonnis Klimaatzaak Bonaire)",
       "sector": "klimaat-energie",
-      "url": "https://gehoord.de/beraadslagingen/246687?segment=215545"
-    },
-    {
-      "datum": "2026-Q4",
-      "type": "Mijlpaal",
-      "titel": "Internetconsultatie wijziging Klimaatwet (Bonaire-vonnis), gepland",
-      "sector": "klimaat-energie",
-      "dossier": "klimaatwet-bonaire"
-    },
-    {
-      "datum": "2026-12",
-      "type": "Mijlpaal",
-      "titel": "Nationale adaptatiestrategie incl. Caribisch Nederland verwacht (minister IenW)",
-      "sector": "water-adaptatie"
-    },
-    {
-      "datum": "2027-voorjaar",
-      "type": "Mijlpaal",
-      "titel": "Voorjaarsbesluitvorming over aanvullend klimaatbeleid (pakket richting 2030/2040)",
-      "sector": "klimaat-energie"
+      "bron": "Kamerbrief",
+      "brondatum": "2026-12-04",
+      "url": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z27509&did=2026D63717",
+      "citaat": "Het kabinet streeft ernaar een ontwerp van het wetsvoorstel in het eerste kwartaal van 2027 openbaar te maken in het kader van de internetconsultatie.",
+      "zoek": [
+        "Bonaire",
+        "Klimaatwet"
+      ],
+      "gecontroleerd": "2026-12-09"
     },
     {
       "datum": "2027-07-28",
       "type": "Deadline",
-      "titel": "Wijziging Klimaatwet moet in werking zijn (vonnis Klimaatzaak Bonaire)",
+      "titel": "Termijn vonnis Klimaatzaak Bonaire: reductiedoelen in de wet (18 maanden na de uitspraak van 28 jan 2026)",
       "sector": "klimaat-energie",
-      "dossier": "klimaatwet-bonaire"
+      "bron": "Kamerbrief",
+      "brondatum": "2026-12-04",
+      "url": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z27509&did=2026D63717",
+      "citaat": "De verplichting om binnen 18 maanden uitvoering te geven aan het mitigatiebevel blijft in stand.",
+      "zoek": [
+        "Bonaire",
+        "Klimaatwet"
+      ],
+      "gecontroleerd": "2026-12-09"
+    },
+    {
+      "datum": "2026-12",
+      "type": "Beleid",
+      "titel": "Vaststelling Nationale Klimaatadaptatiestrategie (NAS)",
+      "sector": "water-adaptatie",
+      "bron": "Kamerbrief",
+      "brondatum": "2026-11-23",
+      "url": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z25943&did=2026D60057",
+      "citaat": "De NAS zal eind dit jaar worden vastgesteld.",
+      "zoek": [
+        "adaptatiestrategie"
+      ],
+      "gecontroleerd": "2026-12-09"
+    },
+    {
+      "datum": "2027-voorjaar",
+      "type": "Besluit",
+      "titel": "Voorjaarsbesluitvorming: zo nodig aanvullende klimaatmaatregelen",
+      "sector": "klimaat-energie",
+      "bron": "Klimaat- en Energienota",
+      "brondatum": "2026-09-15",
+      "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z18884&did=2026D43479",
+      "citaat": "Bij de voorjaarsbesluitvorming van 2027 neemt het kabinet indien nodig aanvullende maatregelen om de klimaatdoelen te halen.",
+      "zoek": [
+        "voorjaarsbesluitvorming"
+      ],
+      "gecontroleerd": "2026-12-09"
     }
   ]
 }

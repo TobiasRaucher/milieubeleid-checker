@@ -17,8 +17,8 @@ over de open data van de Tweede Kamer. GitHub Pages publiceert `main`.
   bosgroen (`--accent`) is kop, actie of "hier ben je", rood (`--alarm`) is alleen aandacht. Geen lichtgroen, geen grijze vlakken, geen nieuwe kleuren of tokens zonder te vragen.
 - Zet niets terug wat Tobias heeft laten weghalen (zie "Bewust weg" onder Grenzen) zonder te vragen.
 - Selectie te ruim of te krap: pas `pipeline/config.json` aan, nooit de data in `data/tk/`.
-- Prioriteit: de wijziging van de Klimaatwet na de Klimaatzaak Bonaire. Zolang het wetsvoorstel
-  geen Kamerstuknummer heeft, staan de mijlpalen alleen in `data/agenda.json`.
+- Prioriteit: de wijziging van de Klimaatwet na de Klimaatzaak Bonaire. Zolang het wetsvoorstel geen Kamerstuknummer heeft,
+  staan de mijlpalen alleen in `data/agenda.json`, elk met bron en citaat (zie "Eigen mijlpalen").
 </kritiek>
 
 Meer detail, automatisch geladen in de submap:
@@ -42,6 +42,7 @@ Naslag (lees bij de taak):
 | Alleen rapporten herkennen aan de inhoud van bijlagen | `python3 pipeline/fetch_tk.py --rapporten` |
 | Alleen toezeggingen | `python3 pipeline/fetch_tk.py --toezeggingen` |
 | Kandidaten: brieven bij openstaande toezeggingen | `python3 pipeline/toezeggingbrieven.py <vanaf JJJJ-MM-DD>` |
+| Kandidaten: zinnen in Kamerbrieven die een mijlpaal aankondigen | `python3 pipeline/mijlpaalkandidaten.py <vanaf JJJJ-MM-DD>` |
 | Openstaand werk en alarm (geen AI; zelftest met `--test`) | `python3 pipeline/controle.py <uitvoer.md>` |
 | Alleen begrotingen (Kerndocumenten) | `python3 pipeline/fetch_tk.py --begrotingen` |
 | Agendafeed `data/agenda.ics` | `node pipeline/maak_ics.js` |
@@ -75,7 +76,7 @@ het GitHub-issue met label `controle` bij; bij een alarm wordt de run rood en st
 | `pipeline/config.json` | Sectoren, trefwoorden, dossiers, in- en uitsluitingen | Claude/Tobias |
 | `data/tk/*.json` | `activiteiten`, `zaken`, `stukken`, `stemmingen`, `teksten`, `toezeggingen`, `begrotingen`, `wetstukken`, `verzoeken`, `rapportcheck`, `meta` | alleen script |
 | `data/debatten.json` | Samenvattingen van debatten | Claude |
-| `data/agenda.json` | Mijlpalen, consultaties, deadlines (met bron-URL) | Claude |
+| `data/agenda.json` | Eigen mijlpalen met bron en citaat (zie "Eigen mijlpalen") | Claude |
 | `data/kerndocumenten.json` | Handmatige kerndocumenten (reeksen met edities) | Claude |
 | `data/rapporten.json` | Beoordeling van rapportkandidaten (bijlagen bij Kamerbrieven): ja met uitgever, of nee met reden | Claude |
 | `data/gehoord.json` | Debat op gehoord.de per activiteitnummer (link in de uitgeklapte agenda) | Claude |
@@ -112,8 +113,8 @@ Bij "werk de checker bij" (of "werk MilieuRadar bij"):
    Draai `python3 pipeline/toezeggingbrieven.py <datum van bijgewerkt in data/toezeggingen.json>`, lees de kandidaten en zet alleen
    zekere koppelingen (de brief noemt de toezegging of het debat en levert precies wat is toegezegd) in `data/toezeggingen.json`;
    een aankondiging of gedeeltelijk antwoord telt niet.
-4. Werk `data/agenda.json` bij bij nieuwe mijlpalen, consultaties of deadlines (met bron-URL; zoek bij twijfel
-   op eerstekamer.nl, internetconsultatie.nl, officielebekendmakingen.nl).
+4. Eigen mijlpalen (zie "Eigen mijlpalen"): werk de meldingen onder "Mijlpalen" in het issue af en draai
+   `python3 pipeline/mijlpaalkandidaten.py <datum van bijgewerkt in data/agenda.json>`; zet alleen wat aan de regel voldoet in `data/agenda.json`.
    - Zet bij elke wijziging `bijgewerkt` bovenin het gewijzigde bestand (ISO, UTC, bv. `2026-11-12T15:49:00Z`).
      De kop van de site toont het nieuwste tijdstip van alle bestanden in Nederlandse tijd.
    - Nieuwe editie van een kerndocument (Prinsjesdag: Troonrede, KEN, KEV, MEV, Deltaprogramma; Voorjaarsnota;
@@ -123,6 +124,21 @@ Bij "werk de checker bij" (of "werk MilieuRadar bij"):
 5. Controleer: JSON-validiteit, `node tests/zoektest.js`, de site lokaal met een screenshot;
    `node pipeline/versie.js` als er iets in `assets/` is gewijzigd.
 6. Commit en push naar `main`.
+
+## Eigen mijlpalen (`data/agenda.json`, sinds 9 dec 2026)
+
+Een mijlpaal is een verwachting van het kabinet met bron, geen eigen voorspelling. Toets: zou een campaigner er werk omheen plannen
+(consultatiereactie, lobby, persmoment)? Alle drie moeten gelden:
+1. Een besluit of een moment om mee te praten: een consultatie, een wetsvoorstel naar de Raad van State of de Kamer, een kabinetsbesluit
+   over geld of maatregelen (Voorjaarsbesluitvorming), of een wettelijke termijn (vonnis, EU-recht).
+2. Het verandert iets: een wet, een begroting of beleid dat koers zet (strategie, programma). Geen stuk dat alleen rapporteert.
+3. Een verantwoordelijke bron noemt een datum of periode (Kamerbrief, vonnis, EU-tekst); de zin zelf staat in `citaat`.
+
+Niet: Kamerdebatten en stemmingen (komen vanzelf), voortgangsbrieven, verzamelbrieven, antwoorden op Kamervragen, rapporten zonder besluit
+(de KEV en dergelijke zijn kerndocumenten), toezeggingen om een brief te sturen. Hoogstens zo'n tien open mijlpalen.
+De site toont "volgens Kamerbrief van 4 dec 2026" met het citaat bij aanwijzen, verbergt items zonder bron en een vage datum zodra
+die periode voorbij is (`eigenAgenda()` in `themas.js`). `controle.py` meldt items zonder bron, een nieuwere brief over hetzelfde
+(`zoek`, `kamerstuk`) en een bron die langer dan 120 dagen niet is gecontroleerd; zet na nalezen `gecontroleerd`.
 
 ## Codestijl
 
