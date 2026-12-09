@@ -34,6 +34,34 @@
   ]
  },
  {
+  "id": "2026D64997",
+  "docId": "36584551-f61d-4353-95a6-8508ffbed2ae",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-09",
+  "titel": null,
+  "onderwerp": "Appreciatie amendementen ingediend bij de Ontwerpbegroting 2027 van Klimaat en Groene Groei XXIII",
+  "zaak": "2026Z28056",
+  "ministerie": "Klimaat en Groene Groei",
+  "ondertekenaar": "S. van Veldhoven-van der Meer",
+  "functie": "minister van Klimaat en Groene Groei",
+  "kamerstuk": null,
+  "dossiers": [],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28056&did=2026D64997",
+  "bijlagen": [
+   {
+    "id": "2026D64998",
+    "titel": "Beslisnota bij Kamerbrief over appreciatie amendementen ingediend bij de Ontwerpbegroting 2027 van Klimaat en Groene Groei XXIII",
+    "bestand": "PDF",
+    "docId": "0379aeff-effa-40d4-8248-178d41d93316",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D64998"
+   }
+  ]
+ },
+ {
   "id": "2026D64849",
   "docId": "2a945c4f-db2b-42a8-9359-9cddcdb50e12",
   "bestand": "DOCX",
@@ -9208,7 +9236,7 @@
  {
   "id": "2026D52387",
   "docId": "7dd95676-6821-4176-bb39-b9f2957fa174",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "soort": "Brief regering",
   "datum": "2026-10-21",
   "titel": "Voorzienings- en leveringszekerheid energie",
@@ -9419,7 +9447,7 @@
  {
   "id": "2026D51845",
   "docId": "2b3e3246-b51d-4e3c-bd3f-4f6969d31efd",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "soort": "Brief regering",
   "datum": "2026-10-16",
   "titel": "Natuurbeleid",
@@ -29852,7 +29880,7 @@
  {
   "id": "2026D34091",
   "docId": "eee54373-2fcf-4563-9128-eb626dd48501",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "soort": "Brief regering",
   "datum": "2026-07-01",
   "titel": "Vaststelling van de begrotingsstaten van het Ministerie van Landbouw, Visserij, Voedselzekerheid en Natuur (XIV) en het Diergezondheidsfonds (F) voor het jaar 2026",
