@@ -8,7 +8,7 @@
   "citeertitel": null,
   "gestartOp": "2026-12-09",
   "vergaderjaar": "2026-2027",
-  "afgedaan": false,
+  "afgedaan": true,
   "kabinetsappreciatie": "Nog niet bekend",
   "behandelstatus": null,
   "dossiers": [
@@ -27,9 +27,9 @@
   ],
   "besluiten": [
    {
-    "soort": null,
-    "tekst": null,
-    "stemmingssoort": null,
+    "soort": "Stemmen - verworpen",
+    "tekst": "Verworpen.",
+    "stemmingssoort": "Met handopsteken",
     "datum": "2026-12-09",
     "stemmen": []
    },
@@ -41,7 +41,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "verworpen",
   "stemtelling": null,
   "sectoren": [
    "klimaat-energie"
@@ -88,8 +88,8 @@
   ],
   "besluiten": [
    {
-    "soort": null,
-    "tekst": null,
+    "soort": "Stemmen - aangehouden (al tijdens debat)",
+    "tekst": "Aangehouden (tijdens debat).",
     "stemmingssoort": null,
     "datum": "2026-12-09",
     "stemmen": []
@@ -102,7 +102,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "aangehouden",
   "stemtelling": null,
   "sectoren": [
    "klimaat-energie"
@@ -149,8 +149,8 @@
   ],
   "besluiten": [
    {
-    "soort": null,
-    "tekst": null,
+    "soort": "Stemmen - aangehouden",
+    "tekst": "Aangehouden.",
     "stemmingssoort": null,
     "datum": "2026-12-09",
     "stemmen": []
@@ -163,7 +163,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "aangehouden",
   "stemtelling": null,
   "sectoren": [
    "klimaat-energie"
@@ -191,7 +191,7 @@
   "citeertitel": null,
   "gestartOp": "2026-12-09",
   "vergaderjaar": "2026-2027",
-  "afgedaan": false,
+  "afgedaan": true,
   "kabinetsappreciatie": "Nog niet bekend",
   "behandelstatus": null,
   "dossiers": [
@@ -217,14 +217,14 @@
     "stemmen": []
    },
    {
-    "soort": null,
-    "tekst": null,
-    "stemmingssoort": null,
+    "soort": "Stemmen - aangenomen",
+    "tekst": "Aangenomen.",
+    "stemmingssoort": "Met handopsteken",
     "datum": "2026-12-09",
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "aangenomen",
   "stemtelling": null,
   "sectoren": [
    "circulair-vervuiling",
@@ -386,8 +386,8 @@
   ],
   "besluiten": [
    {
-    "soort": null,
-    "tekst": null,
+    "soort": "Stemmen - aangehouden (al tijdens debat)",
+    "tekst": "Aangehouden (tijdens debat).",
     "stemmingssoort": null,
     "datum": "2026-12-09",
     "stemmen": []
@@ -408,7 +408,7 @@
   ],
   "document": "2026D64553",
   "docId": "0ae01df7-b9df-476c-8b32-8c9ee2f57936",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "volgnummer": 1068,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z27841&did=2026D64553",
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z27841",
@@ -429,7 +429,7 @@
   "citeertitel": null,
   "gestartOp": "2026-12-08",
   "vergaderjaar": "2026-2027",
-  "afgedaan": false,
+  "afgedaan": true,
   "kabinetsappreciatie": "Oordeel Kamer",
   "behandelstatus": null,
   "dossiers": [
@@ -465,14 +465,14 @@
     "stemmen": []
    },
    {
-    "soort": null,
-    "tekst": null,
-    "stemmingssoort": null,
+    "soort": "Stemmen - aangenomen",
+    "tekst": "Aangenomen.",
+    "stemmingssoort": "Met handopsteken",
     "datum": "2026-12-09",
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "aangenomen",
   "stemtelling": null,
   "sectoren": [
    "circulair-vervuiling",
@@ -501,7 +501,7 @@
   "citeertitel": null,
   "gestartOp": "2026-12-08",
   "vergaderjaar": "2026-2027",
-  "afgedaan": false,
+  "afgedaan": true,
   "kabinetsappreciatie": "Ontraden",
   "behandelstatus": null,
   "dossiers": [
@@ -537,14 +537,14 @@
     "stemmen": []
    },
    {
-    "soort": null,
-    "tekst": null,
-    "stemmingssoort": null,
+    "soort": "Stemmen - verworpen",
+    "tekst": "Verworpen.",
+    "stemmingssoort": "Met handopsteken",
     "datum": "2026-12-09",
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "verworpen",
   "stemtelling": null,
   "sectoren": [
    "circulair-vervuiling",
@@ -552,7 +552,7 @@
   ],
   "document": "2026D64558",
   "docId": "70acfe8e-d8c4-4cc2-ab2b-4522cfea2e10",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "volgnummer": 1069,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z27842&did=2026D64558",
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z27842",
@@ -607,8 +607,8 @@
   ],
   "besluiten": [
    {
-    "soort": null,
-    "tekst": null,
+    "soort": "Stemmen - aangehouden (al tijdens debat)",
+    "tekst": "Aangehouden (tijdens debat).",
     "stemmingssoort": null,
     "datum": "2026-12-09",
     "stemmen": []
@@ -628,7 +628,7 @@
   ],
   "document": "2026D64552",
   "docId": "999683f5-d326-4602-80a5-1cd22b4eb067",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "volgnummer": 1067,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z27840&did=2026D64552",
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z27840",
@@ -689,7 +689,7 @@
   ],
   "document": "2026D64649",
   "docId": "a92039ba-c92c-44ac-bf6a-9fe71281f012",
-  "bestand": "PDF",
+  "bestand": "DOCX",
   "volgnummer": 146,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z27896&did=2026D64649",
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z27896",

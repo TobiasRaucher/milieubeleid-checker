@@ -15065,7 +15065,7 @@
    "datum": "2026-10-06",
    "document": "2026D48879",
    "docId": "cb2024ab-df06-470f-9e72-206f438fecbe",
-   "bestand": "DOCX",
+   "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z21163&did=2026D48879"
   },
   {
@@ -15371,6 +15371,14 @@
    "docId": "c42d0cd8-7ef9-4c21-a268-b3016e25ce43",
    "bestand": "DOCX",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z15860&did=2026D56531"
+  },
+  {
+   "volgnummer": "A",
+   "soort": "Verslag",
+   "titel": "Blanco verslag",
+   "datum": "2026-12-08",
+   "link": "https://zoek.officielebekendmakingen.nl/kst-1284507.html",
+   "kamer": "Eerste Kamer"
   }
  ],
  "36990": [
