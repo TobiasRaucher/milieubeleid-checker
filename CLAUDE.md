@@ -17,8 +17,8 @@ over de open data van de Tweede Kamer. GitHub Pages publiceert `main`.
   bosgroen (`--accent`) is kop, actie of "hier ben je", rood (`--alarm`) is alleen aandacht. Geen lichtgroen, geen grijze vlakken, geen nieuwe kleuren of tokens zonder te vragen.
 - Zet niets terug wat Tobias heeft laten weghalen (zie "Bewust weg" onder Grenzen) zonder te vragen.
 - Selectie te ruim of te krap: pas `pipeline/config.json` aan, nooit de data in `data/tk/`.
-- Prioriteit: de wijziging van de Klimaatwet na de Klimaatzaak Bonaire. Zolang het wetsvoorstel
-  geen Kamerstuknummer heeft, staan de mijlpalen alleen in `data/agenda.json`.
+- Prioriteit: de wijziging van de Klimaatwet na de Klimaatzaak Bonaire. Eigen mijlpalen staan tijdelijk niet op de site
+  (zie "Bewust weg"); `data/agenda.json` blijft leeg tot Tobias een aanpak heeft gekozen.
 </kritiek>
 
 Meer detail, automatisch geladen in de submap:
@@ -112,8 +112,7 @@ Bij "werk de checker bij" (of "werk MilieuRadar bij"):
    Draai `python3 pipeline/toezeggingbrieven.py <datum van bijgewerkt in data/toezeggingen.json>`, lees de kandidaten en zet alleen
    zekere koppelingen (de brief noemt de toezegging of het debat en levert precies wat is toegezegd) in `data/toezeggingen.json`;
    een aankondiging of gedeeltelijk antwoord telt niet.
-4. Werk `data/agenda.json` bij bij nieuwe mijlpalen, consultaties of deadlines (met bron-URL; zoek bij twijfel
-   op eerstekamer.nl, internetconsultatie.nl, officielebekendmakingen.nl).
+4. Eigen mijlpalen in `data/agenda.json`: tijdelijk niet (sinds 9 dec 2026, zie "Bewust weg"); voeg geen items toe.
    - Zet bij elke wijziging `bijgewerkt` bovenin het gewijzigde bestand (ISO, UTC, bv. `2026-11-12T15:49:00Z`).
      De kop van de site toont het nieuwste tijdstip van alle bestanden in Nederlandse tijd.
    - Nieuwe editie van een kerndocument (Prinsjesdag: Troonrede, KEN, KEV, MEV, Deltaprogramma; Voorjaarsnota;
@@ -163,6 +162,8 @@ Bij "werk de checker bij" (of "werk MilieuRadar bij"):
 - Het label "Nieuw" op `#themas` (sinds 23 nov 2026).
 - De knop "Eerdere vergaderingen" op Agenda (sinds 23 nov 2026).
 - De labels "Sluit over n dagen", "Stemming vandaag" en "Gesloten" op Agenda en in Komt eraan (sinds 24 nov 2026).
+- Eigen mijlpalen, consultaties en deadlines in `data/agenda.json` (sinds 9 dec 2026; raakten verouderd). Het bestand
+  en de code blijven; `items` is leeg tot er een aanpak is die ze actueel houdt.
 - Kerndocumenten in de groep "Europese Unie" (`"verborgen": true`) en EU-documenten in het algemeen: komt later.
 
 **Vermijden**

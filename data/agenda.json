@@ -1,39 +1,5 @@
 {
-  "_uitleg": "Handmatig bijgehouden agenda-items en mijlpalen. Geplande Kameractiviteiten komen ook automatisch uit data/tk/activiteiten.json. Optioneel veld \"kamerstuk\" (bv. \"37052\"): de mijlpaal staat dan ook in de tijdlijn op de pagina van dat wetsvoorstel (#wetgeving/<kamerstuk>).",
-  "bijgewerkt": "2026-11-25T15:08:04Z",
-  "items": [
-    {
-      "datum": null,
-      "type": "Tweeminutendebat",
-      "titel": "Tweeminutendebat Voortgang klimaatbeleid (aangevraagd door Van Oosterhout, PRO); datum nog niet bekend",
-      "sector": "klimaat-energie",
-      "url": "https://gehoord.de/beraadslagingen/246687?segment=215545"
-    },
-    {
-      "datum": "2026-Q4",
-      "type": "Mijlpaal",
-      "titel": "Internetconsultatie wijziging Klimaatwet (Bonaire-vonnis), gepland",
-      "sector": "klimaat-energie",
-      "dossier": "klimaatwet-bonaire"
-    },
-    {
-      "datum": "2026-12",
-      "type": "Mijlpaal",
-      "titel": "Nationale adaptatiestrategie incl. Caribisch Nederland verwacht (minister IenW)",
-      "sector": "water-adaptatie"
-    },
-    {
-      "datum": "2027-voorjaar",
-      "type": "Mijlpaal",
-      "titel": "Voorjaarsbesluitvorming over aanvullend klimaatbeleid (pakket richting 2030/2040)",
-      "sector": "klimaat-energie"
-    },
-    {
-      "datum": "2027-07-28",
-      "type": "Deadline",
-      "titel": "Wijziging Klimaatwet moet in werking zijn (vonnis Klimaatzaak Bonaire)",
-      "sector": "klimaat-energie",
-      "dossier": "klimaatwet-bonaire"
-    }
-  ]
+  "_uitleg": "Handmatig bijgehouden mijlpalen, consultaties en deadlines. Sinds 9 dec 2026 leeg op verzoek van Tobias (mijlpalen raakten verouderd); de oude items staan in de git-geschiedenis. Geplande Kameractiviteiten komen automatisch uit data/tk/activiteiten.json. Optioneel veld \"kamerstuk\" (bv. \"37052\"): de mijlpaal staat dan ook in de tijdlijn op de pagina van dat wetsvoorstel (#wetgeving/<kamerstuk>).",
+  "bijgewerkt": "2026-12-09T11:20:00Z",
+  "items": []
 }
