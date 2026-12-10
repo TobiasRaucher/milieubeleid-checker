@@ -22,6 +22,10 @@
   ],
   "bewindspersonen": [
    {
+    "naam": "J. van Essen",
+    "functie": "minister van Landbouw, Visserij, Voedselzekerheid en Natuur"
+   },
+   {
     "naam": "S.P.A. Erkens",
     "functie": "staatssecretaris van Landbouw, Visserij, Voedselzekerheid en Natuur"
    }
@@ -524,12 +528,12 @@
   ],
   "bewindspersonen": [
    {
-    "naam": "S.P.A. Erkens",
-    "functie": "staatssecretaris van Landbouw, Visserij, Voedselzekerheid en Natuur"
-   },
-   {
     "naam": "J. van Essen",
     "functie": "minister van Landbouw, Visserij, Voedselzekerheid en Natuur"
+   },
+   {
+    "naam": "S.P.A. Erkens",
+    "functie": "staatssecretaris van Landbouw, Visserij, Voedselzekerheid en Natuur"
    }
   ],
   "ministeries": [
@@ -593,6 +597,10 @@
    {
     "naam": "S.P.A. Erkens",
     "functie": "staatssecretaris van Landbouw, Visserij, Voedselzekerheid en Natuur"
+   },
+   {
+    "naam": "J. van Essen",
+    "functie": "minister van Landbouw, Visserij, Voedselzekerheid en Natuur"
    }
   ],
   "ministeries": [
@@ -692,12 +700,12 @@
   ],
   "bewindspersonen": [
    {
-    "naam": "S.P.A. Erkens",
-    "functie": "staatssecretaris van Landbouw, Visserij, Voedselzekerheid en Natuur"
-   },
-   {
     "naam": "J. van Essen",
     "functie": "minister van Landbouw, Visserij, Voedselzekerheid en Natuur"
+   },
+   {
+    "naam": "S.P.A. Erkens",
+    "functie": "staatssecretaris van Landbouw, Visserij, Voedselzekerheid en Natuur"
    }
   ],
   "ministeries": [
@@ -1366,12 +1374,12 @@
   ],
   "bewindspersonen": [
    {
-    "naam": "S.P.A. Erkens",
-    "functie": "staatssecretaris van Landbouw, Visserij, Voedselzekerheid en Natuur"
-   },
-   {
     "naam": "J. van Essen",
     "functie": "minister van Landbouw, Visserij, Voedselzekerheid en Natuur"
+   },
+   {
+    "naam": "S.P.A. Erkens",
+    "functie": "staatssecretaris van Landbouw, Visserij, Voedselzekerheid en Natuur"
    }
   ],
   "ministeries": [
@@ -2300,31 +2308,6 @@
   ]
  },
  {
-  "Id": "2c2be9ec-fd20-496b-ac9e-aee375525750",
-  "Nummer": "2026A09473",
-  "Soort": "Notaoverleg",
-  "Onderwerp": "Nota Ruimte",
-  "Datum": "2027-01-20T13:00:00+01:00",
-  "Aanvangstijd": "2027-01-20T13:00:00+01:00",
-  "Eindtijd": "2027-01-20T18:00:00+01:00",
-  "Locatie": null,
-  "Status": "Gepland",
-  "Voortouwnaam": "vaste commissie voor Volkshuisvesting en Ruimtelijke Ordening",
-  "Voortouwafkorting": "VRO",
-  "Besloten": false,
-  "Noot": null,
-  "agendapunten": [],
-  "bewindspersonen": [],
-  "ministeries": [],
-  "voorzitter": null,
-  "deelnemers": [],
-  "zaal": null,
-  "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A09473",
-  "sectoren": [
-   "ruimte-mobiliteit"
-  ]
- },
- {
   "Id": "efcb1939-7b7e-46f0-952b-9a7c7a77f0b4",
   "Nummer": "2026A07906",
   "Soort": "Commissiedebat",
@@ -2570,7 +2553,7 @@
   "Noot": null,
   "agendapunten": [
    {
-    "volgorde": 11,
+    "volgorde": 10,
     "onderwerp": "Appreciatie amendementen ingediend bij de Ontwerpbegroting 2027 van Klimaat en Groene Groei XXIII",
     "zaken": [
      "2026Z28056"
@@ -3356,7 +3339,17 @@
     "stukken": []
    },
    {
-    "volgorde": 29,
+    "volgorde": 20,
+    "onderwerp": "Antwoord op vraag van het lid Van der Plas, gedaan tijdens de begrotingsbehandeling LVVN over de Unesco state of Conservation voor de Waddenzee",
+    "zaken": [
+     "2026Z27857"
+    ],
+    "besluiten": [],
+    "voorstel": true,
+    "stukken": []
+   },
+   {
+    "volgorde": 31,
     "onderwerp": "Geborgd natuurherstel en beheer",
     "zaken": [
      "2026Z27280"
@@ -3366,7 +3359,7 @@
     "stukken": []
    },
    {
-    "volgorde": 30,
+    "volgorde": 32,
     "onderwerp": "Planning definitief Natuurplan",
     "zaken": [
      "2026Z27282"
@@ -3376,7 +3369,7 @@
     "stukken": []
    },
    {
-    "volgorde": 31,
+    "volgorde": 33,
     "onderwerp": "Twaalfde Voortgangsrapportage Natuur",
     "zaken": [
      "2026Z27283"
@@ -3386,20 +3379,10 @@
     "stukken": []
    },
    {
-    "volgorde": 35,
+    "volgorde": 34,
     "onderwerp": "Uitkomsten van de 17e Conferentie van Partijen van het  VN-Biodiversiteitsverdrag ",
     "zaken": [
      "2026Z27514"
-    ],
-    "besluiten": [],
-    "voorstel": true,
-    "stukken": []
-   },
-   {
-    "volgorde": 36,
-    "onderwerp": "Antwoord op vraag van het lid Van der Plas, gedaan tijdens de begrotingsbehandeling LVVN over de Unesco state of Conservation voor de Waddenzee",
-    "zaken": [
-     "2026Z27857"
     ],
     "besluiten": [],
     "voorstel": true,
@@ -4188,7 +4171,13 @@
   "sectoren": [
    "financien"
   ],
-  "besluitenlijst": null
+  "besluitenlijst": {
+   "docId": "0a5352d8-7516-468e-a32b-2d1d5d57ad1e",
+   "id": "2026D65231",
+   "bestand": "PDF",
+   "titel": "Procedurevergadering Financiën",
+   "link": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A01514"
+  }
  },
  {
   "Id": "b026a78b-756a-427e-b04a-b28ee4101b42",
@@ -4397,7 +4386,7 @@
     "onderwerp": "Verzamelbrief Natuur november 2026",
     "stukken": [
      {
-      "kamerstuk": null,
+      "kamerstuk": "33576-583",
       "soort": "Brief regering",
       "datum": "2026-11-24",
       "onderwerp": "Verzamelbrief Natuur november 2026",
@@ -10323,7 +10312,7 @@
     "onderwerp": "Schriftelijke beantwoording van een deel van de vragen uit de eerste termijn",
     "stukken": [
      {
-      "kamerstuk": null,
+      "kamerstuk": "27625-764",
       "soort": "Brief regering",
       "datum": "2026-11-24",
       "onderwerp": "Schriftelijke beantwoording van vragen gesteld tijdens de eerste termijn van het wetgevingsoverleg, gehouden op 23 november 2026 over water",
@@ -86908,6 +86897,16 @@
    {
     "naam": "L.G. de Vos",
     "fractie": "FVD",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "A. Podt",
+    "fractie": "D66",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "S.M. Beckerman",
+    "fractie": "SP",
     "functie": "Tweede Kamerlid"
    }
   ],
