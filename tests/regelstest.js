@@ -122,6 +122,18 @@ const data = { zaken: lees("data/tk/zaken.json"), activiteiten: lees("data/tk/ac
   is([per.A3.id, per.A4.id, per.A4.tijd], ["d-s1", "a-A4", ""], "samenvatting bij hoofdactiviteit, 00:00 is geen tijd");
   is([vast.length, vaag.map((i) => i.titel)], [3, ["Consultatie"]], "eigen mijlpaal één keer");
 }
+// filter Ministerie: zonder bewindspersoon (procedurevergadering) geldt het ministerie van de commissie, alleen als dat een bekend ministerie is
+{
+  const TH = { act: () => [], debat: () => [], agenda: () => [] };
+  const d = { Status: "Uitgevoerd", Datum: "2026-12-09T10:00:00+01:00" };
+  const acts = [
+    { ...d, Nummer: "P1", Soort: "Procedurevergadering", Onderwerp: "Procedurevergadering KGG", Voortouwnaam: "vaste commissie voor Klimaat en Groene Groei" },
+    { ...d, Nummer: "P2", Soort: "Commissiedebat", Onderwerp: "Klimaat", Voortouwnaam: "vaste commissie voor Klimaat en Groene Groei", ministeries: ["Klimaat en Groene Groei", "Financiën"] },
+    { ...d, Nummer: "P3", Soort: "Procedurevergadering", Onderwerp: "EU", Voortouwnaam: "vaste commissie voor Europese Zaken" },
+  ];
+  const per = Object.fromEntries(R.maak({ activiteiten: acts, debatten: [], agenda: [], vandaag: "2026-12-10" }, TH).tijdlijn().vast.map((i) => [i.a.Nummer, i.ministerie]));
+  is([per.P1, per.P2, per.P3], [["Klimaat en Groene Groei"], ["Klimaat en Groene Groei", "Financiën"], []], "ministerie van de commissie");
+}
 
 // eigen mijlpaal: alleen met bron; een vage periode die voorbij is verdwijnt, een vaste datum blijft (Geweest)
 {
