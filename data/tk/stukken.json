@@ -1,5 +1,93 @@
 [
  {
+  "id": "2026D65188",
+  "docId": "b611e0c4-90a0-4ec1-a7c0-30950c27a5f3",
+  "bestand": "DOCX",
+  "soort": "Schriftelijke vragen",
+  "datum": "2026-12-10",
+  "titel": null,
+  "onderwerp": "‘gerommel en gesjoemel’ met inleverpunten voor statiegeld",
+  "zaak": "2026Z28145",
+  "ministerie": "Klimaat en Groene Groei",
+  "ondertekenaar": "S. van Veldhoven-van der Meer",
+  "functie": "minister van Klimaat en Groene Groei",
+  "kamerstuk": null,
+  "dossiers": [],
+  "sectoren": [
+   "circulair-vervuiling",
+   "klimaat-energie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/kamervragen/detail?id=2026Z28145&did=2026D65188",
+  "ministeries": [
+   "Klimaat en Groene Groei"
+  ],
+  "indieners": [
+   {
+    "naam": "A. Zalinyan",
+    "fractie": "PRO",
+    "relatie": "Eerste ondertekenaar"
+   }
+  ]
+ },
+ {
+  "id": "2026D65186",
+  "docId": "30addcc3-7c4d-4507-9046-4fb0ab9f21af",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-10",
+  "titel": null,
+  "onderwerp": "Update energiezekerheid en verkenning launching customer voor e-SAF ",
+  "zaak": "2026Z28158",
+  "ministerie": "Defensie",
+  "ondertekenaar": "D.G. Boswijk",
+  "functie": "staatssecretaris van Defensie",
+  "kamerstuk": null,
+  "dossiers": [],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28158&did=2026D65186",
+  "bijlagen": [
+   {
+    "id": "2026D65187",
+    "titel": "Beslisnota bij Kamerbrief over update energiezekerheid en verkenning launching customer voor e-SAF",
+    "bestand": "PDF",
+    "docId": "2c87adf6-2f57-4124-9f70-dc13627cb2b4",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65187"
+   }
+  ]
+ },
+ {
+  "id": "2026D65192",
+  "docId": "42f70b57-672f-4cc4-86ae-5c3fc801f659",
+  "bestand": "DOCX",
+  "soort": "Schriftelijke vragen",
+  "datum": "2026-12-10",
+  "titel": null,
+  "onderwerp": "De stand van zaken van CCS-project Aramis en de rol van afvalenergiecentrales als launching customer.",
+  "zaak": "2026Z28148",
+  "ministerie": "Klimaat en Groene Groei",
+  "ondertekenaar": "S. van Veldhoven-van der Meer",
+  "functie": "minister van Klimaat en Groene Groei",
+  "kamerstuk": null,
+  "dossiers": [],
+  "sectoren": [
+   "klimaat-energie",
+   "circulair-vervuiling"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/kamervragen/detail?id=2026Z28148&did=2026D65192",
+  "ministeries": [
+   "Klimaat en Groene Groei"
+  ],
+  "indieners": [
+   {
+    "naam": "H.G. Jumelet",
+    "fractie": "CDA",
+    "relatie": "Eerste ondertekenaar"
+   }
+  ]
+ },
+ {
   "id": "2026D65035",
   "docId": "05b56f63-ac49-4042-9e91-6ee0035f8966",
   "bestand": "DOCX",
@@ -26,6 +114,31 @@
     "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65036"
    }
   ]
+ },
+ {
+  "id": "kst-1284849",
+  "kamer": "Eerste Kamer",
+  "soort": "Brief regering",
+  "ekSoort": "Verslag",
+  "datum": "2026-12-10",
+  "titel": null,
+  "onderwerp": "Verslag van een nader schriftelijk overleg met de minister van LVVN over Programma Maatwerk PAS-melders in verhouding tot Lelystad Airport",
+  "zaak": null,
+  "ministerie": "Landbouw, Visserij, Voedselzekerheid en Natuur",
+  "ondertekenaar": null,
+  "functie": null,
+  "kamerstuk": "35334-CS",
+  "dossiers": [
+   {
+    "nummer": "35334",
+    "toevoeging": null,
+    "titel": "Problematiek rondom stikstof en PFAS"
+   }
+  ],
+  "sectoren": [
+   "natuur-stikstof-landbouw"
+  ],
+  "link": "https://zoek.officielebekendmakingen.nl/kst-1284849.html"
  },
  {
   "id": "2026D64865",
@@ -584,6 +697,16 @@
     "docId": "c17a3e2c-97e3-4172-93b7-5464526596ef",
     "link": "https://www.tweedekamer.nl/downloads/document?id=2026D63849",
     "rapport": true
+   }
+  ],
+  "besluiten": [
+   {
+    "datum": "2026-12-10",
+    "activiteit": "2026A01514",
+    "commissie": "FIN",
+    "teksten": [
+     "Agenderen voor het te zijner tijd te houden commissiedebat Fiscaliteit - Milieu en Klimaat."
+    ]
    }
   ]
  },
@@ -2429,14 +2552,20 @@
   "bestand": "DOCX",
   "soort": "Brief regering",
   "datum": "2026-11-24",
-  "titel": null,
+  "titel": "Toekomstvisie agrarische sector",
   "onderwerp": "Voor- en nadelen systemen ammoniaknormen en antwoord op vragen van het lid Bromet over ammoniaknormen",
   "zaak": "2026Z26033",
   "ministerie": "Landbouw, Visserij, Voedselzekerheid en Natuur",
   "ondertekenaar": "J. van Essen",
   "functie": "minister van Landbouw, Visserij, Voedselzekerheid en Natuur",
-  "kamerstuk": null,
-  "dossiers": [],
+  "kamerstuk": "30252-229",
+  "dossiers": [
+   {
+    "nummer": 30252,
+    "toevoeging": null,
+    "titel": "Toekomstvisie agrarische sector"
+   }
+  ],
   "sectoren": [
    "natuur-stikstof-landbouw"
   ],
@@ -2474,14 +2603,20 @@
   "bestand": "DOCX",
   "soort": "Brief regering",
   "datum": "2026-11-24",
-  "titel": null,
+  "titel": "Mestbeleid",
   "onderwerp": "Voortgang diverse onderwerpen mestbeleid",
   "zaak": "2026Z26034",
   "ministerie": "Landbouw, Visserij, Voedselzekerheid en Natuur",
   "ondertekenaar": "J. van Essen",
   "functie": "minister van Landbouw, Visserij, Voedselzekerheid en Natuur",
-  "kamerstuk": null,
-  "dossiers": [],
+  "kamerstuk": "33037-652",
+  "dossiers": [
+   {
+    "nummer": 33037,
+    "toevoeging": null,
+    "titel": "Mestbeleid"
+   }
+  ],
   "sectoren": [
    "natuur-stikstof-landbouw"
   ],
@@ -2659,6 +2794,16 @@
     "docId": "013a1a30-cd40-4dfe-abf8-4738e32d5250",
     "link": "https://www.tweedekamer.nl/downloads/document?id=2026D60586"
    }
+  ],
+  "besluiten": [
+   {
+    "datum": "2026-12-10",
+    "activiteit": "2026A01514",
+    "commissie": "FIN",
+    "teksten": [
+     "Agenderen voor het te organiseren commissiedebat Fiscaliteit - Overige onderwerpen/diversen (zoals btw, kansspelbelasting en verbruiksbelasting)"
+    ]
+   }
   ]
  },
  {
@@ -2753,6 +2898,50 @@
     "bestand": "PDF",
     "docId": "9407e8e4-6dbf-437a-ba9c-318a83d26954",
     "link": "https://www.tweedekamer.nl/downloads/document?id=2026D60386"
+   }
+  ]
+ },
+ {
+  "id": "2026D60335",
+  "docId": "8dd07eab-5a73-4f07-a3ba-f88443dcb804",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-11-24",
+  "titel": "Vaststelling van de begrotingsstaten van het Ministerie van Landbouw, Visserij, Voedselzekerheid en Natuur (XIV) en het Diergezondheidsfonds (F) voor het jaar 2027",
+  "onderwerp": "Reactie op verzoek van het lid Podt, gedaan tijdens het wetgevingsoverleg fonds voor stikstof, landbouw en natuur op 16 november, over gevolgen bij laat aannemen ontwerpbegroting LVVN en spoedwet emissiedoelen",
+  "zaak": "2026Z26016",
+  "ministerie": "Landbouw, Visserij, Voedselzekerheid en Natuur",
+  "ondertekenaar": "J. van Essen",
+  "functie": "minister van Landbouw, Visserij, Voedselzekerheid en Natuur",
+  "kamerstuk": "37020-XIV-101",
+  "dossiers": [
+   {
+    "nummer": 37020,
+    "toevoeging": "XIV",
+    "titel": "Vaststelling van de begrotingsstaten van het Ministerie van Landbouw, Visserij, Voedselzekerheid en Natuur (XIV) en het Diergezondheidsfonds (F) voor het jaar 2027"
+   }
+  ],
+  "sectoren": [
+   "natuur-stikstof-landbouw"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z26016&did=2026D60335",
+  "bijlagen": [
+   {
+    "id": "2026D60336",
+    "titel": "Beslisnota bij Kamerbrief over reactie op verzoek van het lid Podt, gedaan tijdens het wetgevingsoverleg fonds voor stikstof, landbouw en natuur op 16 november, over gevolgen bij laat aannemen ontwerpbegroting LVVN en spoedwet emissiedoelen",
+    "bestand": "PDF",
+    "docId": "10ab5bc2-d792-45c8-aeea-dda6c2a408ab",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D60336"
+   }
+  ],
+  "besluiten": [
+   {
+    "datum": "2026-12-02",
+    "activiteit": "2026A04231",
+    "commissie": "LVVN",
+    "teksten": [
+     "Voor kennisgeving aangenomen."
+    ]
    }
   ]
  },
@@ -2912,6 +3101,47 @@
   ]
  },
  {
+  "id": "2026D60007",
+  "docId": "e769e1e2-b875-4946-9a01-2ee8f172b4df",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-11-23",
+  "titel": "Gaswinning",
+  "onderwerp": "Nadere informatie over voorwaardelijke finaliteit externe inhuur  schadeafhandeling Groningen",
+  "zaak": "2026Z25910",
+  "ministerie": "Binnenlandse Zaken en Koninkrijksrelaties",
+  "ondertekenaar": "P.E. Heerma",
+  "functie": "minister van Binnenlandse Zaken en Koninkrijksrelaties",
+  "kamerstuk": "33529-1399",
+  "dossiers": [
+   {
+    "nummer": 33529,
+    "toevoeging": null,
+    "titel": "Gaswinning"
+   }
+  ],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z25910&did=2026D60007",
+  "bijlagen": [
+   {
+    "id": "2026D60009",
+    "titel": "Beslisnota bij Kamerbrief over nadere informatie over voorwaardelijke finaliteit externe inhuur schadeafhandeling Groningen",
+    "bestand": "PDF",
+    "docId": "c5b12194-11d9-46db-b072-202025a1652f",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D60009"
+   },
+   {
+    "id": "2026D60008",
+    "titel": "Kaarten",
+    "bestand": "PDF",
+    "docId": "50469b9c-1a69-4449-b2cc-1e4550259044",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D60008"
+   }
+  ]
+ },
+ {
   "id": "2026D60055",
   "docId": "6a92c089-4ca0-4407-8701-557858105e50",
   "bestand": "DOCX",
@@ -2936,14 +3166,20 @@
   "bestand": "DOCX",
   "soort": "Brief regering",
   "datum": "2026-11-23",
-  "titel": null,
+  "titel": "Vaststelling van de begrotingsstaten van Koninkrijksrelaties (IV) en het BES-fonds (H) voor het jaar 2027",
   "onderwerp": "Voortgang aanpak fysieke leefomgeving Bonaire, Sint Eustatius en Saba",
   "zaak": "2026Z25943",
   "ministerie": "Binnenlandse Zaken en Koninkrijksrelaties",
   "ondertekenaar": "E. van der Burg",
   "functie": "staatssecretaris van Binnenlandse Zaken en Koninkrijksrelaties",
-  "kamerstuk": null,
-  "dossiers": [],
+  "kamerstuk": "37020-IV-32",
+  "dossiers": [
+   {
+    "nummer": 37020,
+    "toevoeging": "IV",
+    "titel": "Vaststelling van de begrotingsstaten van Koninkrijksrelaties (IV) en het BES-fonds (H) voor het jaar 2027"
+   }
+  ],
   "sectoren": [
    "klimaat-energie"
   ],
@@ -2983,6 +3219,64 @@
     "bestand": "PDF",
     "docId": "228f6236-931b-42e0-a3a3-8ba6b298a3a7",
     "link": "https://www.tweedekamer.nl/downloads/document?id=2026D60061"
+   }
+  ]
+ },
+ {
+  "id": "2026D59896",
+  "docId": "190d5586-9376-4d72-924e-ec090bbb618f",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-11-23",
+  "titel": "Natuurbeleid",
+  "onderwerp": "Voortgang Wolvenbeleid",
+  "zaak": "2026Z25862",
+  "ministerie": "Landbouw, Visserij, Voedselzekerheid en Natuur",
+  "ondertekenaar": "S.P.A. Erkens",
+  "functie": "staatssecretaris van Landbouw, Visserij, Voedselzekerheid en Natuur",
+  "kamerstuk": "33576-582",
+  "dossiers": [
+   {
+    "nummer": 33576,
+    "toevoeging": null,
+    "titel": "Natuurbeleid"
+   }
+  ],
+  "sectoren": [
+   "natuur-stikstof-landbouw"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z25862&did=2026D59896",
+  "bijlagen": [
+   {
+    "id": "2026D59899",
+    "titel": "Beslisnota bij Kamerbrief over voortgang Wolvenbeleid",
+    "bestand": "PDF",
+    "docId": "22ac94c7-3afa-45d1-afa9-c04a2830473c",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D59899"
+   },
+   {
+    "id": "2026D59897",
+    "titel": "Faunis on wolves in the Netherland (Apollonio 2026)",
+    "bestand": "PDF",
+    "docId": "fdbf4989-42ee-4b23-9351-5b140548f5f7",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D59897"
+   },
+   {
+    "id": "2026D59898",
+    "titel": "Reactie brief gemeente Coevorden - Oproep tot een gebiedsgerichte benadering van de wolf in Drenthe",
+    "bestand": "PDF",
+    "docId": "1e3f5147-0fdc-45b2-a394-44eb3a2cb12f",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D59898"
+   }
+  ],
+  "besluiten": [
+   {
+    "datum": "2026-12-02",
+    "activiteit": "2026A04231",
+    "commissie": "LVVN",
+    "teksten": [
+     "Agenderen voor een te plannen commissiedebat Wolf."
+    ]
    }
   ]
  },
@@ -4754,7 +5048,7 @@
  {
   "id": "2026D57119",
   "docId": "1a4682c5-5b8a-4b9b-bfdf-8796d76e8582",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "soort": "Antwoord schriftelijke vragen",
   "datum": "2026-11-11",
   "titel": null,
@@ -5228,7 +5522,7 @@
  {
   "id": "2026D56757",
   "docId": "ff13519c-7ac0-4c8e-a6d7-fe6d2360fc5b",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "soort": "Antwoord schriftelijke vragen",
   "datum": "2026-11-10",
   "titel": null,
@@ -5257,7 +5551,7 @@
  {
   "id": "2026D56658",
   "docId": "c67787f1-3aa6-4877-add3-07c38b2ebe32",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "soort": "Antwoord schriftelijke vragen",
   "datum": "2026-11-09",
   "titel": null,
@@ -5497,7 +5791,7 @@
  {
   "id": "2026D56665",
   "docId": "d59e7ec1-ca12-4477-8b63-41d399e8989e",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "soort": "Antwoord schriftelijke vragen",
   "datum": "2026-11-09",
   "titel": null,
@@ -12827,7 +13121,7 @@
  {
   "id": "2026D48814",
   "docId": "fd0f7b33-f906-4a98-a065-b33c0cce3bd9",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "soort": "Brief regering",
   "datum": "2026-10-05",
   "titel": "Biodiversiteit",
@@ -13184,7 +13478,7 @@
  {
   "id": "2026D48352",
   "docId": "43db76af-dfdd-4ba8-95f9-03946da418ca",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "soort": "Brief regering",
   "datum": "2026-10-02",
   "titel": "Vaststelling van de begrotingsstaten van Koninkrijksrelaties (IV) en het BES-fonds (H) voor het jaar 2027",
@@ -14347,7 +14641,7 @@
  {
   "id": "2026D47157",
   "docId": "cd5a3af0-72eb-4f31-8777-8a634dc60fae",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "soort": "Brief regering",
   "datum": "2026-09-29",
   "titel": "Voorzienings- en leveringszekerheid energie",

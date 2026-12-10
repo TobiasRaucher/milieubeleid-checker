@@ -1,5 +1,509 @@
 [
  {
+  "id": "73acdec1-d264-408b-b616-7a1d4854f0bb",
+  "nummer": "2026Z28107",
+  "soort": "Motie",
+  "titel": "Landbouw- en Visserijraad",
+  "onderwerp": "Motie van de leden Goudzwaard en Boomsma over met gelijkgezinde lidstaten komen tot aanpassing, herziening en/of vereenvoudiging van de Natuurherstelverordening en de implementatie daarvan",
+  "citeertitel": null,
+  "gestartOp": "2026-12-10",
+  "vergaderjaar": "2026-2027",
+  "afgedaan": false,
+  "kabinetsappreciatie": "Nog niet bekend",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 21501,
+    "toevoeging": "32",
+    "titel": "Landbouw- en Visserijraad"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "D.T. Boomsma",
+    "fractie": "JA21",
+    "relatie": "Medeindiener"
+   },
+   {
+    "naam": "M. Goudzwaard",
+    "fractie": "JA21",
+    "relatie": "Indiener"
+   }
+  ],
+  "besluiten": [
+   {
+    "soort": null,
+    "tekst": null,
+    "stemmingssoort": null,
+    "datum": "2026-12-10",
+    "stemmen": []
+   },
+   {
+    "soort": null,
+    "tekst": null,
+    "stemmingssoort": null,
+    "datum": "2026-12-10",
+    "stemmen": []
+   }
+  ],
+  "uitslag": "in behandeling",
+  "stemtelling": null,
+  "sectoren": [
+   "natuur-stikstof-landbouw"
+  ],
+  "document": "2026D65089",
+  "docId": "577ca0c6-7cee-480d-a08e-40b70e03d83c",
+  "bestand": "PDF",
+  "volgnummer": 1870,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z28107&did=2026D65089",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z28107",
+  "zoekterm": "natuurherstel",
+  "ingediendBij": {
+   "Nummer": "2026A09349",
+   "Soort": "Plenair debat (tweeminutendebat)",
+   "Onderwerp": "Tweeminutendebat Landbouw- en Visserijraad d.d. 14 en 15 december 2026 (21501-32, nr. 1863)",
+   "Datum": "2026-12-10T10:15:00+01:00",
+   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A09349"
+  }
+ },
+ {
+  "id": "1a8bd48a-6808-4239-adf1-13ac1ba4f6e8",
+  "nummer": "2026Z28102",
+  "soort": "Motie",
+  "titel": "Landbouw- en Visserijraad",
+  "onderwerp": "Motie van het lid Van der Plas over de excretieforfaits voor melkvee zo spoedig mogelijk actualiseren en notificeren",
+  "citeertitel": null,
+  "gestartOp": "2026-12-10",
+  "vergaderjaar": "2026-2027",
+  "afgedaan": false,
+  "kabinetsappreciatie": "Nog niet bekend",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 21501,
+    "toevoeging": "32",
+    "titel": "Landbouw- en Visserijraad"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "C.A.M. van der Plas",
+    "fractie": "BBB",
+    "relatie": "Indiener"
+   }
+  ],
+  "besluiten": [
+   {
+    "soort": null,
+    "tekst": null,
+    "stemmingssoort": null,
+    "datum": "2026-12-10",
+    "stemmen": []
+   },
+   {
+    "soort": null,
+    "tekst": null,
+    "stemmingssoort": null,
+    "datum": "2026-12-10",
+    "stemmen": []
+   }
+  ],
+  "uitslag": "in behandeling",
+  "stemtelling": null,
+  "sectoren": [
+   "natuur-stikstof-landbouw"
+  ],
+  "document": "2026D65083",
+  "docId": "fc9dfc8e-cf8c-4c35-8014-0591466c534c",
+  "bestand": "PDF",
+  "volgnummer": 1867,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z28102&did=2026D65083",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z28102",
+  "ingediendBij": {
+   "Nummer": "2026A09349",
+   "Soort": "Plenair debat (tweeminutendebat)",
+   "Onderwerp": "Tweeminutendebat Landbouw- en Visserijraad d.d. 14 en 15 december 2026 (21501-32, nr. 1863)",
+   "Datum": "2026-12-10T10:15:00+01:00",
+   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A09349"
+  }
+ },
+ {
+  "id": "15225d76-d7cf-4b80-9bd5-16ee681b516d",
+  "nummer": "2026Z28101",
+  "soort": "Motie",
+  "titel": "Landbouw- en Visserijraad",
+  "onderwerp": "Motie van het lid Van der Plas over zo snel mogelijk met de Zeeuwse mossel- en oestersector in gesprek gaan over het behoud van de kweekpercelen",
+  "citeertitel": null,
+  "gestartOp": "2026-12-10",
+  "vergaderjaar": "2026-2027",
+  "afgedaan": false,
+  "kabinetsappreciatie": "Nog niet bekend",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 21501,
+    "toevoeging": "32",
+    "titel": "Landbouw- en Visserijraad"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "C.A.M. van der Plas",
+    "fractie": "BBB",
+    "relatie": "Indiener"
+   }
+  ],
+  "besluiten": [
+   {
+    "soort": null,
+    "tekst": null,
+    "stemmingssoort": null,
+    "datum": "2026-12-10",
+    "stemmen": []
+   },
+   {
+    "soort": null,
+    "tekst": null,
+    "stemmingssoort": null,
+    "datum": "2026-12-10",
+    "stemmen": []
+   }
+  ],
+  "uitslag": "in behandeling",
+  "stemtelling": null,
+  "sectoren": [
+   "natuur-stikstof-landbouw"
+  ],
+  "document": "2026D65082",
+  "docId": "29e19e5b-39b0-4123-8013-ef15545ef71e",
+  "bestand": "PDF",
+  "volgnummer": 1866,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z28101&did=2026D65082",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z28101",
+  "ingediendBij": {
+   "Nummer": "2026A09349",
+   "Soort": "Plenair debat (tweeminutendebat)",
+   "Onderwerp": "Tweeminutendebat Landbouw- en Visserijraad d.d. 14 en 15 december 2026 (21501-32, nr. 1863)",
+   "Datum": "2026-12-10T10:15:00+01:00",
+   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A09349"
+  }
+ },
+ {
+  "id": "958c3f15-5ad1-461c-b69c-5591d85e0221",
+  "nummer": "2026Z28104",
+  "soort": "Motie",
+  "titel": "Landbouw- en Visserijraad",
+  "onderwerp": "Motie van de leden Podt en Ouwehand over zich bij de onderhandelingen over de transportverordening inzetten voor een maximale transportduur van acht uur voor slachtdieren en strengere reistijden voor overige transporten",
+  "citeertitel": null,
+  "gestartOp": "2026-12-10",
+  "vergaderjaar": "2026-2027",
+  "afgedaan": false,
+  "kabinetsappreciatie": "Nog niet bekend",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 21501,
+    "toevoeging": "32",
+    "titel": "Landbouw- en Visserijraad"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "E. Ouwehand",
+    "fractie": "PvdD",
+    "relatie": "Medeindiener"
+   },
+   {
+    "naam": "A. Podt",
+    "fractie": "D66",
+    "relatie": "Indiener"
+   }
+  ],
+  "besluiten": [
+   {
+    "soort": null,
+    "tekst": null,
+    "stemmingssoort": null,
+    "datum": "2026-12-10",
+    "stemmen": []
+   },
+   {
+    "soort": null,
+    "tekst": null,
+    "stemmingssoort": null,
+    "datum": "2026-12-10",
+    "stemmen": []
+   }
+  ],
+  "uitslag": "in behandeling",
+  "stemtelling": null,
+  "sectoren": [
+   "natuur-stikstof-landbouw"
+  ],
+  "document": "2026D65084",
+  "docId": "72edb896-9f0b-4bcd-bb2c-ed589c9484c5",
+  "bestand": "PDF",
+  "volgnummer": 1868,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z28104&did=2026D65084",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z28104",
+  "ingediendBij": {
+   "Nummer": "2026A09349",
+   "Soort": "Plenair debat (tweeminutendebat)",
+   "Onderwerp": "Tweeminutendebat Landbouw- en Visserijraad d.d. 14 en 15 december 2026 (21501-32, nr. 1863)",
+   "Datum": "2026-12-10T10:15:00+01:00",
+   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A09349"
+  }
+ },
+ {
+  "id": "d147a66f-ad57-402f-9b21-654c01c08e19",
+  "nummer": "2026Z28105",
+  "soort": "Motie",
+  "titel": "Landbouw- en Visserijraad",
+  "onderwerp": "Motie van het lid Chris Jansen over waarborgen dat de bijvangstquota hoog genoeg zijn om choke-situaties in de gemengde visserij te voorkomen",
+  "citeertitel": null,
+  "gestartOp": "2026-12-10",
+  "vergaderjaar": "2026-2027",
+  "afgedaan": false,
+  "kabinetsappreciatie": "Nog niet bekend",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 21501,
+    "toevoeging": "32",
+    "titel": "Landbouw- en Visserijraad"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "C.A. (Chris) Jansen",
+    "fractie": "PVV",
+    "relatie": "Indiener"
+   }
+  ],
+  "besluiten": [
+   {
+    "soort": null,
+    "tekst": null,
+    "stemmingssoort": null,
+    "datum": "2026-12-10",
+    "stemmen": []
+   },
+   {
+    "soort": null,
+    "tekst": null,
+    "stemmingssoort": null,
+    "datum": "2026-12-10",
+    "stemmen": []
+   }
+  ],
+  "uitslag": "in behandeling",
+  "stemtelling": null,
+  "sectoren": [
+   "natuur-stikstof-landbouw"
+  ],
+  "document": "2026D65086",
+  "docId": "e8957d9d-fa97-445f-a037-89da04ff3ee6",
+  "bestand": "PDF",
+  "volgnummer": 1869,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z28105&did=2026D65086",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z28105",
+  "ingediendBij": {
+   "Nummer": "2026A09349",
+   "Soort": "Plenair debat (tweeminutendebat)",
+   "Onderwerp": "Tweeminutendebat Landbouw- en Visserijraad d.d. 14 en 15 december 2026 (21501-32, nr. 1863)",
+   "Datum": "2026-12-10T10:15:00+01:00",
+   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A09349"
+  }
+ },
+ {
+  "id": "4f955a8a-1851-4569-9f0c-780616c5a0f4",
+  "nummer": "2026Z28108",
+  "soort": "Motie",
+  "titel": "Landbouw- en Visserijraad",
+  "onderwerp": "Motie van de leden Goudzwaard en Boomsma over zich inzetten voor concrete voorstellen voor meerjarige vangstquota dan wel het beperken van jaarlijkse fluctuaties in vangstquota",
+  "citeertitel": null,
+  "gestartOp": "2026-12-10",
+  "vergaderjaar": "2026-2027",
+  "afgedaan": false,
+  "kabinetsappreciatie": "Nog niet bekend",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 21501,
+    "toevoeging": "32",
+    "titel": "Landbouw- en Visserijraad"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "D.T. Boomsma",
+    "fractie": "JA21",
+    "relatie": "Medeindiener"
+   },
+   {
+    "naam": "M. Goudzwaard",
+    "fractie": "JA21",
+    "relatie": "Indiener"
+   }
+  ],
+  "besluiten": [
+   {
+    "soort": null,
+    "tekst": null,
+    "stemmingssoort": null,
+    "datum": "2026-12-10",
+    "stemmen": []
+   },
+   {
+    "soort": null,
+    "tekst": null,
+    "stemmingssoort": null,
+    "datum": "2026-12-10",
+    "stemmen": []
+   }
+  ],
+  "uitslag": "in behandeling",
+  "stemtelling": null,
+  "sectoren": [
+   "natuur-stikstof-landbouw"
+  ],
+  "document": "2026D65090",
+  "docId": "ba207d41-e1ee-4613-882a-0972cc323c74",
+  "bestand": "PDF",
+  "volgnummer": 1871,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z28108&did=2026D65090",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z28108",
+  "ingediendBij": {
+   "Nummer": "2026A09349",
+   "Soort": "Plenair debat (tweeminutendebat)",
+   "Onderwerp": "Tweeminutendebat Landbouw- en Visserijraad d.d. 14 en 15 december 2026 (21501-32, nr. 1863)",
+   "Datum": "2026-12-10T10:15:00+01:00",
+   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A09349"
+  }
+ },
+ {
+  "id": "a81cb6e0-a93a-4a77-90cf-9bafaaf077d2",
+  "nummer": "2026Z28100",
+  "soort": "Motie",
+  "titel": "Landbouw- en Visserijraad",
+  "onderwerp": "Motie van het lid Van der Plas over het expliciet toestaan van een controleerbaar massabalanssysteem voor diervoedergrondstoffen",
+  "citeertitel": null,
+  "gestartOp": "2026-12-10",
+  "vergaderjaar": "2026-2027",
+  "afgedaan": false,
+  "kabinetsappreciatie": "Nog niet bekend",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 21501,
+    "toevoeging": "32",
+    "titel": "Landbouw- en Visserijraad"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "C.A.M. van der Plas",
+    "fractie": "BBB",
+    "relatie": "Indiener"
+   }
+  ],
+  "besluiten": [
+   {
+    "soort": null,
+    "tekst": null,
+    "stemmingssoort": null,
+    "datum": "2026-12-10",
+    "stemmen": []
+   },
+   {
+    "soort": null,
+    "tekst": null,
+    "stemmingssoort": null,
+    "datum": "2026-12-10",
+    "stemmen": []
+   }
+  ],
+  "uitslag": "in behandeling",
+  "stemtelling": null,
+  "sectoren": [
+   "natuur-stikstof-landbouw"
+  ],
+  "document": "2026D65081",
+  "docId": "49c510dd-9302-4d79-8bac-8d9f7b9ff4d2",
+  "bestand": "PDF",
+  "volgnummer": 1865,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z28100&did=2026D65081",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z28100",
+  "ingediendBij": {
+   "Nummer": "2026A09349",
+   "Soort": "Plenair debat (tweeminutendebat)",
+   "Onderwerp": "Tweeminutendebat Landbouw- en Visserijraad d.d. 14 en 15 december 2026 (21501-32, nr. 1863)",
+   "Datum": "2026-12-10T10:15:00+01:00",
+   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A09349"
+  }
+ },
+ {
+  "id": "ea4a39ec-a952-43f3-8a9f-e74fdbb2f94e",
+  "nummer": "2026Z28099",
+  "soort": "Motie",
+  "titel": "Landbouw- en Visserijraad",
+  "onderwerp": "Motie van het lid Van der Plas over alle mogelijke juridische vervolgstappen onderzoeken met als doel de spieringvisserij te behouden",
+  "citeertitel": null,
+  "gestartOp": "2026-12-10",
+  "vergaderjaar": "2026-2027",
+  "afgedaan": false,
+  "kabinetsappreciatie": "Nog niet bekend",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 21501,
+    "toevoeging": "32",
+    "titel": "Landbouw- en Visserijraad"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "C.A.M. van der Plas",
+    "fractie": "BBB",
+    "relatie": "Indiener"
+   }
+  ],
+  "besluiten": [
+   {
+    "soort": null,
+    "tekst": null,
+    "stemmingssoort": null,
+    "datum": "2026-12-10",
+    "stemmen": []
+   },
+   {
+    "soort": null,
+    "tekst": null,
+    "stemmingssoort": null,
+    "datum": "2026-12-10",
+    "stemmen": []
+   }
+  ],
+  "uitslag": "in behandeling",
+  "stemtelling": null,
+  "sectoren": [
+   "natuur-stikstof-landbouw"
+  ],
+  "document": "2026D65080",
+  "docId": "258ebaad-ba19-4dcd-bd50-a067a08fdd43",
+  "bestand": "PDF",
+  "volgnummer": 1864,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z28099&did=2026D65080",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z28099",
+  "ingediendBij": {
+   "Nummer": "2026A09349",
+   "Soort": "Plenair debat (tweeminutendebat)",
+   "Onderwerp": "Tweeminutendebat Landbouw- en Visserijraad d.d. 14 en 15 december 2026 (21501-32, nr. 1863)",
+   "Datum": "2026-12-10T10:15:00+01:00",
+   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A09349"
+  }
+ },
+ {
   "id": "e689394a-18e2-4ce7-948e-1db716f81458",
   "nummer": "2026Z28019",
   "soort": "Amendement",
@@ -30,7 +534,15 @@
     "relatie": "Medeindiener"
    }
   ],
-  "besluiten": [],
+  "besluiten": [
+   {
+    "soort": null,
+    "tekst": null,
+    "stemmingssoort": null,
+    "datum": "2026-12-10",
+    "stemmen": []
+   }
+  ],
   "uitslag": "in behandeling",
   "stemtelling": null,
   "sectoren": [
@@ -84,7 +596,15 @@
     "relatie": "Medeindiener"
    }
   ],
-  "besluiten": [],
+  "besluiten": [
+   {
+    "soort": null,
+    "tekst": null,
+    "stemmingssoort": null,
+    "datum": "2026-12-10",
+    "stemmen": []
+   }
+  ],
   "uitslag": "in behandeling",
   "stemtelling": null,
   "sectoren": [
@@ -138,7 +658,15 @@
     "relatie": "Medeindiener"
    }
   ],
-  "besluiten": [],
+  "besluiten": [
+   {
+    "soort": null,
+    "tekst": null,
+    "stemmingssoort": null,
+    "datum": "2026-12-10",
+    "stemmen": []
+   }
+  ],
   "uitslag": "in behandeling",
   "stemtelling": null,
   "sectoren": [
@@ -183,7 +711,15 @@
     "relatie": "Indiener"
    }
   ],
-  "besluiten": [],
+  "besluiten": [
+   {
+    "soort": null,
+    "tekst": null,
+    "stemmingssoort": null,
+    "datum": "2026-12-10",
+    "stemmen": []
+   }
+  ],
   "uitslag": "in behandeling",
   "stemtelling": null,
   "sectoren": [
@@ -206,7 +742,7 @@
   "gestartOp": "2026-12-09",
   "vergaderjaar": "2026-2027",
   "afgedaan": true,
-  "kabinetsappreciatie": "Nog niet bekend",
+  "kabinetsappreciatie": "Ontraden",
   "behandelstatus": null,
   "dossiers": [
    {
@@ -228,24 +764,131 @@
     "tekst": "Verworpen.",
     "stemmingssoort": "Met handopsteken",
     "datum": "2026-12-09",
-    "stemmen": []
+    "stemmen": [
+     {
+      "fractie": "CDA",
+      "naam": "CDA",
+      "soort": "Tegen",
+      "zetels": 18
+     },
+     {
+      "fractie": "PRO",
+      "naam": "PRO",
+      "soort": "Tegen",
+      "zetels": 20
+     },
+     {
+      "fractie": "FVD",
+      "naam": "FVD",
+      "soort": "Voor",
+      "zetels": 7
+     },
+     {
+      "fractie": "ChristenUnie",
+      "naam": "ChristenUnie",
+      "soort": "Tegen",
+      "zetels": 3
+     },
+     {
+      "fractie": "SP",
+      "naam": "SP",
+      "soort": "Tegen",
+      "zetels": 3
+     },
+     {
+      "fractie": "JA21",
+      "naam": "JA21",
+      "soort": "Voor",
+      "zetels": 9
+     },
+     {
+      "fractie": "PvdD",
+      "naam": "PvdD",
+      "soort": "Tegen",
+      "zetels": 3
+     },
+     {
+      "fractie": "VVD",
+      "naam": "VVD",
+      "soort": "Voor",
+      "zetels": 22
+     },
+     {
+      "fractie": "SGP",
+      "naam": "SGP",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "50PLUS",
+      "naam": "50PLUS",
+      "soort": "Tegen",
+      "zetels": 2
+     },
+     {
+      "fractie": "Volt",
+      "naam": "Volt",
+      "soort": "Tegen",
+      "zetels": 1
+     },
+     {
+      "fractie": "D66",
+      "naam": "D66",
+      "soort": "Tegen",
+      "zetels": 26
+     },
+     {
+      "fractie": "Keijzer",
+      "naam": "Keijzer",
+      "soort": "Niet deelgenomen",
+      "zetels": 1
+     },
+     {
+      "fractie": "PVV",
+      "naam": "PVV",
+      "soort": "Voor",
+      "zetels": 19
+     },
+     {
+      "fractie": "Groep Markuszower",
+      "naam": "Groep Markuszower",
+      "soort": "Voor",
+      "zetels": 7
+     },
+     {
+      "fractie": "DENK",
+      "naam": "DENK",
+      "soort": "Tegen",
+      "zetels": 3
+     },
+     {
+      "fractie": "BBB",
+      "naam": "BBB",
+      "soort": "Voor",
+      "zetels": 3
+     }
+    ]
    },
    {
-    "soort": null,
-    "tekst": null,
+    "soort": "Ingediend",
+    "tekst": "Ingediend",
     "stemmingssoort": null,
     "datum": "2026-12-09",
     "stemmen": []
    }
   ],
   "uitslag": "verworpen",
-  "stemtelling": null,
+  "stemtelling": {
+   "voor": 70,
+   "tegen": 79,
+   "datum": "2026-12-09"
+  },
   "sectoren": [
    "klimaat-energie"
   ],
   "document": "2026D64708",
   "docId": "ed72c30a-857e-401a-887f-7cc83391d098",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "volgnummer": 1274,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z27919&did=2026D64708",
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z27919",
@@ -267,7 +910,7 @@
   "gestartOp": "2026-12-09",
   "vergaderjaar": "2026-2027",
   "afgedaan": false,
-  "kabinetsappreciatie": "Nog niet bekend",
+  "kabinetsappreciatie": "Ontraden",
   "behandelstatus": null,
   "dossiers": [
    {
@@ -292,8 +935,8 @@
     "stemmen": []
    },
    {
-    "soort": null,
-    "tekst": null,
+    "soort": "Stemmen - aangehouden",
+    "tekst": "Aangehouden.",
     "stemmingssoort": null,
     "datum": "2026-12-09",
     "stemmen": []
@@ -306,7 +949,7 @@
   ],
   "document": "2026D64709",
   "docId": "42a472fc-97a0-40db-8a0f-e1040f07794c",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "volgnummer": 1275,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z27920&did=2026D64709",
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z27920",
@@ -328,7 +971,7 @@
   "gestartOp": "2026-12-09",
   "vergaderjaar": "2026-2027",
   "afgedaan": false,
-  "kabinetsappreciatie": "Nog niet bekend",
+  "kabinetsappreciatie": "Oordeel Kamer",
   "behandelstatus": null,
   "dossiers": [
    {
@@ -353,8 +996,8 @@
     "stemmen": []
    },
    {
-    "soort": null,
-    "tekst": null,
+    "soort": "Ingediend",
+    "tekst": "Ingediend",
     "stemmingssoort": null,
     "datum": "2026-12-09",
     "stemmen": []
@@ -367,7 +1010,7 @@
   ],
   "document": "2026D64714",
   "docId": "6dc0bf29-3893-4e47-bcb4-884e45be4128",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "volgnummer": 1277,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z27923&did=2026D64714",
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z27923",
@@ -389,7 +1032,7 @@
   "gestartOp": "2026-12-09",
   "vergaderjaar": "2026-2027",
   "afgedaan": true,
-  "kabinetsappreciatie": "Nog niet bekend",
+  "kabinetsappreciatie": "Oordeel Kamer",
   "behandelstatus": null,
   "dossiers": [
    {
@@ -407,8 +1050,8 @@
   ],
   "besluiten": [
    {
-    "soort": null,
-    "tekst": null,
+    "soort": "Ingediend",
+    "tekst": "Ingediend",
     "stemmingssoort": null,
     "datum": "2026-12-09",
     "stemmen": []
@@ -418,18 +1061,125 @@
     "tekst": "Aangenomen.",
     "stemmingssoort": "Met handopsteken",
     "datum": "2026-12-09",
-    "stemmen": []
+    "stemmen": [
+     {
+      "fractie": "DENK",
+      "naam": "DENK",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "VVD",
+      "naam": "VVD",
+      "soort": "Voor",
+      "zetels": 22
+     },
+     {
+      "fractie": "D66",
+      "naam": "D66",
+      "soort": "Voor",
+      "zetels": 26
+     },
+     {
+      "fractie": "SGP",
+      "naam": "SGP",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "JA21",
+      "naam": "JA21",
+      "soort": "Tegen",
+      "zetels": 9
+     },
+     {
+      "fractie": "FVD",
+      "naam": "FVD",
+      "soort": "Tegen",
+      "zetels": 7
+     },
+     {
+      "fractie": "Groep Markuszower",
+      "naam": "Groep Markuszower",
+      "soort": "Tegen",
+      "zetels": 7
+     },
+     {
+      "fractie": "BBB",
+      "naam": "BBB",
+      "soort": "Tegen",
+      "zetels": 3
+     },
+     {
+      "fractie": "PVV",
+      "naam": "PVV",
+      "soort": "Tegen",
+      "zetels": 19
+     },
+     {
+      "fractie": "PRO",
+      "naam": "PRO",
+      "soort": "Voor",
+      "zetels": 20
+     },
+     {
+      "fractie": "Volt",
+      "naam": "Volt",
+      "soort": "Voor",
+      "zetels": 1
+     },
+     {
+      "fractie": "50PLUS",
+      "naam": "50PLUS",
+      "soort": "Voor",
+      "zetels": 2
+     },
+     {
+      "fractie": "Keijzer",
+      "naam": "Keijzer",
+      "soort": "Niet deelgenomen",
+      "zetels": 1
+     },
+     {
+      "fractie": "ChristenUnie",
+      "naam": "ChristenUnie",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "SP",
+      "naam": "SP",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "PvdD",
+      "naam": "PvdD",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "CDA",
+      "naam": "CDA",
+      "soort": "Voor",
+      "zetels": 18
+     }
+    ]
    }
   ],
   "uitslag": "aangenomen",
-  "stemtelling": null,
+  "stemtelling": {
+   "voor": 104,
+   "tegen": 45,
+   "datum": "2026-12-09"
+  },
   "sectoren": [
    "circulair-vervuiling",
    "klimaat-energie"
   ],
   "document": "2026D64712",
   "docId": "09add7a8-e55a-4398-99a6-447300ac5e15",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "volgnummer": 1276,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z27922&did=2026D64712",
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z27922",
@@ -451,7 +1201,7 @@
   "gestartOp": "2026-12-09",
   "vergaderjaar": "2026-2027",
   "afgedaan": false,
-  "kabinetsappreciatie": "Nog niet bekend",
+  "kabinetsappreciatie": "Ontraden",
   "behandelstatus": null,
   "dossiers": [
    {
@@ -472,7 +1222,15 @@
     "relatie": "Medeindiener"
    }
   ],
-  "besluiten": [],
+  "besluiten": [
+   {
+    "soort": null,
+    "tekst": null,
+    "stemmingssoort": null,
+    "datum": "2026-12-10",
+    "stemmen": []
+   }
+  ],
   "uitslag": "in behandeling",
   "stemtelling": null,
   "sectoren": [
@@ -710,11 +1468,118 @@
     "tekst": "Aangenomen.",
     "stemmingssoort": "Met handopsteken",
     "datum": "2026-12-09",
-    "stemmen": []
+    "stemmen": [
+     {
+      "fractie": "PvdD",
+      "naam": "PvdD",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "ChristenUnie",
+      "naam": "ChristenUnie",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "VVD",
+      "naam": "VVD",
+      "soort": "Tegen",
+      "zetels": 22
+     },
+     {
+      "fractie": "DENK",
+      "naam": "DENK",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "D66",
+      "naam": "D66",
+      "soort": "Voor",
+      "zetels": 26
+     },
+     {
+      "fractie": "FVD",
+      "naam": "FVD",
+      "soort": "Tegen",
+      "zetels": 7
+     },
+     {
+      "fractie": "Volt",
+      "naam": "Volt",
+      "soort": "Voor",
+      "zetels": 1
+     },
+     {
+      "fractie": "Keijzer",
+      "naam": "Keijzer",
+      "soort": "Niet deelgenomen",
+      "zetels": 1
+     },
+     {
+      "fractie": "CDA",
+      "naam": "CDA",
+      "soort": "Voor",
+      "zetels": 18
+     },
+     {
+      "fractie": "PVV",
+      "naam": "PVV",
+      "soort": "Tegen",
+      "zetels": 19
+     },
+     {
+      "fractie": "SP",
+      "naam": "SP",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "50PLUS",
+      "naam": "50PLUS",
+      "soort": "Voor",
+      "zetels": 2
+     },
+     {
+      "fractie": "PRO",
+      "naam": "PRO",
+      "soort": "Voor",
+      "zetels": 20
+     },
+     {
+      "fractie": "JA21",
+      "naam": "JA21",
+      "soort": "Voor",
+      "zetels": 9
+     },
+     {
+      "fractie": "Groep Markuszower",
+      "naam": "Groep Markuszower",
+      "soort": "Tegen",
+      "zetels": 7
+     },
+     {
+      "fractie": "BBB",
+      "naam": "BBB",
+      "soort": "Tegen",
+      "zetels": 3
+     },
+     {
+      "fractie": "SGP",
+      "naam": "SGP",
+      "soort": "Voor",
+      "zetels": 3
+     }
+    ]
    }
   ],
   "uitslag": "aangenomen",
-  "stemtelling": null,
+  "stemtelling": {
+   "voor": 91,
+   "tegen": 58,
+   "datum": "2026-12-09"
+  },
   "sectoren": [
    "circulair-vervuiling",
    "klimaat-energie"
@@ -782,11 +1647,118 @@
     "tekst": "Verworpen.",
     "stemmingssoort": "Met handopsteken",
     "datum": "2026-12-09",
-    "stemmen": []
+    "stemmen": [
+     {
+      "fractie": "50PLUS",
+      "naam": "50PLUS",
+      "soort": "Voor",
+      "zetels": 2
+     },
+     {
+      "fractie": "CDA",
+      "naam": "CDA",
+      "soort": "Tegen",
+      "zetels": 18
+     },
+     {
+      "fractie": "SP",
+      "naam": "SP",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "FVD",
+      "naam": "FVD",
+      "soort": "Tegen",
+      "zetels": 7
+     },
+     {
+      "fractie": "Keijzer",
+      "naam": "Keijzer",
+      "soort": "Niet deelgenomen",
+      "zetels": 1
+     },
+     {
+      "fractie": "PVV",
+      "naam": "PVV",
+      "soort": "Tegen",
+      "zetels": 19
+     },
+     {
+      "fractie": "PRO",
+      "naam": "PRO",
+      "soort": "Voor",
+      "zetels": 20
+     },
+     {
+      "fractie": "PvdD",
+      "naam": "PvdD",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "JA21",
+      "naam": "JA21",
+      "soort": "Tegen",
+      "zetels": 9
+     },
+     {
+      "fractie": "SGP",
+      "naam": "SGP",
+      "soort": "Tegen",
+      "zetels": 3
+     },
+     {
+      "fractie": "ChristenUnie",
+      "naam": "ChristenUnie",
+      "soort": "Tegen",
+      "zetels": 3
+     },
+     {
+      "fractie": "DENK",
+      "naam": "DENK",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "Groep Markuszower",
+      "naam": "Groep Markuszower",
+      "soort": "Tegen",
+      "zetels": 7
+     },
+     {
+      "fractie": "D66",
+      "naam": "D66",
+      "soort": "Tegen",
+      "zetels": 26
+     },
+     {
+      "fractie": "VVD",
+      "naam": "VVD",
+      "soort": "Tegen",
+      "zetels": 22
+     },
+     {
+      "fractie": "BBB",
+      "naam": "BBB",
+      "soort": "Tegen",
+      "zetels": 3
+     },
+     {
+      "fractie": "Volt",
+      "naam": "Volt",
+      "soort": "Voor",
+      "zetels": 1
+     }
+    ]
    }
   ],
   "uitslag": "verworpen",
-  "stemtelling": null,
+  "stemtelling": {
+   "voor": 32,
+   "tegen": 117,
+   "datum": "2026-12-09"
+  },
   "sectoren": [
    "circulair-vervuiling",
    "klimaat-energie"
@@ -34064,6 +35036,13 @@
   ],
   "besluiten": [
    {
+    "soort": "Aanmelden voor plenaire behandeling",
+    "tekst": "Aanmelden voor plenaire behandeling.",
+    "stemmingssoort": null,
+    "datum": "2026-12-09",
+    "stemmen": []
+   },
+   {
     "soort": "Ter bespreking (procedurevergadering)",
     "tekst": "De tijdelijke commissie besluit geen adviestraject te starten voor het wetsvoorstel Wijziging van de Omgevingswet (spoedwet vervangen omgevingswaarden stikstofdepositie door omgevingswaarden stikstofemissie) (37052) gelet op het dictum en advies van de Raad van State.",
     "stemmingssoort": null,
@@ -34078,10 +35057,24 @@
     "stemmen": []
    },
    {
+    "soort": null,
+    "tekst": null,
+    "stemmingssoort": null,
+    "datum": "2026-12-16",
+    "stemmen": []
+   },
+   {
     "soort": "In handen van commissie stellen (algemeen)",
     "tekst": "In handen gesteld van de vaste commissie voor Landbouw, Visserij, Voedselzekerheid en Natuur",
     "stemmingssoort": null,
     "datum": "2026-11-05",
+    "stemmen": []
+   },
+   {
+    "soort": null,
+    "tekst": null,
+    "stemmingssoort": null,
+    "datum": null,
     "stemmen": []
    },
    {
@@ -34096,6 +35089,13 @@
     "tekst": "Inbrengdatum voor het verslag vaststellen op 25 november 2026 te 10.00 uur.",
     "stemmingssoort": null,
     "datum": "2026-11-18",
+    "stemmen": []
+   },
+   {
+    "soort": null,
+    "tekst": null,
+    "stemmingssoort": null,
+    "datum": "2026-12-10",
     "stemmen": []
    }
   ],
@@ -77524,6 +78524,13 @@
   ],
   "besluiten": [
    {
+    "soort": null,
+    "tekst": null,
+    "stemmingssoort": null,
+    "datum": "2026-12-15",
+    "stemmen": []
+   },
+   {
     "soort": "In handen van commissie stellen (algemeen)",
     "tekst": "In handen gesteld van de vaste commissie voor Economische Zaken en Klimaat",
     "stemmingssoort": null,
@@ -98465,6 +99472,20 @@
     "tekst": "Koninklijke boodschap, met de erbij behorende stukken, is al rondgezonden en gepubliceerd.",
     "stemmingssoort": null,
     "datum": "2026-06-25",
+    "stemmen": []
+   },
+   {
+    "soort": null,
+    "tekst": null,
+    "stemmingssoort": null,
+    "datum": "2026-12-10",
+    "stemmen": []
+   },
+   {
+    "soort": null,
+    "tekst": null,
+    "stemmingssoort": null,
+    "datum": null,
     "stemmen": []
    }
   ],
