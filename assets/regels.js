@@ -362,6 +362,9 @@
       const acts = (data.activiteiten || []).filter((a) => a.Datum && (a.Status === "Gepland" || a.Status === "Uitgevoerd"));
       const nummers = new Set(acts.map((a) => a.Nummer));
       const getoond = new Set();
+      // zonder bewindspersoon (procedurevergadering, briefing, inbreng) geldt het ministerie van de commissie, als dat een bekend ministerie is
+      const bekend = new Set(acts.flatMap((a) => a.ministeries || []));
+      const ministeriesVan = (a) => a.ministeries && a.ministeries.length ? a.ministeries : [commissieNaam(a)].filter((m) => bekend.has(m));
       const items = acts.map((a) => {
         const sam = samenvattingVan(a);
         // hoort een samenvatting bij meer activiteiten, dan staat ze bij de hoofdactiviteit; de andere verwijzen ernaar
@@ -372,7 +375,7 @@
         const eind = !inbreng && tijd && a.Eindtijd && dagNL(new Date(a.Eindtijd)) === dagNL(new Date(a.Datum)) ? tijdNL(a.Eindtijd) : "";
         const datum = dagNL(new Date(a.Datum));
         return { id: hier ? "d-" + sam.id : "a-" + a.Nummer, datum, k: volgordeKey(datum, tijd, inbreng), tijd: actTijd(a), eind: eind > tijd ? eind : "", inbreng,
-          type: typeNaam(a.Soort), titel: a.Onderwerp, commissie: commissieNaam(a), ministerie: [...new Set([...(a.ministeries || []), ...((sam && sam.ministeries) || [])])],
+          type: typeNaam(a.Soort), titel: a.Onderwerp, commissie: commissieNaam(a), ministerie: [...new Set([...ministeriesVan(a), ...((sam && sam.ministeries) || [])])],
           a, sam, samHier: hier, gepland: a.Status === "Gepland", thema: sam ? TH.debat(sam) : TH.act(a), url: tkActLink(a) };
       });
       for (const d of data.debatten || []) {
