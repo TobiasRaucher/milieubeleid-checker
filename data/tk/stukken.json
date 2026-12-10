@@ -30,6 +30,90 @@
   ]
  },
  {
+  "id": "2026D65400",
+  "docId": "34910bba-81bf-4d42-9561-434e81bbcdfa",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-10",
+  "titel": null,
+  "onderwerp": "Onthouding van goedkeuring begroting 2027 van Bonaire",
+  "zaak": "2026Z28237",
+  "ministerie": "Binnenlandse Zaken en Koninkrijksrelaties",
+  "ondertekenaar": "E. van der Burg",
+  "functie": "staatssecretaris van Binnenlandse Zaken en Koninkrijksrelaties",
+  "kamerstuk": null,
+  "dossiers": [],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28237&did=2026D65400",
+  "bijlagen": [
+   {
+    "id": "2026D65402",
+    "titel": "Beslisnota bij Kamerbrief over onthouding van goedkeuring begroting 2027 van Bonaire",
+    "bestand": "PDF",
+    "docId": "c08eaa9c-756f-4351-88dc-1aad8bccc8e3",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65402"
+   },
+   {
+    "id": "2026D65401",
+    "titel": "Afschrift brief inzake onthouding van goedkeuring begroting 2027 van Bonaire",
+    "bestand": "DOCX",
+    "docId": "2ea3613d-a96c-4b67-a2a9-e65656aed679",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65401"
+   }
+  ]
+ },
+ {
+  "id": "2026D65391",
+  "docId": "4532a93e-8807-408c-a071-45136c24d467",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-10",
+  "titel": null,
+  "onderwerp": "Veertiende voortgangsbrief Programma Omgeving Luchthaven Schiphol",
+  "zaak": "2026Z28235",
+  "ministerie": "Infrastructuur en Waterstaat",
+  "ondertekenaar": "V.P.G. Karremans",
+  "functie": "minister van Infrastructuur en Waterstaat",
+  "kamerstuk": null,
+  "dossiers": [],
+  "sectoren": [
+   "ruimte-mobiliteit"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28235&did=2026D65391",
+  "bijlagen": [
+   {
+    "id": "2026D65395",
+    "titel": "Beslisnota bij Kamerbrief over de veertiende voortgangsbrief Programma Omgeving Luchthaven Schiphol",
+    "bestand": "PDF",
+    "docId": "69e141b8-83c3-44e2-8d6e-3ae91f25ddaa",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65395"
+   },
+   {
+    "id": "2026D65392",
+    "titel": "Balanced Approach Schiphol",
+    "bestand": "PDF",
+    "docId": "5b6c60ee-87e2-4d1b-ba1c-2fed8afe057a",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65392"
+   },
+   {
+    "id": "2026D65393",
+    "titel": "Gebruiksprognose 2027 Schiphol contraexpertise",
+    "bestand": "PDF",
+    "docId": "7cc0364b-a4e9-4fa8-bc06-3897260c378c",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65393"
+   },
+   {
+    "id": "2026D65394",
+    "titel": "Public Consulation on the Evaluation of the Balanced Approach Regulation",
+    "bestand": "PDF",
+    "docId": "046efce0-6f66-4f04-bc2d-586df183a652",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65394"
+   }
+  ]
+ },
+ {
   "id": "2026D65186",
   "docId": "30addcc3-7c4d-4507-9046-4fb0ab9f21af",
   "bestand": "DOCX",
@@ -54,6 +138,64 @@
     "bestand": "PDF",
     "docId": "2c87adf6-2f57-4124-9f70-dc13627cb2b4",
     "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65187"
+   }
+  ]
+ },
+ {
+  "id": "2026D65377",
+  "docId": "77fc00b5-9cd4-49c2-a972-560c4e0f7e30",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-10",
+  "titel": null,
+  "onderwerp": "Reactie op de brief van WNF-NL namens gezamenlijke natuurorganisaties over de gevolgen herprioritering natuurherstel, waterkwaliteit en waterveiligheid",
+  "zaak": "2026Z28231",
+  "ministerie": "Infrastructuur en Waterstaat",
+  "ondertekenaar": "V.P.G. Karremans",
+  "functie": "minister van Infrastructuur en Waterstaat",
+  "kamerstuk": null,
+  "dossiers": [],
+  "sectoren": [
+   "water-adaptatie",
+   "natuur-stikstof-landbouw"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28231&did=2026D65377",
+  "bijlagen": [
+   {
+    "id": "2026D65378",
+    "titel": "Beslisnota bij Kamerbrief met reactie op de brief van WNF-NL namens gezamenlijke natuurorganisaties over de gevolgen herprioritering natuurherstel, waterkwaliteit en waterveiligheid",
+    "bestand": "PDF",
+    "docId": "1d7c036b-b0d1-461d-8f67-1ddf416bdabd",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65378"
+   }
+  ]
+ },
+ {
+  "id": "2026D65382",
+  "docId": "b4aa9f6f-cfa0-4cc8-87f7-597089e18665",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-10",
+  "titel": null,
+  "onderwerp": "Beleidsreactie op het rapport 'De prijs van watervervuiling' van Natuur & Milieu",
+  "zaak": "2026Z28233",
+  "ministerie": "Infrastructuur en Waterstaat",
+  "ondertekenaar": "V.P.G. Karremans",
+  "functie": "minister van Infrastructuur en Waterstaat",
+  "kamerstuk": null,
+  "dossiers": [],
+  "sectoren": [
+   "natuur-stikstof-landbouw",
+   "circulair-vervuiling"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28233&did=2026D65382",
+  "bijlagen": [
+   {
+    "id": "2026D65383",
+    "titel": "Beslisnota bij Kamerbrief met beleidsreactie op het rapport 'De prijs van watervervuiling' van Natuur & Milieu",
+    "bestand": "PDF",
+    "docId": "ef644e65-cc7e-416a-958c-3e60506661fa",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65383"
    }
   ]
  },
@@ -112,6 +254,35 @@
     "bestand": "PDF",
     "docId": "a23ec6a1-fd69-41c2-9982-72fe82e78e36",
     "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65036"
+   }
+  ]
+ },
+ {
+  "id": "2026D65380",
+  "docId": "da126540-f3e8-437f-94c3-a6273e169bcd",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-10",
+  "titel": null,
+  "onderwerp": "Reactie op verzoek commissie over een reactie op het Tussenrapport EU-rapporteur Klimaatadaptatie",
+  "zaak": "2026Z28232",
+  "ministerie": "Infrastructuur en Waterstaat",
+  "ondertekenaar": "V.P.G. Karremans",
+  "functie": "minister van Infrastructuur en Waterstaat",
+  "kamerstuk": null,
+  "dossiers": [],
+  "sectoren": [
+   "klimaat-energie",
+   "water-adaptatie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28232&did=2026D65380",
+  "bijlagen": [
+   {
+    "id": "2026D65381",
+    "titel": "Beslisnota bij Kamerbrief over reactie op verzoek commissie over een reactie op het Tussenrapport EU-rapporteur Klimaatadaptatie",
+    "bestand": "PDF",
+    "docId": "914c675d-f71c-4c08-9b6c-23e303d1665b",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65381"
    }
   ]
  },
@@ -2236,14 +2407,20 @@
   "bestand": "DOCX",
   "soort": "Brief regering",
   "datum": "2026-11-25",
-  "titel": null,
+  "titel": "Voorzienings- en leveringszekerheid energie",
   "onderwerp": "Amortisatie waterstoftransportnetwerk",
   "zaak": "2026Z26150",
   "ministerie": "Klimaat en Groene Groei",
   "ondertekenaar": "S. van Veldhoven-van der Meer",
   "functie": "minister van Klimaat en Groene Groei",
-  "kamerstuk": null,
-  "dossiers": [],
+  "kamerstuk": "29023-757",
+  "dossiers": [
+   {
+    "nummer": 29023,
+    "toevoeging": null,
+    "titel": "Voorzienings- en leveringszekerheid energie"
+   }
+  ],
   "sectoren": [
    "klimaat-energie"
   ],
@@ -2773,14 +2950,20 @@
   "bestand": "DOCX",
   "soort": "Brief regering",
   "datum": "2026-11-24",
-  "titel": null,
+  "titel": "Wijziging van enkele belastingwetten en enige andere wetten (Belastingplan 2027)",
   "onderwerp": "Derde vervolgonderzoek monitoren grenseffecten verlaging brandstofaccijns",
   "zaak": "2026Z26122",
   "ministerie": "Financiën",
   "ondertekenaar": "E. Eerenberg",
   "functie": "staatssecretaris van Financiën",
-  "kamerstuk": null,
-  "dossiers": [],
+  "kamerstuk": "37022-96",
+  "dossiers": [
+   {
+    "nummer": 37022,
+    "toevoeging": null,
+    "titel": "Wijziging van enkele belastingwetten en enige andere wetten (Belastingplan 2027)"
+   }
+  ],
   "sectoren": [
    "financien"
   ],
@@ -3500,6 +3683,15 @@
     "naam": "A.S. Müller",
     "fractie": "VVD",
     "relatie": "Eerste ondertekenaar"
+   }
+  ],
+  "uitstel": [
+   {
+    "id": "2026D65405",
+    "docId": "2aa431f9-5487-4df4-ae9e-2f135da775dc",
+    "bestand": "DOCX",
+    "datum": "2026-12-10",
+    "link": "https://www.tweedekamer.nl/kamerstukken/kamervragen/detail?id=2026Z25667&did=2026D65405"
    }
   ]
  },
@@ -5032,7 +5224,7 @@
  {
   "id": "2026D57482",
   "docId": "a6311b8d-c37a-4497-b055-7cc24e92cc44",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "soort": "Antwoord schriftelijke vragen",
   "datum": "2026-11-11",
   "titel": null,
@@ -9382,7 +9574,7 @@
    {
     "id": "2026D57680",
     "docId": "3a392f2e-bdc3-4ec2-a3b5-49325552129e",
-    "bestand": "DOCX",
+    "bestand": "PDF",
     "datum": "2026-11-12",
     "link": "https://www.tweedekamer.nl/kamerstukken/kamervragen/detail?id=2026Z22800&did=2026D57680"
    }

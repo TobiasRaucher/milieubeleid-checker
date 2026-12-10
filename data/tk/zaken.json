@@ -8,7 +8,7 @@
   "citeertitel": null,
   "gestartOp": "2026-12-10",
   "vergaderjaar": "2026-2027",
-  "afgedaan": false,
+  "afgedaan": true,
   "kabinetsappreciatie": "Nog niet bekend",
   "behandelstatus": null,
   "dossiers": [
@@ -39,14 +39,14 @@
     "stemmen": []
    },
    {
-    "soort": null,
-    "tekst": null,
-    "stemmingssoort": null,
+    "soort": "Stemmen - verworpen",
+    "tekst": "Verworpen.",
+    "stemmingssoort": "Met handopsteken",
     "datum": "2026-12-10",
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "verworpen",
   "stemtelling": null,
   "sectoren": [
    "natuur-stikstof-landbouw"
@@ -75,7 +75,7 @@
   "citeertitel": null,
   "gestartOp": "2026-12-10",
   "vergaderjaar": "2026-2027",
-  "afgedaan": false,
+  "afgedaan": true,
   "kabinetsappreciatie": "Nog niet bekend",
   "behandelstatus": null,
   "dossiers": [
@@ -94,9 +94,9 @@
   ],
   "besluiten": [
    {
-    "soort": null,
-    "tekst": null,
-    "stemmingssoort": null,
+    "soort": "Stemmen - verworpen",
+    "tekst": "Verworpen.",
+    "stemmingssoort": "Met handopsteken",
     "datum": "2026-12-10",
     "stemmen": []
    },
@@ -108,7 +108,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "verworpen",
   "stemtelling": null,
   "sectoren": [
    "natuur-stikstof-landbouw"
@@ -136,7 +136,7 @@
   "citeertitel": null,
   "gestartOp": "2026-12-10",
   "vergaderjaar": "2026-2027",
-  "afgedaan": false,
+  "afgedaan": true,
   "kabinetsappreciatie": "Nog niet bekend",
   "behandelstatus": null,
   "dossiers": [
@@ -155,9 +155,9 @@
   ],
   "besluiten": [
    {
-    "soort": null,
-    "tekst": null,
-    "stemmingssoort": null,
+    "soort": "Stemmen - aangenomen",
+    "tekst": "Aangenomen.",
+    "stemmingssoort": "Met handopsteken",
     "datum": "2026-12-10",
     "stemmen": []
    },
@@ -169,7 +169,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "aangenomen",
   "stemtelling": null,
   "sectoren": [
    "natuur-stikstof-landbouw"
@@ -197,7 +197,7 @@
   "citeertitel": null,
   "gestartOp": "2026-12-10",
   "vergaderjaar": "2026-2027",
-  "afgedaan": false,
+  "afgedaan": true,
   "kabinetsappreciatie": "Nog niet bekend",
   "behandelstatus": null,
   "dossiers": [
@@ -221,9 +221,9 @@
   ],
   "besluiten": [
    {
-    "soort": null,
-    "tekst": null,
-    "stemmingssoort": null,
+    "soort": "Stemmen - aangenomen",
+    "tekst": "Aangenomen.",
+    "stemmingssoort": "Met handopsteken",
     "datum": "2026-12-10",
     "stemmen": []
    },
@@ -235,7 +235,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "aangenomen",
   "stemtelling": null,
   "sectoren": [
    "natuur-stikstof-landbouw"
@@ -263,7 +263,7 @@
   "citeertitel": null,
   "gestartOp": "2026-12-10",
   "vergaderjaar": "2026-2027",
-  "afgedaan": false,
+  "afgedaan": true,
   "kabinetsappreciatie": "Nog niet bekend",
   "behandelstatus": null,
   "dossiers": [
@@ -282,9 +282,9 @@
   ],
   "besluiten": [
    {
-    "soort": null,
-    "tekst": null,
-    "stemmingssoort": null,
+    "soort": "Stemmen - aangenomen",
+    "tekst": "Aangenomen.",
+    "stemmingssoort": "Met handopsteken",
     "datum": "2026-12-10",
     "stemmen": []
    },
@@ -296,7 +296,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "aangenomen",
   "stemtelling": null,
   "sectoren": [
    "natuur-stikstof-landbouw"
@@ -324,7 +324,7 @@
   "citeertitel": null,
   "gestartOp": "2026-12-10",
   "vergaderjaar": "2026-2027",
-  "afgedaan": false,
+  "afgedaan": true,
   "kabinetsappreciatie": "Nog niet bekend",
   "behandelstatus": null,
   "dossiers": [
@@ -355,14 +355,14 @@
     "stemmen": []
    },
    {
-    "soort": null,
-    "tekst": null,
-    "stemmingssoort": null,
+    "soort": "Stemmen - aangenomen",
+    "tekst": "Aangenomen.",
+    "stemmingssoort": "Met handopsteken",
     "datum": "2026-12-10",
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "aangenomen",
   "stemtelling": null,
   "sectoren": [
    "natuur-stikstof-landbouw"
@@ -390,7 +390,7 @@
   "citeertitel": null,
   "gestartOp": "2026-12-10",
   "vergaderjaar": "2026-2027",
-  "afgedaan": false,
+  "afgedaan": true,
   "kabinetsappreciatie": "Nog niet bekend",
   "behandelstatus": null,
   "dossiers": [
@@ -416,14 +416,14 @@
     "stemmen": []
    },
    {
-    "soort": null,
-    "tekst": null,
-    "stemmingssoort": null,
+    "soort": "Stemmen - verworpen",
+    "tekst": "Verworpen.",
+    "stemmingssoort": "Met handopsteken",
     "datum": "2026-12-10",
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "verworpen",
   "stemtelling": null,
   "sectoren": [
    "natuur-stikstof-landbouw"
@@ -451,7 +451,7 @@
   "citeertitel": null,
   "gestartOp": "2026-12-10",
   "vergaderjaar": "2026-2027",
-  "afgedaan": false,
+  "afgedaan": true,
   "kabinetsappreciatie": "Nog niet bekend",
   "behandelstatus": null,
   "dossiers": [
@@ -477,14 +477,14 @@
     "stemmen": []
    },
    {
-    "soort": null,
-    "tekst": null,
-    "stemmingssoort": null,
+    "soort": "Stemmen - aangenomen",
+    "tekst": "Aangenomen.",
+    "stemmingssoort": "Met handopsteken",
     "datum": "2026-12-10",
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "aangenomen",
   "stemtelling": null,
   "sectoren": [
    "natuur-stikstof-landbouw"
@@ -512,7 +512,7 @@
   "citeertitel": null,
   "gestartOp": "2026-12-09",
   "vergaderjaar": "2026-2027",
-  "afgedaan": false,
+  "afgedaan": true,
   "kabinetsappreciatie": "Niet beschikbaar bij gewijzigde moties en/of amendementen",
   "behandelstatus": null,
   "dossiers": [
@@ -536,14 +536,14 @@
   ],
   "besluiten": [
    {
-    "soort": null,
-    "tekst": null,
-    "stemmingssoort": null,
+    "soort": "Stemmen - aangenomen",
+    "tekst": "Aangenomen.",
+    "stemmingssoort": "Met handopsteken",
     "datum": "2026-12-10",
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "aangenomen",
   "stemtelling": null,
   "sectoren": [
    "klimaat-energie"
@@ -564,7 +564,7 @@
   "citeertitel": null,
   "gestartOp": "2026-12-09",
   "vergaderjaar": "2026-2027",
-  "afgedaan": false,
+  "afgedaan": true,
   "kabinetsappreciatie": "Nog niet bekend",
   "behandelstatus": null,
   "dossiers": [
@@ -598,14 +598,14 @@
   ],
   "besluiten": [
    {
-    "soort": null,
-    "tekst": null,
-    "stemmingssoort": null,
+    "soort": "Stemmen - aangenomen",
+    "tekst": "Aangenomen.",
+    "stemmingssoort": "Met handopsteken",
     "datum": "2026-12-10",
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "aangenomen",
   "stemtelling": null,
   "sectoren": [
    "klimaat-energie"
@@ -626,7 +626,7 @@
   "citeertitel": null,
   "gestartOp": "2026-12-09",
   "vergaderjaar": "2026-2027",
-  "afgedaan": false,
+  "afgedaan": true,
   "kabinetsappreciatie": "Nog niet bekend",
   "behandelstatus": null,
   "dossiers": [
@@ -660,14 +660,14 @@
   ],
   "besluiten": [
    {
-    "soort": null,
-    "tekst": null,
-    "stemmingssoort": null,
+    "soort": "Stemmen - aangenomen",
+    "tekst": "Aangenomen.",
+    "stemmingssoort": "Met handopsteken",
     "datum": "2026-12-10",
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "aangenomen",
   "stemtelling": null,
   "sectoren": [
    "circulair-vervuiling",
@@ -689,7 +689,7 @@
   "citeertitel": null,
   "gestartOp": "2026-12-09",
   "vergaderjaar": "2026-2027",
-  "afgedaan": false,
+  "afgedaan": true,
   "kabinetsappreciatie": "Nog niet bekend",
   "behandelstatus": null,
   "dossiers": [
@@ -713,14 +713,14 @@
   ],
   "besluiten": [
    {
-    "soort": null,
-    "tekst": null,
-    "stemmingssoort": null,
+    "soort": "Stemmen - aangenomen",
+    "tekst": "Aangenomen.",
+    "stemmingssoort": "Met handopsteken",
     "datum": "2026-12-10",
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "aangenomen",
   "stemtelling": null,
   "sectoren": [
    "klimaat-energie"
@@ -1200,7 +1200,7 @@
   "citeertitel": null,
   "gestartOp": "2026-12-09",
   "vergaderjaar": "2026-2027",
-  "afgedaan": false,
+  "afgedaan": true,
   "kabinetsappreciatie": "Ontraden",
   "behandelstatus": null,
   "dossiers": [
@@ -1224,14 +1224,14 @@
   ],
   "besluiten": [
    {
-    "soort": null,
-    "tekst": null,
-    "stemmingssoort": null,
+    "soort": "Stemmen - verworpen",
+    "tekst": "Verworpen.",
+    "stemmingssoort": "Met handopsteken",
     "datum": "2026-12-10",
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "verworpen",
   "stemtelling": null,
   "sectoren": [
    "klimaat-energie"
@@ -1252,7 +1252,7 @@
   "citeertitel": null,
   "gestartOp": "2026-12-08",
   "vergaderjaar": "2026-2027",
-  "afgedaan": false,
+  "afgedaan": true,
   "kabinetsappreciatie": "Nog niet bekend",
   "behandelstatus": null,
   "dossiers": [
@@ -1276,14 +1276,14 @@
   ],
   "besluiten": [
    {
-    "soort": null,
-    "tekst": null,
-    "stemmingssoort": null,
+    "soort": "Stemmen - aangenomen",
+    "tekst": "Aangenomen.",
+    "stemmingssoort": "Met handopsteken",
     "datum": "2026-12-10",
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "aangenomen",
   "stemtelling": null,
   "sectoren": [
    "klimaat-energie"
@@ -1304,7 +1304,7 @@
   "citeertitel": null,
   "gestartOp": "2026-12-08",
   "vergaderjaar": "2026-2027",
-  "afgedaan": false,
+  "afgedaan": true,
   "kabinetsappreciatie": "Nog niet bekend",
   "behandelstatus": null,
   "dossiers": [
@@ -1328,14 +1328,14 @@
   ],
   "besluiten": [
    {
-    "soort": null,
-    "tekst": null,
-    "stemmingssoort": null,
+    "soort": "Stemmen - aangenomen",
+    "tekst": "Aangenomen.",
+    "stemmingssoort": "Met handopsteken",
     "datum": "2026-12-10",
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "aangenomen",
   "stemtelling": null,
   "sectoren": [
    "klimaat-energie"
@@ -1862,7 +1862,7 @@
   "citeertitel": null,
   "gestartOp": "2026-12-08",
   "vergaderjaar": "2026-2027",
-  "afgedaan": false,
+  "afgedaan": true,
   "kabinetsappreciatie": "Oordeel Kamer",
   "behandelstatus": null,
   "dossiers": [
@@ -1881,9 +1881,9 @@
   ],
   "besluiten": [
    {
-    "soort": null,
-    "tekst": null,
-    "stemmingssoort": null,
+    "soort": "Stemmen - aangenomen",
+    "tekst": "Aangenomen.",
+    "stemmingssoort": "Met handopsteken",
     "datum": "2026-12-10",
     "stemmen": []
    },
@@ -1895,7 +1895,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "aangenomen",
   "stemtelling": null,
   "sectoren": [
    "circulair-vervuiling"
@@ -2072,7 +2072,7 @@
   "citeertitel": null,
   "gestartOp": "2026-12-08",
   "vergaderjaar": "2026-2027",
-  "afgedaan": false,
+  "afgedaan": true,
   "kabinetsappreciatie": "Oordeel Kamer",
   "behandelstatus": null,
   "dossiers": [
@@ -2096,9 +2096,9 @@
   ],
   "besluiten": [
    {
-    "soort": null,
-    "tekst": null,
-    "stemmingssoort": null,
+    "soort": "Stemmen - aangenomen",
+    "tekst": "Aangenomen.",
+    "stemmingssoort": "Met handopsteken",
     "datum": "2026-12-10",
     "stemmen": []
    },
@@ -2110,7 +2110,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "aangenomen",
   "stemtelling": null,
   "sectoren": [
    "klimaat-energie"
@@ -2386,7 +2386,7 @@
   "citeertitel": null,
   "gestartOp": "2026-12-04",
   "vergaderjaar": "2026-2027",
-  "afgedaan": false,
+  "afgedaan": true,
   "kabinetsappreciatie": "Oordeel Kamer",
   "behandelstatus": null,
   "dossiers": [
@@ -2405,14 +2405,14 @@
   ],
   "besluiten": [
    {
-    "soort": null,
-    "tekst": null,
-    "stemmingssoort": null,
+    "soort": "Stemmen - aangenomen",
+    "tekst": "Aangenomen.",
+    "stemmingssoort": "Met handopsteken",
     "datum": "2026-12-10",
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "aangenomen",
   "stemtelling": null,
   "sectoren": [
    "ruimte-mobiliteit"
@@ -2433,7 +2433,7 @@
   "citeertitel": null,
   "gestartOp": "2026-12-03",
   "vergaderjaar": "2026-2027",
-  "afgedaan": false,
+  "afgedaan": true,
   "kabinetsappreciatie": "Niet beschikbaar bij gewijzigde moties en/of amendementen",
   "behandelstatus": null,
   "dossiers": [
@@ -2457,14 +2457,14 @@
   ],
   "besluiten": [
    {
-    "soort": null,
-    "tekst": null,
-    "stemmingssoort": null,
+    "soort": "Stemmen - verworpen",
+    "tekst": "Verworpen.",
+    "stemmingssoort": "Met handopsteken",
     "datum": "2026-12-10",
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "verworpen",
   "stemtelling": null,
   "sectoren": [
    "klimaat-energie"
@@ -2485,7 +2485,7 @@
   "citeertitel": null,
   "gestartOp": "2026-12-03",
   "vergaderjaar": "2026-2027",
-  "afgedaan": false,
+  "afgedaan": true,
   "kabinetsappreciatie": "Niet beschikbaar bij gewijzigde moties en/of amendementen",
   "behandelstatus": null,
   "dossiers": [
@@ -2509,14 +2509,14 @@
   ],
   "besluiten": [
    {
-    "soort": null,
-    "tekst": null,
-    "stemmingssoort": null,
+    "soort": "Stemmen - verworpen",
+    "tekst": "Verworpen.",
+    "stemmingssoort": "Met handopsteken",
     "datum": "2026-12-10",
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "verworpen",
   "stemtelling": null,
   "sectoren": [
    "klimaat-energie"
@@ -2716,7 +2716,7 @@
   "citeertitel": null,
   "gestartOp": "2026-12-03",
   "vergaderjaar": "2026-2027",
-  "afgedaan": false,
+  "afgedaan": true,
   "kabinetsappreciatie": "Geen (expliciete) appreciatie",
   "behandelstatus": null,
   "dossiers": [
@@ -2740,14 +2740,14 @@
   ],
   "besluiten": [
    {
-    "soort": null,
-    "tekst": null,
-    "stemmingssoort": null,
+    "soort": "Stemmen - verworpen",
+    "tekst": "Verworpen.",
+    "stemmingssoort": "Met handopsteken",
     "datum": "2026-12-10",
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "verworpen",
   "stemtelling": null,
   "sectoren": [
    "klimaat-energie"
@@ -3265,7 +3265,7 @@
   "citeertitel": null,
   "gestartOp": "2026-12-03",
   "vergaderjaar": "2026-2027",
-  "afgedaan": false,
+  "afgedaan": true,
   "kabinetsappreciatie": "Oordeel Kamer",
   "behandelstatus": null,
   "dossiers": [
@@ -3294,14 +3294,14 @@
   ],
   "besluiten": [
    {
-    "soort": null,
-    "tekst": null,
-    "stemmingssoort": null,
+    "soort": "Stemmen - aangenomen",
+    "tekst": "Aangenomen.",
+    "stemmingssoort": "Met handopsteken",
     "datum": "2026-12-10",
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "aangenomen",
   "stemtelling": null,
   "sectoren": [
    "ruimte-mobiliteit"
@@ -3490,7 +3490,7 @@
   "citeertitel": null,
   "gestartOp": "2026-12-02",
   "vergaderjaar": "2026-2027",
-  "afgedaan": false,
+  "afgedaan": true,
   "kabinetsappreciatie": "Niet beschikbaar bij gewijzigde moties en/of amendementen",
   "behandelstatus": null,
   "dossiers": [
@@ -3509,14 +3509,14 @@
   ],
   "besluiten": [
    {
-    "soort": null,
-    "tekst": null,
-    "stemmingssoort": null,
+    "soort": "Stemmen - aangenomen",
+    "tekst": "Aangenomen.",
+    "stemmingssoort": "Met handopsteken",
     "datum": "2026-12-10",
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "aangenomen",
   "stemtelling": null,
   "sectoren": [
    "klimaat-energie"
@@ -3537,7 +3537,7 @@
   "citeertitel": null,
   "gestartOp": "2026-12-02",
   "vergaderjaar": "2026-2027",
-  "afgedaan": false,
+  "afgedaan": true,
   "kabinetsappreciatie": "Niet beschikbaar bij gewijzigde moties en/of amendementen",
   "behandelstatus": null,
   "dossiers": [
@@ -3566,14 +3566,14 @@
   ],
   "besluiten": [
    {
-    "soort": null,
-    "tekst": null,
-    "stemmingssoort": null,
+    "soort": "Stemmen - aangenomen",
+    "tekst": "Aangenomen.",
+    "stemmingssoort": "Met handopsteken",
     "datum": "2026-12-10",
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "aangenomen",
   "stemtelling": null,
   "sectoren": [
    "klimaat-energie"
@@ -10964,7 +10964,7 @@
   "citeertitel": null,
   "gestartOp": "2026-11-23",
   "vergaderjaar": "2026-2027",
-  "afgedaan": false,
+  "afgedaan": true,
   "kabinetsappreciatie": "Ontraden",
   "behandelstatus": null,
   "dossiers": [
@@ -10988,14 +10988,14 @@
   ],
   "besluiten": [
    {
-    "soort": null,
-    "tekst": null,
-    "stemmingssoort": null,
+    "soort": "Stemmen - aangenomen",
+    "tekst": "Aangenomen.",
+    "stemmingssoort": "Met handopsteken",
     "datum": "2026-12-10",
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "aangenomen",
   "stemtelling": null,
   "sectoren": [
    "water-adaptatie"
@@ -11128,7 +11128,7 @@
   "citeertitel": null,
   "gestartOp": "2026-11-23",
   "vergaderjaar": "2026-2027",
-  "afgedaan": false,
+  "afgedaan": true,
   "kabinetsappreciatie": "Ontraden",
   "behandelstatus": null,
   "dossiers": [
@@ -11147,14 +11147,14 @@
   ],
   "besluiten": [
    {
-    "soort": null,
-    "tekst": null,
-    "stemmingssoort": null,
+    "soort": "Stemmen - verworpen",
+    "tekst": "Verworpen.",
+    "stemmingssoort": "Met handopsteken",
     "datum": "2026-12-10",
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "verworpen",
   "stemtelling": null,
   "sectoren": [
    "natuur-stikstof-landbouw"
@@ -18925,7 +18925,7 @@
   "citeertitel": null,
   "gestartOp": "2026-11-11",
   "vergaderjaar": "2026-2027",
-  "afgedaan": false,
+  "afgedaan": true,
   "kabinetsappreciatie": "Nog niet bekend",
   "behandelstatus": null,
   "dossiers": [
@@ -18944,14 +18944,14 @@
   ],
   "besluiten": [
    {
-    "soort": null,
-    "tekst": null,
-    "stemmingssoort": null,
+    "soort": "Stemmen - verworpen",
+    "tekst": "Verworpen.",
+    "stemmingssoort": "Met handopsteken",
     "datum": "2026-12-10",
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "verworpen",
   "stemtelling": null,
   "sectoren": [
    "klimaat-energie"
@@ -19011,7 +19011,7 @@
   "citeertitel": null,
   "gestartOp": "2026-11-11",
   "vergaderjaar": "2026-2027",
-  "afgedaan": false,
+  "afgedaan": true,
   "kabinetsappreciatie": "Nog niet bekend",
   "behandelstatus": null,
   "dossiers": [
@@ -19030,14 +19030,14 @@
   ],
   "besluiten": [
    {
-    "soort": null,
-    "tekst": null,
-    "stemmingssoort": null,
+    "soort": "Stemmen - verworpen",
+    "tekst": "Verworpen.",
+    "stemmingssoort": "Met handopsteken",
     "datum": "2026-12-10",
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "verworpen",
   "stemtelling": null,
   "sectoren": [
    "klimaat-energie"
@@ -33699,7 +33699,7 @@
   "citeertitel": null,
   "gestartOp": "2026-11-05",
   "vergaderjaar": "2026-2027",
-  "afgedaan": false,
+  "afgedaan": true,
   "kabinetsappreciatie": "Ontraden",
   "behandelstatus": null,
   "dossiers": [
@@ -33723,14 +33723,14 @@
   ],
   "besluiten": [
    {
-    "soort": null,
-    "tekst": null,
-    "stemmingssoort": null,
+    "soort": "Stemmen - verworpen",
+    "tekst": "Verworpen.",
+    "stemmingssoort": "Met handopsteken",
     "datum": "2026-12-10",
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "verworpen",
   "stemtelling": null,
   "sectoren": [
    "circulair-vervuiling",
@@ -33752,7 +33752,7 @@
   "citeertitel": null,
   "gestartOp": "2026-11-05",
   "vergaderjaar": "2026-2027",
-  "afgedaan": false,
+  "afgedaan": true,
   "kabinetsappreciatie": "Ontraden",
   "behandelstatus": null,
   "dossiers": [
@@ -33771,14 +33771,14 @@
   ],
   "besluiten": [
    {
-    "soort": null,
-    "tekst": null,
-    "stemmingssoort": null,
+    "soort": "Stemmen - verworpen",
+    "tekst": "Verworpen.",
+    "stemmingssoort": "Met handopsteken",
     "datum": "2026-12-10",
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "verworpen",
   "stemtelling": null,
   "sectoren": [
    "klimaat-energie"
@@ -33953,7 +33953,7 @@
   "citeertitel": null,
   "gestartOp": "2026-11-05",
   "vergaderjaar": "2026-2027",
-  "afgedaan": false,
+  "afgedaan": true,
   "kabinetsappreciatie": "Ontraden",
   "behandelstatus": null,
   "dossiers": [
@@ -33972,14 +33972,14 @@
   ],
   "besluiten": [
    {
-    "soort": null,
-    "tekst": null,
-    "stemmingssoort": null,
+    "soort": "Stemmen - verworpen",
+    "tekst": "Verworpen.",
+    "stemmingssoort": "Met handopsteken",
     "datum": "2026-12-10",
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "verworpen",
   "stemtelling": null,
   "sectoren": [
    "klimaat-energie"
@@ -34044,7 +34044,7 @@
   "citeertitel": null,
   "gestartOp": "2026-11-04",
   "vergaderjaar": "2026-2027",
-  "afgedaan": false,
+  "afgedaan": true,
   "kabinetsappreciatie": "Oordeel Kamer",
   "behandelstatus": null,
   "dossiers": [
@@ -34068,14 +34068,14 @@
   ],
   "besluiten": [
    {
-    "soort": null,
-    "tekst": null,
-    "stemmingssoort": null,
+    "soort": "Stemmen - aangenomen",
+    "tekst": "Aangenomen.",
+    "stemmingssoort": "Met handopsteken",
     "datum": "2026-12-10",
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "aangenomen",
   "stemtelling": null,
   "sectoren": [
    "klimaat-energie"
@@ -36079,7 +36079,7 @@
   "citeertitel": null,
   "gestartOp": "2026-10-29",
   "vergaderjaar": "2026-2027",
-  "afgedaan": false,
+  "afgedaan": true,
   "kabinetsappreciatie": "Ontraden",
   "behandelstatus": null,
   "dossiers": [
@@ -36098,14 +36098,14 @@
   ],
   "besluiten": [
    {
-    "soort": null,
-    "tekst": null,
-    "stemmingssoort": null,
+    "soort": "Stemmen - verworpen",
+    "tekst": "Verworpen.",
+    "stemmingssoort": "Met handopsteken",
     "datum": "2026-12-10",
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "verworpen",
   "stemtelling": null,
   "sectoren": [
    "circulair-vervuiling"
@@ -36126,7 +36126,7 @@
   "citeertitel": null,
   "gestartOp": "2026-10-29",
   "vergaderjaar": "2026-2027",
-  "afgedaan": false,
+  "afgedaan": true,
   "kabinetsappreciatie": "Ontraden",
   "behandelstatus": null,
   "dossiers": [
@@ -36145,14 +36145,14 @@
   ],
   "besluiten": [
    {
-    "soort": null,
-    "tekst": null,
-    "stemmingssoort": null,
+    "soort": "Stemmen - verworpen",
+    "tekst": "Verworpen.",
+    "stemmingssoort": "Met handopsteken",
     "datum": "2026-12-10",
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "verworpen",
   "stemtelling": null,
   "sectoren": [
    "ruimte-mobiliteit"
@@ -36341,7 +36341,7 @@
   "citeertitel": null,
   "gestartOp": "2026-10-29",
   "vergaderjaar": "2026-2027",
-  "afgedaan": false,
+  "afgedaan": true,
   "kabinetsappreciatie": "Oordeel Kamer",
   "behandelstatus": null,
   "dossiers": [
@@ -36365,14 +36365,14 @@
   ],
   "besluiten": [
    {
-    "soort": null,
-    "tekst": null,
-    "stemmingssoort": null,
+    "soort": "Stemmen - aangenomen",
+    "tekst": "Aangenomen.",
+    "stemmingssoort": "Met handopsteken",
     "datum": "2026-12-10",
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "aangenomen",
   "stemtelling": null,
   "sectoren": [
    "circulair-vervuiling"
@@ -57956,7 +57956,7 @@
   "citeertitel": null,
   "gestartOp": "2026-09-24",
   "vergaderjaar": "2026-2027",
-  "afgedaan": false,
+  "afgedaan": true,
   "kabinetsappreciatie": "Ontraden",
   "behandelstatus": null,
   "dossiers": [
@@ -57975,14 +57975,14 @@
   ],
   "besluiten": [
    {
-    "soort": null,
-    "tekst": null,
+    "soort": "Stemmen - ingetrokken",
+    "tekst": "Ingetrokken.",
     "stemmingssoort": null,
     "datum": "2026-12-10",
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "ingetrokken",
   "stemtelling": null,
   "sectoren": [
    "financien"
@@ -224548,6 +224548,13 @@
     "tekst": "Agenderen voor plenair debat.",
     "stemmingssoort": null,
     "datum": "2026-10-08",
+    "stemmen": []
+   },
+   {
+    "soort": null,
+    "tekst": null,
+    "stemmingssoort": null,
+    "datum": "2026-12-16",
     "stemmen": []
    },
    {
