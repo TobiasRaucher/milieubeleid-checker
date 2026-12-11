@@ -579,9 +579,12 @@ def stuk_uit_document(d, sect, uit, altijd):
         functie = (gericht[0].get("Functie") if gericht else None) or ""
         ondertekenaar = gericht[0].get("ActorNaam") if gericht else None
     else:
-        if (soort or "").startswith("Verslag houdende"):
-            # feitelijke vragen: de commissie ondertekent, de bewindspersoon die de zaak indiende antwoordt
-            eerste = next((a for a in zaak_obj.get("ZaakActor") or [] if a.get("Relatie") == "Indiener"), None)
+        if (soort or "").startswith("Verslag"):
+            # feitelijke vragen en schriftelijk overleg: de commissie ondertekent, de bewindspersoon die de zaak indiende antwoordt;
+            # bij een schriftelijk overleg kan de bewindspersoon ook als "Gericht aan" bij de zaak staan
+            bij_zaak = zaak_obj.get("ZaakActor") or []
+            eerste = next((a for a in bij_zaak if a.get("Relatie") == "Indiener"), None) \
+                or next((a for a in bij_zaak if re.match(r"(minister|staatssecretaris)", a.get("Functie") or "", re.I)), None)
         functie = (eerste or {}).get("Functie") or ""
         if not re.match(r"(minister|staatssecretaris)", functie, re.I):
             return None  # bv. een commissievoorzitter
@@ -596,6 +599,10 @@ def stuk_uit_document(d, sect, uit, altijd):
         over = ks["titel"] if ks and ks.get("titel") else re.sub(r"^.*?\binzake\s+", "", onderwerp, count=1, flags=re.I) if re.search(r"\binzake\b", onderwerp, re.I) else None
         if over:
             onderwerp = "Vragen en antwoorden over " + over[:1].lower() + over[1:].strip()
+    elif soort == "Verslag van een schriftelijk overleg":
+        # "Verslag van een schriftelijk overleg over de geannoteerde agenda ...": het soortlabel zegt al wat het is
+        kaal = re.sub(r"^.*?Verslag van een schriftelijk overleg\s+(over|inzake|met)\s+", "", onderwerp, count=1, flags=re.I).strip()
+        onderwerp = kaal[:1].upper() + kaal[1:] if kaal else onderwerp
     ks_nr = kamerstuk.label(ks, d["Volgnummer"]) if ks and d.get("Volgnummer") not in (None, -1) else None
     pad = {"Brief regering": "brieven_regering/"}.get(soort, "kamervragen/" if vraag_of_antwoord(soort) else "")
     item = {

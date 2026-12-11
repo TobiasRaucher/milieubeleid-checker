@@ -128,7 +128,7 @@
   const kamerstuk = (d) => `${d.nummer}${d.toevoeging ? "-" + d.toevoeging : ""}`;
   const kamerstukLabel = (ds) => (ds || []).map(kamerstuk).join(", ");
   // soort van een Kamerbrief of Kamervraag voor de lezer: "Kamerbrief", "Antwoord Kamervragen", "Kamerbrief, Eerste Kamer"
-  const STUK_SOORT = { "Brief regering": "Kamerbrief", "Schriftelijke vragen": "Kamervragen", "Antwoord schriftelijke vragen": "Antwoord Kamervragen", "Antwoord schriftelijke vragen (nader)": "Antwoord Kamervragen", "Verslag houdende een lijst van vragen en antwoorden": "Vragen en antwoorden" };
+  const STUK_SOORT = { "Brief regering": "Kamerbrief", "Schriftelijke vragen": "Kamervragen", "Antwoord schriftelijke vragen": "Antwoord Kamervragen", "Antwoord schriftelijke vragen (nader)": "Antwoord Kamervragen", "Verslag houdende een lijst van vragen en antwoorden": "Vragen en antwoorden", "Verslag van een schriftelijk overleg": "Schriftelijk overleg" };
   const stukSoort = (x) => (x.kamer ? `${STUK_SOORT[x.soort]}, ${x.kamer}` : STUK_SOORT[x.soort] || x.soort);
   // GroenLinks-PvdA (en de oude losse namen) is voortgezet als PRO en telt daarom mee bij PRO; "Lid X" en "(…)" vallen weg
   const FRACTIE_ALIAS = { "groenlinks-pvda": "PRO", "gl-pvda": "PRO", groenlinks: "PRO", pvda: "PRO" };
