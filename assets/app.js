@@ -2,7 +2,7 @@
 (function () {
   "use strict";
   // gedeelde bouwstenen (assets/kern.js)
-  const { S, $, esc, VANDAAG, NIEUW_VANAF, WEEKDAGEN, termijn, GRENS_LABEL, fmtDatum, fmtKort, fmtTijdstip, nl, hoofd, klein, ico, load, uitslagPill, uniek, soortTag, extLink, zaakVanNr, dagKort, stemStatus, themaChips, onthoud, motiesEnAmendementen, eersteIndiener, naamFractie, indienerKort, APPRECIATIES, appreciatie, stukHref } = window.MRKern;
+  const { S, $, esc, VANDAAG, NIEUW_VANAF, WEEKDAGEN, termijn, GRENS_LABEL, fmtDatum, fmtKort, fmtTijdstip, nl, hoofd, klein, ico, load, uitslagPill, uniek, soortTag, extLink, zaakVanNr, dagKort, minKort, stemStatus, themaChips, onthoud, motiesEnAmendementen, eersteIndiener, naamFractie, indienerKort, APPRECIATIES, appreciatie, stukHref } = window.MRKern;
   // gedeelde regels (assets/themas.js): ook gebruikt door de zoekfunctie en de scripts in pipeline/
   const { dagNL, lijstHref, motieHref, wetHref, achternaam, korteTitel, kamerstuk, fractie, typeNaam, stukSoort, kamerstukLabel } = window.MRThemas;
   // regels over wetsvoorstellen, moties en vergaderingen (assets/regels.js); de functies met data worden in init() gezet
@@ -237,6 +237,21 @@
     if (k) k.setAttribute("aria-expanded", String(k.closest("li.klap, ul.list").classList.toggle(k.matches(".nogknop") ? "alles" : "open")));
   });
   const feedMeta = (html) => (html ? `<span>${html}</span>` : "");
+  // de eerstvolgende stemming van een groep moties of amendementen, als die nog moet komen: "stemming di 16 dec"
+  const stemmingOp = (zaken) => {
+    const dag = zaken.map((z) => S.regels.stemStand(z, VANDAAG)).filter((st) => st.gepland && st.dag).map((st) => st.dag).sort()[0];
+    return dag ? `stemming ${esc(dagKort(dag))}` : "";
+  };
+  // wie een wetsvoorstel indiende: "van KGG" (ministerie uit de pipeline, anders via de ondertekenaar van Kamerbrieven), of "initiatief van GL-PvdA"
+  const ministerieVan = onthoud(() => new Map((S.data.stukken || []).filter((x) => x.ondertekenaar && x.ministerie && !isVraag(x)).map((x) => [x.ondertekenaar, x.ministerie])), () => "");
+  const wetVan = (z) => {
+    if (z.soort === "Initiatiefwetgeving") {
+      const f = uniek((z.indieners || []).map((i) => i.fractie).filter(Boolean));
+      return f.length ? `initiatief van ${esc(f.join(", "))}` : "initiatiefvoorstel";
+    }
+    const m = z.ministerie || (z.indieners || []).map((i) => ministerieVan().get(i.naam)).find(Boolean);
+    return m ? `van ${minKort(m)}` : "Ingediend";
+  };
   const NET_HTML = {
     Stemming: ({ zaak: z, datum }, slug) => {
       const t = z.stemtelling, bij = ingediendNaam(S.regels.ingediendBij(z));
@@ -244,16 +259,19 @@
         `<span class="nw">${indienerKort(z)}</span>${t.voor + t.tegen ? ` <span class="nw">· Voor ${t.voor} / Tegen ${t.tegen}</span>` : ""}${bij ? `<div>Ingediend bij ${esc(bij)}</div>` : ""}`);
     },
     // klapt uit tot de moties of amendementen zelf (Tobias, 2 dec 2026); onderaan de link naar precies die rijen in de tabel
-    Ingediend: ({ zaken, bij, datum, param, n }, slug) => klapLi(zaken[0].soort, datum, feedMeta(esc(ingediendNaam(bij))), `${aantal(param, n)} ingediend`,
+    // met de eerstvolgende stemming zolang die nog moet komen (Tobias, 11 dec 2026)
+    Ingediend: ({ zaken, bij, datum, param, n }, slug) => klapLi(zaken[0].soort, datum, feedMeta(esc(ingediendNaam(bij))) + feedMeta(stemmingOp(zaken)), `${aantal(param, n)} ingediend`,
       `<ul class="motielijst">${motieItems(zaken, slug)}</ul><p class="regel-staart"><a href="${esc(lijstHref(param, zaken.map((z) => z.nummer).join(","), slug))}">Bekijk ${n === 1 ? "de" : `alle ${nl(n)}`} in de tabel</a></p>`),
     // Kamervragen: aan welk ministerie, en als staart wie ze stelde (achternaam en fractie, zoals in de tabel)
     Stuk: ({ stuk: x, datum }, slug) => {
       const dossier = (x.dossiers || [])[0];
       const staart = isVraag(x) ? `<span class="nw">${vragenstellerKort({ indieners: x.indieners || [] })}</span>`
         : dossier ? `<span class="mono">${esc(x.kamerstuk || dossier.nummer)}</span> ${esc(dossier.titel || "")}` : "";
-      return feedLi(stukSoort(x), datum, feedMeta(esc(x.ministerie ? (isVraag(x) ? "aan " : "") + x.ministerie : "ministerie onbekend")), x.onderwerp || x.titel, stukHref(x, slug), staart);
+      // Kamervragen "aan KGG", Kamerbrieven en antwoorden "van KGG" (Tobias, 11 dec 2026)
+      const richting = isVraag(x) ? "aan " : x.soort === "Brief regering" || /^Antwoord/.test(x.soort) ? "van " : "";
+      return feedLi(stukSoort(x), datum, feedMeta(x.ministerie ? richting + minKort(x.ministerie) : "ministerie onbekend"), x.onderwerp || x.titel, stukHref(x, slug), staart);
     },
-    Wetgeving: ({ zaak: z, datum }) => feedLi("Wetsvoorstel", datum, feedMeta("Ingediend"), z.titel || z.onderwerp, wetHref(z), `<span class="mono">${esc(kamerstukLabel(z.dossiers))}</span>`),
+    Wetgeving: ({ zaak: z, datum }) => feedLi("Wetsvoorstel", datum, feedMeta(wetVan(z)), z.titel || z.onderwerp, wetHref(z), `<span class="mono">${esc(kamerstukLabel(z.dossiers))}</span>`),
   };
   // slug: alleen items met dit thema (themapagina); zonder slug alles (voorpagina). De rode lijn staat boven het eerste item van vóór
   // NIEUW_VANAF; wat daarna nog nieuw is maar na de eerste tien valt, telt de laatste regel op per lijstpagina (Tobias, 2 dec 2026)

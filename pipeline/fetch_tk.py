@@ -192,6 +192,9 @@ def normaliseer_zaak(z, sector):
             for a in (z.get("ZaakActor") or [])
             if (a.get("Relatie") or "").lower() in ("indiener", "medeindiener", "eerste ondertekenaar", "mede ondertekenaar")
         ],
+        # het ministerie van de bewindspersoon die indiende (wetsvoorstel "van KGG" in Net binnen); None bij Kamerleden
+        "ministerie": next((m for m in (ministerie_uit_functie(a.get("Functie")) for a in (z.get("ZaakActor") or [])
+                                         if (a.get("Relatie") or "").lower() == "indiener") if m), None),
         "besluiten": [{k: v for k, v in b.items()} for b in besluiten],
         "uitslag": uitslag(besluiten),
         "stemtelling": telling,
