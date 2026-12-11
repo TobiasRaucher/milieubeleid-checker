@@ -343,7 +343,9 @@ button.tchip[aria-pressed="true"] { background: var(--accent); border-color: var
 .kopnaast .schakelaar, .schakelaar.klein { gap: var(--s-4); padding: var(--s-4); } /* rand, hoek 12 en schaduw van .schakelaar; 26 + 2 × 4 + 2 × 1 = 36 */
 .kopnaast .schakelaar a, .schakelaar.klein a, .schakelaar.klein button { min-height: calc(var(--h-klein) - 10px); padding: 0 var(--s-16); font-size: var(--t-16); letter-spacing: 0; line-height: 24px; border-radius: var(--r-control); }
 .kopbalk .werkbalk input[type=search], .kopbalk .facet > summary { height: var(--h-klein); min-height: var(--h-klein); }
-.kopschakelaar ~ .werkbalk input[type=search] { width: 400px; } /* themapagina: zeven onderdelen en het zoekveld passen op één rij */
+.kopbalk > .kopschakelaar ~ .werkbalk { flex: 1 1 0; min-width: 240px; margin-top: var(--ruimte-kop); } /* themapagina: het zoekveld neemt de rest van de rij, tot 400; zo past de rij ook bij een langere schakelaar (11 dec 2026) */
+.kopschakelaar ~ .werkbalk input[type=search] { flex: 0 1 400px; width: auto; }
+.werkbalk.themaschak { margin-top: var(--ruimte-kop); } /* Overzicht van een thema: de schakelaar even ver onder de termen als op de tabbladen */
 .schakelaar.klein button { display: inline-flex; align-items: center; gap: var(--s-8); border: 0; background: transparent; font-family: inherit; font-weight: 500; color: var(--muted); white-space: nowrap; cursor: pointer; transition: background-color var(--d-kort) var(--ease), color var(--d-kort) var(--ease), box-shadow var(--d-kort) var(--ease); }
 .schakelaar.klein button:hover:not([aria-pressed="true"]):not(:disabled) { color: var(--ink); box-shadow: inset 0 0 0 1px var(--line-sterk); }
 .schakelaar.klein button[aria-pressed="true"] { background: var(--accent); color: var(--card); }
@@ -769,11 +771,14 @@ ul.stukken .stukstem .status { font-size: var(--t-13); }
 .tzlijst { list-style: none; padding: 0; margin: 0 0 8px; display: flex; flex-direction: column; gap: 8px; }
 .zoekkop { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-bottom: 16px; }
 .zoekkop .telregel { margin: 0; }
-.zsectie + .zsectie { margin-top: 32px; }
-.zkop { font-size: var(--t-16); font-weight: 600; margin: 0 0 8px; display: flex; gap: 8px; align-items: baseline; }
+/* resultaten zonder kaart, zoals Net binnen en Komt eraan op Overzicht (11 dec 2026, UI-plan batch 10): kop 24 met forest lijn, maandkop als dagkop */
+.zsectie { margin-top: var(--s-16); } /* met de 16 onder de telregel: 32, zoals tussen schakelaar en Net binnen op een thema */
+.zsectie + .zsectie { margin-top: var(--s-48); }
+.zsectie > .card { --kaart-pad: 0px; background: none; border: 0; border-radius: 0; box-shadow: none; }
+.zkop { font-size: var(--t-24); line-height: 30px; letter-spacing: var(--sp-24); font-weight: 600; margin: 0 0 var(--s-16); padding-bottom: var(--s-8); box-shadow: inset 0 -2px var(--accent); display: flex; gap: 8px; align-items: baseline; }
 .zkop .n { font-size: var(--t-13); font-weight: 400; color: var(--muted); font-variant-numeric: tabular-nums; }
-.zmaand { font-size: var(--t-13); font-weight: 500; color: var(--muted); margin: 0; padding: 16px 0 4px; border-bottom: 1px solid var(--line); }
-.zmaand:first-child { padding-top: 4px; }
+.zmaand { font-size: var(--t-16); font-weight: 600; line-height: 26px; color: var(--ink); margin: 0; padding: 8px 0; box-shadow: inset 0 -1px var(--ink); }
+.zmaand + .zoeklijst > li:first-child { padding-top: 16px; }
 .zfilterrij { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin: 16px 0 16px; }
 .zoekkop-l { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
 /* samengevoegde moties en amendementen met dezelfde titel */

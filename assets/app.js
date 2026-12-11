@@ -399,7 +399,7 @@
     // Overzicht: Net binnen en Komt eraan, zoals op de voorpagina, alleen voor dit thema
     const tabLink = (param, tekst) => (tabs.some((tb) => tb.param === param) ? `<a class="knop licht" href="${adres}?type=${param}">${tekst}</a>` : "");
     return `${kop}
-      <div class="werkbalk">${schak}</div>
+      <div class="werkbalk themaschak">${schak}</div>
       ${ovOnder(t.slug, "th", `${tabLink("kamervragen", "Alle vragen en antwoorden")}${tabLink("kamerbrieven", "Alle Kamerbrieven")}${tabLink("moties", "Alle moties")}${tabLink("wetten", "Alle wetten")}`,
         `<a class="knop licht" href="#agenda?thema=${encodeURIComponent(t.slug)}">Agenda voor dit thema</a>`)}`;
   }
