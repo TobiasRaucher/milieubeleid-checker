@@ -94,12 +94,8 @@
   const actVanNr = (n) => (_actNr ||= new Map((S.data.activiteiten || []).map((a) => [a.Nummer, a]))).get(n);
   // "di 17 nov"
   const dagKort = (dag) => `${WEEKDAGEN[new Date(dag + "T12:00:00").getDay()].slice(0, 2).toLowerCase()} ${+dag.slice(8)} ${MAANDEN_KORT[+dag.slice(5, 7) - 1]}`;
-  // ministerie kort in een metaregel ("aan KGG", "van IenW"; Tobias, 11 dec 2026); de volledige naam bij aanwijzen; zonder bekende afkorting de naam zelf
-  const MIN_KORT = { "Klimaat en Groene Groei": "KGG", "Infrastructuur en Waterstaat": "IenW", "Landbouw, Visserij, Voedselzekerheid en Natuur": "LVVN",
-    "Volkshuisvesting en Ruimtelijke Ordening": "VRO", "Economische Zaken en Klimaat": "EZK", "Economische Zaken": "EZ", "Binnenlandse Zaken en Koninkrijksrelaties": "BZK",
-    "Buitenlandse Zaken": "BZ", "Volksgezondheid, Welzijn en Sport": "VWS", "Sociale Zaken en Werkgelegenheid": "SZW", "Justitie en Veiligheid": "JenV",
-    "Buitenlandse Handel en Ontwikkelingssamenwerking": "BHO", "Onderwijs, Cultuur en Wetenschap": "OCW", "Algemene Zaken": "AZ", "Asiel en Migratie": "AenM" };
-  const minKort = (m) => (MIN_KORT[m] ? `<abbr title="${esc(m)}">${MIN_KORT[m]}</abbr>` : esc(m));
+  // ministeries voluit, ook in de grijze regel (Tobias, 11 dec 2026: geen afkortingen die niet iedereen kent)
+  const minKort = (m) => esc(m);
   // uitslag als die er is, anders de stemmingsdatum (S.regels.stemStand)
   function stemStatus(nr, uitslag) {
     const z = nr && zaakVanNr(nr), st = S.regels.stemStand({ ...z, nummer: nr, uitslag: uitslag && uitslag !== "in behandeling" ? uitslag : z?.uitslag }, VANDAAG);
