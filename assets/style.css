@@ -411,7 +411,7 @@ button.tchip[aria-pressed="true"] { background: var(--accent); border-color: var
 .list li > .tchips { margin-top: 0; }
 /* Regels (DESIGN.md, "Rows"): kopregel met soort, datum en context in ink-2; de titel op een eigen regel; eventueel een staart */
 .regelmeta, .zmeta, .tl-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; font-size: var(--t-13); line-height: 18px; color: var(--muted); } /* 13 muted onder een titel van 15/500 (C7, 3 dec 2026; was 14 ink-2) */
-.regelmeta, .zmeta { margin-bottom: 2px; }
+.regelmeta, .zmeta { margin-top: 2px; } /* onder de titel (één regelpatroon: titel, dan datum, soort en context; Tobias, 11 dec 2026) */
 /* een themalabel (24) maakt de metaregel (22) niet hoger */
 :is(.regelmeta, .zmeta, .tl-meta) .tchips { margin-block: -2px; }
 .regelmeta .datum, .zmeta .datum { font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -466,15 +466,16 @@ a.ltitel.geldend:hover { text-decoration-color: currentColor; }
 .motietabel td.datum { color: var(--muted); font-variant-numeric: tabular-nums; }
 .motietabel td.dossier { font-size: var(--t-13); color: var(--muted); }
 .motietabel .leeg { color: var(--muted); }
-.motietabel td.thema { width: 216px; position: relative; } /* 184 voor de chip plus 2 x 16 opzij */
+.motietabel td.thema { width: 216px; position: relative; }
+.zthema { position: relative; display: inline-block; } /* zoekresultaat: één thema plus "+n", alle bij aanwijzen (UI-plan batch 4) */ /* 184 voor de chip plus 2 x 16 opzij */
 .motietabel td.thema .tchip { white-space: nowrap; } /* een chip breekt niet af; de titelkolom geeft de ruimte */
 .motietabel td.thema .tchips { flex-direction: column; align-items: flex-start; margin-top: -1px; /* baseline van de cellen ernaast */ }
 /* hooguit twee thema's plus "+n"; alle thema's over de cel heen met de muis erop, zodat de rij niet verspringt */
 .tchip-rij { display: flex; align-items: center; gap: 4px; }
 .tplus { font-size: var(--t-13); line-height: 20px; font-weight: 500; color: var(--muted); }
 .talle { position: absolute; z-index: 1; top: var(--s-8); left: var(--s-4); padding: 8px; background: var(--card); border: 1px solid var(--line-sterk); border-radius: var(--r-card); box-shadow: var(--schaduw-3); white-space: nowrap; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity var(--d-kort) var(--ease), visibility var(--d-kort); }
-td.thema:hover > .talle, tr:has(.uitklap:focus-visible) .talle { opacity: 1; visibility: visible; }
-td.thema:hover > .tchips:has(~ .talle), tr:has(.uitklap:focus-visible) .tchips:has(~ .talle) { visibility: hidden; }
+td.thema:hover > .talle, .zthema:hover > .talle, tr:has(.uitklap:focus-visible) .talle { opacity: 1; visibility: visible; }
+td.thema:hover > .tchips:has(~ .talle), .zthema:hover > .tchips:has(~ .talle), tr:has(.uitklap:focus-visible) .tchips:has(~ .talle) { visibility: hidden; }
 tr.maand > th { position: sticky; top: calc(var(--kop-h, 0px) + var(--h-control) - 1px); z-index: 1; background: var(--card); box-shadow: inset 0 -1px var(--ink); color: var(--ink); font-size: var(--t-16); font-weight: 600; line-height: 26px; }
 .motietabel tr.maand > th { padding: 8px 16px; }
 tr.grens + tr.maand > th { border-top: 0; }
