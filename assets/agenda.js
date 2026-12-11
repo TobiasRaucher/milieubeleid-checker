@@ -3,7 +3,7 @@
    De items komen uit MRRegels (S.regels.tijdlijn); filters zoals de tabellen (assets/tabel.js). Laadt na tabel.js. */
 (function () {
   "use strict";
-  const { S, $, esc, VANDAAG, MAANDEN_KORT, WEEKDAGEN, fmtDatum, fmtKort, bronSpan, nl, hoofd, uitslagPill, soortTag, extLink, zaakVanNr, actVanNr, stemStatus, themaChips, opAgenda, statusPill, onthoud, indienerKort, eersteIndiener, naamFractie, appreciatie, stukHref, dagKort } = window.MRKern;
+  const { S, $, esc, VANDAAG, MAANDEN_KORT, WEEKDAGEN, fmtDatum, fmtKort, dagKop, bronSpan, nl, hoofd, uitslagPill, soortTag, extLink, zaakVanNr, actVanNr, stemStatus, themaChips, opAgenda, statusPill, onthoud, indienerKort, eersteIndiener, naamFractie, appreciatie, stukHref, dagKort } = window.MRKern;
   // tijd van een agendaregel: een bereik "10:00–14:00"; een inbrengtermijn ("tot 14:00" in de regels) leest als "uiterlijk 14:00"
   const tijdTekst = (i) => (i.tijd || "").startsWith("tot ") ? "uiterlijk " + i.tijd.slice(4) : (i.tijd || "") + (i.tijd && i.eind ? "–" + i.eind : "");
   const tijdHtml = (i) => (i.tijd || "").startsWith("tot ") ? `<span class="tl-pre">uiterlijk</span> ${esc(i.tijd.slice(4))}`
@@ -33,7 +33,8 @@
   // vandaag en de eindtijd (of het tijdstip van de stemmingen) is voorbij: geweest, ook als de Kamer hem nog op Gepland heeft staan (3 dec 2026)
   const nuVoorbij = (i, nu = new Date()) => i.datum === VANDAAG && (i.a ? new Date(i.a.Eindtijd || i.a.Datum) < nu : !!(i.stem && i.tijd && i.tijd < tijdNL(nu)));
   const komendNu = (slug) => S.regels.komend(VANDAAG, slug).filter((i) => !nuVoorbij(i));
-  const komtEraan = (slug) => komendNu(slug).slice(0, KOMT_MAX).map((i) => agendaLi(i, slug)).join("") || `<li class="empty">Niets gepland</li>`;
+  // met een kop per dag, zoals Net binnen; de regels tonen dan alleen nog de tijd
+  const komtEraan = (slug) => { let vorige = ""; return komendNu(slug).slice(0, KOMT_MAX).map((i) => (i.datum === vorige ? "" : `<li class="dagkop">${dagKop(vorige = i.datum)}</li>`) + agendaLi(i, slug)).join("") || `<li class="empty">Niets gepland</li>`; };
   /* ---------- Debatten ---------- */
   const activiteitVan = (d) => actVanNr(d.activiteit);
 
@@ -57,7 +58,7 @@
     const hier = i.a ? "a-" + i.a.Nummer : i.stem ? i.id : "";
     const titel = hier ? `<a class="ltitel" href="#agenda/${esc(hier)}${slug ? `?thema=${esc(slug)}` : ""}">${esc(i.titel)}</a>`
       : i.url ? `<a class="ltitel" href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.titel)}</a>` : `<span class="ltitel">${esc(i.titel)}</span>`;
-    return `<li>${titel}<div class="regelmeta"><span class="datum">${fmtKort(i.datum)}${i.tijd ? ` ${esc(tijdTekst(i))}` : ""}</span>${i.stem ? soortTag(i.type) : agendaTypeTag(i.type)}${i.commissie ? `<span>${esc(i.commissie)}</span>` : ""}${i.eigen ? bronSpan(i) : ""}</div></li>`;
+    return `<li>${titel}<div class="regelmeta"><span class="datum">${fmtKort(i.datum)}</span>${i.tijd ? `<span>${esc(tijdTekst(i))}</span>` : ""}${i.stem ? soortTag(i.type) : agendaTypeTag(i.type)}${i.commissie ? `<span>${esc(i.commissie)}</span>` : ""}${i.eigen ? bronSpan(i) : ""}</div></li>`;
   }
   // een motie of amendement opent op Moties of Amendementen (slug: op de tabel van dat thema) als opengeklapte rij; ook in Net binnen
   // titel, indiener en daaronder de stemming of uitslag (Tobias, 9 dec 2026)

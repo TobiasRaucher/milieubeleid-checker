@@ -42,6 +42,10 @@
     const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(d || "");
     return m ? `${+m[3]} ${MAANDEN_KORT[+m[2] - 1]} ${m[1]}` : fmtDatum(d);
   }
+  // kop per dag in Net binnen en Komt eraan (Tobias, 11 dec 2026, UI-plan batch 9): Vandaag, Gisteren, Morgen, anders "Woensdag 9 dec 2026"; een vage datum als "December 2026"
+  const dagErbij = (n) => { const d = new Date(VANDAAG + "T12:00:00"); d.setDate(d.getDate() + n); return d.toLocaleDateString("sv-SE"); };
+  const dagKop = (d) => !/^\d{4}-\d{2}-\d{2}$/.test(d || "") ? hoofd(fmtDatum(d)) : d === VANDAAG ? "Vandaag" : d === dagErbij(-1) ? "Gisteren" : d === dagErbij(1) ? "Morgen"
+    : `${WEEKDAGEN[new Date(d + "T12:00:00").getDay()]} ${fmtKort(d)}`;
   // bron van een eigen mijlpaal: "volgens Kamerbrief van 4 dec 2026", met de zin zelf bij aanwijzen (data/agenda.json)
   const bronSpan = (i) => (i.brondatum ? `<span${i.citaat ? ` title="${esc(i.citaat)}"` : ""}>volgens ${esc(i.bron || "bron")} van ${fmtKort(i.brondatum)}</span>` : "");
   // "12 nov 2026 21:59" in Nederlandse tijd (zelfde datumformaat als de rest van de site)
@@ -151,5 +155,5 @@
   // de rij van een Kamerbrief, vraag of antwoord op de site (S.regels.rijVan)
   const stukHref = (x, slug) => lijstHref(...S.regels.rijVan(x), slug);
 
-  window.MRKern = Object.assign(K, { S, minKort, $, esc, MAANDEN_KORT, MAANDEN, VANDAAG, NIEUW_VANAF, grensIndex, termijn, WEEKDAGEN, GRENS_LABEL, fmtDatum, fmtKort, bronSpan, fmtTijdstip, nl, hoofd, klein, ico, sortKey, load, uitslagPill, uniek, soortTag, extLink, zaakVanNr, actVanNr, dagKort, stemStatus, themaChips, opAgenda, statusPill, onthoud, laadTeksten, motiesEnAmendementen, eersteIndiener, naamFractie, indienerKort, APPRECIATIES, appreciatie, stukHref });
+  window.MRKern = Object.assign(K, { S, minKort, $, esc, MAANDEN_KORT, MAANDEN, VANDAAG, NIEUW_VANAF, grensIndex, termijn, WEEKDAGEN, GRENS_LABEL, fmtDatum, fmtKort, dagKop, bronSpan, fmtTijdstip, nl, hoofd, klein, ico, sortKey, load, uitslagPill, uniek, soortTag, extLink, zaakVanNr, actVanNr, dagKort, stemStatus, themaChips, opAgenda, statusPill, onthoud, laadTeksten, motiesEnAmendementen, eersteIndiener, naamFractie, indienerKort, APPRECIATIES, appreciatie, stukHref });
 })();

@@ -2,7 +2,7 @@
 (function () {
   "use strict";
   // gedeelde bouwstenen (assets/kern.js)
-  const { S, $, esc, VANDAAG, NIEUW_VANAF, WEEKDAGEN, termijn, GRENS_LABEL, fmtDatum, fmtKort, fmtTijdstip, nl, hoofd, klein, ico, load, uitslagPill, uniek, soortTag, extLink, zaakVanNr, dagKort, minKort, stemStatus, themaChips, onthoud, motiesEnAmendementen, eersteIndiener, naamFractie, indienerKort, APPRECIATIES, appreciatie, stukHref } = window.MRKern;
+  const { S, $, esc, VANDAAG, NIEUW_VANAF, WEEKDAGEN, termijn, GRENS_LABEL, fmtDatum, fmtKort, dagKop, fmtTijdstip, nl, hoofd, klein, ico, load, uitslagPill, uniek, soortTag, extLink, zaakVanNr, dagKort, minKort, stemStatus, themaChips, onthoud, motiesEnAmendementen, eersteIndiener, naamFractie, indienerKort, APPRECIATIES, appreciatie, stukHref } = window.MRKern;
   // gedeelde regels (assets/themas.js): ook gebruikt door de zoekfunctie en de scripts in pipeline/
   const { dagNL, lijstHref, motieHref, wetHref, achternaam, korteTitel, kamerstuk, fractie, typeNaam, stukSoort, kamerstukLabel } = window.MRThemas;
   // regels over wetsvoorstellen, moties en vergaderingen (assets/regels.js); de functies met data worden in init() gezet
@@ -275,8 +275,6 @@
   };
   // slug: alleen items met dit thema (themapagina); zonder slug alles (voorpagina). De rode lijn staat boven het eerste item van vóór
   // NIEUW_VANAF; wat daarna nog nieuw is maar na de eerste tien valt, telt de laatste regel op per lijstpagina (Tobias, 2 dec 2026)
-  const GISTEREN = (() => { const d = new Date(VANDAAG + "T12:00:00"); d.setDate(d.getDate() - 1); return dagNL(d); })();
-  const dagKop = (d) => d === VANDAAG ? "Vandaag" : d === GISTEREN ? "Gisteren" : `${WEEKDAGEN[new Date(d + "T12:00:00").getDay()]} ${fmtKort(d)}`;
   function netBinnenHtml(slug) {
     const lijst = S.regels.netBinnen(VANDAAG, slug), items = lijst.slice(0, NET_BINNEN_MAX);
     const oud = lijst.findIndex((i) => i.datum < NIEUW_VANAF), rest = lijst.slice(NET_BINNEN_MAX, oud < 0 ? lijst.length : oud);
@@ -298,7 +296,7 @@
         <section aria-labelledby="${id}-binnen"><div class="card"><div class="kaartkop"><h2 id="${id}-binnen">Net binnen</h2></div><ul class="list dagen">
           ${netBinnenHtml(slug)}
         </ul><div class="kaartvoet">${voetBinnen}</div></div></section>
-        <section aria-labelledby="${id}-komt"><div class="card"><div class="kaartkop"><h2 id="${id}-komt">Komt eraan</h2></div><ul class="list" data-totaal="${komendNu(slug).length}">
+        <section aria-labelledby="${id}-komt"><div class="card"><div class="kaartkop"><h2 id="${id}-komt">Komt eraan</h2></div><ul class="list dagen" data-totaal="${komendNu(slug).length}">
           ${komtEraan(slug)}
         </ul><div class="kaartvoet">${voetKomt}</div></div></section>
       </div>`;
@@ -308,8 +306,9 @@
       if (!b || !k || !b.lastElementChild) continue;
       const onder = b.lastElementChild.getBoundingClientRect().bottom;
       while (k.children.length > 1 && k.lastElementChild.getBoundingClientRect().bottom > onder + 8) k.lastElementChild.remove();
+      while (k.children.length > 1 && k.lastElementChild.matches(".dagkop")) k.lastElementChild.remove(); // geen dagkop zonder regels eronder
       // de voetknop zegt hoeveel er niet in de kaart past (3 dec 2026)
-      const knop = k.closest(".card").querySelector(".kaartvoet a"), rest = Number(k.dataset.totaal) - k.querySelectorAll(":scope > li:not(.empty)").length;
+      const knop = k.closest(".card").querySelector(".kaartvoet a"), rest = Number(k.dataset.totaal) - k.querySelectorAll(":scope > li:not(.empty, .dagkop)").length;
       if (knop) { knop.dataset.label ??= knop.textContent; knop.textContent = rest > 0 ? `${knop.dataset.label} (${nl(rest)} meer)` : knop.dataset.label; }
     }
   }
