@@ -142,10 +142,11 @@
     const knop = c.titel ? ` <button type="button" class="uitklap" aria-expanded="false" aria-label="${esc(def.knopLabel)}: ${cel.replace(/<[^>]+>/g, "").replace(/"/g, "&quot;")}">${ico("chevron")}</button>` : "";
     return `<td class="${c.tdCls || ""}">${cel}${knop}</td>`;
   }
-  // kop: de titel, op één rij met het zoekveld; links: een schakelaar op een eigen rij onder de titel (3 dec 2026); voet: een stille regel onder de tabel
-  function tabelPagina(def, kop, voet, zoekhint, links = "") {
+  // kop: de titel, op één rij met het zoekveld; links: een schakelaar op een eigen rij onder de titel (themapagina), of met opRij naast de titel (Wetgeving, 11 dec 2026); voet: een stille regel onder de tabel
+  function tabelPagina(def, kop, voet, zoekhint, links = "", opRij = false) {
     const st = tabelStaat(def);
-    return { html: `<div class="kopbalk"><div class="kop">${kop}</div>${werkbalk(zoekhint, st.q, "", false)}${links ? `<div class="kopschakelaar">${links}</div>` : ""}</div>
+    const naast = links && opRij ? `<div class="kopnaast">${links}</div>` : "";
+    return { html: `<div class="kopbalk"><div class="kop">${kop}</div>${naast}${werkbalk(zoekhint, st.q, "", false)}${links && !opRij ? `<div class="kopschakelaar">${links}</div>` : ""}</div>
       <div class="tablewrap"><table class="motietabel" data-tab="${def.tab}"><thead id="mkop">${tabelKoppen(def, st)}</thead><tbody id="mbody"></tbody></table></div>
       ${voet ? `<p class="small muted">${voet}</p>` : ""}`, bind: () => bindTabel(def, st) };
   }

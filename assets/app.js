@@ -581,13 +581,13 @@
     const wetten = location.hash.slice(1).split("?")[0] === "wetgeving/wetten";
     const schak = schakelaar("Wetsvoorstellen of geldende wetten", [["wetgeving", "Wetsvoorstellen"], ["wetgeving/wetten", "Geldende wetten"]], wetten ? "wetgeving/wetten" : "wetgeving");
     const kop = paginaKop("Wetgeving");
-    // de schakelaar staat op een eigen rij onder de titel, zoals op de themapagina; het zoekveld op de titelrij (3 dec 2026)
+    // titel, schakelaar en zoekveld op één rij, zoals op Agenda (Tobias, 11 dec 2026)
     if (wetten) return tabelPagina(wettenDef(), kop,
       "Geldende wetten die het kader vormen voor het milieubeleid; de knop in een uitgeklapte wet opent de geldende tekst op wetten.overheid.nl.",
-      "Zoek op naam of BWBR-nummer", schak);
+      "Zoek op naam of BWBR-nummer", schak, true);
     return tabelPagina(WET_DEF, kop,
       "Wetsvoorstellen sinds 2019 over milieu, klimaat, energie, water, natuur en leefomgeving, rechtstreeks uit de open data van de Tweede Kamer.",
-      "Zoek op titel, Kamerstuknummer of indiener", schak);
+      "Zoek op titel, Kamerstuknummer of indiener", schak, true);
   }
 
   /* ---------- Moties en amendementen ---------- */

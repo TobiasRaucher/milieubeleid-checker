@@ -135,8 +135,9 @@
       const el = document.getElementById(doel ? doel.id : /^s-/.test(sub) ? sub : "");
       if (el) { if (el.classList.contains("debat")) zetOpen(el, true); el.scrollIntoView({ block: "start" }); }
     };
-    return { html: `<h1>Agenda</h1>
-      ${werkbalk("Zoek in de agenda", S.af.q, `<div id="agendaknoppen"></div>`)}<div id="agendawrap"></div>`, bind };
+    // titel, Komend/Geweest, filters en zoekveld op één rij (Tobias, 11 dec 2026)
+    return { html: `<div class="kopbalk"><div class="kop"><h1>Agenda</h1></div><div class="kopnaast" id="agendaknoppen"></div>
+      ${werkbalk("Zoek in de agenda", S.af.q)}</div><div id="agendawrap"></div>`, bind };
   }
   const agendaWerkbalk = () => ({ filters: AGENDA_FILTERS, st: S.af, rijen: [], past: afPast,
     zoek: (q) => { S.af.q = q; afToepassen(); }, zet: (f, vs) => { S.af[f] = vs; afToepassen(); }, wis: afWis });

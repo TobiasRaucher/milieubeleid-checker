@@ -335,6 +335,9 @@ button.tchip[aria-pressed="true"] { background: var(--accent); border-color: var
 .kopbalk > .werkbalk { flex: 0 0 auto; max-width: 100%; margin: 24px 0 0 auto; }
 .kopbalk > .werkbalk input[type=search] { width: 440px; } /* anders telt de werkbalk het zoekveld te smal en breekt hij binnen zichzelf af */
 .kopbalk > .kopschakelaar { flex-basis: 100%; margin-top: var(--ruimte-kop); } /* themapagina en Wetgeving: de schakelaar op een eigen rij onder de titel; het zoekveld blijft op de titelrij, even groot als overal (3 dec 2026) */
+.kopbalk > .kop:has(+ .kopnaast) { flex: 0 0 auto; } /* Agenda en Wetgeving: titel, schakelaar en zoekveld op één rij (Tobias, 11 dec 2026) */
+.kopbalk > .kopnaast { flex: 0 0 auto; margin-top: 24px; }
+.kopbalk + #agendawrap { margin-top: var(--ruimte-kop); }
 .kopbalk > .actieve-filters { flex-basis: 100%; order: 1; margin: var(--ruimte-kop) 0 0; } /* geen ondermarge: de tabel eronder geeft de 16 */
 .kopbalk + .tablewrap { margin-top: var(--ruimte-kop); } /* werkbalk of actieve filters tot de inhoud: 16 op elke pagina */
 .facetten:empty { display: none; }
