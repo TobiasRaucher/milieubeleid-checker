@@ -533,7 +533,8 @@
    "Infrastructuur en Waterstaat"
   ],
   "sectoren": [
-   "natuur-stikstof-landbouw"
+   "natuur-stikstof-landbouw",
+   "ruimte-mobiliteit"
   ],
   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z15510&did=2026D34734",
   "antwoorden": [
@@ -906,7 +907,8 @@
    "Infrastructuur en Waterstaat"
   ],
   "sectoren": [
-   "natuur-stikstof-landbouw"
+   "natuur-stikstof-landbouw",
+   "ruimte-mobiliteit"
   ],
   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z12044&did=2026D27076",
   "antwoorden": []
@@ -1171,7 +1173,8 @@
   ],
   "sectoren": [
    "natuur-stikstof-landbouw",
-   "circulair-vervuiling"
+   "circulair-vervuiling",
+   "ruimte-mobiliteit"
   ],
   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z10580&did=2026D23885",
   "antwoorden": [
@@ -1633,6 +1636,70 @@
     "datum": "2026-04-02",
     "onderwerp": "Reactie op het NOS-bericht RIVM over onderzoeken staalslak",
     "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z06876&did=2026D15501"
+   }
+  ]
+ },
+ {
+  "id": "2026D11251",
+  "docId": "b9bab547-87da-4fb0-87c1-158e2ddcd9ab",
+  "bestand": "PDF",
+  "datum": "2026-03-27",
+  "onderwerp": "Aan de minister van Infrastructuur en Waterstaat - Verzoek om gevraagde brieven voor commissiedebat Luchtvaart te ontvangen",
+  "zaak": "2026Z04937",
+  "commissie": "vaste commissie voor Infrastructuur en Waterstaat",
+  "gerichtAan": [
+   "V.P.G. Karremans",
+   "R. Tieman"
+  ],
+  "ministeries": [
+   "Infrastructuur en Waterstaat"
+  ],
+  "sectoren": [
+   "ruimte-mobiliteit"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z04937&did=2026D11251",
+  "antwoorden": [
+   {
+    "zaak": "2026Z08333",
+    "datum": "2026-04-17",
+    "onderwerp": "Uitwerking coalitieakkoord Lelystad Airport",
+    "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z08333&did=2026D18681"
+   },
+   {
+    "zaak": "2026Z08331",
+    "datum": "2026-04-17",
+    "onderwerp": "Reactie op verzoek commissie over afschrift brief aan de Stichting S4R m.b.t. noodzaak MKBA Luchtruimherziening",
+    "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z08331&did=2026D18674"
+   },
+   {
+    "zaak": "2026Z08322",
+    "datum": "2026-04-17",
+    "onderwerp": "Reactie op de factsheet 'Ontwikkeling uitstoot Nederlandse luchtvaart 2024' van Stichting S4R",
+    "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z08322&did=2026D18653"
+   },
+   {
+    "zaak": "2026Z10011",
+    "datum": "2026-05-15",
+    "onderwerp": "Verzamelbrief openstaande verzoeken inzake luchtvaart",
+    "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z10011&did=2026D22563"
+   },
+   {
+    "zaak": "2026Z13931",
+    "datum": "2026-06-19",
+    "onderwerp": "Reactienota op het milieueffectrapport (MER) voor de wijziging van het luchthavenverkeerbesluit Schiphol (LVB)",
+    "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z13931&did=2026D31219"
+   },
+   {
+    "zaak": "2026Z14425",
+    "datum": "2026-06-24",
+    "onderwerp": "Reactie op verzoek commissie over Vogel- en Natuurwacht Flevoland m.b.t. openstelling van Lelystad Airport",
+    "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z14425&did=2026D32314"
+   },
+   {
+    "zaak": "2026Z20120",
+    "datum": "2026-09-25",
+    "onderwerp": "Reactienota over het advies van de Commissie voor de milieueffectrapportage over het milieueffectrapport Luchthavenbesluit Rotterdam",
+    "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z20120&did=2026D46482"
    }
   ]
  },
@@ -2502,6 +2569,33 @@
   ],
   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z01047&did=2026D02528",
   "antwoorden": []
+ },
+ {
+  "id": "2026D02536",
+  "docId": "e070b858-a5bc-4bda-bb2c-7f1d9ed7a6d8",
+  "bestand": "PDF",
+  "datum": "2026-01-21",
+  "onderwerp": "Aan de minister van Infrastructuur en Waterstaat - Verzoek om reactie op factsheet 'Ontwikkeling uitstoot Nederlandse luchtvaart 2024' van Stichting S",
+  "zaak": "2026Z01049",
+  "commissie": "vaste commissie voor Infrastructuur en Waterstaat",
+  "gerichtAan": [
+   "R. Tieman"
+  ],
+  "ministeries": [
+   "Infrastructuur en Waterstaat"
+  ],
+  "sectoren": [
+   "ruimte-mobiliteit"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z01049&did=2026D02536",
+  "antwoorden": [
+   {
+    "zaak": "2026Z08322",
+    "datum": "2026-04-17",
+    "onderwerp": "Reactie op de factsheet 'Ontwikkeling uitstoot Nederlandse luchtvaart 2024' van Stichting S4R",
+    "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z08322&did=2026D18653"
+   }
+  ]
  },
  {
   "id": "2026D02499",
