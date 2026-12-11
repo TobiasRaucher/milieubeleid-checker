@@ -1,20 +1,24 @@
 {
- "bijgewerkt": "2026-12-11T14:14:39+00:00",
- "status": "ok",
- "aantalZaken": 1603,
- "aantalActiviteiten": 673,
+ "bijgewerkt": "2026-12-11T15:28:03+00:00",
+ "status": "gedeeltelijk",
+ "aantalZaken": 1533,
+ "aantalActiviteiten": 526,
  "aantalStukken": 1858,
  "aantalVerzoeken": 128,
- "aantalToezeggingen": 407,
+ "aantalToezeggingen": 349,
  "uitgesloten": {
   "zaken": 0,
   "stukken": 22,
   "verzoeken": 0
  },
  "teksten": {
-  "ob": 1375,
-  "pdf": 108
+  "ob": 1313,
+  "pdf": 100
  },
- "fouten": [],
+ "fouten": [
+  "activiteiten natuur-stikstof-landbouw: Mislukt na 4 pogingen: https://gegevensmagazijn.tweedekamer.nl/OData/v4/2.0/Activiteit?$filter=Verwijderd%20eq%20false%20and%20startswith(Soort,'Inbreng')%20and%20(Voortouwafkorting%20eq%20'LVVN')%20and%20(Datum%20ge%202025-11-12T00:00:00Z%20or%20(Status%20eq%20'Gepland'%20and%20Datum%20eq%20null))&$select=Id,Nummer,Soort,Onderwerp,Datum,Aanvangstijd,Eindtijd,Locatie,Status,Voortouwnaam,Voortouwafkorting,Besloten,Noot,Kamer&$expand=Agendapunt($filter%3DVerwijderd%20eq%20false%3B$select%3DVolgorde,Onderwerp%3B$expand%3DZaak($select%3DNummer,Soort,Onderwerp%3B$expand%3DDocument($filter%3DVerwijderd%20eq%20false%3B$select%3DDocumentNummer,Soort,Datum,Onderwerp,Volgnummer%3B$expand%3DKamerstukdossier($select%3DNummer,Toevoeging),DocumentActor($select%3DActorNaam,Functie,Relatie)))),ActiviteitActor($filter%3DVerwijderd%20eq%20false%3B$select%3DActorNaam,ActorFractie,Functie,Relatie,Volgorde),Reservering($expand%3DZaal($select%3DNaam))&$orderby=Datum%20desc",
+  "dossier 32852: Mislukt na 4 pogingen: https://gegevensmagazijn.tweedekamer.nl/OData/v4/2.0/Zaak?$filter=Verwijderd%20eq%20false%20and%20(Soort%20eq%20'Wetgeving'%20or%20Soort%20eq%20'Initiatiefwetgeving'%20or%20Soort%20eq%20'Motie'%20or%20Soort%20eq%20'Amendement')%20and%20(Kamerstukdossier/any(k:%20k/Nummer%20eq%2032852)%20and%20((Soort%20eq%20'Wetgeving'%20or%20Soort%20eq%20'Initiatiefwetgeving')%20or%20GestartOp%20ge%202025-11-12T00:00:00Z))&$expand=Document($filter%3DVerwijderd%20eq%20false%3B$select%3DId,DocumentNummer,Soort,Datum,Volgnummer,ContentType),ZaakActor($filter%3DVerwijderd%20eq%20false),Kamerstukdossier($select%3DNummer,Toevoeging,Titel),Besluit($filter%3DVerwijderd%20eq%20false%3B$expand%3DStemming($filter%3DVerwijderd%20eq%20false),Agendapunt($select%3DId%3B$expand%3DActiviteit($select%3DDatum,Soort,Onderwerp)))",
+  "dossier 30175: Mislukt na 4 pogingen: https://gegevensmagazijn.tweedekamer.nl/OData/v4/2.0/Zaak?$filter=Verwijderd%20eq%20false%20and%20(Soort%20eq%20'Wetgeving'%20or%20Soort%20eq%20'Initiatiefwetgeving'%20or%20Soort%20eq%20'Motie'%20or%20Soort%20eq%20'Amendement')%20and%20(Kamerstukdossier/any(k:%20k/Nummer%20eq%2030175)%20and%20((Soort%20eq%20'Wetgeving'%20or%20Soort%20eq%20'Initiatiefwetgeving')%20or%20GestartOp%20ge%202025-11-12T00:00:00Z))&$expand=Document($filter%3DVerwijderd%20eq%20false%3B$select%3DId,DocumentNummer,Soort,Datum,Volgnummer,ContentType),ZaakActor($filter%3DVerwijderd%20eq%20false),Kamerstukdossier($select%3DNummer,Toevoeging,Titel),Besluit($filter%3DVerwijderd%20eq%20false%3B$expand%3DStemming($filter%3DVerwijderd%20eq%20false),Agendapunt($select%3DId%3B$expand%3DActiviteit($select%3DDatum,Soort,Onderwerp)))"
+ ],
  "bron": "Tweede Kamer open data (gegevensmagazijn.tweedekamer.nl); Eerste Kamer en Staatsblad via officielebekendmakingen.nl"
 }
