@@ -4133,8 +4133,15 @@
     ]
    }
   ],
-  "bewindspersonen": [],
-  "ministeries": [],
+  "bewindspersonen": [
+   {
+    "naam": "J. van Essen",
+    "functie": "minister van Landbouw, Visserij, Voedselzekerheid en Natuur"
+   }
+  ],
+  "ministeries": [
+   "Landbouw, Visserij, Voedselzekerheid en Natuur"
+  ],
   "voorzitter": null,
   "deelnemers": [
    {
@@ -4160,6 +4167,16 @@
    {
     "naam": "L. Bromet",
     "fractie": "PRO",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "M. Goudzwaard",
+    "fractie": "JA21",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "J.B. Lohman",
+    "fractie": "CDA",
     "functie": "Tweede Kamerlid"
    },
    {
@@ -85915,6 +85932,11 @@
     "naam": "S. Hamstra",
     "fractie": "CDA",
     "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "M.C.G. Keijzer",
+    "fractie": "Keijzer",
+    "functie": "Tweede Kamerlid"
    }
   ],
   "zaal": "Plenaire zaal",
@@ -86689,6 +86711,11 @@
     "naam": "R. den Hollander",
     "fractie": "VVD",
     "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "C.A.M. van der Plas",
+    "fractie": "BBB",
+    "functie": "Tweede Kamerlid"
    }
   ],
   "zaal": "Plenaire zaal",
@@ -86963,6 +86990,16 @@
    {
     "naam": "S.M. Beckerman",
     "fractie": "SP",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "T. ten Hove",
+    "fractie": "Groep Markuszower",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "R. den Hollander",
+    "fractie": "VVD",
     "functie": "Tweede Kamerlid"
    }
   ],

@@ -504,6 +504,115 @@
   }
  },
  {
+  "id": "1a721418-5b3e-4bfe-ae5b-eb5b733769bc",
+  "nummer": "2026Z28200",
+  "soort": "Motie",
+  "titel": "Europese Raad",
+  "onderwerp": "Motie van het lid Jimmy Dijk over aansluiten bij de oproep van zes EU-landen om een overwinstbelasting voor energiebedrijven in te voeren ",
+  "citeertitel": null,
+  "gestartOp": "2026-12-10",
+  "vergaderjaar": "2026-2027",
+  "afgedaan": false,
+  "kabinetsappreciatie": "Nog niet bekend",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 21501,
+    "toevoeging": "20",
+    "titel": "Europese Raad"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "J.P. (Jimmy) Dijk",
+    "fractie": "SP",
+    "relatie": "Indiener"
+   }
+  ],
+  "besluiten": [
+   {
+    "soort": null,
+    "tekst": null,
+    "stemmingssoort": null,
+    "datum": "2026-12-10",
+    "stemmen": []
+   }
+  ],
+  "uitslag": "in behandeling",
+  "stemtelling": null,
+  "sectoren": [
+   "financien",
+   "klimaat-energie"
+  ],
+  "document": "2026D65282",
+  "docId": "8e3a546a-4556-45bc-ab52-c8d8cb5db57a",
+  "bestand": "PDF",
+  "volgnummer": 2483,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z28200&did=2026D65282",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z28200",
+  "ingediendBij": {
+   "Nummer": "2026A08121",
+   "Soort": "Plenair debat (overig)",
+   "Onderwerp": "Debat over de Europese top van 17 en 18 december 2026",
+   "Datum": "2026-12-10T11:05:00+01:00",
+   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A08121"
+  }
+ },
+ {
+  "id": "5b1e42e6-d9e0-4b08-8113-f14e809f2e7d",
+  "nummer": "2026Z28201",
+  "soort": "Motie",
+  "titel": "Europese Raad",
+  "onderwerp": "Motie van het lid Vermeer over aanpassing van het ETS om de kosten voor huishoudens en bedrijven aantoonbaar te verlagen ",
+  "citeertitel": null,
+  "gestartOp": "2026-12-10",
+  "vergaderjaar": "2026-2027",
+  "afgedaan": false,
+  "kabinetsappreciatie": "Nog niet bekend",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 21501,
+    "toevoeging": "20",
+    "titel": "Europese Raad"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "H. Vermeer",
+    "fractie": "BBB",
+    "relatie": "Indiener"
+   }
+  ],
+  "besluiten": [
+   {
+    "soort": null,
+    "tekst": null,
+    "stemmingssoort": null,
+    "datum": "2026-12-10",
+    "stemmen": []
+   }
+  ],
+  "uitslag": "in behandeling",
+  "stemtelling": null,
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "document": "2026D65283",
+  "docId": "e5ab0813-60ad-4451-a053-9e31fbbc5f86",
+  "bestand": "PDF",
+  "volgnummer": 2484,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z28201&did=2026D65283",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z28201",
+  "ingediendBij": {
+   "Nummer": "2026A08121",
+   "Soort": "Plenair debat (overig)",
+   "Onderwerp": "Debat over de Europese top van 17 en 18 december 2026",
+   "Datum": "2026-12-10T11:05:00+01:00",
+   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A08121"
+  }
+ },
+ {
   "id": "e689394a-18e2-4ce7-948e-1db716f81458",
   "nummer": "2026Z28019",
   "soort": "Amendement",

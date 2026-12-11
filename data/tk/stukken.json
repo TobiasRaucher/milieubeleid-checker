@@ -2554,14 +2554,20 @@
   "bestand": "DOCX",
   "soort": "Brief regering",
   "datum": "2026-11-25",
-  "titel": null,
+  "titel": "Zee- en kustvisserij",
   "onderwerp": "Reactie op verzoek commissie over visserij op blauwvintonijn op de Noordzee",
   "zaak": "2026Z26153",
   "ministerie": "Landbouw, Visserij, Voedselzekerheid en Natuur",
   "ondertekenaar": "S.P.A. Erkens",
   "functie": "staatssecretaris van Landbouw, Visserij, Voedselzekerheid en Natuur",
-  "kamerstuk": null,
-  "dossiers": [],
+  "kamerstuk": "29675-247",
+  "dossiers": [
+   {
+    "nummer": 29675,
+    "toevoeging": null,
+    "titel": "Zee- en kustvisserij"
+   }
+  ],
   "sectoren": [
    "water-adaptatie"
   ],
