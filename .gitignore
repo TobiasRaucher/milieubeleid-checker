@@ -1,3 +1,6 @@
 themas-review*.csv
 __pycache__/
 graphify-out/
+
+.claude/*
+!.claude/skills/
