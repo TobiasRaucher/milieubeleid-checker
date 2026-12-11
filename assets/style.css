@@ -331,7 +331,7 @@ button.tchip[aria-pressed="true"] { background: var(--accent); border-color: var
 .kopbalk { display: flex; flex-wrap: wrap; align-items: flex-end; column-gap: 32px; }
 .kopbalk > .kop { flex: 1 1 320px; }
 .kopbalk > .kop > :last-child { margin-bottom: 0; }
-.kopbalk > .kop > h1:last-child { margin-bottom: calc(-1 * var(--s-8)); } /* de basislijn van de titel op de onderrand van het zoekveld, niet op de tekst erin (Tobias, 2 dec 2026); 8 is de ruimte onder de basislijn van DM Sans 30 bij regelhoogte 36 (gemeten: basislijn en onderrand op dezelfde pixel) */
+.kopbalk > .kop > h1:last-child { margin-bottom: calc(-1 * var(--s-8) - 1px); } /* de basislijn van de titel op de onderrand van zoekveld, filters en schakelaar, niet op de tekst erin (Tobias, 2 en 11 dec 2026); 9 is de ruimte onder de basislijn van DM Sans 32 bij regelhoogte 40 (gemeten 11 dec 2026: basislijn en onderrand op dezelfde pixel) */
 .kopbalk > .werkbalk { flex: 0 0 auto; max-width: 100%; margin: 24px 0 0 auto; }
 .kopbalk > .werkbalk input[type=search] { width: 440px; } /* anders telt de werkbalk het zoekveld te smal en breekt hij binnen zichzelf af */
 .kopbalk > .kopschakelaar { flex-basis: 100%; margin-top: var(--ruimte-kop); } /* themapagina en Wetgeving: de schakelaar op een eigen rij onder de titel; het zoekveld blijft op de titelrij, even groot als overal (3 dec 2026) */
@@ -350,10 +350,10 @@ button.tchip[aria-pressed="true"] { background: var(--accent); border-color: var
 .werkbalk input[type=search]:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
 .facetten { display: flex; flex-wrap: wrap; gap: 8px; }
 .facet { position: relative; }
-.facet > summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; min-height: var(--h-15); padding: 0 8px 0 16px; font-size: var(--t-16); line-height: 24px; box-shadow: var(--schaduw-1); background: var(--page); color: var(--accent); border: 1px solid var(--accent); border-radius: var(--r-control); user-select: none; transition: border-color var(--d-kort) var(--ease), background-color var(--d-kort) var(--ease), transform var(--d-kort) var(--ease); }
+.facet > summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; min-height: var(--h-15); padding: 0 8px 0 16px; font-size: var(--t-16); line-height: 24px; box-shadow: var(--schaduw-1); background: var(--page); color: var(--ink); border: 1px solid var(--knop-rand); border-radius: var(--r-control); user-select: none; transition: border-color var(--d-kort) var(--ease), background-color var(--d-kort) var(--ease), transform var(--d-kort) var(--ease); }
 .facet > summary::-webkit-details-marker { display: none; }
 .facet > summary::after { content: ""; width: 16px; height: 16px; background: var(--chevron) center / 16px no-repeat; transition: transform var(--d-lang) var(--ease); }
-.facet > summary:hover { box-shadow: inset 0 0 0 1px var(--accent), var(--schaduw-1); }
+.facet > summary:hover { border-color: var(--ink); } /* zoals het zoekveld (11 dec 2026) */
 /* een filter in gebruik: bosgroen, zoals elke gekozen stand */
 .facet > summary:has(.facet-n) { background: var(--accent); border-color: var(--accent); color: var(--card); }
 .facet > summary:has(.facet-n)::after { filter: brightness(0) invert(1); }
