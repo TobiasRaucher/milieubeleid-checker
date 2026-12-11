@@ -149,6 +149,7 @@
     // schakelaar op een eigen rij (themapagina): de schakelaar links en het zoekveld rechts op die rij (Tobias, 11 dec 2026)
     const onder = links && !opRij ? `<div class="kopschakelaar">${links}</div>` : "";
     return { html: `<div class="kopbalk"><div class="kop">${kop}</div>${naast}${onder}${werkbalk(zoekhint, st.q, "", false)}</div>
+      <p class="small muted telregel tabeltel" id="wtel"></p>
       <div class="tablewrap"><table class="motietabel" data-tab="${def.tab}"><thead id="mkop">${tabelKoppen(def, st)}</thead><tbody id="mbody"></tbody></table></div>
       ${voet ? `<p class="small muted">${voet}</p>` : ""}`, bind: () => bindTabel(def, st) };
   }
@@ -190,6 +191,9 @@
       tekenRijen();
       tekenWerkbalk(w);
       meldAantal(rows.length);
+      // zichtbaar aantal boven de tabel (UI-plan batch 6, bord G): "1.150 moties", gefilterd "23 van 1.150 moties"
+      const eenheid = def.eenheid.replace(/^Vragen/, "vragen");
+      $("#wtel").textContent = rows.length === alle.length ? `${nl(alle.length)} ${eenheid}` : `${nl(rows.length)} van ${nl(alle.length)} ${eenheid}`;
       schrijfAdres();
       // de schakelaar op Wetgeving neemt de gedeelde filters mee naar de andere helft
       document.querySelectorAll("#view .schakelaar a[data-tab]").forEach((a) => { a.href = `#${a.dataset.tab}${tabelQuery(def, st, def.gedeeld)}`; });

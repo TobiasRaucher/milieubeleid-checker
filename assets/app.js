@@ -439,7 +439,8 @@
       const vet = `<strong>${esc(t.slice(i, n))}</strong>`;
       los += esc(t.slice(pos, i));
       pos = n;
-      if (!adres) { los += vet; continue; }
+      // in een lijst geen link in de titel (UI-plan batch 6): de wet is vet, de hele titel één link; de wet zelf staat op de pagina van het wetsvoorstel
+      if (!adres || href) { los += vet; continue; }
       sluit();
       html += `<a class="ltitel wet geldend" href="${esc(adres)}" title="Bekijk ${waar === "EUR-Lex" ? "op" : "bij"} ${waar}"${waar === "EUR-Lex" ? ` target="_blank" rel="noopener"` : ""}>${vet}</a>`;
     }
