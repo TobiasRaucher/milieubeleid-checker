@@ -157,7 +157,7 @@ die periode voorbij is (`eigenAgenda()` in `themas.js`). `controle.py` meldt ite
 - Controleer elke URL voordat je hem toevoegt aan `data/agenda.json` of `data/kerndocumenten.json`.
 - Draai `node pipeline/versie.js` en `node tests/ontwerptest.js` voor elke commit die iets in `assets/` wijzigt.
 - Commit en push naar `main` na elke afgeronde, gecontroleerde wijziging, zonder te vragen, tenzij Tobias anders zegt.
-  Neem `.Rhistory` en `.claude/` niet mee.
+  Neem `.Rhistory` en `.claude/` niet mee, behalve `.claude/skills/` (skills voor cloudsessies, sinds 11 dec 2026).
 - Vindt Tobias iets niet dat er wel is: voeg een synoniem toe in `data/zoeksynoniemen.json` en/of een regel in `tests/zoektest.js`.
 
 **Eerst vragen**
