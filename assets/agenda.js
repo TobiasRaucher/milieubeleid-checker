@@ -334,7 +334,7 @@
       </section>`;
     }).join("");
 
-    // de schakelaar staat onder de zichtbare titel (UI-plan batch 2); de filters gaan mee naar de andere weergave
+    // de schakelaar staat naast de titel (UI-plan batch 2); de filters gaan mee naar de andere weergave
     $("#agendaknoppen").innerHTML = `<nav class="schakelaar" aria-label="Weergave">
         <a href="${esc(afUrl(false))}" data-modus=""${terug ? "" : ' aria-current="page"'}>Komend</a>
         <a href="${esc(afUrl(true))}" data-modus="terug"${terug ? ' aria-current="page"' : ""}>Geweest</a></nav>`;
