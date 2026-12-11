@@ -184,7 +184,7 @@
     if (komend.length) {
       const toon = S.zoekKomendAlles ? komend : komend.slice(0, 5);
       blokken += `<section class="zsectie" aria-labelledby="zkomend"><h3 id="zkomend" class="zkop">Komt eraan <span class="n">${nl(komend.length)}</span></h3>
-        <div class="card">${ul(toon)}${komend.length > toon.length ? `<div class="kaartvoet"><button type="button" class="chip" id="zkomendmeer">Toon alle <span class="n">${nl(komend.length)}</span></button></div>` : ""}</div></section>`;
+        <div class="card">${ul(toon)}${komend.length > toon.length ? `<div class="kaartvoet"><button type="button" class="knop licht" id="zkomendmeer">Toon alle ${nl(komend.length)}</button></div>` : ""}</div></section>`;
     }
     if (rest.length) {
       const zicht = rest.slice(0, S.zoekMax);
