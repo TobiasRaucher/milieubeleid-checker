@@ -448,6 +448,12 @@
     sluit();
     return html;
   };
+  // de wetten uit de titel als links in de uitgeklapte rij (de titel zelf heeft in een lijst geen eigen links; UI-plan batch 6)
+  const wettenInTitel = (z) => {
+    const t = (z.titel || z.onderwerp || "").replace(/\s+/g, " ").trim();
+    const links = wetDelen(t).filter(([, , adres]) => adres).map(([i, n, adres, waar]) => waar === "EUR-Lex" ? extLink(adres, t.slice(i, n)) : `<a href="${esc(adres)}">${esc(t.slice(i, n))}</a>`);
+    return links.length ? `<p>Gaat over ${links.join(", ")}</p>` : "";
+  };
   const WET_DEF = {
     tab: "wetgeving", eenheid: "wetsvoorstellen", knopLabel: "Details",
     rijen: () => wetsvoorstellenTK(),
@@ -472,6 +478,7 @@
       const ks = z.dossiers[0];
       return `<div class="mdetail">
         <p>Zaak <span class="mono">${esc(z.nummer)}</span>${ks ? ` · Kamerstuk <span class="mono">${esc(kamerstukLabel(z.dossiers))}</span>` : ""} · ingediend ${fmtKort(z.gestartOp)}${door.length ? `, door ${opsomming(door)}` : ""}</p>
+        ${wettenInTitel(z)}
         ${faseBlok(z)}
         ${mlinks("", `<a href="${wetHref(z)}">Alles over dit wetsvoorstel</a>${extLink(tkUrl(z), "Bekijk op tweedekamer.nl")}${extLink(z.link, "Bekijk op OpenTK")}`)}
       </div>`;
@@ -710,7 +717,8 @@
     else if (bij) uit.push(`Ingediend bij ${bij.act ? extLink(bij.act.tkLink, ingediendNaam(bij)) : esc(ingediendNaam(bij))}`);
     if (st.dag) {
       const tekst = `${st.gepland ? "Stemming gepland" : "Gestemd"} ${dagKort(st.dag)}`;
-      uit.push(st.activiteit ? extLink(tkPlenair(st.activiteit), `${tekst} (plenaire stemmingen)`) : esc(tekst));
+      // een geplande stemming staat op de Agenda: daarheen; een gehouden stemming staat in deze rij (Tobias, 11 dec 2026: links naar MilieuRadar, niet naar de Kamer)
+      uit.push(st.gepland && st.dag >= VANDAAG ? `<a href="#agenda/s-${esc(st.dag)}">${esc(tekst)} (plenaire stemmingen)</a>` : esc(tekst));
     }
     return uit;
   }
