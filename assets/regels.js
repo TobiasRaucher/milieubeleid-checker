@@ -143,10 +143,12 @@
   // een verzoek heeft geen termijn, en de koppeling met een antwoord is niet volledig: dus nooit "open" of "verstreken"
   const GEEN_ANTWOORD = "Geen antwoord bekend";
   const isVraag = (x) => x.soort === "Schriftelijke vragen";
-  // Kamerbrief: alles wat geen vraag of antwoord is (ook "Verslag houdende een lijst van vragen en antwoorden" van een commissie)
-  const isBrief = (x) => !isVraag(x) && !/^Antwoord/.test(x.soort || "");
+  // verslag van een commissie met vragen van fracties en antwoorden van het kabinet: feitelijke vragen, schriftelijk overleg
+  const isVerslag = (x) => /^Verslag/.test(x.soort || "");
+  // Kamerbrief: wat het kabinet uit zichzelf stuurt; vragen, antwoorden en verslagen staan op Vragen en antwoorden (Tobias, 11 dec 2026)
+  const isBrief = (x) => !isVraag(x) && !isVerslag(x) && !/^Antwoord/.test(x.soort || "");
   // De tabel Kamervragen: een vraag en haar antwoorden (zelfde zaak) in één rij, met als id de vraag, anders het eerste antwoord;
-  // plus een rij per commissieverzoek. Nieuwste eerst.
+  // plus een rij per commissieverzoek en per verslag (feitelijke vragen, schriftelijk overleg: vragen en antwoorden in één stuk). Nieuwste eerst.
   function vraagRijen(stukken, verzoeken, vandaag) {
     const per = new Map();
     for (const x of [...(stukken || [])].sort((a, b) => (b.datum || "").localeCompare(a.datum || ""))) {
@@ -171,6 +173,9 @@
       r.kamerstuk = r.antwoorden.map((x) => x.kamerstuk).find(Boolean) || (v && v.kamerstuk) || null;
       return r;
     });
+    for (const x of (stukken || []).filter(isVerslag)) rijen.push({
+      id: x.id, zaak: x.zaak, verslag: x, vraag: null, antwoorden: [], uitstel: [], datum: x.datum, titel: x.onderwerp || x.titel,
+      indieners: [], ministeries: [x.ministerie].filter(Boolean), link: x.link, dagen: null, dossiers: x.dossiers || [], kamerstuk: x.kamerstuk, status: "Beantwoord" });
     for (const x of verzoeken || []) rijen.push({
       id: x.id, zaak: x.zaak, verzoek: x, vraag: null, antwoorden: [], uitstel: [], datum: x.datum, titel: MRThemas.verzoekTitel(x),
       indieners: [], ministeries: x.ministeries, link: x.link, dagen: null, dossiers: [], kamerstuk: null,
@@ -180,7 +185,7 @@
   // rij van een stuk op de site: een Kamerbrief op Kamerbrieven, een vraag of antwoord in zijn rij van vraagRijen().
   // Geeft (x) => [param, sleutel] voor MRThemas.lijstHref.
   function stukRij(stukken) {
-    const rij = new Map(vraagRijen(stukken, [], "").flatMap((r) => [r.vraag, ...r.antwoorden].filter(Boolean).map((x) => [x.id, r.id])));
+    const rij = new Map(vraagRijen(stukken, [], "").flatMap((r) => [r.vraag, r.verslag, ...r.antwoorden].filter(Boolean).map((x) => [x.id, r.id])));
     return (x) => (isBrief(x) ? ["kamerbrieven", x.id] : ["kamervragen", rij.get(x.id) || x.id]);
   }
 
