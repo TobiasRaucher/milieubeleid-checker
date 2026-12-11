@@ -168,6 +168,7 @@
     amendementen: { view: moties, titel: (sub) => motieTitel(sub, "Amendementen"), doc: true, eigenPad: true }, vragen: { view: vragenBrieven, titel: "Vragen en antwoorden", doc: true },
     brieven: { view: vragenBrieven, titel: "Kamerbrieven", doc: true }, kerndocumenten: { view: kerndocumentenPagina, titel: "Kerndocumenten", doc: true, eigenPad: true },
     over: { view: over, titel: "Over" }, zoeken: { view: zoeken, titel: "Zoeken" },
+    uitstoot: { view: uitstoot, titel: "Hoe staan we ervoor?", tab: "overzicht" },
   };
   function route() {
     const pad = (location.hash || "#overzicht").slice(1).split("?")[0];
@@ -177,7 +178,7 @@
     const pagina = PAGINAS[tab] || PAGINAS.overzicht, sub = pad.split("/")[1] || "";
     {
       // alle documentpagina's vallen onder het menu Documenten; de menuregel van de pagina krijgt aria-current
-      const navTab = PAGINAS[tab]?.doc ? "documenten" : tab;
+      const navTab = PAGINAS[tab]?.doc ? "documenten" : PAGINAS[tab]?.tab || tab;
       const menuSub = tab === "kerndocumenten" ? `kerndocumenten/${kdGroep()}` : tab;
       document.querySelectorAll("nav.tabs > a[data-tab], nav.tabs > .tab-menu").forEach((a) => a.classList.toggle("active", a.dataset.tab === navTab));
       document.querySelectorAll("nav.tabs > a[data-tab], nav.tabs .tab-lijst a").forEach((a) => {
@@ -314,11 +315,19 @@
   }
   const OV_INTRO = `<header class="ov-intro"><h1 class="ov-lead">Volg het Nederlandse milieubeleid in de Tweede Kamer.</h1>
       <p class="ov-uitleg">Hieronder zie je wat er recent binnenkwam en welke vergaderingen eraan komen. Kies een <a href="#themas">thema</a>, bekijk de <a href="#agenda">agenda</a> of zoek een <a href="#wetgeving">wet</a>, <a href="#moties">motie</a>, <a href="#amendementen">amendement</a>, <a href="#brieven">Kamerbrief</a> of ander Kamerdocument. Je kunt ook zoeken op Kamerstuknummer of Kamerlid.</p></header>`;
+  // "Hoe staan we ervoor?" rechtsboven, boven Komt eraan: klein, zonder kaart, het hele blok is een link naar #uitstoot (Tobias, 11 dec 2026, batch 11)
+  const MI_MINI = `<a class="mi-mini" href="#uitstoot" aria-label="Hoe staan we ervoor? Bekijk de uitstoot en de doelen">
+        <h2 class="mi-mini-kop">Hoe staan we ervoor?</h2>
+        <div class="mi-mini-inhoud"><div class="mi-mini-plek"><div class="sk sk-kaart"></div></div>${ico("pijlrechts")}</div></a>`;
   function overzicht() {
     return { html: `
-      ${OV_INTRO}
+      <div class="ov-top">${OV_INTRO}${window.MRMilieu ? MI_MINI : ""}</div>
       ${ovOnder("", "ov", `<a class="knop licht" href="#vragen">Alle vragen en antwoorden</a><a class="knop licht" href="#brieven">Alle Kamerbrieven</a><a class="knop licht" href="#moties">Alle moties</a><a class="knop licht" href="#wetgeving">Alle wetgeving</a>`,
-        `<a class="knop licht" href="#agenda">Volledige agenda</a>`)}
+        `<a class="knop licht" href="#agenda">Volledige agenda</a>`)}`, bind: () => window.MRMilieu && MRMilieu.vul() };
+  }
+  // de volledige grafiek, zoals hij tot 11 dec 2026 onderaan Overzicht stond
+  function uitstoot() {
+    return { html: `${kruimel([["Overzicht", "#overzicht"]])}<h1>Hoe staan we ervoor?</h1>
       ${window.MRMilieu ? MRMilieu.sectieHtml() : ""}`, bind: () => window.MRMilieu && MRMilieu.vul() };
   }
 

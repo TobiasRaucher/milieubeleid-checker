@@ -1,4 +1,4 @@
-/* MilieuRadar: "Wat Nederland uitstoot" op de Overzicht-pagina.
+/* MilieuRadar: "Hoe staan we ervoor?": klein op Overzicht (link), de volledige grafiek op #uitstoot.
    Zes weergaven, gegroepeerd naar de wet waarvan het doel getoond wordt:
    - Klimaatwet: totaal broeikasgassen, CO2, CH4, N2O uit CBS-tabel 85669NED (IPCC-richtlijnen, miljard kg CO2-equivalent).
      Doelen (2030 -55%, 2040 EU -90%, 2050 klimaatneutraal) gelden voor alle broeikasgassen samen: stippen alleen bij het totaal.
@@ -337,15 +337,46 @@
     }).catch((e) => { console.warn(e); fout(doos, "De uitstoot van het CBS", () => vulUitstoot(doos)); });
   }
 
+  /* ---------- klein op Overzicht: "Hoe staan we ervoor?" (Tobias, 11 dec 2026, UI-plan batch 11) ----------
+     Alleen het totaal broeikasgassen tot nu, een stippellijn bij het laatste jaar en het doel van de Klimaatwet voor 2030 als stip;
+     het hele blok is een link naar #uitstoot met de volledige grafiek. Geen raming, band of tooltip: dat staat op die pagina. */
+  function miniGrafiek(houder, r) {
+    const B = Math.max(240, houder.clientWidth || 400), H = 160;
+    const m = { t: 16, r: 8, b: 24, l: 8 };
+    const basis = r[0], laatst = r[r.length - 1], doel = JAREN.klimaat[0], doelW = basis.waarde * (1 - doel.reductie);
+    const x0 = basis.jaar, x1 = doel.jaar, ymax = Math.max(...r.map((p) => p.waarde));
+    const X = (j) => m.l + ((j - x0) / (x1 - x0)) * (B - m.l - m.r);
+    const Y = (w) => H - m.b - (w / ymax) * (H - m.t - m.b);
+    const fmt = (x) => NL(x, 0);
+    const svg = el("svg:svg", { viewBox: `0 0 ${B} ${H}`, width: B, height: H, class: "mi-svg mi-mini-svg", role: "img",
+      "aria-label": `Uitstoot van broeikasgassen in Nederland: ${fmt(basis.waarde)} miljard kg CO₂-eq in ${basis.jaar}, ${fmt(laatst.waarde)} in ${laatst.jaar}${laatst.voorlopig ? " (voorlopig)" : ""}; doel van de Klimaatwet voor ${doel.jaar}: ${fmt(doelW)}.` });
+    svg.append(el("svg:line", { x1: m.l, x2: B - m.r, y1: H - m.b, y2: H - m.b, class: "mi-basis" }));
+    svg.append(el("svg:line", { x1: X(laatst.jaar), x2: X(laatst.jaar), y1: m.t, y2: H - m.b, class: "mi-nu" }));
+    for (const [j, anker] of [[x0, "start"], [laatst.jaar, "middle"], [x1, "end"]])
+      svg.append(el("svg:text", { x: X(j), y: H - 4, class: "mi-as", "text-anchor": anker, text: String(j) }));
+    svg.append(el("svg:path", { d: r.map((p, i) => `${i ? "L" : "M"}${X(p.jaar).toFixed(1)},${Y(p.waarde).toFixed(1)}`).join(""), class: "mi-lijn" }));
+    svg.append(el("svg:circle", { cx: X(laatst.jaar), cy: Y(laatst.waarde), r: 4.5, class: laatst.voorlopig ? "mi-punt open" : "mi-punt" }));
+    svg.append(el("svg:text", { x: X(laatst.jaar) + 8, y: Y(laatst.waarde) - 8, class: "mi-eind", text: fmt(laatst.waarde) }));
+    svg.append(el("svg:circle", { cx: X(x1) - 4.5, cy: Y(doelW), r: 4.5, class: "mi-doel-punt" }));
+    svg.append(el("svg:text", { x: X(x1), y: Y(doelW) + 20, class: "mi-reflabel doel", "text-anchor": "end", text: `doel ${fmt(doelW)}` }));
+    houder.replaceChildren(svg);
+  }
+  function vulMini(houder) {
+    haal().then((reeks) => { const r = reeks[WEERGAVEN[0].code]; const teken = () => miniGrafiek(houder, r); teken(); houder._herteken = teken; })
+      .catch((e) => { console.warn(e); vervang(houder, el("p", { class: "small muted", text: "De uitstoot van het CBS kon niet worden geladen." })); });
+  }
+
   /* ---------- koppeling met app.js ---------- */
   window.MRMilieu = {
     // een kaart met de kop erin, zoals Net binnen en Komt eraan (sinds 3 dec 2026)
-    sectieHtml: () => `<section class="mi-sectie" id="mi-uitstoot" aria-labelledby="mi-uitstoot-kop"><div class="card"><div class="kaartkop mi-kop"><h2 id="mi-uitstoot-kop">Hoe staan we er voor?</h2><div class="schakelaar mi-wetten mi-jaren" role="group" aria-label="Doeljaar"></div></div><div class="mi-inhoud"><div class="sk sk-kaart"></div></div></div></section>`,
+    sectieHtml: () => `<section class="mi-sectie" id="mi-uitstoot" aria-labelledby="mi-uitstoot-kop"><div class="card"><div class="kaartkop mi-kop"><h2 id="mi-uitstoot-kop">Uitstoot en doelen</h2><div class="schakelaar mi-wetten mi-jaren" role="group" aria-label="Doeljaar"></div></div><div class="mi-inhoud"><div class="sk sk-kaart"></div></div></div></section>`,
     vul() {
       const u = document.querySelector("#mi-uitstoot .mi-inhoud"); if (u) vulUitstoot(u);
+      const k = document.querySelector(".mi-mini-plek"); if (k) vulMini(k);
     },
     herteken() {
       const u = document.querySelector("#mi-uitstoot .mi-inhoud"); if (u && u._herteken) u._herteken();
+      const k = document.querySelector(".mi-mini-plek"); if (k && k._herteken) k._herteken();
     },
   };
 })();
