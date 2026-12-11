@@ -30,6 +30,11 @@ Geldt naast de root `CLAUDE.md`. Selectie aanpassen gebeurt in `config.json`, no
   De site leest dit veld (filter Ministerie op Agenda).
 - `meta.json` telt wat na de run in de bestanden staat (`schrijf()` geeft dat aantal): mislukt een stap, dan blijft de vorige
   data staan, telt die mee en staat de fout in `fouten`.
+- Gedeeltelijke run (sinds 11 dec 2026): wat een mislukte stap had moeten leveren komt uit de vorige run, zodat er niets een uur
+  van de site verdwijnt. Activiteiten van een sector waarvan die vraag mislukte, alle ontbrekende zaken als er tot en met de
+  brede zoektocht iets mislukte (een zaak komt via te veel wegen binnen om dat per sector te weten), procedurevergaderingen, stukken, verzoeken, toezeggingen, begrotingen, Eerste Kamer-stukken en `debatten` bij
+  wetsvoorstellen (`aanvullen()`, `vorige()`, `vorige_velden()`). Het aantal behouden items staat in `meta.json` onder
+  `vorigeData`; de volgende volledige run ruimt op wat echt weg is (ook wat net in `wetgeving.uitsluiten` kwam).
 
 ## Wetsvoorstellen, moties en amendementen (sinds 13 nov 2026)
 

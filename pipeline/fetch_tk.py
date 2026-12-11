@@ -67,6 +67,7 @@ ACTIVITEIT_SOORTEN = [
 # van de termijn). Een eigen query met startswith: nog drie soorten in de of-lijst overschrijdt de limiet van 100 knopen.
 INBRENG_FILTER = "startswith(Soort,'Inbreng')"
 FOUTEN = []
+VORIGE = {}  # bestand -> aantal items uit de vorige run (aanvullen)
 
 
 def tk_link(nummer, plenair):
@@ -1098,14 +1099,38 @@ def stap(naam, fn, *args, anders=None):
 def schrijf(naam, data, leeg=False, **opties):
     """data/tk/<naam>. Een lege lijst schrijft niets (leeg=False): dan blijft de data van de vorige run staan.
     Geeft het aantal items dat nu in het bestand staat (voor meta.json, ook als de vorige data bleef staan)."""
-    pad = OUT / naam
     if data or leeg:
-        pad.write_text(json.dumps(data, ensure_ascii=False, indent=1, **opties), encoding="utf-8")
+        (OUT / naam).write_text(json.dumps(data, ensure_ascii=False, indent=1, **opties), encoding="utf-8")
         return len(data)
+    return len(vorige(naam))
+
+
+def vorige(naam):
+    """De inhoud van data/tk/<naam> van de vorige run; [] als die er niet is."""
     try:
-        return len(json.loads(pad.read_text(encoding="utf-8")))
+        return json.loads((OUT / naam).read_text(encoding="utf-8"))
     except (FileNotFoundError, json.JSONDecodeError):
-        return 0
+        return []
+
+
+def aanvullen(nieuw, naam, sleutel, houden):
+    """Na een mislukte stap: items uit de vorige data/tk/<naam> die nu ontbreken en bij die stap horen (houden) komen terug
+    in nieuw ({sleutel: item}), zodat een gedeeltelijke run niets van de site haalt. De volgende volledige run ruimt op.
+    Het aantal staat in meta.json onder `vorigeData`."""
+    terug = [x for x in vorige(naam) if x.get(sleutel) not in nieuw and houden(x)]
+    for x in terug:
+        nieuw[x[sleutel]] = x
+    if terug:
+        VORIGE[naam] = VORIGE.get(naam, 0) + len(terug)
+        log(f"== {len(terug)} items uit de vorige {naam} behouden (stap mislukt)")
+
+
+def vorige_velden(zaken_lijst, veld):
+    """Na een mislukte stap die een veld bij de zaken zet: zaken zonder dat veld krijgen het van de vorige run."""
+    oud = {z["id"]: z[veld] for z in vorige("zaken.json") if veld in z}
+    for z in zaken_lijst:
+        if veld not in z and z["id"] in oud:
+            z[veld] = oud[z["id"]]
 
 
 def voeg_uitstel_toe(stuk_lijst, uitstel):
@@ -1178,16 +1203,21 @@ def zaken_van_sector(code, s, sect, start, alle_zaken, alle_act):
     for term in s["zoektermen"]:  # 2. zaken op zoekterm
         log(f"  zoekterm '{term}'")
         stap(f"zoekterm {term}", zoekterm, term)
+    voor = len(FOUTEN)
     stap(f"activiteiten {code}", acts)  # 3. activiteiten
+    return len(FOUTEN) > voor  # True: de activiteiten van deze sector mislukten
 
 
 def main():
     start = CONFIG["startdatum"]
     alle_zaken, alle_act = {}, {}
     sect = Sectoren(CONFIG)
+    act_fout = set()  # sectoren waarvan de activiteiten mislukten
     for code, s in CONFIG["sectoren"].items():
-        if s.get("actief"):
-            zaken_van_sector(code, s, sect, start, alle_zaken, alle_act)
+        if s.get("actief") and zaken_van_sector(code, s, sect, start, alle_zaken, alle_act):
+            act_fout.add(code)
+    # activiteiten van een sector die mislukte: die van de vorige run (ook voor moties via vergadering en toezeggingen)
+    aanvullen(alle_act, "activiteiten.json", "Id", lambda a: set(a.get("sectoren") or []) & act_fout)
 
     # 4. wetsvoorstellen vanaf wetgeving.startdatum, en moties/amendementen buiten de vaste dossiers
     def wetten_en_breed():
@@ -1199,19 +1229,24 @@ def main():
                         and not (rx_niet and rx_niet.search(a.get("Onderwerp") or ""))}
         breed_zoeken(alle_zaken, sect, wet_dossiers, start, act_sectoren)
     stap("wetgeving/brede zoektocht", wetten_en_breed)
+    # mislukte er tot hier iets, dan alle zaken van de vorige run die nu ontbreken: een zaak kan via veel wegen binnenkomen
+    # (dossier, zoekterm, wetsvoorstel, vergadering van een andere sector), dus per sector is niet zeker genoeg
+    if FOUTEN:
+        aanvullen(alle_zaken, "zaken.json", "id", lambda z: True)
 
     # 5. stukken van ministeries; uitstelberichten bij Kamervragen (mislukt dat, dan die van de vorige run)
-    stuk_lijst = stap("stukken", stukken, start, anders=[])
+    # mislukt een stap, dan de lijst van de vorige run (stukken zonder de Eerste Kamer: die komen bij stap 9)
+    stuk_lijst = stap("stukken", stukken, start, anders=[x for x in vorige("stukken.json") if x.get("kamer") != "Eerste Kamer"])
     log(f"== {len(stuk_lijst)} stukken (brieven, vragen, antwoorden)")
     uitstel = stap("uitstel Kamervragen", uitstellen, start)
     if uitstel is None:
         uitstel = oude_uitstellen()
     voeg_uitstel_toe(stuk_lijst, uitstel)
     # 5b. commissieverzoeken (in de tabel Kamervragen); 6. toezeggingen; 6b. stemmingsdatum; 6c. begrotingsstukken
-    verzoek_lijst = stap("commissieverzoeken", commissieverzoeken, start, sect, anders=[])
-    tz_lijst = stap("toezeggingen", toezeggingen, start, {a.get("Nummer") for a in alle_act.values()}, anders=[])
+    verzoek_lijst = stap("commissieverzoeken", commissieverzoeken, start, sect, anders=vorige("verzoeken.json"))
+    tz_lijst = stap("toezeggingen", toezeggingen, start, {a.get("Nummer") for a in alle_act.values()}, anders=vorige("toezeggingen.json"))
     stem_data = stap("stemmingen", stemmingen, start)
-    begr = stap("begrotingen", begrotingsstukken, anders=[])
+    begr = stap("begrotingen", begrotingsstukken, anders=vorige("begrotingen.json"))
     log(f"== {len(verzoek_lijst)} commissieverzoeken, {len(tz_lijst)} toezeggingen, "
         f"stemmingsdatum voor {len(stem_data or {})} zaken, {len(begr)} begrotingsstukken")
 
@@ -1234,12 +1269,14 @@ def main():
             alle_act[a["Id"]] = a
         besluiten_bij_stukken(stuk_lijst, pv)
         log(f"== {len(pv)} procedurevergaderingen")
-    stap("procedurevergaderingen", procedure)
+    if stap("procedurevergaderingen", procedure, anders=False) is False:
+        aanvullen(alle_act, "activiteiten.json", "Id", lambda a: a.get("Soort") == "Procedurevergadering")
 
     OUT.mkdir(parents=True, exist_ok=True)
     zaken_lijst = sorted(alle_zaken.values(), key=lambda z: z["gestartOp"] or "", reverse=True)
     log(f"== {markeer_vervangen(zaken_lijst)} amendementen vervangen door een gewijzigde versie")
-    stap("debatten bij wetsvoorstellen", wet_debatten, zaken_lijst)
+    if stap("debatten bij wetsvoorstellen", wet_debatten, zaken_lijst, anders=False) is False:
+        vorige_velden(zaken_lijst, "debatten")
     stap("ingediend bij", ingediend_bij, zaken_lijst)
     act_lijst = sorted(alle_act.values(), key=lambda a: a.get("Datum") or "", reverse=True)
     if not zaken_lijst and not act_lijst and FOUTEN:
@@ -1253,8 +1290,10 @@ def main():
     # 9. Eerste Kamer: brieven en verslagen bij de stukken, Eerste Kamer-fase bij de wetsvoorstellen
     wet_nrs = {str(d["nummer"]) for z in zaken_lijst if kamerstuk.is_wet(z["soort"]) for d in z["dossiers"]}
     aangenomen = {str(d["nummer"]) for z in zaken_lijst if kamerstuk.is_wet(z["soort"]) and z.get("uitslag") == "aangenomen" for d in z["dossiers"]}
-    ek_stukken, ek_wet = stap("Eerste Kamer", eerste_kamer, start, wet_nrs, aangenomen, sect, CONFIG, anders=([], {}))
-    if stuk_lijst:  # zonder Kamerbrieven blijft stukken.json van de vorige run staan, met de Eerste Kamer-stukken van toen
+    ek_vorig = ([x for x in vorige("stukken.json") if x.get("kamer") == "Eerste Kamer"],
+                {nr: ek for nr, lijst in (vorige("wetstukken.json") or {}).items() if (ek := [x for x in lijst if x.get("kamer") in ("Eerste Kamer", "Staatsblad")])})
+    ek_stukken, ek_wet = stap("Eerste Kamer", eerste_kamer, start, wet_nrs, aangenomen, sect, CONFIG, anders=ek_vorig)
+    if stuk_lijst:
         stuk_lijst = sorted(stuk_lijst + ek_stukken, key=lambda x: x["datum"] or "", reverse=True)
         stap("rapporten", rapporten_uit_inhoud, stuk_lijst)
     log(f"== Eerste Kamer: {len(ek_stukken)} stukken, {len(ek_wet)} wetsvoorstellen met Eerste Kamer-stukken")
@@ -1282,6 +1321,7 @@ def main():
         "uitgesloten": uitgesloten,
         "teksten": teksten_telling,
         "fouten": FOUTEN,
+        "vorigeData": VORIGE,
         "bron": "Tweede Kamer open data (gegevensmagazijn.tweedekamer.nl); Eerste Kamer en Staatsblad via officielebekendmakingen.nl",
     })
     log(f"Klaar: {len(zaken_lijst)} zaken, {len(act_lijst)} activiteiten, {len(FOUTEN)} fouten")

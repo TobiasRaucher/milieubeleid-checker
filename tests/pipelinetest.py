@@ -163,5 +163,65 @@ with tempfile.TemporaryDirectory() as d:
     fetch_tk.OUT = Path(d)
     gelijk([fetch_tk.schrijf("x.json", [1, 2]), fetch_tk.schrijf("x.json", []), fetch_tk.schrijf("y.json", [])], [2, 2, 0], "schrijf telt het bestand")
 
+# gedeeltelijke run (zoals 11 dec 2026: activiteiten van één sector mislukt): niets verdwijnt van de site
+import json  # noqa: E402
+
+
+def mislukt(*a, **k):
+    raise RuntimeError("Mislukt na 4 pogingen")
+
+
+with tempfile.TemporaryDirectory() as d:
+    F = fetch_tk
+    F.OUT = Path(d)
+    zaak = lambda i, sec: {"id": i, "nummer": i, "soort": "Motie", "sectoren": [sec], "gestartOp": "2026-12-01", "dossiers": [], "debatten": ["oud"]}
+    vorig = {
+        "activiteiten.json": [{"Id": "A1", "Nummer": "N1", "Soort": "Commissiedebat", "sectoren": ["k"]},
+                              {"Id": "A2", "Nummer": "N2", "Soort": "Commissiedebat", "sectoren": ["w"]},
+                              {"Id": "P1", "Nummer": "N3", "Soort": "Procedurevergadering", "sectoren": ["w"]}],
+        "zaken.json": [zaak("Z1", "k"), zaak("Z2", "w")],
+        "stukken.json": [{"id": "D1", "soort": "Brief regering", "zaak": "X", "datum": "2026-12-01"},
+                         {"id": "kst-1", "kamer": "Eerste Kamer", "soort": "Brief regering", "zaak": None, "datum": "2026-12-01"}],
+        "wetstukken.json": {"36169": [{"id": "a", "kamer": "Eerste Kamer"}, {"id": "s", "kamer": "Staatsblad"}, {"id": "b"}]},
+    }
+    for naam, data in vorig.items():
+        (F.OUT / naam).write_text(json.dumps(data))
+    sector = lambda: {"actief": True, "naam": "s", "kamerstukdossiers": [], "zoektermen": [], "commissies": ["C"], "trefwoorden": ["x"]}
+    F.CONFIG = {"startdatum": "2025-11-12", "sectoren": {"k": sector(), "w": sector()}}
+    acts = iter([mislukt, lambda: [{"Id": "A2", "Nummer": "N2", "Soort": "Commissiedebat"}]])
+    F.activiteiten = lambda *a: next(acts)()
+    F.wetsvoorstellen = lambda *a: set()
+    F.breed_zoeken = lambda *a: None
+    F.stukken = F.wet_debatten = F.eerste_kamer = F.procedurevergaderingen = mislukt
+    F.uitstellen = lambda *a: {}
+    F.commissieverzoeken = F.begrotingsstukken = lambda *a: []
+    F.toezeggingen = lambda start, nrs: [{"nummer": n, "activiteit": n} for n in sorted(nrs)]
+    F.stemmingen = F.wetstukken = lambda *a: {}
+    F.ingediend_bij = F.rapporten_uit_inhoud = lambda *a: None
+    F.teksten.bijwerken = lambda *a: {}
+    nieuw = [{"id": "Z2"}, {"id": "Z9"}]
+    F.vorige_velden(nieuw, "debatten")
+    gelijk(nieuw, [{"id": "Z2", "debatten": ["oud"]}, {"id": "Z9"}], "vorige_velden")
+    F.main()
+    lees = lambda n: json.loads((F.OUT / n).read_text())
+    ids = lambda n, k="id": sorted(x[k] for x in lees(n))
+    gelijk(ids("activiteiten.json", "Id"), ["A1", "A2", "P1"], "activiteiten van de mislukte sector en procedurevergaderingen blijven")
+    gelijk(ids("zaken.json"), ["Z1", "Z2"], "ontbrekende zaken blijven")
+    gelijk(lees("zaken.json")[0]["debatten"], ["oud"], "debatten van de vorige run")
+    gelijk(ids("stukken.json"), ["D1", "kst-1"], "stukken en Eerste Kamer-stukken blijven")
+    gelijk(lees("wetstukken.json"), {"36169": [{"id": "a", "kamer": "Eerste Kamer"}, {"id": "s", "kamer": "Staatsblad"}]}, "Eerste Kamer-stukken bij een wet blijven")
+    gelijk(ids("toezeggingen.json", "nummer"), ["N1", "N2"], "toezeggingen bij behouden activiteiten")
+    meta = lees("meta.json")
+    gelijk([meta["status"], meta["vorigeData"]], ["gedeeltelijk", {"activiteiten.json": 2, "zaken.json": 2}], "meta.json")
+    # de volgende volledige run ruimt op
+    F.FOUTEN.clear()
+    F.VORIGE.clear()
+    acts = iter([lambda: [], lambda: [{"Id": "A2", "Nummer": "N2", "Soort": "Commissiedebat"}]])
+    F.procedurevergaderingen = F.stukken = lambda *a: []
+    F.wet_debatten = lambda *a: None
+    F.eerste_kamer = lambda *a: ([], {})
+    F.main()
+    gelijk([ids("activiteiten.json", "Id"), ids("zaken.json"), lees("meta.json")["status"]], [["A2"], [], "ok"], "volledige run ruimt op")
+
 print("\n".join(fouten) if fouten else "pipelinetest: goed")
 sys.exit(1 if fouten else 0)
