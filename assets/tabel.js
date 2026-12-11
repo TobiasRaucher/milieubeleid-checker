@@ -149,7 +149,9 @@
       <div class="tablewrap"><table class="motietabel" data-tab="${def.tab}"><thead id="mkop">${tabelKoppen(def, st)}</thead><tbody id="mbody"></tbody></table></div>
       ${voet ? `<p class="small muted">${voet}</p>` : ""}`, bind: () => bindTabel(def, st) };
   }
-  const paginaKop = (titel) => `<h1>${esc(titel)}</h1>`;
+  // kruimelpad boven de titel (UI-plan batch 2, 11 dec 2026): waar je bent en hoe je terug gaat; een stap zonder href is alleen tekst
+  const kruimel = (stappen) => `<nav class="terug kruimel" aria-label="Kruimelpad"><ol>${stappen.map(([t, h]) => `<li>${h ? `<a href="${esc(h)}">${esc(t)}</a>` : esc(t)}</li>`).join("")}</ol></nav>`;
+  const paginaKop = (titel, stappen = [["Documenten"]]) => `${kruimel(stappen)}<h1>${esc(titel)}</h1>`;
   const schakelaar = (label, opties, actief) => `<nav class="schakelaar" aria-label="${esc(label)}">
       ${opties.map(([k, l]) => `<a href="#${k}" data-tab="${k}" ${k === actief ? 'aria-current="page"' : ""}>${l}</a>`).join("")}
     </nav>`;
@@ -245,5 +247,5 @@
   });
 
   window.MRTabel = { nlSort, opVolgorde, leegCel, rijTitel, statusPunt, hashQuery, themaKolom, themaFilter, tabelStaat, tabelQuery, tabelPast, tabelGefilterd,
-    werkbalk, tekenWerkbalk, bindWerkbalk, meldAantal, tabelPagina, paginaKop, schakelaar };
+    werkbalk, tekenWerkbalk, bindWerkbalk, meldAantal, tabelPagina, paginaKop, kruimel, schakelaar };
 })();

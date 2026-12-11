@@ -135,7 +135,7 @@
       const el = document.getElementById(doel ? doel.id : /^s-/.test(sub) ? sub : "");
       if (el) { if (el.classList.contains("debat")) zetOpen(el, true); el.scrollIntoView({ block: "start" }); }
     };
-    return { html: `<h1 class="sr-only">Agenda</h1>
+    return { html: `<h1>Agenda</h1>
       ${werkbalk("Zoek in de agenda", S.af.q, `<div id="agendaknoppen"></div>`)}<div id="agendawrap"></div>`, bind };
   }
   const agendaWerkbalk = () => ({ filters: AGENDA_FILTERS, st: S.af, rijen: [], past: afPast,
@@ -333,7 +333,7 @@
       </section>`;
     }).join("");
 
-    // de schakelaar staat in voor de paginatitel; de filters gaan mee naar de andere weergave
+    // de schakelaar staat onder de zichtbare titel (UI-plan batch 2); de filters gaan mee naar de andere weergave
     $("#agendaknoppen").innerHTML = `<nav class="schakelaar" aria-label="Weergave">
         <a href="${esc(afUrl(false))}" data-modus=""${terug ? "" : ' aria-current="page"'}>Komend</a>
         <a href="${esc(afUrl(true))}" data-modus="terug"${terug ? ' aria-current="page"' : ""}>Geweest</a></nav>`;

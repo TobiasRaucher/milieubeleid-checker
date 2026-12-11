@@ -382,7 +382,7 @@
         <a href="${adres}"${actief ? "" : ' aria-current="page"'}>Overzicht</a>
         ${tabs.map((tb) => `<a href="${adres}?type=${tb.param}"${tb === actief ? ' aria-current="page"' : ""}>${esc(tb.label)}</a>`).join("")}
       </nav>`;
-    const kop = `<p class="small terug"><a href="#themas">Alle thema's</a></p>
+    const kop = `${kruimel([["Thema's", "#themas"]])}
       <h1>${esc(t.label)}</h1>
       <p class="themas-intro">${esc(t.description)}</p>${themaTermen(t.slug)}`;
     if (actief) {
@@ -404,7 +404,7 @@
   // Een klik op een rij of haar titel klapt de details uit (ook de knop rechts in de titelcel); de bron staat in de details. Filters en zoekterm staan in de URL.
   // Een pagina is een definitie: { tab, rijen(), filters, kolommen, datum, link, zoektekst, detail, knopLabel, eenheid, gedeeld }.
   // tabelpatroon, werkbalk en filters: assets/tabel.js
-  const { nlSort, opVolgorde, leegCel, rijTitel, statusPunt, hashQuery, themaKolom, themaFilter, werkbalk, tabelPagina, paginaKop, schakelaar } = window.MRTabel;
+  const { nlSort, opVolgorde, leegCel, rijTitel, statusPunt, hashQuery, themaKolom, themaFilter, werkbalk, tabelPagina, paginaKop, kruimel, schakelaar } = window.MRTabel;
   // "A, B en C"
   const opsomming = (xs) => (xs.length > 1 ? `${xs.slice(0, -1).join(", ")} en ${xs[xs.length - 1]}` : xs.join(""));
 
@@ -521,7 +521,7 @@
     vulTeksten(plek);
   }, true);
   function wetPagina(nr) {
-    const terug = `<p class="small terug"><a href="#wetgeving">Alle wetsvoorstellen</a></p>`;
+    const terug = kruimel([["Documenten"], ["Wetgeving", "#wetgeving"]]);
     const z = wetsvoorstellenTK().find((x) => wetNr(x) === nr);
     if (!z) return `${terug}<h1>Wetsvoorstel niet gevonden</h1><p>Kamerstuk ${esc(nr)} staat niet tussen de wetsvoorstellen op deze site. ${extLink(tkUrl({ soort: "Wetgeving", dossiers: [{ nummer: nr }] }), "Zoek het op tweedekamer.nl")}</p>`;
     const mijlpalen = window.MRThemas.eigenAgenda(S.data).filter((m) => String(m.kamerstuk || "") === nr && /^\d{4}-\d{2}-\d{2}/.test(m.datum || ""))
@@ -685,7 +685,7 @@
   }
   // eigen pagina van een motie of amendement (#moties/<zaak>, Tobias 2 dec 2026): zelfde opbouw als de pagina van een wetsvoorstel
   function motiePagina(tab, nr) {
-    const terug = `<p class="small terug"><a href="#${tab}">Alle ${tab}</a></p>`;
+    const terug = kruimel([["Documenten"], [tab === "moties" ? "Moties" : "Amendementen", "#" + tab]]);
     const z = zaakVanNr(nr);
     if (!z || !/^(Motie|Amendement)$/.test(z.soort)) return `${terug}<h1>Niet gevonden</h1><p>Zaak ${esc(nr)} staat niet tussen de ${tab} op deze site.</p>`;
     const eerste = eersteIndiener(z), door = [eerste, ...z.indieners.filter((i) => i !== eerste)].filter(Boolean).map(naamFractie);

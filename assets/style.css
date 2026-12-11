@@ -799,6 +799,11 @@ ul.zook .status { font-size: var(--t-13); }
 .terug a { color: var(--muted); }
 .terug a:hover { color: var(--ink); }
 #view > .terug + h1, .kop > .terug + h1 { margin-top: 8px; }
+/* kruimelpad (UI-plan batch 2, 11 dec 2026): zelfde plek en maat als de oude terugregel, stappen gescheiden door een schuine streep */
+.kruimel ol { display: flex; flex-wrap: wrap; gap: 0 8px; margin: 0; padding: 0; list-style: none; }
+.kruimel li + li::before { content: "/"; margin-right: 8px; color: var(--muted); }
+/* Agenda: zichtbare titel, de werkbalk met schakelaar en filters 16 eronder */
+#view > h1:first-child + .werkbalk { margin-top: var(--ruimte-kop); }
 /* Thema-detail: groepen per documentsoort, compacte regels, details achter "Meer details" */
 details.meer { margin-top: 8px; font-size: var(--t-13); }
 details.meer > summary { display: inline-flex; align-items: center; gap: 4px; min-height: 24px; cursor: pointer; color: var(--muted); list-style: none; width: fit-content; border-radius: var(--r-tag); }
