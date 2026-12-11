@@ -59,6 +59,31 @@
   ]
  },
  {
+  "id": "kst-1285157",
+  "kamer": "Eerste Kamer",
+  "soort": "Brief regering",
+  "ekSoort": "Verslag",
+  "datum": "2026-12-11",
+  "titel": null,
+  "onderwerp": "Verslag van een schriftelijk overleg met de minister van KGG over herziening van het Europese emissiehandelssysteem (EU-ETS)",
+  "zaak": null,
+  "ministerie": "Klimaat en Groene Groei",
+  "ondertekenaar": null,
+  "functie": null,
+  "kamerstuk": "37045-A",
+  "dossiers": [
+   {
+    "nummer": "37045",
+    "toevoeging": null,
+    "titel": "Herziening Europees emissiehandelssysteem (EU-ETS)"
+   }
+  ],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": "https://zoek.officielebekendmakingen.nl/kst-1285157.html"
+ },
+ {
   "id": "2026D65188",
   "docId": "b611e0c4-90a0-4ec1-a7c0-30950c27a5f3",
   "bestand": "DOCX",
@@ -2474,6 +2499,48 @@
   ]
  },
  {
+  "id": "2026D61350",
+  "docId": "c5f5710a-47da-4757-a6aa-8a0ee19d5178",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-11-26",
+  "titel": "Gaswinning",
+  "onderwerp": "Inzet zelfstandigen bij de Nationaal Coördinator Groningen (NCG)",
+  "zaak": "2026Z26504",
+  "ministerie": "Binnenlandse Zaken en Koninkrijksrelaties",
+  "ondertekenaar": "P.E. Heerma",
+  "functie": "minister van Binnenlandse Zaken en Koninkrijksrelaties",
+  "kamerstuk": "33529-1400",
+  "dossiers": [
+   {
+    "nummer": 33529,
+    "toevoeging": null,
+    "titel": "Gaswinning"
+   }
+  ],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z26504&did=2026D61350",
+  "bijlagen": [
+   {
+    "id": "2026D61352",
+    "titel": "Beslisnota bij Kamerbrief over inzet zelfstandigen bij de NCG",
+    "bestand": "PDF",
+    "docId": "503fa9b2-3276-4d7b-a4d8-1a8a9bb07c93",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D61352"
+   },
+   {
+    "id": "2026D61351",
+    "titel": "Advies aanpak schijnzelfstandigheid NCG",
+    "bestand": "PDF",
+    "docId": "51cea6d7-074c-4826-97b5-3cc87f842789",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D61351",
+    "rapport": true
+   }
+  ]
+ },
+ {
   "id": "2026D61123",
   "docId": "f2009134-8874-48d7-aecb-fd02ed8798c4",
   "bestand": "PDF",
@@ -4490,7 +4557,7 @@
  {
   "id": "2026D58322",
   "docId": "fda743ed-0e85-4b44-a656-3b07c089582e",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "soort": "Antwoord schriftelijke vragen",
   "datum": "2026-11-16",
   "titel": null,
@@ -5106,7 +5173,7 @@
  {
   "id": "2026D58312",
   "docId": "8f89500c-7892-43fc-a818-fc1b2627e16b",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "soort": "Antwoord schriftelijke vragen",
   "datum": "2026-11-16",
   "titel": null,

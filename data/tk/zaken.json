@@ -103368,7 +103368,7 @@
     "soort": null,
     "tekst": null,
     "stemmingssoort": null,
-    "datum": null,
+    "datum": "2027-02-08",
     "stemmen": []
    }
   ],
@@ -103383,7 +103383,15 @@
   "volgnummer": null,
   "tkLink": null,
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z14222",
-  "debatten": []
+  "debatten": [
+   {
+    "Nummer": "2026A09456",
+    "Soort": "Plenair debat (wetgeving)",
+    "Datum": "2027-02-08T00:00:00+01:00",
+    "Status": "Gepland",
+    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A09456"
+   }
+  ]
  },
  {
   "id": "ce7e4355-0577-4971-8860-457340476076",
