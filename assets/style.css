@@ -411,7 +411,7 @@ button.tchip[aria-pressed="true"] { background: var(--accent); border-color: var
 .list li > .tchips { margin-top: 0; }
 /* Regels (DESIGN.md, "Rows"): kopregel met soort, datum en context in ink-2; de titel op een eigen regel; eventueel een staart */
 .regelmeta, .zmeta, .tl-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; font-size: var(--t-13); line-height: 18px; color: var(--muted); } /* 13 muted onder een titel van 15/500 (C7, 3 dec 2026; was 14 ink-2) */
-.regelmeta, .zmeta { margin-bottom: 2px; }
+.regelmeta, .zmeta { margin-top: 2px; } /* onder de titel (één regelpatroon: titel, dan datum, soort en context; Tobias, 11 dec 2026) */
 /* een themalabel (24) maakt de metaregel (22) niet hoger */
 :is(.regelmeta, .zmeta, .tl-meta) .tchips { margin-block: -2px; }
 .regelmeta .datum, .zmeta .datum { font-variant-numeric: tabular-nums; white-space: nowrap; }
