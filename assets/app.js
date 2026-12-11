@@ -275,6 +275,8 @@
   };
   // slug: alleen items met dit thema (themapagina); zonder slug alles (voorpagina). De rode lijn staat boven het eerste item van vóór
   // NIEUW_VANAF; wat daarna nog nieuw is maar na de eerste tien valt, telt de laatste regel op per lijstpagina (Tobias, 2 dec 2026)
+  const GISTEREN = (() => { const d = new Date(VANDAAG + "T12:00:00"); d.setDate(d.getDate() - 1); return dagNL(d); })();
+  const dagKop = (d) => d === VANDAAG ? "Vandaag" : d === GISTEREN ? "Gisteren" : `${WEEKDAGEN[new Date(d + "T12:00:00").getDay()]} ${fmtKort(d)}`;
   function netBinnenHtml(slug) {
     const lijst = S.regels.netBinnen(VANDAAG, slug), items = lijst.slice(0, NET_BINNEN_MAX);
     const oud = lijst.findIndex((i) => i.datum < NIEUW_VANAF), rest = lijst.slice(NET_BINNEN_MAX, oud < 0 ? lijst.length : oud);
@@ -282,14 +284,18 @@
     for (const i of rest) per.set(i.param, (per.get(i.param) || 0) + i.n);
     const totaal = rest.reduce((t, i) => t + i.n, 0);
     // de rest staat er al, verborgen; de knop rechtsonder klapt hem uit en de lijst wordt langer (3 dec 2026)
-    const extra = rest.map((i) => NET_HTML[i.soort](i, slug).replace(/^<li/, "<li data-extra")).join("");
+    // een kop per dag, zoals de maandrij in tabellen (Tobias, 11 dec 2026, UI-plan batch 9); de datum staat dan niet meer in elke regel
+    let vorige = "";
+    const dag = (i, x = "") => { if (i.datum === vorige) return ""; vorige = i.datum; return `<li class="dagkop"${x}>${dagKop(i.datum)}</li>`; };
+    const zichtbaar = items.map((i, n) => (oud > 0 && n === oud ? `<li class="grens" role="separator">${GRENS_LABEL}</li>` : "") + dag(i) + NET_HTML[i.soort](i, slug)).join("");
+    const extra = rest.map((i) => dag(i, " data-extra") + NET_HTML[i.soort](i, slug).replace(/^<li/, "<li data-extra")).join("");
     const meer = totaal ? `<li class="nognieuw"><button type="button" class="klapknop nogknop" aria-expanded="false">Nog ${nl(totaal)} nieuw sinds ${WEEKDAGEN[new Date(NIEUW_VANAF + "T12:00:00").getDay()].toLowerCase()} ${fmtKort(NIEUW_VANAF)}: ${
       [...per].sort((a, b) => b[1] - a[1]).map(([param, n]) => aantal(param, n)).join(", ")}${ico("chevron")}</button></li>` : "";
-    return items.map((i, n) => (oud > 0 && n === oud ? `<li class="grens" role="separator">${GRENS_LABEL}</li>` : "") + NET_HTML[i.soort](i, slug)).join("") + extra + meer || `<li class="empty">Nog niets binnen</li>`;
+    return zichtbaar + extra + meer || `<li class="empty">Nog niets binnen</li>`;
   }
   // Net binnen en Komt eraan naast elkaar, op de voorpagina en (slug: alleen dat thema) op een themapagina
   const ovOnder = (slug, id, voetBinnen, voetKomt) => `<div class="ov-onder${slug ? " thema-ov" : ""}">
-        <section aria-labelledby="${id}-binnen"><div class="card"><div class="kaartkop"><h2 id="${id}-binnen">Net binnen</h2></div><ul class="list">
+        <section aria-labelledby="${id}-binnen"><div class="card"><div class="kaartkop"><h2 id="${id}-binnen">Net binnen</h2></div><ul class="list dagen">
           ${netBinnenHtml(slug)}
         </ul><div class="kaartvoet">${voetBinnen}</div></div></section>
         <section aria-labelledby="${id}-komt"><div class="card"><div class="kaartkop"><h2 id="${id}-komt">Komt eraan</h2></div><ul class="list" data-totaal="${komendNu(slug).length}">

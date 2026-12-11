@@ -511,6 +511,11 @@ li.grens span { padding: 0 var(--kaart-pad); }
 tr.grens span:first-child, li.grens span:first-child { padding-bottom: 4px; border-bottom: 2px solid var(--alarm); }
 tr.grens span:last-child, li.grens span:last-child { padding-top: 4px; text-align: right; }
 .list li.grens + li, tbody tr.grens + tr > td { border-top: 0; }
+/* Net binnen: een kop per dag zoals de maandrij in tabellen (16/600 ink, inktlijn eronder); de datum staat dan niet in de regels (11 dec 2026, batch 9) */
+.list li.dagkop { padding: 24px 0 8px; border-top: 0; box-shadow: inset 0 -1px var(--ink); font-size: var(--t-16); font-weight: 600; line-height: 26px; color: var(--ink); }
+.list li.dagkop:first-child { padding-top: 0; }
+.list li.dagkop + li, .list li.grens + li.dagkop { border-top: 0; }
+.list.dagen > li > .regelmeta > .datum { display: none; }
 tbody tr.row.open td { border-bottom-color: transparent; }
 /* uitklapknop rechts in de titelcel, altijd zichtbaar en in één kolom onder elkaar (Tobias, 23 nov 2026) */
 .motietabel .uitklap { position: absolute; top: 11px; right: 8px; }
