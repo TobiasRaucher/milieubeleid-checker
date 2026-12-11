@@ -268,11 +268,12 @@ PV_EXPAND = (
 )
 
 
-def procedurevergaderingen(com_sectoren, start, relevant):
+def procedurevergaderingen(com_sectoren, start, relevant, sect):
     """Procedurevergaderingen van de gevolgde commissies met het besluit per agendapunt (Tobias, 27 nov 2026).
-    Een besluit met Status 'Voorstel' (geplande vergadering) heet op de site 'Voorstel'. Agendapunten zonder besluit
-    (brievenlijsten, overzichten) vallen weg. Bij een brede commissie (alle behalve `allePunten` in config.json) alleen
-    de punten over een zaak die de checker volgt (`relevant`); een vergadering zonder zulke punten valt weg."""
+    Een besluit met Status 'Voorstel' (geplande vergadering) heet op de site 'Voorstel'. Bij een brede commissie (alle behalve
+    `allePunten` in config.json) alleen de punten over een zaak die de checker volgt (`relevant`) of met een trefwoord van een
+    sector in het onderwerp, plus de algemene punten zonder zaak (regeling van werkzaamheden, stand van zaken wetgeving;
+    Tobias, 11 dec 2026); een vergadering zonder punten over een zaak valt weg. `puntenTotaal`: alle punten van de agenda."""
     cfg = CONFIG.get("procedurevergaderingen") or {}
     voortouw = " or ".join(f"Voortouwafkorting eq '{c}'" for c in com_sectoren)
     rec = odata("Activiteit", {
@@ -291,19 +292,19 @@ def procedurevergaderingen(com_sectoren, start, relevant):
                 t = (b.get("BesluitTekst") or "").strip()
                 if t and t not in teksten:
                     teksten.append(t)
-            # een geplande vergadering heeft voorstellen zonder tekst: het punt blijft staan als het een besluit of een zaak heeft
-            if not (teksten or ap.get("Besluit") or zaken) or not (alles or any(z in relevant for z in zaken)):
+            # algemene punten (zonder zaak) blijven staan; een punt over een zaak alleen als de zaak gevolgd wordt of het onderwerp past
+            if zaken and not (alles or any(z in relevant for z in zaken) or sect.op_trefwoord(sect.schoon(ap.get("Onderwerp") or ""))):
                 continue
             voorstel = all(b.get("Status") == "Voorstel" for b in ap.get("Besluit") or [])
             punten.append({"volgorde": ap.get("Volgorde"), "onderwerp": ap.get("Onderwerp"), "zaken": zaken,
                            "besluiten": teksten, "voorstel": voorstel, "stukken": []})
-        if not punten and not alles:
+        if not any(p["zaken"] for p in punten) and not alles:
             continue
         out = {k: a.get(k) for k in ["Id", "Nummer", "Soort", "Onderwerp", "Datum", "Aanvangstijd", "Eindtijd", "Locatie", "Status",
                                      "Voortouwnaam", "Voortouwafkorting", "Besloten", "Noot"]}
         doc = next(iter(a.get("Document") or []), None)
         link = tk_link(a.get("Nummer"), False)
-        out.update({"agendapunten": punten, "bewindspersonen": [], "voorzitter": None,
+        out.update({"agendapunten": punten, "puntenTotaal": len(a.get("Agendapunt") or []), "bewindspersonen": [], "voorzitter": None,
                     "agendaGewijzigd": agenda_gewijzigd(a),
                     "deelnemers": [], "zaal": a.get("Locatie"), "tkLink": link,
                     "sectoren": com_sectoren[a.get("Voortouwafkorting")],
@@ -1229,7 +1230,7 @@ def main():
         relevant = ({x["zaak"] for x in stuk_lijst} | {x["zaak"] for x in verzoek_lijst}
                     | {z["nummer"] for z in alle_zaken.values()})
         zonder = set((CONFIG.get("procedurevergaderingen") or {}).get("uitsluiten", []))
-        pv = procedurevergaderingen({c: s for c, s in sect.commissies.items() if c not in zonder}, start, relevant)
+        pv = procedurevergaderingen({c: s for c, s in sect.commissies.items() if c not in zonder}, start, relevant, sect)
         for a in pv:
             alle_act[a["Id"]] = a
         besluiten_bij_stukken(stuk_lijst, pv)

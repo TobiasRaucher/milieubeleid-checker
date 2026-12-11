@@ -429,23 +429,20 @@
   const wetStappen = (z) => S.regels.wetStappen(z, VANDAAG).map((x) => ({ ...x, html: stapHtml(x), label: x.inbreng ? termijn("Sluit", x.datum) : "" }));
   // de wetten in een titel (MRRegels.wetDelen), met de Geldende wetten uit Kerndocumenten
   const wetDelen = (t) => window.MRRegels.wetDelen(t, kdData().reeksen.filter((d) => d.groep === "wet"));
-  // zonder href (de pagina van het wetsvoorstel zelf) is de rest platte tekst
+  // de titel met de wetten (en EU-recht) vet; in een lijst één link naar het wetsvoorstel, zonder href (de pagina zelf) platte tekst.
+  // Geen links in een titel (Tobias, 11 dec 2026): die staan onder "Gaat over" (wettenInTitel)
   const wetTitel = (z, href = wetHref(z)) => {
     const t = (z.titel || z.onderwerp || "").replace(/\s+/g, " ").trim();
-    let pos = 0, eerste = true, los = "", html = "";
-    // aaneengesloten tekst en vet zonder adres is één link; alleen de eerste zit in de tabvolgorde
-    const sluit = () => { if (los) { html += href ? `<a class="ltitel wet" href="${href}"${eerste ? "" : ` tabindex="-1"`}>${los}</a>` : los; eerste = false; los = ""; } };
-    for (const [i, n, adres, waar] of wetDelen(t)) {
-      const vet = `<strong>${esc(t.slice(i, n))}</strong>`;
-      los += esc(t.slice(pos, i));
-      pos = n;
-      if (!adres) { los += vet; continue; }
-      sluit();
-      html += `<a class="ltitel wet geldend" href="${esc(adres)}" title="Bekijk ${waar === "EUR-Lex" ? "op" : "bij"} ${waar}"${waar === "EUR-Lex" ? ` target="_blank" rel="noopener"` : ""}>${vet}</a>`;
-    }
-    los += esc(t.slice(pos));
-    sluit();
-    return html;
+    let pos = 0, html = "";
+    for (const [i, n] of wetDelen(t)) { html += `${esc(t.slice(pos, i))}<strong>${esc(t.slice(i, n))}</strong>`; pos = n; }
+    html += esc(t.slice(pos));
+    return href ? `<a class="ltitel wet" href="${href}">${html}</a>` : html;
+  };
+  // de wetten uit de titel als links in de uitgeklapte rij (de titel zelf heeft in een lijst geen eigen links; UI-plan batch 6)
+  const wettenInTitel = (z) => {
+    const t = (z.titel || z.onderwerp || "").replace(/\s+/g, " ").trim();
+    const links = wetDelen(t).filter(([, , adres]) => adres).map(([i, n, adres, waar]) => waar === "EUR-Lex" ? extLink(adres, t.slice(i, n)) : `<a href="${esc(adres)}">${esc(t.slice(i, n))}</a>`);
+    return links.length ? `<p>Gaat over ${links.join(", ")}</p>` : "";
   };
   const WET_DEF = {
     tab: "wetgeving", eenheid: "wetsvoorstellen", knopLabel: "Details",
@@ -471,6 +468,7 @@
       const ks = z.dossiers[0];
       return `<div class="mdetail">
         <p>Zaak <span class="mono">${esc(z.nummer)}</span>${ks ? ` · Kamerstuk <span class="mono">${esc(kamerstukLabel(z.dossiers))}</span>` : ""} · ingediend ${fmtKort(z.gestartOp)}${door.length ? `, door ${opsomming(door)}` : ""}</p>
+        ${wettenInTitel(z)}
         ${faseBlok(z)}
         ${mlinks("", `<a href="${wetHref(z)}">Alles over dit wetsvoorstel</a>${extLink(tkUrl(z), "Bekijk op tweedekamer.nl")}${extLink(z.link, "Bekijk op OpenTK")}`)}
       </div>`;
@@ -548,6 +546,7 @@
     return `${terug}
       <h1 class="wp-titel">${wetTitel(z, "")}</h1>
       <p class="wp-meta"><span>Kamerstuk <span class="mono">${esc(kamerstukLabel(z.dossiers))}</span></span><span>ingediend ${fmtKort(z.gestartOp)}</span><span>${esc(door)}</span>${themaChips(S.TH.zaak(z))}</p>
+      ${wettenInTitel(z)}
       ${stats}
       <div class="wp-fase">${faseBlok(z)}</div>
       ${mlinks(voorstel ? docKnop({ ...voorstel, id: voorstel.document }, "Lees het wetsvoorstel", "") : "", `${extLink(tkUrl(z), "Bekijk op tweedekamer.nl")}${extLink(z.link, "Bekijk op OpenTK")}`, " wp-links")}
@@ -709,7 +708,8 @@
     else if (bij) uit.push(`Ingediend bij ${bij.act ? extLink(bij.act.tkLink, ingediendNaam(bij)) : esc(ingediendNaam(bij))}`);
     if (st.dag) {
       const tekst = `${st.gepland ? "Stemming gepland" : "Gestemd"} ${dagKort(st.dag)}`;
-      uit.push(st.activiteit ? extLink(tkPlenair(st.activiteit), `${tekst} (plenaire stemmingen)`) : esc(tekst));
+      // een geplande stemming staat op de Agenda: daarheen; een gehouden stemming staat in deze rij (Tobias, 11 dec 2026: links naar MilieuRadar, niet naar de Kamer)
+      uit.push(st.gepland && st.dag >= VANDAAG ? `<a href="#agenda/s-${esc(st.dag)}">${esc(tekst)} (plenaire stemmingen)</a>` : esc(tekst));
     }
     return uit;
   }
