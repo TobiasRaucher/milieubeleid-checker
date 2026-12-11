@@ -645,7 +645,7 @@
         "\\bduurzame (mobiliteit|luchtvaart|scheepvaart)",
         "\\bwalstroom",
         "\\bvrachtwagenheffing",
-        "\\bvliegbelasting|\\bvliegtaks",
+        "\\bluchtvaart", "\\bvliegbelasting|\\bvliegtaks",
         "\\bConnect.?NL\\b"
       ],
       "activiteitTrefwoorden": [
