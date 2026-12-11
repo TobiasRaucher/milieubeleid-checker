@@ -226,11 +226,11 @@
   const aantal = (param, n) => telwoord(n, ...LIJST_NAAM[param]);
   // Drie regels: soort, datum en context; de titel; eventueel een staart (indieners, stemuitslag, Kamerstuk).
   function feedLi(soort, datum, meta, titel, href, staart) {
-    return `<li><div class="regelmeta">${soortTag(soort)}<span class="datum">${fmtKort(datum)}</span>${meta}</div><a class="ltitel" href="${esc(href)}">${esc(zonderVoorletters(titel))}</a>${staart ? `<div class="regel-staart">${staart}</div>` : ""}</li>`;
+    return `<li><div class="regelmeta"><span class="datum">${fmtKort(datum)}</span>${soortTag(soort)}${meta}</div><a class="ltitel" href="${esc(href)}">${esc(zonderVoorletters(titel))}</a>${staart ? `<div class="regel-staart">${staart}</div>` : ""}</li>`;
   }
   // een regel die uitklapt: de titel is de knop (pijltje rechts, zoals de uitklapknop in tabellen); body-wrap is de accordeon van de Agenda
   function klapLi(soort, datum, meta, titel, body) {
-    return `<li class="klap"><div class="regelmeta">${soortTag(soort)}<span class="datum">${fmtKort(datum)}</span>${meta}</div><button type="button" class="ltitel klapknop" aria-expanded="false">${esc(titel)}${ico("chevron")}</button><div class="body-wrap"><div class="body">${body}</div></div></li>`;
+    return `<li class="klap"><div class="regelmeta"><span class="datum">${fmtKort(datum)}</span>${soortTag(soort)}${meta}</div><button type="button" class="ltitel klapknop" aria-expanded="false">${esc(titel)}${ico("chevron")}</button><div class="body-wrap"><div class="body">${body}</div></div></li>`;
   }
   document.addEventListener("click", (e) => {
     const k = e.target.closest(".klapknop");

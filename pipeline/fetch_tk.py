@@ -209,7 +209,7 @@ def normaliseer_zaak(z, sector):
 ACT_SELECT = "Id,Nummer,Soort,Onderwerp,Datum,Aanvangstijd,Eindtijd,Locatie,Status,Voortouwnaam,Voortouwafkorting,Besloten,Noot,Kamer"
 # agendapunten met de te behandelen stukken, en deelnemers (voorzitter, Kamerleden, bewindspersonen)
 ACT_EXPAND = (
-    "Agendapunt($filter=Verwijderd eq false;$select=Volgorde,Onderwerp;"
+    "Agendapunt($filter=Verwijderd eq false;$select=Volgorde,Onderwerp,GewijzigdOp;"
     "$expand=Zaak($select=Nummer,Soort,Onderwerp;"
     "$expand=Document($filter=Verwijderd eq false;$select=DocumentNummer,Soort,Datum,Onderwerp,Volgnummer;"
     "$expand=Kamerstukdossier($select=Nummer,Toevoeging),DocumentActor($select=ActorNaam,Functie,Relatie)))),"
@@ -222,6 +222,12 @@ ACT_EXPAND = (
 # (Verduurzaming Industrie, 9 dec 2026: 17 dec, titel al verplaatst naar 13 jan 2027, Status nog Gepland).
 VERPLAATST = re.compile(r"\b(verplaatst|uitgesteld)\b", re.I)
 GEANNULEERD = re.compile(r"\b(geannuleerd|omgezet)\b", re.I)
+
+
+def agenda_gewijzigd(a):
+    """Laatste wijziging van de agenda (JJJJ-MM-DD): het nieuwste GewijzigdOp van de agendapunten; kop "Agendapunten" op Agenda (Tobias, 11 dec 2026).
+    shortcut: een geschrapt agendapunt (Verwijderd) telt niet mee; neem die mee als Tobias een schrapping mist."""
+    return max((ap.get("GewijzigdOp") or "")[:10] for ap in a.get("Agendapunt") or [{}]) or None
 
 
 def act_status(a):
@@ -253,7 +259,7 @@ def activiteiten(commissies, start, plenaire_termen):
 
 
 PV_EXPAND = (
-    "Agendapunt($filter=Verwijderd eq false;$select=Volgorde,Onderwerp;"
+    "Agendapunt($filter=Verwijderd eq false;$select=Volgorde,Onderwerp,GewijzigdOp;"
     "$expand=Besluit($filter=Verwijderd eq false;$select=BesluitTekst,Status),Zaak($select=Nummer)),"
     "Document($filter=Verwijderd eq false and Soort eq 'Besluitenlijst procedurevergadering';$select=Id,DocumentNummer,ContentType)"
 )
@@ -295,6 +301,7 @@ def procedurevergaderingen(com_sectoren, start, relevant):
         doc = next(iter(a.get("Document") or []), None)
         link = tk_link(a.get("Nummer"), False)
         out.update({"agendapunten": punten, "bewindspersonen": [], "voorzitter": None,
+                    "agendaGewijzigd": agenda_gewijzigd(a),
                     "deelnemers": [], "zaal": a.get("Locatie"), "tkLink": link,
                     "sectoren": com_sectoren[a.get("Voortouwafkorting")],
                     "besluitenlijst": {"docId": doc["Id"], "id": doc.get("DocumentNummer"), "bestand": bestandssoort(doc.get("ContentType")),
@@ -414,6 +421,7 @@ def normaliseer_activiteit(a):
     out["Status"] = act_status(a)
     out.update({
         "agendapunten": agendapunten,
+        "agendaGewijzigd": agenda_gewijzigd(a),
         "bewindspersonen": bewinds,
         # ministeries van de bewindspersonen en van de stukken op de agenda (filter Ministerie op Agenda)
         "ministeries": sorted({m for m in map(ministerie_uit_functie, [b["functie"] for b in bewinds]

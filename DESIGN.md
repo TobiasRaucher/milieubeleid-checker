@@ -106,7 +106,7 @@ Every new part is built from this table without asking; do not pick sizes by eye
 | Switcher in a card head or card | `.schakelaar.mi-wetten` (`.mi-jaren` in the head) | 15/500 ink-2; chosen white on forest | 30 per option | segmented like the page switcher; 0 16 per option; in a head the head padding is 8 above and below |
 | Card | `.card` | | | padding 24, radius 12, 1px `--line`; 24 between cards side by side |
 | Card footer with links | `.card > .kaartvoet` with `.knop.licht` | 14/500 forest | 28 buttons | 24 above; 1px `--line` across the full card; 8 around and between buttons |
-| List row | `.list li` | meta 13/400 muted (kind 500 ink), title 15/500 ink, tail 13 ink-2 | | 16 above and below, 1px `--line` between rows; 13 from meta to title (baseline to capital); 16 between meta parts |
+| List row | `.list li` | meta 13/400 muted (kind 500 ink), title 15/500 ink, tail 13 ink-2; the date opens the meta, so dates line up on the left (Tobias, 11 Dec 2026) | | 16 above and below, 1px `--line` between rows; 13 from meta to title (baseline to capital); 16 between meta parts |
 | Documenten menu | `.tab-groepkop`, `.tab-lijst a` | head 15/600 white on forest; row 18/500 ink | head 36, row 36 | 0 16 head, 4 16 row; 1px white line under the head, `--line` between rows |
 | Table head | `thead` via `tabelPagina()` | 15/600 ink on white, 2px `--accent` line under it (since 3 Dec 2026) | 56 | filters in use stay forest filled |
 | Table cell | `.motietabel td` | title 15/500 ink, other cells 14 ink-2, line height 22 | | 16 on every side; theme cell 216 wide, chips do not wrap |
