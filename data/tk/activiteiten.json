@@ -3216,69 +3216,129 @@
   ]
  },
  {
-  "Id": "e1cd7f3a-fb21-4b19-8ebf-6f3103220be3",
+  "Id": "bfaae93f-efbf-4ad2-ac23-faac9e0690f4",
   "Nummer": "2026A07540",
   "Soort": "Notaoverleg",
-  "Onderwerp": "Nota Ruimte",
+  "Onderwerp": "Nota Ruimte (tot nader order uitgesteld)",
   "Datum": "2026-12-16T16:00:00+01:00",
   "Aanvangstijd": "2026-12-16T16:00:00+01:00",
   "Eindtijd": "2026-12-16T21:00:00+01:00",
   "Locatie": null,
-  "Status": "Gepland",
+  "Status": "Verplaatst",
   "Voortouwnaam": "vaste commissie voor Volkshuisvesting en Ruimtelijke Ordening",
   "Voortouwafkorting": "VRO",
   "Besloten": false,
   "Noot": "<strong>2e HERZIENE CONVOCATIE </strong><br />(i.v.m. aangepaste tijdstip*)<br /><br />Spreektijden per fractie 1ste en 2de termijn:<ul><li>D66: 8 en 4 minuten</li><li>VVD: 7 en 4 minuten</li><li>PRO: 7 en 4 minuten</li><li>PVV: 7 en 3 minuten</li><li>CDA: 7 en 3 minuten</li><li>JA21: 5 en 2 minuten</li><li>FVD: 5 en 2 minuten</li><li>Groep Markuszower: 5 en 2 minuten</li><li>DENK: 3 en 2 minuten</li><li>SGP: 3 en 2 minuten</li><li>PvdD: 3 en 2 minuten</li><li>CU: 3 en 2 minuten</li><li>SP: 3 en 2 minuten</li><li>BBB: 3 en 2 minuten</li><li>50PLUS: 3 en 2 minuten</li><li>Volt: 3 en 1 minuten</li><li>Lid Keijzer: 3 en 1 minuten</li></ul>",
+  "agendapunten": [],
+  "bewindspersonen": [],
+  "ministeries": [],
+  "voorzitter": null,
+  "deelnemers": [],
+  "zaal": null,
+  "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A07540",
+  "sectoren": [
+   "ruimte-mobiliteit"
+  ]
+ },
+ {
+  "Id": "35e6388d-d2dd-4119-80d2-9a9d02dc6246",
+  "Nummer": "2026A09457",
+  "Soort": "Plenair debat (wetgeving)",
+  "Onderwerp": "Wijziging van de Omgevingswet (spoedwet vervangen omgevingswaarden stikstofdepositie door omgevingswaarden stikstofemissie) (37052)",
+  "Datum": "2026-12-16T14:00:00+01:00",
+  "Aanvangstijd": "2026-12-16T14:00:00+01:00",
+  "Eindtijd": "2026-12-16T23:00:00+01:00",
+  "Locatie": null,
+  "Status": "Gepland",
+  "Voortouwnaam": "TK",
+  "Voortouwafkorting": "TK",
+  "Besloten": false,
+  "Noot": "Toegevoegd tijdens de <a href=\"https://parlisweb.tweedekamer.nl/Parlis/activiteit.aspx?id=a572f897-0a47-4312-97d7-bbadac569f6b\">Regeling van werkzaamheden</a> van 10 december 2026",
   "agendapunten": [
    {
-    "volgorde": 2,
-    "onderwerp": "Nota Ruimte: Nederland wordt niet groter, wel ruimer",
+    "volgorde": 1,
+    "onderwerp": "Wijziging van de Omgevingswet (spoedwet vervangen omgevingswaarden stikstofdepositie door omgevingswaarden stikstofemissie)",
     "stukken": [
      {
-      "kamerstuk": "29435-326",
-      "soort": "Brief regering",
-      "datum": "2026-11-16",
-      "onderwerp": "Nota Ruimte: Nederland wordt niet groter, wel ruimer",
-      "ondertekenaar": "E. Boekholt-O’Sullivan",
-      "functie": "minister van Volkshuisvesting en Ruimtelijke Ordening",
-      "zaak": "2026Z25082",
-      "document": "2026D57925",
-      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z25082&did=2026D57925"
-     }
-    ]
-   },
-   {
-    "volgorde": 3,
-    "onderwerp": "Beantwoording vragen commissie over Nota Ruimte: Nederland wordt niet groter, wel ruimer (Kamerstuk 29435-326)",
-    "stukken": [
-     {
-      "kamerstuk": null,
-      "soort": "Lijst van vragen en antwoorden",
-      "datum": "2026-12-10",
-      "onderwerp": "Lijst van vragen en antwoorden over Nota Ruimte: Nederland wordt niet groter, wel ruimer (Kamerstuk 29435-326)",
-      "ondertekenaar": "L. Bromet",
-      "functie": "voorzitter van de vaste commissie voor Volkshuisvesting en Ruimtelijke Ordening",
-      "zaak": "2026Z28174",
-      "document": "2026D65224",
-      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z28174&did=2026D65224"
+      "kamerstuk": "37052-5",
+      "soort": "Verslag (initiatief)wetsvoorstel (nader)",
+      "datum": "2026-11-27",
+      "onderwerp": "Verslag ",
+      "ondertekenaar": "H.S. Steen",
+      "functie": "voorzitter van de vaste commissie voor Landbouw, Visserij, Voedselzekerheid en Natuur",
+      "zaak": "2026Z23895",
+      "document": "2026D61505",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z23895&did=2026D61505"
      }
     ]
    }
   ],
   "bewindspersonen": [
    {
-    "naam": "E. Boekholt-O’Sullivan",
-    "functie": "minister van Volkshuisvesting en Ruimtelijke Ordening"
+    "naam": "J. van Essen",
+    "functie": "minister van Landbouw, Visserij, Voedselzekerheid en Natuur"
    }
   ],
   "ministeries": [
-   "Volkshuisvesting en Ruimtelijke Ordening"
+   "Landbouw, Visserij, Voedselzekerheid en Natuur"
   ],
   "voorzitter": null,
-  "deelnemers": [],
-  "zaal": "Troelstrazaal",
-  "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A07540",
+  "deelnemers": [
+   {
+    "naam": "L. Bromet",
+    "fractie": "PRO",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "L.A.J.M. Dassen",
+    "fractie": "Volt",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "C.A.M. van der Plas",
+    "fractie": "BBB",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "P.A. Grinwis",
+    "fractie": "ChristenUnie",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "E. Ouwehand",
+    "fractie": "PvdD",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "L.G. de Vos",
+    "fractie": "FVD",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "A. Podt",
+    "fractie": "D66",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "S.M. Beckerman",
+    "fractie": "SP",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "T. ten Hove",
+    "fractie": "Groep Markuszower",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "R. den Hollander",
+    "fractie": "VVD",
+    "functie": "Tweede Kamerlid"
+   }
+  ],
+  "zaal": "Plenaire zaal",
+  "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A09457",
   "sectoren": [
+   "natuur-stikstof-landbouw",
    "ruimte-mobiliteit"
   ]
  },
@@ -3488,7 +3548,7 @@
     "stukken": []
    },
    {
-    "volgorde": 27,
+    "volgorde": 26,
     "onderwerp": "Beleidsreactie op het rapport 'De prijs van watervervuiling' van Natuur & Milieu",
     "zaken": [
      "2026Z28233"
@@ -3498,7 +3558,7 @@
     "stukken": []
    },
    {
-    "volgorde": 28,
+    "volgorde": 27,
     "onderwerp": "Reactie op de brief van WNF-NL namens gezamenlijke natuurorganisaties over de gevolgen herprioritering natuurherstel, waterkwaliteit en waterveiligheid",
     "zaken": [
      "2026Z28231"
@@ -3508,7 +3568,7 @@
     "stukken": []
    },
    {
-    "volgorde": 29,
+    "volgorde": 28,
     "onderwerp": "Kwartaalrapportage lopende EU-dossiers milieu en transport – derde kwartaal 2026",
     "zaken": [
      "2026Z26799"
@@ -3518,7 +3578,7 @@
     "stukken": []
    },
    {
-    "volgorde": 31,
+    "volgorde": 30,
     "onderwerp": "Reactie op verzoek commissie over een reactie op het Tussenrapport EU-rapporteur Klimaatadaptatie",
     "zaken": [
      "2026Z28232"
@@ -6702,6 +6762,18 @@
   "Besloten": false,
   "Noot": null,
   "agendapunten": [
+   {
+    "volgorde": 10,
+    "onderwerp": "Kennisgeving inwerkingtreding wijziging Bal in verband met het uitzonderen van organisaties met minder dan 250 werknemers",
+    "zaken": [
+     "2026Z26469"
+    ],
+    "besluiten": [
+     "Voor kennisgeving aangenomen."
+    ],
+    "voorstel": false,
+    "stukken": []
+   },
    {
     "volgorde": 20,
     "onderwerp": "Appreciatie moties ingediend tijdens het commissiedebat Milieuraad op 7 oktober 2026 over luchtvaart",
@@ -86916,101 +86988,6 @@
   ]
  },
  {
-  "Id": "35e6388d-d2dd-4119-80d2-9a9d02dc6246",
-  "Nummer": "2026A09457",
-  "Soort": "Plenair debat (wetgeving)",
-  "Onderwerp": "Wijziging van de Omgevingswet (spoedwet vervangen omgevingswaarden stikstofdepositie door omgevingswaarden stikstofemissie) (37052)",
-  "Datum": null,
-  "Aanvangstijd": null,
-  "Eindtijd": null,
-  "Locatie": null,
-  "Status": "Gepland",
-  "Voortouwnaam": "TK",
-  "Voortouwafkorting": "TK",
-  "Besloten": false,
-  "Noot": "Toegevoegd tijdens de <a href=\"https://parlisweb.tweedekamer.nl/Parlis/activiteit.aspx?id=a572f897-0a47-4312-97d7-bbadac569f6b\">Regeling van werkzaamheden</a> van 10 december 2026",
-  "agendapunten": [
-   {
-    "volgorde": 1,
-    "onderwerp": "Wijziging van de Omgevingswet (spoedwet vervangen omgevingswaarden stikstofdepositie door omgevingswaarden stikstofemissie)",
-    "stukken": [
-     {
-      "kamerstuk": "37052-5",
-      "soort": "Verslag (initiatief)wetsvoorstel (nader)",
-      "datum": "2026-11-27",
-      "onderwerp": "Verslag ",
-      "ondertekenaar": "H.S. Steen",
-      "functie": "voorzitter van de vaste commissie voor Landbouw, Visserij, Voedselzekerheid en Natuur",
-      "zaak": "2026Z23895",
-      "document": "2026D61505",
-      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z23895&did=2026D61505"
-     }
-    ]
-   }
-  ],
-  "bewindspersonen": [],
-  "ministeries": [],
-  "voorzitter": null,
-  "deelnemers": [
-   {
-    "naam": "L. Bromet",
-    "fractie": "PRO",
-    "functie": "Tweede Kamerlid"
-   },
-   {
-    "naam": "L.A.J.M. Dassen",
-    "fractie": "Volt",
-    "functie": "Tweede Kamerlid"
-   },
-   {
-    "naam": "C.A.M. van der Plas",
-    "fractie": "BBB",
-    "functie": "Tweede Kamerlid"
-   },
-   {
-    "naam": "P.A. Grinwis",
-    "fractie": "ChristenUnie",
-    "functie": "Tweede Kamerlid"
-   },
-   {
-    "naam": "E. Ouwehand",
-    "fractie": "PvdD",
-    "functie": "Tweede Kamerlid"
-   },
-   {
-    "naam": "L.G. de Vos",
-    "fractie": "FVD",
-    "functie": "Tweede Kamerlid"
-   },
-   {
-    "naam": "A. Podt",
-    "fractie": "D66",
-    "functie": "Tweede Kamerlid"
-   },
-   {
-    "naam": "S.M. Beckerman",
-    "fractie": "SP",
-    "functie": "Tweede Kamerlid"
-   },
-   {
-    "naam": "T. ten Hove",
-    "fractie": "Groep Markuszower",
-    "functie": "Tweede Kamerlid"
-   },
-   {
-    "naam": "R. den Hollander",
-    "fractie": "VVD",
-    "functie": "Tweede Kamerlid"
-   }
-  ],
-  "zaal": "Plenaire zaal",
-  "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A09457",
-  "sectoren": [
-   "natuur-stikstof-landbouw",
-   "ruimte-mobiliteit"
-  ]
- },
- {
   "Id": "340c314b-505a-4e3e-8531-c9901bc56760",
   "Nummer": "2026A07710",
   "Soort": "Plenair debat (tweeminutendebat)",
@@ -87508,6 +87485,73 @@
   ]
  },
  {
+  "Id": "e1cd7f3a-fb21-4b19-8ebf-6f3103220be3",
+  "Nummer": "2026A09494",
+  "Soort": "Notaoverleg",
+  "Onderwerp": "Nota Ruimte ",
+  "Datum": null,
+  "Aanvangstijd": null,
+  "Eindtijd": null,
+  "Locatie": null,
+  "Status": "Gepland",
+  "Voortouwnaam": "vaste commissie voor Volkshuisvesting en Ruimtelijke Ordening",
+  "Voortouwafkorting": "VRO",
+  "Besloten": false,
+  "Noot": "<strong>2e HERZIENE CONVOCATIE </strong><br />(i.v.m. aangepaste tijdstip*)<br /><br />Spreektijden per fractie 1ste en 2de termijn:<ul><li>D66: 8 en 4 minuten</li><li>VVD: 7 en 4 minuten</li><li>PRO: 7 en 4 minuten</li><li>PVV: 7 en 3 minuten</li><li>CDA: 7 en 3 minuten</li><li>JA21: 5 en 2 minuten</li><li>FVD: 5 en 2 minuten</li><li>Groep Markuszower: 5 en 2 minuten</li><li>DENK: 3 en 2 minuten</li><li>SGP: 3 en 2 minuten</li><li>PvdD: 3 en 2 minuten</li><li>CU: 3 en 2 minuten</li><li>SP: 3 en 2 minuten</li><li>BBB: 3 en 2 minuten</li><li>50PLUS: 3 en 2 minuten</li><li>Volt: 3 en 1 minuten</li><li>Lid Keijzer: 3 en 1 minuten</li></ul>",
+  "agendapunten": [
+   {
+    "volgorde": 1,
+    "onderwerp": "Nota Ruimte: Nederland wordt niet groter, wel ruimer",
+    "stukken": [
+     {
+      "kamerstuk": "29435-326",
+      "soort": "Brief regering",
+      "datum": "2026-11-16",
+      "onderwerp": "Nota Ruimte: Nederland wordt niet groter, wel ruimer",
+      "ondertekenaar": "E. Boekholt-O’Sullivan",
+      "functie": "minister van Volkshuisvesting en Ruimtelijke Ordening",
+      "zaak": "2026Z25082",
+      "document": "2026D57925",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z25082&did=2026D57925"
+     }
+    ]
+   },
+   {
+    "volgorde": 2,
+    "onderwerp": "Beantwoording vragen commissie over Nota Ruimte: Nederland wordt niet groter, wel ruimer (Kamerstuk 29435-326)",
+    "stukken": [
+     {
+      "kamerstuk": null,
+      "soort": "Lijst van vragen en antwoorden",
+      "datum": "2026-12-10",
+      "onderwerp": "Lijst van vragen en antwoorden over Nota Ruimte: Nederland wordt niet groter, wel ruimer (Kamerstuk 29435-326)",
+      "ondertekenaar": "L. Bromet",
+      "functie": "voorzitter van de vaste commissie voor Volkshuisvesting en Ruimtelijke Ordening",
+      "zaak": "2026Z28174",
+      "document": "2026D65224",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z28174&did=2026D65224"
+     }
+    ]
+   }
+  ],
+  "bewindspersonen": [
+   {
+    "naam": "E. Boekholt-O’Sullivan",
+    "functie": "minister van Volkshuisvesting en Ruimtelijke Ordening"
+   }
+  ],
+  "ministeries": [
+   "Volkshuisvesting en Ruimtelijke Ordening"
+  ],
+  "voorzitter": null,
+  "deelnemers": [],
+  "zaal": null,
+  "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A09494",
+  "sectoren": [
+   "ruimte-mobiliteit"
+  ]
+ },
+ {
   "Id": "9b6c094c-4e6d-4047-b352-41207adb6f89",
   "Nummer": "2023A04988",
   "Soort": "Commissiedebat",
@@ -87840,6 +87884,23 @@
       "zaak": "2025Z13069",
       "document": "2025D29595",
       "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025Z13069&did=2025D29595"
+     }
+    ]
+   },
+   {
+    "volgorde": 7,
+    "onderwerp": "Voorkomen dubbele energiebelasting bij thuisbatterijen",
+    "stukken": [
+     {
+      "kamerstuk": null,
+      "soort": "Brief regering",
+      "datum": "2026-12-07",
+      "onderwerp": "Voorkomen dubbele energiebelasting bij thuisbatterijen",
+      "ondertekenaar": "E. Eerenberg",
+      "functie": "staatssecretaris van Financiën",
+      "zaak": "2026Z27556",
+      "document": "2026D63848",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z27556&did=2026D63848"
      }
     ]
    }

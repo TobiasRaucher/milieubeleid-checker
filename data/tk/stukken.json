@@ -1023,7 +1023,7 @@
  {
   "id": "2026D63602",
   "docId": "03508973-b99e-405d-9ee0-0d10a1d7f297",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "soort": "Schriftelijke vragen",
   "datum": "2026-12-04",
   "titel": null,
@@ -2367,6 +2367,50 @@
     "naam": "M.C.A. Vellinga-Beemsterboer",
     "fractie": "D66",
     "relatie": "Mede ondertekenaar"
+   }
+  ]
+ },
+ {
+  "id": "2026D61253",
+  "docId": "2e702083-94f1-457c-af04-228f590a814a",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-11-26",
+  "titel": "Omgevingsrecht",
+  "onderwerp": "Kennisgeving inwerkingtreding wijziging Bal in verband met het uitzonderen van organisaties met minder dan 250 werknemers",
+  "zaak": "2026Z26469",
+  "ministerie": "Infrastructuur en Waterstaat",
+  "ondertekenaar": "A.W.H. Bertram",
+  "functie": "staatssecretaris van Infrastructuur en Waterstaat",
+  "kamerstuk": "33118-348",
+  "dossiers": [
+   {
+    "nummer": 33118,
+    "toevoeging": null,
+    "titel": "Omgevingsrecht"
+   }
+  ],
+  "sectoren": [
+   "ruimte-mobiliteit"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z26469&did=2026D61253",
+  "bijlagen": [
+   {
+    "id": "2026D61254",
+    "titel": "Beslisnota bij Kamerbrief over kennisgeving inwerkingtreding wijziging Bal in verband met het uitzonderen van organisaties met minder dan 250 werknemers",
+    "bestand": "PDF",
+    "docId": "d2f8f337-eaf9-4d25-8f99-817189624538",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D61254"
+   }
+  ],
+  "besluiten": [
+   {
+    "datum": "2026-12-02",
+    "activiteit": "2026A01350",
+    "commissie": "I&W",
+    "teksten": [
+     "Voor kennisgeving aangenomen."
+    ]
    }
   ]
  },
@@ -4444,7 +4488,7 @@
  {
   "id": "2026D58287",
   "docId": "f0b69fed-3e2d-4dcc-a4a3-53f03c964dd7",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "soort": "Antwoord schriftelijke vragen",
   "datum": "2026-11-16",
   "titel": null,
@@ -4975,7 +5019,7 @@
  {
   "id": "2026D58101",
   "docId": "189f18c4-0d2c-4174-abce-f7f2091ce4de",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "soort": "Antwoord schriftelijke vragen",
   "datum": "2026-11-16",
   "titel": null,
