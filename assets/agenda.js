@@ -88,15 +88,11 @@
   };
   // dezelfde filterstand als de tabellen (assets/tabel.js), plus Terugblik
   const AGENDA_DEF = { filters: AGENDA_FILTERS, zoektekst: (i) => `${i.titel} ${i.commissie} ${i.type}` };
-  // procedurevergaderingen staan standaard niet op de Agenda (UI-plan batch 6, Tobias 11 dec 2026); proc=1 of het typefilter toont ze
-  const PROC = "Procedurevergadering";
-  function leesAF() { S.af = { ...tabelStaat(AGENDA_DEF), terug: (hashQuery().terugblik || [])[0] === "1", proc: (hashQuery().proc || [])[0] === "1" }; }
+  function leesAF() { S.af = { ...tabelStaat(AGENDA_DEF), terug: (hashQuery().terugblik || [])[0] === "1" }; }
   function afUrl(terug = S.af.terug) {
-    const q = tabelQuery(AGENDA_DEF, S.af) + (S.af.proc ? `${tabelQuery(AGENDA_DEF, S.af) ? "&" : "?"}proc=1` : "");
+    const q = tabelQuery(AGENDA_DEF, S.af);
     return "#agenda" + q + (terug ? `${q ? "&" : "?"}terugblik=1` : "");
   }
-  const procZichtbaar = () => S.af.proc || S.af.type.includes(PROC);
-  const procPast = (i) => procZichtbaar() || i.type !== PROC;
   const afGefilterd = () => tabelGefilterd(AGENDA_DEF, S.af);
   function afToepassen() { history.replaceState(null, "", afUrl()); renderAgenda(); }
   const afPast = (i, behalve) => tabelPast(AGENDA_DEF, S.af, i, behalve);
@@ -131,7 +127,6 @@
       doel = vast.find((i) => i.id === sub) || vast.find((i) => i.a && "a-" + i.a.Nummer === sub) || null;
       if (doel && doel.sam && !doel.samHier) doel = vast.find((i) => i.sam === doel.sam && i.samHier) || doel;
       // een vergadering die is geweest staat in Terugblik
-      if (doel && doel.type === PROC && !procZichtbaar()) S.af.proc = true;
       if (doel && doel.datum < VANDAAG && !S.af.terug) { S.af.terug = true; history.replaceState(null, "", location.hash.split("?")[0] + afUrl().slice("#agenda".length)); }
     }
     const bind = () => {
@@ -282,12 +277,10 @@
     // plenaire stemmingen als eigen regel per dag (niet in Terugblik); de aantallen volgen het themafilter, zonder ministerie
     const stemRegels = terug ? [] : S.regels.stemItems(VANDAAG, S.af.thema);
     const bereik = terug ? vast.filter(geweest) : [...stemRegels, ...vast.filter((i) => i.datum >= VANDAAG)];
-    const gefilterd = bereik.filter((i) => afPast(i));
-    const items = gefilterd.filter(procPast);
-    const nProc = gefilterd.length - items.length;
+    const items = bereik.filter((i) => afPast(i));
     const nu = new Date();
     const eerst = terug ? null : [...stemRegels.filter((i) => i.datum > VANDAAG || !i.tijd || i.tijd >= tijdNL(nu)), ...vast.filter((i) => i.gepland && !i.eigen && !i.inbreng && i.a && new Date(i.a.Datum) >= nu)]
-      .filter((i) => afPast(i) && procPast(i)).sort(opK)[0];
+      .filter((i) => afPast(i)).sort(opK)[0];
     // per week, per dag
     const weken = new Map();
     const voeg = (dag, item) => {
@@ -350,15 +343,12 @@
 
     const vaagHier = terug ? [] : vaag.filter((i) => afPast(i));
     el.innerHTML = `
-      ${nProc || (S.af.proc && !S.af.type.includes(PROC)) ? `<p class="small muted telregel">${nProc ? `${nl(nProc)} ${nProc === 1 ? "procedurevergadering" : "procedurevergaderingen"} verborgen <button type="button" class="linkknop" data-proc="1">Toon ze</button>` : `Met procedurevergaderingen <button type="button" class="linkknop" data-proc="">Verberg ze</button>`}</p>` : ""}
       ${afGefilterd() ? `<p class="small muted telregel">${nl(items.length)} ${items.length === 1 ? "item" : "items"} ${terug ? "sinds het begin van de Kamerperiode" : "vanaf vandaag"}</p>` : ""}
       <div class="tijdlijn">${weekHtml || `<p class="empty">${afGefilterd() ? `Niets met deze filters <button type="button" class="linkknop" data-wisalles>Filters wissen</button>` : "Niets in deze periode"}</p>`}</div>
       ${terug ? `<p class="small muted">Begin van de Kamerperiode (${fmtKort(start)})</p><a class="knop naar-ander" href="${esc(afUrl(false))}" data-modus="">Naar komende vergaderingen</a>` : ""}
       ${vaagHier.length ? `<h3 class="groepkop">Mijlpalen zonder vaste dag</h3><div class="card"><ul class="list">${vaagHier.map((i) => `<li>${i.url ? `<a class="ltitel" href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.titel)}</a>` : `<span class="ltitel">${esc(i.titel)}</span>`}<div class="regelmeta"><span class="datum">${fmtDatum(i.datum)}</span>${soortTag(i.type)}${bronSpan(i)}</div>${themaChips(i.thema, S.af.thema)}</li>`).join("")}</ul></div>` : ""}`;
     const wisAlles = el.querySelector("[data-wisalles]");
     if (wisAlles) wisAlles.addEventListener("click", afWis);
-    const procKnop = el.querySelector("[data-proc]");
-    if (procKnop) procKnop.addEventListener("click", () => { S.af.proc = !!procKnop.dataset.proc; afToepassen(); });
     document.querySelectorAll("#agendaknoppen [data-modus], #agendawrap [data-modus]").forEach((b) => b.addEventListener("click", (e) => {
       e.preventDefault();
       const t = b.dataset.modus === "terug";
