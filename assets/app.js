@@ -429,24 +429,14 @@
   const wetStappen = (z) => S.regels.wetStappen(z, VANDAAG).map((x) => ({ ...x, html: stapHtml(x), label: x.inbreng ? termijn("Sluit", x.datum) : "" }));
   // de wetten in een titel (MRRegels.wetDelen), met de Geldende wetten uit Kerndocumenten
   const wetDelen = (t) => window.MRRegels.wetDelen(t, kdData().reeksen.filter((d) => d.groep === "wet"));
-  // zonder href (de pagina van het wetsvoorstel zelf) is de rest platte tekst
+  // de titel met de wetten (en EU-recht) vet; in een lijst één link naar het wetsvoorstel, zonder href (de pagina zelf) platte tekst.
+  // Geen links in een titel (Tobias, 11 dec 2026): die staan onder "Gaat over" (wettenInTitel)
   const wetTitel = (z, href = wetHref(z)) => {
     const t = (z.titel || z.onderwerp || "").replace(/\s+/g, " ").trim();
-    let pos = 0, eerste = true, los = "", html = "";
-    // aaneengesloten tekst en vet zonder adres is één link; alleen de eerste zit in de tabvolgorde
-    const sluit = () => { if (los) { html += href ? `<a class="ltitel wet" href="${href}"${eerste ? "" : ` tabindex="-1"`}>${los}</a>` : los; eerste = false; los = ""; } };
-    for (const [i, n, adres, waar] of wetDelen(t)) {
-      const vet = `<strong>${esc(t.slice(i, n))}</strong>`;
-      los += esc(t.slice(pos, i));
-      pos = n;
-      // in een lijst geen link in de titel (UI-plan batch 6): de wet is vet, de hele titel één link; de wet zelf staat op de pagina van het wetsvoorstel
-      if (!adres || href) { los += vet; continue; }
-      sluit();
-      html += `<a class="ltitel wet geldend" href="${esc(adres)}" title="Bekijk ${waar === "EUR-Lex" ? "op" : "bij"} ${waar}"${waar === "EUR-Lex" ? ` target="_blank" rel="noopener"` : ""}>${vet}</a>`;
-    }
-    los += esc(t.slice(pos));
-    sluit();
-    return html;
+    let pos = 0, html = "";
+    for (const [i, n] of wetDelen(t)) { html += `${esc(t.slice(pos, i))}<strong>${esc(t.slice(i, n))}</strong>`; pos = n; }
+    html += esc(t.slice(pos));
+    return href ? `<a class="ltitel wet" href="${href}">${html}</a>` : html;
   };
   // de wetten uit de titel als links in de uitgeklapte rij (de titel zelf heeft in een lijst geen eigen links; UI-plan batch 6)
   const wettenInTitel = (z) => {
@@ -556,6 +546,7 @@
     return `${terug}
       <h1 class="wp-titel">${wetTitel(z, "")}</h1>
       <p class="wp-meta"><span>Kamerstuk <span class="mono">${esc(kamerstukLabel(z.dossiers))}</span></span><span>ingediend ${fmtKort(z.gestartOp)}</span><span>${esc(door)}</span>${themaChips(S.TH.zaak(z))}</p>
+      ${wettenInTitel(z)}
       ${stats}
       <div class="wp-fase">${faseBlok(z)}</div>
       ${mlinks(voorstel ? docKnop({ ...voorstel, id: voorstel.document }, "Lees het wetsvoorstel", "") : "", `${extLink(tkUrl(z), "Bekijk op tweedekamer.nl")}${extLink(z.link, "Bekijk op OpenTK")}`, " wp-links")}
