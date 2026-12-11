@@ -198,7 +198,7 @@ main, main.wrap { padding-bottom: var(--ruimte-onder); } /* main.wrap: .wrap zet
 h2 { font-size: var(--t-24); line-height: 30px; letter-spacing: var(--sp-24); margin: var(--ruimte-blok) 0 var(--ruimte-kop); }
 h3 { font-size: var(--t-16); line-height: 24px; margin: 0 0 4px; }
 /* paginatitel: de eerste kop van een pagina */
-#view > h1:first-child, #view > .terug + h1, .kop > h1:first-child, .kop > .terug + h1, #zoekres > h2 { font-size: var(--t-32); line-height: 40px; letter-spacing: var(--sp-32); margin: var(--ruimte-boven) 0 var(--ruimte-kop); }
+#view > h1:first-child, #view > .terug + h1, .kop > h1:first-child, .kop > .terug + h1 { font-size: var(--t-32); line-height: 40px; letter-spacing: var(--sp-32); margin: var(--ruimte-boven) 0 var(--ruimte-kop); }
 #view > h1:first-child + p, #view > .terug + h1 + p:not(.wp-meta), .kop > h1:first-child + p, .kop > .terug + h1 + p { max-width: var(--leesbreedte); margin: 0 0 8px; font-size: var(--t-20); letter-spacing: var(--sp-20); line-height: 28px; color: var(--muted); text-wrap: pretty; } /* ondertitel (Tobias, 18 nov 2026) */
 h3.groepkop { display: flex; align-items: center; gap: 8px; margin: 48px 0 16px; font-size: var(--t-16); font-weight: 600; color: var(--ink); padding-bottom: 8px; border-bottom: 1px solid var(--line); }
 .telregel { margin: 16px 0; }
@@ -338,8 +338,16 @@ button.tchip[aria-pressed="true"] { background: var(--accent); border-color: var
 .kopbalk > .kop:has(+ .kopnaast) { flex: 0 0 auto; } /* Agenda en Wetgeving: titel, schakelaar en zoekveld op één rij (Tobias, 11 dec 2026) */
 .kopbalk > .kopnaast { flex: 0 0 auto; margin-top: 24px; }
 /* op de titelrij is de schakelaar even hoog als filters en zoekveld: 30 met 16, één rand om het geheel, geen binnenruimte */
-.kopnaast .schakelaar { gap: 0; padding: 0; border-color: var(--knop-rand); border-radius: var(--r-control); }
-.kopnaast .schakelaar a { min-height: calc(var(--h-15) - 2px); padding: 0 var(--s-16); font-size: var(--t-16); letter-spacing: 0; line-height: 24px; border-radius: calc(var(--r-control) - 1px); }
+/* de kleine schakelaar (titelrij, onderdelen van een thema, soort en periode op Zoeken; 11 dec 2026, UI-plan batch 3): even hoog als filters en zoekveld, 30 met 16, één rand, geen binnenruimte */
+.kopnaast .schakelaar, .schakelaar.klein { gap: 0; padding: 0; border-color: var(--knop-rand); border-radius: var(--r-control); box-shadow: var(--schaduw-1); }
+.kopnaast .schakelaar a, .schakelaar.klein a, .schakelaar.klein button { min-height: calc(var(--h-15) - 2px); padding: 0 var(--s-16); font-size: var(--t-16); letter-spacing: 0; line-height: 24px; border-radius: calc(var(--r-control) - 1px); }
+.schakelaar.klein button { display: inline-flex; align-items: center; gap: var(--s-8); border: 0; background: transparent; font-family: inherit; font-weight: 500; color: var(--muted); white-space: nowrap; cursor: pointer; transition: background-color var(--d-kort) var(--ease), color var(--d-kort) var(--ease), box-shadow var(--d-kort) var(--ease); }
+.schakelaar.klein button:hover:not([aria-pressed="true"]):not(:disabled) { color: var(--ink); box-shadow: inset 0 0 0 1px var(--line-sterk); }
+.schakelaar.klein button[aria-pressed="true"] { background: var(--accent); color: var(--card); }
+.schakelaar.klein button:disabled { cursor: not-allowed; opacity: 0.6; }
+.schakelaar.klein button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.schakelaar.klein .n { font-size: var(--t-13); font-weight: 400; color: var(--muted); }
+.schakelaar.klein [aria-pressed="true"] .n { color: var(--card); }
 .kopbalk + #agendawrap { margin-top: var(--ruimte-kop); }
 .kopbalk > .actieve-filters { flex-basis: 100%; order: 1; margin: var(--ruimte-kop) 0 0; } /* geen ondermarge: de tabel eronder geeft de 16 */
 .kopbalk + .tablewrap { margin-top: var(--ruimte-kop); } /* werkbalk of actieve filters tot de inhoud: 16 op elke pagina */
@@ -763,10 +771,7 @@ ul.stukken .stukstem .status { font-size: var(--t-13); }
 .zkop .n { font-size: var(--t-13); font-weight: 400; color: var(--muted); font-variant-numeric: tabular-nums; }
 .zmaand { font-size: var(--t-13); font-weight: 500; color: var(--muted); margin: 0; padding: 16px 0 4px; border-bottom: 1px solid var(--line); }
 .zmaand:first-child { padding-top: 4px; }
-#zoekres > .zfilterrij:first-child { margin-top: var(--ruimte-boven); } /* begint waar elders de paginatitel staat */
 .zfilterrij { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin: 16px 0 16px; }
-.filterkaart { display: flex; flex-wrap: wrap; gap: 4px; padding: 4px; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-card); }
-.filterkaart .chip { padding: 4px 8px; border-color: transparent; }
 .zoekkop-l { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
 /* samengevoegde moties en amendementen met dezelfde titel */
 .list.zook, ul.zook { list-style: none; margin: 8px 0 0; padding: 0; font-size: var(--t-13); }

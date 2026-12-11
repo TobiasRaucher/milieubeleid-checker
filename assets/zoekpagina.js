@@ -126,7 +126,7 @@
     });
   }
   function zoeken() {
-    return { html: `<h1 class="sr-only">Zoeken</h1><div id="zoekres" aria-live="polite"></div>`, bind: renderZoekResultaten };
+    return { html: `<h1>Zoeken</h1><div id="zoekres" aria-live="polite"></div>`, bind: renderZoekResultaten };
   }
   // dezelfde soorten en namen als het menu Documenten; vergaderingen en toezeggingen vallen onder Agenda
   const ZOEK_CATS = [["", "Alles"], ["agenda", "Agenda"], ["wetgeving", "Wetgeving"], ["moties", "Moties"], ["amendementen", "Amendementen"], ["kamervragen", "Vragen en antwoorden"], ["kamerbrieven", "Kamerbrieven"], ["kerndocumenten", "Kerndocumenten"]];
@@ -137,7 +137,7 @@
     const P = zoekParams();
     const q = (P.get("q") || "").trim();
     if (!q) {
-      el.innerHTML = `<h2>Zoeken</h2><div class="card zoektips">
+      el.innerHTML = `<div class="card zoektips">
         <p>Zoek in alle debatten, samenvattingen, wetsvoorstellen, moties, amendementen, Kamerbrieven en de agenda. </p>
         <ul>
           <li>Zoek op onderwerp, Kamerlid, fractie, bewindspersoon of Kamerstuknummer (bv. <code>36169</code>).</li>
@@ -229,11 +229,11 @@
     }).join("");
     el.innerHTML = `
       <div class="zfilterrij">
-        <div class="filterkaart" role="group" aria-label="Soort resultaat">
-          ${ZOEK_CATS.map(([c, l]) => `<button type="button" class="chip" data-zcat="${c}" aria-pressed="${cat === c}" ${!tel[c] && c ? "disabled" : ""}>${esc(l)} <span class="n">${nl(tel[c])}</span></button>`).join("")}
+        <div class="schakelaar klein" role="group" aria-label="Soort resultaat">
+          ${ZOEK_CATS.map(([c, l]) => `<button type="button" data-zcat="${c}" aria-pressed="${cat === c}" ${!tel[c] && c ? "disabled" : ""}>${esc(l)} <span class="n">${nl(tel[c])}</span></button>`).join("")}
         </div>
-        <div class="filterkaart" role="group" aria-label="Periode">
-          ${ZOEK_PERIODES.map(([p, l]) => `<button type="button" class="chip" data-zperiode="${p}" aria-pressed="${periode === p}">${esc(l)}</button>`).join("")}
+        <div class="schakelaar klein" role="group" aria-label="Periode">
+          ${ZOEK_PERIODES.map(([p, l]) => `<button type="button" data-zperiode="${p}" aria-pressed="${periode === p}">${esc(l)}</button>`).join("")}
         </div>
       </div>
       <div class="zoekkop">
