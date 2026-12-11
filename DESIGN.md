@@ -35,7 +35,7 @@ White carries the page, black is text and lines, forest is heads, action and "he
 | Border on hover | `--line-sterk` | ink at 50% |
 | Edge of search fields (at least 3:1) | `--knop-rand` | `#717b75` |
 | Primary text | `--ink` | `#0e1411` (18.6:1 on white) |
-| Secondary text | `--ink-2` | `#46514b` (8.3:1 on white) |
+| Secondary text | `--muted` | merged into the one gray below (11 Dec 2026, UI plan batch 1; was `--ink-2` `#46514b`) |
 | Muted text, meta only | `--muted` | `#5f6a64` (5.6:1 on white) |
 
 - Greens are only these: forest and its hover `#002e1c`. No pale green and no grey fills.
@@ -55,13 +55,13 @@ White carries the page, black is text and lines, forest is heads, action and "he
 ### Type
 
 - Families: **DM Sans** (400, 500, 600) for everything; **DM Mono** (400, 500) only for source stamps, the header stamp, chart axes, end labels and reference labels, and Kamerstuk, zaak and document numbers. Dates and times are DM Sans with `tabular-nums`.
-- Type scale (Tobias, 18 Nov 2026; one scale for the whole site, `--t-*`):
-  - Text: **18** controls (tabs, menus, filter buttons, search fields); **15** the title of a row in every list, table *and* on Agenda (Agenda 18 until 3 Dec 2026) (500, ink; also the body size, and since 19 Nov 2026 the opened detail of a table row and the text of a motie, 15/24); **14** the other table cells (ink-2), chips and small buttons; **13** line 1 of a row (meta, muted, since 3 Dec 2026), tails, help text, footer, back links. Colour at 12 and 13 follows the job (since 3 Dec 2026): text that describes (meta, tails, figure labels, dates under a phase) is `--muted`; text you click or that names a kind (back links, tags, theme chips) is `--ink-2`; **12** stamps, tags, badges, counts and chart labels.
-  - Headlines: **45** the Overzicht headline; **30** page titles and key figures; **24** section headings (`h2`), the day number on Agenda. The wordmark (45) is a logo, not text.
+- Type scale (11 Dec 2026, UI plan batch 1, Tobias; replaces the scale of 18 Nov 2026; six steps of about 1.25, `--t-*`):
+  - Text: **20** controls, card heads and the Agenda day and time; **16** row titles in every list, table and on Agenda, and running text; **13** everything that describes: meta, tails, table cells, chips, tags, badges, small buttons, help text, footer, back links; **12** only mono source stamps and chart labels.
+  - Headlines: **40** the Overzicht headline; **32** page titles and key figures; **24** section headings (`h2`). The wordmark (45) is a logo, not text.
   - Known exceptions: the Agenda toolbar (15, smaller on request). Page switchers are 18/500 again since 3 Dec 2026 (segmented); the switchers inside the chart card are 15/500.
 - Since 17 Nov 2026 (Tobias) the header and page controls are 50% larger than the old 36px/14px. Tables went back from 18 to the row sizes (15 title, 14 cells) on 18 Nov 2026 so they read like Net binnen.
-- Line height per size (since 3 Dec 2026, in px, listed next to the `--t-*` tokens): 12/16, 13/18, 14/22, 15/22 controls and rows, 15/24 running text, 18/26, 24/30, 30/36, 45/52. No unitless line heights outside vendor styles.
-- Weights: 400 body, 500 headings and figures, 600 for rare emphasis (`<b>`, group heads). Never 700.
+- Line height per size (in px, listed next to the `--t-*` tokens): 12/16, 13/18 or 13/20, 16/24 controls and rows, 16/26 running text, 20/28, 24/30, 32/40, 40/48.
+- Weights: 400 body, 500 row titles, card heads and figures, 600 headings (`h1` to `h5`, since 11 Dec 2026) and rare emphasis. Never 700.
 - Heading roles inside content (since 3 Dec 2026), two only: **group head** 15/600 ink, tracking 0 (`h3.groepkop`, `.zkop`, `.tl-weekkop`, `.debat h4`; `.debat h5` is its 13/600 ink-2 sub-level) and **card head** 18/500 `--sp-18` (`.card > h3`, `.themakaart h3`). Search suggestions (`.zsug-titel`) are row titles: 15/22.
 - Tracking (tokens `--sp-*`, since 19 Nov 2026): 0 at 15 and below (also when such text sits inside larger text); `--sp-18` −0.005em at 18 to 20; `--sp-24` −0.01em at 24; `--sp-30` −0.02em at 30 (titles, key figures); `--sp-45` −0.025em at 45 (headline, wordmark). The larger the type, the tighter.
 
@@ -181,11 +181,11 @@ The standard list (3 Dec 2026, Tobias; it replaces the old Do and Don't list). E
 
 ### Typography and scale
 
-1. One scale (`--t-*`) with fixed line heights in px; no other size and no unitless line height. 18 controls; 15 row titles and body; 14 table cells and small buttons; 13 meta and tails; 12 stamps and badges; 24, 30 and 45 for headings.
-2. Weights 400, 500 and 600; never 700. Two heading roles inside content: group head 15/600, card head 18/500.
+1. One scale (`--t-*`) with fixed line heights in px; no other size and no unitless line height. 20 controls and card heads; 16 row titles and body; 13 meta, table cells, chips and small buttons; 12 mono stamps; 24, 32 and 40 for headings.
+2. Weights 400, 500 and 600; never 700. Headings 600. Two heading roles inside content: group head 16/600, card head 20/500.
 3. Tracking (`--sp-*`) only at 18 and up, always with its own size; the larger the type, the tighter.
 4. Text of different sizes on one line shares one baseline (`align-items: baseline`, never centre). The page title sits with its baseline on the bottom edge of the search field next to it (`.kopbalk`; the `h1` has a bottom margin of −8, measured on DM Sans 30/36).
-5. Text colour follows its job: ink for what you read, ink-2 for text you click or that names a kind, `--muted` only for describing meta. Three text roles, no more.
+5. Text colour follows its job: ink for what you read, `--muted` for everything that describes or names a kind. Two text roles (since 11 Dec 2026; `--ink-2` was merged into `--muted`).
 6. Every list row is built the same way: line 1 the kind, date and context (13, muted, the kind ink 500), line 2 the title (15/500 ink), an optional tail (13). See Standard sizes, "List row".
 7. Dates as `3 dec 2026` (the long month only inside a sentence), numbers in Dutch notation with `tabular-nums`. DM Mono only for identifiers, stamps and chart labels.
 8. No uppercase tracked labels, no italic for emphasis, no trailing period on headings, labels and buttons (full sentences keep theirs). No greeting copy, exclamation marks, hype words or unverifiable claims.
