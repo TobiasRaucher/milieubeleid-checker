@@ -76,6 +76,10 @@ zd = doc("Verslag houdende een lijst van vragen en antwoorden", "voorzitter", "3
 zd["Kamerstukdossier"] = []; zd["Zaak"] = fv_zaak
 gelijk(fetch_tk.stuk_uit_document(zd, St, None, {"Klimaat en Groene Groei": "klimaat"})["onderwerp"], "Vragen en antwoorden over wijziging van het Deltafonds", "feitelijke vragen zonder dossier")
 gelijk((fv["ministerie"], fv["ondertekenaar"], fv["link"]), ("Klimaat en Groene Groei", "Y", "https://www.tweedekamer.nl/kamerstukken/detail?id=Z2&did=D1"), "feitelijke vragen: ministerie van de indiener")
+so = doc("Verslag van een schriftelijk overleg", "voorzitter", "Verslag van een schriftelijk overleg over de geannoteerde agenda Milieuraad")
+so["Zaak"] = [{"Nummer": "Z3", "ZaakActor": [{"Relatie": "Gericht aan", "Functie": "minister van Klimaat en Groene Groei", "ActorNaam": "Z"}]}]
+so = fetch_tk.stuk_uit_document(so, St, None, {})
+gelijk((so["onderwerp"], so["ministerie"], so["ondertekenaar"]), ("De geannoteerde agenda Milieuraad", "Klimaat en Groene Groei", "Z"), "schriftelijk overleg: onderwerp en ministerie")
 paar = fetch_tk.koppel_vraag_antwoord([{"zaak": "Z", "soort": "Schriftelijke vragen", "sectoren": []}, {"zaak": "Z", "soort": "Antwoord schriftelijke vragen", "sectoren": ["water"]}])
 gelijk([x["sectoren"] for x in paar], [["water"], ["water"]], "vraag en antwoord samen")
 

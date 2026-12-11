@@ -399,6 +399,7 @@ button.tchip[aria-pressed="true"] { background: var(--accent); border-color: var
 .regelmeta .datum, .zmeta .datum { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .regelmeta .tag, .zmeta .tag, .tl-meta .tag { padding: 0; box-shadow: none; border-radius: 0; font-size: inherit; line-height: inherit; font-weight: 500; color: var(--ink); text-decoration: none; }
 .regelmeta a.tag:hover, .zmeta a.tag:hover { text-decoration: underline; text-underline-offset: 3px; }
+.regelmeta abbr { text-decoration: none; } /* "aan KGG": de volledige naam bij aanwijzen, zonder stippellijn (11 dec 2026) */
 .regel-staart { margin-top: 1px; font-size: var(--t-13); color: var(--ink-2); }
 .regel-staart .mono { font-size: var(--t-12); }
 

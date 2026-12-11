@@ -192,6 +192,9 @@ def normaliseer_zaak(z, sector):
             for a in (z.get("ZaakActor") or [])
             if (a.get("Relatie") or "").lower() in ("indiener", "medeindiener", "eerste ondertekenaar", "mede ondertekenaar")
         ],
+        # het ministerie van de bewindspersoon die indiende (wetsvoorstel "van KGG" in Net binnen); None bij Kamerleden
+        "ministerie": next((m for m in (ministerie_uit_functie(a.get("Functie")) for a in (z.get("ZaakActor") or [])
+                                         if (a.get("Relatie") or "").lower() == "indiener") if m), None),
         "besluiten": [{k: v for k, v in b.items()} for b in besluiten],
         "uitslag": uitslag(besluiten),
         "stemtelling": telling,
@@ -209,7 +212,7 @@ def normaliseer_zaak(z, sector):
 ACT_SELECT = "Id,Nummer,Soort,Onderwerp,Datum,Aanvangstijd,Eindtijd,Locatie,Status,Voortouwnaam,Voortouwafkorting,Besloten,Noot,Kamer"
 # agendapunten met de te behandelen stukken, en deelnemers (voorzitter, Kamerleden, bewindspersonen)
 ACT_EXPAND = (
-    "Agendapunt($filter=Verwijderd eq false;$select=Volgorde,Onderwerp;"
+    "Agendapunt($filter=Verwijderd eq false;$select=Volgorde,Onderwerp,GewijzigdOp;"
     "$expand=Zaak($select=Nummer,Soort,Onderwerp;"
     "$expand=Document($filter=Verwijderd eq false;$select=DocumentNummer,Soort,Datum,Onderwerp,Volgnummer;"
     "$expand=Kamerstukdossier($select=Nummer,Toevoeging),DocumentActor($select=ActorNaam,Functie,Relatie)))),"
@@ -222,6 +225,12 @@ ACT_EXPAND = (
 # (Verduurzaming Industrie, 9 dec 2026: 17 dec, titel al verplaatst naar 13 jan 2027, Status nog Gepland).
 VERPLAATST = re.compile(r"\b(verplaatst|uitgesteld)\b", re.I)
 GEANNULEERD = re.compile(r"\b(geannuleerd|omgezet)\b", re.I)
+
+
+def agenda_gewijzigd(a):
+    """Laatste wijziging van de agenda (JJJJ-MM-DD): het nieuwste GewijzigdOp van de agendapunten; kop "Agendapunten" op Agenda (Tobias, 11 dec 2026).
+    shortcut: een geschrapt agendapunt (Verwijderd) telt niet mee; neem die mee als Tobias een schrapping mist."""
+    return max((ap.get("GewijzigdOp") or "")[:10] for ap in a.get("Agendapunt") or [{}]) or None
 
 
 def act_status(a):
@@ -253,7 +262,7 @@ def activiteiten(commissies, start, plenaire_termen):
 
 
 PV_EXPAND = (
-    "Agendapunt($filter=Verwijderd eq false;$select=Volgorde,Onderwerp;"
+    "Agendapunt($filter=Verwijderd eq false;$select=Volgorde,Onderwerp,GewijzigdOp;"
     "$expand=Besluit($filter=Verwijderd eq false;$select=BesluitTekst,Status),Zaak($select=Nummer)),"
     "Document($filter=Verwijderd eq false and Soort eq 'Besluitenlijst procedurevergadering';$select=Id,DocumentNummer,ContentType)"
 )
@@ -295,6 +304,7 @@ def procedurevergaderingen(com_sectoren, start, relevant):
         doc = next(iter(a.get("Document") or []), None)
         link = tk_link(a.get("Nummer"), False)
         out.update({"agendapunten": punten, "bewindspersonen": [], "voorzitter": None,
+                    "agendaGewijzigd": agenda_gewijzigd(a),
                     "deelnemers": [], "zaal": a.get("Locatie"), "tkLink": link,
                     "sectoren": com_sectoren[a.get("Voortouwafkorting")],
                     "besluitenlijst": {"docId": doc["Id"], "id": doc.get("DocumentNummer"), "bestand": bestandssoort(doc.get("ContentType")),
@@ -414,6 +424,7 @@ def normaliseer_activiteit(a):
     out["Status"] = act_status(a)
     out.update({
         "agendapunten": agendapunten,
+        "agendaGewijzigd": agenda_gewijzigd(a),
         "bewindspersonen": bewinds,
         # ministeries van de bewindspersonen en van de stukken op de agenda (filter Ministerie op Agenda)
         "ministeries": sorted({m for m in map(ministerie_uit_functie, [b["functie"] for b in bewinds]
@@ -571,9 +582,12 @@ def stuk_uit_document(d, sect, uit, altijd):
         functie = (gericht[0].get("Functie") if gericht else None) or ""
         ondertekenaar = gericht[0].get("ActorNaam") if gericht else None
     else:
-        if (soort or "").startswith("Verslag houdende"):
-            # feitelijke vragen: de commissie ondertekent, de bewindspersoon die de zaak indiende antwoordt
-            eerste = next((a for a in zaak_obj.get("ZaakActor") or [] if a.get("Relatie") == "Indiener"), None)
+        if (soort or "").startswith("Verslag"):
+            # feitelijke vragen en schriftelijk overleg: de commissie ondertekent, de bewindspersoon die de zaak indiende antwoordt;
+            # bij een schriftelijk overleg kan de bewindspersoon ook als "Gericht aan" bij de zaak staan
+            bij_zaak = zaak_obj.get("ZaakActor") or []
+            eerste = next((a for a in bij_zaak if a.get("Relatie") == "Indiener"), None) \
+                or next((a for a in bij_zaak if re.match(r"(minister|staatssecretaris)", a.get("Functie") or "", re.I)), None)
         functie = (eerste or {}).get("Functie") or ""
         if not re.match(r"(minister|staatssecretaris)", functie, re.I):
             return None  # bv. een commissievoorzitter
@@ -588,6 +602,10 @@ def stuk_uit_document(d, sect, uit, altijd):
         over = ks["titel"] if ks and ks.get("titel") else re.sub(r"^.*?\binzake\s+", "", onderwerp, count=1, flags=re.I) if re.search(r"\binzake\b", onderwerp, re.I) else None
         if over:
             onderwerp = "Vragen en antwoorden over " + over[:1].lower() + over[1:].strip()
+    elif soort == "Verslag van een schriftelijk overleg":
+        # "Verslag van een schriftelijk overleg over de geannoteerde agenda ...": het soortlabel zegt al wat het is
+        kaal = re.sub(r"^.*?Verslag van een schriftelijk overleg\s+(over|inzake|met)\s+", "", onderwerp, count=1, flags=re.I).strip()
+        onderwerp = kaal[:1].upper() + kaal[1:] if kaal else onderwerp
     ks_nr = kamerstuk.label(ks, d["Volgnummer"]) if ks and d.get("Volgnummer") not in (None, -1) else None
     pad = {"Brief regering": "brieven_regering/"}.get(soort, "kamervragen/" if vraag_of_antwoord(soort) else "")
     item = {
