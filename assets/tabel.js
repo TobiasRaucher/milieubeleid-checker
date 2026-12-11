@@ -249,6 +249,6 @@
     if (d && e.relatedTarget && !d.contains(e.relatedTarget)) d.open = false;
   });
 
-  window.MRTabel = { nlSort, opVolgorde, leegCel, rijTitel, statusPunt, hashQuery, themaKolom, themaFilter, tabelStaat, tabelQuery, tabelPast, tabelGefilterd,
+  window.MRTabel = { nlSort, opVolgorde, leegCel, rijTitel, statusPunt, hashQuery, themaKolom, themaFilter, themaCel, tabelStaat, tabelQuery, tabelPast, tabelGefilterd,
     werkbalk, tekenWerkbalk, bindWerkbalk, meldAantal, tabelPagina, paginaKop, kruimel, schakelaar };
 })();
