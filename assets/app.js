@@ -308,7 +308,7 @@
     }
   }
   const OV_INTRO = `<header class="ov-intro"><h1 class="ov-lead">Volg het Nederlandse milieubeleid in de Tweede Kamer.</h1>
-      <p class="ov-uitleg">Bekijk hieronder welke documenten er recent zijn binnengekomen of welke vergaderingen eraan komen. Kies bovenin een <a href="#themas">thema</a>, bekijk de <a href="#agenda">agenda</a> voor komende of eerdere activiteiten, of zoek een document (bijvoorbeeld een <a href="#wetgeving">wet</a>, <a href="#moties">motie</a>, <a href="#amendementen">amendement</a>, <a href="#vragen">vragen/antwoorden</a> of <a href="#brieven">brief</a>). Je kunt ook zoeken op Kamerstuknummer of Kamerlid.</p></header>`;
+      <p class="ov-uitleg">Hieronder zie je wat er recent binnenkwam en welke vergaderingen eraan komen. Kies een <a href="#themas">thema</a>, bekijk de <a href="#agenda">agenda</a> of zoek een <a href="#wetgeving">wet</a>, <a href="#moties">motie</a>, <a href="#amendementen">amendement</a>, <a href="#vragen">vraag en antwoord</a>, <a href="#brieven">brief</a> of <a href="#kerndocumenten">kerndocument</a>. Je kunt ook zoeken op Kamerstuknummer of Kamerlid.</p></header>`;
   function overzicht() {
     return { html: `
       ${OV_INTRO}

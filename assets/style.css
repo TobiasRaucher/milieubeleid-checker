@@ -211,12 +211,12 @@ h3.groepkop { display: flex; align-items: center; gap: 8px; margin: 48px 0 16px;
 .ov-lead { font-size: var(--t-40); font-weight: 600; line-height: 48px; letter-spacing: var(--sp-40); color: var(--ink); margin: 0; }
 .ov-uitleg { margin: var(--ruimte-kop) 0 0; font-size: var(--t-20); letter-spacing: var(--sp-20); line-height: 28px; font-weight: 400; color: var(--muted); text-wrap: pretty; }
 .ov-onder { display: grid; gap: var(--s-48); align-items: stretch; margin-top: var(--ruimte-blok); }
-.thema-ov { margin-top: var(--ruimte-kop); }
+.thema-ov { margin-top: var(--s-32); } /* zonder kaart meer lucht onder de schakelaar (bord F, 11 dec 2026) */
 .ov-onder > section { display: flex; flex-direction: column; }
 .ov-onder > section > .card { flex: 1; display: flex; flex-direction: column; }
 /* bord F (UI-plan batch 7, 11 dec 2026): Net binnen en Komt eraan zonder kaart; de kop met de bosgroene lijn, rijen met een haarlijn */
 .ov-onder > section > .card { --kaart-pad: 0px; background: none; border: 0; border-radius: 0; box-shadow: none; }
-.ov-onder .kaartkop { padding-top: 0; }
+.ov-onder .kaartkop { min-height: 0; padding: 0 0 var(--s-8); margin-bottom: var(--s-16); } /* zonder kaart: de lijn 8 onder de kop, 16 tot de eerste regel, zoals tussen de regels */
 .ov-onder > section > .card > .list { flex: 1; }
 @media (min-width: 1000px) { .ov-onder { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); } }
 .mi-sectie { margin-top: var(--ruimte-sectie); }
