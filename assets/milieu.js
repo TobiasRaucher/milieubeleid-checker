@@ -338,27 +338,25 @@
   }
 
   /* ---------- klein op Overzicht: "Hoe staan we ervoor?" (Tobias, 11 dec 2026, UI-plan batch 11) ----------
-     Alleen het totaal broeikasgassen tot nu, een stippellijn bij het laatste jaar en het doel van de Klimaatwet voor 2030 als stip;
+     Alleen het totaal broeikasgassen tot nu, een stippellijn bij het laatste jaar en het doel van de Klimaatwet, klimaatneutraal in 2050, als stip op 0 (Tobias);
      het hele blok is een link naar #uitstoot met de volledige grafiek. Geen raming, band of tooltip: dat staat op die pagina. */
   function miniGrafiek(houder, r) {
     const B = Math.max(240, houder.clientWidth || 400), H = 160;
     const m = { t: 16, r: 8, b: 24, l: 8 };
-    const basis = r[0], laatst = r[r.length - 1], doel = JAREN.klimaat[0], doelW = basis.waarde * (1 - doel.reductie);
+    const basis = r[0], laatst = r[r.length - 1], doel = JAREN.klimaat[JAREN.klimaat.length - 1], doelW = basis.waarde * (1 - doel.reductie);
     const x0 = basis.jaar, x1 = doel.jaar, ymax = Math.max(...r.map((p) => p.waarde));
     const X = (j) => m.l + ((j - x0) / (x1 - x0)) * (B - m.l - m.r);
     const Y = (w) => H - m.b - (w / ymax) * (H - m.t - m.b);
     const fmt = (x) => NL(x, 0);
     const svg = el("svg:svg", { viewBox: `0 0 ${B} ${H}`, width: B, height: H, class: "mi-svg mi-mini-svg", role: "img",
-      "aria-label": `Uitstoot van broeikasgassen in Nederland: ${fmt(basis.waarde)} miljard kg CO₂-eq in ${basis.jaar}, ${fmt(laatst.waarde)} in ${laatst.jaar}${laatst.voorlopig ? " (voorlopig)" : ""}; doel van de Klimaatwet voor ${doel.jaar}: ${fmt(doelW)}.` });
+      "aria-label": `Uitstoot van broeikasgassen in Nederland: ${fmt(basis.waarde)} miljard kg CO₂-eq in ${basis.jaar}, ${fmt(laatst.waarde)} in ${laatst.jaar}${laatst.voorlopig ? " (voorlopig)" : ""}; doel van de Klimaatwet: klimaatneutraal in ${doel.jaar}.` });
     svg.append(el("svg:line", { x1: m.l, x2: B - m.r, y1: H - m.b, y2: H - m.b, class: "mi-basis" }));
     svg.append(el("svg:line", { x1: X(laatst.jaar), x2: X(laatst.jaar), y1: m.t, y2: H - m.b, class: "mi-nu" }));
     for (const [j, anker] of [[x0, "start"], [laatst.jaar, "middle"], [x1, "end"]])
       svg.append(el("svg:text", { x: X(j), y: H - 4, class: "mi-as", "text-anchor": anker, text: String(j) }));
     svg.append(el("svg:path", { d: r.map((p, i) => `${i ? "L" : "M"}${X(p.jaar).toFixed(1)},${Y(p.waarde).toFixed(1)}`).join(""), class: "mi-lijn" }));
     svg.append(el("svg:circle", { cx: X(laatst.jaar), cy: Y(laatst.waarde), r: 4.5, class: laatst.voorlopig ? "mi-punt open" : "mi-punt" }));
-    svg.append(el("svg:text", { x: X(laatst.jaar) + 8, y: Y(laatst.waarde) - 8, class: "mi-eind", text: fmt(laatst.waarde) }));
     svg.append(el("svg:circle", { cx: X(x1) - 4.5, cy: Y(doelW), r: 4.5, class: "mi-doel-punt" }));
-    svg.append(el("svg:text", { x: X(x1), y: Y(doelW) + 20, class: "mi-reflabel doel", "text-anchor": "end", text: `doel ${fmt(doelW)}` }));
     houder.replaceChildren(svg);
   }
   function vulMini(houder) {
