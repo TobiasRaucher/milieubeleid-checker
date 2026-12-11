@@ -331,7 +331,7 @@ button.tchip[aria-pressed="true"] { background: var(--accent); border-color: var
 .kopbalk { display: flex; flex-wrap: wrap; align-items: flex-end; column-gap: 32px; }
 .kopbalk > .kop { flex: 1 1 320px; }
 .kopbalk > .kop > :last-child { margin-bottom: 0; }
-.kopbalk > .kop > h1:last-child { margin-bottom: var(--s-4); } /* de basislijn van de titel op de basislijn van de tekst in schakelaar, filters en zoekveld (Tobias, 11 dec 2026, batch 10; tot dan op hun onderrand): die tekst staat 13 boven de onderrand van een veld van 36, de titel (DM Sans 32, regel 40) 9; 13 - 9 = 4 */
+.kopbalk > .kop > h1:last-child { margin-bottom: 0; } /* het midden van de titel op het midden van de tekst in schakelaar, filters en zoekveld (Tobias, 11 dec 2026, batch 10): midden van de x-hoogte (DM Sans 0,5 em); titel 32/40 met de basislijn 9 boven zijn onderrand, veldtekst 16 met de basislijn 13 boven de onderrand van 36: 9 + 8 = 13 + 4, dus onderranden gelijk */
 .kopbalk > .werkbalk { flex: 0 0 auto; max-width: 100%; margin: 24px 0 0 auto; }
 .kopbalk > .werkbalk input[type=search] { width: 440px; } /* anders telt de werkbalk het zoekveld te smal en breekt hij binnen zichzelf af */
 .kopbalk > .kop:has(~ .kopschakelaar) { flex-basis: 100%; }
