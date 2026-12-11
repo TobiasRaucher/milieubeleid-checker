@@ -342,7 +342,7 @@
      het hele blok is een link naar #uitstoot met de volledige grafiek. Geen raming, band of tooltip: dat staat op die pagina. */
   function miniGrafiek(houder, r) {
     const B = Math.max(240, houder.clientWidth || 400), H = 160;
-    const m = { t: 16, r: 8, b: 24, l: 8 };
+    const m = { t: 16, r: 0, b: 24, l: 8 }; // rechts 0: de doelstip eindigt waar de groene lijn van de kop eindigt (Tobias)
     const basis = r[0], laatst = r[r.length - 1], doel = JAREN.klimaat[JAREN.klimaat.length - 1], doelW = basis.waarde * (1 - doel.reductie);
     const x0 = basis.jaar, x1 = doel.jaar, ymax = Math.max(...r.map((p) => p.waarde));
     const X = (j) => m.l + ((j - x0) / (x1 - x0)) * (B - m.l - m.r);

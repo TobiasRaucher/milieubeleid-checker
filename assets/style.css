@@ -222,15 +222,17 @@ h3.groepkop { display: flex; align-items: center; gap: 8px; margin: 48px 0 16px;
 @media (min-width: 1000px) { .ov-top { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); } }
 .ov-top .ov-intro { margin: 0; max-width: none; }
 /* zonder kaart; bij aanwijzen verschijnt de kaart eromheen (16 erbuiten, zodat de inhoud op de kolomrand blijft) en de pijl wordt forest */
-.mi-mini { display: grid; grid-template-columns: minmax(0, 1fr) var(--s-48); align-items: center; margin: calc(-1 * var(--s-16)); padding: var(--s-16); border: 1px solid transparent; border-radius: var(--r-card); color: var(--ink); text-decoration: none; transition: border-color var(--d-kort) var(--ease), box-shadow var(--d-kort) var(--ease); }
+/* rijen: kop, grafiek; kolommen: inhoud, pijl (64, tot de rand van de kaart) */
+.mi-mini { display: grid; grid-template-columns: minmax(0, 1fr) var(--s-64); margin: calc(-1 * var(--s-16)); padding: var(--s-16) 0 var(--s-16) var(--s-16); border: 1px solid transparent; border-radius: var(--r-card); color: var(--ink); text-decoration: none; transition: border-color var(--d-kort) var(--ease), box-shadow var(--d-kort) var(--ease); }
 .mi-mini:hover { border-color: var(--line); box-shadow: var(--schaduw-2); }
 .mi-mini:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.mi-mini-kop { margin: 0 0 var(--s-16); padding-bottom: var(--s-8); box-shadow: inset 0 -2px var(--accent); font-size: var(--t-24); line-height: 30px; letter-spacing: var(--sp-24); font-weight: 600; color: var(--ink); }
+.mi-mini-kop { grid-column: 1; margin: 0 0 var(--s-16); padding-bottom: var(--s-8); box-shadow: inset 0 -2px var(--accent); font-size: var(--t-24); line-height: 30px; letter-spacing: var(--sp-24); font-weight: 600; color: var(--ink); }
 .mi-mini:hover .mi-mini-kop { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
-.mi-mini-inhoud { min-width: 0; } /* kop en grafiek; de pijl staat in een eigen kolom van 48, in het midden van de kaart */
-.mi-mini-plek { min-height: 160px; }
-.mi-mini > .ico { justify-self: center; width: 24px; height: 24px; stroke-width: 2; color: var(--muted); transition: color var(--d-kort) var(--ease), transform var(--d-kort) var(--ease); }
-.mi-mini:hover > .ico { color: var(--accent); transform: translateX(4px); }
+.mi-mini-plek { grid-column: 1; min-width: 0; min-height: 160px; }
+/* de pijl (28 in een vak van 40) midden tussen de groene lijn en de grijze as: lijn 16 boven de grafiek, as 136 erin (160 - 24); midden 60, vak 40 hoog: 40 onder de bovenkant van de grafiek */
+.mi-mini-pijl { grid-column: 2; grid-row: 2; justify-self: center; align-self: start; display: grid; place-items: center; width: 40px; height: 40px; margin-top: calc(var(--s-32) + var(--s-8)); border-radius: var(--r-control); color: var(--accent); transition: background-color var(--d-kort) var(--ease), color var(--d-kort) var(--ease); }
+.mi-mini-pijl .ico { width: 28px; height: 28px; stroke-width: 2; }
+.mi-mini:hover .mi-mini-pijl { background: var(--accent); color: var(--card); }
 .mi-nu { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 2 4; }
 .mi-sectie { margin-top: var(--ruimte-kop); }
 /* Net binnen: één doorlopende regel per item (soort in accent, datum, status of ministerie, titel, stille staart) */
