@@ -339,9 +339,11 @@ button.tchip[aria-pressed="true"] { background: var(--accent); border-color: var
 .kopbalk > .kop:has(+ .kopnaast) { flex: 0 0 auto; } /* Agenda en Wetgeving: titel, schakelaar en zoekveld op één rij (Tobias, 11 dec 2026) */
 .kopbalk > .kopnaast { flex: 0 0 auto; margin-top: 24px; }
 /* op de titelrij is de schakelaar even hoog als filters en zoekveld: 30 met 16, één rand om het geheel, geen binnenruimte */
-/* de kleine schakelaar (titelrij, onderdelen van een thema, soort en periode op Zoeken; 11 dec 2026, UI-plan batch 3): even hoog als filters en zoekveld, 30 met 16, één rand, geen binnenruimte */
-.kopnaast .schakelaar, .schakelaar.klein { gap: 0; padding: 0; border-color: var(--knop-rand); border-radius: var(--r-control); box-shadow: var(--schaduw-1); }
-.kopnaast .schakelaar a, .schakelaar.klein a, .schakelaar.klein button { min-height: calc(var(--h-15) - 2px); padding: 0 var(--s-16); font-size: var(--t-16); letter-spacing: 0; line-height: 24px; border-radius: calc(var(--r-control) - 1px); }
+/* de kleine schakelaar (titelrij, onderdelen van een thema, soort en periode op Zoeken; 11 dec 2026, UI-plan batch 3, variant B van Tobias): de vorm van de grote, 36 hoog met 16; filters en zoekveld op de titelrij zijn dan ook 36 */
+.kopnaast .schakelaar, .schakelaar.klein { gap: var(--s-4); padding: var(--s-4); } /* rand, hoek 12 en schaduw van .schakelaar; 26 + 2 × 4 + 2 × 1 = 36 */
+.kopnaast .schakelaar a, .schakelaar.klein a, .schakelaar.klein button { min-height: calc(var(--h-klein) - 10px); padding: 0 var(--s-16); font-size: var(--t-16); letter-spacing: 0; line-height: 24px; border-radius: var(--r-control); }
+.kopbalk .werkbalk input[type=search], .kopbalk .facet > summary { height: var(--h-klein); min-height: var(--h-klein); }
+.kopschakelaar ~ .werkbalk input[type=search] { width: 400px; } /* themapagina: zeven onderdelen en het zoekveld passen op één rij */
 .schakelaar.klein button { display: inline-flex; align-items: center; gap: var(--s-8); border: 0; background: transparent; font-family: inherit; font-weight: 500; color: var(--muted); white-space: nowrap; cursor: pointer; transition: background-color var(--d-kort) var(--ease), color var(--d-kort) var(--ease), box-shadow var(--d-kort) var(--ease); }
 .schakelaar.klein button:hover:not([aria-pressed="true"]):not(:disabled) { color: var(--ink); box-shadow: inset 0 0 0 1px var(--line-sterk); }
 .schakelaar.klein button[aria-pressed="true"] { background: var(--accent); color: var(--card); }
