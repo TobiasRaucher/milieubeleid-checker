@@ -161,17 +161,17 @@ nav.tabs:not(.glij) > a.active { background: var(--card); }
 /* Uitzondering op "geen breedte animeren": de aanduiding staat los van de opmaak (absolute positie), dus het kost niets. Zie DESIGN.md. */
 .tab-glij { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: var(--r-control); background: var(--card); opacity: 0; pointer-events: none; will-change: transform; transition: transform var(--d-lang) var(--ease), width var(--d-lang) var(--ease), opacity var(--d-kort) var(--ease); }
 /* Documenten: een tab met een menu in drie kolommen, per vraag (11 dec 2026) (hover, klik of pijl omlaag; Escape sluit) */
-.tab-menu { position: relative; } /* het menu hangt onder Documenten; de paginanamen lijnen uit met het woord Documenten (Tobias, 11 dec 2026) */
+.tab-menu { position: relative; } /* het menu hangt onder Documenten; linkerrand en namen lijnen uit met de knop (Tobias, 11 dec 2026) */
 .tab-knop .chev { width: 18px; height: 18px; vertical-align: 0; color: inherit; transition: transform var(--d-lang) var(--ease); }
-.tab-lijst { position: absolute; z-index: 2; top: calc(100% + 8px); left: -8px; width: max-content; min-width: 288px; padding: 8px 0; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-card); box-shadow: var(--schaduw-3); transform-origin: top left; opacity: 0; visibility: hidden; transform: translateY(-4px) scale(0.98); transition: opacity var(--d-kort) var(--ease), transform var(--d-kort) var(--ease), visibility 0s linear var(--d-kort); }
+.tab-lijst { position: absolute; z-index: 2; top: calc(100% + 8px); left: 0; width: max-content; min-width: 288px; padding: 8px 0; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-card); box-shadow: var(--schaduw-3); transform-origin: top left; opacity: 0; visibility: hidden; transform: translateY(-4px) scale(0.98); transition: opacity var(--d-kort) var(--ease), transform var(--d-kort) var(--ease), visibility 0s linear var(--d-kort); }
 .tab-lijst::before { content: ""; position: absolute; left: 0; right: 0; top: -16px; height: 16px; } /* brug: hover valt niet weg tussen knop en menu */
 .tab-menu:is(:hover:not(.dicht), .open) .tab-lijst, .tab-lijst:focus-within { opacity: 1; visibility: visible; transform: none; transition: opacity var(--d-kort) var(--ease), transform var(--d-kort) var(--ease), visibility 0s; }
 .tab-menu:is(:hover:not(.dicht), .open) .chev { transform: rotate(180deg); }
 .tab-menu:hover:not(.dicht, .open) :is(.tab-lijst, .chev) { transition-delay: 100ms; } /* alleen openen bij aanwijzen wacht even: langs het menu bewegen opent het niet (Tobias, 19 nov 2026) */
 /* één kolom: groepen onder elkaar, kop klein en grijs, een lijn tussen groepen; geen vakjes (Tobias, 11 dec 2026, batch 8) */
 .tab-groep + .tab-groep { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); }
-.tab-groepkop { margin: 0; padding: 4px 24px; font-size: var(--t-13); font-weight: 600; line-height: 20px; color: var(--muted); white-space: nowrap; }
-.tab-lijst a { display: flex; align-items: center; min-height: var(--h-klein); padding: 4px 24px; font-size: var(--t-20); letter-spacing: var(--sp-20); font-weight: 500; line-height: 28px; color: var(--ink); text-decoration: none; transition: background-color var(--d-kort) var(--ease), color var(--d-kort) var(--ease); }
+.tab-groepkop { margin: 0; padding: 4px 16px; font-size: var(--t-13); font-weight: 600; line-height: 20px; color: var(--muted); white-space: nowrap; }
+.tab-lijst a { display: flex; align-items: center; min-height: var(--h-klein); padding: 4px 16px; font-size: var(--t-20); letter-spacing: var(--sp-20); font-weight: 500; line-height: 28px; color: var(--ink); text-decoration: none; transition: background-color var(--d-kort) var(--ease), color var(--d-kort) var(--ease); }
 .tab-lijst a[aria-current] { box-shadow: inset 4px 0 var(--accent); font-weight: 600; }
 .tab-lijst a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
 .tab-lijst a:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
