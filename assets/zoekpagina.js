@@ -136,6 +136,8 @@
     if (!el) return;
     const P = zoekParams();
     const q = (P.get("q") || "").trim();
+    const h1 = $("#view > h1");
+    if (h1) h1.textContent = q ? `Zoekresultaten: ${q}` : "Zoeken"; // Tobias, 11 dec 2026
     if (!q) {
       el.innerHTML = `<div class="card zoektips">
         <p>Zoek in alle debatten, samenvattingen, wetsvoorstellen, moties, amendementen, Kamerbrieven en de agenda. </p>

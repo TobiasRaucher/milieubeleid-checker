@@ -146,7 +146,9 @@
   function tabelPagina(def, kop, voet, zoekhint, links = "", opRij = false) {
     const st = tabelStaat(def);
     const naast = links && opRij ? `<div class="kopnaast">${links}</div>` : "";
-    return { html: `<div class="kopbalk"><div class="kop">${kop}</div>${naast}${werkbalk(zoekhint, st.q, "", false)}${links && !opRij ? `<div class="kopschakelaar">${links}</div>` : ""}</div>
+    // schakelaar op een eigen rij (themapagina): de schakelaar links en het zoekveld rechts op die rij (Tobias, 11 dec 2026)
+    const onder = links && !opRij ? `<div class="kopschakelaar">${links}</div>` : "";
+    return { html: `<div class="kopbalk"><div class="kop">${kop}</div>${naast}${onder}${werkbalk(zoekhint, st.q, "", false)}</div>
       <div class="tablewrap"><table class="motietabel" data-tab="${def.tab}"><thead id="mkop">${tabelKoppen(def, st)}</thead><tbody id="mbody"></tbody></table></div>
       ${voet ? `<p class="small muted">${voet}</p>` : ""}`, bind: () => bindTabel(def, st) };
   }

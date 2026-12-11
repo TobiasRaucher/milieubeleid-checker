@@ -334,7 +334,8 @@ button.tchip[aria-pressed="true"] { background: var(--accent); border-color: var
 .kopbalk > .kop > h1:last-child { margin-bottom: calc(-1 * var(--s-8) - 1px); } /* de basislijn van de titel op de onderrand van zoekveld, filters en schakelaar, niet op de tekst erin (Tobias, 2 en 11 dec 2026); 9 is de ruimte onder de basislijn van DM Sans 32 bij regelhoogte 40 (gemeten 11 dec 2026: basislijn en onderrand op dezelfde pixel) */
 .kopbalk > .werkbalk { flex: 0 0 auto; max-width: 100%; margin: 24px 0 0 auto; }
 .kopbalk > .werkbalk input[type=search] { width: 440px; } /* anders telt de werkbalk het zoekveld te smal en breekt hij binnen zichzelf af */
-.kopbalk > .kopschakelaar { flex-basis: 100%; margin-top: var(--ruimte-kop); } /* themapagina en Wetgeving: de schakelaar op een eigen rij onder de titel; het zoekveld blijft op de titelrij, even groot als overal (3 dec 2026) */
+.kopbalk > .kop:has(~ .kopschakelaar) { flex-basis: 100%; }
+.kopbalk > .kopschakelaar { flex: 0 0 auto; margin-top: var(--ruimte-kop); } /* themapagina: de schakelaar op een eigen rij onder de titel, het zoekveld rechts op die rij (Tobias, 11 dec 2026) */
 .kopbalk > .kop:has(+ .kopnaast) { flex: 0 0 auto; } /* Agenda en Wetgeving: titel, schakelaar en zoekveld op één rij (Tobias, 11 dec 2026) */
 .kopbalk > .kopnaast { flex: 0 0 auto; margin-top: 24px; }
 /* op de titelrij is de schakelaar even hoog als filters en zoekveld: 30 met 16, één rand om het geheel, geen binnenruimte */
