@@ -231,7 +231,7 @@ h3.groepkop { display: flex; align-items: center; gap: 8px; margin: 48px 0 16px;
 .card.zoektips > h3, .tekstkaart > h3 { font-size: var(--t-16); letter-spacing: 0; font-weight: 600; margin-top: 24px; }
 .tekstkaart ul { margin: 16px 0; }
 .kaartvoet, .voetregel { margin-top: 16px; font-size: var(--t-13); }
-.kaartvoet { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.kaartvoet { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 16px; }
 /* voet van een kaart: haarlijn over de volle breedte, 8 rondom de knoppen (Tobias, 24 nov 2026) */
 .card > .kaartvoet { margin: var(--s-24) calc(-1 * var(--kaart-pad)) calc(-1 * var(--kaart-pad)); padding: var(--s-8); border-top: 1px solid var(--line); }
 .voetregel + .kaartvoet, .voetregel + div, .kaartvoet + .voetregel { margin-top: 4px; }
@@ -304,8 +304,9 @@ button.tchip[aria-pressed="true"] { background: var(--accent); border-color: var
 .chip.actief .ico { color: var(--muted); }
 .knop { display: inline-flex; justify-content: center; align-items: center; gap: 8px; min-height: var(--h-14); line-height: 20px; padding: 0 16px; border: 0; border-radius: var(--r-control); box-shadow: var(--schaduw-1); background: var(--accent); color: var(--card); text-decoration: none; font: inherit; font-size: var(--t-13); font-weight: 500; cursor: pointer; transition: background-color var(--d-kort) var(--ease), transform var(--d-kort) var(--ease); }
 .knop:hover { background: var(--accent-hover); color: var(--card); }
-.knop.licht { background: var(--page); color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent), var(--schaduw-1); }
-.knop.licht:hover { color: var(--accent-hover); background: var(--card); box-shadow: inset 0 0 0 1px var(--accent-hover), var(--schaduw-2); } /* 1px zoals elke andere aangewezen rand; de schaduw tilt hem op */
+/* één knopstijl per taak (UI-plan batch 5, 11 dec 2026): bosgroen gevuld voor de ene hoofdactie; al het andere (tweede acties, uitklappen: Toon agenda, Toon n moties, Toon meer) is onderstreepte tekst, zoals GOV.UK */
+.knop.licht, .debat .toggle.knop { min-height: 0; padding: 0; font-size: var(--t-16); line-height: 24px; background: none; box-shadow: none; color: var(--ink); font-weight: 500; text-decoration: underline; text-decoration-color: var(--line-sterk); text-underline-offset: 3px; }
+.knop.licht:hover, .debat .toggle.knop:hover { background: none; color: var(--accent); text-decoration-color: currentColor; }
 .knop:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .linkknop { position: relative; background: none; border: 0; color: var(--muted); font: inherit; font-size: var(--t-13); text-decoration: underline; text-decoration-color: var(--line-sterk); text-underline-offset: 3px; cursor: pointer; padding: 4px; line-height: 18px; transition: transform var(--d-kort) var(--ease); }
 .linkknop:hover { color: var(--accent); text-decoration-color: currentColor; }
@@ -673,9 +674,8 @@ dl.facts dd { margin: 0; max-width: var(--leesbreedte); }
 /* ===================== Samenvatting (uitklapbaar in de agenda) ===================== */
 .debat h4 { font-size: var(--t-16); font-weight: 600; color: var(--ink); margin: 24px 0 8px; } /* groepskop: 15/600 zoals .groepkop, .zkop en de weekkop */
 .debat .links { display: flex; flex-wrap: wrap; gap: 4px 24px; font-size: var(--t-13); margin-top: 4px; }
-.debat .toggle { margin-top: 16px; padding: 0 16px 0 16px; }
+.debat .toggle { margin-top: 16px; }
 .debat .toggle .pijltje { width: 16px; height: 16px; background: var(--chevron) center / 16px no-repeat; transition: transform var(--d-lang) var(--ease); }
-.debat .toggle:not(.licht) .pijltje { filter: brightness(0) invert(1); }
 .debat.open .toggle .pijltje { transform: rotate(180deg); }
 .debat .toggle .opn, .debat.open .toggle .dicht { display: none; }
 .debat.open .toggle .opn { display: inline; }
