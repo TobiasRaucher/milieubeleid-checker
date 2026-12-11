@@ -3146,6 +3146,119 @@
   ]
  },
  {
+  "Id": "a5b071d1-6013-422e-b081-2822ea5f56f5",
+  "Nummer": "2026A08334",
+  "Soort": "Plenair debat (debat)",
+  "Onderwerp": "Debat over energiearmoede",
+  "Datum": "2026-12-17T15:00:00+01:00",
+  "Aanvangstijd": "2026-12-17T15:00:00+01:00",
+  "Eindtijd": "2026-12-17T19:15:00+01:00",
+  "Locatie": null,
+  "Status": "Gepland",
+  "Voortouwnaam": "TK",
+  "Voortouwafkorting": "TK",
+  "Besloten": false,
+  "Noot": "Aangevraagd tijdens de <a href=\"https://parlisweb.tweedekamer.nl/parlis/activiteit.aspx?id=29e4b6cc-9e9a-42f2-8cb7-9c155a38eb77\">Regeling van werkzaamheden</a> van 10 november 2026<br />Verzoek inplanning vóór kerstreces bij de R<a href=\"https://parlisweb.tweedekamer.nl/Parlis/activiteit.aspx?id=c8335817-9e30-47d8-befb-3dce3a6f26ca\">egeling van werkzaamheden</a> van 24 november 2026 ",
+  "agendapunten": [],
+  "bewindspersonen": [
+   {
+    "naam": "J.A. Vijlbrief",
+    "functie": "minister van Sociale Zaken en Werkgelegenheid"
+   },
+   {
+    "naam": "S. van Veldhoven-van der Meer",
+    "functie": "minister van Klimaat en Groene Groei"
+   }
+  ],
+  "ministeries": [
+   "Klimaat en Groene Groei",
+   "Sociale Zaken en Werkgelegenheid"
+  ],
+  "voorzitter": null,
+  "deelnemers": [
+   {
+    "naam": "S.M. Beckerman",
+    "fractie": "SP",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "S.M. Beckerman",
+    "fractie": "SP",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "H. Vermeer",
+    "fractie": "BBB",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "C. Teunissen",
+    "fractie": "PvdD",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "P.A. Grinwis",
+    "fractie": "ChristenUnie",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "D.J. van den Berg",
+    "fractie": "JA21",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "L.A.J.M. Dassen",
+    "fractie": "Volt",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "I. el Abassi",
+    "fractie": "DENK",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "A.S. van Oosterhout",
+    "fractie": "PRO",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "H.D. Heutink",
+    "fractie": "Groep Markuszower",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "A. Kops",
+    "fractie": "PVV",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "M.E.E. de Beer",
+    "fractie": "VVD",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "S.J. Neijenhuis",
+    "fractie": "D66",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "S. Hamstra",
+    "fractie": "CDA",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "M.C.G. Keijzer",
+    "fractie": "Keijzer",
+    "functie": "Tweede Kamerlid"
+   }
+  ],
+  "zaal": "Plenaire zaal",
+  "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A08334",
+  "sectoren": [
+   "klimaat-energie"
+  ]
+ },
+ {
   "Id": "a48b0848-320c-4a1a-b208-c796f8a64197",
   "Nummer": "2026A02571",
   "Soort": "Commissiedebat",
@@ -3528,7 +3641,7 @@
     "stukken": []
    },
    {
-    "volgorde": 23,
+    "volgorde": 24,
     "onderwerp": "Koers “gezonde bodems”: Naar een gezonde bodem in Nederland",
     "zaken": [
      "2026Z27856"
@@ -3538,7 +3651,7 @@
     "stukken": []
    },
    {
-    "volgorde": 24,
+    "volgorde": 25,
     "onderwerp": "Toezegging stand van zaken milieuvergunningen Defensie",
     "zaken": [
      "2026Z27855"
@@ -4070,7 +4183,7 @@
   "Id": "5c85d98f-290e-4337-93d1-6f53b504e278",
   "Nummer": "2026A09349",
   "Soort": "Plenair debat (tweeminutendebat)",
-  "Onderwerp": "Tweeminutendebat Landbouw- en Visserijraad d.d. 14 en 15 december 2026 (21501-32, nr. 1863)",
+  "Onderwerp": "Tweeminutendebat Landbouw- en Visserijraad d.d. 14 en 15 december 2026 (21501-32-1863)",
   "Datum": "2026-12-10T10:15:00+01:00",
   "Aanvangstijd": "2026-12-10T10:15:00+01:00",
   "Eindtijd": "2026-12-10T10:40:00+01:00",
@@ -5408,7 +5521,7 @@
   "Id": "3fdb3676-dbdb-4fc5-ad70-fca5d64f5452",
   "Nummer": "2026A09193",
   "Soort": "Plenair debat (tweeminutendebat)",
-  "Onderwerp": "Tweeminutendebat Milieuraad d.d. 11 december 2026 (21501-08, nr. 1066)",
+  "Onderwerp": "Tweeminutendebat Milieuraad d.d. 11 december 2026 (21501-08-1066)",
   "Datum": "2026-12-08T16:15:00+01:00",
   "Aanvangstijd": "2026-12-08T16:15:00+01:00",
   "Eindtijd": "2026-12-08T16:35:00+01:00",
@@ -85912,107 +86025,6 @@
   ],
   "zaal": "Plenaire zaal",
   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A07232",
-  "sectoren": [
-   "klimaat-energie"
-  ]
- },
- {
-  "Id": "a5b071d1-6013-422e-b081-2822ea5f56f5",
-  "Nummer": "2026A08334",
-  "Soort": "Plenair debat (debat)",
-  "Onderwerp": "Debat over energiearmoede",
-  "Datum": null,
-  "Aanvangstijd": null,
-  "Eindtijd": null,
-  "Locatie": null,
-  "Status": "Gepland",
-  "Voortouwnaam": "TK",
-  "Voortouwafkorting": "TK",
-  "Besloten": false,
-  "Noot": "Aangevraagd tijdens de <a href=\"https://parlisweb.tweedekamer.nl/parlis/activiteit.aspx?id=29e4b6cc-9e9a-42f2-8cb7-9c155a38eb77\">Regeling van werkzaamheden</a> van 10 november 2026<br />Verzoek inplanning vóór kerstreces bij de R<a href=\"https://parlisweb.tweedekamer.nl/Parlis/activiteit.aspx?id=c8335817-9e30-47d8-befb-3dce3a6f26ca\">egeling van werkzaamheden</a> van 24 november 2026 ",
-  "agendapunten": [],
-  "bewindspersonen": [],
-  "ministeries": [],
-  "voorzitter": null,
-  "deelnemers": [
-   {
-    "naam": "S.M. Beckerman",
-    "fractie": "SP",
-    "functie": "Tweede Kamerlid"
-   },
-   {
-    "naam": "S.M. Beckerman",
-    "fractie": "SP",
-    "functie": "Tweede Kamerlid"
-   },
-   {
-    "naam": "H. Vermeer",
-    "fractie": "BBB",
-    "functie": "Tweede Kamerlid"
-   },
-   {
-    "naam": "C. Teunissen",
-    "fractie": "PvdD",
-    "functie": "Tweede Kamerlid"
-   },
-   {
-    "naam": "P.A. Grinwis",
-    "fractie": "ChristenUnie",
-    "functie": "Tweede Kamerlid"
-   },
-   {
-    "naam": "D.J. van den Berg",
-    "fractie": "JA21",
-    "functie": "Tweede Kamerlid"
-   },
-   {
-    "naam": "L.A.J.M. Dassen",
-    "fractie": "Volt",
-    "functie": "Tweede Kamerlid"
-   },
-   {
-    "naam": "I. el Abassi",
-    "fractie": "DENK",
-    "functie": "Tweede Kamerlid"
-   },
-   {
-    "naam": "A.S. van Oosterhout",
-    "fractie": "PRO",
-    "functie": "Tweede Kamerlid"
-   },
-   {
-    "naam": "H.D. Heutink",
-    "fractie": "Groep Markuszower",
-    "functie": "Tweede Kamerlid"
-   },
-   {
-    "naam": "A. Kops",
-    "fractie": "PVV",
-    "functie": "Tweede Kamerlid"
-   },
-   {
-    "naam": "M.E.E. de Beer",
-    "fractie": "VVD",
-    "functie": "Tweede Kamerlid"
-   },
-   {
-    "naam": "S.J. Neijenhuis",
-    "fractie": "D66",
-    "functie": "Tweede Kamerlid"
-   },
-   {
-    "naam": "S. Hamstra",
-    "fractie": "CDA",
-    "functie": "Tweede Kamerlid"
-   },
-   {
-    "naam": "M.C.G. Keijzer",
-    "fractie": "Keijzer",
-    "functie": "Tweede Kamerlid"
-   }
-  ],
-  "zaal": "Plenaire zaal",
-  "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A08334",
   "sectoren": [
    "klimaat-energie"
   ]

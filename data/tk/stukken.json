@@ -1,5 +1,64 @@
 [
  {
+  "id": "2026D65592",
+  "docId": "02f0dc5b-6eb9-4b61-8244-01949afb57ac",
+  "bestand": "DOCX",
+  "soort": "Schriftelijke vragen",
+  "datum": "2026-12-11",
+  "titel": null,
+  "onderwerp": "Nieuwe problemen met de fiscus dor verduurzamingsmaatregelen Nij Begun",
+  "zaak": "2026Z28278",
+  "ministerie": "Binnenlandse Zaken en Koninkrijksrelaties",
+  "ondertekenaar": "P.E. Heerma",
+  "functie": "minister van Binnenlandse Zaken en Koninkrijksrelaties",
+  "kamerstuk": null,
+  "dossiers": [],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/kamervragen/detail?id=2026Z28278&did=2026D65592",
+  "ministeries": [
+   "Binnenlandse Zaken en Koninkrijksrelaties"
+  ],
+  "indieners": [
+   {
+    "naam": "S.M. Beckerman",
+    "fractie": "SP",
+    "relatie": "Eerste ondertekenaar"
+   }
+  ]
+ },
+ {
+  "id": "2026D65595",
+  "docId": "0c35d5e8-c3b0-4176-b4ea-ff57729bb57b",
+  "bestand": "DOCX",
+  "soort": "Schriftelijke vragen",
+  "datum": "2026-12-11",
+  "titel": null,
+  "onderwerp": "Sectorakkoord Gaswinning",
+  "zaak": "2026Z28282",
+  "ministerie": "Economische Zaken en Klimaat",
+  "ondertekenaar": "J. de Bat",
+  "functie": "staatssecretaris van Economische Zaken en Klimaat",
+  "kamerstuk": null,
+  "dossiers": [],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/kamervragen/detail?id=2026Z28282&did=2026D65595",
+  "ministeries": [
+   "Economische Zaken en Klimaat",
+   "Klimaat en Groene Groei"
+  ],
+  "indieners": [
+   {
+    "naam": "A.S. van Oosterhout",
+    "fractie": "PRO",
+    "relatie": "Eerste ondertekenaar"
+   }
+  ]
+ },
+ {
   "id": "2026D65188",
   "docId": "b611e0c4-90a0-4ec1-a7c0-30950c27a5f3",
   "bestand": "DOCX",
@@ -13328,7 +13387,7 @@
    {
     "id": "2026D58220",
     "docId": "eeb9cc04-0c94-48fb-9d49-0f1c6787d616",
-    "bestand": "DOCX",
+    "bestand": "PDF",
     "datum": "2026-11-16",
     "link": "https://www.tweedekamer.nl/kamerstukken/kamervragen/detail?id=2026Z21047&did=2026D58220"
    }
