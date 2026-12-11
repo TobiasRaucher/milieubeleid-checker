@@ -2734,7 +2734,9 @@
    {
     "volgorde": 12,
     "onderwerp": "Volgende stap locatiekeuze kernenergie",
-    "zaken": [],
+    "zaken": [
+     "2026Z28331"
+    ],
     "besluiten": [],
     "voorstel": true,
     "stukken": []
@@ -2742,7 +2744,9 @@
    {
     "volgorde": 13,
     "onderwerp": "De voortgang van collectieve warmte eind 2026",
-    "zaken": [],
+    "zaken": [
+     "2026Z28370"
+    ],
     "besluiten": [],
     "voorstel": true,
     "stukken": []
@@ -3385,7 +3389,7 @@
     "functie": "Tweede Kamerlid"
    },
    {
-    "naam": "C. Teunissen",
+    "naam": "D.D. Mathijsen",
     "fractie": "PvdD",
     "functie": "Tweede Kamerlid"
    },
@@ -3657,6 +3661,11 @@
    {
     "naam": "C.A. (Chris) Jansen",
     "fractie": "PVV",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "M. Goudzwaard",
+    "fractie": "JA21",
     "functie": "Tweede Kamerlid"
    }
   ],
@@ -3958,22 +3967,6 @@
     ],
     "besluiten": [],
     "voorstel": true,
-    "stukken": []
-   },
-   {
-    "volgorde": 22,
-    "onderwerp": "RED-III: Verlenging brandstoftransitieverplichting en maatregelen vertraagde Belgische implementatie",
-    "zaken": [],
-    "besluiten": [],
-    "voorstel": false,
-    "stukken": []
-   },
-   {
-    "volgorde": 23,
-    "onderwerp": "Implementatie Richtlijn Industriële Emissies (Rie)",
-    "zaken": [],
-    "besluiten": [],
-    "voorstel": false,
     "stukken": []
    },
    {

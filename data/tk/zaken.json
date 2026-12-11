@@ -331,7 +331,7 @@
   ],
   "document": "2026D65083",
   "docId": "fc9dfc8e-cf8c-4c35-8014-0591466c534c",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "volgnummer": 1867,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z28102&did=2026D65083",
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z28102",
@@ -500,7 +500,7 @@
   ],
   "document": "2026D65082",
   "docId": "29e19e5b-39b0-4123-8013-ef15545ef71e",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "volgnummer": 1866,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z28101&did=2026D65082",
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z28101",
@@ -674,7 +674,7 @@
   ],
   "document": "2026D65084",
   "docId": "72edb896-9f0b-4bcd-bb2c-ed589c9484c5",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "volgnummer": 1868,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z28104&did=2026D65084",
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z28104",
@@ -843,7 +843,7 @@
   ],
   "document": "2026D65086",
   "docId": "e8957d9d-fa97-445f-a037-89da04ff3ee6",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "volgnummer": 1869,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z28105&did=2026D65086",
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z28105",
@@ -1017,7 +1017,7 @@
   ],
   "document": "2026D65090",
   "docId": "ba207d41-e1ee-4613-882a-0972cc323c74",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "volgnummer": 1871,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z28108&did=2026D65090",
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z28108",
@@ -1186,7 +1186,7 @@
   ],
   "document": "2026D65081",
   "docId": "49c510dd-9302-4d79-8bac-8d9f7b9ff4d2",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "volgnummer": 1865,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z28100&did=2026D65081",
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z28100",
@@ -1355,7 +1355,7 @@
   ],
   "document": "2026D65080",
   "docId": "258ebaad-ba19-4dcd-bd50-a067a08fdd43",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "volgnummer": 1864,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z28099&did=2026D65080",
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z28099",
@@ -1418,7 +1418,7 @@
   ],
   "document": "2026D65282",
   "docId": "8e3a546a-4556-45bc-ab52-c8d8cb5db57a",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "volgnummer": 2483,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z28200&did=2026D65282",
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z28200",
@@ -1480,7 +1480,7 @@
   ],
   "document": "2026D65283",
   "docId": "e5ab0813-60ad-4451-a053-9e31fbbc5f86",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "volgnummer": 2484,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z28201&did=2026D65283",
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z28201",
@@ -4832,186 +4832,6 @@
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z27147"
  },
  {
-  "id": "0a6fba80-a11d-4b44-b8c6-7dc92670fda4",
-  "nummer": "2026Z27261",
-  "soort": "Motie",
-  "titel": "Vaststelling van de begrotingsstaten van Volkshuisvesting en Ruimtelijke Ordening (XXII) voor het jaar 2027",
-  "onderwerp": "Motie van het lid Wiersma c.s. over onderdelen van de Nota Ruimte die voorzienbaarheid creëren niet definitief vastleggen zolang niet is geborgd dat grondeigenaren voor schaduwschade kunnen worden gecompenseerd ",
-  "citeertitel": null,
-  "gestartOp": "2026-12-03",
-  "vergaderjaar": "2026-2027",
-  "afgedaan": true,
-  "kabinetsappreciatie": "Ontraden",
-  "behandelstatus": null,
-  "dossiers": [
-   {
-    "nummer": 37020,
-    "toevoeging": "XXII",
-    "titel": "Vaststelling van de begrotingsstaten van Volkshuisvesting en Ruimtelijke Ordening (XXII) voor het jaar 2027"
-   }
-  ],
-  "indieners": [
-   {
-    "naam": "A.J. Flach",
-    "fractie": "SGP",
-    "relatie": "Medeindiener"
-   },
-   {
-    "naam": "P.A. Grinwis",
-    "fractie": "ChristenUnie",
-    "relatie": "Medeindiener"
-   },
-   {
-    "naam": "F.M. Wiersma",
-    "fractie": "BBB",
-    "relatie": "Indiener"
-   }
-  ],
-  "ministerie": null,
-  "besluiten": [
-   {
-    "soort": "Stemmen - verworpen",
-    "tekst": "Verworpen.",
-    "stemmingssoort": "Met handopsteken",
-    "datum": "2026-12-08",
-    "stemmen": [
-     {
-      "fractie": "CDA",
-      "naam": "CDA",
-      "soort": "Tegen",
-      "zetels": 18
-     },
-     {
-      "fractie": "PVV",
-      "naam": "PVV",
-      "soort": "Voor",
-      "zetels": 19
-     },
-     {
-      "fractie": "D66",
-      "naam": "D66",
-      "soort": "Tegen",
-      "zetels": 26
-     },
-     {
-      "fractie": "FVD",
-      "naam": "FVD",
-      "soort": "Voor",
-      "zetels": 7
-     },
-     {
-      "fractie": "VVD",
-      "naam": "VVD",
-      "soort": "Tegen",
-      "zetels": 22
-     },
-     {
-      "fractie": "Groep Markuszower",
-      "naam": "Groep Markuszower",
-      "soort": "Voor",
-      "zetels": 7
-     },
-     {
-      "fractie": "50PLUS",
-      "naam": "50PLUS",
-      "soort": "Tegen",
-      "zetels": 2
-     },
-     {
-      "fractie": "PRO",
-      "naam": "PRO",
-      "soort": "Tegen",
-      "zetels": 20
-     },
-     {
-      "fractie": "Volt",
-      "naam": "Volt",
-      "soort": "Tegen",
-      "zetels": 1
-     },
-     {
-      "fractie": "Keijzer",
-      "naam": "Keijzer",
-      "soort": "Voor",
-      "zetels": 1
-     },
-     {
-      "fractie": "PvdD",
-      "naam": "PvdD",
-      "soort": "Tegen",
-      "zetels": 3
-     },
-     {
-      "fractie": "JA21",
-      "naam": "JA21",
-      "soort": "Voor",
-      "zetels": 9
-     },
-     {
-      "fractie": "DENK",
-      "naam": "DENK",
-      "soort": "Tegen",
-      "zetels": 3
-     },
-     {
-      "fractie": "SGP",
-      "naam": "SGP",
-      "soort": "Voor",
-      "zetels": 3
-     },
-     {
-      "fractie": "SP",
-      "naam": "SP",
-      "soort": "Tegen",
-      "zetels": 3
-     },
-     {
-      "fractie": "ChristenUnie",
-      "naam": "ChristenUnie",
-      "soort": "Voor",
-      "zetels": 3
-     },
-     {
-      "fractie": "BBB",
-      "naam": "BBB",
-      "soort": "Voor",
-      "zetels": 3
-     }
-    ]
-   },
-   {
-    "soort": "Ingediend",
-    "tekst": "Ingediend",
-    "stemmingssoort": null,
-    "datum": "2026-12-03",
-    "stemmen": []
-   }
-  ],
-  "uitslag": "verworpen",
-  "stemtelling": {
-   "voor": 52,
-   "tegen": 98,
-   "datum": "2026-12-08"
-  },
-  "sectoren": [
-   "ruimte-mobiliteit"
-  ],
-  "document": "2026D63199",
-  "docId": "4d9b54a5-7e25-4d46-b66a-baa1171cdd2c",
-  "bestand": "PDF",
-  "volgnummer": 47,
-  "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z27261&did=2026D63199",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z27261",
-  "zoekterm": "Nota Ruimte",
-  "ingediendBij": {
-   "Nummer": "2026A08908",
-   "Soort": "Plenair debat (wetgeving)",
-   "Onderwerp": "Begroting Volkshuisvesting en Ruimtelijke Ordening (37020-XXII) voortzettting",
-   "Datum": "2026-12-03T10:16:00+01:00",
-   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A08908"
-  }
- },
- {
   "id": "6793b76b-3c68-4ba1-bffc-0009900075a1",
   "nummer": "2026Z27272",
   "soort": "Amendement",
@@ -5671,6 +5491,185 @@
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z27188&did=2026D63071",
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z27188",
   "ingediendBij": null
+ },
+ {
+  "id": "0a6fba80-a11d-4b44-b8c6-7dc92670fda4",
+  "nummer": "2026Z27261",
+  "soort": "Motie",
+  "titel": "Vaststelling van de begrotingsstaten van Volkshuisvesting en Ruimtelijke Ordening (XXII) voor het jaar 2027",
+  "onderwerp": "Motie van het lid Wiersma c.s. over onderdelen van de Nota Ruimte die voorzienbaarheid creëren niet definitief vastleggen zolang niet is geborgd dat grondeigenaren voor schaduwschade kunnen worden gecompenseerd ",
+  "citeertitel": null,
+  "gestartOp": "2026-12-03",
+  "vergaderjaar": "2026-2027",
+  "afgedaan": true,
+  "kabinetsappreciatie": "Ontraden",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 37020,
+    "toevoeging": "XXII",
+    "titel": "Vaststelling van de begrotingsstaten van Volkshuisvesting en Ruimtelijke Ordening (XXII) voor het jaar 2027"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "A.J. Flach",
+    "fractie": "SGP",
+    "relatie": "Medeindiener"
+   },
+   {
+    "naam": "P.A. Grinwis",
+    "fractie": "ChristenUnie",
+    "relatie": "Medeindiener"
+   },
+   {
+    "naam": "F.M. Wiersma",
+    "fractie": "BBB",
+    "relatie": "Indiener"
+   }
+  ],
+  "ministerie": null,
+  "besluiten": [
+   {
+    "soort": "Stemmen - verworpen",
+    "tekst": "Verworpen.",
+    "stemmingssoort": "Met handopsteken",
+    "datum": "2026-12-08",
+    "stemmen": [
+     {
+      "fractie": "CDA",
+      "naam": "CDA",
+      "soort": "Tegen",
+      "zetels": 18
+     },
+     {
+      "fractie": "PVV",
+      "naam": "PVV",
+      "soort": "Voor",
+      "zetels": 19
+     },
+     {
+      "fractie": "D66",
+      "naam": "D66",
+      "soort": "Tegen",
+      "zetels": 26
+     },
+     {
+      "fractie": "FVD",
+      "naam": "FVD",
+      "soort": "Voor",
+      "zetels": 7
+     },
+     {
+      "fractie": "VVD",
+      "naam": "VVD",
+      "soort": "Tegen",
+      "zetels": 22
+     },
+     {
+      "fractie": "Groep Markuszower",
+      "naam": "Groep Markuszower",
+      "soort": "Voor",
+      "zetels": 7
+     },
+     {
+      "fractie": "50PLUS",
+      "naam": "50PLUS",
+      "soort": "Tegen",
+      "zetels": 2
+     },
+     {
+      "fractie": "PRO",
+      "naam": "PRO",
+      "soort": "Tegen",
+      "zetels": 20
+     },
+     {
+      "fractie": "Volt",
+      "naam": "Volt",
+      "soort": "Tegen",
+      "zetels": 1
+     },
+     {
+      "fractie": "Keijzer",
+      "naam": "Keijzer",
+      "soort": "Voor",
+      "zetels": 1
+     },
+     {
+      "fractie": "PvdD",
+      "naam": "PvdD",
+      "soort": "Tegen",
+      "zetels": 3
+     },
+     {
+      "fractie": "JA21",
+      "naam": "JA21",
+      "soort": "Voor",
+      "zetels": 9
+     },
+     {
+      "fractie": "DENK",
+      "naam": "DENK",
+      "soort": "Tegen",
+      "zetels": 3
+     },
+     {
+      "fractie": "SGP",
+      "naam": "SGP",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "SP",
+      "naam": "SP",
+      "soort": "Tegen",
+      "zetels": 3
+     },
+     {
+      "fractie": "ChristenUnie",
+      "naam": "ChristenUnie",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "BBB",
+      "naam": "BBB",
+      "soort": "Voor",
+      "zetels": 3
+     }
+    ]
+   },
+   {
+    "soort": "Ingediend",
+    "tekst": "Ingediend",
+    "stemmingssoort": null,
+    "datum": "2026-12-03",
+    "stemmen": []
+   }
+  ],
+  "uitslag": "verworpen",
+  "stemtelling": {
+   "voor": 52,
+   "tegen": 98,
+   "datum": "2026-12-08"
+  },
+  "sectoren": [
+   "ruimte-mobiliteit"
+  ],
+  "document": "2026D63199",
+  "docId": "4d9b54a5-7e25-4d46-b66a-baa1171cdd2c",
+  "bestand": "PDF",
+  "volgnummer": 47,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z27261&did=2026D63199",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z27261",
+  "ingediendBij": {
+   "Nummer": "2026A08908",
+   "Soort": "Plenair debat (wetgeving)",
+   "Onderwerp": "Begroting Volkshuisvesting en Ruimtelijke Ordening (37020-XXII) voortzettting",
+   "Datum": "2026-12-03T10:16:00+01:00",
+   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A08908"
+  }
  },
  {
   "id": "a765fa45-c59f-4283-84f9-ee09288ea461",
@@ -58726,8 +58725,7 @@
   "uitslag": "aangehouden",
   "stemtelling": null,
   "sectoren": [
-   "natuur-stikstof-landbouw",
-   "ruimte-mobiliteit"
+   "natuur-stikstof-landbouw"
   ],
   "document": "2026D47228",
   "docId": "cb077146-e9ee-4f8b-9e04-2a1fd44cdde3",
