@@ -195,7 +195,8 @@
   // Geeft (x) => [param, sleutel] voor MRThemas.lijstHref.
   function stukRij(stukken) {
     const rij = new Map(vraagRijen(stukken, [], "").flatMap((r) => [r.vraag, r.verslag, ...r.antwoorden].filter(Boolean).map((x) => [x.id, r.id])));
-    return (x) => (isBrief(x) ? ["kamerbrieven", x.id] : ["kamervragen", rij.get(x.id) || x.id]);
+    // een verslag van schriftelijk overleg staat op Debatten (sinds 12 dec 2026)
+    return (x) => (isBrief(x) ? ["kamerbrieven", x.id] : x.soort === "Verslag van een schriftelijk overleg" ? ["debatten", x.id] : ["kamervragen", rij.get(x.id) || x.id]);
   }
 
   const FEED_ORDE = { Wetgeving: 0, Stemming: 1, Ingediend: 2, Stuk: 3 };
