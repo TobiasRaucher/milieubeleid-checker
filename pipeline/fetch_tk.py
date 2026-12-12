@@ -729,6 +729,51 @@ def commissieverzoeken(start, sect):
     return uit[::-1]
 
 
+MAANDEN_NL = "januari februari maart april mei juni juli augustus september oktober november december".split()
+_PP = re.compile(r"^Position paper (?:van )?(?P<org>.+?) (?:t\.?b\.?v\.?|ten behoeve van|voor) (?:het |de )?(?P<rest>.+)$", re.I)
+_PP_DATUM = re.compile(r"(\d{1,2}) (" + "|".join(MAANDEN_NL) + r") (\d{4})", re.I)
+_PP_SOORTEN = ("Rondetafelgesprek", "Hoorzitting", "Technische briefing", "Gesprek")
+
+
+def pp_koppel(onderwerp, per_dag):
+    """Organisatie en gesprek bij een position paper uit de titel ("Position paper HTM t.b.v. rondetafelgesprek X d.d. 11 maart 2026").
+    Het gesprek: een gevolgde activiteit op die dag (rondetafelgesprek, hoorzitting, briefing) met de meeste woorden gemeen; anders None."""
+    m = _PP.match(onderwerp)
+    d = _PP_DATUM.search(onderwerp)
+    if not m or not d:
+        return None, None
+    dag = f"{d.group(3)}-{MAANDEN_NL.index(d.group(2).lower()) + 1:02d}-{int(d.group(1)):02d}"
+    woorden = set(re.findall(r"\w{4,}", m.group("rest").lower()))
+    gemeen = lambda a: len(woorden & set(re.findall(r"\w{4,}", (a.get("Onderwerp") or "").lower())))
+    kand = per_dag.get(dag, [])
+    best = max(kand, key=gemeen, default=None)
+    return m.group("org").strip(), best if best and (gemeen(best) or len(kand) == 1) else None
+
+
+def position_papers(start, act_lijst):
+    """Position papers bij de rondetafelgesprekken, hoorzittingen en briefings die de checker volgt (sinds 12 dec 2026)."""
+    per_dag = {}
+    for a in act_lijst:
+        if a.get("Soort") in _PP_SOORTEN and a.get("Datum"):
+            per_dag.setdefault(a["Datum"][:10], []).append(a)
+    rec = odata("Document", {"$filter": f"Verwijderd eq false and Soort eq 'Position paper' and Datum ge {start}T00:00:00Z",
+                             "$select": "Id,DocumentNummer,Onderwerp,Datum,ContentType", "$orderby": "Datum desc,Id",
+                             "$expand": "Zaak($select=Nummer)"}, max_pages=40)
+    uit, los = [], 0
+    for d in rec:
+        onderwerp = re.sub(r"\s+", " ", d.get("Onderwerp") or "").strip()
+        org, act = pp_koppel(onderwerp, per_dag)
+        if not act:
+            los += 1
+            continue
+        zaak = next((z.get("Nummer") for z in d.get("Zaak") or []), None)
+        uit.append({"id": d["DocumentNummer"], "docId": d["Id"], "bestand": bestandssoort(d.get("ContentType")), "datum": (d.get("Datum") or "")[:10],
+                    "organisatie": org, "onderwerp": onderwerp, "zaak": zaak, "activiteit": act["Nummer"],
+                    "link": f"https://www.tweedekamer.nl/kamerstukken/detail?id={zaak}&did={d['DocumentNummer']}" if zaak else None})
+    log(f"== {len(uit)} position papers bij gevolgde gesprekken ({los} bij andere)")
+    return uit
+
+
 def toezeggingen(start, act_nummers):
     """Officiële toezeggingen (toezeggingenregister Tweede Kamer) bij gevolgde activiteiten."""
     cfg = CONFIG.get("toezeggingen", {})
@@ -1275,6 +1320,8 @@ def main():
     # 11. de tekst van moties en amendementen (data/tk/teksten.json; zie pipeline/teksten.py)
     teksten_telling = stap("teksten", teksten.bijwerken, zaken_lijst)
     n["aantalToezeggingen"] = schrijf("toezeggingen.json", tz_lijst)
+    # 12. position papers bij gevolgde rondetafelgesprekken (Inbreng; data/tk/positionpapers.json)
+    n["aantalPositionPapers"] = schrijf("positionpapers.json", stap("position papers", position_papers, start, act_lijst, anders=[]))
     # aantallen: wat nu in de bestanden staat; een mislukte stap laat de vorige data staan en staat in fouten
     schrijf("meta.json", {
         "bijgewerkt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
