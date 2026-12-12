@@ -146,6 +146,7 @@ Elk met het hoofddocument (memorie van toelichting of jaarverslag) met `zaak`, `
 - `themas_review.js`: wekelijkse review (zie `assets/CLAUDE.md`, Thema's).
 - `mijlpaalkandidaten.py`: zinnen in Kamerbrieven met een moment ("eerste kwartaal van 2027", "voor de zomer") en een stap
   (consultatie, wetsvoorstel, besluit, strategie); print kandidaten, wijzigt niets. Leest de brieven via `bron.py` (netwerk).
+- `verken.py` (eenmalig, 12 dec 2026): telt per documentsoort, zaaksoort en Staatsblad/Staatscourant-rubriek de laatste 12 maanden (totaal en binnen de selectie) en de position papers bij rondetafelgesprekken, in `data/tk/verkenning.json`. Draait in `update.yml` alleen zolang dat bestand ontbreekt; weg zodra de nieuwe documentsoorten gebouwd zijn.
 - `controle.py`: de controle in `controle.yml`; schrijft alleen het issue, niets in `data/`. Grenzen staan bovenin het script.
 - `versie.js`: zet `?v=<hash van de inhoud>` bij elk bestand uit `assets/` in `index.html`.
 
