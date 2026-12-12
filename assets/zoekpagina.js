@@ -4,10 +4,11 @@
   "use strict";
   const { S, $, esc, nl, hoofd, fmtKort, sortKey, dagKort, MAANDEN, VANDAAG, soortTag, uitslagPill, statusPill, zaakVanNr, laadTeksten } = window.MRKern;
   const { plusDagen } = window.MRRegels;
+  const { agendaType } = window.MRThemas;
   const { themaCel } = window.MRTabel; // één thema plus "+n", zoals in de tabellen (UI-plan batch 4)
   // Zoekresultaat: vergaderingen naar de Agenda op dat type (geweest: Terugblik), documenten naar hun lijstpagina
   const zoekSoortTag = (d) => (["agenda", "debatten"].includes(d.cat)
-    ? soortTag(d.soort, `#agenda?type=${encodeURIComponent(d.soort.replace(/ \(niet samengevat\)$/, ""))}${d.cat === "debatten" ? "&terugblik=1" : ""}`)
+    ? soortTag(d.soort, "#agenda?" + new URLSearchParams([["type", agendaType(d.soort.replace(/ \(niet samengevat\)$/, ""))], ["terugblik", d.cat === "debatten" ? "1" : ""]].filter(([, v]) => v)).toString().replace(/\+/g, "%20"))
     : soortTag(d.soort));
   // De index (assets/zoek.js) wordt pas gebouwd bij de eerste zoekopdracht.
   // Alles wat de resultaten bepaalt staat in de URL: #zoeken?q=…&cat=moties&periode=maand&wie=f:pvv

@@ -8,7 +8,7 @@
   const tijdTekst = (i) => (i.tijd || "").startsWith("tot ") ? "uiterlijk " + i.tijd.slice(4) : (i.tijd || "") + (i.tijd && i.eind ? "–" + i.eind : "");
   const tijdHtml = (i) => (i.tijd || "").startsWith("tot ") ? `<span class="tl-pre">uiterlijk</span> ${esc(i.tijd.slice(4))}`
     : esc(i.tijd || "") + (i.tijd && i.eind ? `<span class="tl-eind">–${esc(i.eind)}</span>` : "");
-  const { dagNL, korteTitel, kamerstuk, tkUrl, motieHref } = window.MRThemas;
+  const { dagNL, korteTitel, kamerstuk, tkUrl, motieHref, AGENDA_TYPES, agendaType } = window.MRThemas;
   const { plusDagen, tijdNL, opK } = window.MRRegels;
   const { docRegel } = window.MRDocument;
   const { nlSort, opVolgorde, hashQuery, tabelStaat, tabelQuery, tabelPast, tabelGefilterd, werkbalk, tekenWerkbalk, bindWerkbalk, meldAantal } = window.MRTabel;
@@ -27,7 +27,8 @@
     : `<a href="${esc(extern)}" target="_blank" rel="noopener">`);
   const minderBeweging = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  const agendaTypeTag = (type) => soortTag(type, `#agenda?type=${encodeURIComponent(type)}`);
+  // de tag toont het echte type; de link filtert op de vaste optie waar het onder valt (agendaType)
+  const agendaTypeTag = (type) => (agendaType(type) ? soortTag(type, `#agenda?type=${encodeURIComponent(agendaType(type))}`) : soortTag(type));
   // Komt eraan (MRRegels komend()): ruim gevuld (KOMT_MAX); na het tekenen haalt passKomtEraan() regels weg tot de kaart niet langer is dan Net binnen.
   const KOMT_MAX = 15;
   // vandaag en de eindtijd (of het tijdstip van de stemmingen) is voorbij: geweest, ook als de Kamer hem nog op Gepland heeft staan (3 dec 2026)
@@ -83,7 +84,7 @@
   // filters van de werkbalk; thema's in de vaste volgorde uit THEMAS, de rest op aantal
   const opAantal = (vs, tel) => [...vs].sort((a, b) => tel.get(b) - tel.get(a) || nlSort.compare(a, b));
   const AGENDA_FILTERS = {
-    type: { label: "Type", waarden: (i) => arr(i.type), orde: opAantal, tekst: (v) => esc(v) },
+    type: { label: "Type", waarden: (i) => arr(agendaType(i.type)), orde: () => AGENDA_TYPES, tekst: (v) => esc(v) },
     ministerie: { label: "Ministerie", waarden: (i) => arr(i.ministerie), orde: opAantal, tekst: (v) => esc(v) },
     thema: { label: "Thema", waarden: (i) => arr(i.thema), orde: (vs) => opVolgorde(S.T.lijst.map((t) => t.slug))(vs), tekst: (v) => esc(S.T.naam(v)) },
   };

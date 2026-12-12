@@ -138,6 +138,14 @@
   // naam van een soort vergadering voor de lezer (site, zoeken en agenda.ics)
   const TYPE_NORM = { "Plenair debat (tweeminutendebat)": "Tweeminutendebat", "Plenair debat (interpellatie)": "Interpellatie", "Plenair debat (debat)": "Plenair debat", "Plenair debat (dertigledendebat)": "Dertigledendebat", "Plenair debat (initiatiefwetgeving)": "Plenair debat (wetgeving)", "Inbreng verslag (wetsvoorstel)": "Inbreng verslag" };
   const typeNaam = (s) => TYPE_NORM[s] || s || "Overig";
+  // vaste opties van het filter Type op de Agenda (Tobias, 12 dec 2026): altijd alle veertien, in deze volgorde
+  const AGENDA_TYPES = ["Plenaire debatten", "Tweeminutendebatten", "Dertigledendebatten", "Wetsbehandelingen", "Regeling van werkzaamheden", "Vragenuur", "Stemmingen", "Spoeddebat", "Procedurevergadering", "Commissiedebat", "Nota- en wetgevingsoverleg (NO/WGO)", "Schriftelijk overleg", "Technische briefing", "Rondetafelgesprek"];
+  const AGENDA_TYPE_REGEL = [[/regeling van werkzaamheden/i, "Regeling van werkzaamheden"], [/vragenuur|mondelinge vragen/i, "Vragenuur"], [/^stemming/i, "Stemmingen"], [/spoeddebat/i, "Spoeddebat"]];
+  const AGENDA_TYPE_VAST = { "Plenair debat": "Plenaire debatten", Interpellatie: "Plenaire debatten", Debat: "Plenaire debatten", Tweeminutendebat: "Tweeminutendebatten", Dertigledendebat: "Dertigledendebatten", "Plenair debat (wetgeving)": "Wetsbehandelingen", Procedurevergadering: "Procedurevergadering", Commissiedebat: "Commissiedebat", Notaoverleg: AGENDA_TYPES[10], Wetgevingsoverleg: AGENDA_TYPES[10], "Inbreng schriftelijk overleg": "Schriftelijk overleg", "Technische briefing": "Technische briefing", Rondetafelgesprek: "Rondetafelgesprek" };
+  // voorlopig (Tobias, 12 dec 2026): deze soorten horen bij een bestaande optie
+  const AGENDA_TYPE_VOORLOPIG = { "Inbreng feitelijke vragen": "Schriftelijk overleg", "Inbreng verslag": "Schriftelijk overleg", Gesprek: "Rondetafelgesprek", Hoorzitting: "Rondetafelgesprek" };
+  // optie van het filter Type bij een genormaliseerd type (typeNaam); "" als geen optie past (eigen mijlpalen)
+  const agendaType = (type) => (AGENDA_TYPE_REGEL.find(([re]) => re.test(type || "")) || [])[1] || AGENDA_TYPE_VAST[type] || AGENDA_TYPE_VOORLOPIG[type] || "";
 
   /* ---------- Kerndocumenten ----------
      De handmatige lijst (data/kerndocumenten.json) plus de begrotingsstukken die fetch_tk.py opzoekt (data/tk/begrotingen.json),
@@ -358,5 +366,5 @@
     return `https://www.tweedekamer.nl/zoeken?q=${encodeURIComponent(z.nummer)}`;
   }
 
-  return { THEMAS, SOORTEN, maak, tkUrl, kerndocumenten, kerndocReeksen, metRapport, norm, agendaSleutel, bronItems, themasVoor, sortKey, onthoud, samenvattingPerActiviteit, eigenAgenda, lijstHref, motieHref, wetHref, achternaam, korteTitel, stukTitel, stukSoort, kamerstukLabel, verzoekTitel, typeNaam, kamerstuk, fractie, isDebat, dagNL };
+  return { THEMAS, SOORTEN, maak, tkUrl, kerndocumenten, kerndocReeksen, metRapport, norm, agendaSleutel, bronItems, themasVoor, sortKey, onthoud, samenvattingPerActiviteit, eigenAgenda, lijstHref, motieHref, wetHref, achternaam, korteTitel, stukTitel, stukSoort, kamerstukLabel, verzoekTitel, typeNaam, AGENDA_TYPES, agendaType, kamerstuk, fractie, isDebat, dagNL };
 });
