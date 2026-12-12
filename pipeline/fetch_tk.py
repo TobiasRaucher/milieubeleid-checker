@@ -556,8 +556,11 @@ def stukken(start):
     return [x for x in koppel_vraag_antwoord(kandidaten) if x["sectoren"]]
 
 
+VRAAG_SOORTEN = ("Schriftelijke vragen", "Mondelinge vragen")
+
+
 def vraag_of_antwoord(soort):
-    return soort == "Schriftelijke vragen" or (soort or "").startswith("Antwoord")
+    return soort in VRAAG_SOORTEN or (soort or "").startswith("Antwoord")
 
 
 def stuk_uit_document(d, sect, uit, altijd):
@@ -566,7 +569,7 @@ def stuk_uit_document(d, sect, uit, altijd):
     if uit and uit.search(onderwerp):
         return None
     soort = d.get("Soort")
-    vraag = soort == "Schriftelijke vragen"
+    vraag = soort in VRAAG_SOORTEN
     actoren = d.get("DocumentActor") or []
     eerste = next((a for a in actoren if (a.get("Relatie") or "").lower().startswith("eerste")), None)
     zaak_obj = next(iter(d.get("Zaak") or []), {}) or {}

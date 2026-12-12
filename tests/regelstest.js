@@ -191,6 +191,12 @@ const data = { zaken: lees("data/tk/zaken.json"), activiteiten: lees("data/tk/ac
   is([rij(stukken[1]), rij(stukken[2]), rij(stukken[4])], [["kamervragen", "D1"], ["kamervragen", "D3"], ["kamerbrieven", "D5"]], "stukRij volgt vraagRijen");
 }
 
+// een mondelinge vraag (vragenuur) is dezelfde dag beantwoord en heeft geen termijn
+{
+  const [r] = R.vraagRijen([{ id: "M1", zaak: "Z9", soort: "Mondelinge vragen", datum: "2026-11-17", onderwerp: "Vraag in het vragenuur" }], [], "2026-12-02");
+  is([r.status, r.mondeling, r.dagen], ["Beantwoord", true, null], "mondelinge vraag");
+}
+
 // aangevraagde plenaire debatten zonder datum: aanvraagdatum uit de Noot, 12 weken voor dertigleden- en meerderheidsdebatten
 {
   const act = (n, soort, noot, x = {}) => ({ Nummer: n, Soort: soort, Status: "Gepland", Voortouwafkorting: "TK", Onderwerp: n, Noot: noot, ...x });

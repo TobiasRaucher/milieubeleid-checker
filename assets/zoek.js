@@ -236,7 +236,7 @@
     [["motie", "moties"], "moties", (d) => d.soort === "Motie"],
     [["amendement", "amendementen"], "amendementen", (d) => d.soort === "Amendement"],
     [["kamerbrief", "kamerbrieven", "brief", "brieven"], "Kamerbrieven", (d) => d.menu === "kamerbrieven"],
-    [["kamervragen", "kamervraag", "vragen"], "Kamervragen en antwoorden", (d) => d.soort === "Kamervragen" || d.soort === "Antwoord Kamervragen"],
+    [["kamervragen", "kamervraag", "vragen"], "Kamervragen en antwoorden", (d) => d.soort === "Kamervragen" || d.soort === "Mondelinge vraag" || d.soort === "Antwoord Kamervragen"],
     [["commissieverzoek", "commissieverzoeken"], "commissieverzoeken", (d) => d.soort === "Commissieverzoek"],
     [["antwoord", "antwoorden"], "antwoorden op Kamervragen", (d) => d.soort === "Antwoord Kamervragen"],
     [["commissiedebat", "commissiedebatten"], "commissiedebatten", (d) => /^Commissiedebat/.test(d.soort)],

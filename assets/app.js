@@ -31,11 +31,11 @@
       load("data/tk/wetstukken.json", {}),
       load("data/rapporten.json", {}),
       load("data/tk/verzoeken.json", []),
-      load("data/gehoord.json", { debatten: {} }),
+      load("data/gehoord.json", { debatten: {}, vragenuur: {} }),
       load("data/toezeggingen.json", { brieven: {} }),
       load("data/tk/positionpapers.json", []),
     ]);
-    S.data = { config, debatten: debatten.debatten, agenda: agenda.items, zaken, activiteiten, meta, stukken, synoniemen, themas, toezeggingen: toezeggingenData, ...window.MRRegels.stemTabellen(stemmingen), kerndocumenten, begrotingen, wetstukken, rapporten, verzoeken, gehoord: gehoord.debatten, toezeggingBrieven: toezeggingBrieven.brieven, positionpapers };
+    S.data = { config, debatten: debatten.debatten, agenda: agenda.items, zaken, activiteiten, meta, stukken, synoniemen, themas, toezeggingen: toezeggingenData, ...window.MRRegels.stemTabellen(stemmingen), kerndocumenten, begrotingen, wetstukken, rapporten, verzoeken, gehoord: gehoord.debatten, vragenuur: gehoord.vragenuur || {}, toezeggingBrieven: toezeggingBrieven.brieven, positionpapers };
     if (!zaken.length && !activiteiten.length && !debatten.debatten.length) {
       $("#stamp").textContent = "";
       $("#view").innerHTML = `<div class="card empty laadfout"><h2>De gegevens konden niet worden geladen</h2><p>Controleer je verbinding en probeer het opnieuw.</p><button type="button" class="knop" onclick="location.reload()">Opnieuw proberen</button></div>`;
@@ -559,7 +559,7 @@
     for (const dag of dagen) { const j = dag[0].slice(0, 4); if (!jaren.has(j)) jaren.set(j, []); jaren.get(j).push(dag); }
     // Kamervragen die het Kamerstuknummer ("37052" of "37 052") of de (citeer)titel noemen; een vraag en haar antwoord samen
     const rx = new RegExp(`\\b${nr.slice(0, 2)} ?${nr.slice(2)}\\b`), titels = [z.citeertitel, z.titel].filter(Boolean).map((t) => t.toLowerCase());
-    const vragen = (S.data.stukken || []).filter((q) => q.soort === "Schriftelijke vragen").filter((q) => {
+    const vragen = (S.data.stukken || []).filter(isVraag).filter((q) => {
       const t = `${q.onderwerp || ""} ${q.titel || ""}`;
       return rx.test(t) || titels.some((x) => t.toLowerCase().includes(x));
     });
@@ -791,6 +791,17 @@
       ${bijlagenBlok([x])}
     </div>`;
   }
+  // mondelinge vraag (vragenuur): geen schriftelijk antwoord; terugkijken op gehoord.de als dat bekend is (data/gehoord.json, vragenuur)
+  function mondelingDetail(r, door, aan) {
+    const v = r.vraag, gh = S.data.vragenuur[v.id];
+    const lees = docKnop({ ...v, titel: v.onderwerp || r.titel }, "Lees de vraag", gh ? "licht" : "");
+    const tk = extLink(v.link, "Vraag op tweedekamer.nl");
+    return `<div class="mdetail">
+      <p>Zaak <span class="mono">${esc(r.zaak || "onbekend")}</span> · document <span class="mono">${esc(v.id)}</span> · gesteld ${fmtKort(v.datum)}${door.length ? `, door ${opsomming(door)}` : ""}${aan.length ? `; gericht aan ${opsomming(aan.map(esc))}` : ""}</p>
+      <div class="mstemming"><p class="mtelling">Antwoord</p><ul class="mstappen"><li><span class="datum">${fmtKort(v.datum)}</span> Mondeling beantwoord in het vragenuur</li></ul></div>
+      ${mlinks(gh ? `${extLink(`https://gehoord.de/beraadslagingen/${gh}`, "Terugkijken op gehoord.de").replace("<a ", `<a class="knop" `)}${lees}` : lees, tk)}
+    </div>`;
+  }
   const VRAAG_DEF = {
     tab: "vragen", eenheid: "Vragen en antwoorden", knopLabel: "Vraag en antwoord",
     rijen: vraagRijen, datum: (r) => r.datum, sleutel: (r) => r.id,
@@ -818,6 +829,7 @@
       const v = r.vraag;
       const door = r.indieners.map(naamFractie);
       const aan = v ? (v.ministeries || []).length ? v.ministeries : [v.ministerie].filter(Boolean) : [];
+      if (r.mondeling) return mondelingDetail(r, door, aan);
       // het antwoord is de hoofdknop; zonder antwoord zijn dat de vragen
       const antwKnop = r.antwoorden.map((a, i) => docKnop({ ...a, titel: a.onderwerp || r.titel }, r.antwoorden.length > 1 ? `Lees antwoord ${i + 1}` : "Lees het antwoord", i ? "licht" : "")).join("");
       const antw = r.antwoorden.map((a) => `<li><span class="datum">${fmtKort(a.datum)}</span> ${a.soort.includes("nader") ? "Nader antwoord" : "Beantwoord"}${a.ondertekenaar ? ` door ${esc(a.ondertekenaar)}${a.functie ? ` (${esc(a.functie)})` : ""}` : ""}${v && a.datum && v.datum ? `, na ${nl(dagenTot(v.datum, a.datum))} dagen` : ""} · ${docRegel({ ...a, titel: a.onderwerp || r.titel }, "antwoord")}${a.kamerstuk ? ` · <span class="mono">${esc(a.kamerstuk)}</span>` : ""}</li>`);
@@ -937,7 +949,7 @@
   // Kamervragen en Commissieverzoeken staan in het menu onder "Vragen en verzoeken", Schriftelijk overleg en Feitelijke vragen onder "Debat en overleg".
   const VRAAG_PAGINAS = {
     vragen: { soort: "Kamervraag", titel: "Kamervragen", eenheid: "Kamervragen", hint: "Zoek op onderwerp, Kamerlid of ministerie",
-      voet: `Schriftelijke vragen van Kamerleden met het antwoord van het kabinet in dezelfde rij. Het kabinet heeft ${ANTWOORD_TERMIJN} dagen om te antwoorden.` },
+      voet: `Schriftelijke en mondelinge vragen van Kamerleden met het antwoord van het kabinet in dezelfde rij. Mondelinge vragen worden dezelfde dag in het vragenuur beantwoord; voor schriftelijke vragen heeft het kabinet ${ANTWOORD_TERMIJN} dagen.` },
     verzoeken: { soort: "Commissieverzoek", titel: "Commissieverzoeken", eenheid: "commissieverzoeken", hint: "Zoek op onderwerp, commissie of ministerie",
       voet: "Verzoeken van Kamercommissies aan bewindspersonen, met de reactie in dezelfde rij." },
     overleg: { soort: "Schriftelijk overleg", titel: "Schriftelijk overleg", eenheid: "verslagen van schriftelijk overleg", hint: "Zoek op onderwerp of ministerie",
@@ -949,7 +961,13 @@
   const _vraagDefs = {};
   const vraagDef = (tab) => (_vraagDefs[tab] ||= (() => {
     const p = VRAAG_PAGINAS[tab], { soort, ...filters } = VRAAG_DEF.filters;
-    return { ...VRAAG_DEF, tab, eenheid: p.eenheid, filters, kolommen: VRAAG_DEF.kolommen.filter((k) => k.filter !== "soort"),
+    const kolommen = VRAAG_DEF.kolommen.filter((k) => k.filter !== "soort");
+    // alleen op Kamervragen: schriftelijk of mondeling (vragenuur), direct na de titel
+    if (tab === "vragen") {
+      filters.vorm = { label: "Vorm", waarden: (r) => [r.mondeling ? "Mondeling" : "Schriftelijk"], orde: opVolgorde(["Schriftelijk", "Mondeling"]), tekst: (v) => esc(v) };
+      kolommen.splice(1, 0, { filter: "vorm", tdCls: "uitslag", cel: (r) => (r.mondeling ? "Mondeling" : "Schriftelijk") });
+    }
+    return { ...VRAAG_DEF, tab, eenheid: p.eenheid, filters, kolommen,
       rijen: () => vraagRijen().filter((r) => vraagSoort(r) === p.soort) };
   })());
   // een rij openen op de verkeerde vragenpagina (oude links #vragen?open=…, ?soort=…): naar de pagina van die soort

@@ -135,6 +135,7 @@
   const ANTWOORD_TERMIJN = 21;
   const dagenTot = (van, tot) => Math.round((Date.parse(tot) - Date.parse(van)) / 864e5);
   function vraagStand(r, vandaag) {
+    if (r.mondeling) return { dagen: null, status: "Beantwoord" }; // dezelfde dag mondeling in het vragenuur beantwoord
     const dagen = r.antwoorden.length || !r.datum ? null : dagenTot(r.datum, vandaag);
     return { dagen, status: r.antwoorden.length ? "Beantwoord" : r.uitstel.length ? "Uitstel gemeld" : dagen > ANTWOORD_TERMIJN ? "Termijn verstreken" : "Open" };
   }
@@ -149,7 +150,7 @@
   const vragenstellersUitTitel = (t) => { const m = /vragen van (?:het lid|de leden) (.+?) (?:over|inzake|naar aanleiding van) /i.exec(t || ""); return m ? m[1].split(/,\s*| en /).map((n) => n.trim()).filter(Boolean) : []; };
   // een verzoek heeft geen termijn, en de koppeling met een antwoord is niet volledig: dus nooit "open" of "verstreken"
   const GEEN_ANTWOORD = "Geen antwoord bekend";
-  const isVraag = (x) => x.soort === "Schriftelijke vragen";
+  const isVraag = (x) => x.soort === "Schriftelijke vragen" || x.soort === "Mondelinge vragen";
   // verslag van een commissie met vragen van fracties en antwoorden van het kabinet: feitelijke vragen, schriftelijk overleg
   const isVerslag = (x) => /^Verslag/.test(x.soort || "");
   // Kamerbrief: wat het kabinet uit zichzelf stuurt; vragen, antwoorden en verslagen staan op Vragen en antwoorden (Tobias, 11 dec 2026)
@@ -175,6 +176,7 @@
       r.ministeries = v ? (v.ministeries && v.ministeries.length ? v.ministeries : [v.ministerie].filter(Boolean)) : [...new Set(r.antwoorden.map((x) => x.ministerie).filter(Boolean))];
       r.link = (v || a).link;
       r.uitstel = (v && v.uitstel) || [];
+      r.mondeling = !!v && v.soort === "Mondelinge vragen";
       ({ dagen: r.dagen, status: r.status } = vraagStand(r, vandaag));
       r.dossiers = [...(v ? v.dossiers || [] : []), ...r.antwoorden.flatMap((x) => x.dossiers || [])];
       r.kamerstuk = r.antwoorden.map((x) => x.kamerstuk).find(Boolean) || (v && v.kamerstuk) || null;

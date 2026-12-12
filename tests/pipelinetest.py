@@ -80,6 +80,10 @@ so = doc("Verslag van een schriftelijk overleg", "voorzitter", "Verslag van een 
 so["Zaak"] = [{"Nummer": "Z3", "ZaakActor": [{"Relatie": "Gericht aan", "Functie": "minister van Klimaat en Groene Groei", "ActorNaam": "Z"}]}]
 so = fetch_tk.stuk_uit_document(so, St, None, {})
 gelijk((so["onderwerp"], so["ministerie"], so["ondertekenaar"]), ("De geannoteerde agenda Milieuraad", "Klimaat en Groene Groei", "Z"), "schriftelijk overleg: onderwerp en ministerie")
+mv = doc("Mondelinge vragen", "voorzitter")
+mv["Zaak"] = [{"Nummer": "Z1", "ZaakActor": [{"Relatie": "Gericht aan", "Functie": "minister van Klimaat en Groene Groei", "ActorNaam": "Z"}]}]
+mv = fetch_tk.stuk_uit_document(mv, St, None, {})
+gelijk((mv["soort"], mv["ministerie"], fetch_tk.vraag_of_antwoord("Mondelinge vragen")), ("Mondelinge vragen", "Klimaat en Groene Groei", True), "mondelinge vraag is een vraag")
 paar = fetch_tk.koppel_vraag_antwoord([{"zaak": "Z", "soort": "Schriftelijke vragen", "sectoren": []}, {"zaak": "Z", "soort": "Antwoord schriftelijke vragen", "sectoren": ["water"]}])
 gelijk([x["sectoren"] for x in paar], [["water"], ["water"]], "vraag en antwoord samen")
 
