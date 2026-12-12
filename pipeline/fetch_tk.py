@@ -790,6 +790,56 @@ def position_papers(start, act_lijst):
     return uit
 
 
+_VERSLAG_SOORTEN = {"commissiedebat": "Commissiedebat", "wetgevingsoverleg": "Wetgevingsoverleg", "notaoverleg": "Notaoverleg"}
+_VERSLAG = re.compile(r"^Verslag van een (commissiedebat|wetgevingsoverleg|notaoverleg), gehouden op (.+?)(?:, over (?P<over>.+))?$", re.I)
+
+
+def verslag_koppel(onderwerp, per_dag):
+    """Dag en activiteit bij een verslag ("Verslag van een commissiedebat, gehouden op 27 november 2025, over X (herdruk)").
+    De activiteit: dezelfde dag en soort; zijn het er meer, dan die met de meeste woorden van het onderwerp gemeen (minstens twee); anders None."""
+    m = _VERSLAG.match(onderwerp)
+    d = _PP_DATUM.search(onderwerp)
+    if not m or not d:
+        return None, None
+    dag = f"{d.group(3)}-{MAANDEN_NL.index(d.group(2).lower()) + 1:02d}-{int(d.group(1)):02d}"
+    soort = _VERSLAG_SOORTEN[m.group(1).lower()]
+    kand = [a for a in per_dag.get(dag, []) if a.get("Soort") == soort]
+    if len(kand) > 1:
+        wd = lambda t: set(re.findall(r"\w{4,}", (t or "").lower())) - {"herdruk"}
+        score = [(len(wd(m.group("over")) & wd(a.get("Onderwerp"))), a) for a in kand]
+        kand = [a for n, a in score if n >= min(2, len(wd(a.get("Onderwerp")))) and n == max(s for s, _ in score)]
+    return dag, kand[0] if kand else None
+
+
+def verslagen(start, act_lijst):
+    """Officiële verslagen van gevolgde commissiedebatten, wetgevingsoverleggen en notaoverleggen (sinds 12 dec 2026).
+    Een herdruk vervangt het eerdere verslag van dezelfde activiteit."""
+    per_dag = {}
+    for a in act_lijst:
+        if a.get("Soort") in _VERSLAG_SOORTEN.values() and a.get("Datum"):
+            per_dag.setdefault(a["Datum"][:10], []).append(a)
+    soorten = " or ".join(f"Soort eq 'Verslag van een {s}'" for s in _VERSLAG_SOORTEN)
+    rec = odata("Document", {"$filter": f"Verwijderd eq false and ({soorten}) and Datum ge {start}T00:00:00Z",
+                             "$select": "Id,DocumentNummer,Onderwerp,Datum,ContentType", "$orderby": "Datum desc,Id",
+                             "$expand": "Zaak($select=Nummer)"}, max_pages=20)
+    uit, gezien, los = [], set(), 0
+    for d in rec:
+        onderwerp = re.sub(r"\s+", " ", d.get("Onderwerp") or "").strip()
+        dag, act = verslag_koppel(onderwerp, per_dag)
+        if not act:
+            los += 1
+            continue
+        if act["Nummer"] in gezien:  # nieuwste eerst: een herdruk gaat voor
+            continue
+        gezien.add(act["Nummer"])
+        zaak = next((z.get("Nummer") for z in d.get("Zaak") or []), None)
+        uit.append({"id": d["DocumentNummer"], "docId": d["Id"], "bestand": bestandssoort(d.get("ContentType")), "datum": (d.get("Datum") or "")[:10],
+                    "gehouden": dag, "onderwerp": onderwerp, "zaak": zaak, "activiteit": act["Nummer"],
+                    "link": f"https://www.tweedekamer.nl/kamerstukken/detail?id={zaak}&did={d['DocumentNummer']}" if zaak else None})
+    log(f"== {len(uit)} verslagen bij gevolgde debatten en overleggen ({los} bij andere)")
+    return uit
+
+
 def toezeggingen(start, act_nummers):
     """Officiële toezeggingen (toezeggingenregister Tweede Kamer) bij gevolgde activiteiten."""
     cfg = CONFIG.get("toezeggingen", {})
@@ -1338,6 +1388,8 @@ def main():
     n["aantalToezeggingen"] = schrijf("toezeggingen.json", tz_lijst)
     # 12. position papers bij gevolgde rondetafelgesprekken (Inbreng; data/tk/positionpapers.json)
     n["aantalPositionPapers"] = schrijf("positionpapers.json", stap("position papers", position_papers, start, act_lijst, anders=[]))
+    # 13. verslagen van commissiedebatten, wetgevingsoverleggen en notaoverleggen (data/tk/verslagen.json)
+    n["aantalVerslagen"] = schrijf("verslagen.json", stap("verslagen", verslagen, start, act_lijst, anders=[]))
     # aantallen: wat nu in de bestanden staat; een mislukte stap laat de vorige data staan en staat in fouten
     schrijf("meta.json", {
         "bijgewerkt": datetime.now(timezone.utc).isoformat(timespec="seconds"),

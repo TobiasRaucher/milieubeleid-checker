@@ -179,5 +179,31 @@ gelijk([(o, a and a["Nummer"]) for o, a in (fetch_tk.pp_koppel(t, _pd) for t in 
 gelijk([fetch_tk.pp_afzender(x) for x in ["FNV Spoor", "L. de Kroon", "J. Kloosterman (TNO)", "prof. dr. A. Bakker, Universiteit Utrecht", "G40-stedennetwerk"]],
        [("FNV Spoor", None), (None, "L. de Kroon"), ("TNO", "J. Kloosterman"), ("Universiteit Utrecht", "A. Bakker"), ("G40-stedennetwerk", None)], "afzender position paper")
 
+# verslagen: dag en activiteit uit de titel; twee debatten op een dag, herdruk
+_vd = {"2025-11-27": [{"Nummer": "V1", "Soort": "Commissiedebat", "Onderwerp": "Netcongestie en energie-infrastructuur"},
+                      {"Nummer": "V2", "Soort": "Commissiedebat", "Onderwerp": "Kernenergie en waterstof"},
+                      {"Nummer": "V3", "Soort": "Wetgevingsoverleg", "Onderwerp": "Begrotingsonderzoek"}],
+       "2026-01-15": [{"Nummer": "V4", "Soort": "Wetgevingsoverleg", "Onderwerp": "Begrotingsonderzoek Infrastructuur en Waterstaat"}]}
+gelijk([(dag, a and a["Nummer"]) for dag, a in (fetch_tk.verslag_koppel(t, _vd) for t in [
+    "Verslag van een commissiedebat, gehouden op 27 november 2025, over Netcongestie en energie-infrastructuur (herdruk)",
+    "Verslag van een commissiedebat, gehouden op 27 november 2025, over Kernenergie en waterstof",
+    "Verslag van een commissiedebat, gehouden op 27 november 2025, over Iets heel anders",
+    "Verslag van een wetgevingsoverleg, gehouden op 15 januari 2026, over Begrotingsonderzoek Infrastructuur en Waterstaat",
+    "Verslag van een notaoverleg, gehouden op 15 januari 2026, over Nota",
+    "Brief over iets"])],
+    [("2025-11-27", "V1"), ("2025-11-27", "V2"), ("2025-11-27", None), ("2026-01-15", "V4"), ("2026-01-15", None), (None, None)], "verslagen koppelen")
+
+
+def _odata_nep(naam, params, max_pages=None):
+    return [{"Id": "i2", "DocumentNummer": "2025D2", "Onderwerp": "Verslag van een commissiedebat, gehouden op 27 november 2025, over Netcongestie en energie-infrastructuur (herdruk)", "Datum": "2026-01-10T00:00:00Z", "ContentType": "application/pdf", "Zaak": [{"Nummer": "Z1"}]},
+            {"Id": "i1", "DocumentNummer": "2025D1", "Onderwerp": "Verslag van een commissiedebat, gehouden op 27 november 2025, over Netcongestie en energie-infrastructuur", "Datum": "2025-12-20T00:00:00Z", "ContentType": "application/pdf", "Zaak": [{"Nummer": "Z1"}]}]
+
+
+_oud = fetch_tk.odata
+fetch_tk.odata = _odata_nep
+_vs = fetch_tk.verslagen("2025-01-01", [{"Nummer": "V1", "Soort": "Commissiedebat", "Datum": "2025-11-27T10:00:00", "Onderwerp": "Netcongestie en energie-infrastructuur"}])
+fetch_tk.odata = _oud
+gelijk([(v["id"], v["activiteit"], v["gehouden"]) for v in _vs], [("2025D2", "V1", "2025-11-27")], "verslag: herdruk vervangt")
+
 print("\n".join(fouten) if fouten else "pipelinetest: goed")
 sys.exit(1 if fouten else 0)
