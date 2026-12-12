@@ -80,6 +80,10 @@ so = doc("Verslag van een schriftelijk overleg", "voorzitter", "Verslag van een 
 so["Zaak"] = [{"Nummer": "Z3", "ZaakActor": [{"Relatie": "Gericht aan", "Functie": "minister van Klimaat en Groene Groei", "ActorNaam": "Z"}]}]
 so = fetch_tk.stuk_uit_document(so, St, None, {})
 gelijk((so["onderwerp"], so["ministerie"], so["ondertekenaar"]), ("De geannoteerde agenda Milieuraad", "Klimaat en Groene Groei", "Z"), "schriftelijk overleg: onderwerp en ministerie")
+mv = doc("Mondelinge vragen", "voorzitter")
+mv["Zaak"] = [{"Nummer": "Z1", "ZaakActor": [{"Relatie": "Gericht aan", "Functie": "minister van Klimaat en Groene Groei", "ActorNaam": "Z"}]}]
+mv = fetch_tk.stuk_uit_document(mv, St, None, {})
+gelijk((mv["soort"], mv["ministerie"], fetch_tk.vraag_of_antwoord("Mondelinge vragen")), ("Mondelinge vragen", "Klimaat en Groene Groei", True), "mondelinge vraag is een vraag")
 paar = fetch_tk.koppel_vraag_antwoord([{"zaak": "Z", "soort": "Schriftelijke vragen", "sectoren": []}, {"zaak": "Z", "soort": "Antwoord schriftelijke vragen", "sectoren": ["water"]}])
 gelijk([x["sectoren"] for x in paar], [["water"], ["water"]], "vraag en antwoord samen")
 
@@ -163,18 +167,6 @@ with tempfile.TemporaryDirectory() as d:
     fetch_tk.OUT = Path(d)
     gelijk([fetch_tk.schrijf("x.json", [1, 2]), fetch_tk.schrijf("x.json", []), fetch_tk.schrijf("y.json", [])], [2, 2, 0], "schrijf telt het bestand")
 
-# position papers: organisatie en gesprek uit de titel, op dag en woorden (fetch_tk.pp_koppel)
-_pd = {"2026-03-04": [{"Nummer": "A1", "Soort": "Rondetafelgesprek", "Onderwerp": "Verduurzaming gebouwde omgeving"}, {"Nummer": "A2", "Soort": "Gesprek", "Onderwerp": "Kennismaking Rathenau"}],
-       "2026-03-11": [{"Nummer": "A3", "Soort": "Technische briefing", "Onderwerp": "Maatwerkafspraak Tata Steel (openbaar deel)"}]}
-gelijk([(o, a and a["Nummer"]) for o, a in (fetch_tk.pp_koppel(t, _pd) for t in [
-    "Position paper G40-stedennetwerk t.b.v. rondetafelgesprek Verduurzaming gebouwde omgeving d.d. 4 maart 2026",
-    "Position paper HTM t.b.v. rondetafelgesprek Veilig reizen in het openbaar vervoer d.d. 11 maart 2026",
-    "Position paper Aedes t.b.v. rondetafelgesprek Wonen d.d. 4 maart 2026"])],
-    [("G40-stedennetwerk", "A1"), ("HTM", None), ("Aedes", None)], "position papers koppelen")
-
-gelijk([fetch_tk.pp_afzender(x) for x in ["FNV Spoor", "L. de Kroon", "J. Kloosterman (TNO)", "prof. dr. A. Bakker, Universiteit Utrecht", "G40-stedennetwerk"]],
-       [("FNV Spoor", None), (None, "L. de Kroon"), ("TNO", "J. Kloosterman"), ("Universiteit Utrecht", "A. Bakker"), ("G40-stedennetwerk", None)], "afzender position paper")
-
 # gedeeltelijke run (zoals 11 dec 2026: activiteiten van één sector mislukt): niets verdwijnt van de site
 import json  # noqa: E402
 
@@ -183,8 +175,11 @@ def mislukt(*a, **k):
     raise RuntimeError("Mislukt na 4 pogingen")
 
 
+F = fetch_tk
+_bewaard = dict(vars(F)), F.teksten.bijwerken, bron.get
+F.odata = lambda *a, **k: []  # geen netwerk: stappen die hier niet vervangen zijn vinden niets (en mislukken niet)
+bron.get = lambda *a, **k: b'{"value": []}'
 with tempfile.TemporaryDirectory() as d:
-    F = fetch_tk
     F.OUT = Path(d)
     zaak = lambda i, sec: {"id": i, "nummer": i, "soort": "Motie", "sectoren": [sec], "gestartOp": "2026-12-01", "dossiers": [], "debatten": ["oud"]}
     vorig = {
@@ -235,6 +230,47 @@ with tempfile.TemporaryDirectory() as d:
     F.eerste_kamer = lambda *a: ([], {})
     F.main()
     gelijk([ids("activiteiten.json", "Id"), ids("zaken.json"), lees("meta.json")["status"]], [["A2"], [], "ok"], "volledige run ruimt op")
+vars(F).update(_bewaard[0])  # de nagespeelde run vervangt functies van fetch_tk: terugzetten voor de tests hieronder
+F.teksten.bijwerken, bron.get = _bewaard[1], _bewaard[2]
+F.FOUTEN.clear()
+
+# position papers: organisatie en gesprek uit de titel, op dag en woorden (fetch_tk.pp_koppel)
+_pd = {"2026-03-04": [{"Nummer": "A1", "Soort": "Rondetafelgesprek", "Onderwerp": "Verduurzaming gebouwde omgeving"}, {"Nummer": "A2", "Soort": "Gesprek", "Onderwerp": "Kennismaking Rathenau"}],
+       "2026-03-11": [{"Nummer": "A3", "Soort": "Technische briefing", "Onderwerp": "Maatwerkafspraak Tata Steel (openbaar deel)"}]}
+gelijk([(o, a and a["Nummer"]) for o, a in (fetch_tk.pp_koppel(t, _pd) for t in [
+    "Position paper G40-stedennetwerk t.b.v. rondetafelgesprek Verduurzaming gebouwde omgeving d.d. 4 maart 2026",
+    "Position paper HTM t.b.v. rondetafelgesprek Veilig reizen in het openbaar vervoer d.d. 11 maart 2026",
+    "Position paper Aedes t.b.v. rondetafelgesprek Wonen d.d. 4 maart 2026"])],
+    [("G40-stedennetwerk", "A1"), ("HTM", None), ("Aedes", None)], "position papers koppelen")
+
+gelijk([fetch_tk.pp_afzender(x) for x in ["FNV Spoor", "L. de Kroon", "J. Kloosterman (TNO)", "prof. dr. A. Bakker, Universiteit Utrecht", "G40-stedennetwerk"]],
+       [("FNV Spoor", None), (None, "L. de Kroon"), ("TNO", "J. Kloosterman"), ("Universiteit Utrecht", "A. Bakker"), ("G40-stedennetwerk", None)], "afzender position paper")
+
+# verslagen: dag en activiteit uit de titel; twee debatten op een dag, herdruk
+_vd = {"2025-11-27": [{"Nummer": "V1", "Soort": "Commissiedebat", "Onderwerp": "Netcongestie en energie-infrastructuur"},
+                      {"Nummer": "V2", "Soort": "Commissiedebat", "Onderwerp": "Kernenergie en waterstof"},
+                      {"Nummer": "V3", "Soort": "Wetgevingsoverleg", "Onderwerp": "Begrotingsonderzoek"}],
+       "2026-01-15": [{"Nummer": "V4", "Soort": "Wetgevingsoverleg", "Onderwerp": "Begrotingsonderzoek Infrastructuur en Waterstaat"}]}
+gelijk([(dag, a and a["Nummer"]) for dag, a in (fetch_tk.verslag_koppel(t, _vd) for t in [
+    "Verslag van een commissiedebat, gehouden op 27 november 2025, over Netcongestie en energie-infrastructuur (herdruk)",
+    "Verslag van een commissiedebat, gehouden op 27 november 2025, over Kernenergie en waterstof",
+    "Verslag van een commissiedebat, gehouden op 27 november 2025, over Iets heel anders",
+    "Verslag van een wetgevingsoverleg, gehouden op 15 januari 2026, over Begrotingsonderzoek Infrastructuur en Waterstaat",
+    "Verslag van een notaoverleg, gehouden op 15 januari 2026, over Nota",
+    "Brief over iets"])],
+    [("2025-11-27", "V1"), ("2025-11-27", "V2"), ("2025-11-27", None), ("2026-01-15", "V4"), ("2026-01-15", None), (None, None)], "verslagen koppelen")
+
+
+def _odata_nep(naam, params, max_pages=None):
+    return [{"Id": "i2", "DocumentNummer": "2025D2", "Onderwerp": "Verslag van een commissiedebat, gehouden op 27 november 2025, over Netcongestie en energie-infrastructuur (herdruk)", "Datum": "2026-01-10T00:00:00Z", "ContentType": "application/pdf", "Zaak": [{"Nummer": "Z1"}]},
+            {"Id": "i1", "DocumentNummer": "2025D1", "Onderwerp": "Verslag van een commissiedebat, gehouden op 27 november 2025, over Netcongestie en energie-infrastructuur", "Datum": "2025-12-20T00:00:00Z", "ContentType": "application/pdf", "Zaak": [{"Nummer": "Z1"}]}]
+
+
+_oud = fetch_tk.odata
+fetch_tk.odata = _odata_nep
+_vs = fetch_tk.verslagen("2025-01-01", [{"Nummer": "V1", "Soort": "Commissiedebat", "Datum": "2025-11-27T10:00:00", "Onderwerp": "Netcongestie en energie-infrastructuur"}])
+fetch_tk.odata = _oud
+gelijk([(v["id"], v["activiteit"], v["gehouden"]) for v in _vs], [("2025D2", "V1", "2025-11-27")], "verslag: herdruk vervangt")
 
 print("\n".join(fouten) if fouten else "pipelinetest: goed")
 sys.exit(1 if fouten else 0)

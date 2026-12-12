@@ -191,6 +191,27 @@ const data = { zaken: lees("data/tk/zaken.json"), activiteiten: lees("data/tk/ac
   is([rij(stukken[1]), rij(stukken[2]), rij(stukken[4])], [["kamervragen", "D1"], ["kamervragen", "D3"], ["kamerbrieven", "D5"]], "stukRij volgt vraagRijen");
 }
 
+// een mondelinge vraag (vragenuur) is dezelfde dag beantwoord en heeft geen termijn
+{
+  const [r] = R.vraagRijen([{ id: "M1", zaak: "Z9", soort: "Mondelinge vragen", datum: "2026-11-17", onderwerp: "Vraag in het vragenuur" }], [], "2026-12-02");
+  is([r.status, r.mondeling, r.dagen], ["Beantwoord", true, null], "mondelinge vraag");
+}
+
+// aangevraagde plenaire debatten zonder datum: aanvraagdatum uit de Noot, 12 weken voor dertigleden- en meerderheidsdebatten
+{
+  const act = (n, soort, noot, x = {}) => ({ Nummer: n, Soort: soort, Status: "Gepland", Voortouwafkorting: "TK", Onderwerp: n, Noot: noot, ...x });
+  const acts = [act("A1", "Plenair debat (dertigledendebat)", 'Aangevraagd tijdens de <a href="x">Regeling van werkzaamheden</a> van 8 december 2026'),
+    act("A2", "Plenair debat (tweeminutendebat)", "Toegevoegd tijdens de Regeling van werkzaamheden van 1 oktober 2026 (CD 30/9)"),
+    act("A3", "Plenair debat (debat)", "Toegevoegd tijdens de Regeling van werkzaamheden van 1 september 2026"),
+    act("A4", "Plenair debat (debat)", "Regeling van werkzaamheden van 2 december 2026", { Datum: "2026-12-16T10:00:00+01:00" }),
+    act("A5", "Commissiedebat", null)];
+  const av = R.maak({ zaken: [], activiteiten: acts, wetstukken: {}, stemmingen: {} }, { act: () => [] }).aangevraagd();
+  is(av.map((i) => [i.a.Nummer, i.aangevraagd, i.vervalt]), [["A1", "2026-12-08", "2027-03-02"], ["A2", "2026-10-01", ""], ["A3", "2026-09-01", "2026-11-24"]], "aangevraagd");
+}
+
+is(R.vervaltAangehouden({ uitslag: "aangehouden", besluiten: [{ soort: "Stemmen - aangehouden", datum: "2026-10-01" }, { soort: "Stemmen - aangehouden (al tijdens debat)", datum: "2026-12-09" }] }), "2027-03-03", "vervalt aangehouden motie");
+is(R.vervaltAangehouden({ uitslag: "aangenomen", besluiten: [] }), "", "niet aangehouden");
+
 const M = R.maak(data, {}), toegestaan = new Set([...R.WET_FASEN.slice(0, 3).map((f) => f.toLowerCase()), "Eerste Kamer", ...R.AFGEDAAN]);
 const wetten = data.zaken.filter((z) => /wetgeving/i.test(z.soort));
 for (const z of wetten) if (!toegestaan.has(M.wetStatus(z))) { fout++; console.log(`FOUT status ${z.nummer}: ${M.wetStatus(z)}`); }

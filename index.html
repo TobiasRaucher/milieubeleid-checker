@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=DM+Mono:wght@400;500&display=swap">
-  <link rel="stylesheet" href="assets/style.css?v=fd392f5a">
+  <link rel="stylesheet" href="assets/style.css?v=8919c9f2">
   <noscript><style>.skelet { display: none; }</style></noscript>
 </head>
 <body>
@@ -32,34 +32,44 @@
         <div class="tab-menu" data-tab="documenten">
           <button type="button" class="tab-knop" id="docknop" aria-expanded="false" aria-controls="docmenu">Documenten <svg class="ico chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
           <div class="tab-lijst" id="docmenu" aria-labelledby="docknop">
-            <div class="tab-groep" role="group" aria-labelledby="gk-regels">
-              <p class="tab-groepkop" id="gk-regels">Regels en besluiten</p>
-              <a href="#wetgeving" data-sub="wetgeving">Wetsvoorstellen</a>
-              <a href="#wetgeving/wetten" data-sub="wetgeving/wetten">Geldende wetten</a>
-              <a href="#moties" data-sub="moties">Moties</a>
-              <a href="#amendementen" data-sub="amendementen">Amendementen</a>
+            <div class="tab-kolom">
+              <div class="tab-groep" role="group" aria-labelledby="gk-regels">
+                <p class="tab-groepkop" id="gk-regels">Regels en besluiten</p>
+                <a href="#wetgeving" data-sub="wetgeving">Wetsvoorstellen</a>
+                <a href="#wetgeving/wetten" data-sub="wetgeving/wetten">Geldende wetten</a>
+                <a href="#moties" data-sub="moties">Moties</a>
+                <a href="#amendementen" data-sub="amendementen">Amendementen</a>
+              </div>
+              <div class="tab-groep" role="group" aria-labelledby="gk-debat">
+                <p class="tab-groepkop" id="gk-debat">Debat en overleg</p>
+                <a href="#debatten" data-sub="debatten">Debatten</a>
+                <a href="#gesprekken" data-sub="gesprekken">Gesprekken en briefings</a>
+              </div>
             </div>
-            <div class="tab-groep" role="group" aria-labelledby="gk-debat">
-              <p class="tab-groepkop" id="gk-debat">Debat en overleg</p>
-              <a href="#debatten" data-sub="debatten">Debatten</a>
-              <a href="#overleg" data-sub="overleg">Schriftelijk overleg</a>
-              <a href="#feitelijk" data-sub="feitelijk">Feitelijke vragen</a>
+            <div class="tab-kolom">
+              <div class="tab-groep" role="group" aria-labelledby="gk-vragen">
+                <p class="tab-groepkop" id="gk-vragen">Vragen en verzoeken</p>
+                <a href="#vragen" data-sub="vragen">Kamervragen</a>
+                <a href="#verzoeken" data-sub="verzoeken">Commissieverzoeken</a>
+                <a href="#feitelijk" data-sub="feitelijk">Feitelijke vragen</a>
+              </div>
+              <div class="tab-groep" role="group" aria-labelledby="gk-plannen">
+                <p class="tab-groepkop" id="gk-plannen">Brieven en plannen</p>
+                <a href="#brieven" data-sub="brieven">Kamerbrieven</a>
+                <a href="#kerndocumenten/kabinet" data-sub="kerndocumenten/kabinet">Kabinetsplannen</a>
+                <a href="#kerndocumenten/begroting" data-sub="kerndocumenten/begroting">Begrotingen</a>
+              </div>
             </div>
-            <div class="tab-groep" role="group" aria-labelledby="gk-vragen">
-              <p class="tab-groepkop" id="gk-vragen">Vragen en verzoeken</p>
-              <a href="#vragen" data-sub="vragen">Kamervragen</a>
-              <a href="#verzoeken" data-sub="verzoeken">Commissieverzoeken</a>
-            </div>
-            <div class="tab-groep" role="group" aria-labelledby="gk-plannen">
-              <p class="tab-groepkop" id="gk-plannen">Brieven en plannen</p>
-              <a href="#brieven" data-sub="brieven">Kamerbrieven</a>
-              <a href="#kerndocumenten/kabinet" data-sub="kerndocumenten/kabinet">Kabinetsplannen</a>
-              <a href="#kerndocumenten/begroting" data-sub="kerndocumenten/begroting">Begrotingen</a>
-            </div>
-            <div class="tab-groep" role="group" aria-labelledby="gk-kern">
-              <p class="tab-groepkop" id="gk-kern">Achtergrond</p>
-              <a href="#kerndocumenten/rapporten" data-sub="kerndocumenten/rapporten">Rapporten</a>
-              <a href="#kerndocumenten/rechtspraak" data-sub="kerndocumenten/rechtspraak">Rechtspraak</a>
+            <div class="tab-kolom">
+              <div class="tab-groep" role="group" aria-labelledby="gk-inbreng">
+                <p class="tab-groepkop" id="gk-inbreng">Inbreng</p>
+                <a href="#positionpapers" data-sub="positionpapers">Position papers</a>
+              </div>
+              <div class="tab-groep" role="group" aria-labelledby="gk-kern">
+                <p class="tab-groepkop" id="gk-kern">Achtergrond</p>
+                <a href="#kerndocumenten/rapporten" data-sub="kerndocumenten/rapporten">Rapporten</a>
+                <a href="#kerndocumenten/rechtspraak" data-sub="kerndocumenten/rechtspraak">Rechtspraak</a>
+              </div>
             </div>
           </div>
         </div>
@@ -109,15 +119,15 @@
     <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>
   </button>
   <script src="assets/vendor/minisearch.min.js?v=c03abe40"></script>
-  <script src="assets/themas.js?v=a434a3d9"></script>
-  <script src="assets/kern.js?v=994cd300"></script>
-  <script src="assets/regels.js?v=4317f37a"></script>
-  <script src="assets/zoek.js?v=ae577398"></script>
+  <script src="assets/themas.js?v=6e31ff5a"></script>
+  <script src="assets/kern.js?v=1fdd9197"></script>
+  <script src="assets/regels.js?v=10e4e8f5"></script>
+  <script src="assets/zoek.js?v=b18a995c"></script>
   <script src="assets/milieu.js?v=613ad337"></script>
   <script src="assets/document.js?v=8b9dcea7"></script>
   <script src="assets/tabel.js?v=75c2487d"></script>
-  <script src="assets/agenda.js?v=b50f9247"></script>
+  <script src="assets/agenda.js?v=66eea4a3"></script>
   <script src="assets/zoekpagina.js?v=84441114"></script>
-  <script src="assets/app.js?v=f56e24f9"></script>
+  <script src="assets/app.js?v=5ed33429"></script>
 </body>
 </html>

@@ -21,6 +21,13 @@
   // tijd in Nederland ("14:00"); "00:00" in de Kamerdata betekent: geen tijd bekend
   const tijdNL = (iso) => iso ? new Intl.DateTimeFormat("nl-NL", { timeZone: "Europe/Amsterdam", hour: "2-digit", minute: "2-digit" }).format(new Date(iso)) : "";
   const klok = (a) => ((x) => (x === "00:00" ? "" : x))(tijdNL(a.Aanvangstijd || a.Datum));
+  // aangehouden motie: vervalt als er niet is gestemd in de eerste vergadering twaalf weken na het besluit tot aanhouden (RvO art. 8.23 lid 2);
+  // reces en een ander besluit van de Kamer staan niet in de data, daarom "rond". Leeg als de motie niet is aangehouden.
+  const vervaltAangehouden = (z) => {
+    if (z.uitslag !== "aangehouden") return "";
+    const d = (z.besluiten || []).filter((b) => /^Stemmen - aangehouden/.test(b.soort || "") && b.datum).map((b) => b.datum.slice(0, 10)).sort().pop();
+    return d ? plusDagen(d, 84) : "";
+  };
   const isInbreng = (a) => /^Inbreng/.test(a.Soort || "");
   // een inbrengtermijn sluit op die tijd: "tot 14:00"
   const actTijd = (a) => { const t = klok(a); return isInbreng(a) && t ? "tot " + t : t; };
@@ -128,6 +135,7 @@
   const ANTWOORD_TERMIJN = 21;
   const dagenTot = (van, tot) => Math.round((Date.parse(tot) - Date.parse(van)) / 864e5);
   function vraagStand(r, vandaag) {
+    if (r.mondeling) return { dagen: null, status: "Beantwoord" }; // dezelfde dag mondeling in het vragenuur beantwoord
     const dagen = r.antwoorden.length || !r.datum ? null : dagenTot(r.datum, vandaag);
     return { dagen, status: r.antwoorden.length ? "Beantwoord" : r.uitstel.length ? "Uitstel gemeld" : dagen > ANTWOORD_TERMIJN ? "Termijn verstreken" : "Open" };
   }
@@ -142,7 +150,7 @@
   const vragenstellersUitTitel = (t) => { const m = /vragen van (?:het lid|de leden) (.+?) (?:over|inzake|naar aanleiding van) /i.exec(t || ""); return m ? m[1].split(/,\s*| en /).map((n) => n.trim()).filter(Boolean) : []; };
   // een verzoek heeft geen termijn, en de koppeling met een antwoord is niet volledig: dus nooit "open" of "verstreken"
   const GEEN_ANTWOORD = "Geen antwoord bekend";
-  const isVraag = (x) => x.soort === "Schriftelijke vragen";
+  const isVraag = (x) => x.soort === "Schriftelijke vragen" || x.soort === "Mondelinge vragen";
   // verslag van een commissie met vragen van fracties en antwoorden van het kabinet: feitelijke vragen, schriftelijk overleg
   const isVerslag = (x) => /^Verslag/.test(x.soort || "");
   // Kamerbrief: wat het kabinet uit zichzelf stuurt; vragen, antwoorden en verslagen staan op Vragen en antwoorden (Tobias, 11 dec 2026)
@@ -168,6 +176,7 @@
       r.ministeries = v ? (v.ministeries && v.ministeries.length ? v.ministeries : [v.ministerie].filter(Boolean)) : [...new Set(r.antwoorden.map((x) => x.ministerie).filter(Boolean))];
       r.link = (v || a).link;
       r.uitstel = (v && v.uitstel) || [];
+      r.mondeling = !!v && v.soort === "Mondelinge vragen";
       ({ dagen: r.dagen, status: r.status } = vraagStand(r, vandaag));
       r.dossiers = [...(v ? v.dossiers || [] : []), ...r.antwoorden.flatMap((x) => x.dossiers || [])];
       r.kamerstuk = r.antwoorden.map((x) => x.kamerstuk).find(Boolean) || (v && v.kamerstuk) || null;
@@ -186,7 +195,8 @@
   // Geeft (x) => [param, sleutel] voor MRThemas.lijstHref.
   function stukRij(stukken) {
     const rij = new Map(vraagRijen(stukken, [], "").flatMap((r) => [r.vraag, r.verslag, ...r.antwoorden].filter(Boolean).map((x) => [x.id, r.id])));
-    return (x) => (isBrief(x) ? ["kamerbrieven", x.id] : ["kamervragen", rij.get(x.id) || x.id]);
+    // een verslag van schriftelijk overleg staat op Debatten (sinds 12 dec 2026)
+    return (x) => (isBrief(x) ? ["kamerbrieven", x.id] : x.soort === "Verslag van een schriftelijk overleg" ? ["debatten", x.id] : ["kamervragen", rij.get(x.id) || x.id]);
   }
 
   const FEED_ORDE = { Wetgeving: 0, Stemming: 1, Ingediend: 2, Stuk: 3 };
@@ -416,6 +426,20 @@
         type: "Stemmingen", titel: [deel(t.m, "motie", "moties"), deel(t.a, "amendement", "amendementen")].filter(Boolean).join(" en "), zaken: t.zaken,
         commissie: "Plenaire vergadering", ministerie: [], thema: [...t.themas], gepland: true, stem: true }));
     }
+    // Aangevraagde plenaire debatten zonder datum (sinds 12 dec 2026; plan "Meer Kamerprocessen"): de Kamer zet ze op de lijst bij de
+    // Regeling van werkzaamheden (datum in Noot). Een dertigleden- of meerderheidsdebat vervalt na 12 weken, tenzij verlengd (Reglement van Orde, art. 12.8);
+    // reces niet meegeteld, daarom "rond". Tweeminutendebatten vervallen niet. Zelfde vorm als de items van tijdlijn() (voor de filters).
+    const MND = ["januari", "februari", "maart", "april", "mei", "juni", "juli", "augustus", "september", "oktober", "november", "december"];
+    function aangevraagd() {
+      return (data.activiteiten || []).filter((a) => !a.Datum && a.Status === "Gepland" && (a.Soort || "").startsWith("Plenair debat") && /Regeling van werkzaamheden/i.test(a.Noot || ""))
+        .map((a) => {
+          const m = /van (\d{1,2}) ([a-z]+) (\d{4})/i.exec(String(a.Noot).replace(/<[^>]+>/g, ""));
+          const dag = m && MND.includes(m[2].toLowerCase()) ? `${m[3]}-${String(MND.indexOf(m[2].toLowerCase()) + 1).padStart(2, "0")}-${m[1].padStart(2, "0")}` : "";
+          const vervalt = dag && /dertigleden|\(debat\)/.test(a.Soort) ? plusDagen(dag, 84) : "";
+          return { id: "a-" + a.Nummer, aangevraagd: dag, vervalt, type: typeNaam(a.Soort), titel: a.Onderwerp, commissie: commissieNaam(a),
+            ministerie: a.ministeries || [], thema: TH.act(a), a, gepland: true, url: tkActLink(a) };
+        }).sort((x, y) => y.aangevraagd.localeCompare(x.aangevraagd));
+    }
     // Komt eraan: wat vanaf vandaag gepland staat op de Agenda (zonder procedurevergaderingen), eigen mijlpalen zonder precieze datum
     // en de eerstvolgende stemming; in de volgorde van de Agenda. slug: alleen dat thema.
     function komend(vandaag, slug) {
@@ -424,8 +448,8 @@
         .filter((i) => !slug || i.thema.includes(slug)).sort(opK);
     }
 
-    return { wetStb, wetActiviteiten, wetFase, wetFaseDatums, wetStatus, wetStappen, ingediendBij, motiesBij, stemStand, rijVan, netBinnen, samenvattingVan, tijdlijn, stemItems, komend };
+    return { wetStb, wetActiviteiten, wetFase, wetFaseDatums, wetStatus, wetStappen, ingediendBij, motiesBij, stemStand, rijVan, netBinnen, samenvattingVan, tijdlijn, stemItems, komend, aangevraagd };
   }
 
-  return { maak, volgordeKey, opK, stemTabellen, kamerstukkenVan, plusDagen, tijdNL, actTijd, commissieNaam, tkActLink, tkPlenair, wetDelen, ANTWOORD_TERMIJN, dagenTot, vraagStand, zonderVoorletters, GEEN_ANTWOORD, isVraag, isBrief, vraagRijen, stukRij, WET_FASEN, AFGEDAAN };
+  return { maak, vervaltAangehouden, volgordeKey, opK, stemTabellen, kamerstukkenVan, plusDagen, tijdNL, actTijd, commissieNaam, tkActLink, tkPlenair, wetDelen, ANTWOORD_TERMIJN, dagenTot, vraagStand, zonderVoorletters, GEEN_ANTWOORD, isVraag, isBrief, vraagRijen, stukRij, WET_FASEN, AFGEDAAN };
 });

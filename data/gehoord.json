@@ -1,6 +1,9 @@
 {
-  "bijgewerkt": "2026-11-27T12:06:00Z",
-  "_uitleg": "Debat op gehoord.de per activiteitnummer, voor vergaderingen zonder samenvatting (die hebben hun eigen bron). Meer nummers: een vergadering in delen. Geen debat met minder dan 5 fragmenten.",
+  "bijgewerkt": "2026-12-12T11:40:00Z",
+  "_uitleg": "Debat op gehoord.de per activiteitnummer, voor vergaderingen zonder samenvatting (die hebben hun eigen bron). Meer nummers: een vergadering in delen. Geen debat met minder dan 5 fragmenten. vragenuur: documentnummer van een mondelinge vraag naar het fragment op gehoord.de (beraadslaging?segment=...).",
+  "vragenuur": {
+    "2026D58548": "342478?segment=253992"
+  },
   "debatten": {
     "2025A05890": ["21991"],
     "2025A07251": ["8232"],
