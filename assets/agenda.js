@@ -346,11 +346,15 @@
     meldAantal(items.length);
 
     const vaagHier = terug ? [] : vaag.filter((i) => afPast(i));
+    // aangevraagde plenaire debatten zonder datum (MRRegels aangevraagd()); alleen bij Komend
+    const aanHier = terug ? [] : S.regels.aangevraagd().filter((i) => afPast(i));
+    const termijnSpan = (i) => (!i.vervalt ? "" : i.vervalt >= VANDAAG ? `<span>vervalt rond ${fmtKort(i.vervalt)}, tenzij verlengd</span>` : `<span>12 weken voorbij, mogelijk verlengd</span>`);
     el.innerHTML = `
       ${afGefilterd() ? `<p class="small muted telregel">${nl(items.length)} ${items.length === 1 ? "item" : "items"} ${terug ? "sinds het begin van de Kamerperiode" : "vanaf vandaag"}</p>` : ""}
       <div class="tijdlijn">${weekHtml || `<p class="empty">${afGefilterd() ? `Niets met deze filters <button type="button" class="linkknop" data-wisalles>Filters wissen</button>` : "Niets in deze periode"}</p>`}</div>
       ${terug ? `<p class="small muted">Begin van de Kamerperiode (${fmtKort(start)})</p><a class="knop naar-ander" href="${esc(afUrl(false))}" data-modus="">Naar komende vergaderingen</a>` : ""}
-      ${vaagHier.length ? `<h3 class="groepkop">Mijlpalen zonder vaste dag</h3><div class="card"><ul class="list">${vaagHier.map((i) => `<li>${i.url ? `<a class="ltitel" href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.titel)}</a>` : `<span class="ltitel">${esc(i.titel)}</span>`}<div class="regelmeta"><span class="datum">${fmtDatum(i.datum)}</span>${soortTag(i.type)}${bronSpan(i)}</div>${themaChips(i.thema, S.af.thema)}</li>`).join("")}</ul></div>` : ""}`;
+      ${aanHier.length ? `<h3 class="groepkop" id="aangevraagd">Aangevraagd, nog niet ingepland</h3><ul class="list">${aanHier.map((i) => `<li><a class="ltitel" href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.titel)}</a><div class="regelmeta">${i.aangevraagd ? `<span class="datum">aangevraagd ${fmtKort(i.aangevraagd)}</span>` : ""}${soortTag(i.type)}${termijnSpan(i)}</div>${themaChips(i.thema, S.af.thema)}</li>`).join("")}</ul>` : ""}
+      ${vaagHier.length ? `<h3 class="groepkop">Mijlpalen zonder vaste dag</h3><ul class="list">${vaagHier.map((i) => `<li>${i.url ? `<a class="ltitel" href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.titel)}</a>` : `<span class="ltitel">${esc(i.titel)}</span>`}<div class="regelmeta"><span class="datum">${fmtDatum(i.datum)}</span>${soortTag(i.type)}${bronSpan(i)}</div>${themaChips(i.thema, S.af.thema)}</li>`).join("")}</ul>` : ""}`;
     const wisAlles = el.querySelector("[data-wisalles]");
     if (wisAlles) wisAlles.addEventListener("click", afWis);
     document.querySelectorAll("#agendaknoppen [data-modus], #agendawrap [data-modus]").forEach((b) => b.addEventListener("click", (e) => {

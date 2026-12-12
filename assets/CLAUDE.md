@@ -112,6 +112,10 @@ Filters, zoekterm en volgorde staan in de URL. Regels: DESIGN.md, "Tables".
     KGG-amendement (37020-XXIII) hoort niet bij de begroting VRO (37020-XXII). Noemt een vergadering alleen het nummer, dan telt dat.
   - `motiesBij(nummers)`: de moties bij vergaderingen, bij een commissiedebat ook die van zijn tweeminutendebatten (Agenda).
 
+## Aangevraagd, nog niet ingepland (Agenda, sinds 12 dec 2026)
+
+- `aangevraagd()` in `regels.js`: plenaire debatten zonder datum met "Regeling van werkzaamheden van <datum>" in de Noot; dertigleden- en meerderheidsdebatten krijgen "vervalt rond" (aanvraag + 12 weken, RvO art. 12.8; reces en verlenging niet bekend). Onderaan de Agenda bij Komend, plat (geen kaart), net als "Mijlpalen zonder vaste dag".
+
 ## Debatten (`#debatten`, sinds 12 dec 2026)
 
 - `DEBAT_DEF` in `app.js`: gehouden activiteiten (`isDebat`, Status Uitgevoerd) uit `activiteiten.json`; filters Soort, Commissie (zonder "vaste commissie voor"; plenair heet "Tweede Kamer (plenair)"), Samenvatting, Thema. De uitgeklapte rij toont de kern (`gist`) en linkt naar de volledige samenvatting op de Agenda (`#agenda/a-<nummer>`), gehoord.de en tweedekamer.nl. Verslagen en Handelingen volgen.

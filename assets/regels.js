@@ -416,6 +416,20 @@
         type: "Stemmingen", titel: [deel(t.m, "motie", "moties"), deel(t.a, "amendement", "amendementen")].filter(Boolean).join(" en "), zaken: t.zaken,
         commissie: "Plenaire vergadering", ministerie: [], thema: [...t.themas], gepland: true, stem: true }));
     }
+    // Aangevraagde plenaire debatten zonder datum (sinds 12 dec 2026; plan "Meer Kamerprocessen"): de Kamer zet ze op de lijst bij de
+    // Regeling van werkzaamheden (datum in Noot). Een dertigleden- of meerderheidsdebat vervalt na 12 weken, tenzij verlengd (Reglement van Orde, art. 12.8);
+    // reces niet meegeteld, daarom "rond". Tweeminutendebatten vervallen niet. Zelfde vorm als de items van tijdlijn() (voor de filters).
+    const MND = ["januari", "februari", "maart", "april", "mei", "juni", "juli", "augustus", "september", "oktober", "november", "december"];
+    function aangevraagd() {
+      return (data.activiteiten || []).filter((a) => !a.Datum && a.Status === "Gepland" && (a.Soort || "").startsWith("Plenair debat") && /Regeling van werkzaamheden/i.test(a.Noot || ""))
+        .map((a) => {
+          const m = /van (\d{1,2}) ([a-z]+) (\d{4})/i.exec(String(a.Noot).replace(/<[^>]+>/g, ""));
+          const dag = m && MND.includes(m[2].toLowerCase()) ? `${m[3]}-${String(MND.indexOf(m[2].toLowerCase()) + 1).padStart(2, "0")}-${m[1].padStart(2, "0")}` : "";
+          const vervalt = dag && /dertigleden|\(debat\)/.test(a.Soort) ? plusDagen(dag, 84) : "";
+          return { id: "a-" + a.Nummer, aangevraagd: dag, vervalt, type: typeNaam(a.Soort), titel: a.Onderwerp, commissie: commissieNaam(a),
+            ministerie: a.ministeries || [], thema: TH.act(a), a, gepland: true, url: tkActLink(a) };
+        }).sort((x, y) => y.aangevraagd.localeCompare(x.aangevraagd));
+    }
     // Komt eraan: wat vanaf vandaag gepland staat op de Agenda (zonder procedurevergaderingen), eigen mijlpalen zonder precieze datum
     // en de eerstvolgende stemming; in de volgorde van de Agenda. slug: alleen dat thema.
     function komend(vandaag, slug) {
@@ -424,7 +438,7 @@
         .filter((i) => !slug || i.thema.includes(slug)).sort(opK);
     }
 
-    return { wetStb, wetActiviteiten, wetFase, wetFaseDatums, wetStatus, wetStappen, ingediendBij, motiesBij, stemStand, rijVan, netBinnen, samenvattingVan, tijdlijn, stemItems, komend };
+    return { wetStb, wetActiviteiten, wetFase, wetFaseDatums, wetStatus, wetStappen, ingediendBij, motiesBij, stemStand, rijVan, netBinnen, samenvattingVan, tijdlijn, stemItems, komend, aangevraagd };
   }
 
   return { maak, volgordeKey, opK, stemTabellen, kamerstukkenVan, plusDagen, tijdNL, actTijd, commissieNaam, tkActLink, tkPlenair, wetDelen, ANTWOORD_TERMIJN, dagenTot, vraagStand, zonderVoorletters, GEEN_ANTWOORD, isVraag, isBrief, vraagRijen, stukRij, WET_FASEN, AFGEDAAN };

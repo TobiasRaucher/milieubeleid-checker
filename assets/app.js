@@ -863,7 +863,7 @@
   // Debatten (#debatten, sinds 12 dec 2026; plan nieuwe documentsoorten): gehouden debatten met de samenvatting, als die er is.
   // De volledige samenvatting blijft op de Agenda; hier de kern en de links. Verslagen en Handelingen komen later.
   const samenvattingVan = (a) => (S._samPerAct ||= window.MRThemas.samenvattingPerActiviteit(S.data.debatten)).get(a.Nummer);
-  const commissieNaam = (a) => (a.Voortouwafkorting === "TK" ? "Tweede Kamer (plenair)" : String(a.Voortouwnaam || "").replace(/^(vaste |algemene )?commissie voor (de )?/i, ""));
+  const commissieNaam = window.MRRegels.commissieNaam;
   const DEBAT_DEF = {
     tab: "debatten", eenheid: "debatten", knopLabel: "Details",
     rijen: () => (S.data.activiteiten || []).filter((a) => window.MRThemas.isDebat(a) && a.Status === "Uitgevoerd" && a.Datum),
