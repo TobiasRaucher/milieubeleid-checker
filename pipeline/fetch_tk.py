@@ -744,11 +744,23 @@ def pp_koppel(onderwerp, per_dag):
     if not m or not d:
         return None, None
     dag = f"{d.group(3)}-{MAANDEN_NL.index(d.group(2).lower()) + 1:02d}-{int(d.group(1)):02d}"
-    woorden = set(re.findall(r"\w{4,}", m.group("rest").lower()))
-    gemeen = lambda a: len(woorden & set(re.findall(r"\w{4,}", (a.get("Onderwerp") or "").lower())))
-    kand = per_dag.get(dag, [])
-    best = max(kand, key=gemeen, default=None)
-    return m.group("org").strip(), best if best and (gemeen(best) or len(kand) == 1) else None
+    rest = m.group("rest").lower()
+    soort = next((sl for w, sl in (("rondetafel", "Rondetafelgesprek"), ("hoorzitting", "Hoorzitting"), ("briefing", "Technische briefing"), ("gesprek", "Gesprek")) if w in rest), None)
+    woorden = set(re.findall(r"\w{4,}", rest)) - {"rondetafelgesprek", "hoorzitting", "technische", "briefing", "gesprek", "over", "inzake"}
+    aw = lambda a: set(re.findall(r"\w{4,}", (a.get("Onderwerp") or "").lower()))
+    # zelfde soort gesprek, en minstens twee woorden van het onderwerp gemeen (of alle, bij een onderwerp van één woord)
+    kand = [(len(woorden & aw(a)), a) for a in per_dag.get(dag, []) if a.get("Soort") == soort]
+    kand = [(n, a) for n, a in kand if n and n >= min(2, len(aw(a)))]
+    return m.group("org").strip(), max(kand, key=lambda t: t[0])[1] if kand else None
+
+
+def pp_afzender(naam):
+    """Organisatie en persoon uit de afzender van een position paper: "J. Jansen (TNO)" en "J. Jansen, TNO" worden TNO met J. Jansen;
+    een naam met voorletters zonder organisatie is een persoon ("L. de Kroon"); anders is het een organisatie ("FNV Spoor")."""
+    m = re.match(r"^(?:dhr\.?|mevr\.?|prof\.?|dr\.?|ir\.?|\s)*(.+?)\s*(?:\((.+)\)|,\s*(.+))$", naam)
+    if m and (m.group(2) or m.group(3)):
+        return (m.group(2) or m.group(3)).strip(), m.group(1).strip()
+    return (None, naam) if re.match(r"^(?:[A-Z]\.\s?)+\s*\S", naam) else (naam, None)
 
 
 def position_papers(start, act_lijst):
@@ -768,8 +780,9 @@ def position_papers(start, act_lijst):
             los += 1
             continue
         zaak = next((z.get("Nummer") for z in d.get("Zaak") or []), None)
+        organisatie, persoon = pp_afzender(org)
         uit.append({"id": d["DocumentNummer"], "docId": d["Id"], "bestand": bestandssoort(d.get("ContentType")), "datum": (d.get("Datum") or "")[:10],
-                    "organisatie": org, "onderwerp": onderwerp, "zaak": zaak, "activiteit": act["Nummer"],
+                    "organisatie": organisatie, "persoon": persoon, "onderwerp": onderwerp, "zaak": zaak, "activiteit": act["Nummer"],
                     "link": f"https://www.tweedekamer.nl/kamerstukken/detail?id={zaak}&did={d['DocumentNummer']}" if zaak else None})
     log(f"== {len(uit)} position papers bij gevolgde gesprekken ({los} bij andere)")
     return uit
