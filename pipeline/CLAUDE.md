@@ -140,7 +140,7 @@ Elk met het hoofddocument (memorie van toelichting of jaarverslag) met `zaak`, `
 
 ## Position papers (`data/tk/positionpapers.json`, sinds 12 dec 2026)
 
-- Documenten van soort `Position paper` vanaf de startdatum (`position_papers()`), alleen als ze bij een gevolgde activiteit horen: `pp_koppel()` leest organisatie en datum uit de titel ("Position paper HTM t.b.v. rondetafelgesprek X d.d. 11 maart 2026") en kiest het rondetafelgesprek, de hoorzitting of briefing op die dag met de meeste woorden gemeen (één kandidaat telt altijd). Velden: `id`, `docId`, `bestand`, `datum`, `organisatie`, `onderwerp`, `zaak`, `activiteit`, `link`.
+- Documenten van soort `Position paper` vanaf de startdatum (`position_papers()`), alleen als ze bij een gevolgde activiteit horen: `pp_koppel()` leest organisatie en datum uit de titel ("Position paper HTM t.b.v. rondetafelgesprek X d.d. 11 maart 2026") en kiest het rondetafelgesprek, de hoorzitting of briefing op die dag met de meeste woorden gemeen (één kandidaat telt altijd). Velden: `id`, `docId`, `bestand`, `datum`, `organisatie` en `persoon` (`pp_afzender()`: "J. Jansen (TNO)" is TNO met J. Jansen; voorletters zonder organisatie is alleen een persoon), `onderwerp`, `zaak`, `activiteit`, `link`.
 
 ## Overige scripts
 
