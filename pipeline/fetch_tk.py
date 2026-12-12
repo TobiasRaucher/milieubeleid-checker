@@ -743,11 +743,14 @@ def pp_koppel(onderwerp, per_dag):
     if not m or not d:
         return None, None
     dag = f"{d.group(3)}-{MAANDEN_NL.index(d.group(2).lower()) + 1:02d}-{int(d.group(1)):02d}"
-    woorden = set(re.findall(r"\w{4,}", m.group("rest").lower()))
-    gemeen = lambda a: len(woorden & set(re.findall(r"\w{4,}", (a.get("Onderwerp") or "").lower())))
-    kand = per_dag.get(dag, [])
-    best = max(kand, key=gemeen, default=None)
-    return m.group("org").strip(), best if best and (gemeen(best) or len(kand) == 1) else None
+    rest = m.group("rest").lower()
+    soort = next((sl for w, sl in (("rondetafel", "Rondetafelgesprek"), ("hoorzitting", "Hoorzitting"), ("briefing", "Technische briefing"), ("gesprek", "Gesprek")) if w in rest), None)
+    woorden = set(re.findall(r"\w{4,}", rest)) - {"rondetafelgesprek", "hoorzitting", "technische", "briefing", "gesprek", "over", "inzake"}
+    aw = lambda a: set(re.findall(r"\w{4,}", (a.get("Onderwerp") or "").lower()))
+    # zelfde soort gesprek, en minstens twee woorden van het onderwerp gemeen (of alle, bij een onderwerp van één woord)
+    kand = [(len(woorden & aw(a)), a) for a in per_dag.get(dag, []) if a.get("Soort") == soort]
+    kand = [(n, a) for n, a in kand if n and n >= min(2, len(aw(a)))]
+    return m.group("org").strip(), max(kand, key=lambda t: t[0])[1] if kand else None
 
 
 def position_papers(start, act_lijst):

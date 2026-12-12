@@ -164,10 +164,11 @@ with tempfile.TemporaryDirectory() as d:
     gelijk([fetch_tk.schrijf("x.json", [1, 2]), fetch_tk.schrijf("x.json", []), fetch_tk.schrijf("y.json", [])], [2, 2, 0], "schrijf telt het bestand")
 
 # position papers: organisatie en gesprek uit de titel, op dag en woorden (fetch_tk.pp_koppel)
-_pd = {"2026-03-04": [{"Nummer": "A1", "Onderwerp": "Verduurzaming gebouwde omgeving"}, {"Nummer": "A2", "Onderwerp": "Stikstof"}]}
+_pd = {"2026-03-04": [{"Nummer": "A1", "Soort": "Rondetafelgesprek", "Onderwerp": "Verduurzaming gebouwde omgeving"}, {"Nummer": "A2", "Soort": "Gesprek", "Onderwerp": "Kennismaking Rathenau"}],
+       "2026-03-11": [{"Nummer": "A3", "Soort": "Technische briefing", "Onderwerp": "Maatwerkafspraak Tata Steel (openbaar deel)"}]}
 gelijk([(o, a and a["Nummer"]) for o, a in (fetch_tk.pp_koppel(t, _pd) for t in [
     "Position paper G40-stedennetwerk t.b.v. rondetafelgesprek Verduurzaming gebouwde omgeving d.d. 4 maart 2026",
-    "Position paper HTM t.b.v. rondetafelgesprek Veilig reizen d.d. 11 maart 2026",
+    "Position paper HTM t.b.v. rondetafelgesprek Veilig reizen in het openbaar vervoer d.d. 11 maart 2026",
     "Position paper Aedes t.b.v. rondetafelgesprek Wonen d.d. 4 maart 2026"])],
     [("G40-stedennetwerk", "A1"), ("HTM", None), ("Aedes", None)], "position papers koppelen")
 
