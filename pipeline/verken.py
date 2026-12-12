@@ -151,6 +151,22 @@ def bekendmakingen(start, uit, fouten):
         uit[naam] = gesorteerd(t)
 
 
+def activiteitsoorten(start, eind, uit, fouten):
+    """Alle activiteiten per Soort (alle commissies en de plenaire zaal), om petitie-aanbiedingen en dergelijke te vinden; selectie op trefwoord."""
+    t = telling()
+    for van, tot in maanden(start, eind):
+        try:
+            recs = bron.odata("Activiteit", {"$filter": f"Verwijderd eq false and Datum ge {van}T00:00:00Z and Datum lt {tot}T00:00:00Z",
+                                             "$select": "Nummer,Soort,Onderwerp,Datum"})
+        except Exception as e:
+            fouten.append(f"Activiteiten {van}: {e}")
+            continue
+        for a in recs:
+            ond = a.get("Onderwerp") or ""
+            tel(t, a.get("Soort") or "", bool(SECT.op_trefwoord(SECT.schoon(ond))), {"datum": (a.get("Datum") or "")[:10], "nummer": a.get("Nummer"), "onderwerp": ond})
+    uit["activiteitsoorten"] = gesorteerd(t)
+
+
 def main():
     eind = dt.date.today()
     start = eind - dt.timedelta(days=365)
@@ -161,6 +177,7 @@ def main():
             return bron.log("verkenning: bekendmakingen al geteld")
         fouten = [f for f in uit.get("fouten", []) if not f.startswith("SRU ")]
         bekendmakingen(start, uit, fouten)
+        activiteitsoorten(start, eind, uit, fouten)
         uit["fouten"] = fouten
         UIT.write_text(json.dumps(uit, ensure_ascii=False, indent=1) + "\n")
         return bron.log(f"verkenning: staatsblad {len(uit.get('staatsblad', {}))} soorten, staatscourant {len(uit.get('staatscourant', {}))}")
