@@ -142,6 +142,12 @@
   // Stukken heet sinds 13 nov 2026 Vragen & Brieven (#vragen en #brieven); Kerndocumenten staan sinds 17 nov 2026 op #kerndocumenten/<groep>.
   function oudeRoute(tab, pad) {
     if (tab === "stukken") return "#vragen";
+    // vragen sinds 12 dec 2026 op vier pagina's: een rij of soort van een andere pagina gaat naar die pagina (met de rest van het adres)
+    if (VRAAG_PAGINAS[tab] && !pad.includes("/")) {
+      const naar = vraagPaginaVoor(tab);
+      if (naar !== tab) { const q = new URLSearchParams(location.hash.split("?")[1] || ""); q.delete("soort"); return `#${naar}${q.toString() ? "?" + q.toString().replace(/%2C/g, ",") : ""}`; }
+      if (hashQuery().soort) { const q = new URLSearchParams(location.hash.split("?")[1] || ""); q.delete("soort"); return `#${tab}${q.toString() ? "?" + q.toString() : ""}`; }
+    }
     if (tab === "documenten") return "#kerndocumenten" + location.hash.slice("#documenten".length);
     // Ramingen en Adviezen zijn sinds 20 nov 2026 samen Rapporten
     if (/^kerndocumenten\/(ramingen|advies)$/.test(pad)) return "#kerndocumenten/rapporten";
@@ -164,8 +170,10 @@
     overzicht: { view: overzicht },
     themas: { view: themasPagina, eigenPad: true, titel: (sub) => (sub ? `${S.T.thema(sub)?.label || "Thema niet gevonden"} · Thema's` : "Thema's") },
     agenda: { view: agenda, titel: "Agenda", eigenPad: true },
-    wetgeving: { view: wetgeving, titel: (sub) => (/^\d+$/.test(sub) ? `Kamerstuk ${sub} · Wetgeving` : "Wetgeving"), doc: true, eigenPad: true }, moties: { view: moties, titel: (sub) => motieTitel(sub, "Moties"), doc: true, eigenPad: true },
-    amendementen: { view: moties, titel: (sub) => motieTitel(sub, "Amendementen"), doc: true, eigenPad: true }, vragen: { view: vragenBrieven, titel: "Vragen en antwoorden", doc: true },
+    wetgeving: { view: wetgeving, titel: (sub) => (/^\d+$/.test(sub) ? `Kamerstuk ${sub} · Wetsvoorstellen` : sub === "wetten" ? "Geldende wetten" : "Wetsvoorstellen"), doc: true, eigenPad: true }, moties: { view: moties, titel: (sub) => motieTitel(sub, "Moties"), doc: true, eigenPad: true },
+    amendementen: { view: moties, titel: (sub) => motieTitel(sub, "Amendementen"), doc: true, eigenPad: true },
+    vragen: { view: vragenBrieven, titel: "Kamervragen", doc: true }, verzoeken: { view: vragenBrieven, titel: "Commissieverzoeken", doc: true },
+    overleg: { view: vragenBrieven, titel: "Schriftelijk overleg", doc: true }, feitelijk: { view: vragenBrieven, titel: "Feitelijke vragen", doc: true },
     brieven: { view: vragenBrieven, titel: "Kamerbrieven", doc: true }, kerndocumenten: { view: kerndocumentenPagina, titel: "Kerndocumenten", doc: true, eigenPad: true },
     over: { view: over, titel: "Over" }, zoeken: { view: zoeken, titel: "Zoeken" },
     uitstoot: { view: uitstoot, titel: "Hoe staan we ervoor?", tab: "overzicht" },
@@ -179,7 +187,7 @@
     {
       // alle documentpagina's vallen onder het menu Documenten; de menuregel van de pagina krijgt aria-current
       const navTab = PAGINAS[tab]?.doc ? "documenten" : PAGINAS[tab]?.tab || tab;
-      const menuSub = tab === "kerndocumenten" ? `kerndocumenten/${kdGroep()}` : tab;
+      const menuSub = tab === "kerndocumenten" ? `kerndocumenten/${kdGroep()}` : pad === "wetgeving/wetten" ? pad : tab;
       document.querySelectorAll("nav.tabs > a[data-tab], nav.tabs > .tab-menu").forEach((a) => a.classList.toggle("active", a.dataset.tab === navTab));
       document.querySelectorAll("nav.tabs > a[data-tab], nav.tabs .tab-lijst a").forEach((a) => {
         if ((a.dataset.tab || a.dataset.sub) === (a.dataset.sub ? menuSub : navTab)) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
@@ -321,7 +329,7 @@
   function overzicht() {
     return { html: `
       <div class="ov-top">${OV_INTRO}${window.MRMilieu ? MI_MINI : ""}</div>
-      ${ovOnder("", "ov", `<a class="knop licht" href="#vragen">Alle vragen en antwoorden</a><a class="knop licht" href="#brieven">Alle Kamerbrieven</a><a class="knop licht" href="#moties">Alle moties</a><a class="knop licht" href="#wetgeving">Alle wetgeving</a>`,
+      ${ovOnder("", "ov", `<a class="knop licht" href="#vragen">Alle Kamervragen</a><a class="knop licht" href="#brieven">Alle Kamerbrieven</a><a class="knop licht" href="#moties">Alle moties</a><a class="knop licht" href="#wetgeving">Alle wetgeving</a>`,
         `<a class="knop licht" href="#agenda">Volledige agenda</a>`)}`, bind: () => window.MRMilieu && MRMilieu.vul() };
   }
   // de volledige grafiek, zoals hij tot 11 dec 2026 onderaan Overzicht stond
@@ -347,7 +355,7 @@
   // Wetten, amendementen, moties, brieven en Kamervragen zijn dezelfde tabellen als op hun eigen pagina, beperkt tot dit thema
   // (zonder Themakolom); vergaderingen en agenda blijven een lijst. Route: #themas/<slug>?type=<param>&<filters>.
   const THEMA_TABS = [
-    { param: "wetten", label: "Wetten", def: () => WET_DEF, hint: "Zoek op titel, Kamerstuknummer of indiener", alle: "Wetgeving" },
+    { param: "wetten", label: "Wetten", def: () => WET_DEF, hint: "Zoek op titel, Kamerstuknummer of indiener", alle: "Wetsvoorstellen" },
     { param: "amendementen", label: "Amendementen", def: () => motieDef("amendementen"), hint: "Zoek op onderwerp, Kamerlid of Kamerstuknummer", alle: "Amendementen" },
     { param: "moties", label: "Moties", def: () => motieDef("moties"), hint: "Zoek op onderwerp, Kamerlid of Kamerstuknummer", alle: "Moties" },
     { param: "kamerbrieven", label: "Kamerbrieven", def: () => BRIEF_DEF, hint: "Zoek op onderwerp of Kamerstuk", alle: "Kamerbrieven" },
@@ -532,7 +540,7 @@
     vulTeksten(plek);
   }, true);
   function wetPagina(nr) {
-    const terug = kruimel([["Documenten"], ["Wetgeving", "#wetgeving"]]);
+    const terug = kruimel([["Documenten"], ["Wetsvoorstellen", "#wetgeving"]]);
     const z = wetsvoorstellenTK().find((x) => wetNr(x) === nr);
     if (!z) return `${terug}<h1>Wetsvoorstel niet gevonden</h1><p>Kamerstuk ${esc(nr)} staat niet tussen de wetsvoorstellen op deze site. ${extLink(tkUrl({ soort: "Wetgeving", dossiers: [{ nummer: nr }] }), "Zoek het op tweedekamer.nl")}</p>`;
     const mijlpalen = window.MRThemas.eigenAgenda(S.data).filter((m) => String(m.kamerstuk || "") === nr && /^\d{4}-\d{2}-\d{2}/.test(m.datum || ""))
@@ -590,16 +598,13 @@
   function wetgeving() {
     const los = /^wetgeving\/(\d+)$/.exec(location.hash.slice(1).split("?")[0]);
     if (los) return wetPagina(los[1]);
-    const wetten = location.hash.slice(1).split("?")[0] === "wetgeving/wetten";
-    const schak = schakelaar("Wetsvoorstellen of geldende wetten", [["wetgeving", "Wetsvoorstellen"], ["wetgeving/wetten", "Geldende wetten"]], wetten ? "wetgeving/wetten" : "wetgeving");
-    const kop = paginaKop("Wetgeving");
-    // titel, schakelaar en zoekveld op één rij, zoals op Agenda (Tobias, 11 dec 2026)
-    if (wetten) return tabelPagina(wettenDef(), kop,
+    // Wetsvoorstellen en Geldende wetten zijn sinds 12 dec 2026 twee regels in het menu, geen schakelaar meer (Tobias)
+    if (location.hash.slice(1).split("?")[0] === "wetgeving/wetten") return tabelPagina(wettenDef(), paginaKop("Geldende wetten"),
       "Geldende wetten die het kader vormen voor het milieubeleid; de knop in een uitgeklapte wet opent de geldende tekst op wetten.overheid.nl.",
-      "Zoek op naam of BWBR-nummer", schak, true);
-    return tabelPagina(WET_DEF, kop,
+      "Zoek op naam of BWBR-nummer");
+    return tabelPagina(WET_DEF, paginaKop("Wetsvoorstellen"),
       "Wetsvoorstellen sinds 2019 over milieu, klimaat, energie, water, natuur en leefomgeving, rechtstreeks uit de open data van de Tweede Kamer.",
-      "Zoek op titel, Kamerstuknummer of indiener", schak, true);
+      "Zoek op titel, Kamerstuknummer of indiener");
   }
 
   /* ---------- Moties en amendementen ---------- */
@@ -855,14 +860,38 @@
       </div>`;
     },
   };
+  // De vier soorten vragen hebben sinds 12 dec 2026 elk een eigen pagina (Tobias): één tabeldefinitie (VRAAG_DEF), per pagina alleen die soort.
+  // Kamervragen en Commissieverzoeken staan in het menu onder "Vragen en verzoeken", Schriftelijk overleg en Feitelijke vragen onder "Debat en overleg".
+  const VRAAG_PAGINAS = {
+    vragen: { soort: "Kamervraag", titel: "Kamervragen", eenheid: "Kamervragen", hint: "Zoek op onderwerp, Kamerlid of ministerie",
+      voet: `Schriftelijke vragen van Kamerleden met het antwoord van het kabinet in dezelfde rij. Het kabinet heeft ${ANTWOORD_TERMIJN} dagen om te antwoorden.` },
+    verzoeken: { soort: "Commissieverzoek", titel: "Commissieverzoeken", eenheid: "commissieverzoeken", hint: "Zoek op onderwerp, commissie of ministerie",
+      voet: "Verzoeken van Kamercommissies aan bewindspersonen, met de reactie in dezelfde rij." },
+    overleg: { soort: "Schriftelijk overleg", titel: "Schriftelijk overleg", eenheid: "verslagen van schriftelijk overleg", hint: "Zoek op onderwerp of ministerie",
+      voet: "Verslagen van schriftelijk overleg: vragen van de fracties in een commissie en de antwoorden van het kabinet." },
+    feitelijk: { soort: "Feitelijke vragen", titel: "Feitelijke vragen", eenheid: "lijsten met feitelijke vragen", hint: "Zoek op onderwerp of ministerie",
+      voet: "Lijsten met feitelijke vragen van een commissie, met de antwoorden van het kabinet, meestal over een begroting, jaarverslag of rapport." },
+  };
+  const VRAAG_PAGINA_VAN = Object.fromEntries(Object.entries(VRAAG_PAGINAS).map(([tab, p]) => [p.soort, tab]));
+  const _vraagDefs = {};
+  const vraagDef = (tab) => (_vraagDefs[tab] ||= (() => {
+    const p = VRAAG_PAGINAS[tab], { soort, ...filters } = VRAAG_DEF.filters;
+    return { ...VRAAG_DEF, tab, eenheid: p.eenheid, filters, kolommen: VRAAG_DEF.kolommen.filter((k) => k.filter !== "soort"),
+      rijen: () => vraagRijen().filter((r) => vraagSoort(r) === p.soort) };
+  })());
+  // een rij openen op de verkeerde vragenpagina (oude links #vragen?open=…, ?soort=…): naar de pagina van die soort
+  function vraagPaginaVoor(tab) {
+    const q = hashQuery(), open = (q.open || [])[0], soort = (q.soort || [])[0];
+    if (soort && VRAAG_PAGINA_VAN[soort]) return VRAAG_PAGINA_VAN[soort];
+    const r = open && vraagRijen().find((x) => x.id === open);
+    return r ? VRAAG_PAGINA_VAN[vraagSoort(r)] : tab;
+  }
   function vragenBrieven() {
-    const tab = location.hash.slice(1).split(/[/?]/)[0] === "brieven" ? "brieven" : "vragen";
-    return tabelPagina(tab === "brieven" ? BRIEF_DEF : VRAAG_DEF,
-      tab === "brieven" ? paginaKop("Kamerbrieven") : paginaKop("Vragen en antwoorden"),
-      tab === "brieven"
-        ? "Kamerbrieven van ministeries over milieu, klimaat, energie, water, natuur en leefomgeving."
-        : `Schriftelijke vragen van Kamerleden met het antwoord van het kabinet in dezelfde rij, verslagen van feitelijke vragen en schriftelijk overleg, en verzoeken van Kamercommissies aan bewindspersonen. Voor Kamervragen heeft het kabinet ${ANTWOORD_TERMIJN} dagen om te antwoorden.`,
-      tab === "brieven" ? "Zoek op onderwerp of Kamerstuk" : "Zoek op onderwerp, Kamerlid of ministerie");
+    const tab = location.hash.slice(1).split(/[/?]/)[0];
+    if (tab === "brieven") return tabelPagina(BRIEF_DEF, paginaKop("Kamerbrieven"),
+      "Kamerbrieven van ministeries over milieu, klimaat, energie, water, natuur en leefomgeving.", "Zoek op onderwerp of Kamerstuk");
+    const p = VRAAG_PAGINAS[tab];
+    return tabelPagina(vraagDef(tab), paginaKop(p.titel), p.voet, p.hint);
   }
 
   /* ---------- Kerndocumenten (#documenten) ----------
