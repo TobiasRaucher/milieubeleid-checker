@@ -195,8 +195,8 @@
       const eenheid = def.eenheid.replace(/^Vragen/, "vragen");
       $("#wtel").textContent = rows.length === alle.length ? `${nl(alle.length)} ${eenheid}` : `${nl(rows.length)} van ${nl(alle.length)} ${eenheid}`;
       schrijfAdres();
-      // de schakelaar op Wetgeving neemt de gedeelde filters mee naar de andere helft
-      document.querySelectorAll("#view .schakelaar a[data-tab]").forEach((a) => { a.href = `#${a.dataset.tab}${tabelQuery(def, st, def.gedeeld)}`; });
+      // de schakelaar van een deur (DEUREN in app.js) neemt de gedeelde filters mee naar de andere tab (standaard alleen thema)
+      document.querySelectorAll("#view .schakelaar a[data-tab]").forEach((a) => { a.href = `#${a.dataset.tab}${tabelQuery(def, st, def.gedeeld || ["thema"])}`; });
     };
     bindWerkbalk(w);
 
