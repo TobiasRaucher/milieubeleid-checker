@@ -82,14 +82,14 @@
     }
   }
 
-  // De zeven deuren van het menu Documenten (12 dec 2026, Tobias): elke deur is één paginatitel met zijn documentsoorten als tabs (schakelaar op de titelrij).
+  // De zes deuren van het menu Documenten (12 dec 2026, Tobias): elke deur is één paginatitel met zijn documentsoorten als tabs (schakelaar op de titelrij).
   // Dit is de enige bron voor de menuregels, de tabs en welke regel aria-current heeft; een tab is een bestaande route.
   const DEUREN = [
     { naam: "Kabinetsplannen", tabs: [["brieven", "Kamerbrieven"], ["kerndocumenten/kabinet", "Kabinetsplannen"], ["kerndocumenten/begroting", "Begrotingen"], ["initiatiefnotas", "Initiatiefnota's"]] },
     { naam: "Moties en amendementen", tabs: [["moties", "Moties"], ["amendementen", "Amendementen"]] },
     { naam: "Wetgeving", tabs: [["wetgeving", "Wetsvoorstellen"], ["wetgeving/wetten", "Geldende wetten"]] },
     { naam: "Kamervragen", tabs: [["vragen", "Kamervragen"], ["verzoeken", "Commissieverzoeken"], ["feitelijk", "Feitelijke vragen"]] },
-    { naam: "Vergaderingen", tabs: [["debatten", "Debatten"], ["gesprekken", "Gesprekken en briefings"]] },
+    // Vergaderingen is geen deur meer (Tobias, 12 dec 2026): #debatten en #gesprekken blijven bereikbaar tot ze in Agenda, Geweest opgaan
     { naam: "Inbreng van buiten", tabs: [["positionpapers", "Position papers"]] },
     { naam: "Achtergrond", tabs: [["kerndocumenten/rapporten", "Rapporten"], ["kerndocumenten/rechtspraak", "Rechtspraak"]] },
   ];
