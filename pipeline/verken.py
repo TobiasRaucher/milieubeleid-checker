@@ -133,9 +133,11 @@ def zaken(start, eind, uit, fouten):
 
 def bekendmakingen(start, uit, fouten):
     """Staatsblad (alles) en Staatscourant (van de vier milieuministeries) per subrubriek; selectie op trefwoord."""
-    for naam, vraag in [("staatsblad", f'dt.type="Staatsblad" AND dt.date>="{start}"'),
-                        ("staatscourant", f'dt.type="Staatscourant" AND dt.date>="{start}" AND ('
-                         + " OR ".join(f'dt.creator="{m}"' for m in MINISTERIES) + ")")]:
+    # zelfde vorm als de werkende vragen in eerstekamer.py (w.publicatienaam==, dt.date>=); dt.type="..." gaf 0 (12 dec 2026).
+    # De maker heet soms "Ministerie van X", soms alleen "X": beide.
+    makers = " OR ".join(f'dt.creator="{v}{m}"' for m in MINISTERIES for v in ("", "Ministerie van "))
+    for naam, vraag in [("staatsblad", f"w.publicatienaam==Staatsblad AND dt.date>={start}"),
+                        ("staatscourant", f"w.publicatienaam==Staatscourant AND dt.date>={start} AND ({makers})")]:
         t = telling()
         try:
             recs = sru(vraag)
@@ -152,6 +154,16 @@ def bekendmakingen(start, uit, fouten):
 def main():
     eind = dt.date.today()
     start = eind - dt.timedelta(days=365)
+    if "--bekendmakingen" in sys.argv:
+        # alleen Staatsblad en Staatscourant opnieuw tellen, in de bestaande verkenning; eenmalig: slaat over als er al iets staat
+        uit = json.loads(UIT.read_text())
+        if uit.get("staatsblad"):
+            return bron.log("verkenning: bekendmakingen al geteld")
+        fouten = [f for f in uit.get("fouten", []) if not f.startswith("SRU ")]
+        bekendmakingen(start, uit, fouten)
+        uit["fouten"] = fouten
+        UIT.write_text(json.dumps(uit, ensure_ascii=False, indent=1) + "\n")
+        return bron.log(f"verkenning: staatsblad {len(uit.get('staatsblad', {}))} soorten, staatscourant {len(uit.get('staatscourant', {}))}")
     uit, fouten = {"gemaakt": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "van": str(start), "tot": str(eind),
                    "commissies": sorted(SECT.commissies)}, []
     for stap in (lambda: rondetafels(start, eind, uit, fouten), lambda: documenten(start, eind, uit, fouten), lambda: zaken(start, eind, uit, fouten),
