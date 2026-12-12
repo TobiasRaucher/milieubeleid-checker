@@ -21,6 +21,13 @@
   // tijd in Nederland ("14:00"); "00:00" in de Kamerdata betekent: geen tijd bekend
   const tijdNL = (iso) => iso ? new Intl.DateTimeFormat("nl-NL", { timeZone: "Europe/Amsterdam", hour: "2-digit", minute: "2-digit" }).format(new Date(iso)) : "";
   const klok = (a) => ((x) => (x === "00:00" ? "" : x))(tijdNL(a.Aanvangstijd || a.Datum));
+  // aangehouden motie: vervalt als er niet is gestemd in de eerste vergadering twaalf weken na het besluit tot aanhouden (RvO art. 8.23 lid 2);
+  // reces en een ander besluit van de Kamer staan niet in de data, daarom "rond". Leeg als de motie niet is aangehouden.
+  const vervaltAangehouden = (z) => {
+    if (z.uitslag !== "aangehouden") return "";
+    const d = (z.besluiten || []).filter((b) => /^Stemmen - aangehouden/.test(b.soort || "") && b.datum).map((b) => b.datum.slice(0, 10)).sort().pop();
+    return d ? plusDagen(d, 84) : "";
+  };
   const isInbreng = (a) => /^Inbreng/.test(a.Soort || "");
   // een inbrengtermijn sluit op die tijd: "tot 14:00"
   const actTijd = (a) => { const t = klok(a); return isInbreng(a) && t ? "tot " + t : t; };
@@ -441,5 +448,5 @@
     return { wetStb, wetActiviteiten, wetFase, wetFaseDatums, wetStatus, wetStappen, ingediendBij, motiesBij, stemStand, rijVan, netBinnen, samenvattingVan, tijdlijn, stemItems, komend, aangevraagd };
   }
 
-  return { maak, volgordeKey, opK, stemTabellen, kamerstukkenVan, plusDagen, tijdNL, actTijd, commissieNaam, tkActLink, tkPlenair, wetDelen, ANTWOORD_TERMIJN, dagenTot, vraagStand, zonderVoorletters, GEEN_ANTWOORD, isVraag, isBrief, vraagRijen, stukRij, WET_FASEN, AFGEDAAN };
+  return { maak, vervaltAangehouden, volgordeKey, opK, stemTabellen, kamerstukkenVan, plusDagen, tijdNL, actTijd, commissieNaam, tkActLink, tkPlenair, wetDelen, ANTWOORD_TERMIJN, dagenTot, vraagStand, zonderVoorletters, GEEN_ANTWOORD, isVraag, isBrief, vraagRijen, stukRij, WET_FASEN, AFGEDAAN };
 });
