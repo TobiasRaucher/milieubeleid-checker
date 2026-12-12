@@ -1,6 +1,6 @@
 {
- "bijgewerkt": "2026-12-11T22:31:21+00:00",
- "status": "gedeeltelijk",
+ "bijgewerkt": "2026-12-12T10:43:08+00:00",
+ "status": "ok",
  "aantalZaken": 1629,
  "aantalActiviteiten": 674,
  "aantalStukken": 1968,
@@ -15,8 +15,6 @@
   "ob": 1400,
   "pdf": 98
  },
- "fouten": [
-  "zoekterm Nota Ruimte: Mislukt na 4 pogingen: https://gegevensmagazijn.tweedekamer.nl/OData/v4/2.0/Zaak?$filter=Verwijderd%20eq%20false%20and%20(Soort%20eq%20'Wetgeving'%20or%20Soort%20eq%20'Initiatiefwetgeving'%20or%20Soort%20eq%20'Motie'%20or%20Soort%20eq%20'Amendement')%20and%20(GestartOp%20ge%202025-11-12T00:00:00Z%20and%20(contains(Onderwerp,'Nota%20Ruimte')))&$expand=Document($filter%3DVerwijderd%20eq%20false%3B$select%3DId,DocumentNummer,Soort,Datum,Volgnummer,ContentType),ZaakActor($filter%3DVerwijderd%20eq%20false),Kamerstukdossier($select%3DNummer,Toevoeging,Titel),Besluit($filter%3DVerwijderd%20eq%20false%3B$expand%3DStemming($filter%3DVerwijderd%20eq%20false),Agendapunt($select%3DId%3B$expand%3DActiviteit($select%3DDatum,Soort,Onderwerp)))"
- ],
+ "fouten": [],
  "bron": "Tweede Kamer open data (gegevensmagazijn.tweedekamer.nl); Eerste Kamer en Staatsblad via officielebekendmakingen.nl"
 }
