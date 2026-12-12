@@ -115,11 +115,11 @@ Filters, zoekterm en volgorde staan in de URL. Regels: DESIGN.md, "Tables".
 ## Aangevraagd, nog niet ingepland (Agenda, sinds 12 dec 2026)
 
 - Aangehouden moties: "vervalt rond" onder de uitslag (`vervaltAangehouden()` in `regels.js`: laatste besluit "Stemmen - aangehouden" + 12 weken, RvO art. 8.23 lid 2), alleen zolang die datum niet voorbij is.
-- `aangevraagd()` in `regels.js`: plenaire debatten zonder datum met "Regeling van werkzaamheden van <datum>" in de Noot; dertigleden- en meerderheidsdebatten krijgen "vervalt rond" (aanvraag + 12 weken, RvO art. 12.8; reces en verlenging niet bekend). Onderaan de Agenda bij Komend, plat (geen kaart), net als "Mijlpalen zonder vaste dag".
+- `aangevraagd()` in `regels.js`: plenaire debatten zonder datum met "Regeling van werkzaamheden van <datum>" in de Noot; dertigleden- en meerderheidsdebatten krijgen "vervalt rond" (aanvraag + 12 weken, RvO art. 12.8; reces en verlenging niet bekend). Eigen weergave op de Agenda: schakelaar Komend / Aangevraagd / Geweest (`?aangevraagd=1`, `S.af.aan`), een platte lijst met dezelfde filters; onder Komt eraan een link "n debatten aangevraagd, nog zonder datum" (`aanvraagLink()`, ook per thema).
 
 ## Position papers (`#positionpapers`, sinds 12 dec 2026)
 
-- `PP_DEF` in `app.js` op `data/tk/positionpapers.json`: rij per paper (organisatie als titel), filters Gesprek, Commissie, Thema (van het gesprek, `ppGesprek()`); de uitgeklapte rij linkt naar het gesprek op de Agenda.
+- `PP_DEF` in `app.js` op `data/tk/positionpapers.json`: rij per paper (organisatie als titel), titel is `organisatie`, anders `persoon` (op persoonlijke titel; `pp_afzender()` in de pipeline), filters Gesprek, Commissie, Thema (van het gesprek, `ppGesprek()`); de uitgeklapte rij linkt naar het gesprek op de Agenda.
 
 ## Debatten (`#debatten`, sinds 12 dec 2026)
 

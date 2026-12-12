@@ -308,8 +308,13 @@
         </ul><div class="kaartvoet">${voetBinnen}</div></div></section>
         <section aria-labelledby="${id}-komt"><div class="card"><div class="kaartkop"><h2 id="${id}-komt">Komt eraan</h2></div><ul class="list dagen" data-totaal="${komendNu(slug).length}">
           ${komtEraan(slug)}
-        </ul><div class="kaartvoet">${voetKomt}</div></div></section>
+        </ul><div class="kaartvoet">${voetKomt}${aanvraagLink(slug)}</div></div></section>
       </div>`;
+  // onder Komt eraan: aangevraagde plenaire debatten zonder datum, naar de weergave Aangevraagd van de Agenda (Tobias, 12 dec 2026)
+  const aanvraagLink = (slug) => {
+    const n = S.regels.aangevraagd().filter((i) => !slug || i.thema.includes(slug)).length;
+    return n ? `<a class="knop licht" href="#agenda?${slug ? `thema=${encodeURIComponent(slug)}&` : ""}aangevraagd=1">${nl(n)} ${n === 1 ? "debat" : "debatten"} aangevraagd, nog zonder datum</a>` : "";
+  };
   function passKomtEraan() {
     for (const rij of document.querySelectorAll(".ov-onder")) {
       const [b, k] = rij.querySelectorAll(":scope > section > .card > .list");
@@ -902,14 +907,14 @@
     tab: "positionpapers", eenheid: "position papers", knopLabel: "Details",
     rijen: () => S.data.positionpapers || [],
     datum: (x) => x.datum, sleutel: (x) => x.id,
-    zoektekst: (x) => `${x.organisatie} ${x.onderwerp} ${ppGesprek(x).Onderwerp || ""} ${x.id}`,
+    zoektekst: (x) => `${x.organisatie || ""} ${x.persoon || ""} ${x.onderwerp} ${ppGesprek(x).Onderwerp || ""} ${x.id}`,
     filters: {
       thema: themaFilter((x) => S.TH.act(ppGesprek(x))),
       gesprek: { label: "Gesprek", waarden: (x) => [ppGesprek(x).Onderwerp || ""], orde: opVolgorde([]), tekst: (v) => esc(v || "Onbekend") },
       commissie: { label: "Commissie", waarden: (x) => [commissieNaam(ppGesprek(x))], orde: opVolgorde([]), tekst: (v) => esc(v || "Onbekend") },
     },
     kolommen: [
-      { titel: true, kop: "Position paper van...", thCls: "ond", tdCls: "ond", cel: (x) => rijTitel(x.organisatie) },
+      { titel: true, kop: "Position paper van...", thCls: "ond", tdCls: "ond", cel: (x) => rijTitel(x.organisatie || x.persoon) },
       { filter: "gesprek", tdCls: "uitslag", cel: (x) => esc(ppGesprek(x).Onderwerp || "") },
       { filter: "commissie", tdCls: "uitslag ministerie", cel: (x) => esc(commissieNaam(ppGesprek(x))) },
       themaKolom((x) => S.TH.act(ppGesprek(x))),
@@ -918,7 +923,7 @@
     detail: (x) => {
       const a = ppGesprek(x);
       return `<div class="mdetail">
-        <p>Document <span class="mono">${esc(x.id)}</span> · ${fmtKort(x.datum)}</p>
+        <p>Document <span class="mono">${esc(x.id)}</span> · ${fmtKort(x.datum)}${x.organisatie && x.persoon ? ` · ingediend door ${esc(x.persoon)}` : !x.organisatie ? " · op persoonlijke titel" : ""}</p>
         <p>${esc(x.onderwerp)}</p>
         ${a.Nummer ? `<div class="mstemming"><p class="mtelling">Bij</p><ul class="mstappen"><li><span class="datum">${fmtKort(a.Datum)}</span> <a href="#agenda/a-${esc(a.Nummer)}">${esc(typeNaam(a.Soort))}: ${esc(a.Onderwerp)}</a></li></ul></div>` : ""}
         ${mlinks(docKnop({ ...x, titel: x.onderwerp }, "Lees het position paper", ""), extLink(x.link, "Bekijk op tweedekamer.nl"))}
