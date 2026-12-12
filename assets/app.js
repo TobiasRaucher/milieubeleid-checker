@@ -13,7 +13,7 @@
   async function init() {
     // shortcut: alle data in één keer (17 nov 2026: ~8 MB, ~0,8 MB met gzip, zaken.json parsen ~30 ms); per pagina laden pas
     // als de data flink groeit of de eerste weergave merkbaar traag wordt (audit .impeccable/audit/, P2 "All data loads up front")
-    const [config, debatten, agenda, zaken, activiteiten, meta, stukken, synoniemen, themas, toezeggingenData, themaMapping, stemmingen, kerndocumenten, begrotingen, wetstukken, rapporten, verzoeken, gehoord, toezeggingBrieven] = await Promise.all([
+    const [config, debatten, agenda, zaken, activiteiten, meta, stukken, synoniemen, themas, toezeggingenData, themaMapping, stemmingen, kerndocumenten, begrotingen, wetstukken, rapporten, verzoeken, gehoord, toezeggingBrieven, positionpapers] = await Promise.all([
       load("pipeline/config.json", { sectoren: {} }),
       load("data/debatten.json", { debatten: [] }),
       load("data/agenda.json", { items: [] }),
@@ -33,8 +33,9 @@
       load("data/tk/verzoeken.json", []),
       load("data/gehoord.json", { debatten: {} }),
       load("data/toezeggingen.json", { brieven: {} }),
+      load("data/tk/positionpapers.json", []),
     ]);
-    S.data = { config, debatten: debatten.debatten, agenda: agenda.items, zaken, activiteiten, meta, stukken, synoniemen, themas, toezeggingen: toezeggingenData, ...window.MRRegels.stemTabellen(stemmingen), kerndocumenten, begrotingen, wetstukken, rapporten, verzoeken, gehoord: gehoord.debatten, toezeggingBrieven: toezeggingBrieven.brieven };
+    S.data = { config, debatten: debatten.debatten, agenda: agenda.items, zaken, activiteiten, meta, stukken, synoniemen, themas, toezeggingen: toezeggingenData, ...window.MRRegels.stemTabellen(stemmingen), kerndocumenten, begrotingen, wetstukken, rapporten, verzoeken, gehoord: gehoord.debatten, toezeggingBrieven: toezeggingBrieven.brieven, positionpapers };
     if (!zaken.length && !activiteiten.length && !debatten.debatten.length) {
       $("#stamp").textContent = "";
       $("#view").innerHTML = `<div class="card empty laadfout"><h2>De gegevens konden niet worden geladen</h2><p>Controleer je verbinding en probeer het opnieuw.</p><button type="button" class="knop" onclick="location.reload()">Opnieuw proberen</button></div>`;
@@ -174,7 +175,7 @@
     amendementen: { view: moties, titel: (sub) => motieTitel(sub, "Amendementen"), doc: true, eigenPad: true },
     vragen: { view: vragenBrieven, titel: "Kamervragen", doc: true }, verzoeken: { view: vragenBrieven, titel: "Commissieverzoeken", doc: true },
     overleg: { view: vragenBrieven, titel: "Schriftelijk overleg", doc: true }, feitelijk: { view: vragenBrieven, titel: "Feitelijke vragen", doc: true },
-    brieven: { view: vragenBrieven, titel: "Kamerbrieven", doc: true }, debatten: { view: debattenPagina, titel: "Debatten", doc: true }, kerndocumenten: { view: kerndocumentenPagina, titel: "Kerndocumenten", doc: true, eigenPad: true },
+    brieven: { view: vragenBrieven, titel: "Kamerbrieven", doc: true }, debatten: { view: debattenPagina, titel: "Debatten", doc: true }, positionpapers: { view: positionpapersPagina, titel: "Position papers", doc: true }, kerndocumenten: { view: kerndocumentenPagina, titel: "Kerndocumenten", doc: true, eigenPad: true },
     over: { view: over, titel: "Over" }, zoeken: { view: zoeken, titel: "Zoeken" },
     uitstoot: { view: uitstoot, titel: "Hoe staan we ervoor?", tab: "overzicht" },
   };
@@ -894,6 +895,39 @@
       </div>`;
     },
   };
+  // Position papers (#positionpapers, sinds 12 dec 2026; menu Inbreng): inbreng van organisaties bij gevolgde rondetafelgesprekken,
+  // hoorzittingen en briefings (data/tk/positionpapers.json). Thema en commissie komen van het gesprek.
+  const ppGesprek = (x) => (S._actPerNr ||= new Map((S.data.activiteiten || []).map((a) => [a.Nummer, a]))).get(x.activiteit) || {};
+  const PP_DEF = {
+    tab: "positionpapers", eenheid: "position papers", knopLabel: "Details",
+    rijen: () => S.data.positionpapers || [],
+    datum: (x) => x.datum, sleutel: (x) => x.id,
+    zoektekst: (x) => `${x.organisatie} ${x.onderwerp} ${ppGesprek(x).Onderwerp || ""} ${x.id}`,
+    filters: {
+      thema: themaFilter((x) => S.TH.act(ppGesprek(x))),
+      gesprek: { label: "Gesprek", waarden: (x) => [ppGesprek(x).Onderwerp || ""], orde: opVolgorde([]), tekst: (v) => esc(v || "Onbekend") },
+      commissie: { label: "Commissie", waarden: (x) => [commissieNaam(ppGesprek(x))], orde: opVolgorde([]), tekst: (v) => esc(v || "Onbekend") },
+    },
+    kolommen: [
+      { titel: true, kop: "Position paper van...", thCls: "ond", tdCls: "ond", cel: (x) => rijTitel(x.organisatie) },
+      { filter: "gesprek", tdCls: "uitslag", cel: (x) => esc(ppGesprek(x).Onderwerp || "") },
+      { filter: "commissie", tdCls: "uitslag ministerie", cel: (x) => esc(commissieNaam(ppGesprek(x))) },
+      themaKolom((x) => S.TH.act(ppGesprek(x))),
+      { datum: true, kop: "Datum" },
+    ],
+    detail: (x) => {
+      const a = ppGesprek(x);
+      return `<div class="mdetail">
+        <p>Document <span class="mono">${esc(x.id)}</span> · ${fmtKort(x.datum)}</p>
+        <p>${esc(x.onderwerp)}</p>
+        ${a.Nummer ? `<div class="mstemming"><p class="mtelling">Bij</p><ul class="mstappen"><li><span class="datum">${fmtKort(a.Datum)}</span> <a href="#agenda/a-${esc(a.Nummer)}">${esc(typeNaam(a.Soort))}: ${esc(a.Onderwerp)}</a></li></ul></div>` : ""}
+        ${mlinks(docKnop({ ...x, titel: x.onderwerp }, "Lees het position paper", ""), extLink(x.link, "Bekijk op tweedekamer.nl"))}
+      </div>`;
+    },
+  };
+  function positionpapersPagina() {
+    return tabelPagina(PP_DEF, paginaKop("Position papers"), "Inbreng van organisaties en deskundigen bij rondetafelgesprekken, hoorzittingen en briefings van de gevolgde commissies.", "Zoek op organisatie of gesprek");
+  }
   // De vier soorten vragen hebben sinds 12 dec 2026 elk een eigen pagina (Tobias): één tabeldefinitie (VRAAG_DEF), per pagina alleen die soort.
   // Kamervragen en Commissieverzoeken staan in het menu onder "Vragen en verzoeken", Schriftelijk overleg en Feitelijke vragen onder "Debat en overleg".
   const VRAAG_PAGINAS = {

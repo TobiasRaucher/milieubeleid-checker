@@ -16,7 +16,7 @@ Een pagina geeft html terug, of `{ html, bind }` als er na het tekenen nog iets 
 
 ## Kop en navigatie (sinds 17 nov 2026)
 
-- Tabs: Overzicht, Thema's, Agenda en Documenten (menu in één kolom, gegroepeerd naar functie sinds 12 dec 2026: Regels en besluiten (Wetsvoorstellen `#wetgeving`, Geldende wetten `#wetgeving/wetten`, Moties, Amendementen), Debat en overleg (Debatten `#debatten`, Schriftelijk overleg `#overleg`, Feitelijke vragen `#feitelijk`), Vragen en verzoeken (Kamervragen `#vragen`, Commissieverzoeken `#verzoeken`), Brieven en plannen (Kamerbrieven, Kabinetsplannen, Begrotingen), Achtergrond (Rapporten, Rechtspraak); opent bij hover (na 100 ms), klik of pijl omlaag; elke routewissel sluit het), dan
+- Tabs: Overzicht, Thema's, Agenda en Documenten (menu in één kolom, gegroepeerd naar functie sinds 12 dec 2026: Regels en besluiten (Wetsvoorstellen `#wetgeving`, Geldende wetten `#wetgeving/wetten`, Moties, Amendementen), Debat en overleg (Debatten `#debatten`, Schriftelijk overleg `#overleg`, Feitelijke vragen `#feitelijk`), Vragen en verzoeken (Kamervragen `#vragen`, Commissieverzoeken `#verzoeken`), Brieven en plannen (Kamerbrieven, Kabinetsplannen, Begrotingen), Inbreng (Position papers `#positionpapers`), Achtergrond (Rapporten, Rechtspraak); opent bij hover (na 100 ms), klik of pijl omlaag; elke routewissel sluit het), dan
   een zoekveld dat altijd zichtbaar is (`/` zet de cursor erin) en de stempel "Bijgewerkt". "Over" staat in de footer.
 - Op alle documentpagina's is Documenten actief en heeft de menuregel `aria-current` (`route()`, `kdGroep()`).
 - Kop en bediening zijn sinds 17 nov 2026 50% groter (`--h-klein` 48, tabelkop `--h-control` 56); tabeltekst weer 15/14 (zie DESIGN.md).
@@ -116,6 +116,10 @@ Filters, zoekterm en volgorde staan in de URL. Regels: DESIGN.md, "Tables".
 
 - Aangehouden moties: "vervalt rond" onder de uitslag (`vervaltAangehouden()` in `regels.js`: laatste besluit "Stemmen - aangehouden" + 12 weken, RvO art. 8.23 lid 2), alleen zolang die datum niet voorbij is.
 - `aangevraagd()` in `regels.js`: plenaire debatten zonder datum met "Regeling van werkzaamheden van <datum>" in de Noot; dertigleden- en meerderheidsdebatten krijgen "vervalt rond" (aanvraag + 12 weken, RvO art. 12.8; reces en verlenging niet bekend). Onderaan de Agenda bij Komend, plat (geen kaart), net als "Mijlpalen zonder vaste dag".
+
+## Position papers (`#positionpapers`, sinds 12 dec 2026)
+
+- `PP_DEF` in `app.js` op `data/tk/positionpapers.json`: rij per paper (organisatie als titel), filters Gesprek, Commissie, Thema (van het gesprek, `ppGesprek()`); de uitgeklapte rij linkt naar het gesprek op de Agenda.
 
 ## Debatten (`#debatten`, sinds 12 dec 2026)
 
