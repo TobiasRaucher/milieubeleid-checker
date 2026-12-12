@@ -172,5 +172,8 @@ gelijk([(o, a and a["Nummer"]) for o, a in (fetch_tk.pp_koppel(t, _pd) for t in 
     "Position paper Aedes t.b.v. rondetafelgesprek Wonen d.d. 4 maart 2026"])],
     [("G40-stedennetwerk", "A1"), ("HTM", None), ("Aedes", None)], "position papers koppelen")
 
+gelijk([fetch_tk.pp_afzender(x) for x in ["FNV Spoor", "L. de Kroon", "J. Kloosterman (TNO)", "prof. dr. A. Bakker, Universiteit Utrecht", "G40-stedennetwerk"]],
+       [("FNV Spoor", None), (None, "L. de Kroon"), ("TNO", "J. Kloosterman"), ("Universiteit Utrecht", "A. Bakker"), ("G40-stedennetwerk", None)], "afzender position paper")
+
 print("\n".join(fouten) if fouten else "pipelinetest: goed")
 sys.exit(1 if fouten else 0)
