@@ -206,6 +206,7 @@ with tempfile.TemporaryDirectory() as d:
     F.toezeggingen = lambda start, nrs: [{"nummer": n, "activiteit": n} for n in sorted(nrs)]
     F.stemmingen = F.wetstukken = lambda *a: {}
     F.ingediend_bij = F.rapporten_uit_inhoud = lambda *a: None
+    F.position_papers = lambda *a: []
     F.teksten.bijwerken = lambda *a: {}
     nieuw = [{"id": "Z2"}, {"id": "Z9"}]
     F.vorige_velden(nieuw, "debatten")
