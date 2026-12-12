@@ -98,6 +98,25 @@
     }
     return new XMLSerializer().serializeToString(x);
   }
+  // tekstvak met "boven en onder" als terugloop: docx-preview zet het zwevend over de tekst eronder;
+  // hier wordt het een kader (tabel met één cel) in de tekststroom, direct na zijn alinea, zoals Word het toont
+  function tekstvakInStroom(t) {
+    const W = "http://schemas.openxmlformats.org/wordprocessingml/2006/main", x = new DOMParser().parseFromString(t, "application/xml");
+    const eerste = (el, naam) => el.getElementsByTagNameNS("*", naam)[0];
+    for (const ac of [...x.getElementsByTagNameNS("*", "AlternateContent")]) {
+      const inhoud = ac.getElementsByTagNameNS(W, "txbxContent")[0];
+      let p = ac.parentNode;
+      while (p && p.localName !== "p") p = p.parentNode;
+      if (!eerste(ac, "wrapTopAndBottom") || !inhoud || !p) continue;
+      const b = Math.round((+eerste(ac, "extent")?.getAttribute("cx") || 0) / 635), ln = eerste(ac, "ln"); // EMU naar twips
+      const lijn = ln && !eerste(ln, "noFill") ? `w:val="single" w:sz="${Math.max(2, Math.round((+ln.getAttribute("w") || 12700) / 1587.5))}" w:space="0" w:color="${eerste(ln, "srgbClr")?.getAttribute("val") || "000000"}"` : `w:val="nil"`;
+      const tbl = new DOMParser().parseFromString(`<w:tbl xmlns:w="${W}"><w:tblPr><w:tblW w:w="${b}" w:type="dxa"/><w:tblBorders>${["top", "left", "bottom", "right"].map((k) => `<w:${k} ${lijn}/>`).join("")}</w:tblBorders><w:tblCellMar><w:top w:w="72" w:type="dxa"/><w:left w:w="144" w:type="dxa"/><w:bottom w:w="72" w:type="dxa"/><w:right w:w="144" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid><w:gridCol w:w="${b}"/></w:tblGrid><w:tr><w:tc><w:tcPr><w:tcW w:w="${b}" w:type="dxa"/></w:tcPr></w:tc></w:tr></w:tbl>`, "application/xml").documentElement;
+      eerste(tbl, "tc").append(...inhoud.childNodes);
+      p.after(x.importNode(tbl, true));
+      ac.remove();
+    }
+    return new XMLSerializer().serializeToString(x);
+  }
   async function docxVooraf(buffer) {
     const zip = await window.JSZip.loadAsync(buffer), grafieken = [];
     const lees = (pad) => zip.file(pad)?.async("string");
@@ -114,6 +133,7 @@
           grafieken.push({ id, b: b / 9525, h: h / 9525 });
           return `<w:t>@@grafiek${grafieken.length - 1}@@</w:t>`;
         });
+        if (t.includes("<wp:wrapTopAndBottom") && t.includes("<w:txbxContent")) t = tekstvakInStroom(t);
       }
       if (/\/(header|footer)\d*\.xml$/.test(f.name) || (f.name === "word/document.xml" && t.includes("<w:framePr"))) t = kopVooraf(t);
       zip.file(f.name, t);
@@ -266,9 +286,15 @@
 
     // voetnoten: klik of muis op het cijfer toont de noot eronder; de lijst onderaan blijft staan
     // docx-preview geeft verwijzing en noot geen id: koppelen op volgorde binnen een blad
+    // docx-preview begint elke sectie weer bij 1; Word nummert door (shortcut: w:numRestart negeren, nog niet gezien)
+    let nr = 0;
     for (const sec of art.querySelectorAll("section.dvw")) {
       const noten = [...sec.querySelectorAll(":scope > ol > li")];
       const refs = [...sec.querySelectorAll("article sup")].filter((x) => /^\d+$/.test(x.textContent.trim()) && VOETNOOT.test(x.closest("span[class]")?.className || ""));
+      refs.forEach((x, i) => { x.textContent = nr + i + 1; });
+      if (noten.length) noten[0].parentElement.start = nr + 1;
+      noten.forEach((li) => { const s = getComputedStyle(li.querySelector("span:not(:empty)") || li); li.style.fontFamily = s.fontFamily; li.style.fontSize = s.fontSize; }); // het cijfer in de letter van de noot
+      nr += refs.length;
       if (refs.length !== noten.length) continue; // liever geen kaartje dan de verkeerde noot
       refs.forEach((x, i) => { x._noot = noten[i]; x.classList.add("dv-ref"); x.tabIndex = 0; });
     }
