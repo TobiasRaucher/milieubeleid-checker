@@ -205,5 +205,21 @@ _vs = fetch_tk.verslagen("2025-01-01", [{"Nummer": "V1", "Soort": "Commissiedeba
 fetch_tk.odata = _oud
 gelijk([(v["id"], v["activiteit"], v["gehouden"]) for v in _vs], [("2025D2", "V1", "2025-11-27")], "verslag: herdruk vervangt")
 
+# initiatiefnota's: sector op onderwerp, indieners in volgorde, hoofddocument, notaoverleg via het stuk bij de zaak
+def _odata_in(naam, params, max_pages=None):
+    return [{"Id": "z1", "Nummer": "2026Z1", "Onderwerp": "Initiatiefnota over een eerlijke energietransitie", "GestartOp": "2026-05-04T00:00:00Z",
+             "ZaakActor": [{"ActorNaam": "B. Medeindiener", "ActorFractie": "VVD", "Relatie": "Medeindiener"}, {"ActorNaam": "K. Indiener", "ActorFractie": "PRO", "Relatie": "Indiener"}],
+             "Kamerstukdossier": [{"Nummer": 36999, "Toevoeging": None, "Titel": "x"}],
+             "Document": [{"Id": "d0", "DocumentNummer": "2026D0", "Soort": "Brief", "Datum": "2026-05-05T00:00:00Z", "ContentType": "application/pdf"},
+                          {"Id": "d1", "DocumentNummer": "2026D1", "Soort": "Initiatiefnota", "Datum": "2026-05-04T00:00:00Z", "ContentType": "application/pdf"}]},
+            {"Id": "z2", "Nummer": "2026Z2", "Onderwerp": "Initiatiefnota over het huisdierenbeleid", "GestartOp": "2026-05-06T00:00:00Z", "ZaakActor": [], "Kamerstukdossier": [], "Document": []}]
+
+
+fetch_tk.odata = _odata_in
+_ina = fetch_tk.initiatiefnotas("2026-01-01", [{"Nummer": "N1", "Datum": "2026-06-01T10:00:00", "agendapunten": [{"stukken": [{"zaak": "2026Z1"}]}]}])
+fetch_tk.odata = _oud
+gelijk([(i["id"], [x["naam"] for x in i["indieners"]], i["document"]["docId"], i["kamerstuk"], i["activiteiten"]) for i in _ina],
+       [("2026Z1", ["K. Indiener", "B. Medeindiener"], "d1", "36999", ["N1"])], "initiatiefnota's: selectie, indieners, document, notaoverleg")
+
 print("\n".join(fouten) if fouten else "pipelinetest: goed")
 sys.exit(1 if fouten else 0)

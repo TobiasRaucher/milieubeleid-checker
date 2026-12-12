@@ -840,6 +840,44 @@ def verslagen(start, act_lijst):
     return uit
 
 
+def initiatiefnotas(start, act_lijst):
+    """Initiatiefnota's van Kamerleden (zaken van de soort Initiatiefnota) met een sector, met indieners, hoofddocument en
+    de vergaderingen waar een stuk bij de zaak op de agenda staat (notaoverleg; sinds 12 dec 2026). Selectie als bij stukken."""
+    sect = Sectoren(CONFIG, stukken=True)
+    rec = odata("Zaak", {"$filter": f"Verwijderd eq false and Soort eq 'Initiatiefnota' and GestartOp ge {start}T00:00:00Z",
+                         "$select": "Id,Nummer,Soort,Onderwerp,GestartOp", "$orderby": "GestartOp desc",
+                         "$expand": "ZaakActor($filter=Verwijderd eq false;$select=ActorNaam,ActorFractie,Relatie),"
+                                    "Kamerstukdossier($select=Nummer,Toevoeging,Titel),"
+                                    "Document($filter=Verwijderd eq false;$select=Id,DocumentNummer,Soort,Onderwerp,Datum,ContentType)"},
+               max_pages=20)
+    per_zaak = {}
+    for a in act_lijst:
+        for ap in a.get("agendapunten") or []:
+            for st in ap.get("stukken") or []:
+                if st.get("zaak"):
+                    per_zaak.setdefault(st["zaak"], {})[a["Nummer"]] = a.get("Datum") or ""
+    uit = []
+    for z in rec:
+        onderwerp = re.sub(r"\s+", " ", z.get("Onderwerp") or "").strip()
+        dossiers = [{"nummer": k.get("Nummer"), "toevoeging": k.get("Toevoeging"), "titel": k.get("Titel")} for k in z.get("Kamerstukdossier") or []]
+        sectoren = sect.voor(kamerstuk.sleutels(dossiers), sect.schoon(onderwerp))
+        if not sectoren:
+            continue
+        indieners = [{"naam": a["ActorNaam"], "fractie": a.get("ActorFractie")}
+                     for r in ("Indiener", "Medeindiener") for a in z.get("ZaakActor") or []
+                     if a.get("Relatie") == r and a.get("ActorNaam")]
+        doc = next((d for d in z.get("Document") or [] if "initiatiefnota" in (d.get("Soort") or "").lower()), None)
+        uit.append({
+            "id": z["Nummer"], "datum": (z.get("GestartOp") or "")[:10], "onderwerp": onderwerp, "indieners": indieners,
+            "kamerstuk": kamerstuk.label(dossiers[0]) if dossiers else None, "dossiers": dossiers, "sectoren": sectoren,
+            "document": {"id": doc["DocumentNummer"], "docId": doc["Id"], "bestand": bestandssoort(doc.get("ContentType")), "datum": (doc.get("Datum") or "")[:10]} if doc else None,
+            "activiteiten": [n for n, _ in sorted(per_zaak.get(z["Nummer"], {}).items(), key=lambda t: t[1])],
+            "link": f"https://www.tweedekamer.nl/kamerstukken/detail?id={z['Nummer']}" + (f"&did={doc['DocumentNummer']}" if doc else ""),
+        })
+    log(f"== {len(uit)} initiatiefnota's over milieu (van {len(rec)})")
+    return uit
+
+
 def toezeggingen(start, act_nummers):
     """Officiële toezeggingen (toezeggingenregister Tweede Kamer) bij gevolgde activiteiten."""
     cfg = CONFIG.get("toezeggingen", {})
@@ -1390,6 +1428,8 @@ def main():
     n["aantalPositionPapers"] = schrijf("positionpapers.json", stap("position papers", position_papers, start, act_lijst, anders=[]))
     # 13. verslagen van commissiedebatten, wetgevingsoverleggen en notaoverleggen (data/tk/verslagen.json)
     n["aantalVerslagen"] = schrijf("verslagen.json", stap("verslagen", verslagen, start, act_lijst, anders=[]))
+    # 14. initiatiefnota's (data/tk/initiatiefnotas.json; zonder items blijft het bestand weg of staan zoals het was)
+    n["aantalInitiatiefnotas"] = schrijf("initiatiefnotas.json", stap("initiatiefnota's", initiatiefnotas, start, act_lijst, anders=[]))
     # aantallen: wat nu in de bestanden staat; een mislukte stap laat de vorige data staan en staat in fouten
     schrijf("meta.json", {
         "bijgewerkt": datetime.now(timezone.utc).isoformat(timespec="seconds"),

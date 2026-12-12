@@ -13,7 +13,7 @@
   async function init() {
     // shortcut: alle data in één keer (17 nov 2026: ~8 MB, ~0,8 MB met gzip, zaken.json parsen ~30 ms); per pagina laden pas
     // als de data flink groeit of de eerste weergave merkbaar traag wordt (audit .impeccable/audit/, P2 "All data loads up front")
-    const [config, debatten, agenda, zaken, activiteiten, meta, stukken, synoniemen, themas, toezeggingenData, themaMapping, stemmingen, kerndocumenten, begrotingen, wetstukken, rapporten, verzoeken, gehoord, toezeggingBrieven, positionpapers, verslagen] = await Promise.all([
+    const [config, debatten, agenda, zaken, activiteiten, meta, stukken, synoniemen, themas, toezeggingenData, themaMapping, stemmingen, kerndocumenten, begrotingen, wetstukken, rapporten, verzoeken, gehoord, toezeggingBrieven, positionpapers, verslagen, initiatiefnotas] = await Promise.all([
       load("pipeline/config.json", { sectoren: {} }),
       load("data/debatten.json", { debatten: [] }),
       load("data/agenda.json", { items: [] }),
@@ -35,8 +35,9 @@
       load("data/toezeggingen.json", { brieven: {} }),
       load("data/tk/positionpapers.json", []),
       load("data/tk/verslagen.json", []),
+      load("data/tk/initiatiefnotas.json", []),
     ]);
-    S.data = { config, debatten: debatten.debatten, agenda: agenda.items, zaken, activiteiten, meta, stukken, synoniemen, themas, toezeggingen: toezeggingenData, ...window.MRRegels.stemTabellen(stemmingen), kerndocumenten, begrotingen, wetstukken, rapporten, verzoeken, gehoord: gehoord.debatten, vragenuur: gehoord.vragenuur || {}, toezeggingBrieven: toezeggingBrieven.brieven, positionpapers, verslagen };
+    S.data = { config, debatten: debatten.debatten, agenda: agenda.items, zaken, activiteiten, meta, stukken, synoniemen, themas, toezeggingen: toezeggingenData, ...window.MRRegels.stemTabellen(stemmingen), kerndocumenten, begrotingen, wetstukken, rapporten, verzoeken, gehoord: gehoord.debatten, vragenuur: gehoord.vragenuur || {}, toezeggingBrieven: toezeggingBrieven.brieven, positionpapers, verslagen, initiatiefnotas };
     if (!zaken.length && !activiteiten.length && !debatten.debatten.length) {
       $("#stamp").textContent = "";
       $("#view").innerHTML = `<div class="card empty laadfout"><h2>De gegevens konden niet worden geladen</h2><p>Controleer je verbinding en probeer het opnieuw.</p><button type="button" class="knop" onclick="location.reload()">Opnieuw proberen</button></div>`;
@@ -182,7 +183,7 @@
     amendementen: { view: moties, titel: (sub) => motieTitel(sub, "Amendementen"), doc: true, eigenPad: true },
     vragen: { view: vragenBrieven, titel: "Kamervragen", doc: true }, verzoeken: { view: vragenBrieven, titel: "Commissieverzoeken", doc: true },
     feitelijk: { view: vragenBrieven, titel: "Feitelijke vragen", doc: true },
-    brieven: { view: vragenBrieven, titel: "Kamerbrieven", doc: true }, debatten: { view: debattenPagina, titel: "Debatten", doc: true }, gesprekken: { view: gesprekkenPagina, titel: "Gesprekken en briefings", doc: true }, positionpapers: { view: positionpapersPagina, titel: "Position papers", doc: true }, kerndocumenten: { view: kerndocumentenPagina, titel: "Kerndocumenten", doc: true, eigenPad: true },
+    brieven: { view: vragenBrieven, titel: "Kamerbrieven", doc: true }, debatten: { view: debattenPagina, titel: "Debatten", doc: true }, gesprekken: { view: gesprekkenPagina, titel: "Gesprekken en briefings", doc: true }, positionpapers: { view: positionpapersPagina, titel: "Position papers", doc: true }, initiatiefnotas: { view: initiatiefnotasPagina, titel: "Initiatiefnota's", doc: true }, kerndocumenten: { view: kerndocumentenPagina, titel: "Kerndocumenten", doc: true, eigenPad: true },
     over: { view: over, titel: "Over" }, zoeken: { view: zoeken, titel: "Zoeken" },
     uitstoot: { view: uitstoot, titel: "Hoe staan we ervoor?", tab: "overzicht" },
   };
@@ -980,6 +981,37 @@
   };
   function positionpapersPagina() {
     return tabelPagina(PP_DEF, paginaKop("Position papers"), "Inbreng van organisaties en deskundigen bij rondetafelgesprekken, hoorzittingen en briefings van de gevolgde commissies.", "Zoek op organisatie of gesprek");
+  }
+  // Initiatiefnota's (#initiatiefnotas, sinds 12 dec 2026; menu Brieven en plannen): voorstellen van Kamerleden voor beleid,
+  // besproken in een notaoverleg (data/tk/initiatiefnotas.json). Het bestand ontbreekt zolang er geen over onze onderwerpen zijn.
+  const INITIATIEFNOTA_DEF = {
+    tab: "initiatiefnotas", eenheid: "initiatiefnota's", knopLabel: "Details",
+    rijen: () => S.data.initiatiefnotas || [],
+    datum: (x) => x.datum, sleutel: (x) => x.id,
+    zoektekst: (x) => `${x.onderwerp} ${x.kamerstuk || ""} ${x.id} ${x.indieners.map((i) => `${i.naam} ${i.fractie || ""}`).join(" ")}`,
+    filters: {
+      thema: themaFilter((x) => S.TH.stuk(x)),
+      fractie: fractieFilter("Ingediend door", (x) => x.indieners),
+    },
+    kolommen: [
+      { titel: true, kop: "Initiatiefnota over...", thCls: "ond", tdCls: "ond", cel: (x) => rijTitel(overKlein(x.onderwerp.replace(/^initiatiefnota\b.*? over /i, ""))) },
+      { filter: "fractie", tdCls: "indiener", cel: (x) => indienerKort(x) || leegCel("Indiener onbekend") },
+      themaKolom((x) => S.TH.stuk(x)),
+      { kop: "Kamerstuk", thCls: "rechts", tdCls: "kamerstuk rechts mono", cel: (x) => esc(x.kamerstuk || "") },
+      { datum: true, kop: "Datum" },
+    ],
+    detail: (x) => {
+      const acts = x.activiteiten.map((n) => (S._actPerNr ||= new Map((S.data.activiteiten || []).map((a) => [a.Nummer, a]))).get(n)).filter(Boolean);
+      return `<div class="mdetail">
+        <p>Zaak <span class="mono">${esc(x.id)}</span> · ingediend ${fmtKort(x.datum)}${x.indieners.length ? ` door ${x.indieners.map(naamFractie).join(", ")}` : ""}</p>
+        ${x.kamerstuk ? `<div class="mstemming"><p class="mtelling">Kamerstuk</p><ul class="mstappen"><li><span class="mono">${esc(x.kamerstuk)}</span> ${esc(((x.dossiers || [])[0] || {}).titel || "")}</li></ul></div>` : ""}
+        ${acts.length ? `<div class="mstemming"><p class="mtelling">Behandeling</p><ul class="mstappen">${acts.map((a) => `<li><span class="datum">${fmtKort(a.Datum)}</span> <a href="#agenda/a-${esc(a.Nummer)}">${esc(typeNaam(a.Soort))}: ${esc(a.Onderwerp)}</a></li>`).join("")}</ul></div>` : ""}
+        ${mlinks(x.document ? docKnop({ ...x.document, titel: x.onderwerp }, "Lees de initiatiefnota", "") : "", extLink(x.link, "Bekijk op tweedekamer.nl"))}
+      </div>`;
+    },
+  };
+  function initiatiefnotasPagina() {
+    return tabelPagina(INITIATIEFNOTA_DEF, paginaKop("Initiatiefnota's"), "Initiatiefnota's: voorstellen voor beleid van Kamerleden, besproken in een notaoverleg.", "Zoek op onderwerp of Kamerlid");
   }
   // De vier soorten vragen hebben sinds 12 dec 2026 elk een eigen pagina (Tobias): één tabeldefinitie (VRAAG_DEF), per pagina alleen die soort.
   // Kamervragen en Commissieverzoeken staan in het menu onder "Vragen en verzoeken", Feitelijke vragen ook; Schriftelijk overleg is een soort op Debatten.

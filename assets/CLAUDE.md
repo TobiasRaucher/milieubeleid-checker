@@ -16,7 +16,7 @@ Een pagina geeft html terug, of `{ html, bind }` als er na het tekenen nog iets 
 
 ## Kop en navigatie (sinds 17 nov 2026)
 
-- Tabs: Overzicht, Thema's, Agenda en Documenten (menu in drie kolommen van twee groepen, `.tab-kolom`, sinds 12 dec 2026: kolom 1 Regels en besluiten (Wetsvoorstellen `#wetgeving`, Geldende wetten `#wetgeving/wetten`, Moties, Amendementen) en Debat en overleg (Debatten `#debatten`, Gesprekken en briefings `#gesprekken`); kolom 2 Vragen en verzoeken (Kamervragen `#vragen`, Commissieverzoeken `#verzoeken`, Feitelijke vragen `#feitelijk`) en Brieven en plannen (Kamerbrieven, Kabinetsplannen, Begrotingen); kolom 3 Inbreng (Position papers `#positionpapers`) en Achtergrond (Rapporten, Rechtspraak); opent bij hover (na 100 ms), klik of pijl omlaag; elke routewissel sluit het), dan
+- Tabs: Overzicht, Thema's, Agenda en Documenten (menu in drie kolommen van twee groepen, `.tab-kolom`, sinds 12 dec 2026: kolom 1 Regels en besluiten (Wetsvoorstellen `#wetgeving`, Geldende wetten `#wetgeving/wetten`, Moties, Amendementen) en Debat en overleg (Debatten `#debatten`, Gesprekken en briefings `#gesprekken`); kolom 2 Vragen en verzoeken (Kamervragen `#vragen`, Commissieverzoeken `#verzoeken`, Feitelijke vragen `#feitelijk`) en Brieven en plannen (Kamerbrieven, Kabinetsplannen, Initiatiefnota's `#initiatiefnotas`, Begrotingen); kolom 3 Inbreng (Position papers `#positionpapers`) en Achtergrond (Rapporten, Rechtspraak); opent bij hover (na 100 ms), klik of pijl omlaag; elke routewissel sluit het), dan
   een zoekveld dat altijd zichtbaar is (`/` zet de cursor erin) en de stempel "Bijgewerkt". "Over" staat in de footer.
 - Op alle documentpagina's is Documenten actief en heeft de menuregel `aria-current` (`route()`, `kdGroep()`).
 - Kop en bediening zijn sinds 17 nov 2026 50% groter (`--h-klein` 48, tabelkop `--h-control` 56); tabeltekst weer 15/14 (zie DESIGN.md).
@@ -116,6 +116,10 @@ Filters, zoekterm en volgorde staan in de URL. Regels: DESIGN.md, "Tables".
 
 - Aangehouden moties: "vervalt rond" onder de uitslag (`vervaltAangehouden()` in `regels.js`: laatste besluit "Stemmen - aangehouden" + 12 weken, RvO art. 8.23 lid 2), alleen zolang die datum niet voorbij is.
 - `aangevraagd()` in `regels.js`: plenaire debatten zonder datum met "Regeling van werkzaamheden van <datum>" in de Noot; dertigleden- en meerderheidsdebatten krijgen "vervalt rond" (aanvraag + 12 weken, RvO art. 12.8; reces en verlenging niet bekend). Eigen weergave op de Agenda: schakelaar Komend / Aangevraagd / Geweest (`?aangevraagd=1`, `S.af.aan`), een platte lijst met dezelfde filters; onder Komt eraan een link "n debatten aangevraagd, nog zonder datum" (`aanvraagLink()`, ook per thema).
+
+## Initiatiefnota's (`#initiatiefnotas`, sinds 12 dec 2026)
+
+- `INITIATIEFNOTA_DEF` in `app.js` op `data/tk/initiatiefnotas.json` (ontbreekt zolang er geen zijn; leeg is "Geen initiatiefnota's gevonden"): titel, Ingediend door (filter), Thema (`S.TH.stuk`), Kamerstuk, Datum; de uitgeklapte rij noemt de indieners, het Kamerstuk en de Behandeling (links naar de Agenda).
 
 ## Position papers (`#positionpapers`, sinds 12 dec 2026)
 

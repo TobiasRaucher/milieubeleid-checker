@@ -142,6 +142,12 @@ Elk met het hoofddocument (memorie van toelichting of jaarverslag) met `zaak`, `
 
 - Documenten van soort `Position paper` vanaf de startdatum (`position_papers()`), alleen als ze bij een gevolgde activiteit horen: `pp_koppel()` leest organisatie en datum uit de titel ("Position paper HTM t.b.v. rondetafelgesprek X d.d. 11 maart 2026") en kiest het rondetafelgesprek, de hoorzitting of briefing op die dag met de meeste woorden gemeen (één kandidaat telt altijd). Velden: `id`, `docId`, `bestand`, `datum`, `organisatie` en `persoon` (`pp_afzender()`: "J. Jansen (TNO)" is TNO met J. Jansen; voorletters zonder organisatie is alleen een persoon), `onderwerp`, `zaak`, `activiteit`, `link`.
 
+## Initiatiefnota's (`data/tk/initiatiefnotas.json`, sinds 12 dec 2026)
+
+- Zaken van soort `Initiatiefnota` vanaf de startdatum (`initiatiefnotas()`, stap 14), met dezelfde selectie als stukken: een sector via het dossier of een trefwoord in het onderwerp. Zonder treffers wordt het bestand niet geschreven (de site leest dan `[]`; het zijn er circa 14 per jaar, de meeste niet over milieu).
+- Velden: `id` (zaaknummer), `datum` (GestartOp), `onderwerp`, `indieners` (Indiener voor Medeindiener; `naam`, `fractie`), `kamerstuk`, `dossiers`, `sectoren`, `document` (`id`, `docId`, `bestand`, `datum`; het document van soort Initiatiefnota) of null, `activiteiten` (nummers van gevolgde activiteiten met een stuk bij dezelfde zaak op de agenda, oudste eerst), `link`.
+- Niet zeker (nog nooit met echte data gedraaid): de zaaksoort `Initiatiefnota`, de documentsoort en de relaties `Indiener` en `Medeindiener`. Test offline: `tests/pipelinetest.py`.
+
 ## Verslagen (`data/tk/verslagen.json`, sinds 12 dec 2026)
 
 - Documenten van soort `Verslag van een commissiedebat`, `... wetgevingsoverleg` en `... notaoverleg` (`verslagen()`), gekoppeld door `verslag_koppel()` aan de gevolgde activiteit van dezelfde soort op de dag uit "gehouden op ..."; zijn er twee, dan telt het onderwerp (minstens twee woorden gemeen). Een herdruk vervangt het eerdere verslag van dezelfde activiteit. Velden: `id`, `docId`, `bestand`, `datum` (publicatie), `gehouden`, `onderwerp`, `zaak`, `activiteit`, `link`.
