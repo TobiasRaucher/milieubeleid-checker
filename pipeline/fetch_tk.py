@@ -49,7 +49,7 @@ from pathlib import Path
 import bron
 import kamerstuk
 import teksten
-from eerstekamer import eerste_kamer
+from eerstekamer import eerste_kamer, sru
 from selectie import Sectoren, regex
 from bron import odata
 
@@ -878,6 +878,71 @@ def initiatiefnotas(start, act_lijst):
     return uit
 
 
+_AMVB = re.compile(r"^Besluit van \d{1,2} \w+ \d{4},?\s*(?:houdende |tot )?", re.I)
+_AMVB_BESLUIT = re.compile(r"wijziging van (?:het |de )?((?:Besluit|Omgevingsbesluit)\b.*?)(?= en (?:van )?(?:het |de )?(?:Besluit|Omgevingsbesluit)| in verband| vanwege| ter | inzake|,|\(|\[|$)", re.I)
+
+
+def amvb_delen(titel):
+    """Onderwerp en gewijzigd besluit uit de titel van een AMvB in het Staatsblad: "Besluit van 17 november 2026 tot wijziging van het
+    Besluit X in verband met Y [KetenID ...]" geeft ("wijziging van het Besluit X in verband met Y", "Besluit X")."""
+    onderwerp = _AMVB.sub("", re.sub(r"\s*\[KetenID [^\]]*\]\s*$", "", titel)).strip()
+    m = _AMVB_BESLUIT.search(onderwerp)
+    return onderwerp, m[1].strip() if m else None
+
+
+def amvbs(start, sect):
+    """AMvB's (Staatsblad, titel begint met "Besluit van") vanaf de startdatum met een trefwoord van een sector in de titel
+    (sinds 12 dec 2026). Wetten ("Wet van"), koninklijke besluiten en andere rubrieken tellen niet."""
+    uit = []
+    for r in sru(f"w.publicatienaam==Staatsblad AND dt.date>={start}"):
+        if not r["titel"].startswith("Besluit van"):
+            continue
+        sectoren = sect.op_trefwoord(sect.schoon(r["titel"]))
+        if sectoren:
+            onderwerp, besluit = amvb_delen(r["titel"])
+            uit.append({"id": r["id"], "datum": r["datum"], "titel": r["titel"], "onderwerp": onderwerp, "besluit": besluit,
+                        "sectoren": sectoren, "link": r["url"] or None})
+    log(f"== {len(uit)} AMvB's over milieu")
+    return sorted(uit, key=lambda x: x["datum"] or "", reverse=True)
+
+
+_PETITIE_CITAAT = re.compile(r"^[\"'\u2018\u201c](.+?)[\"'\u2019\u201d]\s*(?:(?:namens (?:de |het )?|door )(.+))?$")
+
+
+def petitie_delen(onderwerp):
+    """Titel en organisatie uit het onderwerp van een petitie-aanbieding: "Petitie WISE inzake X" (WISE, X), "Petitie 'X' door Y met Z" (Y, X),
+    "Petitie 'X' namens de Y", "Petitie over X door Y". Zonder organisatie in de tekst (of "door een alliantie van ...") is die None."""
+    t = re.sub(r"^Petitie\s+", "", re.sub(r"\s+", " ", onderwerp).strip(), flags=re.I)
+    if m := _PETITIE_CITAAT.match(t):
+        titel, org = m[1], m[2]
+    elif m := re.match(r"^over (.+?) (?:door|namens (?:de |het )?)(.+)$", t, re.I):
+        titel, org = m[1], m[2]
+    elif m := re.match(r"^(.+?) inzake (.+)$", t, re.I):
+        org, titel = m[1], m[2]
+    else:
+        titel, org = re.sub(r"^over ", "", t), None
+    org = re.sub(r" met .*$", "", org or "").strip()
+    return titel.strip(), None if not org or org.lower().startswith("een ") else org
+
+
+def petities(start):
+    """Petitie-aanbiedingen (activiteiten van soort Petitie) vanaf de startdatum met een trefwoord van een sector in het onderwerp of
+    een gevolgde commissie als voortouw (sinds 12 dec 2026)."""
+    sect = Sectoren(CONFIG)
+    rec = odata("Activiteit", {"$filter": f"Verwijderd eq false and Soort eq 'Petitie' and Datum ge {start}T00:00:00Z",
+                               "$select": "Nummer,Onderwerp,Datum,Status,Voortouwnaam,Voortouwafkorting", "$orderby": "Datum desc"}, max_pages=20)
+    uit = []
+    for a in rec:
+        onderwerp = re.sub(r"\s+", " ", a.get("Onderwerp") or "").strip()
+        if not (sect.op_trefwoord(sect.schoon(onderwerp)) or a.get("Voortouwafkorting") in sect.commissies):
+            continue
+        titel, organisatie = petitie_delen(onderwerp)
+        uit.append({"id": a["Nummer"], "datum": (a.get("Datum") or "")[:10], "titel": titel, "organisatie": organisatie, "onderwerp": onderwerp,
+                    "commissie": a.get("Voortouwnaam"), "status": a.get("Status"), "link": tk_link(a["Nummer"], False)})
+    log(f"== {len(uit)} petities over milieu (van {len(rec)})")
+    return uit
+
+
 def toezeggingen(start, act_nummers):
     """Officiële toezeggingen (toezeggingenregister Tweede Kamer) bij gevolgde activiteiten."""
     cfg = CONFIG.get("toezeggingen", {})
@@ -1430,6 +1495,10 @@ def main():
     n["aantalVerslagen"] = schrijf("verslagen.json", stap("verslagen", verslagen, start, act_lijst, anders=[]))
     # 14. initiatiefnota's (data/tk/initiatiefnotas.json; zonder items blijft het bestand weg of staan zoals het was)
     n["aantalInitiatiefnotas"] = schrijf("initiatiefnotas.json", stap("initiatiefnota's", initiatiefnotas, start, act_lijst, anders=[]))
+    # 15. AMvB's uit het Staatsblad (data/tk/amvbs.json)
+    n["aantalAmvbs"] = schrijf("amvbs.json", stap("AMvB's", amvbs, start, sect, anders=[]))
+    # 16. petitie-aanbiedingen (data/tk/petities.json)
+    n["aantalPetities"] = schrijf("petities.json", stap("petities", petities, start, anders=[]))
     # aantallen: wat nu in de bestanden staat; een mislukte stap laat de vorige data staan en staat in fouten
     schrijf("meta.json", {
         "bijgewerkt": datetime.now(timezone.utc).isoformat(timespec="seconds"),

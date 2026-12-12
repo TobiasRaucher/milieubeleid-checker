@@ -13,7 +13,7 @@
   async function init() {
     // shortcut: alle data in één keer (17 nov 2026: ~8 MB, ~0,8 MB met gzip, zaken.json parsen ~30 ms); per pagina laden pas
     // als de data flink groeit of de eerste weergave merkbaar traag wordt (audit .impeccable/audit/, P2 "All data loads up front")
-    const [config, debatten, agenda, zaken, activiteiten, meta, stukken, synoniemen, themas, toezeggingenData, themaMapping, stemmingen, kerndocumenten, begrotingen, wetstukken, rapporten, verzoeken, gehoord, toezeggingBrieven, positionpapers, verslagen, initiatiefnotas] = await Promise.all([
+    const [config, debatten, agenda, zaken, activiteiten, meta, stukken, synoniemen, themas, toezeggingenData, themaMapping, stemmingen, kerndocumenten, begrotingen, wetstukken, rapporten, verzoeken, gehoord, toezeggingBrieven, positionpapers, verslagen, initiatiefnotas, amvbs, petities] = await Promise.all([
       load("pipeline/config.json", { sectoren: {} }),
       load("data/debatten.json", { debatten: [] }),
       load("data/agenda.json", { items: [] }),
@@ -36,8 +36,10 @@
       load("data/tk/positionpapers.json", []),
       load("data/tk/verslagen.json", []),
       load("data/tk/initiatiefnotas.json", []),
+      load("data/tk/amvbs.json", []),
+      load("data/tk/petities.json", []),
     ]);
-    S.data = { config, debatten: debatten.debatten, agenda: agenda.items, zaken, activiteiten, meta, stukken, synoniemen, themas, toezeggingen: toezeggingenData, ...window.MRRegels.stemTabellen(stemmingen), kerndocumenten, begrotingen, wetstukken, rapporten, verzoeken, gehoord: gehoord.debatten, vragenuur: gehoord.vragenuur || {}, toezeggingBrieven: toezeggingBrieven.brieven, positionpapers, verslagen, initiatiefnotas };
+    S.data = { config, debatten: debatten.debatten, agenda: agenda.items, zaken, activiteiten, meta, stukken, synoniemen, themas, toezeggingen: toezeggingenData, ...window.MRRegels.stemTabellen(stemmingen), kerndocumenten, begrotingen, wetstukken, rapporten, verzoeken, gehoord: gehoord.debatten, vragenuur: gehoord.vragenuur || {}, toezeggingBrieven: toezeggingBrieven.brieven, positionpapers, verslagen, initiatiefnotas, amvbs, petities };
     if (!zaken.length && !activiteiten.length && !debatten.debatten.length) {
       $("#stamp").textContent = "";
       $("#view").innerHTML = `<div class="card empty laadfout"><h2>De gegevens konden niet worden geladen</h2><p>Controleer je verbinding en probeer het opnieuw.</p><button type="button" class="knop" onclick="location.reload()">Opnieuw proberen</button></div>`;
@@ -87,10 +89,10 @@
   const DEUREN = [
     { naam: "Kabinetsplannen", tabs: [["brieven", "Kamerbrieven"], ["kerndocumenten/kabinet", "Kabinetsplannen"], ["kerndocumenten/begroting", "Begrotingen"], ["initiatiefnotas", "Initiatiefnota's"]] },
     { naam: "Moties en amendementen", tabs: [["moties", "Moties"], ["amendementen", "Amendementen"]] },
-    { naam: "Wetgeving", tabs: [["wetgeving", "Wetsvoorstellen"], ["wetgeving/wetten", "Geldende wetten"]] },
+    { naam: "Wetgeving", tabs: [["wetgeving", "Wetsvoorstellen"], ["wetgeving/wetten", "Geldende wetten"], ["amvbs", "AMvB's"]] },
     { naam: "Kamervragen", tabs: [["vragen", "Kamervragen"], ["verzoeken", "Commissieverzoeken"], ["feitelijk", "Feitelijke vragen"]] },
     // Vergaderingen is geen deur meer (Tobias, 12 dec 2026): #debatten en #gesprekken blijven bereikbaar tot ze in Agenda, Geweest opgaan
-    { naam: "Inbreng van buiten", tabs: [["positionpapers", "Position papers"]] },
+    { naam: "Inbreng van buiten", tabs: [["positionpapers", "Position papers"], ["petities", "Petities"]] },
     { naam: "Achtergrond", tabs: [["kerndocumenten/rapporten", "Rapporten"], ["kerndocumenten/rechtspraak", "Rechtspraak"]] },
   ];
   const deurVan = (sleutel) => DEUREN.find((d) => d.tabs.some(([k]) => k === sleutel));
@@ -198,7 +200,7 @@
     amendementen: { view: moties, titel: (sub) => motieTitel(sub, "Amendementen"), doc: true, eigenPad: true },
     vragen: { view: vragenBrieven, titel: "Kamervragen", doc: true }, verzoeken: { view: vragenBrieven, titel: "Commissieverzoeken", doc: true },
     feitelijk: { view: vragenBrieven, titel: "Feitelijke vragen", doc: true },
-    brieven: { view: vragenBrieven, titel: "Kamerbrieven", doc: true }, debatten: { view: debattenPagina, titel: "Debatten", doc: true }, gesprekken: { view: gesprekkenPagina, titel: "Gesprekken en briefings", doc: true }, positionpapers: { view: positionpapersPagina, titel: "Position papers", doc: true }, initiatiefnotas: { view: initiatiefnotasPagina, titel: "Initiatiefnota's", doc: true }, kerndocumenten: { view: kerndocumentenPagina, titel: "Kerndocumenten", doc: true, eigenPad: true },
+    brieven: { view: vragenBrieven, titel: "Kamerbrieven", doc: true }, debatten: { view: debattenPagina, titel: "Debatten", doc: true }, gesprekken: { view: gesprekkenPagina, titel: "Gesprekken en briefings", doc: true }, positionpapers: { view: positionpapersPagina, titel: "Position papers", doc: true }, initiatiefnotas: { view: initiatiefnotasPagina, titel: "Initiatiefnota's", doc: true }, amvbs: { view: amvbsPagina, titel: "AMvB's", doc: true }, petities: { view: petitiesPagina, titel: "Petities", doc: true }, kerndocumenten: { view: kerndocumentenPagina, titel: "Kerndocumenten", doc: true, eigenPad: true },
     over: { view: over, titel: "Over" }, zoeken: { view: zoeken, titel: "Zoeken" },
     uitstoot: { view: uitstoot, titel: "Hoe staan we ervoor?", tab: "overzicht" },
   };
@@ -458,7 +460,7 @@
   const { nlSort, opVolgorde, leegCel, rijTitel, statusPunt, hashQuery, themaKolom, themaFilter, werkbalk, tabelPagina, paginaKop, kruimel, schakelaar } = window.MRTabel;
   // Een pagina van een deur (DEUREN): de titel is de naam van de deur, de schakelaar met de tabs staat op de titelrij. Een tab zonder rijen is er niet,
   // behalve als je erop bent; blijft er één tab over, dan geen schakelaar. Zonder deur (onbekende groep): gewone titel.
-  const tabDef = (k) => (k === "brieven" ? BRIEF_DEF : k === "initiatiefnotas" ? INITIATIEFNOTA_DEF : k === "positionpapers" ? PP_DEF : k === "debatten" ? DEBAT_DEF : k === "gesprekken" ? GESPREK_DEF
+  const tabDef = (k) => (k === "brieven" ? BRIEF_DEF : k === "initiatiefnotas" ? INITIATIEFNOTA_DEF : k === "positionpapers" ? PP_DEF : k === "amvbs" ? AMVB_DEF : k === "petities" ? PETITIE_DEF : k === "debatten" ? DEBAT_DEF : k === "gesprekken" ? GESPREK_DEF
     : k === "wetgeving" ? WET_DEF : k === "wetgeving/wetten" ? wettenDef() : k.startsWith("kerndocumenten/") ? kerndocDef(k.split("/")[1]) : SOORT_VAN_TAB[k] ? motieDef(k) : vraagDef(k));
   function deurPagina(sleutel, def, titel, voet, hint) {
     const deur = deurVan(sleutel);
@@ -1006,6 +1008,54 @@
   };
   function positionpapersPagina() {
     return deurPagina("positionpapers", PP_DEF, "Position papers", "Inbreng van organisaties en deskundigen bij rondetafelgesprekken, hoorzittingen en briefings van de gevolgde commissies.", "Zoek op organisatie of gesprek");
+  }
+  // AMvB's (#amvbs, sinds 12 dec 2026; deur Wetgeving): algemene maatregelen van bestuur uit het Staatsblad (data/tk/amvbs.json).
+  const AMVB_DEF = {
+    tab: "amvbs", eenheid: "AMvB's", knopLabel: "Details",
+    rijen: () => S.data.amvbs || [],
+    datum: (x) => x.datum, sleutel: (x) => x.id,
+    zoektekst: (x) => `${x.titel} ${x.besluit || ""} ${x.id}`,
+    filters: { thema: themaFilter((x) => S.TH.stuk(x)) },
+    kolommen: [
+      { titel: true, kop: "Besluit over...", thCls: "ond", tdCls: "ond", cel: (x) => rijTitel(x.onderwerp) },
+      themaKolom((x) => S.TH.stuk(x)),
+      { datum: true, kop: "Gepubliceerd" },
+    ],
+    detail: (x) => `<div class="mdetail">
+        <p>Staatsblad <span class="mono">${esc(x.id)}</span> · gepubliceerd ${fmtKort(x.datum)}</p>
+        <p>${esc(x.titel)}</p>
+        ${mlinks("", x.link ? extLink(x.link, "Bekijk op officielebekendmakingen.nl") : "")}
+      </div>`,
+  };
+  function amvbsPagina() {
+    return deurPagina("amvbs", AMVB_DEF, "AMvB's", "Algemene maatregelen van bestuur over milieu, klimaat, energie, water, natuur en leefomgeving, zoals gepubliceerd in het Staatsblad.", "Zoek op onderwerp of besluit");
+  }
+  // Petities (#petities, sinds 12 dec 2026; deur Inbreng van buiten): petities die aan een commissie zijn aangeboden (data/tk/petities.json).
+  const petitieCommissie = (x) => commissieNaam({ Voortouwnaam: x.commissie, Voortouwafkorting: x.commissie ? "-" : null });
+  const PETITIE_DEF = {
+    tab: "petities", eenheid: "petities", knopLabel: "Details",
+    rijen: () => S.data.petities || [],
+    datum: (x) => x.datum, sleutel: (x) => x.id,
+    zoektekst: (x) => `${x.titel} ${x.organisatie || ""} ${x.onderwerp} ${x.id}`,
+    filters: {
+      thema: themaFilter((x) => S.TH.stuk(x)),
+      commissie: { label: "Commissie", waarden: (x) => [petitieCommissie(x)], orde: opVolgorde([]), tekst: (v) => esc(v || "Onbekend") },
+    },
+    kolommen: [
+      { titel: true, kop: "Petitie...", thCls: "ond", tdCls: "ond", cel: (x) => rijTitel(x.titel) },
+      { kop: "Aangeboden door", tdCls: "indiener", cel: (x) => (x.organisatie ? esc(x.organisatie) : leegCel("Onbekend")) },
+      { filter: "commissie", tdCls: "uitslag ministerie", cel: (x) => esc(petitieCommissie(x)) },
+      themaKolom((x) => S.TH.stuk(x)),
+      { datum: true, kop: "Aangeboden" },
+    ],
+    detail: (x) => `<div class="mdetail">
+        <p>Petitie-aanbieding · ${fmtKort(x.datum)}${x.commissie ? ` · ${esc(x.commissie)}` : ""}</p>
+        <p>${esc(x.onderwerp)}</p>
+        ${mlinks("", extLink(x.link, "Bekijk op tweedekamer.nl"))}
+      </div>`,
+  };
+  function petitiesPagina() {
+    return deurPagina("petities", PETITIE_DEF, "Petities", "Petities die organisaties en burgers aan een commissie van de Tweede Kamer aanbieden.", "Zoek op petitie of organisatie");
   }
   // Initiatiefnota's (#initiatiefnotas, sinds 12 dec 2026; menu Brieven en plannen): voorstellen van Kamerleden voor beleid,
   // besproken in een notaoverleg (data/tk/initiatiefnotas.json). Het bestand ontbreekt zolang er geen over onze onderwerpen zijn.

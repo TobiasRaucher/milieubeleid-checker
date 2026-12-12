@@ -16,7 +16,7 @@ Een pagina geeft html terug, of `{ html, bind }` als er na het tekenen nog iets 
 
 ## Kop en navigatie (sinds 17 nov 2026)
 
-- Tabs: Overzicht, Thema's, Agenda en Documenten (menu van zes deuren in één kolom, sinds 12 dec 2026; `DEUREN` in app.js is de enige bron voor de menuregels, de tabs en welke regel `aria-current` heeft; de menuregels worden daaruit getekend in `#docmenu`: Kabinetsplannen (Kamerbrieven, Kabinetsplannen, Begrotingen, Initiatiefnota's), Moties en amendementen, Wetgeving (Wetsvoorstellen `#wetgeving`, Geldende wetten `#wetgeving/wetten`), Kamervragen (Kamervragen, Commissieverzoeken, Feitelijke vragen), Vergaderingen (Debatten, Gesprekken en briefings), Inbreng van buiten (Position papers), Achtergrond (Rapporten, Rechtspraak), en een laatste regel "Liever per onderwerp? Naar Thema's"; elke deur is één paginatitel met zijn tabs als schakelaar op de titelrij via `deurPagina()`, een tab zonder rijen verdwijnt tenzij je erop bent, bij één tab geen schakelaar; een deur-menuregel gaat naar de eerste tab; opent bij hover (na 100 ms), klik of pijl omlaag; elke routewissel sluit het), dan
+- Tabs: Overzicht, Thema's, Agenda en Documenten (menu van zes deuren in één kolom, sinds 12 dec 2026; `DEUREN` in app.js is de enige bron voor de menuregels, de tabs en welke regel `aria-current` heeft; de menuregels worden daaruit getekend in `#docmenu`: Kabinetsplannen (Kamerbrieven, Kabinetsplannen, Begrotingen, Initiatiefnota's), Moties en amendementen, Wetgeving (Wetsvoorstellen `#wetgeving`, Geldende wetten `#wetgeving/wetten`, AMvB's `#amvbs`), Kamervragen (Kamervragen, Commissieverzoeken, Feitelijke vragen), Vergaderingen (Debatten, Gesprekken en briefings), Inbreng van buiten (Position papers, Petities `#petities`), Achtergrond (Rapporten, Rechtspraak), en een laatste regel "Liever per onderwerp? Naar Thema's"; elke deur is één paginatitel met zijn tabs als schakelaar op de titelrij via `deurPagina()`, een tab zonder rijen verdwijnt tenzij je erop bent, bij één tab geen schakelaar; een deur-menuregel gaat naar de eerste tab; opent bij hover (na 100 ms), klik of pijl omlaag; elke routewissel sluit het), dan
   een zoekveld dat altijd zichtbaar is (`/` zet de cursor erin) en de stempel "Bijgewerkt". "Over" staat in de footer.
 - Op alle documentpagina's is Documenten actief en heeft de menuregel `aria-current` (`route()`, `kdGroep()`).
 - Kop en bediening zijn sinds 17 nov 2026 50% groter (`--h-klein` 48, tabelkop `--h-control` 56); tabeltekst weer 15/14 (zie DESIGN.md).
@@ -120,6 +120,10 @@ Filters, zoekterm en volgorde staan in de URL. Regels: DESIGN.md, "Tables".
 ## Initiatiefnota's (`#initiatiefnotas`, sinds 12 dec 2026)
 
 - `INITIATIEFNOTA_DEF` in `app.js` op `data/tk/initiatiefnotas.json` (ontbreekt zolang er geen zijn; leeg is "Geen initiatiefnota's gevonden"): titel, Ingediend door (filter), Thema (`S.TH.stuk`), Kamerstuk, Datum; de uitgeklapte rij noemt de indieners, het Kamerstuk en de Behandeling (links naar de Agenda).
+
+## AMvB's (`#amvbs`) en Petities (`#petities`, sinds 12 dec 2026)
+
+- `AMVB_DEF` op `data/tk/amvbs.json` (kolommen Besluit over..., Thema, Gepubliceerd; detail met Staatsblad-nummer, volledige titel en link naar officielebekendmakingen.nl) en `PETITIE_DEF` op `data/tk/petities.json` (Petitie..., Aangeboden door, Commissie, Thema, Aangeboden). Thema via `S.TH.stuk()` op id en onderwerp. Een tab zonder rijen is er niet.
 
 ## Position papers (`#positionpapers`, sinds 12 dec 2026)
 

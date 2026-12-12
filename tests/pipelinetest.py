@@ -221,5 +221,41 @@ fetch_tk.odata = _oud
 gelijk([(i["id"], [x["naam"] for x in i["indieners"]], i["document"]["docId"], i["kamerstuk"], i["activiteiten"]) for i in _ina],
        [("2026Z1", ["K. Indiener", "B. Medeindiener"], "d1", "36999", ["N1"])], "initiatiefnota's: selectie, indieners, document, notaoverleg")
 
+# AMvB's: alleen "Besluit van" met een trefwoord; onderwerp en gewijzigd besluit uit de titel
+gelijk([fetch_tk.amvb_delen(t) for t in [
+    "Besluit van 17 november 2026 tot wijziging van het Besluit energieprestatievergoeding huur in verband met de afschaffing van de salderingsregeling",
+    "Besluit van 7 juli 2026, houdende wijziging van het Besluit activiteiten leefomgeving en van het Besluit kwaliteit leefomgeving in verband met de bescherming van de wolf [KetenID WGK027882]",
+    "Besluit van 9 juli 2026, houdende wijziging van het Omgevingsbesluit in verband met de aanwijzing van projecten [KetenID WGK026824]",
+    "Besluit van 17 november 2026, houdende vaststelling van het tijdstip van inwerkingtreding van de Wet X"]],
+    [("wijziging van het Besluit energieprestatievergoeding huur in verband met de afschaffing van de salderingsregeling", "Besluit energieprestatievergoeding huur"),
+     ("wijziging van het Besluit activiteiten leefomgeving en van het Besluit kwaliteit leefomgeving in verband met de bescherming van de wolf", "Besluit activiteiten leefomgeving"),
+     ("wijziging van het Omgevingsbesluit in verband met de aanwijzing van projecten", "Omgevingsbesluit"),
+     ("vaststelling van het tijdstip van inwerkingtreding van de Wet X", None)], "AMvB: onderwerp en besluit")
+_sru = fetch_tk.sru
+fetch_tk.sru = lambda q: [{"id": "stb-1", "titel": "Besluit van 1 mei 2026 tot wijziging van het Besluit klimaat", "datum": "2026-05-02", "url": "u1"},
+                          {"id": "stb-2", "titel": "Wet van 1 mei 2026 tot wijziging van de Klimaatwet", "datum": "2026-05-02", "url": "u2"},
+                          {"id": "stb-3", "titel": "Besluit van 1 mei 2026 tot wijziging van het Besluit kinderopvang", "datum": "2026-05-02", "url": "u3"}]
+_am = fetch_tk.amvbs("2025-11-12", S)
+fetch_tk.sru = _sru
+gelijk([(a["id"], a["sectoren"], a["besluit"], a["link"]) for a in _am], [("stb-1", ["klimaat"], "Besluit klimaat", "u1")], "AMvB's: selectie")
+
+# petities: titel en organisatie uit het onderwerp
+gelijk([fetch_tk.petitie_delen(t) for t in [
+    "Petitie WISE inzake ETS-rechten van Amercentrale",
+    "Petitie \"Gelijk speelveld energie-intensieve industrie in Europa\" namens de Industriecoalitie",
+    "Petitie 'Bescherm onze gezondheid: stop PFAS nu!' door DeGoedeZaak met brede coalitie ",
+    "Petitie over informatie-integriteit klimaat door Betrouwbare Klimaatinfo",
+    "Petitie \u2018Ondersteun de transitie naar duurzame mobiliteit\u2019 door Grond voor Verandering",
+    "Petitie 'Manifest Netto Natuurwinst ' door een alliantie van grote Nederlandse bedrijven"]],
+    [("ETS-rechten van Amercentrale", "WISE"), ("Gelijk speelveld energie-intensieve industrie in Europa", "Industriecoalitie"),
+     ("Bescherm onze gezondheid: stop PFAS nu!", "DeGoedeZaak"), ("informatie-integriteit klimaat", "Betrouwbare Klimaatinfo"),
+     ("Ondersteun de transitie naar duurzame mobiliteit", "Grond voor Verandering"), ("Manifest Netto Natuurwinst", None)], "petitie_delen")
+fetch_tk.odata = lambda naam, params, max_pages=None: [
+    {"Nummer": "P1", "Onderwerp": "Petitie WISE inzake klimaat", "Datum": "2026-02-01T10:00:00Z", "Status": "Uitgevoerd", "Voortouwnaam": "Vaste commissie voor X", "Voortouwafkorting": "ZZ"},
+    {"Nummer": "P2", "Onderwerp": "Petitie over huisdieren", "Datum": "2026-02-02T10:00:00Z", "Status": "Uitgevoerd", "Voortouwnaam": "Vaste commissie voor Y", "Voortouwafkorting": "ZZ"}]
+_pe = fetch_tk.petities("2025-11-12")
+fetch_tk.odata = _oud
+gelijk([(x["id"], x["organisatie"], x["commissie"], x["link"].endswith("details?id=P1")) for x in _pe], [("P1", "WISE", "Vaste commissie voor X", True)], "petities: selectie")
+
 print("\n".join(fouten) if fouten else "pipelinetest: goed")
 sys.exit(1 if fouten else 0)
