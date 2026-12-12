@@ -2,8 +2,9 @@
    app.js gebruikt zoeken(), renderZoekResultaten(), bindZoekveld() en zoekVraag(). */
 (function () {
   "use strict";
-  const { S, $, esc, nl, hoofd, fmtKort, sortKey, dagKort, MAANDEN, VANDAAG, soortTag, uitslagPill, statusPill, themaChips, zaakVanNr, laadTeksten } = window.MRKern;
+  const { S, $, esc, nl, hoofd, fmtKort, sortKey, dagKort, MAANDEN, VANDAAG, soortTag, uitslagPill, statusPill, zaakVanNr, laadTeksten } = window.MRKern;
   const { plusDagen } = window.MRRegels;
+  const { themaCel } = window.MRTabel; // één thema plus "+n", zoals in de tabellen (UI-plan batch 4)
   // Zoekresultaat: vergaderingen naar de Agenda op dat type (geweest: Terugblik), documenten naar hun lijstpagina
   const zoekSoortTag = (d) => (["agenda", "debatten"].includes(d.cat)
     ? soortTag(d.soort, `#agenda?type=${encodeURIComponent(d.soort.replace(/ \(niet samengevat\)$/, ""))}${d.cat === "debatten" ? "&terugblik=1" : ""}`)
@@ -126,7 +127,7 @@
     });
   }
   function zoeken() {
-    return { html: `<h1 class="sr-only">Zoeken</h1><div id="zoekres" aria-live="polite"></div>`, bind: renderZoekResultaten };
+    return { html: `<h1>Zoeken</h1><div id="zoekres" aria-live="polite"></div>`, bind: renderZoekResultaten };
   }
   // dezelfde soorten en namen als het menu Documenten; vergaderingen en toezeggingen vallen onder Agenda
   const ZOEK_CATS = [["", "Alles"], ["agenda", "Agenda"], ["wetgeving", "Wetgeving"], ["moties", "Moties"], ["amendementen", "Amendementen"], ["kamervragen", "Vragen en antwoorden"], ["kamerbrieven", "Kamerbrieven"], ["kerndocumenten", "Kerndocumenten"]];
@@ -136,8 +137,10 @@
     if (!el) return;
     const P = zoekParams();
     const q = (P.get("q") || "").trim();
+    const h1 = $("#view > h1");
+    if (h1) h1.textContent = q ? `Zoekresultaten: ${q}` : "Zoeken"; // Tobias, 11 dec 2026
     if (!q) {
-      el.innerHTML = `<h2>Zoeken</h2><div class="card zoektips">
+      el.innerHTML = `<div class="card zoektips">
         <p>Zoek in alle debatten, samenvattingen, wetsvoorstellen, moties, amendementen, Kamerbrieven en de agenda. </p>
         <ul>
           <li>Zoek op onderwerp, Kamerlid, fractie, bewindspersoon of Kamerstuknummer (bv. <code>36169</code>).</li>
@@ -164,11 +167,11 @@
       const link = d.extern ? `href="${esc(d.link)}" target="_blank" rel="noopener"` : `href="${esc(d.link)}"`;
       const stem = stemOp(d);
       return `<li>
-        <div class="zmeta">${zoekSoortTag(d)}${d.uitslag ? uitslagPill(zoekStatus(d)) : ""}${d.cat === "toezeggingen" ? statusPill(d.status) : ""}${d.niveau === "kort" ? `<span class="badge stil">Kort</span>` : ""}${zoekDatum(d)}${stem >= VANDAAG ? `<span>Stemming ${esc(dagKort(stem))}</span>` : ""}${d.indiener ? `<span>${esc(d.indiener)}</span>` : ""}${ook && ook.length && d.kamerstuk ? `<span>Kamerstuk ${esc(d.kamerstuk)}</span>` : ""}${d.ministerie ? `<span>${esc(d.ministerie)}</span>` : ""}</div>
         <a class="ztitel" ${link}>${Z.markeer(d.titel, termen, esc)}${d.extern ? `<span class="sr-only"> (opent nieuwe pagina)</span>` : ""}</a>
+        <div class="zmeta">${zoekDatum(d)}${zoekSoortTag(d)}${d.uitslag ? uitslagPill(zoekStatus(d)) : ""}${d.cat === "toezeggingen" ? statusPill(d.status) : ""}${d.niveau === "kort" ? `<span class="badge stil">Kort</span>` : ""}${stem >= VANDAAG ? `<span>Stemming ${esc(dagKort(stem))}</span>` : ""}${d.indiener ? `<span>${esc(d.indiener)}</span>` : ""}${ook && ook.length && d.kamerstuk ? `<span>Kamerstuk ${esc(d.kamerstuk)}</span>` : ""}${d.ministerie ? `<span>${esc(d.ministerie)}</span>` : ""}</div>
         <div class="zfrag">${Z.fragment(d, termen, esc)}</div>
         ${ook && ook.length ? `<ul class="zook">${ook.map(({ doc: o }) => `<li><span class="muted">Ook:</span> <a href="${esc(o.link)}"${o.extern ? ` target="_blank" rel="noopener"` : ""}>${esc(o.soort)}${o.indiener ? ` ${esc(o.indiener)}` : ""}${o.kamerstuk ? `, Kamerstuk ${esc(o.kamerstuk)}` : ""}${o.extern ? `<span class="sr-only"> (opent nieuwe pagina)</span>` : ""}</a>${o.uitslag ? uitslagPill(zoekStatus(o)) : ""}${o.datum ? `<span class="datum">${fmtKort(o.datum)}</span>` : ""}</li>`).join("")}</ul>` : ""}
-        ${themaChips(d.themas || [])}
+        ${d.themas && d.themas.length ? `<div class="zthema">${themaCel(d.themas)}</div>` : ""}
       </li>`;
     };
     const ul = (l) => `<ul class="list zoeklijst">${l.map(item).join("")}</ul>`;
@@ -181,7 +184,7 @@
     if (komend.length) {
       const toon = S.zoekKomendAlles ? komend : komend.slice(0, 5);
       blokken += `<section class="zsectie" aria-labelledby="zkomend"><h3 id="zkomend" class="zkop">Komt eraan <span class="n">${nl(komend.length)}</span></h3>
-        <div class="card">${ul(toon)}${komend.length > toon.length ? `<div class="kaartvoet"><button type="button" class="chip" id="zkomendmeer">Toon alle <span class="n">${nl(komend.length)}</span></button></div>` : ""}</div></section>`;
+        <div class="card">${ul(toon)}${komend.length > toon.length ? `<div class="kaartvoet"><button type="button" class="knop licht" id="zkomendmeer">Toon alle ${nl(komend.length)}</button></div>` : ""}</div></section>`;
     }
     if (rest.length) {
       const zicht = rest.slice(0, S.zoekMax);
@@ -229,11 +232,11 @@
     }).join("");
     el.innerHTML = `
       <div class="zfilterrij">
-        <div class="filterkaart" role="group" aria-label="Soort resultaat">
-          ${ZOEK_CATS.map(([c, l]) => `<button type="button" class="chip" data-zcat="${c}" aria-pressed="${cat === c}" ${!tel[c] && c ? "disabled" : ""}>${esc(l)} <span class="n">${nl(tel[c])}</span></button>`).join("")}
+        <div class="schakelaar klein" role="group" aria-label="Soort resultaat">
+          ${ZOEK_CATS.map(([c, l]) => `<button type="button" data-zcat="${c}" aria-pressed="${cat === c}" ${!tel[c] && c ? "disabled" : ""}>${esc(l)} <span class="n">${nl(tel[c])}</span></button>`).join("")}
         </div>
-        <div class="filterkaart" role="group" aria-label="Periode">
-          ${ZOEK_PERIODES.map(([p, l]) => `<button type="button" class="chip" data-zperiode="${p}" aria-pressed="${periode === p}">${esc(l)}</button>`).join("")}
+        <div class="schakelaar klein" role="group" aria-label="Periode">
+          ${ZOEK_PERIODES.map(([p, l]) => `<button type="button" data-zperiode="${p}" aria-pressed="${periode === p}">${esc(l)}</button>`).join("")}
         </div>
       </div>
       <div class="zoekkop">

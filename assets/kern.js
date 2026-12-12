@@ -42,6 +42,10 @@
     const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(d || "");
     return m ? `${+m[3]} ${MAANDEN_KORT[+m[2] - 1]} ${m[1]}` : fmtDatum(d);
   }
+  // kop per dag in Net binnen en Komt eraan (Tobias, 11 dec 2026, UI-plan batch 9): Vandaag, Gisteren, Morgen, anders "Woensdag 9 dec 2026"; een vage datum als "December 2026"
+  const dagErbij = (n) => { const d = new Date(VANDAAG + "T12:00:00"); d.setDate(d.getDate() + n); return d.toLocaleDateString("sv-SE"); };
+  const dagKop = (d) => !/^\d{4}-\d{2}-\d{2}$/.test(d || "") ? hoofd(fmtDatum(d)) : d === VANDAAG ? "Vandaag" : d === dagErbij(-1) ? "Gisteren" : d === dagErbij(1) ? "Morgen"
+    : `${WEEKDAGEN[new Date(d + "T12:00:00").getDay()]} ${fmtKort(d)}`;
   // bron van een eigen mijlpaal: "volgens Kamerbrief van 4 dec 2026", met de zin zelf bij aanwijzen (data/agenda.json)
   const bronSpan = (i) => (i.brondatum ? `<span${i.citaat ? ` title="${esc(i.citaat)}"` : ""}>volgens ${esc(i.bron || "bron")} van ${fmtKort(i.brondatum)}</span>` : "");
   // "12 nov 2026 21:59" in Nederlandse tijd (zelfde datumformaat als de rest van de site)
@@ -85,7 +89,7 @@
 
 
   // De soort vooraan een regel (DESIGN.md, "Rows"): een link naar zijn lijstpagina als die bestaat, anders gewone tekst.
-  const SOORT_PAGINA = { Kamerbrief: "#brieven", Kamervragen: "#vragen", "Antwoord Kamervragen": "#vragen", "Feitelijke vragen": "#vragen?soort=Feitelijke%20vragen", "Schriftelijk overleg": "#vragen?soort=Schriftelijk%20overleg", Commissieverzoek: "#vragen?soort=Commissieverzoek", Motie: "#moties", Amendement: "#amendementen", Wetsvoorstel: "#wetgeving", Stemmingen: "#moties" };
+  const SOORT_PAGINA = { Kamerbrief: "#brieven", Kamervragen: "#vragen", "Antwoord Kamervragen": "#vragen", "Feitelijke vragen": "#feitelijk", "Schriftelijk overleg": "#overleg", Commissieverzoek: "#verzoeken", Motie: "#moties", Amendement: "#amendementen", Wetsvoorstel: "#wetgeving", Stemmingen: "#moties" };
   const soortTag = (soort, href = SOORT_PAGINA[soort]) => (href ? `<a class="tag" href="${esc(href)}">${esc(soort)}</a>` : `<span class="tag">${esc(soort)}</span>`);
 
   let _zaakNr = null;
@@ -94,12 +98,8 @@
   const actVanNr = (n) => (_actNr ||= new Map((S.data.activiteiten || []).map((a) => [a.Nummer, a]))).get(n);
   // "di 17 nov"
   const dagKort = (dag) => `${WEEKDAGEN[new Date(dag + "T12:00:00").getDay()].slice(0, 2).toLowerCase()} ${+dag.slice(8)} ${MAANDEN_KORT[+dag.slice(5, 7) - 1]}`;
-  // ministerie kort in een metaregel ("aan KGG", "van IenW"; Tobias, 11 dec 2026); de volledige naam bij aanwijzen; zonder bekende afkorting de naam zelf
-  const MIN_KORT = { "Klimaat en Groene Groei": "KGG", "Infrastructuur en Waterstaat": "IenW", "Landbouw, Visserij, Voedselzekerheid en Natuur": "LVVN",
-    "Volkshuisvesting en Ruimtelijke Ordening": "VRO", "Economische Zaken en Klimaat": "EZK", "Economische Zaken": "EZ", "Binnenlandse Zaken en Koninkrijksrelaties": "BZK",
-    "Buitenlandse Zaken": "BZ", "Volksgezondheid, Welzijn en Sport": "VWS", "Sociale Zaken en Werkgelegenheid": "SZW", "Justitie en Veiligheid": "JenV",
-    "Buitenlandse Handel en Ontwikkelingssamenwerking": "BHO", "Onderwijs, Cultuur en Wetenschap": "OCW", "Algemene Zaken": "AZ", "Asiel en Migratie": "AenM" };
-  const minKort = (m) => (MIN_KORT[m] ? `<abbr title="${esc(m)}">${MIN_KORT[m]}</abbr>` : esc(m));
+  // ministeries voluit, ook in de grijze regel (Tobias, 11 dec 2026: geen afkortingen die niet iedereen kent)
+  const minKort = (m) => esc(m);
   // uitslag als die er is, anders de stemmingsdatum (S.regels.stemStand)
   function stemStatus(nr, uitslag) {
     const z = nr && zaakVanNr(nr), st = S.regels.stemStand({ ...z, nummer: nr, uitslag: uitslag && uitslag !== "in behandeling" ? uitslag : z?.uitslag }, VANDAAG);
@@ -155,5 +155,5 @@
   // de rij van een Kamerbrief, vraag of antwoord op de site (S.regels.rijVan)
   const stukHref = (x, slug) => lijstHref(...S.regels.rijVan(x), slug);
 
-  window.MRKern = Object.assign(K, { S, minKort, $, esc, MAANDEN_KORT, MAANDEN, VANDAAG, NIEUW_VANAF, grensIndex, termijn, WEEKDAGEN, GRENS_LABEL, fmtDatum, fmtKort, bronSpan, fmtTijdstip, nl, hoofd, klein, ico, sortKey, load, uitslagPill, uniek, soortTag, extLink, zaakVanNr, actVanNr, dagKort, stemStatus, themaChips, opAgenda, statusPill, onthoud, laadTeksten, motiesEnAmendementen, eersteIndiener, naamFractie, indienerKort, APPRECIATIES, appreciatie, stukHref });
+  window.MRKern = Object.assign(K, { S, minKort, $, esc, MAANDEN_KORT, MAANDEN, VANDAAG, NIEUW_VANAF, grensIndex, termijn, WEEKDAGEN, GRENS_LABEL, fmtDatum, fmtKort, dagKop, bronSpan, fmtTijdstip, nl, hoofd, klein, ico, sortKey, load, uitslagPill, uniek, soortTag, extLink, zaakVanNr, actVanNr, dagKort, stemStatus, themaChips, opAgenda, statusPill, onthoud, laadTeksten, motiesEnAmendementen, eersteIndiener, naamFractie, indienerKort, APPRECIATIES, appreciatie, stukHref });
 })();

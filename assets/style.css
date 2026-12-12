@@ -63,10 +63,12 @@
   --schaduw-3: 0 1px 1px rgba(14, 20, 17, 0.05), 0 2px 2px rgba(14, 20, 17, 0.05), 0 4px 4px rgba(14, 20, 17, 0.05), 0 8px 8px rgba(14, 20, 17, 0.05), 0 16px 16px rgba(14, 20, 17, 0.05);   /* zweeft boven de pagina */
 
   /* Vorm: afronding per grootte; binnenste = buitenste min de ruimte ertussen */
-  --r-tag: 6px;                  /* labels, toetsen */
+  /* één hoek op de hele site: 8 (Tobias, 11 dec 2026, UI-plan batch 10); alleen iets binnen een kader met 4 ruimte krijgt 8 - 4 = 4 (--r-binnen), zodat de hoeken evenwijdig lopen */
+  --r-tag: 8px;                  /* labels */
   --r-control: 8px;              /* knoppen, velden, keuzelijsten */
-  --r-card: 12px;                /* kaarten, tegels */
-  --r-panel: 16px;               /* panelen */
+  --r-card: 8px;                 /* kaarten, menu's, schakelaars */
+  --r-panel: 8px;                /* panelen */
+  --r-binnen: calc(var(--r-control) - var(--s-4)); /* gekozen optie in een schakelaar, regel in een menu met 4 ruimte; toetsen */
 
   /* Ruimte: één schaal van 8 (4 alleen binnen kleine onderdelen; 1 en 2 alleen als bijstelling): 4 8 16 24 32 48 64 96 128 (3 dec 2026) */
   --s-4: 4px; --s-8: 8px; --s-16: 16px; --s-24: 24px; --s-32: 32px; --s-48: 48px; --s-64: 64px; --s-96: 96px; --s-128: 128px;
@@ -160,25 +162,21 @@ nav.tabs > a.active, .tab-menu.active .tab-knop { color: var(--accent); font-wei
 nav.tabs:not(.glij) > a.active { background: var(--card); }
 /* Uitzondering op "geen breedte animeren": de aanduiding staat los van de opmaak (absolute positie), dus het kost niets. Zie DESIGN.md. */
 .tab-glij { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: var(--r-control); background: var(--card); opacity: 0; pointer-events: none; will-change: transform; transition: transform var(--d-lang) var(--ease), width var(--d-lang) var(--ease), opacity var(--d-kort) var(--ease); }
-/* Documenten: een tab met een menu in twee kolommen (hover, klik of pijl omlaag; Escape sluit) */
-.tab-menu { position: static; } /* het menu hangt aan nav.tabs: even breed als de tabbalk (Tobias, 18 nov 2026) */
+/* Documenten: een tab met een menu in drie kolommen, per vraag (11 dec 2026) (hover, klik of pijl omlaag; Escape sluit) */
+.tab-menu { position: relative; } /* het menu hangt onder Documenten; linkerrand en namen lijnen uit met de knop (Tobias, 11 dec 2026) */
 .tab-knop .chev { width: 18px; height: 18px; vertical-align: 0; color: inherit; transition: transform var(--d-lang) var(--ease); }
-.tab-lijst { position: absolute; z-index: 2; top: calc(100% + 8px); left: 0; right: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 8px; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-panel); /* 16 = groep 8 + ruimte 8: hoeken lopen evenwijdig */ box-shadow: var(--schaduw-3); transform-origin: top right; opacity: 0; visibility: hidden; transform: translateY(-4px) scale(0.98); transition: opacity var(--d-kort) var(--ease), transform var(--d-kort) var(--ease), visibility 0s linear var(--d-kort); }
+.tab-lijst { position: absolute; z-index: 2; top: calc(100% + 8px); left: 0; width: max-content; min-width: 288px; padding: 8px 0; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-card); box-shadow: var(--schaduw-3); transform-origin: top left; opacity: 0; visibility: hidden; transform: translateY(-4px) scale(0.98); transition: opacity var(--d-kort) var(--ease), transform var(--d-kort) var(--ease), visibility 0s linear var(--d-kort); }
 .tab-lijst::before { content: ""; position: absolute; left: 0; right: 0; top: -16px; height: 16px; } /* brug: hover valt niet weg tussen knop en menu */
 .tab-menu:is(:hover:not(.dicht), .open) .tab-lijst, .tab-lijst:focus-within { opacity: 1; visibility: visible; transform: none; transition: opacity var(--d-kort) var(--ease), transform var(--d-kort) var(--ease), visibility 0s; }
 .tab-menu:is(:hover:not(.dicht), .open) .chev { transform: rotate(180deg); }
 .tab-menu:hover:not(.dicht, .open) :is(.tab-lijst, .chev) { transition-delay: 100ms; } /* alleen openen bij aanwijzen wacht even: langs het menu bewegen opent het niet (Tobias, 19 nov 2026) */
-/* elke groep is een tabelletje: kop als thead, regels met haarlijnen (Tobias, 24 nov 2026) */
-.tab-groep { border: 1px solid var(--line); border-radius: var(--r-control); overflow: hidden; }
-.tab-groepkop { display: flex; align-items: center; min-height: var(--h-klein); margin: 0; padding: 0 16px; background: var(--accent); font-size: var(--t-16); font-weight: 600; color: var(--card); white-space: nowrap; }
+/* één kolom: groepen onder elkaar, kop klein en grijs, een lijn tussen groepen; geen vakjes (Tobias, 11 dec 2026, batch 8) */
+.tab-groep + .tab-groep { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); }
+.tab-groepkop { margin: 0; padding: 4px 16px; font-size: var(--t-13); font-weight: 600; line-height: 20px; color: var(--muted); white-space: nowrap; }
 .tab-lijst a { display: flex; align-items: center; min-height: var(--h-klein); padding: 4px 16px; font-size: var(--t-20); letter-spacing: var(--sp-20); font-weight: 500; line-height: 28px; color: var(--ink); text-decoration: none; transition: background-color var(--d-kort) var(--ease), color var(--d-kort) var(--ease); }
-.tab-lijst a + a { border-top: 1px solid var(--line); }
-.tab-groepkop + a { border-top: 1px solid var(--card); } /* witte lijn: kop en aangewezen rij lopen niet in elkaar over (Tobias, 30 nov 2026) */
-.tab-groep:last-child a:last-child { border-bottom: 1px solid var(--line); } /* de kortste kolom: ook een lijn onder de laatste regel */
 .tab-lijst a[aria-current] { box-shadow: inset 4px 0 var(--accent); font-weight: 600; }
-.tab-lijst a:hover { background: var(--accent); color: var(--card); }
+.tab-lijst a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
 .tab-lijst a:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
-.tab-lijst a:hover:focus-visible { outline-color: var(--card); }
 
 /* Zoeken in de kop: altijd zichtbaar, zoekt in de hele site */
 form.zoek { position: relative; flex: 1 1 160px; min-width: 0; max-width: 360px; }
@@ -188,7 +186,7 @@ form.zoek input::placeholder { color: var(--muted); }
 form.zoek input:hover { border-color: var(--line); }
 form.zoek input:focus { outline: none; box-shadow: 0 0 0 2px var(--accent), 0 0 0 4px var(--card); }
 form.zoek input::-webkit-search-cancel-button { cursor: pointer; }
-.zoek-toets { position: absolute; right: var(--s-8); top: 50%; transform: translateY(-50%); font-family: var(--font-mono); font-size: var(--t-13); line-height: 22px; padding-top: 2px; min-width: 24px; text-align: center; color: var(--muted); background: var(--card); border: 1px solid var(--line); border-radius: 4px; pointer-events: none; transition: opacity var(--d-kort) var(--ease); }
+.zoek-toets { position: absolute; right: var(--s-8); top: 50%; transform: translateY(-50%); font-family: var(--font-mono); font-size: var(--t-13); line-height: 22px; padding-top: 2px; min-width: 24px; text-align: center; color: var(--muted); background: var(--card); border: 1px solid var(--line); border-radius: var(--r-binnen); pointer-events: none; transition: opacity var(--d-kort) var(--ease); }
 form.zoek input:focus ~ .zoek-toets, form.zoek input:not(:placeholder-shown) ~ .zoek-toets { opacity: 0; }
 header.top .stamp { flex: none; margin-left: auto; color: var(--card); font-size: var(--t-12); line-height: 16px; text-align: right; white-space: nowrap; }
 @media (max-width: 1279px) { header.top .stamp { white-space: normal; max-width: 112px; } }
@@ -198,7 +196,7 @@ main, main.wrap { padding-bottom: var(--ruimte-onder); } /* main.wrap: .wrap zet
 h2 { font-size: var(--t-24); line-height: 30px; letter-spacing: var(--sp-24); margin: var(--ruimte-blok) 0 var(--ruimte-kop); }
 h3 { font-size: var(--t-16); line-height: 24px; margin: 0 0 4px; }
 /* paginatitel: de eerste kop van een pagina */
-#view > h1:first-child, #view > .terug + h1, .kop > h1:first-child, .kop > .terug + h1, #zoekres > h2 { font-size: var(--t-32); line-height: 40px; letter-spacing: var(--sp-32); margin: var(--ruimte-boven) 0 var(--ruimte-kop); }
+#view > h1:first-child, #view > .terug + h1, .kop > h1:first-child, .kop > .terug + h1 { font-size: var(--t-32); line-height: 40px; letter-spacing: var(--sp-32); margin: var(--ruimte-boven) 0 var(--ruimte-kop); }
 #view > h1:first-child + p, #view > .terug + h1 + p:not(.wp-meta), .kop > h1:first-child + p, .kop > .terug + h1 + p { max-width: var(--leesbreedte); margin: 0 0 8px; font-size: var(--t-20); letter-spacing: var(--sp-20); line-height: 28px; color: var(--muted); text-wrap: pretty; } /* ondertitel (Tobias, 18 nov 2026) */
 h3.groepkop { display: flex; align-items: center; gap: 8px; margin: 48px 0 16px; font-size: var(--t-16); font-weight: 600; color: var(--ink); padding-bottom: 8px; border-bottom: 1px solid var(--line); }
 .telregel { margin: 16px 0; }
@@ -210,13 +208,32 @@ h3.groepkop { display: flex; align-items: center; gap: 8px; margin: 48px 0 16px;
 @media (min-width: 1000px) { .ov-intro { max-width: calc((100% - var(--s-24)) * 0.6); } }
 .ov-lead { font-size: var(--t-40); font-weight: 600; line-height: 48px; letter-spacing: var(--sp-40); color: var(--ink); margin: 0; }
 .ov-uitleg { margin: var(--ruimte-kop) 0 0; font-size: var(--t-20); letter-spacing: var(--sp-20); line-height: 28px; font-weight: 400; color: var(--muted); text-wrap: pretty; }
-.ov-onder { display: grid; gap: var(--s-24); align-items: stretch; margin-top: var(--ruimte-blok); }
-.thema-ov { margin-top: var(--ruimte-kop); }
+.ov-onder { display: grid; gap: var(--s-48); align-items: stretch; margin-top: var(--ruimte-blok); }
+.thema-ov { margin-top: var(--s-32); } /* zonder kaart meer lucht onder de schakelaar (bord F, 11 dec 2026) */
 .ov-onder > section { display: flex; flex-direction: column; }
 .ov-onder > section > .card { flex: 1; display: flex; flex-direction: column; }
+/* bord F (UI-plan batch 7, 11 dec 2026): Net binnen en Komt eraan zonder kaart; de kop met de bosgroene lijn, rijen met een haarlijn */
+.ov-onder > section > .card { --kaart-pad: 0px; background: none; border: 0; border-radius: 0; box-shadow: none; }
+.ov-onder .kaartkop { min-height: 0; padding: 0 0 var(--s-8); margin-bottom: var(--s-16); } /* zonder kaart: de lijn 8 onder de kop, 16 tot de eerste regel, zoals tussen de regels */
 .ov-onder > section > .card > .list { flex: 1; }
 @media (min-width: 1000px) { .ov-onder { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); } }
-.mi-sectie { margin-top: var(--ruimte-sectie); }
+/* bovenaan Overzicht: intro links, "Hoe staan we ervoor?" rechts, in dezelfde kolommen als Net binnen en Komt eraan (UI-plan batch 11, 11 dec 2026) */
+.ov-top { display: grid; gap: var(--s-48); align-items: start; margin-top: var(--ruimte-boven); }
+@media (min-width: 1000px) { .ov-top { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); } }
+.ov-top .ov-intro { margin: 0; max-width: none; }
+/* zonder kaart; bij aanwijzen verschijnt de kaart eromheen (16 erbuiten, zodat de inhoud op de kolomrand blijft) en de pijl wordt forest */
+/* rijen: kop, grafiek; kolommen: inhoud, pijl (64, tot de rand van de kaart) */
+.mi-mini { display: grid; grid-template-columns: minmax(0, 1fr) var(--s-64); margin: calc(-1 * var(--s-16)); padding: var(--s-16) 0 var(--s-16) var(--s-16); border: 1px solid transparent; border-radius: var(--r-card); color: var(--ink); text-decoration: none; transition: border-color var(--d-kort) var(--ease), box-shadow var(--d-kort) var(--ease); }
+.mi-mini:hover { border-color: var(--line); box-shadow: var(--schaduw-2); }
+.mi-mini:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.mi-mini-kop { grid-column: 1; margin: 0 0 var(--s-16); padding-bottom: var(--s-8); box-shadow: inset 0 -2px var(--accent); font-size: var(--t-24); line-height: 30px; letter-spacing: var(--sp-24); font-weight: 600; color: var(--ink); }
+.mi-mini-plek { grid-column: 1; min-width: 0; min-height: 160px; }
+/* de pijl (28 in een vak van 40) midden tussen de groene lijn en de grijze as: lijn 16 boven de grafiek, as 136 erin (160 - 24); midden 60, vak 40 hoog: 40 onder de bovenkant van de grafiek */
+.mi-mini-pijl { grid-column: 2; grid-row: 2; justify-self: center; align-self: start; display: grid; place-items: center; width: 40px; height: 40px; margin-top: calc(var(--s-32) + var(--s-8)); border-radius: var(--r-control); color: var(--accent); transition: background-color var(--d-kort) var(--ease), color var(--d-kort) var(--ease); }
+.mi-mini-pijl .ico { width: 28px; height: 28px; stroke-width: 2; }
+.mi-mini:hover .mi-mini-pijl { background: var(--accent); color: var(--card); }
+.mi-nu { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 2 4; }
+.mi-sectie { margin-top: var(--ruimte-kop); }
 /* Net binnen: één doorlopende regel per item (soort in accent, datum, status of ministerie, titel, stille staart) */
 
 .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--r-card); padding: var(--kaart-pad); transition: border-color var(--d-kort) var(--ease); }
@@ -231,7 +248,7 @@ h3.groepkop { display: flex; align-items: center; gap: 8px; margin: 48px 0 16px;
 .card.zoektips > h3, .tekstkaart > h3 { font-size: var(--t-16); letter-spacing: 0; font-weight: 600; margin-top: 24px; }
 .tekstkaart ul { margin: 16px 0; }
 .kaartvoet, .voetregel { margin-top: 16px; font-size: var(--t-13); }
-.kaartvoet { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.kaartvoet { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 16px; }
 /* voet van een kaart: haarlijn over de volle breedte, 8 rondom de knoppen (Tobias, 24 nov 2026) */
 .card > .kaartvoet { margin: var(--s-24) calc(-1 * var(--kaart-pad)) calc(-1 * var(--kaart-pad)); padding: var(--s-8); border-top: 1px solid var(--line); }
 .voetregel + .kaartvoet, .voetregel + div, .kaartvoet + .voetregel { margin-top: 4px; }
@@ -304,8 +321,9 @@ button.tchip[aria-pressed="true"] { background: var(--accent); border-color: var
 .chip.actief .ico { color: var(--muted); }
 .knop { display: inline-flex; justify-content: center; align-items: center; gap: 8px; min-height: var(--h-14); line-height: 20px; padding: 0 16px; border: 0; border-radius: var(--r-control); box-shadow: var(--schaduw-1); background: var(--accent); color: var(--card); text-decoration: none; font: inherit; font-size: var(--t-13); font-weight: 500; cursor: pointer; transition: background-color var(--d-kort) var(--ease), transform var(--d-kort) var(--ease); }
 .knop:hover { background: var(--accent-hover); color: var(--card); }
-.knop.licht { background: var(--page); color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent), var(--schaduw-1); }
-.knop.licht:hover { color: var(--accent-hover); background: var(--card); box-shadow: inset 0 0 0 1px var(--accent-hover), var(--schaduw-2); } /* 1px zoals elke andere aangewezen rand; de schaduw tilt hem op */
+/* één knopstijl per taak (UI-plan batch 5, 11 dec 2026): bosgroen gevuld voor de ene hoofdactie; al het andere (tweede acties, uitklappen: Toon agenda, Toon n moties, Toon meer) is onderstreepte tekst, zoals GOV.UK */
+.knop.licht, .debat .toggle.knop { min-height: 0; padding: 0; font-size: var(--t-16); line-height: 24px; background: none; box-shadow: none; color: var(--ink); font-weight: 500; text-decoration: underline; text-decoration-color: var(--line-sterk); text-underline-offset: 3px; }
+.knop.licht:hover, .debat .toggle.knop:hover { background: none; color: var(--accent); text-decoration-color: currentColor; }
 .knop:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .linkknop { position: relative; background: none; border: 0; color: var(--muted); font: inherit; font-size: var(--t-13); text-decoration: underline; text-decoration-color: var(--line-sterk); text-underline-offset: 3px; cursor: pointer; padding: 4px; line-height: 18px; transition: transform var(--d-kort) var(--ease); }
 .linkknop:hover { color: var(--accent); text-decoration-color: currentColor; }
@@ -331,10 +349,29 @@ button.tchip[aria-pressed="true"] { background: var(--accent); border-color: var
 .kopbalk { display: flex; flex-wrap: wrap; align-items: flex-end; column-gap: 32px; }
 .kopbalk > .kop { flex: 1 1 320px; }
 .kopbalk > .kop > :last-child { margin-bottom: 0; }
-.kopbalk > .kop > h1:last-child { margin-bottom: calc(-1 * var(--s-8)); } /* de basislijn van de titel op de onderrand van het zoekveld, niet op de tekst erin (Tobias, 2 dec 2026); 8 is de ruimte onder de basislijn van DM Sans 30 bij regelhoogte 36 (gemeten: basislijn en onderrand op dezelfde pixel) */
+.kopbalk > .kop > h1:last-child { margin-bottom: 0; } /* het midden van de titel op het midden van de tekst in schakelaar, filters en zoekveld (Tobias, 11 dec 2026, batch 10): midden van de x-hoogte (DM Sans 0,5 em); titel 32/40 met de basislijn 9 boven zijn onderrand, veldtekst 16 met de basislijn 13 boven de onderrand van 36: 9 + 8 = 13 + 4, dus onderranden gelijk */
 .kopbalk > .werkbalk { flex: 0 0 auto; max-width: 100%; margin: 24px 0 0 auto; }
 .kopbalk > .werkbalk input[type=search] { width: 440px; } /* anders telt de werkbalk het zoekveld te smal en breekt hij binnen zichzelf af */
-.kopbalk > .kopschakelaar { flex-basis: 100%; margin-top: var(--ruimte-kop); } /* themapagina en Wetgeving: de schakelaar op een eigen rij onder de titel; het zoekveld blijft op de titelrij, even groot als overal (3 dec 2026) */
+.kopbalk > .kop:has(~ .kopschakelaar) { flex-basis: 100%; }
+.kopbalk > .kopschakelaar { flex: 0 0 auto; margin-top: var(--ruimte-kop); } /* themapagina: de schakelaar op een eigen rij onder de titel, het zoekveld rechts op die rij (Tobias, 11 dec 2026) */
+.kopbalk > .kop:has(+ .kopnaast) { flex: 0 0 auto; } /* Agenda en Wetgeving: titel, schakelaar en zoekveld op één rij (Tobias, 11 dec 2026) */
+.kopbalk > .kopnaast { flex: 0 0 auto; margin-top: 24px; }
+/* op de titelrij is de schakelaar even hoog als filters en zoekveld: 30 met 16, één rand om het geheel, geen binnenruimte */
+/* de kleine schakelaar (titelrij, onderdelen van een thema, soort en periode op Zoeken; 11 dec 2026, UI-plan batch 3, variant B van Tobias): de vorm van de grote, 36 hoog met 16; filters en zoekveld op de titelrij zijn dan ook 36 */
+.kopnaast .schakelaar, .schakelaar.klein { gap: var(--s-4); padding: var(--s-4); } /* rand, hoek 12 en schaduw van .schakelaar; 26 + 2 × 4 + 2 × 1 = 36 */
+.kopnaast .schakelaar a, .schakelaar.klein a, .schakelaar.klein button { min-height: calc(var(--h-klein) - 10px); padding: 0 var(--s-16); font-size: var(--t-16); letter-spacing: 0; line-height: 24px; border-radius: var(--r-binnen); }
+.kopbalk .werkbalk input[type=search], .kopbalk .facet > summary { height: var(--h-klein); min-height: var(--h-klein); }
+.kopbalk > .kopschakelaar ~ .werkbalk { flex: 1 1 0; min-width: 240px; margin-top: var(--ruimte-kop); } /* themapagina: het zoekveld neemt de rest van de rij, tot 400; zo past de rij ook bij een langere schakelaar (11 dec 2026) */
+.kopschakelaar ~ .werkbalk input[type=search] { flex: 0 1 400px; width: auto; }
+.werkbalk.themaschak { margin-top: var(--ruimte-kop); } /* Overzicht van een thema: de schakelaar even ver onder de termen als op de tabbladen */
+.schakelaar.klein button { display: inline-flex; align-items: center; gap: var(--s-8); border: 0; background: transparent; font-family: inherit; font-weight: 500; color: var(--muted); white-space: nowrap; cursor: pointer; transition: background-color var(--d-kort) var(--ease), color var(--d-kort) var(--ease), box-shadow var(--d-kort) var(--ease); }
+.schakelaar.klein button:hover:not([aria-pressed="true"]):not(:disabled) { color: var(--ink); box-shadow: inset 0 0 0 1px var(--line-sterk); }
+.schakelaar.klein button[aria-pressed="true"] { background: var(--accent); color: var(--card); }
+.schakelaar.klein button:disabled { cursor: not-allowed; opacity: 0.6; }
+.schakelaar.klein button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.schakelaar.klein .n { font-size: var(--t-13); font-weight: 400; color: var(--muted); }
+.schakelaar.klein [aria-pressed="true"] .n { color: var(--card); }
+.kopbalk + #agendawrap { margin-top: var(--ruimte-kop); }
 .kopbalk > .actieve-filters { flex-basis: 100%; order: 1; margin: var(--ruimte-kop) 0 0; } /* geen ondermarge: de tabel eronder geeft de 16 */
 .kopbalk + .tablewrap { margin-top: var(--ruimte-kop); } /* werkbalk of actieve filters tot de inhoud: 16 op elke pagina */
 .facetten:empty { display: none; }
@@ -344,10 +381,10 @@ button.tchip[aria-pressed="true"] { background: var(--accent); border-color: var
 .werkbalk input[type=search]:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
 .facetten { display: flex; flex-wrap: wrap; gap: 8px; }
 .facet { position: relative; }
-.facet > summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; min-height: var(--h-15); padding: 0 8px 0 16px; font-size: var(--t-16); line-height: 24px; box-shadow: var(--schaduw-1); background: var(--page); color: var(--accent); border: 1px solid var(--accent); border-radius: var(--r-control); user-select: none; transition: border-color var(--d-kort) var(--ease), background-color var(--d-kort) var(--ease), transform var(--d-kort) var(--ease); }
+.facet > summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; min-height: var(--h-15); padding: 0 8px 0 16px; font-size: var(--t-16); line-height: 24px; box-shadow: var(--schaduw-1); background: var(--page); color: var(--ink); border: 1px solid var(--knop-rand); border-radius: var(--r-control); user-select: none; transition: border-color var(--d-kort) var(--ease), background-color var(--d-kort) var(--ease), transform var(--d-kort) var(--ease); }
 .facet > summary::-webkit-details-marker { display: none; }
 .facet > summary::after { content: ""; width: 16px; height: 16px; background: var(--chevron) center / 16px no-repeat; transition: transform var(--d-lang) var(--ease); }
-.facet > summary:hover { box-shadow: inset 0 0 0 1px var(--accent), var(--schaduw-1); }
+.facet > summary:hover { border-color: var(--ink); } /* zoals het zoekveld (11 dec 2026) */
 /* een filter in gebruik: bosgroen, zoals elke gekozen stand */
 .facet > summary:has(.facet-n) { background: var(--accent); border-color: var(--accent); color: var(--card); }
 .facet > summary:has(.facet-n)::after { filter: brightness(0) invert(1); }
@@ -360,7 +397,7 @@ button.tchip[aria-pressed="true"] { background: var(--accent); border-color: var
 .facet[open] > .facet-menu { opacity: 1; transform: none; transition-duration: var(--d-menu); }
 @starting-style { .facet[open] > .facet-menu { opacity: 0; transform: translateY(-4px) scale(0.98); } }
 .facet.al-open[open] > .facet-menu { transition: none; } /* opnieuw getekend terwijl open: niet opnieuw binnenkomen */
-.facet-menu label { user-select: none; display: flex; align-items: baseline; gap: 16px; min-height: var(--h-klein); padding: 4px 16px; border-radius: var(--r-control); font-size: var(--t-20); line-height: 28px; letter-spacing: var(--sp-20); cursor: pointer; transition: transform var(--d-kort) var(--ease); }
+.facet-menu label { user-select: none; display: flex; align-items: baseline; gap: 16px; min-height: var(--h-klein); padding: 4px 16px; border-radius: var(--r-binnen); font-size: var(--t-20); line-height: 28px; letter-spacing: var(--sp-20); cursor: pointer; transition: transform var(--d-kort) var(--ease); }
 .facet-menu label:hover { box-shadow: inset 0 0 0 1px var(--accent); }
 .facet-menu label:has(input:checked), .facet-menu label:has(input:checked) .status { font-weight: 600; }
 .facet-menu label:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: -2px; }
@@ -377,8 +414,8 @@ button.tchip[aria-pressed="true"] { background: var(--accent); border-color: var
 
 /* schakelaar van een pagina (Komend | Geweest, Wetsvoorstellen | Geldende wetten, onderdelen van een thema): een gesegmenteerde knop.
    Rand met 4 binnenruimte, de gekozen stand bosgroen met witte tekst; zo is in een oogopslag te zien dat je kunt wisselen (3 dec 2026) */
-.schakelaar { display: inline-flex; gap: var(--s-4); padding: var(--s-4); margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-card); /* 12 = knop 8 + ruimte 4 */ box-shadow: var(--schaduw-1); }
-.schakelaar a { display: inline-flex; align-items: center; gap: var(--s-8); min-height: var(--h-klein); padding: 0 var(--s-16); border-radius: var(--r-control); font-size: var(--t-20); letter-spacing: var(--sp-20); line-height: 28px; font-weight: 500; color: var(--muted); text-decoration: none; white-space: nowrap; transition: background-color var(--d-kort) var(--ease), color var(--d-kort) var(--ease), box-shadow var(--d-kort) var(--ease), transform var(--d-kort) var(--ease); }
+.schakelaar { display: inline-flex; gap: var(--s-4); padding: var(--s-4); margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-card);  box-shadow: var(--schaduw-1); }
+.schakelaar a { display: inline-flex; align-items: center; gap: var(--s-8); min-height: var(--h-klein); padding: 0 var(--s-16); border-radius: var(--r-binnen); font-size: var(--t-20); letter-spacing: var(--sp-20); line-height: 28px; font-weight: 500; color: var(--muted); text-decoration: none; white-space: nowrap; transition: background-color var(--d-kort) var(--ease), color var(--d-kort) var(--ease), box-shadow var(--d-kort) var(--ease), transform var(--d-kort) var(--ease); }
 .schakelaar a:hover:not([aria-current]) { color: var(--ink); box-shadow: inset 0 0 0 1px var(--line-sterk); }
 .schakelaar a[aria-current="page"] { background: var(--accent); color: var(--card); }
 .schakelaar a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -394,13 +431,12 @@ button.tchip[aria-pressed="true"] { background: var(--accent); border-color: var
 .list li > .tchips { margin-top: 0; }
 /* Regels (DESIGN.md, "Rows"): kopregel met soort, datum en context in ink-2; de titel op een eigen regel; eventueel een staart */
 .regelmeta, .zmeta, .tl-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; font-size: var(--t-13); line-height: 18px; color: var(--muted); } /* 13 muted onder een titel van 15/500 (C7, 3 dec 2026; was 14 ink-2) */
-.regelmeta, .zmeta { margin-bottom: 2px; }
+.regelmeta, .zmeta { margin-top: 2px; } /* onder de titel (één regelpatroon: titel, dan datum, soort en context; Tobias, 11 dec 2026) */
 /* een themalabel (24) maakt de metaregel (22) niet hoger */
 :is(.regelmeta, .zmeta, .tl-meta) .tchips { margin-block: -2px; }
 .regelmeta .datum, .zmeta .datum { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .regelmeta .tag, .zmeta .tag, .tl-meta .tag { padding: 0; box-shadow: none; border-radius: 0; font-size: inherit; line-height: inherit; font-weight: 500; color: var(--ink); text-decoration: none; }
 .regelmeta a.tag:hover, .zmeta a.tag:hover { text-decoration: underline; text-underline-offset: 3px; }
-.regelmeta abbr { text-decoration: none; } /* "aan KGG": de volledige naam bij aanwijzen, zonder stippellijn (11 dec 2026) */
 .regel-staart { margin-top: 1px; font-size: var(--t-13); color: var(--muted); }
 .regel-staart .mono { font-size: var(--t-12); }
 
@@ -418,11 +454,8 @@ td.nw { font-size: var(--t-13); color: var(--muted); }
 .motietabel td.rapport, .motietabel th[data-f="rapport"] { text-align: center; }
 .motietabel th[data-f="rapport"] .facet { display: inline-block; }
 .ltitel.wet { font-weight: 400; }
-a.ltitel.wet:not(.geldend):hover { text-decoration: none; } /* hele titel onderlijnen is te druk (Tobias, 24 nov 2026) */
-tbody tr.row:hover .ltitel:is(.wet, .geldend) { color: var(--accent); }
-.ltitel.geldend { text-decoration: underline; text-decoration-color: var(--line-sterk); text-underline-offset: 3px; }
-.wp-titel .ltitel.geldend { text-decoration-thickness: 1px; }
-a.ltitel.geldend:hover { text-decoration-color: currentColor; }
+a.ltitel.wet:hover { text-decoration: none; } /* hele titel onderlijnen is te druk (Tobias, 24 nov 2026) */
+tbody tr.row:hover .ltitel.wet { color: var(--accent); }
 .motietabel th, .motietabel td { padding: 16px 16px; } /* 16 rondom, ook naast de filterknoppen in de kop (23 nov 2026) */
 .motietabel td { line-height: 22px; }
 .motietabel td.ond { font-size: var(--t-16); color: var(--ink); }
@@ -449,15 +482,16 @@ a.ltitel.geldend:hover { text-decoration-color: currentColor; }
 .motietabel td.datum { color: var(--muted); font-variant-numeric: tabular-nums; }
 .motietabel td.dossier { font-size: var(--t-13); color: var(--muted); }
 .motietabel .leeg { color: var(--muted); }
-.motietabel td.thema { width: 216px; position: relative; } /* 184 voor de chip plus 2 x 16 opzij */
+.motietabel td.thema { width: 216px; position: relative; }
+.zthema { position: relative; display: inline-block; } /* zoekresultaat: één thema plus "+n", alle bij aanwijzen (UI-plan batch 4) */ /* 184 voor de chip plus 2 x 16 opzij */
 .motietabel td.thema .tchip { white-space: nowrap; } /* een chip breekt niet af; de titelkolom geeft de ruimte */
 .motietabel td.thema .tchips { flex-direction: column; align-items: flex-start; margin-top: -1px; /* baseline van de cellen ernaast */ }
 /* hooguit twee thema's plus "+n"; alle thema's over de cel heen met de muis erop, zodat de rij niet verspringt */
 .tchip-rij { display: flex; align-items: center; gap: 4px; }
 .tplus { font-size: var(--t-13); line-height: 20px; font-weight: 500; color: var(--muted); }
 .talle { position: absolute; z-index: 1; top: var(--s-8); left: var(--s-4); padding: 8px; background: var(--card); border: 1px solid var(--line-sterk); border-radius: var(--r-card); box-shadow: var(--schaduw-3); white-space: nowrap; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity var(--d-kort) var(--ease), visibility var(--d-kort); }
-td.thema:hover > .talle, tr:has(.uitklap:focus-visible) .talle { opacity: 1; visibility: visible; }
-td.thema:hover > .tchips:has(~ .talle), tr:has(.uitklap:focus-visible) .tchips:has(~ .talle) { visibility: hidden; }
+td.thema:hover > .talle, .zthema:hover > .talle, tr:has(.uitklap:focus-visible) .talle { opacity: 1; visibility: visible; }
+td.thema:hover > .tchips:has(~ .talle), .zthema:hover > .tchips:has(~ .talle), tr:has(.uitklap:focus-visible) .tchips:has(~ .talle) { visibility: hidden; }
 tr.maand > th { position: sticky; top: calc(var(--kop-h, 0px) + var(--h-control) - 1px); z-index: 1; background: var(--card); box-shadow: inset 0 -1px var(--ink); color: var(--ink); font-size: var(--t-16); font-weight: 600; line-height: 26px; }
 .motietabel tr.maand > th { padding: 8px 16px; }
 tr.grens + tr.maand > th { border-top: 0; }
@@ -473,7 +507,7 @@ tr.grens + tr.maand > th { border-top: 0; }
 tbody tr.row { cursor: pointer; transition: background-color var(--d-kort) var(--ease); }
 /* aangewezen of open: groene streep links; de rij blijft wit */
 tbody tr.row:is(:hover, .open) > td:first-child, tr.detail > td { box-shadow: inset 4px 0 var(--accent); }
-tbody tr.row:hover .ltitel:not(.wet, .geldend) { color: var(--accent); text-decoration: underline; text-decoration-color: var(--line-sterk); text-underline-offset: 3px; }
+tbody tr.row:hover .ltitel:not(.wet) { color: var(--accent); text-decoration: underline; text-decoration-color: var(--line-sterk); text-underline-offset: 3px; }
 tbody tr.row .ltitel:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: var(--r-tag); }
 /* rode lijn: hierboven is nieuw sinds de vorige werkdag (app.js, grensIndex) */
 /* Net binnen: een regel die uitklapt (Tobias, 2 dec 2026): de titel is de knop, het pijltje staat rechts zoals de uitklapknop in tabellen */
@@ -497,6 +531,10 @@ li.grens span { padding: 0 var(--kaart-pad); }
 tr.grens span:first-child, li.grens span:first-child { padding-bottom: 4px; border-bottom: 2px solid var(--alarm); }
 tr.grens span:last-child, li.grens span:last-child { padding-top: 4px; text-align: right; }
 .list li.grens + li, tbody tr.grens + tr > td { border-top: 0; }
+/* Net binnen: een kop per dag zoals de maandrij in tabellen (16/600 ink, inktlijn eronder); de datum staat dan niet in de regels (11 dec 2026, batch 9) */
+.list li.dagkop { padding: 8px 0; border-top: 0; box-shadow: inset 0 -1px var(--ink); font-size: var(--t-16); font-weight: 600; line-height: 26px; color: var(--ink); }
+.list li.dagkop + li, .list li.grens + li.dagkop { border-top: 0; }
+.list.dagen > li > .regelmeta > .datum { display: none; }
 tbody tr.row.open td { border-bottom-color: transparent; }
 /* uitklapknop rechts in de titelcel, altijd zichtbaar en in één kolom onder elkaar (Tobias, 23 nov 2026) */
 .motietabel .uitklap { position: absolute; top: 11px; right: 8px; }
@@ -655,9 +693,8 @@ dl.facts dd { margin: 0; max-width: var(--leesbreedte); }
 /* ===================== Samenvatting (uitklapbaar in de agenda) ===================== */
 .debat h4 { font-size: var(--t-16); font-weight: 600; color: var(--ink); margin: 24px 0 8px; } /* groepskop: 15/600 zoals .groepkop, .zkop en de weekkop */
 .debat .links { display: flex; flex-wrap: wrap; gap: 4px 24px; font-size: var(--t-13); margin-top: 4px; }
-.debat .toggle { margin-top: 16px; padding: 0 16px 0 16px; }
+.debat .toggle { margin-top: 16px; }
 .debat .toggle .pijltje { width: 16px; height: 16px; background: var(--chevron) center / 16px no-repeat; transition: transform var(--d-lang) var(--ease); }
-.debat .toggle:not(.licht) .pijltje { filter: brightness(0) invert(1); }
 .debat.open .toggle .pijltje { transform: rotate(180deg); }
 .debat .toggle .opn, .debat.open .toggle .dicht { display: none; }
 .debat.open .toggle .opn { display: inline; }
@@ -752,15 +789,15 @@ ul.stukken .stukstem .status { font-size: var(--t-13); }
 .tzlijst { list-style: none; padding: 0; margin: 0 0 8px; display: flex; flex-direction: column; gap: 8px; }
 .zoekkop { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-bottom: 16px; }
 .zoekkop .telregel { margin: 0; }
-.zsectie + .zsectie { margin-top: 32px; }
-.zkop { font-size: var(--t-16); font-weight: 600; margin: 0 0 8px; display: flex; gap: 8px; align-items: baseline; }
+/* resultaten zonder kaart, zoals Net binnen en Komt eraan op Overzicht (11 dec 2026, UI-plan batch 10): kop 24 met forest lijn, maandkop als dagkop */
+.zsectie { margin-top: var(--s-16); } /* met de 16 onder de telregel: 32, zoals tussen schakelaar en Net binnen op een thema */
+.zsectie + .zsectie { margin-top: var(--s-48); }
+.zsectie > .card { --kaart-pad: 0px; background: none; border: 0; border-radius: 0; box-shadow: none; }
+.zkop { font-size: var(--t-24); line-height: 30px; letter-spacing: var(--sp-24); font-weight: 600; margin: 0 0 var(--s-16); padding-bottom: var(--s-8); box-shadow: inset 0 -2px var(--accent); display: flex; gap: 8px; align-items: baseline; }
 .zkop .n { font-size: var(--t-13); font-weight: 400; color: var(--muted); font-variant-numeric: tabular-nums; }
-.zmaand { font-size: var(--t-13); font-weight: 500; color: var(--muted); margin: 0; padding: 16px 0 4px; border-bottom: 1px solid var(--line); }
-.zmaand:first-child { padding-top: 4px; }
-#zoekres > .zfilterrij:first-child { margin-top: var(--ruimte-boven); } /* begint waar elders de paginatitel staat */
+.zmaand { font-size: var(--t-16); font-weight: 600; line-height: 26px; color: var(--ink); margin: 0; padding: 8px 0; box-shadow: inset 0 -1px var(--ink); }
+.zmaand + .zoeklijst > li:first-child { padding-top: 16px; }
 .zfilterrij { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin: 16px 0 16px; }
-.filterkaart { display: flex; flex-wrap: wrap; gap: 4px; padding: 4px; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-card); }
-.filterkaart .chip { padding: 4px 8px; border-color: transparent; }
 .zoekkop-l { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
 /* samengevoegde moties en amendementen met dezelfde titel */
 .list.zook, ul.zook { list-style: none; margin: 8px 0 0; padding: 0; font-size: var(--t-13); }
@@ -774,31 +811,36 @@ ul.zook .status { font-size: var(--t-13); }
 /* suggesties onder het zoekveld in de kop (combobox) */
 .zsug { position: absolute; top: calc(100% + var(--s-8)); right: 0; z-index: 40; width: 460px; max-width: calc(100vw - 24px); max-height: 70vh; overflow: auto; padding: 4px; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-card); /* 12 = regel 8 + ruimte 4 */ box-shadow: var(--schaduw-3); transform-origin: top right; animation: menu-in var(--d-menu) var(--ease) both; }
 .zsug[hidden] { display: none; }
-.zsug-optie { display: block; padding: 8px 16px; border-radius: var(--r-control); cursor: pointer; transition: transform var(--d-kort) var(--ease); }
+.zsug-optie { display: block; padding: 8px 16px; border-radius: var(--r-binnen); cursor: pointer; transition: transform var(--d-kort) var(--ease); }
 .zsug-optie:hover { box-shadow: inset 0 0 0 1px var(--line-sterk); }
 .zsug-optie[aria-selected="true"] { box-shadow: inset 0 0 0 1px var(--accent); } /* met de pijltjes gekozen: bosgroen; de muis: zwart, zodat er nooit twee gekozen lijken */
 .zsug-meta { display: flex; align-items: center; gap: 8px; font-size: var(--t-12); color: var(--muted); margin-bottom: 2px; }
 .zsug-titel { display: block; font-size: var(--t-16); line-height: 24px; color: var(--ink); overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
 .zsug-titel mark { background: none; color: inherit; font-weight: 600; text-decoration: underline 2px var(--accent); text-underline-offset: 2px; }
-.zsug-alle { margin-top: 4px; border-top: 1px solid var(--line); border-radius: 0 0 var(--r-control) var(--r-control); font-size: var(--t-13); color: var(--muted); }
+.zsug-alle { margin-top: 4px; border-top: 1px solid var(--line); border-radius: 0 0 var(--r-binnen) var(--r-binnen); font-size: var(--t-13); color: var(--muted); }
 .zoeklijst .ztitel { font-weight: 500; font-size: var(--t-16); }
 .zoeklijst .zfrag { font-size: var(--t-13); color: var(--muted); margin-top: 2px; }
 .zoeklijst mark, .ztitel mark { background: none; color: inherit; font-weight: 600; text-decoration: underline 2px var(--accent); text-underline-offset: 2px; }
 .zoektips { color: var(--muted); }
-.zoektips code { font-family: var(--font-mono); font-size: var(--t-13); border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; }
+.zoektips code { font-family: var(--font-mono); font-size: var(--t-13); border: 1px solid var(--line); border-radius: var(--r-binnen); padding: 0 4px; }
 /* Thema's: overzicht van tien vaste thema's als 5 x 2 tegels met alleen de naam; elke tegel is één link (DESIGN.md, "Themes") */
 .themas-intro { max-width: var(--leesbreedte); text-wrap: pretty; }
-.themagrid { list-style: none; margin: var(--ruimte-kop) 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
+.themagrid { list-style: none; margin: var(--ruimte-kop) 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 var(--s-32); }
 .themagrid > li { display: flex; min-width: 0; }
-.themakaart { flex: 1; min-width: 0; display: flex; min-height: 96px; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-card); box-shadow: var(--schaduw-2); padding: var(--kaart-pad); color: var(--ink); text-decoration: none; transition: border-color var(--d-kort) var(--ease); }
-.themakaart:hover { border-color: var(--accent); }
-.themakaart:hover h3 { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+/* plat, zonder tegel (Tobias, 11 dec 2026, UI-plan batch 10): een lijn boven elke naam, zoals de regels op Overzicht; aanwijzen maakt de naam forest en onderstreept */
+.themakaart { flex: 1; min-width: 0; display: flex; padding: var(--s-16) 0 var(--s-32); border-top: 1px solid var(--line); color: var(--ink); text-decoration: none; }
+.themakaart:hover h3 { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 .themakaart:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .themakaart h3 { font-size: var(--t-20); line-height: 28px; letter-spacing: var(--sp-20); font-weight: 500; margin: 0; text-wrap: balance; }
 .terug { margin: var(--ruimte-boven) 0 0; font-size: var(--t-13); line-height: 18px; color: var(--muted); }
 .terug a { color: var(--muted); }
 .terug a:hover { color: var(--ink); }
 #view > .terug + h1, .kop > .terug + h1 { margin-top: 8px; }
+/* kruimelpad (UI-plan batch 2, 11 dec 2026): zelfde plek en maat als de oude terugregel, stappen gescheiden door een schuine streep */
+.kruimel ol { display: flex; flex-wrap: wrap; gap: 0 8px; margin: 0; padding: 0; list-style: none; }
+.kruimel li + li::before { content: "/"; margin-right: 8px; color: var(--muted); }
+/* Agenda: zichtbare titel, de werkbalk met schakelaar en filters 16 eronder */
+#view > h1:first-child + .werkbalk { margin-top: var(--ruimte-kop); }
 /* Thema-detail: groepen per documentsoort, compacte regels, details achter "Meer details" */
 details.meer { margin-top: 8px; font-size: var(--t-13); }
 details.meer > summary { display: inline-flex; align-items: center; gap: 4px; min-height: 24px; cursor: pointer; color: var(--muted); list-style: none; width: fit-content; border-radius: var(--r-tag); }

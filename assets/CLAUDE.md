@@ -16,8 +16,7 @@ Een pagina geeft html terug, of `{ html, bind }` als er na het tekenen nog iets 
 
 ## Kop en navigatie (sinds 17 nov 2026)
 
-- Tabs: Overzicht, Thema's, Agenda en Documenten (menu in twee kolommen: Tweede Kamer met Wetgeving, Moties,
-  Amendementen, Vragen en antwoorden (route `#vragen`, sinds 11 dec 2026; was Kamervragen), Kamerbrieven; Overig met de vier Kerndocumenten-groepen (Kabinetsplannen, Begrotingen, Rapporten, Rechtspraak); opent bij hover (na 100 ms), klik of pijl omlaag; elke routewissel sluit het), dan
+- Tabs: Overzicht, Thema's, Agenda en Documenten (menu in één kolom, gegroepeerd naar functie sinds 12 dec 2026: Regels en besluiten (Wetsvoorstellen `#wetgeving`, Geldende wetten `#wetgeving/wetten`, Moties, Amendementen), Debat en overleg (Debatten `#debatten`, Schriftelijk overleg `#overleg`, Feitelijke vragen `#feitelijk`), Vragen en verzoeken (Kamervragen `#vragen`, Commissieverzoeken `#verzoeken`), Brieven en plannen (Kamerbrieven, Kabinetsplannen, Begrotingen), Achtergrond (Rapporten, Rechtspraak); opent bij hover (na 100 ms), klik of pijl omlaag; elke routewissel sluit het), dan
   een zoekveld dat altijd zichtbaar is (`/` zet de cursor erin) en de stempel "Bijgewerkt". "Over" staat in de footer.
 - Op alle documentpagina's is Documenten actief en heeft de menuregel `aria-current` (`route()`, `kdGroep()`).
 - Kop en bediening zijn sinds 17 nov 2026 50% groter (`--h-klein` 48, tabelkop `--h-control` 56); tabeltekst weer 15/14 (zie DESIGN.md).
@@ -113,7 +112,13 @@ Filters, zoekterm en volgorde staan in de URL. Regels: DESIGN.md, "Tables".
     KGG-amendement (37020-XXIII) hoort niet bij de begroting VRO (37020-XXII). Noemt een vergadering alleen het nummer, dan telt dat.
   - `motiesBij(nummers)`: de moties bij vergaderingen, bij een commissiedebat ook die van zijn tweeminutendebatten (Agenda).
 
+## Debatten (`#debatten`, sinds 12 dec 2026)
+
+- `DEBAT_DEF` in `app.js`: gehouden activiteiten (`isDebat`, Status Uitgevoerd) uit `activiteiten.json`; filters Soort, Commissie (zonder "vaste commissie voor"; plenair heet "Tweede Kamer (plenair)"), Samenvatting, Thema. De uitgeklapte rij toont de kern (`gist`) en linkt naar de volledige samenvatting op de Agenda (`#agenda/a-<nummer>`), gehoord.de en tweedekamer.nl. Verslagen en Handelingen volgen.
+
 ## Kamervragen en Kamerbrieven (`#vragen`, `#brieven`; twee pagina's sinds 17 nov 2026)
+
+- Vier vragenpagina's met één definitie (`VRAAG_PAGINAS`, `vraagDef()`, sinds 12 dec 2026): `#vragen` Kamervragen, `#verzoeken` Commissieverzoeken, `#overleg` Schriftelijk overleg, `#feitelijk` Feitelijke vragen; geen Soort-filter. Oude links `#vragen?open=<id>` en `?soort=` gaan naar de pagina van die soort (`vraagPaginaVoor()`). Op themapagina's en in Zoeken blijven ze samen als "Vragen en antwoorden".
 
 - `#vragen`: Kamervragen, één rij per zaak met het antwoord erbij; Status Beantwoord, Open of Termijn verstreken (na 21 dagen).
 - Status "Uitstel gemeld" (sinds 24 nov 2026): nog geen antwoord en een uitstelbericht (`uitstel` bij de vraag, uit de pipeline), ook binnen

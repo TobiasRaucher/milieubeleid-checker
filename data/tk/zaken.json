@@ -161,7 +161,7 @@
   ],
   "document": "2026D65089",
   "docId": "577ca0c6-7cee-480d-a08e-40b70e03d83c",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "volgnummer": 1870,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z28107&did=2026D65089",
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z28107",
@@ -331,7 +331,7 @@
   ],
   "document": "2026D65083",
   "docId": "fc9dfc8e-cf8c-4c35-8014-0591466c534c",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "volgnummer": 1867,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z28102&did=2026D65083",
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z28102",
@@ -500,7 +500,7 @@
   ],
   "document": "2026D65082",
   "docId": "29e19e5b-39b0-4123-8013-ef15545ef71e",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "volgnummer": 1866,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z28101&did=2026D65082",
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z28101",
@@ -674,7 +674,7 @@
   ],
   "document": "2026D65084",
   "docId": "72edb896-9f0b-4bcd-bb2c-ed589c9484c5",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "volgnummer": 1868,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z28104&did=2026D65084",
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z28104",
@@ -843,7 +843,7 @@
   ],
   "document": "2026D65086",
   "docId": "e8957d9d-fa97-445f-a037-89da04ff3ee6",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "volgnummer": 1869,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z28105&did=2026D65086",
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z28105",
@@ -1017,7 +1017,7 @@
   ],
   "document": "2026D65090",
   "docId": "ba207d41-e1ee-4613-882a-0972cc323c74",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "volgnummer": 1871,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z28108&did=2026D65090",
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z28108",
@@ -1186,7 +1186,7 @@
   ],
   "document": "2026D65081",
   "docId": "49c510dd-9302-4d79-8bac-8d9f7b9ff4d2",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "volgnummer": 1865,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z28100&did=2026D65081",
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z28100",
@@ -1355,7 +1355,7 @@
   ],
   "document": "2026D65080",
   "docId": "258ebaad-ba19-4dcd-bd50-a067a08fdd43",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "volgnummer": 1864,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z28099&did=2026D65080",
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z28099",
@@ -1418,7 +1418,7 @@
   ],
   "document": "2026D65282",
   "docId": "8e3a546a-4556-45bc-ab52-c8d8cb5db57a",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "volgnummer": 2483,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z28200&did=2026D65282",
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z28200",
@@ -1480,7 +1480,7 @@
   ],
   "document": "2026D65283",
   "docId": "e5ab0813-60ad-4451-a053-9e31fbbc5f86",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "volgnummer": 2484,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z28201&did=2026D65283",
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z28201",
@@ -40370,6 +40370,195 @@
   }
  },
  {
+  "id": "af3ed3e9-4deb-49f2-9878-d8f942d4e599",
+  "nummer": "2026Z23540",
+  "soort": "Motie",
+  "titel": "Vaststelling van de begrotingsstaten van het Ministerie van Infrastructuur en Waterstaat (XII) voor het jaar 2027",
+  "onderwerp": "Motie van het lid Zwinkels c.s. over een pakket luchtvaartweerbaarheid ",
+  "citeertitel": null,
+  "gestartOp": "2026-10-29",
+  "vergaderjaar": "2026-2027",
+  "afgedaan": true,
+  "kabinetsappreciatie": "Oordeel Kamer",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 37020,
+    "toevoeging": "XII",
+    "titel": "Vaststelling van de begrotingsstaten van het Ministerie van Infrastructuur en Waterstaat (XII) voor het jaar 2027"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "M. Goudzwaard",
+    "fractie": "JA21",
+    "relatie": "Medeindiener"
+   },
+   {
+    "naam": "J.M. Zwinkels",
+    "fractie": "CDA",
+    "relatie": "Indiener"
+   },
+   {
+    "naam": "P.A. Grinwis",
+    "fractie": "ChristenUnie",
+    "relatie": "Medeindiener"
+   },
+   {
+    "naam": "U.I. Köse",
+    "fractie": "D66",
+    "relatie": "Medeindiener"
+   },
+   {
+    "naam": "P.C. (Peter) de Groot",
+    "fractie": "VVD",
+    "relatie": "Medeindiener"
+   }
+  ],
+  "ministerie": null,
+  "besluiten": [
+   {
+    "soort": "Stemmen - aangenomen",
+    "tekst": "Aangenomen.",
+    "stemmingssoort": "Met handopsteken",
+    "datum": "2026-11-03",
+    "stemmen": [
+     {
+      "fractie": "SP",
+      "naam": "SP",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "PvdD",
+      "naam": "PvdD",
+      "soort": "Tegen",
+      "zetels": 3
+     },
+     {
+      "fractie": "50PLUS",
+      "naam": "50PLUS",
+      "soort": "Voor",
+      "zetels": 2
+     },
+     {
+      "fractie": "CDA",
+      "naam": "CDA",
+      "soort": "Voor",
+      "zetels": 18
+     },
+     {
+      "fractie": "FVD",
+      "naam": "FVD",
+      "soort": "Tegen",
+      "zetels": 7
+     },
+     {
+      "fractie": "PVV",
+      "naam": "PVV",
+      "soort": "Voor",
+      "zetels": 19
+     },
+     {
+      "fractie": "DENK",
+      "naam": "DENK",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "VVD",
+      "naam": "VVD",
+      "soort": "Voor",
+      "zetels": 22
+     },
+     {
+      "fractie": "SGP",
+      "naam": "SGP",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "JA21",
+      "naam": "JA21",
+      "soort": "Voor",
+      "zetels": 9
+     },
+     {
+      "fractie": "Keijzer",
+      "naam": "Keijzer",
+      "soort": "Tegen",
+      "zetels": 1
+     },
+     {
+      "fractie": "Groep Markuszower",
+      "naam": "Groep Markuszower",
+      "soort": "Tegen",
+      "zetels": 7
+     },
+     {
+      "fractie": "BBB",
+      "naam": "BBB",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "D66",
+      "naam": "D66",
+      "soort": "Voor",
+      "zetels": 26
+     },
+     {
+      "fractie": "ChristenUnie",
+      "naam": "ChristenUnie",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "PRO",
+      "naam": "PRO",
+      "soort": "Voor",
+      "zetels": 20
+     },
+     {
+      "fractie": "Volt",
+      "naam": "Volt",
+      "soort": "Voor",
+      "zetels": 1
+     }
+    ]
+   },
+   {
+    "soort": "Ingediend",
+    "tekst": "Ingediend",
+    "stemmingssoort": null,
+    "datum": "2026-10-29",
+    "stemmen": []
+   }
+  ],
+  "uitslag": "aangenomen",
+  "stemtelling": {
+   "voor": 132,
+   "tegen": 18,
+   "datum": "2026-11-03"
+  },
+  "sectoren": [
+   "ruimte-mobiliteit"
+  ],
+  "document": "2026D54258",
+  "docId": "6694a8ca-895d-47e0-b166-6e11e7d03431",
+  "bestand": "PDF",
+  "volgnummer": 34,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z23540&did=2026D54258",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z23540",
+  "ingediendBij": {
+   "Nummer": "2026A07734",
+   "Soort": "Plenair debat (wetgeving)",
+   "Onderwerp": "Begroting Infrastructuur en Waterstaat (37020-XII) voortzetting",
+   "Datum": "2026-10-29T19:00:00+01:00",
+   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A07734"
+  }
+ },
+ {
   "id": "d8613d22-bc4c-48df-a36c-dc5e717b8e0b",
   "nummer": "2026Z23522",
   "soort": "Amendement",
@@ -41129,7 +41318,8 @@
    "datum": "2026-11-03"
   },
   "sectoren": [
-   "circulair-vervuiling"
+   "circulair-vervuiling",
+   "ruimte-mobiliteit"
   ],
   "document": "2026D53495",
   "docId": "c21f8a0e-6ce1-42f6-83d7-2f6afc80f1df",
@@ -60484,6 +60674,190 @@
   }
  },
  {
+  "id": "bffd8762-674a-401a-9500-88e150f13d16",
+  "nummer": "2026Z20457",
+  "soort": "Motie",
+  "titel": "Evaluatie Schipholbeleid",
+  "onderwerp": "Motie van het lid Köse c.s. over zorgen voor voldoende capaciteit bij de ILT-Luchtvaartautoriteit",
+  "citeertitel": null,
+  "gestartOp": "2026-09-29",
+  "vergaderjaar": "2026-2027",
+  "afgedaan": true,
+  "kabinetsappreciatie": "Oordeel Kamer",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 29665,
+    "toevoeging": null,
+    "titel": "Evaluatie Schipholbeleid"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "P.C. (Peter) de Groot",
+    "fractie": "VVD",
+    "relatie": "Medeindiener"
+   },
+   {
+    "naam": "U.I. Köse",
+    "fractie": "D66",
+    "relatie": "Indiener"
+   },
+   {
+    "naam": "J.M. Zwinkels",
+    "fractie": "CDA",
+    "relatie": "Medeindiener"
+   },
+   {
+    "naam": "P.A. Grinwis",
+    "fractie": "ChristenUnie",
+    "relatie": "Medeindiener"
+   }
+  ],
+  "ministerie": null,
+  "besluiten": [
+   {
+    "soort": "Stemmen - aangenomen",
+    "tekst": "Aangenomen.",
+    "stemmingssoort": "Met handopsteken",
+    "datum": "2026-10-06",
+    "stemmen": [
+     {
+      "fractie": "FVD",
+      "naam": "FVD",
+      "soort": "Tegen",
+      "zetels": 7
+     },
+     {
+      "fractie": "ChristenUnie",
+      "naam": "ChristenUnie",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "Groep Markuszower",
+      "naam": "Groep Markuszower",
+      "soort": "Voor",
+      "zetels": 7
+     },
+     {
+      "fractie": "SP",
+      "naam": "SP",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "PRO",
+      "naam": "PRO",
+      "soort": "Voor",
+      "zetels": 20
+     },
+     {
+      "fractie": "DENK",
+      "naam": "DENK",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "JA21",
+      "naam": "JA21",
+      "soort": "Voor",
+      "zetels": 9
+     },
+     {
+      "fractie": "VVD",
+      "naam": "VVD",
+      "soort": "Voor",
+      "zetels": 22
+     },
+     {
+      "fractie": "PVV",
+      "naam": "PVV",
+      "soort": "Voor",
+      "zetels": 19
+     },
+     {
+      "fractie": "PvdD",
+      "naam": "PvdD",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "CDA",
+      "naam": "CDA",
+      "soort": "Voor",
+      "zetels": 18
+     },
+     {
+      "fractie": "BBB",
+      "naam": "BBB",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "Keijzer",
+      "naam": "Keijzer",
+      "soort": "Tegen",
+      "zetels": 1
+     },
+     {
+      "fractie": "D66",
+      "naam": "D66",
+      "soort": "Voor",
+      "zetels": 26
+     },
+     {
+      "fractie": "SGP",
+      "naam": "SGP",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "Volt",
+      "naam": "Volt",
+      "soort": "Voor",
+      "zetels": 1
+     },
+     {
+      "fractie": "50PLUS",
+      "naam": "50PLUS",
+      "soort": "Voor",
+      "zetels": 2
+     }
+    ]
+   },
+   {
+    "soort": "Ingediend",
+    "tekst": "Ingediend",
+    "stemmingssoort": null,
+    "datum": "2026-09-29",
+    "stemmen": []
+   }
+  ],
+  "uitslag": "aangenomen",
+  "stemtelling": {
+   "voor": 142,
+   "tegen": 8,
+   "datum": "2026-10-06"
+  },
+  "sectoren": [
+   "ruimte-mobiliteit"
+  ],
+  "document": "2026D47274",
+  "docId": "59143b72-023e-4b1c-a719-9ae2d0b68f43",
+  "bestand": "PDF",
+  "volgnummer": 647,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z20457&did=2026D47274",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z20457",
+  "ingediendBij": {
+   "Nummer": "2026A06147",
+   "Soort": "Plenair debat (debat)",
+   "Onderwerp": "Debat over het Luchthavenverkeerbesluit Schiphol",
+   "Datum": "2026-09-29T18:30:00+02:00",
+   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A06147"
+  }
+ },
+ {
   "id": "ab633b0a-da42-434f-89fa-939e42dc627e",
   "nummer": "2026Z20465",
   "soort": "Motie",
@@ -61156,6 +61530,175 @@
   "volgnummer": 643,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z20453&did=2026D47270",
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z20453",
+  "ingediendBij": {
+   "Nummer": "2026A06147",
+   "Soort": "Plenair debat (debat)",
+   "Onderwerp": "Debat over het Luchthavenverkeerbesluit Schiphol",
+   "Datum": "2026-09-29T18:30:00+02:00",
+   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A06147"
+  }
+ },
+ {
+  "id": "d0877c1d-1ec7-474b-bbab-ffbdadb618d8",
+  "nummer": "2026Z20451",
+  "soort": "Motie",
+  "titel": "Evaluatie Schipholbeleid",
+  "onderwerp": "Motie van het lid El Abassi over het uitwijkgedrag van Nederlandse luchtvaartreizigers structureel laten monitoren ",
+  "citeertitel": null,
+  "gestartOp": "2026-09-29",
+  "vergaderjaar": "2026-2027",
+  "afgedaan": true,
+  "kabinetsappreciatie": "Overbodig",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 29665,
+    "toevoeging": null,
+    "titel": "Evaluatie Schipholbeleid"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "I. el Abassi",
+    "fractie": "DENK",
+    "relatie": "Indiener"
+   }
+  ],
+  "ministerie": null,
+  "besluiten": [
+   {
+    "soort": "Stemmen - verworpen",
+    "tekst": "Verworpen.",
+    "stemmingssoort": "Met handopsteken",
+    "datum": "2026-10-06",
+    "stemmen": [
+     {
+      "fractie": "FVD",
+      "naam": "FVD",
+      "soort": "Voor",
+      "zetels": 7
+     },
+     {
+      "fractie": "PVV",
+      "naam": "PVV",
+      "soort": "Voor",
+      "zetels": 19
+     },
+     {
+      "fractie": "Keijzer",
+      "naam": "Keijzer",
+      "soort": "Voor",
+      "zetels": 1
+     },
+     {
+      "fractie": "SGP",
+      "naam": "SGP",
+      "soort": "Tegen",
+      "zetels": 3
+     },
+     {
+      "fractie": "Groep Markuszower",
+      "naam": "Groep Markuszower",
+      "soort": "Voor",
+      "zetels": 7
+     },
+     {
+      "fractie": "DENK",
+      "naam": "DENK",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "VVD",
+      "naam": "VVD",
+      "soort": "Voor",
+      "zetels": 22
+     },
+     {
+      "fractie": "50PLUS",
+      "naam": "50PLUS",
+      "soort": "Tegen",
+      "zetels": 2
+     },
+     {
+      "fractie": "SP",
+      "naam": "SP",
+      "soort": "Tegen",
+      "zetels": 3
+     },
+     {
+      "fractie": "Volt",
+      "naam": "Volt",
+      "soort": "Tegen",
+      "zetels": 1
+     },
+     {
+      "fractie": "PRO",
+      "naam": "PRO",
+      "soort": "Tegen",
+      "zetels": 20
+     },
+     {
+      "fractie": "PvdD",
+      "naam": "PvdD",
+      "soort": "Tegen",
+      "zetels": 3
+     },
+     {
+      "fractie": "JA21",
+      "naam": "JA21",
+      "soort": "Voor",
+      "zetels": 9
+     },
+     {
+      "fractie": "D66",
+      "naam": "D66",
+      "soort": "Tegen",
+      "zetels": 26
+     },
+     {
+      "fractie": "BBB",
+      "naam": "BBB",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "ChristenUnie",
+      "naam": "ChristenUnie",
+      "soort": "Tegen",
+      "zetels": 3
+     },
+     {
+      "fractie": "CDA",
+      "naam": "CDA",
+      "soort": "Tegen",
+      "zetels": 18
+     }
+    ]
+   },
+   {
+    "soort": "Ingediend",
+    "tekst": "Ingediend",
+    "stemmingssoort": null,
+    "datum": "2026-09-29",
+    "stemmen": []
+   }
+  ],
+  "uitslag": "verworpen",
+  "stemtelling": {
+   "voor": 71,
+   "tegen": 79,
+   "datum": "2026-10-06"
+  },
+  "sectoren": [
+   "ruimte-mobiliteit"
+  ],
+  "document": "2026D47268",
+  "docId": "ed8b427b-6c4d-4809-b5af-2715ff424262",
+  "bestand": "PDF",
+  "volgnummer": 641,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z20451&did=2026D47268",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z20451",
   "ingediendBij": {
    "Nummer": "2026A06147",
    "Soort": "Plenair debat (debat)",
@@ -92791,6 +93334,175 @@
   }
  },
  {
+  "id": "36255163-57a3-4959-b10e-29205eed149a",
+  "nummer": "2026Z15187",
+  "soort": "Motie",
+  "titel": "Wijziging van de Luchtvaartwet BES ter invoering grondslag openbare dienstverplichting",
+  "onderwerp": "Motie van het lid Ceder over het opstellen van een handelingskader ten aanzien van de Nederlandse belangen in Winair ",
+  "citeertitel": null,
+  "gestartOp": "2026-06-30",
+  "vergaderjaar": "2025-2026",
+  "afgedaan": true,
+  "kabinetsappreciatie": "Oordeel Kamer",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 36862,
+    "toevoeging": null,
+    "titel": "Wijziging van de Luchtvaartwet BES ter invoering grondslag openbare dienstverplichting"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "D.G.M. Ceder",
+    "fractie": "ChristenUnie",
+    "relatie": "Indiener"
+   }
+  ],
+  "ministerie": null,
+  "besluiten": [
+   {
+    "soort": "Ingediend",
+    "tekst": "Ingediend",
+    "stemmingssoort": null,
+    "datum": "2026-06-30",
+    "stemmen": []
+   },
+   {
+    "soort": "Stemmen - aangenomen",
+    "tekst": "Aangenomen.",
+    "stemmingssoort": "Met handopsteken",
+    "datum": "2026-07-02",
+    "stemmen": [
+     {
+      "fractie": "CDA",
+      "naam": "CDA",
+      "soort": "Voor",
+      "zetels": 18
+     },
+     {
+      "fractie": "SGP",
+      "naam": "SGP",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "VVD",
+      "naam": "VVD",
+      "soort": "Voor",
+      "zetels": 22
+     },
+     {
+      "fractie": "Groep Markuszower",
+      "naam": "Groep Markuszower",
+      "soort": "Voor",
+      "zetels": 7
+     },
+     {
+      "fractie": "ChristenUnie",
+      "naam": "ChristenUnie",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "PRO",
+      "naam": "PRO",
+      "soort": "Voor",
+      "zetels": 20
+     },
+     {
+      "fractie": "50PLUS",
+      "naam": "50PLUS",
+      "soort": "Voor",
+      "zetels": 2
+     },
+     {
+      "fractie": "PvdD",
+      "naam": "PvdD",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "PVV",
+      "naam": "PVV",
+      "soort": "Tegen",
+      "zetels": 19
+     },
+     {
+      "fractie": "BBB",
+      "naam": "BBB",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "Keijzer",
+      "naam": "Keijzer",
+      "soort": "Voor",
+      "zetels": 1
+     },
+     {
+      "fractie": "FVD",
+      "naam": "FVD",
+      "soort": "Tegen",
+      "zetels": 7
+     },
+     {
+      "fractie": "SP",
+      "naam": "SP",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "DENK",
+      "naam": "DENK",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "D66",
+      "naam": "D66",
+      "soort": "Voor",
+      "zetels": 26
+     },
+     {
+      "fractie": "Volt",
+      "naam": "Volt",
+      "soort": "Voor",
+      "zetels": 1
+     },
+     {
+      "fractie": "JA21",
+      "naam": "JA21",
+      "soort": "Voor",
+      "zetels": 9
+     }
+    ]
+   }
+  ],
+  "uitslag": "aangenomen",
+  "stemtelling": {
+   "voor": 124,
+   "tegen": 26,
+   "datum": "2026-07-02"
+  },
+  "sectoren": [
+   "ruimte-mobiliteit"
+  ],
+  "document": "2026D34058",
+  "docId": "e42b63a0-0f47-4130-847c-3f798609dbb7",
+  "bestand": "PDF",
+  "volgnummer": 14,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z15187&did=2026D34058",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z15187",
+  "ingediendBij": {
+   "Nummer": "2026A03082",
+   "Soort": "Plenair debat (wetgeving)",
+   "Onderwerp": "Wijziging van de Luchtvaartwet BES ter invoering grondslag openbare dienstverplichting (36862)",
+   "Datum": "2026-06-30T22:00:00+02:00",
+   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A03082"
+  }
+ },
+ {
   "id": "96a9039e-af86-4e8d-914c-37ed8d478431",
   "nummer": "2026Z14411",
   "soort": "Motie",
@@ -94951,6 +95663,161 @@
   }
  },
  {
+  "id": "9e734c89-a049-4932-a1c6-aaf2f1ac3b95",
+  "nummer": "2026Z15049",
+  "soort": "Amendement",
+  "titel": "Wijziging van de Luchtvaartwet BES ter invoering grondslag openbare dienstverplichting",
+  "onderwerp": "Nader gewijzigd amendement van het lid Ceder ter vervanging van nr. 11 over een monitoring van de openbaredienstverplichting",
+  "citeertitel": null,
+  "gestartOp": "2026-06-30",
+  "vergaderjaar": "2025-2026",
+  "afgedaan": true,
+  "kabinetsappreciatie": "Oordeel Kamer",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 36862,
+    "toevoeging": null,
+    "titel": "Wijziging van de Luchtvaartwet BES ter invoering grondslag openbare dienstverplichting"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "D.G.M. Ceder",
+    "fractie": "ChristenUnie",
+    "relatie": "Indiener"
+   }
+  ],
+  "ministerie": null,
+  "besluiten": [
+   {
+    "soort": "Stemmen - aangenomen",
+    "tekst": "Aangenomen.",
+    "stemmingssoort": "Met handopsteken",
+    "datum": "2026-07-02",
+    "stemmen": [
+     {
+      "fractie": "50PLUS",
+      "naam": "50PLUS",
+      "soort": "Voor",
+      "zetels": 2
+     },
+     {
+      "fractie": "CDA",
+      "naam": "CDA",
+      "soort": "Voor",
+      "zetels": 18
+     },
+     {
+      "fractie": "Volt",
+      "naam": "Volt",
+      "soort": "Voor",
+      "zetels": 1
+     },
+     {
+      "fractie": "BBB",
+      "naam": "BBB",
+      "soort": "Tegen",
+      "zetels": 3
+     },
+     {
+      "fractie": "Groep Markuszower",
+      "naam": "Groep Markuszower",
+      "soort": "Voor",
+      "zetels": 7
+     },
+     {
+      "fractie": "Keijzer",
+      "naam": "Keijzer",
+      "soort": "Tegen",
+      "zetels": 1
+     },
+     {
+      "fractie": "DENK",
+      "naam": "DENK",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "SP",
+      "naam": "SP",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "JA21",
+      "naam": "JA21",
+      "soort": "Voor",
+      "zetels": 9
+     },
+     {
+      "fractie": "ChristenUnie",
+      "naam": "ChristenUnie",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "D66",
+      "naam": "D66",
+      "soort": "Voor",
+      "zetels": 26
+     },
+     {
+      "fractie": "SGP",
+      "naam": "SGP",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "PVV",
+      "naam": "PVV",
+      "soort": "Voor",
+      "zetels": 19
+     },
+     {
+      "fractie": "PRO",
+      "naam": "PRO",
+      "soort": "Voor",
+      "zetels": 20
+     },
+     {
+      "fractie": "VVD",
+      "naam": "VVD",
+      "soort": "Voor",
+      "zetels": 22
+     },
+     {
+      "fractie": "PvdD",
+      "naam": "PvdD",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "FVD",
+      "naam": "FVD",
+      "soort": "Tegen",
+      "zetels": 7
+     }
+    ]
+   }
+  ],
+  "uitslag": "aangenomen",
+  "stemtelling": {
+   "voor": 139,
+   "tegen": 11,
+   "datum": "2026-07-02"
+  },
+  "sectoren": [
+   "ruimte-mobiliteit"
+  ],
+  "document": "2026D33849",
+  "docId": "acc44c6f-ce9d-4975-ad29-54827dabf549",
+  "bestand": "PDF",
+  "volgnummer": 12,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z15049&did=2026D33849",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z15049"
+ },
+ {
   "id": "bc091ada-f35b-4eec-a54f-aed64e0e4008",
   "nummer": "2026Z15176",
   "soort": "Motie",
@@ -95455,6 +96322,180 @@
    "Onderwerp": "Tweeminutendebat Schiphol (CD 19/5 en 26/5)",
    "Datum": "2026-06-30T21:30:00+02:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A04324"
+  }
+ },
+ {
+  "id": "5e1276ff-c677-441d-a169-d0cf2c5b1ae2",
+  "nummer": "2026Z15188",
+  "soort": "Motie",
+  "titel": "Wijziging van de Luchtvaartwet BES ter invoering grondslag openbare dienstverplichting",
+  "onderwerp": "Motie van de leden Ceder en Tseggai over voor het einde van het jaar komen met een pakket van eisen voor een aanbesteding of een PSO",
+  "citeertitel": null,
+  "gestartOp": "2026-06-30",
+  "vergaderjaar": "2025-2026",
+  "afgedaan": true,
+  "kabinetsappreciatie": "Oordeel Kamer",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 36862,
+    "toevoeging": null,
+    "titel": "Wijziging van de Luchtvaartwet BES ter invoering grondslag openbare dienstverplichting"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "M. Tseggai",
+    "fractie": "PRO",
+    "relatie": "Medeindiener"
+   },
+   {
+    "naam": "D.G.M. Ceder",
+    "fractie": "ChristenUnie",
+    "relatie": "Indiener"
+   }
+  ],
+  "ministerie": null,
+  "besluiten": [
+   {
+    "soort": "Ingediend",
+    "tekst": "Ingediend",
+    "stemmingssoort": null,
+    "datum": "2026-06-30",
+    "stemmen": []
+   },
+   {
+    "soort": "Stemmen - aangenomen",
+    "tekst": "Aangenomen.",
+    "stemmingssoort": "Met handopsteken",
+    "datum": "2026-07-02",
+    "stemmen": [
+     {
+      "fractie": "SP",
+      "naam": "SP",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "Volt",
+      "naam": "Volt",
+      "soort": "Voor",
+      "zetels": 1
+     },
+     {
+      "fractie": "SGP",
+      "naam": "SGP",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "PRO",
+      "naam": "PRO",
+      "soort": "Voor",
+      "zetels": 20
+     },
+     {
+      "fractie": "DENK",
+      "naam": "DENK",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "FVD",
+      "naam": "FVD",
+      "soort": "Tegen",
+      "zetels": 7
+     },
+     {
+      "fractie": "ChristenUnie",
+      "naam": "ChristenUnie",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "PvdD",
+      "naam": "PvdD",
+      "soort": "Tegen",
+      "zetels": 3
+     },
+     {
+      "fractie": "JA21",
+      "naam": "JA21",
+      "soort": "Voor",
+      "zetels": 9
+     },
+     {
+      "fractie": "Groep Markuszower",
+      "naam": "Groep Markuszower",
+      "soort": "Voor",
+      "zetels": 7
+     },
+     {
+      "fractie": "D66",
+      "naam": "D66",
+      "soort": "Voor",
+      "zetels": 26
+     },
+     {
+      "fractie": "VVD",
+      "naam": "VVD",
+      "soort": "Voor",
+      "zetels": 22
+     },
+     {
+      "fractie": "Keijzer",
+      "naam": "Keijzer",
+      "soort": "Tegen",
+      "zetels": 1
+     },
+     {
+      "fractie": "BBB",
+      "naam": "BBB",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "PVV",
+      "naam": "PVV",
+      "soort": "Voor",
+      "zetels": 19
+     },
+     {
+      "fractie": "50PLUS",
+      "naam": "50PLUS",
+      "soort": "Voor",
+      "zetels": 2
+     },
+     {
+      "fractie": "CDA",
+      "naam": "CDA",
+      "soort": "Voor",
+      "zetels": 18
+     }
+    ]
+   }
+  ],
+  "uitslag": "aangenomen",
+  "stemtelling": {
+   "voor": 139,
+   "tegen": 11,
+   "datum": "2026-07-02"
+  },
+  "sectoren": [
+   "ruimte-mobiliteit"
+  ],
+  "document": "2026D34059",
+  "docId": "153fc204-6b82-42ab-844e-c6429bc5da79",
+  "bestand": "PDF",
+  "volgnummer": 15,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z15188&did=2026D34059",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z15188",
+  "ingediendBij": {
+   "Nummer": "2026A03082",
+   "Soort": "Plenair debat (wetgeving)",
+   "Onderwerp": "Wijziging van de Luchtvaartwet BES ter invoering grondslag openbare dienstverplichting (36862)",
+   "Datum": "2026-06-30T22:00:00+02:00",
+   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A03082"
   }
  },
  {
@@ -96416,6 +97457,161 @@
    "Datum": "2026-06-30T21:30:00+02:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A04324"
   }
+ },
+ {
+  "id": "42e1eb0a-8b7e-41a8-869c-fdc977c8d9a2",
+  "nummer": "2026Z15104",
+  "soort": "Amendement",
+  "titel": "Wijziging van de Luchtvaartwet BES ter invoering grondslag openbare dienstverplichting",
+  "onderwerp": "Amendement van het lid Zwinkels over duurzaamheidsaspecten betrekken bij het overleg over een ministeriële regeling over een openbaredienstverplichting",
+  "citeertitel": null,
+  "gestartOp": "2026-06-30",
+  "vergaderjaar": "2025-2026",
+  "afgedaan": true,
+  "kabinetsappreciatie": "Oordeel Kamer",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 36862,
+    "toevoeging": null,
+    "titel": "Wijziging van de Luchtvaartwet BES ter invoering grondslag openbare dienstverplichting"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "J.M. Zwinkels",
+    "fractie": "CDA",
+    "relatie": "Indiener"
+   }
+  ],
+  "ministerie": null,
+  "besluiten": [
+   {
+    "soort": "Stemmen - aangenomen",
+    "tekst": "Aangenomen.",
+    "stemmingssoort": "Met handopsteken",
+    "datum": "2026-07-02",
+    "stemmen": [
+     {
+      "fractie": "PvdD",
+      "naam": "PvdD",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "Keijzer",
+      "naam": "Keijzer",
+      "soort": "Tegen",
+      "zetels": 1
+     },
+     {
+      "fractie": "50PLUS",
+      "naam": "50PLUS",
+      "soort": "Voor",
+      "zetels": 2
+     },
+     {
+      "fractie": "SGP",
+      "naam": "SGP",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "Volt",
+      "naam": "Volt",
+      "soort": "Voor",
+      "zetels": 1
+     },
+     {
+      "fractie": "PRO",
+      "naam": "PRO",
+      "soort": "Voor",
+      "zetels": 20
+     },
+     {
+      "fractie": "JA21",
+      "naam": "JA21",
+      "soort": "Tegen",
+      "zetels": 9
+     },
+     {
+      "fractie": "D66",
+      "naam": "D66",
+      "soort": "Voor",
+      "zetels": 26
+     },
+     {
+      "fractie": "BBB",
+      "naam": "BBB",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "PVV",
+      "naam": "PVV",
+      "soort": "Tegen",
+      "zetels": 19
+     },
+     {
+      "fractie": "FVD",
+      "naam": "FVD",
+      "soort": "Tegen",
+      "zetels": 7
+     },
+     {
+      "fractie": "DENK",
+      "naam": "DENK",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "VVD",
+      "naam": "VVD",
+      "soort": "Voor",
+      "zetels": 22
+     },
+     {
+      "fractie": "ChristenUnie",
+      "naam": "ChristenUnie",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "Groep Markuszower",
+      "naam": "Groep Markuszower",
+      "soort": "Tegen",
+      "zetels": 7
+     },
+     {
+      "fractie": "CDA",
+      "naam": "CDA",
+      "soort": "Voor",
+      "zetels": 18
+     },
+     {
+      "fractie": "SP",
+      "naam": "SP",
+      "soort": "Voor",
+      "zetels": 3
+     }
+    ]
+   }
+  ],
+  "uitslag": "aangenomen",
+  "stemtelling": {
+   "voor": 107,
+   "tegen": 43,
+   "datum": "2026-07-02"
+  },
+  "sectoren": [
+   "ruimte-mobiliteit"
+  ],
+  "document": "2026D33976",
+  "docId": "6641b525-fe0a-42eb-950f-70835c9bd3d9",
+  "bestand": "PDF",
+  "volgnummer": 13,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z15104&did=2026D33976",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z15104"
  },
  {
   "id": "308f29dd-1b5b-4e17-9c99-fe6947999528",
@@ -129368,6 +130564,189 @@
   }
  },
  {
+  "id": "05c31c19-47c2-4d52-8759-552278d31e15",
+  "nummer": "2026Z11332",
+  "soort": "Motie",
+  "titel": "Goedkeuring van het op 23 mei 2024 te Abidjan tot stand gekomen Verdrag inzake luchtdiensten tussen het Koninkrijk der Nederlanden en de Republiek Ivoorkust, met Bijlage (Trb. 2024, 68)",
+  "onderwerp": "Motie van het lid Kröger over het uitvoeren van een impactassessment op de te verwachten gevolgen van het EU-ASEAN-luchtvaartverdrag ",
+  "citeertitel": null,
+  "gestartOp": "2026-05-28",
+  "vergaderjaar": "2025-2026",
+  "afgedaan": true,
+  "kabinetsappreciatie": "Ontraden",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 36700,
+    "toevoeging": null,
+    "titel": "Goedkeuring van het op 23 mei 2024 te Abidjan tot stand gekomen Verdrag inzake luchtdiensten tussen het Koninkrijk der Nederlanden en de Republiek Ivoorkust, met Bijlage (Trb. 2024, 68)"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "S.C. Kröger",
+    "fractie": "GroenLinks-PvdA",
+    "relatie": "Indiener"
+   }
+  ],
+  "ministerie": null,
+  "besluiten": [
+   {
+    "soort": "Stemmen - uitstellen",
+    "tekst": "Stemming uitgesteld.",
+    "stemmingssoort": null,
+    "datum": "2026-06-16",
+    "stemmen": []
+   },
+   {
+    "soort": "Stemmen - uitstellen",
+    "tekst": "Stemming uitgesteld.",
+    "stemmingssoort": null,
+    "datum": "2026-06-09",
+    "stemmen": []
+   },
+   {
+    "soort": "Stemmen - verworpen",
+    "tekst": "Verworpen.",
+    "stemmingssoort": "Met handopsteken",
+    "datum": "2026-10-27",
+    "stemmen": [
+     {
+      "fractie": "D66",
+      "naam": "D66",
+      "soort": "Tegen",
+      "zetels": 26
+     },
+     {
+      "fractie": "50PLUS",
+      "naam": "50PLUS",
+      "soort": "Tegen",
+      "zetels": 2
+     },
+     {
+      "fractie": "SGP",
+      "naam": "SGP",
+      "soort": "Tegen",
+      "zetels": 3
+     },
+     {
+      "fractie": "PVV",
+      "naam": "PVV",
+      "soort": "Tegen",
+      "zetels": 19
+     },
+     {
+      "fractie": "Keijzer",
+      "naam": "Keijzer",
+      "soort": "Tegen",
+      "zetels": 1
+     },
+     {
+      "fractie": "ChristenUnie",
+      "naam": "ChristenUnie",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "PRO",
+      "naam": "PRO",
+      "soort": "Voor",
+      "zetels": 20
+     },
+     {
+      "fractie": "FVD",
+      "naam": "FVD",
+      "soort": "Tegen",
+      "zetels": 7
+     },
+     {
+      "fractie": "JA21",
+      "naam": "JA21",
+      "soort": "Tegen",
+      "zetels": 9
+     },
+     {
+      "fractie": "DENK",
+      "naam": "DENK",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "VVD",
+      "naam": "VVD",
+      "soort": "Tegen",
+      "zetels": 22
+     },
+     {
+      "fractie": "Volt",
+      "naam": "Volt",
+      "soort": "Voor",
+      "zetels": 1
+     },
+     {
+      "fractie": "BBB",
+      "naam": "BBB",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "Groep Markuszower",
+      "naam": "Groep Markuszower",
+      "soort": "Tegen",
+      "zetels": 7
+     },
+     {
+      "fractie": "CDA",
+      "naam": "CDA",
+      "soort": "Tegen",
+      "zetels": 18
+     },
+     {
+      "fractie": "PvdD",
+      "naam": "PvdD",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "SP",
+      "naam": "SP",
+      "soort": "Voor",
+      "zetels": 3
+     }
+    ]
+   },
+   {
+    "soort": "Ingediend",
+    "tekst": "Ingediend",
+    "stemmingssoort": null,
+    "datum": "2026-05-28",
+    "stemmen": []
+   }
+  ],
+  "uitslag": "verworpen",
+  "stemtelling": {
+   "voor": 36,
+   "tegen": 114,
+   "datum": "2026-10-27"
+  },
+  "sectoren": [
+   "ruimte-mobiliteit"
+  ],
+  "document": "2026D25762",
+  "docId": "8a2e2f13-3876-4e9d-b9d5-d49152024e63",
+  "bestand": "PDF",
+  "volgnummer": 15,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z11332&did=2026D25762",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z11332",
+  "ingediendBij": {
+   "Nummer": "2026A02120",
+   "Soort": "Plenair debat (wetgeving)",
+   "Onderwerp": "Goedkeuring van het op 23 mei 2024 te Abidjan tot stand gekomen Verdrag inzake luchtdiensten tussen het Koninkrijk der Nederlanden en de Republiek Ivoorkust, met Bijlage (Trb. 2024, 68) (36700) + Goedkeuring van de op 17 oktober 2022 te Bali tot stand gekomen Uitgebreide Luchtvervoersovereenkomst tussen de lidstaten van de Associatie van Zuidoost-Aziatische Staten, enerzijds, en de Europese Unie en haar lidstaten, anderzijds (Trb. 2022, 132) (36634)",
+   "Datum": "2026-05-28T21:00:00+02:00",
+   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A02120"
+  }
+ },
+ {
   "id": "f95da0fc-6cee-41d7-8bd3-836c55ba9e38",
   "nummer": "2026Z11330",
   "soort": "Motie",
@@ -129534,7 +130913,8 @@
    "datum": "2026-10-27"
   },
   "sectoren": [
-   "circulair-vervuiling"
+   "circulair-vervuiling",
+   "ruimte-mobiliteit"
   ],
   "document": "2026D25760",
   "docId": "d7f1f76e-b092-4104-8f94-0239dbea7e8c",
@@ -129542,6 +130922,189 @@
   "volgnummer": 13,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z11330&did=2026D25760",
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z11330",
+  "ingediendBij": {
+   "Nummer": "2026A02120",
+   "Soort": "Plenair debat (wetgeving)",
+   "Onderwerp": "Goedkeuring van het op 23 mei 2024 te Abidjan tot stand gekomen Verdrag inzake luchtdiensten tussen het Koninkrijk der Nederlanden en de Republiek Ivoorkust, met Bijlage (Trb. 2024, 68) (36700) + Goedkeuring van de op 17 oktober 2022 te Bali tot stand gekomen Uitgebreide Luchtvervoersovereenkomst tussen de lidstaten van de Associatie van Zuidoost-Aziatische Staten, enerzijds, en de Europese Unie en haar lidstaten, anderzijds (Trb. 2022, 132) (36634)",
+   "Datum": "2026-05-28T21:00:00+02:00",
+   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A02120"
+  }
+ },
+ {
+  "id": "cb3d04c5-fb48-42c7-a60d-de4b01109658",
+  "nummer": "2026Z11331",
+  "soort": "Motie",
+  "titel": "Goedkeuring van het op 23 mei 2024 te Abidjan tot stand gekomen Verdrag inzake luchtdiensten tussen het Koninkrijk der Nederlanden en de Republiek Ivoorkust, met Bijlage (Trb. 2024, 68)",
+  "onderwerp": "Motie van het lid Kostić over impactassessments uitvoeren voordat luchtvaartovereenkomsten ter ratificatie aan de Kamer worden gestuurd ",
+  "citeertitel": null,
+  "gestartOp": "2026-05-28",
+  "vergaderjaar": "2025-2026",
+  "afgedaan": true,
+  "kabinetsappreciatie": "Ontraden",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 36700,
+    "toevoeging": null,
+    "titel": "Goedkeuring van het op 23 mei 2024 te Abidjan tot stand gekomen Verdrag inzake luchtdiensten tussen het Koninkrijk der Nederlanden en de Republiek Ivoorkust, met Bijlage (Trb. 2024, 68)"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "I. Kostić",
+    "fractie": "PvdD",
+    "relatie": "Indiener"
+   }
+  ],
+  "ministerie": null,
+  "besluiten": [
+   {
+    "soort": "Stemmen - uitstellen",
+    "tekst": "Stemming uitgesteld.",
+    "stemmingssoort": null,
+    "datum": "2026-06-09",
+    "stemmen": []
+   },
+   {
+    "soort": "Stemmen - verworpen",
+    "tekst": "Verworpen.",
+    "stemmingssoort": "Met handopsteken",
+    "datum": "2026-10-27",
+    "stemmen": [
+     {
+      "fractie": "FVD",
+      "naam": "FVD",
+      "soort": "Tegen",
+      "zetels": 7
+     },
+     {
+      "fractie": "VVD",
+      "naam": "VVD",
+      "soort": "Tegen",
+      "zetels": 22
+     },
+     {
+      "fractie": "PvdD",
+      "naam": "PvdD",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "SGP",
+      "naam": "SGP",
+      "soort": "Tegen",
+      "zetels": 3
+     },
+     {
+      "fractie": "DENK",
+      "naam": "DENK",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "CDA",
+      "naam": "CDA",
+      "soort": "Tegen",
+      "zetels": 18
+     },
+     {
+      "fractie": "50PLUS",
+      "naam": "50PLUS",
+      "soort": "Tegen",
+      "zetels": 2
+     },
+     {
+      "fractie": "Volt",
+      "naam": "Volt",
+      "soort": "Voor",
+      "zetels": 1
+     },
+     {
+      "fractie": "BBB",
+      "naam": "BBB",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "SP",
+      "naam": "SP",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "Keijzer",
+      "naam": "Keijzer",
+      "soort": "Voor",
+      "zetels": 1
+     },
+     {
+      "fractie": "D66",
+      "naam": "D66",
+      "soort": "Tegen",
+      "zetels": 26
+     },
+     {
+      "fractie": "JA21",
+      "naam": "JA21",
+      "soort": "Tegen",
+      "zetels": 9
+     },
+     {
+      "fractie": "PVV",
+      "naam": "PVV",
+      "soort": "Tegen",
+      "zetels": 19
+     },
+     {
+      "fractie": "ChristenUnie",
+      "naam": "ChristenUnie",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "PRO",
+      "naam": "PRO",
+      "soort": "Voor",
+      "zetels": 20
+     },
+     {
+      "fractie": "Groep Markuszower",
+      "naam": "Groep Markuszower",
+      "soort": "Tegen",
+      "zetels": 7
+     }
+    ]
+   },
+   {
+    "soort": "Stemmen - uitstellen",
+    "tekst": "Stemming uitgesteld.",
+    "stemmingssoort": null,
+    "datum": "2026-06-16",
+    "stemmen": []
+   },
+   {
+    "soort": "Ingediend",
+    "tekst": "Ingediend",
+    "stemmingssoort": null,
+    "datum": "2026-05-28",
+    "stemmen": []
+   }
+  ],
+  "uitslag": "verworpen",
+  "stemtelling": {
+   "voor": 37,
+   "tegen": 113,
+   "datum": "2026-10-27"
+  },
+  "sectoren": [
+   "ruimte-mobiliteit"
+  ],
+  "document": "2026D25761",
+  "docId": "c1f611f1-e8fa-4940-955e-8c190b3976fe",
+  "bestand": "PDF",
+  "volgnummer": 14,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z11331&did=2026D25761",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z11331",
   "ingediendBij": {
    "Nummer": "2026A02120",
    "Soort": "Plenair debat (wetgeving)",
@@ -134857,6 +136420,201 @@
   }
  },
  {
+  "id": "53ba8e9f-2ed5-4adc-9075-5cd439fadd1f",
+  "nummer": "2026Z10072",
+  "soort": "Amendement",
+  "titel": "Wijziging van de Luchtvaartwet BES ter invoering grondslag openbare dienstverplichting",
+  "onderwerp": "Amendement van het lid Ceder over bij de vaststelling van een openbaredienstverplichting ook behoeften inzake sociale ontwikkeling meenemen",
+  "citeertitel": null,
+  "gestartOp": "2026-05-18",
+  "vergaderjaar": "2025-2026",
+  "afgedaan": true,
+  "kabinetsappreciatie": "Oordeel Kamer",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 36862,
+    "toevoeging": null,
+    "titel": "Wijziging van de Luchtvaartwet BES ter invoering grondslag openbare dienstverplichting"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "D.G.M. Ceder",
+    "fractie": "ChristenUnie",
+    "relatie": "Indiener"
+   }
+  ],
+  "ministerie": null,
+  "besluiten": [
+   {
+    "soort": "Stemmen - aangenomen",
+    "tekst": "Aangenomen.",
+    "stemmingssoort": "Met handopsteken",
+    "datum": "2026-07-02",
+    "stemmen": [
+     {
+      "fractie": "SP",
+      "naam": "SP",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "ChristenUnie",
+      "naam": "ChristenUnie",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "BBB",
+      "naam": "BBB",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "JA21",
+      "naam": "JA21",
+      "soort": "Voor",
+      "zetels": 9
+     },
+     {
+      "fractie": "DENK",
+      "naam": "DENK",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "D66",
+      "naam": "D66",
+      "soort": "Voor",
+      "zetels": 26
+     },
+     {
+      "fractie": "Volt",
+      "naam": "Volt",
+      "soort": "Voor",
+      "zetels": 1
+     },
+     {
+      "fractie": "PRO",
+      "naam": "PRO",
+      "soort": "Voor",
+      "zetels": 20
+     },
+     {
+      "fractie": "CDA",
+      "naam": "CDA",
+      "soort": "Voor",
+      "zetels": 18
+     },
+     {
+      "fractie": "PvdD",
+      "naam": "PvdD",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "Groep Markuszower",
+      "naam": "Groep Markuszower",
+      "soort": "Tegen",
+      "zetels": 7
+     },
+     {
+      "fractie": "PVV",
+      "naam": "PVV",
+      "soort": "Tegen",
+      "zetels": 19
+     },
+     {
+      "fractie": "50PLUS",
+      "naam": "50PLUS",
+      "soort": "Voor",
+      "zetels": 2
+     },
+     {
+      "fractie": "SGP",
+      "naam": "SGP",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "FVD",
+      "naam": "FVD",
+      "soort": "Tegen",
+      "zetels": 7
+     },
+     {
+      "fractie": "VVD",
+      "naam": "VVD",
+      "soort": "Voor",
+      "zetels": 22
+     },
+     {
+      "fractie": "Keijzer",
+      "naam": "Keijzer",
+      "soort": "Tegen",
+      "zetels": 1
+     }
+    ]
+   }
+  ],
+  "uitslag": "aangenomen",
+  "stemtelling": {
+   "voor": 116,
+   "tegen": 34,
+   "datum": "2026-07-02"
+  },
+  "sectoren": [
+   "ruimte-mobiliteit"
+  ],
+  "document": "2026D22670",
+  "docId": "39281b3e-ea34-44b4-b5bb-8b48ad924886",
+  "bestand": "PDF",
+  "volgnummer": 7,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z10072&did=2026D22670",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z10072"
+ },
+ {
+  "id": "c0f17f24-6708-4239-afb0-650df4b2541f",
+  "nummer": "2026Z10076",
+  "soort": "Amendement",
+  "titel": "Wijziging van de Luchtvaartwet BES ter invoering grondslag openbare dienstverplichting",
+  "onderwerp": "Amendement van het lid Ceder over een lichte voorhangprocedure voor het minimumeisenpakket",
+  "citeertitel": null,
+  "gestartOp": "2026-05-18",
+  "vergaderjaar": "2025-2026",
+  "afgedaan": true,
+  "kabinetsappreciatie": "Nog niet bekend",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 36862,
+    "toevoeging": null,
+    "titel": "Wijziging van de Luchtvaartwet BES ter invoering grondslag openbare dienstverplichting"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "D.G.M. Ceder",
+    "fractie": "ChristenUnie",
+    "relatie": "Indiener"
+   }
+  ],
+  "ministerie": null,
+  "besluiten": [],
+  "uitslag": "vervangen",
+  "stemtelling": null,
+  "sectoren": [
+   "ruimte-mobiliteit"
+  ],
+  "document": "2026D22674",
+  "docId": "0263120d-ba33-4ac5-bca5-4e36cb924156",
+  "bestand": "PDF",
+  "volgnummer": 9,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z10076&did=2026D22674",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z10076"
+ },
+ {
   "id": "25783fa4-f7a8-4bf6-8bce-92df3f9756c1",
   "nummer": "2026Z10168",
   "soort": "Motie",
@@ -135024,6 +136782,134 @@
    "Datum": "2026-05-18T18:00:00+02:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A02929"
   }
+ },
+ {
+  "id": "45fce380-88e4-40f4-897a-cffce056a3ba",
+  "nummer": "2026Z10115",
+  "soort": "Amendement",
+  "titel": "Wijziging van de Luchtvaartwet BES ter invoering grondslag openbare dienstverplichting",
+  "onderwerp": "Gewijzigd amendement van het lid Ceder ter vervanging van nr. 8 over een invoeringstoets twee jaar na de inwerkingtreding van een ministeriële regeling waarin een openbare dienstverplichting is vastgesteld",
+  "citeertitel": null,
+  "gestartOp": "2026-05-18",
+  "vergaderjaar": "2025-2026",
+  "afgedaan": true,
+  "kabinetsappreciatie": "Niet beschikbaar bij gewijzigde moties en/of amendementen",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 36862,
+    "toevoeging": null,
+    "titel": "Wijziging van de Luchtvaartwet BES ter invoering grondslag openbare dienstverplichting"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "D.G.M. Ceder",
+    "fractie": "ChristenUnie",
+    "relatie": "Indiener"
+   }
+  ],
+  "ministerie": null,
+  "besluiten": [],
+  "uitslag": "vervangen",
+  "stemtelling": null,
+  "sectoren": [
+   "ruimte-mobiliteit"
+  ],
+  "document": "2026D22740",
+  "docId": "a94ad6c9-3a9f-444c-b723-fc2b3ad65842",
+  "bestand": "PDF",
+  "volgnummer": 11,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z10115&did=2026D22740",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z10115"
+ },
+ {
+  "id": "77a37747-a9ca-41e4-ab0d-e6509efbf597",
+  "nummer": "2026Z10074",
+  "soort": "Amendement",
+  "titel": "Wijziging van de Luchtvaartwet BES ter invoering grondslag openbare dienstverplichting",
+  "onderwerp": "Amendement van het lid Ceder over een invoeringstoets twee jaar na de inwerkingtreding van een ministeriële regeling waarin een openbare dienstverplichting is vastgesteld",
+  "citeertitel": null,
+  "gestartOp": "2026-05-18",
+  "vergaderjaar": "2025-2026",
+  "afgedaan": true,
+  "kabinetsappreciatie": "Nog niet bekend",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 36862,
+    "toevoeging": null,
+    "titel": "Wijziging van de Luchtvaartwet BES ter invoering grondslag openbare dienstverplichting"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "D.G.M. Ceder",
+    "fractie": "ChristenUnie",
+    "relatie": "Indiener"
+   }
+  ],
+  "ministerie": null,
+  "besluiten": [],
+  "uitslag": "vervangen",
+  "stemtelling": null,
+  "sectoren": [
+   "ruimte-mobiliteit"
+  ],
+  "document": "2026D22671",
+  "docId": "1bec3e31-40a3-4075-a3f8-1ca2dbb6667c",
+  "bestand": "PDF",
+  "volgnummer": 8,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z10074&did=2026D22671",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z10074"
+ },
+ {
+  "id": "d4c24051-51ce-4e60-a250-eeb00c9a0509",
+  "nummer": "2026Z10114",
+  "soort": "Amendement",
+  "titel": "Wijziging van de Luchtvaartwet BES ter invoering grondslag openbare dienstverplichting",
+  "onderwerp": "Gewijzigd amendement van het lid Ceder ter vervanging van nr. 9 over een lichte voorhangprocedure voor het minimumeisenpakket",
+  "citeertitel": null,
+  "gestartOp": "2026-05-18",
+  "vergaderjaar": "2025-2026",
+  "afgedaan": true,
+  "kabinetsappreciatie": "Niet beschikbaar bij gewijzigde moties en/of amendementen",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 36862,
+    "toevoeging": null,
+    "titel": "Wijziging van de Luchtvaartwet BES ter invoering grondslag openbare dienstverplichting"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "D.G.M. Ceder",
+    "fractie": "ChristenUnie",
+    "relatie": "Indiener"
+   }
+  ],
+  "ministerie": null,
+  "besluiten": [
+   {
+    "soort": "Stemmen - ingetrokken",
+    "tekst": "Ingetrokken.",
+    "stemmingssoort": null,
+    "datum": "2026-06-30",
+    "stemmen": []
+   }
+  ],
+  "uitslag": "ingetrokken",
+  "stemtelling": null,
+  "sectoren": [
+   "ruimte-mobiliteit"
+  ],
+  "document": "2026D22739",
+  "docId": "6f6bc65d-d494-4d5a-a6d6-7da8fba785ab",
+  "bestand": "PDF",
+  "volgnummer": 10,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z10114&did=2026D22739",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z10114"
  },
  {
   "id": "6bc09093-69ae-4227-a416-f02b0895191d",
@@ -148222,6 +150108,80 @@
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z07787&did=2026D17533",
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z07787",
   "zoekterm": "stikstof",
+  "ingediendBij": {
+   "Nummer": "2026A00764",
+   "Soort": "Notaoverleg",
+   "Onderwerp": "Definitief Nationaal Programma Ruimte voor Defensie",
+   "Datum": "2026-04-13T13:00:00+02:00",
+   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A00764"
+  }
+ },
+ {
+  "id": "a2208cd4-fb44-425d-a71b-abdb676679fa",
+  "nummer": "2026Z07780",
+  "soort": "Motie",
+  "titel": "Defensienota 2024 - Sterk, slim en samen",
+  "onderwerp": "Motie van de leden Jagtenberg en Köse over mogelijkheden onderzoeken voor een innovatiehub bij Lelystad Airport op het gebied van luchtvaartinnovatie ",
+  "citeertitel": null,
+  "gestartOp": "2026-04-13",
+  "vergaderjaar": "2025-2026",
+  "afgedaan": true,
+  "kabinetsappreciatie": "Ontijdig",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 36592,
+    "toevoeging": null,
+    "titel": "Defensienota 2024 - Sterk, slim en samen"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "U.I. Köse",
+    "fractie": "D66",
+    "relatie": "Medeindiener"
+   },
+   {
+    "naam": "M.H. Jagtenberg",
+    "fractie": "D66",
+    "relatie": "Indiener"
+   }
+  ],
+  "ministerie": null,
+  "besluiten": [
+   {
+    "soort": "Termijn - vervallen in verband met verstrijken termijn",
+    "tekst": "Vervallen in verband met verstrijken termijn.",
+    "stemmingssoort": null,
+    "datum": "2026-09-02",
+    "stemmen": []
+   },
+   {
+    "soort": "Stemmen - aangehouden (al tijdens debat)",
+    "tekst": "Aangehouden (tijdens debat).",
+    "stemmingssoort": null,
+    "datum": "2026-04-21",
+    "stemmen": []
+   },
+   {
+    "soort": "Stemmen - aangehouden",
+    "tekst": "Aangehouden.",
+    "stemmingssoort": null,
+    "datum": "2026-04-13",
+    "stemmen": []
+   }
+  ],
+  "uitslag": "vervallen",
+  "stemtelling": null,
+  "sectoren": [
+   "ruimte-mobiliteit"
+  ],
+  "document": "2026D17525",
+  "docId": "8a404b8f-871f-4edd-a879-82cbe81891f6",
+  "bestand": "PDF",
+  "volgnummer": 63,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z07780&did=2026D17525",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z07780",
   "ingediendBij": {
    "Nummer": "2026A00764",
    "Soort": "Notaoverleg",
@@ -215127,6 +217087,233 @@
   }
  },
  {
+  "id": "0805b24c-6f6e-4199-9b82-a9e27eee8e07",
+  "nummer": "2025Z20888",
+  "soort": "Wetgeving",
+  "titel": "Wijziging van de Luchtvaartwet BES ter invoering grondslag openbare dienstverplichting",
+  "onderwerp": "Wijziging van de Luchtvaartwet BES ter invoering grondslag openbare dienstverplichting",
+  "citeertitel": null,
+  "gestartOp": "2025-12-01",
+  "vergaderjaar": "2025-2026",
+  "afgedaan": true,
+  "kabinetsappreciatie": null,
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 36862,
+    "toevoeging": null,
+    "titel": "Wijziging van de Luchtvaartwet BES ter invoering grondslag openbare dienstverplichting"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "R. Tieman",
+    "fractie": null,
+    "relatie": "Indiener"
+   }
+  ],
+  "ministerie": "Infrastructuur en Waterstaat",
+  "besluiten": [
+   {
+    "soort": "Stemmen - aangenomen",
+    "tekst": "Aangenomen.",
+    "stemmingssoort": "Met handopsteken",
+    "datum": "2026-07-02",
+    "stemmen": [
+     {
+      "fractie": "PVV",
+      "naam": "PVV",
+      "soort": "Voor",
+      "zetels": 19
+     },
+     {
+      "fractie": "Groep Markuszower",
+      "naam": "Groep Markuszower",
+      "soort": "Voor",
+      "zetels": 7
+     },
+     {
+      "fractie": "ChristenUnie",
+      "naam": "ChristenUnie",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "CDA",
+      "naam": "CDA",
+      "soort": "Voor",
+      "zetels": 18
+     },
+     {
+      "fractie": "SGP",
+      "naam": "SGP",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "SP",
+      "naam": "SP",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "JA21",
+      "naam": "JA21",
+      "soort": "Voor",
+      "zetels": 9
+     },
+     {
+      "fractie": "D66",
+      "naam": "D66",
+      "soort": "Voor",
+      "zetels": 26
+     },
+     {
+      "fractie": "PRO",
+      "naam": "PRO",
+      "soort": "Voor",
+      "zetels": 20
+     },
+     {
+      "fractie": "Volt",
+      "naam": "Volt",
+      "soort": "Voor",
+      "zetels": 1
+     },
+     {
+      "fractie": "FVD",
+      "naam": "FVD",
+      "soort": "Tegen",
+      "zetels": 7
+     },
+     {
+      "fractie": "PvdD",
+      "naam": "PvdD",
+      "soort": "Tegen",
+      "zetels": 3
+     },
+     {
+      "fractie": "VVD",
+      "naam": "VVD",
+      "soort": "Voor",
+      "zetels": 22
+     },
+     {
+      "fractie": "Keijzer",
+      "naam": "Keijzer",
+      "soort": "Voor",
+      "zetels": 1
+     },
+     {
+      "fractie": "DENK",
+      "naam": "DENK",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "50PLUS",
+      "naam": "50PLUS",
+      "soort": "Voor",
+      "zetels": 2
+     },
+     {
+      "fractie": "BBB",
+      "naam": "BBB",
+      "soort": "Voor",
+      "zetels": 3
+     }
+    ]
+   },
+   {
+    "soort": "Inbreng - verslag wetsvoorstel",
+    "tekst": "Inbrengdatum voor het verslag vaststellen op vrijdag 30 januari 2026.",
+    "stemmingssoort": null,
+    "datum": "2025-12-17",
+    "stemmen": []
+   },
+   {
+    "soort": "Controversieel - niet controversieel verklaren [geen Parlisproces] (commissie)",
+    "tekst": "Niet controversieel verklaren.",
+    "stemmingssoort": null,
+    "datum": "2025-12-17",
+    "stemmen": []
+   },
+   {
+    "soort": "Aanmelden voor plenaire behandeling",
+    "tekst": "Aanmelden voor plenaire behandeling (hamerstuk).",
+    "stemmingssoort": null,
+    "datum": "2026-04-08",
+    "stemmen": []
+   },
+   {
+    "soort": "LVIS - KB rondgezonden en gepubliceerd",
+    "tekst": "Koninklijke boodschap, met de erbij behorende stukken, is al rondgezonden en gepubliceerd.",
+    "stemmingssoort": null,
+    "datum": "2025-12-03",
+    "stemmen": []
+   },
+   {
+    "soort": "Leveren inbreng",
+    "tekst": "Inbreng geleverd.",
+    "stemmingssoort": null,
+    "datum": "2026-01-30",
+    "stemmen": []
+   },
+   {
+    "soort": "Ter informatie",
+    "tekst": "Ter informatie.",
+    "stemmingssoort": null,
+    "datum": "2026-03-11",
+    "stemmen": []
+   },
+   {
+    "soort": "In handen van commissie stellen (algemeen)",
+    "tekst": "In handen gesteld van de vaste commissie voor Infrastructuur en Waterstaat",
+    "stemmingssoort": null,
+    "datum": "2025-12-03",
+    "stemmen": []
+   },
+   {
+    "soort": "Behandelen [geen Parlisproces]",
+    "tekst": "Behandeld.",
+    "stemmingssoort": null,
+    "datum": "2026-06-30",
+    "stemmen": []
+   },
+   {
+    "soort": "Agenderen - plenair debat",
+    "tekst": "Agenderen voor plenair debat.",
+    "stemmingssoort": null,
+    "datum": "2026-04-09",
+    "stemmen": []
+   }
+  ],
+  "uitslag": "aangenomen",
+  "stemtelling": {
+   "voor": 140,
+   "tegen": 10,
+   "datum": "2026-07-02"
+  },
+  "sectoren": [
+   "ruimte-mobiliteit"
+  ],
+  "document": null,
+  "docId": null,
+  "bestand": null,
+  "volgnummer": null,
+  "tkLink": null,
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2025Z20888",
+  "debatten": [
+   {
+    "Nummer": "2026A03082",
+    "Soort": "Plenair debat (wetgeving)",
+    "Datum": "2026-06-30T22:00:00+02:00",
+    "Status": "Uitgevoerd",
+    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A03082"
+   }
+  ]
+ },
+ {
   "id": "68507292-ca86-4d8c-874e-3c2c9f61457e",
   "nummer": "2025Z20645",
   "soort": "Amendement",
@@ -227665,6 +229852,207 @@
   ]
  },
  {
+  "id": "527e537c-c5c5-4658-87e5-fadb5776993c",
+  "nummer": "2025Z15716",
+  "soort": "Wetgeving",
+  "titel": "Wijziging van de Luchtvaartwet BES in verband met de door ICAO vastgestelde eisen voor luchtvaartnavigatiedienstverlening ",
+  "onderwerp": "Wijziging van de Luchtvaartwet BES in verband met de door ICAO vastgestelde eisen voor luchtvaartnavigatiedienstverlening ",
+  "citeertitel": null,
+  "gestartOp": "2025-08-30",
+  "vergaderjaar": "2024-2025",
+  "afgedaan": true,
+  "kabinetsappreciatie": null,
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 36797,
+    "toevoeging": null,
+    "titel": "Wijziging van de Luchtvaartwet BES in verband met de door ICAO vastgestelde eisen voor luchtvaartnavigatiedienstverlening "
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "R. Tieman",
+    "fractie": null,
+    "relatie": "Indiener"
+   }
+  ],
+  "ministerie": "Infrastructuur en Waterstaat",
+  "besluiten": [
+   {
+    "soort": "Aanmelden voor plenaire behandeling",
+    "tekst": "Aanmelden voor plenaire behandeling (als hamerstuk).",
+    "stemmingssoort": null,
+    "datum": "2026-03-25",
+    "stemmen": []
+   },
+   {
+    "soort": "In handen van commissie stellen (algemeen)",
+    "tekst": "In handen gesteld van de vaste commissie voor Infrastructuur en Waterstaat",
+    "stemmingssoort": null,
+    "datum": "2025-09-02",
+    "stemmen": []
+   },
+   {
+    "soort": "Stemmen - zonder stemming aannemen",
+    "tekst": "Wetsvoorstel zonder stemming aangenomen.",
+    "stemmingssoort": null,
+    "datum": "2026-04-02",
+    "stemmen": []
+   },
+   {
+    "soort": "Inbreng - verslag wetsvoorstel",
+    "tekst": "Inbrengdatum voor het verslag vaststellen op maandag 19 januari 2026.",
+    "stemmingssoort": null,
+    "datum": "2025-09-10",
+    "stemmen": []
+   },
+   {
+    "soort": "Agenderen - plenair debat",
+    "tekst": "Agenderen voor plenair debat.",
+    "stemmingssoort": null,
+    "datum": "2026-03-25",
+    "stemmen": []
+   },
+   {
+    "soort": "Leveren inbreng",
+    "tekst": "Inbreng geleverd.",
+    "stemmingssoort": null,
+    "datum": "2026-01-19",
+    "stemmen": []
+   },
+   {
+    "soort": "Controversieel - niet controversieel verklaren [geen Parlisproces] (commissie)",
+    "tekst": "Niet controversieel verklaren.",
+    "stemmingssoort": null,
+    "datum": "2025-09-10",
+    "stemmen": []
+   },
+   {
+    "soort": "LVIS - KB rondgezonden en gepubliceerd",
+    "tekst": "Koninklijke boodschap, met de erbij behorende stukken, is al rondgezonden en gepubliceerd.",
+    "stemmingssoort": null,
+    "datum": "2025-09-02",
+    "stemmen": []
+   }
+  ],
+  "uitslag": "aangenomen",
+  "stemtelling": null,
+  "sectoren": [
+   "ruimte-mobiliteit"
+  ],
+  "document": null,
+  "docId": null,
+  "bestand": null,
+  "volgnummer": null,
+  "tkLink": null,
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2025Z15716",
+  "debatten": []
+ },
+ {
+  "id": "054ee315-1744-4d8e-899f-c4440d49244c",
+  "nummer": "2025Z15215",
+  "soort": "Wetgeving",
+  "titel": "Wijziging van de Wet luchtvaart in verband met de bevoegdheidsverdeling voor buitenlandse luchthavens ",
+  "onderwerp": "Wijziging van de Wet luchtvaart in verband met de bevoegdheidsverdeling voor buitenlandse luchthavens ",
+  "citeertitel": null,
+  "gestartOp": "2025-08-15",
+  "vergaderjaar": "2024-2025",
+  "afgedaan": true,
+  "kabinetsappreciatie": null,
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 36793,
+    "toevoeging": null,
+    "titel": "Wijziging van de Wet luchtvaart in verband met de bevoegdheidsverdeling voor buitenlandse luchthavens "
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "G.P. Tuinman",
+    "fractie": null,
+    "relatie": "Medeindiener"
+   },
+   {
+    "naam": "R. Tieman",
+    "fractie": null,
+    "relatie": "Indiener"
+   }
+  ],
+  "ministerie": "Infrastructuur en Waterstaat",
+  "besluiten": [
+   {
+    "soort": "LVIS - KB rondgezonden en gepubliceerd",
+    "tekst": "Koninklijke boodschap, met de erbij behorende stukken, is al rondgezonden en gepubliceerd.",
+    "stemmingssoort": null,
+    "datum": "2025-09-02",
+    "stemmen": []
+   },
+   {
+    "soort": "Stemmen - zonder stemming aannemen",
+    "tekst": "Wetsvoorstel zonder stemming aangenomen.",
+    "stemmingssoort": null,
+    "datum": "2026-03-19",
+    "stemmen": []
+   },
+   {
+    "soort": "Aanmelden voor plenaire behandeling",
+    "tekst": "Aanmelden voor plenaire behandeling (als hamerstuk).",
+    "stemmingssoort": null,
+    "datum": "2026-03-11",
+    "stemmen": []
+   },
+   {
+    "soort": "Leveren inbreng",
+    "tekst": "Inbreng geleverd.",
+    "stemmingssoort": null,
+    "datum": "2026-01-14",
+    "stemmen": []
+   },
+   {
+    "soort": "Agenderen - plenair debat",
+    "tekst": "Agenderen voor plenair debat.",
+    "stemmingssoort": null,
+    "datum": "2026-03-12",
+    "stemmen": []
+   },
+   {
+    "soort": "Inbreng - verslag wetsvoorstel",
+    "tekst": "Inbrengdatum voor het verslag vaststellen op woensdag 14 januari 2026.",
+    "stemmingssoort": null,
+    "datum": "2025-09-10",
+    "stemmen": []
+   },
+   {
+    "soort": "In handen van commissie stellen (algemeen)",
+    "tekst": "In handen gesteld van de vaste commissie voor Infrastructuur en Waterstaat",
+    "stemmingssoort": null,
+    "datum": "2025-09-02",
+    "stemmen": []
+   },
+   {
+    "soort": "Controversieel - niet controversieel verklaren [geen Parlisproces] (commissie)",
+    "tekst": "Niet controversieel verklaren.",
+    "stemmingssoort": null,
+    "datum": "2025-09-10",
+    "stemmen": []
+   }
+  ],
+  "uitslag": "aangenomen",
+  "stemtelling": null,
+  "sectoren": [
+   "ruimte-mobiliteit"
+  ],
+  "document": null,
+  "docId": null,
+  "bestand": null,
+  "volgnummer": null,
+  "tkLink": null,
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2025Z15215",
+  "debatten": []
+ },
+ {
   "id": "2bde136d-ba63-40d2-9b4c-b80243979bd8",
   "nummer": "2025Z13517",
   "soort": "Wetgeving",
@@ -228782,7 +231170,8 @@
   "stemtelling": null,
   "sectoren": [
    "circulair-vervuiling",
-   "klimaat-energie"
+   "klimaat-energie",
+   "ruimte-mobiliteit"
   ],
   "document": null,
   "docId": null,
@@ -230555,6 +232944,111 @@
   "debatten": []
  },
  {
+  "id": "2239fef6-8478-45c0-b542-b74cdc138215",
+  "nummer": "2023Z17507",
+  "soort": "Wetgeving",
+  "titel": "Wijziging van de Luchtvaartwet BES in verband met het introduceren van een passend regelgevingskader voor vluchten met onbemande luchtvaartuigen in de openbare lichamen Bonaire, Sint Eustatius en Saba (Wet onbemande luchtvaart BES)",
+  "onderwerp": "Wijziging van de Luchtvaartwet BES in verband met het introduceren van een passend regelgevingskader voor vluchten met onbemande luchtvaartuigen in de openbare lichamen Bonaire, Sint Eustatius en Saba (Wet onbemande luchtvaart BES)",
+  "citeertitel": null,
+  "gestartOp": "2023-10-16",
+  "vergaderjaar": "2023-2024",
+  "afgedaan": true,
+  "kabinetsappreciatie": null,
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 36447,
+    "toevoeging": null,
+    "titel": "Wijziging van de Luchtvaartwet BES in verband met het introduceren van een passend regelgevingskader voor vluchten met onbemande luchtvaartuigen in de openbare lichamen Bonaire, Sint Eustatius en Saba (Wet onbemande luchtvaart BES)"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "M.G.J. Harbers",
+    "fractie": null,
+    "relatie": "Indiener"
+   }
+  ],
+  "ministerie": "Infrastructuur en Waterstaat",
+  "besluiten": [
+   {
+    "soort": "Stemmen - zonder stemming aannemen",
+    "tekst": "Wetsvoorstel zonder stemming aangenomen.",
+    "stemmingssoort": null,
+    "datum": "2024-02-15",
+    "stemmen": []
+   },
+   {
+    "soort": "Controversieel - niet controversieel verklaren [geen Parlisproces] (commissie)",
+    "tekst": "Niet controversieel verklaren.",
+    "stemmingssoort": null,
+    "datum": "2023-10-25",
+    "stemmen": []
+   },
+   {
+    "soort": "Agenderen - plenair debat",
+    "tekst": "Agenderen voor plenair debat.",
+    "stemmingssoort": null,
+    "datum": "2024-02-07",
+    "stemmen": []
+   },
+   {
+    "soort": "LVIS - KB rondgezonden en gepubliceerd",
+    "tekst": "Koninklijke boodschap, met de erbij behorende stukken, is al rondgezonden en gepubliceerd.",
+    "stemmingssoort": null,
+    "datum": "2023-10-17",
+    "stemmen": []
+   },
+   {
+    "soort": "Inbreng - verslag wetsvoorstel",
+    "tekst": "Inbrengdatum voor het verslag vastgesteld op 14 december 2023.",
+    "stemmingssoort": null,
+    "datum": "2023-10-25",
+    "stemmen": []
+   },
+   {
+    "soort": "Leveren inbreng",
+    "tekst": "Inbreng geleverd.",
+    "stemmingssoort": null,
+    "datum": "2023-12-14",
+    "stemmen": []
+   },
+   {
+    "soort": "In handen van commissie stellen (algemeen)",
+    "tekst": "In handen gesteld van de vaste commissie voor Infrastructuur en Waterstaat",
+    "stemmingssoort": null,
+    "datum": "2023-10-17",
+    "stemmen": []
+   },
+   {
+    "soort": "Controversieel - niet controversieel verklaren [geen Parlisproces] (commissie)",
+    "tekst": "Niet controversieel verklaren.",
+    "stemmingssoort": null,
+    "datum": "2024-02-07",
+    "stemmen": []
+   },
+   {
+    "soort": "Aanmelden voor plenaire behandeling",
+    "tekst": "Als hamerstuk aanmelden voor plenaire behandeling.",
+    "stemmingssoort": null,
+    "datum": "2024-02-07",
+    "stemmen": []
+   }
+  ],
+  "uitslag": "aangenomen",
+  "stemtelling": null,
+  "sectoren": [
+   "ruimte-mobiliteit"
+  ],
+  "document": null,
+  "docId": null,
+  "bestand": null,
+  "volgnummer": null,
+  "tkLink": null,
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2023Z17507",
+  "debatten": []
+ },
+ {
   "id": "d57c56e5-d9b6-4519-8889-52172ada3fb1",
   "nummer": "2023Z16629",
   "soort": "Wetgeving",
@@ -231726,7 +234220,8 @@
   },
   "sectoren": [
    "circulair-vervuiling",
-   "klimaat-energie"
+   "klimaat-energie",
+   "ruimte-mobiliteit"
   ],
   "document": null,
   "docId": null,
@@ -234696,6 +237191,118 @@
   ]
  },
  {
+  "id": "181c2b94-475b-41ca-ac8b-6f2a06fb6888",
+  "nummer": "2022Z14804",
+  "soort": "Wetgeving",
+  "titel": "Wijziging van de Wet luchtvaart in verband met een informatieplicht voor luchthavenexploitanten en enkele technische verbeteringen",
+  "onderwerp": "Wijziging van de Wet luchtvaart in verband met een informatieplicht voor luchthavenexploitanten en enkele technische verbeteringen",
+  "citeertitel": null,
+  "gestartOp": "2022-07-07",
+  "vergaderjaar": "2021-2022",
+  "afgedaan": true,
+  "kabinetsappreciatie": null,
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 36168,
+    "toevoeging": null,
+    "titel": "Wijziging van de Wet luchtvaart in verband met een informatieplicht voor luchthavenexploitanten en enkele technische verbeteringen"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "M.G.J. Harbers",
+    "fractie": null,
+    "relatie": "Indiener"
+   }
+  ],
+  "ministerie": "Infrastructuur en Waterstaat",
+  "besluiten": [
+   {
+    "soort": "In handen van commissie stellen (algemeen)",
+    "tekst": "In handen gesteld van de vaste commissie voor Infrastructuur en Waterstaat",
+    "stemmingssoort": null,
+    "datum": "2022-09-06",
+    "stemmen": []
+   },
+   {
+    "soort": "Inbreng - verslag wetsvoorstel",
+    "tekst": "Inbrengdatum voor het verslag vaststellen op 12 oktober 2022.",
+    "stemmingssoort": null,
+    "datum": "2022-09-14",
+    "stemmen": []
+   },
+   {
+    "soort": "Leveren inbreng",
+    "tekst": "Inbreng geleverd.",
+    "stemmingssoort": null,
+    "datum": "2022-10-12",
+    "stemmen": []
+   },
+   {
+    "soort": "Inbreng - verslag wetsvoorstel",
+    "tekst": "Inbrengdatum voor het nader verslag vaststellen op 7 februari 2023. ",
+    "stemmingssoort": null,
+    "datum": "2023-01-25",
+    "stemmen": []
+   },
+   {
+    "soort": "Aanmelden voor plenaire behandeling",
+    "tekst": "Aanmelden voor plenaire behandeling.",
+    "stemmingssoort": null,
+    "datum": "2023-04-05",
+    "stemmen": []
+   },
+   {
+    "soort": "Leveren inbreng",
+    "tekst": "Inbreng geleverd.",
+    "stemmingssoort": null,
+    "datum": "2023-02-07",
+    "stemmen": []
+   },
+   {
+    "soort": "Stemmen - zonder stemming aannemen",
+    "tekst": "Wetsvoorstel zonder stemming aangenomen.",
+    "stemmingssoort": null,
+    "datum": "2024-02-15",
+    "stemmen": []
+   },
+   {
+    "soort": "LVIS - KB rondgezonden en gepubliceerd",
+    "tekst": "Koninklijke boodschap, met de erbij behorende stukken, is al rondgezonden en gepubliceerd.",
+    "stemmingssoort": null,
+    "datum": "2022-09-06",
+    "stemmen": []
+   },
+   {
+    "soort": "Controversieel - niet controversieel verklaren [geen Parlisproces] (commissie)",
+    "tekst": "Niet controversieel verklaren.",
+    "stemmingssoort": null,
+    "datum": "2023-09-07",
+    "stemmen": []
+   },
+   {
+    "soort": "Agenderen - plenair debat",
+    "tekst": "Agenderen voor plenair debat.",
+    "stemmingssoort": null,
+    "datum": "2023-04-05",
+    "stemmen": []
+   }
+  ],
+  "uitslag": "aangenomen",
+  "stemtelling": null,
+  "sectoren": [
+   "ruimte-mobiliteit"
+  ],
+  "document": null,
+  "docId": null,
+  "bestand": null,
+  "volgnummer": null,
+  "tkLink": null,
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2022Z14804",
+  "debatten": []
+ },
+ {
   "id": "b8463fc0-10e3-4d7f-8fc6-b017a83535b9",
   "nummer": "2022Z08764",
   "soort": "Wetgeving",
@@ -236906,6 +239513,111 @@
   "debatten": []
  },
  {
+  "id": "bb089e24-2d54-4bc1-ac7d-e069f6677d66",
+  "nummer": "2021Z03934",
+  "soort": "Wetgeving",
+  "titel": "Wijziging van de Wet luchtvaart ter implementatie van Uitvoeringsverordening (EU) nr. 2019/317 van de Commissie van 11 februari 2019 tot vaststelling van een prestatie- en heffingsregeling in het gemeenschappelijk Europees luchtruim en tot intrekking van Uitvoeringsverordeningen (EU) nr. 390/2013 en (EU) nr. 391/2013 (PbEU 2019, L 56/1)",
+  "onderwerp": "Wijziging van de Wet luchtvaart ter implementatie van Uitvoeringsverordening (EU) nr. 2019/317 van de Commissie van 11 februari 2019 tot vaststelling van een prestatie- en heffingsregeling in het gemeenschappelijk Europees luchtruim en tot intrekking van Uitvoeringsverordeningen (EU) nr. 390/2013 en (EU) nr. 391/2013 (PbEU 2019, L 56/1)",
+  "citeertitel": null,
+  "gestartOp": "2021-02-25",
+  "vergaderjaar": "2020-2021",
+  "afgedaan": true,
+  "kabinetsappreciatie": null,
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 35744,
+    "toevoeging": null,
+    "titel": "Wijziging van de Wet luchtvaart ter implementatie van Uitvoeringsverordening (EU) nr. 2019/317 van de Commissie van 11 februari 2019 tot vaststelling van een prestatie- en heffingsregeling in het gemeenschappelijk Europees luchtruim en tot intrekking van Uitvoeringsverordeningen (EU) nr. 390/2013 en (EU) nr. 391/2013 (PbEU 2019, L 56/1)"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "C. van Nieuwenhuizen Wijbenga",
+    "fractie": null,
+    "relatie": "Indiener"
+   }
+  ],
+  "ministerie": "Infrastructuur en Waterstaat",
+  "besluiten": [
+   {
+    "soort": "In handen van commissie stellen (algemeen)",
+    "tekst": "In handen gesteld van de vaste commissie voor Infrastructuur en Waterstaat",
+    "stemmingssoort": null,
+    "datum": "2021-03-10",
+    "stemmen": []
+   },
+   {
+    "soort": "LVIS - KB rondgezonden en gepubliceerd",
+    "tekst": "Koninklijke boodschap, met de erbij behorende stukken, is al rondgezonden en gepubliceerd.",
+    "stemmingssoort": null,
+    "datum": "2021-03-10",
+    "stemmen": []
+   },
+   {
+    "soort": "Stemmen - zonder stemming aannemen",
+    "tekst": "Wetsvoorstel zonder stemming aangenomen.",
+    "stemmingssoort": null,
+    "datum": "2021-05-12",
+    "stemmen": []
+   },
+   {
+    "soort": "[Vrij tekstveld / geen Parlisproces]",
+    "tekst": "Indien een blanco verslag kan worden opgesteld, zal het wetsvoorstel onverwijld worden aangemeld voor plenaire behandeling als hamerstuk.",
+    "stemmingssoort": null,
+    "datum": "2021-04-14",
+    "stemmen": []
+   },
+   {
+    "soort": "Inbreng - verslag wetsvoorstel",
+    "tekst": "Inbrengdatum voor het verslag vaststellen op 20 april 2021. De commissie heeft de verwachting uitgesproken een blanco verslag in te dienen.",
+    "stemmingssoort": null,
+    "datum": "2021-04-14",
+    "stemmen": []
+   },
+   {
+    "soort": "Agenderen - plenair debat",
+    "tekst": "Agenderen voor plenair debat.",
+    "stemmingssoort": null,
+    "datum": "2021-04-21",
+    "stemmen": []
+   },
+   {
+    "soort": "Leveren inbreng",
+    "tekst": "De commissie heeft een blanco verslag bij dit wetsvoorstel uitgebracht.",
+    "stemmingssoort": null,
+    "datum": "2021-04-20",
+    "stemmen": []
+   },
+   {
+    "soort": "[Vrij tekstveld / geen Parlisproces]",
+    "tekst": "Afzien van het laten opstellen van een wetgevingsrapport door de commissiestaf.",
+    "stemmingssoort": null,
+    "datum": "2021-04-14",
+    "stemmen": []
+   },
+   {
+    "soort": "Controversieel - niet controversieel verklaren [geen Parlisproces] (commissie)",
+    "tekst": "Niet controversieel verklaren.",
+    "stemmingssoort": null,
+    "datum": "2021-04-14",
+    "stemmen": []
+   }
+  ],
+  "uitslag": "aangenomen",
+  "stemtelling": null,
+  "sectoren": [
+   "ruimte-mobiliteit"
+  ],
+  "document": null,
+  "docId": null,
+  "bestand": null,
+  "volgnummer": null,
+  "tkLink": null,
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2021Z03934",
+  "debatten": []
+ },
+ {
   "id": "7f2eed3c-1dad-4bcd-a493-fb031a28c0b8",
   "nummer": "2020Z25872",
   "soort": "Wetgeving",
@@ -237130,6 +239842,104 @@
     "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2021A01993"
    }
   ]
+ },
+ {
+  "id": "71a18c04-0d21-4e81-9974-169742f6e411",
+  "nummer": "2020Z24760",
+  "soort": "Wetgeving",
+  "titel": "Verlenging van de termijn gedurende welke aanwijzingen krachtens de Luchtvaartwet van militaire luchtvaartterreinen hun geldigheid behouden en invoering van een jaarlijkse rapportageplicht",
+  "onderwerp": "Verlenging van de termijn gedurende welke aanwijzingen krachtens de Luchtvaartwet van militaire luchtvaartterreinen hun geldigheid behouden en invoering van een jaarlijkse rapportageplicht",
+  "citeertitel": null,
+  "gestartOp": "2020-12-10",
+  "vergaderjaar": "2020-2021",
+  "afgedaan": true,
+  "kabinetsappreciatie": null,
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 35674,
+    "toevoeging": null,
+    "titel": "Verlenging van de termijn gedurende welke aanwijzingen krachtens de Luchtvaartwet van militaire luchtvaartterreinen hun geldigheid behouden en invoering van een jaarlijkse rapportageplicht"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "B. Visser",
+    "fractie": null,
+    "relatie": "Indiener"
+   }
+  ],
+  "ministerie": "Defensie",
+  "besluiten": [
+   {
+    "soort": "Leveren inbreng",
+    "tekst": "Inbreng geleverd.",
+    "stemmingssoort": null,
+    "datum": "2021-02-10",
+    "stemmen": []
+   },
+   {
+    "soort": "LVIS - KB rondgezonden en gepubliceerd",
+    "tekst": "Koninklijke boodschap, met de erbij behorende stukken, is al rondgezonden en gepubliceerd.",
+    "stemmingssoort": null,
+    "datum": "2020-12-15",
+    "stemmen": []
+   },
+   {
+    "soort": "Aanmelden voor plenaire behandeling",
+    "tekst": "Aanmelden voor plenaire behandeling.",
+    "stemmingssoort": null,
+    "datum": "2021-04-15",
+    "stemmen": []
+   },
+   {
+    "soort": "Inbreng - verslag wetsvoorstel",
+    "tekst": "Inbrengdatum voor het verslag vaststellen op 10 februari 2021 te 12.00 uur.",
+    "stemmingssoort": null,
+    "datum": "2021-01-28",
+    "stemmen": []
+   },
+   {
+    "soort": "In handen van commissie stellen (algemeen)",
+    "tekst": "In handen gesteld van de vaste commissie voor Defensie",
+    "stemmingssoort": null,
+    "datum": "2020-12-15",
+    "stemmen": []
+   },
+   {
+    "soort": "Stemmen - zonder stemming aannemen",
+    "tekst": "Wetsvoorstel zonder stemming aangenomen.",
+    "stemmingssoort": null,
+    "datum": "2021-05-12",
+    "stemmen": []
+   },
+   {
+    "soort": "Agenderen - plenair debat",
+    "tekst": "Agenderen voor plenair debat.",
+    "stemmingssoort": null,
+    "datum": "2021-04-21",
+    "stemmen": []
+   },
+   {
+    "soort": "Aanhouden - tot de volgende procedurevergadering",
+    "tekst": "Niet controversieel verklaren.",
+    "stemmingssoort": null,
+    "datum": "2021-01-21",
+    "stemmen": []
+   }
+  ],
+  "uitslag": "aangenomen",
+  "stemtelling": null,
+  "sectoren": [
+   "ruimte-mobiliteit"
+  ],
+  "document": null,
+  "docId": null,
+  "bestand": null,
+  "volgnummer": null,
+  "tkLink": null,
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2020Z24760",
+  "debatten": []
  },
  {
   "id": "6ec01d83-4754-40ea-a4ca-6dc5add545cf",
@@ -239930,6 +242740,97 @@
   ]
  },
  {
+  "id": "cd8d251c-ac95-411e-acec-f69d78b10d92",
+  "nummer": "2020Z09384",
+  "soort": "Wetgeving",
+  "titel": "Wijziging van de Wet luchtvaart in verband met het inzetten van het instrument van een bestuurlijke boete om slotmisbruik op gecoördineerde luchthavens effectief te kunnen bestraffen",
+  "onderwerp": "Wijziging van de Wet luchtvaart in verband met het inzetten van het instrument van een bestuurlijke boete om slotmisbruik op gecoördineerde luchthavens effectief te kunnen bestraffen",
+  "citeertitel": null,
+  "gestartOp": "2020-05-26",
+  "vergaderjaar": "2019-2020",
+  "afgedaan": true,
+  "kabinetsappreciatie": null,
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 35469,
+    "toevoeging": null,
+    "titel": "Wijziging van de Wet luchtvaart in verband met het inzetten van het instrument van een bestuurlijke boete om slotmisbruik op gecoördineerde luchthavens effectief te kunnen bestraffen"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "C. van Nieuwenhuizen Wijbenga",
+    "fractie": null,
+    "relatie": "Indiener"
+   }
+  ],
+  "ministerie": "Infrastructuur en Waterstaat",
+  "besluiten": [
+   {
+    "soort": "Agenderen - plenair debat",
+    "tekst": "Agenderen voor plenair debat.",
+    "stemmingssoort": null,
+    "datum": "2020-11-04",
+    "stemmen": []
+   },
+   {
+    "soort": "Aanmelden voor plenaire behandeling",
+    "tekst": "Als hamerstuk aanmelden voor plenaire behandeling.",
+    "stemmingssoort": null,
+    "datum": "2020-11-04",
+    "stemmen": []
+   },
+   {
+    "soort": "Leveren inbreng",
+    "tekst": "Inbreng geleverd.",
+    "stemmingssoort": null,
+    "datum": "2020-09-02",
+    "stemmen": []
+   },
+   {
+    "soort": "Stemmen - zonder stemming aannemen",
+    "tekst": "Wetsvoorstel zonder stemming aangenomen.",
+    "stemmingssoort": null,
+    "datum": "2020-11-12",
+    "stemmen": []
+   },
+   {
+    "soort": "Inbreng - verslag wetsvoorstel",
+    "tekst": "Inbrengdatum voor het verslag vaststellen op 2 september 2020.",
+    "stemmingssoort": null,
+    "datum": "2020-06-03",
+    "stemmen": []
+   },
+   {
+    "soort": "LVIS - KB rondgezonden en gepubliceerd",
+    "tekst": "Koninklijke boodschap, met de erbij behorende stukken, is al rondgezonden en gepubliceerd.",
+    "stemmingssoort": null,
+    "datum": "2020-05-27",
+    "stemmen": []
+   },
+   {
+    "soort": "In handen van commissie stellen (algemeen)",
+    "tekst": "In handen gesteld van de vaste commissie voor Infrastructuur en Waterstaat",
+    "stemmingssoort": null,
+    "datum": "2020-05-27",
+    "stemmen": []
+   }
+  ],
+  "uitslag": "aangenomen",
+  "stemtelling": null,
+  "sectoren": [
+   "ruimte-mobiliteit"
+  ],
+  "document": null,
+  "docId": null,
+  "bestand": null,
+  "volgnummer": null,
+  "tkLink": null,
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2020Z09384",
+  "debatten": []
+ },
+ {
   "id": "5de2e2f7-7f5b-49cb-9bec-473ed4d54c54",
   "nummer": "2020Z08961",
   "soort": "Wetgeving",
@@ -240136,6 +243037,178 @@
     "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2020A05294"
    }
   ]
+ },
+ {
+  "id": "8a1104be-4f27-417c-aa3e-faf8b04135bb",
+  "nummer": "2020Z08442",
+  "soort": "Wetgeving",
+  "titel": "Regels over een tijdelijke voorziening voor de betekening van exploten op grond van het Wetboek van Burgerlijke Rechtsvordering en wijziging van de Loodsenwet, de Algemene wet inzake rijksbelastingen, de Invorderingswet 1990, de Algemene wet inkomensafhankelijke regelingen en de Luchtvaartwet BES in verband met de uitbraak van COVID-19 (Verzamelspoedwet COVID-19)",
+  "onderwerp": "Regels over een tijdelijke voorziening voor de betekening van exploten op grond van het Wetboek van Burgerlijke Rechtsvordering en wijziging van de Loodsenwet, de Algemene wet inzake rijksbelastingen, de Invorderingswet 1990, de Algemene wet inkomensafhankelijke regelingen en de Luchtvaartwet BES in verband met de uitbraak van COVID-19 (Verzamelspoedwet COVID-19)",
+  "citeertitel": "Verzamelspoedwet COVID-19",
+  "gestartOp": "2020-05-12",
+  "vergaderjaar": "2019-2020",
+  "afgedaan": true,
+  "kabinetsappreciatie": null,
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 35457,
+    "toevoeging": null,
+    "titel": "Regels over een tijdelijke voorziening voor de betekening van exploten op grond van het Wetboek van Burgerlijke Rechtsvordering en wijziging van de Loodsenwet, de Algemene wet inzake rijksbelastingen, de Invorderingswet 1990, de Algemene wet inkomensafhankelijke regelingen en de Luchtvaartwet BES in verband met de uitbraak van COVID-19 (Verzamelspoedwet COVID-19)"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "C. van Nieuwenhuizen Wijbenga",
+    "fractie": null,
+    "relatie": "Indiener"
+   }
+  ],
+  "ministerie": "Infrastructuur en Waterstaat",
+  "besluiten": [
+   {
+    "soort": "In handen van commissie stellen (algemeen)",
+    "tekst": "In handen gesteld van de vaste commissie voor Infrastructuur en Waterstaat ",
+    "stemmingssoort": null,
+    "datum": "2020-05-14",
+    "stemmen": []
+   },
+   {
+    "soort": "LVIS - KB rondgezonden en gepubliceerd",
+    "tekst": "Koninklijke boodschap, met de erbij behorende stukken, is al rondgezonden en gepubliceerd.",
+    "stemmingssoort": null,
+    "datum": "2020-05-14",
+    "stemmen": []
+   },
+   {
+    "soort": "Leveren inbreng",
+    "tekst": "Inbreng geleverd.",
+    "stemmingssoort": null,
+    "datum": "2020-05-18",
+    "stemmen": []
+   },
+   {
+    "soort": "[Vrij tekstveld / geen Parlisproces]",
+    "tekst": "Maandag 18 mei 12.00 uur is vastgesteld als inbrengdatum voor een wetsverslag en de regering zal worden verzocht uiterlijk maandag 25 mei de nota n.a.v. verslag aan de Kamer te doen toekomen.",
+    "stemmingssoort": null,
+    "datum": "2020-05-14",
+    "stemmen": []
+   },
+   {
+    "soort": "Stemmen - aangenomen",
+    "tekst": "Aangenomen.",
+    "stemmingssoort": "Met handopsteken",
+    "datum": "2020-05-26",
+    "stemmen": [
+     {
+      "fractie": "VVD",
+      "naam": "VVD",
+      "soort": "Voor",
+      "zetels": 32
+     },
+     {
+      "fractie": "PVV",
+      "naam": "PVV",
+      "soort": "Voor",
+      "zetels": 20
+     },
+     {
+      "fractie": "FVD",
+      "naam": "FVD",
+      "soort": "Voor",
+      "zetels": 2
+     },
+     {
+      "fractie": "CDA",
+      "naam": "CDA",
+      "soort": "Voor",
+      "zetels": 19
+     },
+     {
+      "fractie": "PvdA",
+      "naam": "PvdA",
+      "soort": "Voor",
+      "zetels": 9
+     },
+     {
+      "fractie": "Groep Krol/vKA",
+      "naam": "Groep Krol/vKA",
+      "soort": "Voor",
+      "zetels": 2
+     },
+     {
+      "fractie": "SGP",
+      "naam": "SGP",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "Van Haga",
+      "naam": "Van Haga",
+      "soort": "Voor",
+      "zetels": 1
+     },
+     {
+      "fractie": "50PLUS",
+      "naam": "50PLUS",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "SP",
+      "naam": "SP",
+      "soort": "Voor",
+      "zetels": 14
+     },
+     {
+      "fractie": "ChristenUnie",
+      "naam": "ChristenUnie",
+      "soort": "Voor",
+      "zetels": 5
+     },
+     {
+      "fractie": "GroenLinks",
+      "naam": "GroenLinks",
+      "soort": "Voor",
+      "zetels": 14
+     },
+     {
+      "fractie": "DENK",
+      "naam": "DENK",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "PvdD",
+      "naam": "PvdD",
+      "soort": "Voor",
+      "zetels": 4
+     },
+     {
+      "fractie": "D66",
+      "naam": "D66",
+      "soort": "Voor",
+      "zetels": 19
+     }
+    ]
+   }
+  ],
+  "uitslag": "aangenomen",
+  "stemtelling": {
+   "voor": 150,
+   "tegen": 0,
+   "datum": "2020-05-26"
+  },
+  "sectoren": [
+   "ruimte-mobiliteit"
+  ],
+  "document": null,
+  "docId": null,
+  "bestand": null,
+  "volgnummer": null,
+  "tkLink": null,
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2020Z08442",
+  "debatten": []
  },
  {
   "id": "e111c63b-eab8-42c6-a4b5-125140ad6eed",
@@ -240763,6 +243836,198 @@
   "volgnummer": null,
   "tkLink": null,
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2020Z04562",
+  "debatten": []
+ },
+ {
+  "id": "f95f7bff-066f-4aec-9f6d-d0ccf46684ec",
+  "nummer": "2020Z02521",
+  "soort": "Wetgeving",
+  "titel": "Wijziging van het Wetboek van Strafrecht BES ter uitvoering van het op 4 april 2014 te Montreal tot stand gekomen Protocol tot wijziging van het Verdrag inzake strafbare feiten en bepaalde andere handelingen begaan aan boord van luchtvaartuigen (Trb. 2019, 140 en Trb. 2020, 3)",
+  "onderwerp": "Wijziging van het Wetboek van Strafrecht BES ter uitvoering van het op 4 april 2014 te Montreal tot stand gekomen Protocol tot wijziging van het Verdrag inzake strafbare feiten en bepaalde andere handelingen begaan aan boord van luchtvaartuigen (Trb. 2019, 140 en Trb. 2020, 3)",
+  "citeertitel": null,
+  "gestartOp": "2020-02-08",
+  "vergaderjaar": "2019-2020",
+  "afgedaan": true,
+  "kabinetsappreciatie": null,
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 35390,
+    "toevoeging": null,
+    "titel": "Wijziging van het Wetboek van Strafrecht BES ter uitvoering van het op 4 april 2014 te Montreal tot stand gekomen Protocol tot wijziging van het Verdrag inzake strafbare feiten en bepaalde andere handelingen begaan aan boord van luchtvaartuigen (Trb. 2019, 140 en Trb. 2020, 3)"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "F.B.J. Grapperhaus",
+    "fractie": null,
+    "relatie": "Indiener"
+   }
+  ],
+  "ministerie": "Justitie en Veiligheid",
+  "besluiten": [
+   {
+    "soort": "Aanmelden voor plenaire behandeling",
+    "tekst": "Aanmelden voor plenaire behandeling (als hamerstuk).",
+    "stemmingssoort": null,
+    "datum": "2020-09-09",
+    "stemmen": []
+   },
+   {
+    "soort": "Inbreng - verslag wetsvoorstel",
+    "tekst": "Inbrengdatum voor het verslag vastgesteld op 12 maart 2020.",
+    "stemmingssoort": null,
+    "datum": "2020-02-19",
+    "stemmen": []
+   },
+   {
+    "soort": "Agenderen - plenair debat",
+    "tekst": "Agenderen voor plenair debat.",
+    "stemmingssoort": null,
+    "datum": "2020-09-10",
+    "stemmen": []
+   },
+   {
+    "soort": "LVIS - KB rondgezonden en gepubliceerd",
+    "tekst": "Koninklijke boodschap, met de erbij behorende stukken, is al rondgezonden en gepubliceerd.",
+    "stemmingssoort": null,
+    "datum": "2020-02-11",
+    "stemmen": []
+   },
+   {
+    "soort": "Stemmen - zonder stemming aannemen",
+    "tekst": "Wetsvoorstel zonder stemming aangenomen.",
+    "stemmingssoort": null,
+    "datum": "2020-09-17",
+    "stemmen": []
+   },
+   {
+    "soort": "In handen van commissie stellen (algemeen)",
+    "tekst": "In handen gesteld van de vaste commissie voor Justitie en Veiligheid",
+    "stemmingssoort": null,
+    "datum": "2020-02-11",
+    "stemmen": []
+   },
+   {
+    "soort": "Leveren inbreng",
+    "tekst": "Inbreng geleverd.",
+    "stemmingssoort": null,
+    "datum": "2020-03-12",
+    "stemmen": []
+   }
+  ],
+  "uitslag": "aangenomen",
+  "stemtelling": null,
+  "sectoren": [
+   "ruimte-mobiliteit"
+  ],
+  "document": null,
+  "docId": null,
+  "bestand": null,
+  "volgnummer": null,
+  "tkLink": null,
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2020Z02521",
+  "debatten": []
+ },
+ {
+  "id": "c70d8b70-ae96-493d-b556-f4625fe7718c",
+  "nummer": "2020Z02522",
+  "soort": "Wetgeving",
+  "titel": "Goedkeuring van het op 4 april 2014 te Montreal tot stand gekomen Protocol tot wijziging van het Verdrag inzake strafbare feiten en bepaalde andere handelingen begaan aan boord van luchtvaartuigen (Trb. 2019, 140 en Trb. 2020, 3)",
+  "onderwerp": "Goedkeuring van het op 4 april 2014 te Montreal tot stand gekomen Protocol tot wijziging van het Verdrag inzake strafbare feiten en bepaalde andere handelingen begaan aan boord van luchtvaartuigen (Trb. 2019, 140 en Trb. 2020, 3)",
+  "citeertitel": null,
+  "gestartOp": "2020-02-08",
+  "vergaderjaar": "2019-2020",
+  "afgedaan": true,
+  "kabinetsappreciatie": null,
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 35391,
+    "toevoeging": "(R2144)",
+    "titel": "Goedkeuring van het op 4 april 2014 te Montreal tot stand gekomen Protocol tot wijziging van het Verdrag inzake strafbare feiten en bepaalde andere handelingen begaan aan boord van luchtvaartuigen (Trb. 2019, 140 en Trb. 2020, 3)"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "F.B.J. Grapperhaus",
+    "fractie": null,
+    "relatie": "Medeindiener"
+   },
+   {
+    "naam": "C. van Nieuwenhuizen Wijbenga",
+    "fractie": null,
+    "relatie": "Indiener"
+   },
+   {
+    "naam": "S.A. Blok",
+    "fractie": null,
+    "relatie": "Medeindiener"
+   }
+  ],
+  "ministerie": "Infrastructuur en Waterstaat",
+  "besluiten": [
+   {
+    "soort": "In handen van commissie stellen (algemeen)",
+    "tekst": "In handen gesteld van de vaste commissie voor Infrastructuur en Waterstaat",
+    "stemmingssoort": null,
+    "datum": "2020-02-11",
+    "stemmen": []
+   },
+   {
+    "soort": "Stemmen - zonder stemming aannemen",
+    "tekst": "Wetsvoorstel zonder stemming aangenomen.",
+    "stemmingssoort": null,
+    "datum": "2020-10-08",
+    "stemmen": []
+   },
+   {
+    "soort": "Agenderen - plenair debat",
+    "tekst": "Agenderen voor plenair debat.",
+    "stemmingssoort": null,
+    "datum": "2020-09-10",
+    "stemmen": []
+   },
+   {
+    "soort": "Aanmelden voor plenaire behandeling",
+    "tekst": "Als hamerstuk aanmelden voor plenaire behandeling.",
+    "stemmingssoort": null,
+    "datum": "2020-09-09",
+    "stemmen": []
+   },
+   {
+    "soort": "Leveren inbreng",
+    "tekst": "Inbreng geleverd.",
+    "stemmingssoort": null,
+    "datum": "2020-03-16",
+    "stemmen": []
+   },
+   {
+    "soort": "LVIS - KB rondgezonden en gepubliceerd",
+    "tekst": "Koninklijke boodschap, met de erbij behorende stukken, is al rondgezonden en gepubliceerd.",
+    "stemmingssoort": null,
+    "datum": "2020-02-11",
+    "stemmen": []
+   },
+   {
+    "soort": "Inbreng - verslag wetsvoorstel",
+    "tekst": "Inbrengdatum voor het (eventuele blanco) verslag vaststellen op 16 maart 2020.",
+    "stemmingssoort": null,
+    "datum": "2020-02-19",
+    "stemmen": []
+   }
+  ],
+  "uitslag": "aangenomen",
+  "stemtelling": null,
+  "sectoren": [
+   "ruimte-mobiliteit"
+  ],
+  "document": null,
+  "docId": null,
+  "bestand": null,
+  "volgnummer": null,
+  "tkLink": null,
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2020Z02522",
   "debatten": []
  },
  {

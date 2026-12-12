@@ -3013,6 +3013,162 @@
    "kamer": "Eerste Kamer"
   }
  ],
+ "35390": [
+  {
+   "volgnummer": 1,
+   "soort": "Koninklijke boodschap",
+   "titel": "Koninklijke boodschap",
+   "datum": "2020-02-08",
+   "document": "2020D05277",
+   "docId": "cef87db7-c753-4f92-98b5-0d38edb60ab6",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020Z02521&did=2020D05277"
+  },
+  {
+   "volgnummer": 2,
+   "soort": "Voorstel van wet",
+   "titel": "Voorstel van wet",
+   "datum": "2020-02-08",
+   "document": "2020D05264",
+   "docId": "067e3912-a24d-4908-9ac0-36d5a4354a18",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020Z02521&did=2020D05264"
+  },
+  {
+   "volgnummer": 3,
+   "soort": "Memorie van toelichting",
+   "titel": "Memorie van toelichting",
+   "datum": "2020-02-08",
+   "document": "2020D05266",
+   "docId": "5d541cd8-8365-4a99-9984-b994ea92962e",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020Z02521&did=2020D05266"
+  },
+  {
+   "volgnummer": 4,
+   "soort": "Advies Afdeling advisering Raad van State en Nader rapport",
+   "titel": "Advies Afdeling advisering Raad van State en Nader rapport",
+   "datum": "2020-02-08",
+   "document": "2020D05267",
+   "docId": "3386a25d-39d3-4682-803a-261cac064544",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020Z02521&did=2020D05267"
+  },
+  {
+   "volgnummer": 5,
+   "soort": "Verslag (initiatief)wetsvoorstel (nader)",
+   "titel": "Verslag",
+   "datum": "2020-03-12",
+   "document": "2020D10323",
+   "docId": "c5fe1e6f-75f0-494b-ab5b-7e48cb744cd2",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020Z02521&did=2020D10323"
+  },
+  {
+   "volgnummer": 6,
+   "soort": "Nota n.a.v. het (nader/tweede nader/enz.) verslag",
+   "titel": "Nota naar aanleiding van het verslag",
+   "datum": "2020-07-06",
+   "document": "2020D28736",
+   "docId": "5c5b9a9d-7609-49d4-b37b-74472af4ffeb",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020Z02521&did=2020D28736"
+  },
+  {
+   "volgnummer": "A",
+   "soort": "Verslag",
+   "titel": "Eindverslag",
+   "datum": "2020-09-29",
+   "link": "https://zoek.officielebekendmakingen.nl/kst-35390-A.html",
+   "kamer": "Eerste Kamer"
+  },
+  {
+   "volgnummer": null,
+   "soort": "Staatsblad",
+   "titel": "Wet van 7 oktober 2020 tot wijziging van het Wetboek van Strafrecht BES ter uitvoering van het op 4 april 2014 te Montreal tot stand gekomen Protocol tot wijziging van het Verdrag inzake strafbare feiten en bepaalde andere handelingen begaan aan boord van luchtvaartuigen (Trb. 2019, 140 en Trb. 2020, 3)",
+   "datum": "2020-10-23",
+   "link": "https://zoek.officielebekendmakingen.nl/stb-2020-395.html",
+   "kamer": "Staatsblad"
+  }
+ ],
+ "35391": [
+  {
+   "volgnummer": 1,
+   "soort": "Koninklijke boodschap",
+   "titel": "Koninklijke boodschap",
+   "datum": "2020-02-08",
+   "document": "2020D05288",
+   "docId": "8a9efe7e-c07a-4736-af15-c16f2f1aba4e",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020Z02522&did=2020D05288"
+  },
+  {
+   "volgnummer": 2,
+   "soort": "Voorstel van wet",
+   "titel": "Voorstel van Rijkswet",
+   "datum": "2020-02-08",
+   "document": "2020D05274",
+   "docId": "b60e6a77-3e6f-4d41-b3ea-87207239b91b",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020Z02522&did=2020D05274"
+  },
+  {
+   "volgnummer": 3,
+   "soort": "Memorie van toelichting",
+   "titel": "Memorie van toelichting",
+   "datum": "2020-02-08",
+   "document": "2020D05276",
+   "docId": "31260f62-a51b-44a5-b1c4-9edf4505b367",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020Z02522&did=2020D05276"
+  },
+  {
+   "volgnummer": 4,
+   "soort": "Advies Afdeling advisering Raad van State en Nader rapport",
+   "titel": "Advies Afdeling advisering Raad van State van het Koninkrijk en Nader rapport",
+   "datum": "2020-02-08",
+   "document": "2020D05279",
+   "docId": "3b060023-f599-4af0-962e-b1255ba1cbd8",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020Z02522&did=2020D05279"
+  },
+  {
+   "volgnummer": 5,
+   "soort": "Verslag (initiatief)wetsvoorstel (nader)",
+   "titel": "Verslag",
+   "datum": "2020-03-17",
+   "document": "2020D10786",
+   "docId": "d164953c-83d1-446b-a292-b090b7020339",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020Z02522&did=2020D10786"
+  },
+  {
+   "volgnummer": 6,
+   "soort": "Nota n.a.v. het (nader/tweede nader/enz.) verslag",
+   "titel": "Nota naar aanleiding van het verslag",
+   "datum": "2020-07-09",
+   "document": "2020D27836",
+   "docId": "071e135a-a333-47cf-8911-d5b6f143c292",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020Z02522&did=2020D27836"
+  },
+  {
+   "volgnummer": "A",
+   "soort": "Verslag",
+   "titel": "Eindverslag",
+   "datum": "2020-10-27",
+   "link": "https://zoek.officielebekendmakingen.nl/kst-35391-A.html",
+   "kamer": "Eerste Kamer"
+  },
+  {
+   "volgnummer": null,
+   "soort": "Staatsblad",
+   "titel": "Rijkswet van 4 november 2020, houdende goedkeuring van het op 4 april 2014 te Montreal tot stand gekomen Protocol tot wijziging van het Verdrag inzake strafbare feiten en bepaalde andere handelingen begaan aan boord van luchtvaartuigen (Trb. 2019, 140 en Trb. 2020, 3)",
+   "datum": "2020-12-01",
+   "link": "https://zoek.officielebekendmakingen.nl/stb-2020-485.html",
+   "kamer": "Staatsblad"
+  }
+ ],
  "35407": [
   {
    "volgnummer": 1,
@@ -3299,6 +3455,256 @@
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020Z07207&did=2020D50405"
   }
  ],
+ "35457": [
+  {
+   "volgnummer": 1,
+   "soort": "Koninklijke boodschap",
+   "titel": "Koninklijke boodschap",
+   "datum": "2020-05-12",
+   "document": "2020D18086",
+   "docId": "a8f22ba6-70d6-4a12-aebf-2266b196d6e9",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020Z08442&did=2020D18086"
+  },
+  {
+   "volgnummer": 2,
+   "soort": "Voorstel van wet",
+   "titel": "Voorstel van wet",
+   "datum": "2020-05-12",
+   "document": "2020D18061",
+   "docId": "d0f19181-471f-4183-9192-5131e5d50434",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020Z08442&did=2020D18061"
+  },
+  {
+   "volgnummer": 3,
+   "soort": "Memorie van toelichting",
+   "titel": "Memorie van toelichting",
+   "datum": "2020-05-12",
+   "document": "2020D18062",
+   "docId": "09dc9767-3066-450b-976e-61a699048b6c",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020Z08442&did=2020D18062"
+  },
+  {
+   "volgnummer": 4,
+   "soort": "Advies Afdeling advisering Raad van State en Nader rapport",
+   "titel": "Advies Afdeling advisering Raad van State en nader rapport",
+   "datum": "2020-05-12",
+   "document": "2020D18067",
+   "docId": "18b0d5ea-2d9c-4c32-b512-2d133d96d612",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020Z08442&did=2020D18067"
+  },
+  {
+   "volgnummer": 5,
+   "soort": "Verslag (initiatief)wetsvoorstel (nader)",
+   "titel": "Verslag",
+   "datum": "2020-05-18",
+   "document": "2020D19026",
+   "docId": "f19f6a84-1116-4ae8-8553-d4b98b545802",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020Z08442&did=2020D19026"
+  },
+  {
+   "volgnummer": 8,
+   "soort": "Nota n.a.v. het (nader/tweede nader/enz.) verslag",
+   "titel": "Nota naar aanleiding van het verslag",
+   "datum": "2020-05-20",
+   "document": "2020D19632",
+   "docId": "77d5cd84-7917-4579-a54d-a8895ce0446b",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020Z08442&did=2020D19632"
+  },
+  {
+   "volgnummer": 9,
+   "soort": "Nota van wijziging",
+   "titel": "Nota van wijziging",
+   "datum": "2020-05-26",
+   "document": "2020D20159",
+   "docId": "a216911b-40d8-41cd-b073-0a03eb97b801",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020Z08442&did=2020D20159"
+  },
+  {
+   "volgnummer": 10,
+   "soort": "Brief regering",
+   "titel": "Reactie op het verzoek om de Kamer uitgesproken betrokken te laten zijn bij wijzigingen in de rentepercentages",
+   "datum": "2020-05-26",
+   "document": "2020D20273",
+   "docId": "2907d740-80bd-4f71-8116-8ec28ad5dbcb",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020Z09423&did=2020D20273"
+  },
+  {
+   "volgnummer": "A",
+   "soort": "Voorstel van wet",
+   "titel": "Gewijzigd voorstel van wet",
+   "datum": "2020-05-26",
+   "link": "https://zoek.officielebekendmakingen.nl/kst-35457-A.html",
+   "kamer": "Eerste Kamer"
+  },
+  {
+   "volgnummer": "B",
+   "soort": "Verslag",
+   "titel": "Verslag",
+   "datum": "2020-06-04",
+   "link": "https://zoek.officielebekendmakingen.nl/kst-35457-B.html",
+   "kamer": "Eerste Kamer"
+  },
+  {
+   "volgnummer": "C",
+   "soort": "Overig",
+   "titel": "Nota naar aanleiding van het verslag",
+   "datum": "2020-06-05",
+   "link": "https://zoek.officielebekendmakingen.nl/kst-35457-C.html",
+   "kamer": "Eerste Kamer"
+  },
+  {
+   "volgnummer": null,
+   "soort": "Staatsblad",
+   "titel": "Wet van 17 juni 2020, houdende regels over een tijdelijke voorziening voor de betekening van exploten op grond van het Wetboek van Burgerlijke Rechtsvordering en wijziging van de Loodsenwet, de Algemene wet inzake rijksbelastingen, de Invorderingswet 1990, de Algemene wet inkomensafhankelijke regelingen en de Luchtvaartwet BES in verband met de uitbraak van COVID-19 (Verzamelspoedwet COVID-19)",
+   "datum": "2020-06-22",
+   "link": "https://zoek.officielebekendmakingen.nl/stb-2020-195.html",
+   "kamer": "Staatsblad"
+  },
+  {
+   "volgnummer": "E",
+   "soort": "Brief",
+   "titel": "Brief van de minister voor Rechtsbescherming ter aanbieding van het Besluit tot wijziging van enkele vervaldata van wettelijke voorzieningen die zijn getroffen in verband met de uitbraak van COVID-19",
+   "datum": "2020-08-19",
+   "link": "https://zoek.officielebekendmakingen.nl/kst-35434-E.html",
+   "kamer": "Eerste Kamer"
+  },
+  {
+   "volgnummer": "G",
+   "soort": "Brief",
+   "titel": "Brief van de minister voor Rechtsbescherming ter aanbieding van het Besluit tot wijziging van enkele vervaldata van wettelijke voorzieningen die zijn getroffen in verband met de uitbraak van COVID-19",
+   "datum": "2020-09-18",
+   "link": "https://zoek.officielebekendmakingen.nl/kst-35434-G.html",
+   "kamer": "Eerste Kamer"
+  },
+  {
+   "volgnummer": "H",
+   "soort": "Brief",
+   "titel": "Brief van de minister voor Rechtsbescherming ter aanbieding van de voorhang van het derde verlengingsbesluit tijdelijke COVID-19-voorzieningen",
+   "datum": "2020-11-13",
+   "link": "https://zoek.officielebekendmakingen.nl/kst-35434-H.html",
+   "kamer": "Eerste Kamer"
+  },
+  {
+   "volgnummer": "I",
+   "soort": "Brief",
+   "titel": "Brief van de minister voor Rechtsbescherming ter aanbieding van de voorhang van het vierde verlengingsbesluit tijdelijke COVID-19-voorzieningen",
+   "datum": "2021-01-12",
+   "link": "https://zoek.officielebekendmakingen.nl/kst-35434-I.html",
+   "kamer": "Eerste Kamer"
+  },
+  {
+   "volgnummer": "J",
+   "soort": "Brief",
+   "titel": "Brief van de minister voor Rechtsbescherming ter aanbieding van de voorhang van het vijfde verlengingsbesluit tijdelijke COVID-19-voorzieningen",
+   "datum": "2021-03-12",
+   "link": "https://zoek.officielebekendmakingen.nl/kst-35434-J.html",
+   "kamer": "Eerste Kamer"
+  },
+  {
+   "volgnummer": "K",
+   "soort": "Brief",
+   "titel": "Brief van de minister voor Rechtsbescherming over voorhang van het 6e verlengingsbesluit tijdelijke COVID-19-voorzieningen",
+   "datum": "2021-05-12",
+   "link": "https://zoek.officielebekendmakingen.nl/kst-35434-K.html",
+   "kamer": "Eerste Kamer"
+  },
+  {
+   "volgnummer": "M",
+   "soort": "Brief",
+   "titel": "Brief van de minister voor Rechtsbescherming ter aanbieding het 8e verlengingsbesluit tijdelijke COVID-19-voorzieningen",
+   "datum": "2021-09-20",
+   "link": "https://zoek.officielebekendmakingen.nl/kst-35434-M.html",
+   "kamer": "Eerste Kamer"
+  },
+  {
+   "volgnummer": "N",
+   "soort": "Brief",
+   "titel": "Brief van de minister voor Rechtsbescherming ter aanbieding het 9e verlengingsbesluit tijdelijke COVID-19-voorzieningen",
+   "datum": "2021-11-11",
+   "link": "https://zoek.officielebekendmakingen.nl/kst-35434-N.html",
+   "kamer": "Eerste Kamer"
+  },
+  {
+   "volgnummer": "O",
+   "soort": "Brief",
+   "titel": "Brief van de minister voor Rechtsbescherming ter aanbieding van het 10e verlengingsbesluit tijdelijke COVID-19-voorzieningen",
+   "datum": "2022-01-14",
+   "link": "https://zoek.officielebekendmakingen.nl/kst-35434-O.html",
+   "kamer": "Eerste Kamer"
+  },
+  {
+   "volgnummer": "P",
+   "soort": "Brief",
+   "titel": "Brief van de minister voor Rechtsbescherming ter aanbieding van het 11e verlengingsbesluit tijdelijke COVID-19-voorzieningen",
+   "datum": "2022-03-14",
+   "link": "https://zoek.officielebekendmakingen.nl/kst-35434-P.html",
+   "kamer": "Eerste Kamer"
+  },
+  {
+   "volgnummer": "R",
+   "soort": "Brief",
+   "titel": "Brief van de minister voor Rechtsbescherming ter aanbieding van het 12e verlengingsbesluit tijdelijke COVID-19-voorzieningen",
+   "datum": "2022-05-13",
+   "link": "https://zoek.officielebekendmakingen.nl/kst-35434-R.html",
+   "kamer": "Eerste Kamer"
+  },
+  {
+   "volgnummer": "S",
+   "soort": "Brief",
+   "titel": "Brief van de minister voor Rechtsbescherming ter aanbieding van het 13e verlengingsbesluit tijdelijke COVID-19-voorzieningen",
+   "datum": "2022-07-06",
+   "link": "https://zoek.officielebekendmakingen.nl/kst-35434-S.html",
+   "kamer": "Eerste Kamer"
+  },
+  {
+   "volgnummer": "T",
+   "soort": "Brief",
+   "titel": "Brief van de minister voor Rechtsbescherming ter aanbieding van het 14e verlengingsbesluit tijdelijke COVID-19-voorzieningen",
+   "datum": "2022-09-19",
+   "link": "https://zoek.officielebekendmakingen.nl/kst-35434-T.html",
+   "kamer": "Eerste Kamer"
+  },
+  {
+   "volgnummer": "U",
+   "soort": "Verslag",
+   "titel": "Verslag van een schriftelijk overleg met de minister voor Rechtsbescherming over het dertiende verlengingsbesluit tijdelijke COVID-19-voorzieningen",
+   "datum": "2022-10-25",
+   "link": "https://zoek.officielebekendmakingen.nl/kst-35434-U.html",
+   "kamer": "Eerste Kamer"
+  },
+  {
+   "volgnummer": "V",
+   "soort": "Brief",
+   "titel": "Brief van de minister voor Rechtsbescherming ter aanbieding van het vijftiende verlengingsbesluit tijdelijke COVID-19-voorzieningen",
+   "datum": "2022-11-18",
+   "link": "https://zoek.officielebekendmakingen.nl/kst-35434-V.html",
+   "kamer": "Eerste Kamer"
+  },
+  {
+   "volgnummer": "W",
+   "soort": "Verslag",
+   "titel": "Verslag van een nader schriftelijk overleg met de minister voor Rechtsbescherming over het vervallen van de tijdelijke voorzieningen COVID-19",
+   "datum": "2022-12-08",
+   "link": "https://zoek.officielebekendmakingen.nl/kst-35434-W.html",
+   "kamer": "Eerste Kamer"
+  },
+  {
+   "volgnummer": "X",
+   "soort": "Brief",
+   "titel": "Brief van de minister voor Rechtsbescherming ter aanbieding van het zestiende verlengingsbesluit tijdelijke COVID-19-voorzieningen",
+   "datum": "2023-01-19",
+   "link": "https://zoek.officielebekendmakingen.nl/kst-35434-X.html",
+   "kamer": "Eerste Kamer"
+  }
+ ],
  "35462": [
   {
    "volgnummer": 1,
@@ -3422,6 +3828,84 @@
    "titel": "Wet van 27 januari 2021 tot wijziging van de Mijnbouwwet (het verwijderen of hergebruiken van mijnbouwwerken en investeringsaftrek)",
    "datum": "2021-02-25",
    "link": "https://zoek.officielebekendmakingen.nl/stb-2021-92.html",
+   "kamer": "Staatsblad"
+  }
+ ],
+ "35469": [
+  {
+   "volgnummer": 1,
+   "soort": "Koninklijke boodschap",
+   "titel": "Koninklijke boodschap",
+   "datum": "2020-05-26",
+   "document": "2020D20252",
+   "docId": "be6fbfb1-2fe5-4771-b990-12f6f55bd132",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020Z09384&did=2020D20252"
+  },
+  {
+   "volgnummer": 2,
+   "soort": "Voorstel van wet",
+   "titel": "Voorstel van wet",
+   "datum": "2020-05-26",
+   "document": "2020D20200",
+   "docId": "53b2b589-4b96-4ffd-b910-8dbb8dfa5264",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020Z09384&did=2020D20200"
+  },
+  {
+   "volgnummer": 3,
+   "soort": "Memorie van toelichting",
+   "titel": "Memorie van toelichting",
+   "datum": "2020-05-26",
+   "document": "2020D20201",
+   "docId": "968d50a9-7543-4828-b313-27217e0a3cd7",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020Z09384&did=2020D20201"
+  },
+  {
+   "volgnummer": 4,
+   "soort": "Advies Afdeling advisering Raad van State en Nader rapport",
+   "titel": "Advies Afdeling advisering Raad van State en Nader",
+   "datum": "2020-05-26",
+   "document": "2020D20204",
+   "docId": "0fce48f0-b99f-4457-b39c-953cc19d0a35",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020Z09384&did=2020D20204"
+  },
+  {
+   "volgnummer": 5,
+   "soort": "Verslag (initiatief)wetsvoorstel (nader)",
+   "titel": "Verslag",
+   "datum": "2020-09-02",
+   "document": "2020D33378",
+   "docId": "f4d4320f-e6b2-4391-9b30-e9689be8beaf",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020Z09384&did=2020D33378"
+  },
+  {
+   "volgnummer": 6,
+   "soort": "Nota n.a.v. het (nader/tweede nader/enz.) verslag",
+   "titel": "Nota naar aanleiding van het verslag",
+   "datum": "2020-10-12",
+   "document": "2020D40025",
+   "docId": "df13db82-e4fa-4002-9d0f-ce9ae1bd8c41",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020Z09384&did=2020D40025"
+  },
+  {
+   "volgnummer": "A",
+   "soort": "Verslag",
+   "titel": "Eindverslag",
+   "datum": "2020-11-24",
+   "link": "https://zoek.officielebekendmakingen.nl/kst-35469-A.html",
+   "kamer": "Eerste Kamer"
+  },
+  {
+   "volgnummer": null,
+   "soort": "Staatsblad",
+   "titel": "Wet van 2 december 2020 tot wijziging van de Wet luchtvaart in verband met het inzetten van het instrument van een bestuurlijke boete om slotmisbruik op gecoördineerde luchthavens effectief te kunnen bestraffen",
+   "datum": "2021-02-10",
+   "link": "https://zoek.officielebekendmakingen.nl/stb-2021-56.html",
    "kamer": "Staatsblad"
   }
  ],
@@ -5875,6 +6359,84 @@
    "kamer": "Eerste Kamer"
   }
  ],
+ "35674": [
+  {
+   "volgnummer": 1,
+   "soort": "Koninklijke boodschap",
+   "titel": "Koninklijke boodschap",
+   "datum": "2020-12-10",
+   "document": "2020D51989",
+   "docId": "a3dba049-b7b6-4af2-8deb-bf847aa971ab",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020Z24760&did=2020D51989"
+  },
+  {
+   "volgnummer": 2,
+   "soort": "Voorstel van wet",
+   "titel": "Voorstel van wet",
+   "datum": "2020-12-10",
+   "document": "2020D51946",
+   "docId": "0fe8cfa7-bc01-4675-aafe-0a4e221659cd",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020Z24760&did=2020D51946"
+  },
+  {
+   "volgnummer": 3,
+   "soort": "Memorie van toelichting",
+   "titel": "Memorie van toelichting",
+   "datum": "2020-12-10",
+   "document": "2020D51947",
+   "docId": "9a1095da-0eaf-4868-a764-ae77085cc7a7",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020Z24760&did=2020D51947"
+  },
+  {
+   "volgnummer": 4,
+   "soort": "Advies Afdeling advisering Raad van State en Nader rapport",
+   "titel": "Advies Afdeling advisering Raad van State en Nader rapport",
+   "datum": "2020-12-10",
+   "document": "2020D51948",
+   "docId": "4e9de2f2-ea73-49a3-881a-b0f719a8d675",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020Z24760&did=2020D51948"
+  },
+  {
+   "volgnummer": 5,
+   "soort": "Verslag (initiatief)wetsvoorstel (nader)",
+   "titel": "Verslag",
+   "datum": "2021-02-10",
+   "document": "2021D06161",
+   "docId": "19ec77fb-2378-4f04-b0bf-b8f2855b72d9",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020Z24760&did=2021D06161"
+  },
+  {
+   "volgnummer": 6,
+   "soort": "Nota n.a.v. het (nader/tweede nader/enz.) verslag",
+   "titel": "Nota naar aanleiding van het verslag",
+   "datum": "2021-04-13",
+   "document": "2021D12716",
+   "docId": "d0997306-dd05-4e7d-9be1-6794820c3dc5",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020Z24760&did=2021D12716"
+  },
+  {
+   "volgnummer": "A",
+   "soort": "Verslag",
+   "titel": "Eindverslag",
+   "datum": "2021-05-25",
+   "link": "https://zoek.officielebekendmakingen.nl/kst-35674-A.html",
+   "kamer": "Eerste Kamer"
+  },
+  {
+   "volgnummer": null,
+   "soort": "Staatsblad",
+   "titel": "Wet van 2 juni 2021, houdende verlenging van de termijn gedurende welke aanwijzingen krachtens de Luchtvaartwet van militaire luchtvaartterreinen hun geldigheid behouden en invoering van een jaarlijkse rapportageplicht",
+   "datum": "2021-06-18",
+   "link": "https://zoek.officielebekendmakingen.nl/stb-2021-282.html",
+   "kamer": "Staatsblad"
+  }
+ ],
  "35693": [
   {
    "volgnummer": 1,
@@ -5950,6 +6512,74 @@
    "titel": "Wet van 7 juli 2021 tot wijziging van de Wet voorraadvorming aardolieproducten 2012 in verband met de implementatie van Uitvoeringsrichtlijn 2018/1581/EU",
    "datum": "2021-07-22",
    "link": "https://zoek.officielebekendmakingen.nl/stb-2021-369.html",
+   "kamer": "Staatsblad"
+  }
+ ],
+ "35744": [
+  {
+   "volgnummer": 1,
+   "soort": "Koninklijke boodschap",
+   "titel": "Koninklijke boodschap",
+   "datum": "2021-02-25",
+   "document": "2021D08580",
+   "docId": "fc0f2b5e-221c-45eb-a576-517aa3820b6c",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2021Z03934&did=2021D08580"
+  },
+  {
+   "volgnummer": 2,
+   "soort": "Voorstel van wet",
+   "titel": "Voorstel van wet",
+   "datum": "2021-02-25",
+   "document": "2021D08574",
+   "docId": "4e47370f-4c8b-476e-8fb4-ed71ab6bcdc1",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2021Z03934&did=2021D08574"
+  },
+  {
+   "volgnummer": 3,
+   "soort": "Memorie van toelichting",
+   "titel": "Memorie van toelichting",
+   "datum": "2021-02-25",
+   "document": "2021D08575",
+   "docId": "b3e706ab-6094-4033-abda-353b8ea2ba8f",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2021Z03934&did=2021D08575"
+  },
+  {
+   "volgnummer": 4,
+   "soort": "Advies Afdeling advisering Raad van State en Nader rapport",
+   "titel": "Advies Afdeling advisering Raad van State en Nader rapport",
+   "datum": "2021-02-25",
+   "document": "2021D08576",
+   "docId": "933b0bb3-e66c-4592-af53-02a70b1ce2b5",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2021Z03934&did=2021D08576"
+  },
+  {
+   "volgnummer": 5,
+   "soort": "Verslag (initiatief)wetsvoorstel (nader)",
+   "titel": "Verslag (blanco)",
+   "datum": "2021-04-20",
+   "document": "2021D14483",
+   "docId": "686f7ac7-6328-438e-9bed-fb40c98775f7",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2021Z03934&did=2021D14483"
+  },
+  {
+   "volgnummer": "A",
+   "soort": "Verslag",
+   "titel": "Eindverslag",
+   "datum": "2021-05-25",
+   "link": "https://zoek.officielebekendmakingen.nl/kst-35744-A.html",
+   "kamer": "Eerste Kamer"
+  },
+  {
+   "volgnummer": null,
+   "soort": "Staatsblad",
+   "titel": "Wet van 2 juni 2021 tot wijziging van de Wet luchtvaart ter implementatie van Uitvoeringsverordening (EU) nr. 2019/317 van de Commissie van 11 februari 2019 tot vaststelling van een prestatie- en heffingsregeling in het gemeenschappelijk Europees luchtruim en tot intrekking van Uitvoeringsverordeningen (EU) nr. 390/2013 en (EU) nr. 391/2013 (PbEU 2019, L 56/1)",
+   "datum": "2021-06-10",
+   "link": "https://zoek.officielebekendmakingen.nl/stb-2021-271.html",
    "kamer": "Staatsblad"
   }
  ],
@@ -7873,6 +8503,132 @@
    "datum": "2024-09-02",
    "link": "https://zoek.officielebekendmakingen.nl/kst-33529-V.html",
    "kamer": "Eerste Kamer"
+  }
+ ],
+ "36168": [
+  {
+   "volgnummer": 1,
+   "soort": "Koninklijke boodschap",
+   "titel": "Koninklijke boodschap",
+   "datum": "2022-07-07",
+   "document": "2022D30470",
+   "docId": "b56b14a9-eb6a-40eb-8608-8f624255ee04",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2022Z14804&did=2022D30470"
+  },
+  {
+   "volgnummer": 2,
+   "soort": "Voorstel van wet",
+   "titel": "Voorstel van wet",
+   "datum": "2022-07-07",
+   "document": "2022D30462",
+   "docId": "624859fb-9c33-4dd5-87b1-9890031d1566",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2022Z14804&did=2022D30462"
+  },
+  {
+   "volgnummer": 3,
+   "soort": "Memorie van toelichting",
+   "titel": "Memorie van toelichting",
+   "datum": "2022-07-07",
+   "document": "2022D30463",
+   "docId": "e5d70947-45e8-4b19-bbd6-c27810200d54",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2022Z14804&did=2022D30463"
+  },
+  {
+   "volgnummer": 4,
+   "soort": "Advies Afdeling advisering Raad van State en Nader rapport",
+   "titel": "Advies Afdeling advisering Raad van State en Nader rapport",
+   "datum": "2022-07-07",
+   "document": "2022D30465",
+   "docId": "119ce202-141d-44a6-95b4-35a23c8b24d9",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2022Z14804&did=2022D30465"
+  },
+  {
+   "volgnummer": 5,
+   "soort": "Verslag (initiatief)wetsvoorstel (nader)",
+   "titel": "Verslag",
+   "datum": "2022-10-13",
+   "document": "2022D41362",
+   "docId": "28340712-5850-4c31-93f4-1001120bfb68",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2022Z14804&did=2022D41362"
+  },
+  {
+   "volgnummer": 6,
+   "soort": "Nota n.a.v. het (nader/tweede nader/enz.) verslag",
+   "titel": "Nota naar aanleiding van het verslag",
+   "datum": "2022-12-21",
+   "document": "2022D56081",
+   "docId": "635107cc-28cd-453b-8abe-946cdc56ded4",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2022Z14804&did=2022D56081"
+  },
+  {
+   "volgnummer": 7,
+   "soort": "Nota van wijziging",
+   "titel": "Nota van wijziging",
+   "datum": "2022-12-21",
+   "document": "2022D56084",
+   "docId": "84b45178-0b8f-434f-ba49-ad6b8ede2988",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2022Z14804&did=2022D56084"
+  },
+  {
+   "volgnummer": 8,
+   "soort": "Verslag (initiatief)wetsvoorstel (nader)",
+   "titel": "Nader verslag",
+   "datum": "2023-02-07",
+   "document": "2023D04766",
+   "docId": "c50a866c-a9dd-448b-8b55-ea7b694d0854",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2022Z14804&did=2023D04766"
+  },
+  {
+   "volgnummer": 9,
+   "soort": "Nota n.a.v. het (nader/tweede nader/enz.) verslag",
+   "titel": "Nota naar aan leiding van het verslag",
+   "datum": "2023-03-27",
+   "document": "2023D12484",
+   "docId": "7e9f8c7c-82b3-42ef-8f21-7680404a09a6",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2022Z14804&did=2023D12484"
+  },
+  {
+   "volgnummer": 10,
+   "soort": "Nota van wijziging",
+   "titel": "Nota van wijziging",
+   "datum": "2023-03-31",
+   "document": "2023D12488",
+   "docId": "0e6ee1e0-5234-4a02-9d39-ef92f96ef6a0",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2022Z14804&did=2023D12488"
+  },
+  {
+   "volgnummer": "A",
+   "soort": "Voorstel van wet",
+   "titel": "Gewijzigd voorstel van wet",
+   "datum": "2024-02-15",
+   "link": "https://zoek.officielebekendmakingen.nl/kst-36168-A.html",
+   "kamer": "Eerste Kamer"
+  },
+  {
+   "volgnummer": "B",
+   "soort": "Verslag",
+   "titel": "Blanco verslag",
+   "datum": "2024-03-05",
+   "link": "https://zoek.officielebekendmakingen.nl/kst-36168-B.html",
+   "kamer": "Eerste Kamer"
+  },
+  {
+   "volgnummer": null,
+   "soort": "Staatsblad",
+   "titel": "Wet van 13 maart 2024 tot wijziging van de Wet luchtvaart in verband met een informatieplicht voor luchthavenexploitanten en enkele technische verbeteringen",
+   "datum": "2024-04-02",
+   "link": "https://zoek.officielebekendmakingen.nl/stb-2024-77.html",
+   "kamer": "Staatsblad"
   }
  ],
  "36169": [
@@ -10529,6 +11285,84 @@
    "kamer": "Eerste Kamer"
   }
  ],
+ "36447": [
+  {
+   "volgnummer": 1,
+   "soort": "Koninklijke boodschap",
+   "titel": "Koninklijke boodschap",
+   "datum": "2023-10-16",
+   "document": "2023D42457",
+   "docId": "195bb9f4-c7fa-4676-92e0-fb757d494ae4",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2023Z17507&did=2023D42457"
+  },
+  {
+   "volgnummer": 2,
+   "soort": "Voorstel van wet",
+   "titel": "Voorstel van wet",
+   "datum": "2023-10-16",
+   "document": "2023D42451",
+   "docId": "0235e674-a461-4f8b-8584-13fb1d4b1fc7",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2023Z17507&did=2023D42451"
+  },
+  {
+   "volgnummer": 3,
+   "soort": "Memorie van toelichting",
+   "titel": "Memorie van toelichting",
+   "datum": "2023-10-16",
+   "document": "2023D42452",
+   "docId": "c7a9667a-e3f4-4964-8996-c5aa5579d00c",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2023Z17507&did=2023D42452"
+  },
+  {
+   "volgnummer": 4,
+   "soort": "Advies Afdeling advisering Raad van State en Nader rapport",
+   "titel": "Advies Afdeling advisering Raad van State en Nader rapport",
+   "datum": "2023-10-16",
+   "document": "2023D42455",
+   "docId": "85340981-8020-49a3-8560-b8e74c9c1294",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2023Z17507&did=2023D42455"
+  },
+  {
+   "volgnummer": 5,
+   "soort": "Verslag (initiatief)wetsvoorstel (nader)",
+   "titel": "Verslag",
+   "datum": "2023-12-14",
+   "document": "2023D49320",
+   "docId": "56581042-683f-4ba9-9988-e6fd56ac67f9",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2023Z17507&did=2023D49320"
+  },
+  {
+   "volgnummer": 6,
+   "soort": "Nota n.a.v. het (nader/tweede nader/enz.) verslag",
+   "titel": "Nota naar aanleiding van het verslag",
+   "datum": "2024-02-06",
+   "document": "2024D03672",
+   "docId": "c76c9651-71a3-4001-ae79-862b1038594e",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2023Z17507&did=2024D03672"
+  },
+  {
+   "volgnummer": "A",
+   "soort": "Verslag",
+   "titel": "Blanco verslag",
+   "datum": "2024-03-05",
+   "link": "https://zoek.officielebekendmakingen.nl/kst-36447-A.html",
+   "kamer": "Eerste Kamer"
+  },
+  {
+   "volgnummer": null,
+   "soort": "Staatsblad",
+   "titel": "Wet van 13 maart 2024 tot wijziging van de Luchtvaartwet BES in verband met het introduceren van een passend regelgevingskader voor vluchten met onbemande luchtvaartuigen in de openbare lichamen Bonaire, Sint Eustatius en Saba (Wet onbemande luchtvaart BES)",
+   "datum": "2024-04-05",
+   "link": "https://zoek.officielebekendmakingen.nl/stb-2024-80.html",
+   "kamer": "Staatsblad"
+  }
+ ],
  "36453": [
   {
    "volgnummer": 1,
@@ -12835,6 +13669,162 @@
    "kamer": "Staatsblad"
   }
  ],
+ "36793": [
+  {
+   "volgnummer": 1,
+   "soort": "Koninklijke boodschap",
+   "titel": "Koninklijke boodschap",
+   "datum": "2025-08-15",
+   "document": "2025D35195",
+   "docId": "4146baca-41a9-4472-a580-8ff2b32ea169",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025Z15215&did=2025D35195"
+  },
+  {
+   "volgnummer": 2,
+   "soort": "Voorstel van wet",
+   "titel": "Voorstel van wet",
+   "datum": "2025-08-15",
+   "document": "2025D35191",
+   "docId": "2f2c88ee-23b2-42e7-93fd-1ebd39ed0336",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025Z15215&did=2025D35191"
+  },
+  {
+   "volgnummer": 3,
+   "soort": "Memorie van toelichting",
+   "titel": "Memorie van toelichting",
+   "datum": "2025-08-15",
+   "document": "2025D35192",
+   "docId": "1256130f-291a-4a84-892e-e303bd1cbe34",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025Z15215&did=2025D35192"
+  },
+  {
+   "volgnummer": 4,
+   "soort": "Advies Afdeling advisering Raad van State en Nader rapport",
+   "titel": "Advies afdeling advisering Raad van State en Nader rapport",
+   "datum": "2025-08-15",
+   "document": "2025D35193",
+   "docId": "71a6f2eb-f7b0-4a14-880b-502edcfd2429",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025Z15215&did=2025D35193"
+  },
+  {
+   "volgnummer": 5,
+   "soort": "Verslag (initiatief)wetsvoorstel (nader)",
+   "titel": "Verslag",
+   "datum": "2026-01-14",
+   "document": "2026D01266",
+   "docId": "0e87acb4-30e8-4ced-ac70-1e7bc9e71b02",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025Z15215&did=2026D01266"
+  },
+  {
+   "volgnummer": 6,
+   "soort": "Nota n.a.v. het (nader/tweede nader/enz.) verslag",
+   "titel": "Nota naar aanleiding van het verslag",
+   "datum": "2026-02-20",
+   "document": "2026D08128",
+   "docId": "74efe218-0e8e-480a-b44e-444ad733258a",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025Z15215&did=2026D08128"
+  },
+  {
+   "volgnummer": "A",
+   "soort": "Verslag",
+   "titel": "Blanco verslag",
+   "datum": "2026-03-31",
+   "link": "https://zoek.officielebekendmakingen.nl/kst-36793-A.html",
+   "kamer": "Eerste Kamer"
+  },
+  {
+   "volgnummer": null,
+   "soort": "Staatsblad",
+   "titel": "Wet van 8 april 2026 tot wijziging van de Wet luchtvaart in verband met de bevoegdheidsverdeling voor buitenlandse luchthavens",
+   "datum": "2026-05-20",
+   "link": "https://zoek.officielebekendmakingen.nl/stb-2026-111.html",
+   "kamer": "Staatsblad"
+  }
+ ],
+ "36797": [
+  {
+   "volgnummer": 1,
+   "soort": "Koninklijke boodschap",
+   "titel": "Koninklijke boodschap",
+   "datum": "2025-08-30",
+   "document": "2025D36378",
+   "docId": "71a4a6b5-5674-45ec-9c5c-45bf1ed6194a",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025Z15716&did=2025D36378"
+  },
+  {
+   "volgnummer": 2,
+   "soort": "Voorstel van wet",
+   "titel": "Voorstel van wet",
+   "datum": "2025-08-30",
+   "document": "2025D36370",
+   "docId": "2a78110d-3759-466a-b8cb-87d7e17c6af6",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025Z15716&did=2025D36370"
+  },
+  {
+   "volgnummer": 3,
+   "soort": "Memorie van toelichting",
+   "titel": "Memorie van toelichting",
+   "datum": "2025-08-30",
+   "document": "2025D36371",
+   "docId": "802f13a2-4a94-4a51-be06-d52aea30e7ed",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025Z15716&did=2025D36371"
+  },
+  {
+   "volgnummer": 4,
+   "soort": "Advies Afdeling advisering Raad van State en Nader rapport",
+   "titel": "Advies Afdeling advisering Raad van State en Nader rapport",
+   "datum": "2025-08-30",
+   "document": "2025D36372",
+   "docId": "c62ac48a-1df3-4c31-92e5-52bc246d936a",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025Z15716&did=2025D36372"
+  },
+  {
+   "volgnummer": 5,
+   "soort": "Verslag (initiatief)wetsvoorstel (nader)",
+   "titel": "Verslag",
+   "datum": "2026-01-19",
+   "document": "2026D01947",
+   "docId": "da8c2f84-971e-4dc1-b74d-cac0e4f08671",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025Z15716&did=2026D01947"
+  },
+  {
+   "volgnummer": 6,
+   "soort": "Nota n.a.v. het (nader/tweede nader/enz.) verslag",
+   "titel": "Nota naar aanleiding van het verslag",
+   "datum": "2026-03-18",
+   "document": "2026D11985",
+   "docId": "377726bb-befc-417b-a17d-b3da02a4d533",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025Z15716&did=2026D11985"
+  },
+  {
+   "volgnummer": "A",
+   "soort": "Verslag",
+   "titel": "Blanco verslag",
+   "datum": "2026-04-14",
+   "link": "https://zoek.officielebekendmakingen.nl/kst-36797-A.html",
+   "kamer": "Eerste Kamer"
+  },
+  {
+   "volgnummer": null,
+   "soort": "Staatsblad",
+   "titel": "Wet van 22 april 2026 tot wijziging van de Luchtvaartwet BES in verband met de door ICAO vastgestelde eisen voor luchtvaartnavigatiedienstverlening",
+   "datum": "2026-05-08",
+   "link": "https://zoek.officielebekendmakingen.nl/stb-2026-104.html",
+   "kamer": "Staatsblad"
+  }
+ ],
  "36812": [
   {
    "volgnummer": 1,
@@ -14131,6 +15121,92 @@
    "docId": "a2f069e1-ed5d-4870-81c6-6886396206c1",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025Z19607&did=2025D46031"
+  }
+ ],
+ "36862": [
+  {
+   "volgnummer": 1,
+   "soort": "Koninklijke boodschap",
+   "titel": "Koninklijke boodschap",
+   "datum": "2025-11-27",
+   "document": "2025D49271",
+   "docId": "4b0d10c9-1524-4221-a64c-e65e752f4738",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025Z20888&did=2025D49271"
+  },
+  {
+   "volgnummer": 2,
+   "soort": "Voorstel van wet",
+   "titel": "Voorstel van wet",
+   "datum": "2025-11-27",
+   "document": "2025D49260",
+   "docId": "42996d76-b3c6-4d32-89cd-34c1078d38c6",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025Z20888&did=2025D49260"
+  },
+  {
+   "volgnummer": 3,
+   "soort": "Memorie van toelichting",
+   "titel": "Memorie van toelichting",
+   "datum": "2025-11-27",
+   "document": "2025D49263",
+   "docId": "76d81f4d-4e9a-48ed-a346-eb1bb2d8e99e",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025Z20888&did=2025D49263"
+  },
+  {
+   "volgnummer": 4,
+   "soort": "Advies Afdeling advisering Raad van State en Nader rapport",
+   "titel": "Advies Afdeling advisering Raad van State en Nader rapport",
+   "datum": "2025-11-27",
+   "document": "2025D49264",
+   "docId": "230bcadf-43e5-4863-bdd0-ed3bff349db9",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025Z20888&did=2025D49264"
+  },
+  {
+   "volgnummer": 5,
+   "soort": "Verslag (initiatief)wetsvoorstel (nader)",
+   "titel": "Verslag",
+   "datum": "2026-01-30",
+   "document": "2026D04606",
+   "docId": "6f742156-73e9-4b6b-bf7d-547973163231",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025Z20888&did=2026D04606"
+  },
+  {
+   "volgnummer": 6,
+   "soort": "Nota n.a.v. het (nader/tweede nader/enz.) verslag",
+   "titel": "Nota naar aanleiding van het verslag",
+   "datum": "2026-03-27",
+   "document": "2026D14573",
+   "docId": "2eaa22d7-5155-497e-8844-c122b5a9bc26",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025Z20888&did=2026D14573"
+  },
+  {
+   "volgnummer": "A",
+   "soort": "Voorstel van wet",
+   "titel": "Gewijzigd voorstel van wet",
+   "datum": "2026-07-02",
+   "link": "https://zoek.officielebekendmakingen.nl/kst-36862-A.html",
+   "kamer": "Eerste Kamer"
+  },
+  {
+   "volgnummer": "B",
+   "soort": "Verslag",
+   "titel": "Blanco verslag",
+   "datum": "2026-07-07",
+   "link": "https://zoek.officielebekendmakingen.nl/kst-36862-B.html",
+   "kamer": "Eerste Kamer"
+  },
+  {
+   "volgnummer": null,
+   "soort": "Staatsblad",
+   "titel": "Wet van 8 juli 2026 tot wijziging van de Luchtvaartwet BES ter invoering grondslag openbare dienstverplichting",
+   "datum": "2026-08-21",
+   "link": "https://zoek.officielebekendmakingen.nl/stb-2026-245.html",
+   "kamer": "Staatsblad"
   }
  ],
  "36864": [

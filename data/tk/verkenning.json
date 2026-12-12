@@ -1,0 +1,4514 @@
+{
+ "gemaakt": "2026-12-12T10:43:08Z",
+ "van": "2025-12-12",
+ "tot": "2026-12-12",
+ "commissies": [
+  "EU",
+  "FIN",
+  "I&W",
+  "K&GG",
+  "LVVN",
+  "VRO"
+ ],
+ "rondetafels_via_agendapunt": {
+  "gesprekken": 50,
+  "documenten": 0,
+  "soorten": {},
+  "lijst": [
+   {
+    "nummer": "2026A07812",
+    "datum": "2027-06-01",
+    "commissie": "FIN",
+    "onderwerp": "Openbaar gesprek met DNB, CPB en AFM over de financiële stabiliteit in Nederland",
+    "documenten": 0,
+    "voorbeelden": []
+   },
+   {
+    "nummer": "2026A08455",
+    "datum": "2027-01-28",
+    "commissie": "LVVN",
+    "onderwerp": "Rondetafelgesprek over het initiatiefwetsvoorstel Ouwehand in verband met het beperken van het lijden van dieren bij de slacht",
+    "documenten": 0,
+    "voorbeelden": []
+   },
+   {
+    "nummer": "2026A07731",
+    "datum": "2027-01-21",
+    "commissie": "I&W",
+    "onderwerp": "EU-pakket Klimaatweerbaarheid",
+    "documenten": 0,
+    "voorbeelden": []
+   },
+   {
+    "nummer": "2026A07634",
+    "datum": "2026-12-09",
+    "commissie": "K&GG",
+    "onderwerp": "Een verbod op fossiele reclame",
+    "documenten": 0,
+    "voorbeelden": []
+   },
+   {
+    "nummer": "2026A07132",
+    "datum": "2026-12-03",
+    "commissie": "EU",
+    "onderwerp": "Transparantie ",
+    "documenten": 0,
+    "voorbeelden": []
+   },
+   {
+    "nummer": "2026A07673",
+    "datum": "2026-12-02",
+    "commissie": "I&W",
+    "onderwerp": "Wet voorzieningen verzorgingsplaatsen",
+    "documenten": 0,
+    "voorbeelden": []
+   },
+   {
+    "nummer": "2026A07824",
+    "datum": "2026-11-25",
+    "commissie": "VRO",
+    "onderwerp": "Esthetisch bouwen",
+    "documenten": 0,
+    "voorbeelden": []
+   },
+   {
+    "nummer": "2026A08247",
+    "datum": "2026-11-25",
+    "commissie": "I&W",
+    "onderwerp": "Staat van de infrastructuur",
+    "documenten": 0,
+    "voorbeelden": []
+   },
+   {
+    "nummer": "2026A07249",
+    "datum": "2026-11-19",
+    "commissie": "FIN",
+    "onderwerp": "Rondetafelgesprek EU-voorstel Omnibus directe belastingen( wordt verplaatst; datum nog onbekend)",
+    "documenten": 0,
+    "voorbeelden": []
+   },
+   {
+    "nummer": "2026A04089",
+    "datum": "2026-11-05",
+    "commissie": "I&W",
+    "onderwerp": "Toekomstige Marktordening Spoor",
+    "documenten": 0,
+    "voorbeelden": []
+   },
+   {
+    "nummer": "2026A04079",
+    "datum": "2026-11-04",
+    "commissie": "I&W",
+    "onderwerp": "Sustainable Aviation Fuel (SAF)",
+    "documenten": 0,
+    "voorbeelden": []
+   },
+   {
+    "nummer": "2026A07012",
+    "datum": "2026-11-04",
+    "commissie": "LVVN",
+    "onderwerp": "AMvB Dierwaardige veehouderij",
+    "documenten": 0,
+    "voorbeelden": []
+   },
+   {
+    "nummer": "2026A04332",
+    "datum": "2026-10-29",
+    "commissie": "LVVN",
+    "onderwerp": "Biologische Landbouw",
+    "documenten": 0,
+    "voorbeelden": []
+   },
+   {
+    "nummer": "2026A07432",
+    "datum": "2026-10-28",
+    "commissie": "K&GG",
+    "onderwerp": "Zon op dak: van potentie naar realisatie ",
+    "documenten": 0,
+    "voorbeelden": []
+   },
+   {
+    "nummer": "2026A04260",
+    "datum": "2026-10-07",
+    "commissie": "LVVN",
+    "onderwerp": "Investeringsfonds Duurzame Landbouw (IDL) ",
+    "documenten": 0,
+    "voorbeelden": []
+   },
+   {
+    "nummer": "2026A05466",
+    "datum": "2026-10-07",
+    "commissie": "VRO",
+    "onderwerp": "Beter benutten bestaande woningvoorraad ",
+    "documenten": 0,
+    "voorbeelden": []
+   },
+   {
+    "nummer": "2026A05578",
+    "datum": "2026-10-01",
+    "commissie": "K&GG",
+    "onderwerp": "Rondetafelgesprek Advies Nationaal Burgerberaad Klimaat",
+    "documenten": 0,
+    "voorbeelden": []
+   },
+   {
+    "nummer": "2026A05283",
+    "datum": "2026-09-30",
+    "commissie": "LVVN",
+    "onderwerp": "Proefdiergebruik in (bio)medisch onderzoek, inclusief alternatieven",
+    "documenten": 0,
+    "voorbeelden": []
+   },
+   {
+    "nummer": "2026A02516",
+    "datum": "2026-09-24",
+    "commissie": "I&W",
+    "onderwerp": "Hindermanagement bij waterbouwprojecten",
+    "documenten": 0,
+    "voorbeelden": []
+   },
+   {
+    "nummer": "2026A04788",
+    "datum": "2026-09-23",
+    "commissie": "K&GG",
+    "onderwerp": "Versnelde verzwakking van de Atlantische doorstroming (AMOC)",
+    "documenten": 0,
+    "voorbeelden": []
+   },
+   {
+    "nummer": "2026A04254",
+    "datum": "2026-09-10",
+    "commissie": "LVVN",
+    "onderwerp": "Voedselzekerheid",
+    "documenten": 0,
+    "voorbeelden": []
+   },
+   {
+    "nummer": "2026A05326",
+    "datum": "2026-09-10",
+    "commissie": "K&GG",
+    "onderwerp": "Een verbod op fossiele reclame (GEANNULEERD WEGENS ONVOLDOENDE AANMELDINGEN)",
+    "documenten": 0,
+    "voorbeelden": []
+   },
+   {
+    "nummer": "2026A05440",
+    "datum": "2026-09-08",
+    "commissie": "FIN",
+    "onderwerp": "Geannuleerd Gesprek over wetenschappelijke factsheets over de Spaar- en Investeringsunie",
+    "documenten": 0,
+    "voorbeelden": []
+   },
+   {
+    "nummer": "2025A04659",
+    "datum": "2026-09-02",
+    "commissie": "VRO",
+    "onderwerp": "Volkshuisvesting en fiscaliteit",
+    "documenten": 0,
+    "voorbeelden": []
+   },
+   {
+    "nummer": "2026A03869",
+    "datum": "2026-07-01",
+    "commissie": "FIN",
+    "onderwerp": "Gesprek over geactualiseerde wetenschappelijke factsheets over de Kapitaalmarktunie (Verplaatst naar 8 september 2026)",
+    "documenten": 0,
+    "voorbeelden": []
+   },
+   {
+    "nummer": "2026A03938",
+    "datum": "2026-06-25",
+    "commissie": "FIN",
+    "onderwerp": "Implementatiewet herziene richtlijn consumentenkrediet",
+    "documenten": 0,
+    "voorbeelden": []
+   },
+   {
+    "nummer": "2026A03565",
+    "datum": "2026-06-25",
+    "commissie": "LVVN",
+    "onderwerp": "Rondetafeldebat over het rapport van prof. dr. Meester aangaande de statistische relevantie van de berekende stikstofdepositie",
+    "documenten": 0,
+    "voorbeelden": []
+   },
+   {
+    "nummer": "2026A03391",
+    "datum": "2026-06-25",
+    "commissie": "K&GG",
+    "onderwerp": "Een verbod op fossiele reclame (VERPLAATST NAAR 10 SEPTEMBER 2026 WEGENS PLENAIRE SAMENLOOP)",
+    "documenten": 0,
+    "voorbeelden": []
+   },
+   {
+    "nummer": "2026A04208",
+    "datum": "2026-06-24",
+    "commissie": "K&GG",
+    "onderwerp": "Wet Bijmengverplichting groen gas",
+    "documenten": 0,
+    "voorbeelden": []
+   },
+   {
+    "nummer": "2026A03971",
+    "datum": "2026-06-24",
+    "commissie": "I&W",
+    "onderwerp": "Kaderrichtlijn Water",
+    "documenten": 0,
+    "voorbeelden": []
+   },
+   {
+    "nummer": "2026A04198",
+    "datum": "2026-06-24",
+    "commissie": "VRO",
+    "onderwerp": "Bouwregelgeving (geannuleerd)",
+    "documenten": 0,
+    "voorbeelden": []
+   },
+   {
+    "nummer": "2026A03736",
+    "datum": "2026-06-17",
+    "commissie": "FIN",
+    "onderwerp": "Kapitaalmarktintegratie en Toezichtcentralisatie Pakket (KTP)",
+    "documenten": 0,
+    "voorbeelden": []
+   },
+   {
+    "nummer": "2026A03947",
+    "datum": "2026-06-17",
+    "commissie": "K&GG",
+    "onderwerp": "Wet jaarverplichting hernieuwbare brandstoffen van niet-biologische oorsprong in de industrie",
+    "documenten": 0,
+    "voorbeelden": []
+   },
+   {
+    "nummer": "2026A03818",
+    "datum": "2026-06-11",
+    "commissie": "FIN",
+    "onderwerp": "Belastingmaatregelen ter ondersteuning van startups en scale-ups",
+    "documenten": 0,
+    "voorbeelden": []
+   },
+   {
+    "nummer": "2026A03918",
+    "datum": "2026-06-10",
+    "commissie": "VRO",
+    "onderwerp": "Funderingsproblematiek (GEANNULEERD)",
+    "documenten": 0,
+    "voorbeelden": []
+   },
+   {
+    "nummer": "2025A07136",
+    "datum": "2026-06-02",
+    "commissie": "FIN",
+    "onderwerp": "Openbaar gesprek met DNB, CPB en AFM over de financiële stabiliteit in Nederland",
+    "documenten": 0,
+    "voorbeelden": []
+   },
+   {
+    "nummer": "2026A03712",
+    "datum": "2026-05-28",
+    "commissie": "EU",
+    "onderwerp": "EU van verschillende snelheden",
+    "documenten": 0,
+    "voorbeelden": []
+   },
+   {
+    "nummer": "2026A02719",
+    "datum": "2026-05-28",
+    "commissie": "VRO",
+    "onderwerp": "Bouwregelgeving (tot nader order uitgesteld)",
+    "documenten": 0,
+    "voorbeelden": []
+   },
+   {
+    "nummer": "2026A02543",
+    "datum": "2026-05-28",
+    "commissie": "FIN",
+    "onderwerp": "Fiscale rechtsbescherming",
+    "documenten": 0,
+    "voorbeelden": []
+   },
+   {
+    "nummer": "2026A03208",
+    "datum": "2026-05-27",
+    "commissie": "LVVN",
+    "onderwerp": "De toekomst van de visserij in Nederland",
+    "documenten": 0,
+    "voorbeelden": []
+   },
+   {
+    "nummer": "2026A02568",
+    "datum": "2026-04-08",
+    "commissie": "K&GG",
+    "onderwerp": "Betaalbare energierekening voor huishoudens",
+    "documenten": 0,
+    "voorbeelden": []
+   },
+   {
+    "nummer": "2025A03989",
+    "datum": "2026-04-02",
+    "commissie": "LVVN",
+    "onderwerp": "Doelsturing",
+    "documenten": 0,
+    "voorbeelden": []
+   },
+   {
+    "nummer": "2026A01607",
+    "datum": "2026-04-02",
+    "commissie": "VRO",
+    "onderwerp": "Rondetafelgesprek Netcongestie en woningbouw",
+    "documenten": 0,
+    "voorbeelden": []
+   },
+   {
+    "nummer": "2026A00808",
+    "datum": "2026-04-01",
+    "commissie": "I&W",
+    "onderwerp": "Kansen en risico's Lelystad Airport",
+    "documenten": 0,
+    "voorbeelden": []
+   },
+   {
+    "nummer": "2026A00846",
+    "datum": "2026-03-26",
+    "commissie": "LVVN",
+    "onderwerp": "Vereenvoudigingspakket voedsel- en diervoederveiligheid",
+    "documenten": 0,
+    "voorbeelden": []
+   },
+   {
+    "nummer": "2026A00916",
+    "datum": "2026-03-11",
+    "commissie": "I&W",
+    "onderwerp": "Veilig reizen in het openbaar vervoer",
+    "documenten": 0,
+    "voorbeelden": []
+   },
+   {
+    "nummer": "2026A00294",
+    "datum": "2026-03-11",
+    "commissie": "K&GG",
+    "onderwerp": "Onderzoek en financiering van nieuwe vormen van kernenergie",
+    "documenten": 0,
+    "voorbeelden": []
+   },
+   {
+    "nummer": "2026A00226",
+    "datum": "2026-03-05",
+    "commissie": "K&GG",
+    "onderwerp": "Het dorp Moerdijk",
+    "documenten": 0,
+    "voorbeelden": []
+   },
+   {
+    "nummer": "2026A01259",
+    "datum": "2026-03-04",
+    "commissie": "VRO",
+    "onderwerp": "Verduurzaming gebouwde omgeving ",
+    "documenten": 0,
+    "voorbeelden": []
+   },
+   {
+    "nummer": "2026A00413",
+    "datum": "2026-02-25",
+    "commissie": "VRO",
+    "onderwerp": "Rondetafelgesprek met provincies over de ontwerp-Nota Ruimte",
+    "documenten": 0,
+    "voorbeelden": []
+   }
+  ]
+ },
+ "fouten": [],
+ "documentsoorten": {
+  "Bijlage": {
+   "totaal": 13411,
+   "selectie": 1492,
+   "voorbeelden": [
+    {
+     "datum": "2025-12-19",
+     "nummer": "2025D53675",
+     "onderwerp": "Kennisvraag aanwending N meststoffen"
+    },
+    {
+     "datum": "2025-12-19",
+     "nummer": "2025D53748",
+     "onderwerp": "Reactienota NRD Bodem, Ondergrond en Grondwater"
+    },
+    {
+     "datum": "2025-12-18",
+     "nummer": "2025D53079",
+     "onderwerp": "Beslisnota bij Kamerbrief over resultaten onderzoek energiearmoede ter opvolging van de motie van het lid Postma (Kamerstuk 32813-1324)"
+    },
+    {
+     "datum": "2025-12-16",
+     "nummer": "2025D52418",
+     "onderwerp": "Beslisnota bij Kamerbrief over bevindingen uitspraak kort geding over verbod fossiele reclame Den Haag"
+    },
+    {
+     "datum": "2025-12-22",
+     "nummer": "2025D53865",
+     "onderwerp": "Brief Unie van Waterschappen inzake wetsvoorstel Rechtsbescherming bij aanbesteden "
+    },
+    {
+     "datum": "2025-12-15",
+     "nummer": "2025D52090",
+     "onderwerp": "Rapport Verbranding van ggo-afval"
+    },
+    {
+     "datum": "2025-12-19",
+     "nummer": "2025D53628",
+     "onderwerp": "Eindrapport Werkgroep Afvalsector 18 december 2025"
+    },
+    {
+     "datum": "2025-12-17",
+     "nummer": "2025D52859",
+     "onderwerp": "Beslisnota bij Kamerbrief Reactie op verzoek commissie over afschrift brief aan Bont voor Dieren en meerdere organisaties aan Eurocommissaris voor Milieu m.b.t. verbod op handel in zeehondenproducten"
+    }
+   ]
+  },
+  "Motie": {
+   "totaal": 5335,
+   "selectie": 1099,
+   "voorbeelden": [
+    {
+     "datum": "2025-12-18",
+     "nummer": "2025D53163",
+     "onderwerp": "Motie van het lid Van der Plas over onderzoeken of en in welke mate waterrijke natuurgebieden nog van invloed zijn op de verspreiding van vogelgriep "
+    },
+    {
+     "datum": "2025-12-17",
+     "nummer": "2025D52940",
+     "onderwerp": "Motie van het lid Grinwis c.s. over tot het aantreden van het nieuwe kabinet doorgaan met het zevende actieprogramma Nitraatrichtlijn "
+    },
+    {
+     "datum": "2025-12-18",
+     "nummer": "2025D53445",
+     "onderwerp": "Motie van het lid Van Oosterhout over snel na de inwerkingtreding van het prioriteringskader een evaluatie uitvoeren"
+    },
+    {
+     "datum": "2025-12-18",
+     "nummer": "2025D53451",
+     "onderwerp": "Motie van het lid Flach over verduidelijken hoe keuzes van decentrale overheden en netbeheerders een expliciete plaats kunnen krijgen in de afwegingen rond netcongestie en prioritering"
+    },
+    {
+     "datum": "2025-12-18",
+     "nummer": "2025D53442",
+     "onderwerp": "Motie van het lid Kops over de kolencentrales openhouden"
+    },
+    {
+     "datum": "2025-12-18",
+     "nummer": "2025D53439",
+     "onderwerp": "Motie van de leden Grinwis en Flach over in samenspraak met decentrale overheden, netbeheerders en brancheorganisaties met oplossingen komen voor de knelpunten rond netbewuste nieuwbouw"
+    },
+    {
+     "datum": "2025-12-16",
+     "nummer": "2025D52640",
+     "onderwerp": "Motie van het lid Boswijk c.s. over een Europese kopgroep voor de winning, verwerking en recycling van kritieke grondstoffen "
+    },
+    {
+     "datum": "2025-12-18",
+     "nummer": "2025D53424",
+     "onderwerp": "Motie van de leden Kostić en Zalinyan over de Expertgroep Gezondheid IJmond vragen zo spoedig mogelijk een advies uit te brengen over de Joint Letter of Intent met Tata Steel"
+    }
+   ]
+  },
+  "Brief regering": {
+   "totaal": 4698,
+   "selectie": 899,
+   "voorbeelden": [
+    {
+     "datum": "2025-12-18",
+     "nummer": "2025D53371",
+     "onderwerp": "Verzamelbrief Luchtvaart Q4 2025"
+    },
+    {
+     "datum": "2025-12-17",
+     "nummer": "2025D52847",
+     "onderwerp": "Reactie op het advies (MROA) over de inbreukprocedure inzake de bescherming van de grutto onder de Vogelrichtlijn"
+    },
+    {
+     "datum": "2025-12-19",
+     "nummer": "2025D53820",
+     "onderwerp": "Kabinetsreactie op stijging armoedecijfers en Tijdelijk Noodfonds Energie (TNE)"
+    },
+    {
+     "datum": "2025-12-17",
+     "nummer": "2025D52937",
+     "onderwerp": "Reactie op verzoek van het lid Bromet, gedaan tijdens de Regeling van Werkzaamheden van 16 december 2025, over de ruzie in het kabinet over mest "
+    },
+    {
+     "datum": "2025-12-19",
+     "nummer": "2025D53672",
+     "onderwerp": "Voortgang op diverse onderwerpen van het mestbeleid"
+    },
+    {
+     "datum": "2025-12-17",
+     "nummer": "2025D52694",
+     "onderwerp": "Vertrouwelijke brief stand van zaken TenneT Duitsland"
+    },
+    {
+     "datum": "2025-12-15",
+     "nummer": "2025D52116",
+     "onderwerp": "Afschrift brief aan CARE Nederland over het  rapport 'Climate Finance Shadow Report 2025'"
+    },
+    {
+     "datum": "2025-12-19",
+     "nummer": "2025D53786",
+     "onderwerp": "Toekomst Exportkredietverzekering"
+    }
+   ]
+  },
+  "Convocatie commissieactiviteit": {
+   "totaal": 1976,
+   "selectie": 742,
+   "voorbeelden": [
+    {
+     "datum": "2025-12-19",
+     "nummer": "2025D53539",
+     "onderwerp": "Convocatie gesprek met de heer Gabriel Zucman"
+    },
+    {
+     "datum": "2025-12-23",
+     "nummer": "2025D53995",
+     "onderwerp": "Convocatie besloten en vertrouwelijke briefing Strategie ter bescherming Noordzee Infrastructuur d.d. 21 januari 2026"
+    },
+    {
+     "datum": "2025-12-18",
+     "nummer": "2025D53253",
+     "onderwerp": "Convocatie commissiedebat Staat van de infrastructuur d.d. 19 maart 2026"
+    },
+    {
+     "datum": "2025-12-17",
+     "nummer": "2025D52885",
+     "onderwerp": "Convocatie technische briefing Militaire mobiliteit d.d. 14 januari 2026"
+    },
+    {
+     "datum": "2025-12-17",
+     "nummer": "2025D52908",
+     "onderwerp": "Convocatie petitieaanbieding 'NEE tegen de vee-industrie, JA voor een dierwaardige toekomst' - di 20 januari"
+    },
+    {
+     "datum": "2025-12-19",
+     "nummer": "2025D53743",
+     "onderwerp": "Herziene convocatie wetgevingsoverleg Wet implementatie richtlijn duurzaamheidsrapportering"
+    },
+    {
+     "datum": "2025-12-16",
+     "nummer": "2025D52527",
+     "onderwerp": "Convocatie (besloten) briefing door de commissiestaf over de LVVN-begroting 2026 - wo11 februari"
+    },
+    {
+     "datum": "2025-12-17",
+     "nummer": "2025D52892",
+     "onderwerp": "Convocatie Ontbijtbijeenkomst over de uitvoering van de woningbouwopgave met VNG en IPO d.d. 28 januari 2026"
+    }
+   ]
+  },
+  "Schriftelijke vragen": {
+   "totaal": 2212,
+   "selectie": 247,
+   "voorbeelden": [
+    {
+     "datum": "2025-12-18",
+     "nummer": "2025D53210",
+     "onderwerp": "De investeringsplannen van Schiphol"
+    },
+    {
+     "datum": "2025-12-17",
+     "nummer": "2025D52783",
+     "onderwerp": "De overstromingen in Marokko"
+    },
+    {
+     "datum": "2025-12-17",
+     "nummer": "2025D52789",
+     "onderwerp": "Het rapport Ontwikkeling van de bodemdiergemeenschap in de geulen van referentiegebied Rottum"
+    },
+    {
+     "datum": "2025-12-17",
+     "nummer": "2025D52781",
+     "onderwerp": "De financiële dekking van fossiele subsidies en mogelijke klimaatrechtszaken uit het Klimaatfonds"
+    },
+    {
+     "datum": "2025-12-16",
+     "nummer": "2025D52491",
+     "onderwerp": "De uitspraak van de rechtbank Noord-Nederland van 3 december 2025 aangaande de zout- en gaswinning onder de Waddenzee"
+    },
+    {
+     "datum": "2025-12-15",
+     "nummer": "2025D52358",
+     "onderwerp": "Het Landbouwbesluit"
+    },
+    {
+     "datum": "2025-12-22",
+     "nummer": "2025D53919",
+     "onderwerp": "Het bericht 'Nederlandse grensboeren halen doelen niet door vervuild water uit Duitsland: dit voelt wel oneerlijk'"
+    },
+    {
+     "datum": "2025-12-22",
+     "nummer": "2025D53915",
+     "onderwerp": "Het meenemen van klimaatrisico’s bij ruimtelijke besluiten"
+    }
+   ]
+  },
+  "Antwoord schriftelijke vragen": {
+   "totaal": 2245,
+   "selectie": 246,
+   "voorbeelden": [
+    {
+     "datum": "2025-12-18",
+     "nummer": "2025D53226",
+     "onderwerp": "Antwoord op vragen van de leden Lahlah, Kröger, Ceder en Grinwis over de oproep voor effectievere ondersteuning van mensen met hoge energiekosten via het Tijdelijk Noodfonds Energie"
+    },
+    {
+     "datum": "2025-12-19",
+     "nummer": "2025D53664",
+     "onderwerp": "Antwoord op vragen van het lid Ouwehand over de tijdige aanbieding van het verbod op stroomstootapparatuur in de veehouderij"
+    },
+    {
+     "datum": "2025-12-18",
+     "nummer": "2025D53138",
+     "onderwerp": "Antwoord op vragen van het lid Van Oosterhout over de opname van scope 3 uitstoot in Nederlandse milieueffectbeoordelingen naar aanleiding van de recente Noorse rechtszaak hieromtrent"
+    },
+    {
+     "datum": "2025-12-19",
+     "nummer": "2025D53552",
+     "onderwerp": "Antwoord op vragen van het lid Dassen over het FD-bericht 'Klimaateconoom: opwarming kan leiden tot een nieuwe kredietcrisis'"
+    },
+    {
+     "datum": "2025-12-16",
+     "nummer": "2025D52394",
+     "onderwerp": "Antwoord op vragen van het lid Teunissen over het bericht ‘Kabinet negeert alarmbellen rond nieuwe Zeeuwse kerncentrales’"
+    },
+    {
+     "datum": "2025-12-17",
+     "nummer": "2025D52851",
+     "onderwerp": "Antwoord op vragen van het lid Kostić over het doodschieten van een wolf op de Utrechtse Heuvelrug"
+    },
+    {
+     "datum": "2025-12-15",
+     "nummer": "2025D52273",
+     "onderwerp": "Antwoord op vragen van het lid Van Houwelingen over het artikel 'Kippenboeren zitten klem door vogelgriep en stikstof"
+    },
+    {
+     "datum": "2026-01-29",
+     "nummer": "2026D04171",
+     "onderwerp": "Antwoord op vragen van de leden Van Duijvenvoorde en Van Houwelingen over het verwijderen van het dorp Moerdijk ten behoeve van de energietransitie"
+    }
+   ]
+  },
+  "Stenogram": {
+   "totaal": 1507,
+   "selectie": 175,
+   "voorbeelden": [
+    {
+     "datum": "2025-12-18",
+     "nummer": "2026D07623",
+     "onderwerp": "Stemmingen moties Leefomgeving en externe veiligheid"
+    },
+    {
+     "datum": "2025-12-18",
+     "nummer": "2026D07625",
+     "onderwerp": "Stemmingen moties Netcongestie en energie-infrastructuur"
+    },
+    {
+     "datum": "2025-12-16",
+     "nummer": "2026D06504",
+     "onderwerp": "Stemmingen moties Luchtvaart"
+    },
+    {
+     "datum": "2025-12-17",
+     "nummer": "2026D07428",
+     "onderwerp": "Ruzie in het kabinet over mest"
+    },
+    {
+     "datum": "2025-12-16",
+     "nummer": "2026D06502",
+     "onderwerp": "Stemmingen moties Water"
+    },
+    {
+     "datum": "2025-12-18",
+     "nummer": "2026D07624",
+     "onderwerp": "Stemmingen moties Energiebesparing en betaalbare energierekening voor huishoudens"
+    },
+    {
+     "datum": "2025-12-18",
+     "nummer": "2026D07604",
+     "onderwerp": "Energiebesparing en betaalbare energierekening voor huishoudens"
+    },
+    {
+     "datum": "2025-12-18",
+     "nummer": "2026D07605",
+     "onderwerp": "Netcongestie en energie-infrastructuur"
+    }
+   ]
+  },
+  "Besluitenlijst procedurevergadering": {
+   "totaal": 460,
+   "selectie": 148,
+   "voorbeelden": [
+    {
+     "datum": "2025-12-15",
+     "nummer": "2025D52210",
+     "onderwerp": "Besluitenlijst e-mailprocedure commissie LVVN d.d. 15 december 2025"
+    },
+    {
+     "datum": "2025-12-18",
+     "nummer": "2025D53221",
+     "onderwerp": "Besluitenlijst procedurevergadering commissie Financiën - donderdag 18 december 2025"
+    },
+    {
+     "datum": "2025-12-18",
+     "nummer": "2025D52960",
+     "onderwerp": "Besluitenlijst procedurevergadering Infrastructuur en Waterstaat d.d. 17 december 2025"
+    },
+    {
+     "datum": "2025-12-18",
+     "nummer": "2025D53093",
+     "onderwerp": "Besluitenlijst procedurevergadering commissie Europese Zaken d.d. 18 december 2025"
+    },
+    {
+     "datum": "2025-12-18",
+     "nummer": "2025D53282",
+     "onderwerp": "Besluitenlijst - procedurevergadering LVVN d.d. 17 december 2025"
+    },
+    {
+     "datum": "2025-12-19",
+     "nummer": "2025D53634",
+     "onderwerp": "Besluitenlijst e-mailprocedure Verzoek om een brief van het kabinet te ontvangen over het voorstel 90 miljard Europees gezamenlijk te lenen voor Oekraïne"
+    },
+    {
+     "datum": "2026-01-29",
+     "nummer": "2026D04293",
+     "onderwerp": "Besluitenlijst procedurevergadering commissie Financiën - donderdag 29 januari 2026"
+    },
+    {
+     "datum": "2026-01-22",
+     "nummer": "2026D02846",
+     "onderwerp": "Besluitenlijst e-mailprocedure verzoek van de voorbereidingsgroep Nota Ruimte om een technische briefing en gesprek te organiseren in aanloop naar het notaoverleg Nota Ruimte d.d. 22 januari 2026"
+    }
+   ]
+  },
+  "Amendement": {
+   "totaal": 830,
+   "selectie": 132,
+   "voorbeelden": [
+    {
+     "datum": "2025-12-16",
+     "nummer": "2025D52542",
+     "onderwerp": "Amendement van de leden Stultiens en Oosterhuis over middelen voor het Klimaatfonds"
+    },
+    {
+     "datum": "2026-01-20",
+     "nummer": "2026D02113",
+     "onderwerp": "Amendement van het lid Peter de Groot over middelen om de effecten van de vliegbelasting voor luchthavens in grensgebieden te beperken"
+    },
+    {
+     "datum": "2026-01-20",
+     "nummer": "2026D02225",
+     "onderwerp": "Amendement van het lid Stoffer over extra middelen voor betere bescherming van de infrastructuur op de Noordzee"
+    },
+    {
+     "datum": "2026-01-15",
+     "nummer": "2026D01358",
+     "onderwerp": "Amendement van het lid Grinwis over minder bezuinigen op ondersteuning bij verduurzaming van woningen"
+    },
+    {
+     "datum": "2026-01-20",
+     "nummer": "2026D02228",
+     "onderwerp": "Amendement van het lid Stoffer over dekking voor extra middelen voor betere bescherming van de infrastructuur op de Noordzee"
+    },
+    {
+     "datum": "2026-01-08",
+     "nummer": "2026D00342",
+     "onderwerp": "Amendement van het lid Bikker over het regelen dat digitaal vergaderen slechts in een crisis kan plaatsvinden"
+    },
+    {
+     "datum": "2026-02-11",
+     "nummer": "2026D06787",
+     "onderwerp": "Amendement van het lid Teunissen over middelen voor natuurlijke CO2-opslag"
+    },
+    {
+     "datum": "2026-02-06",
+     "nummer": "2026D05836",
+     "onderwerp": "Amendement van het lid Van Oosterhout over middelen voor Stimulering Aardgasvrije Huurwoningen"
+    }
+   ]
+  },
+  "Brief commissie aan bewindspersoon": {
+   "totaal": 1105,
+   "selectie": 126,
+   "voorbeelden": [
+    {
+     "datum": "2025-12-17",
+     "nummer": "2025D52803",
+     "onderwerp": "Aan de staatssecretaris van Infrastructuur en Waterstaat - verzoek om schriftelijke toelichting op vertraging aanscherping geurnormen veehouderij"
+    },
+    {
+     "datum": "2025-12-17",
+     "nummer": "2025D52871",
+     "onderwerp": "Aan minister LVVN -  Verzoek om reactie op statement 'Beperkingen op grasland leiden tot verslechtering waterkwaliteit' van ZuivelNL"
+    },
+    {
+     "datum": "2025-12-17",
+     "nummer": "2025D52797",
+     "onderwerp": "Aan de staatssecretaris van Infrastructuur en Waterstaat - verzoek om reactie op het advies van de Commissie voor de milieueffectrapportage over het Circulair Materialenplan"
+    },
+    {
+     "datum": "2026-01-22",
+     "nummer": "2026D02668",
+     "onderwerp": "Aan mLVVN en sVWS - Verzoek om reactie op brandbrief Natuur & Milieu en meerdere organisaties aan ministers van Volksgezondheid, Welzijn en Sport en van Landbouw, Visserij, Voedselzekerheid en Natuur m.b.t. versoepeling beoordeling bestrijdingsmiddelen (Omnibus-package EC)"
+    },
+    {
+     "datum": "2026-01-28",
+     "nummer": "2026D03907",
+     "onderwerp": "Staatssecretaris SZW reactie vragen op brief Aedes inzake wijziging van de Arbeidsomstandighedenwet i.v.m. een nieuwe vergunningplicht bij bepaalde asbestwerkzaamheden"
+    },
+    {
+     "datum": "2026-01-22",
+     "nummer": "2026D02617",
+     "onderwerp": "Aan de minister van LVVN - verzoek om minister van LVVN aan te laten sluiten bij het WGO Water op 2 februari "
+    },
+    {
+     "datum": "2026-01-21",
+     "nummer": "2026D02550",
+     "onderwerp": "Toestemming TB Stand van zaken maatwerkafspraken Tata Steel"
+    },
+    {
+     "datum": "2026-01-16",
+     "nummer": "2026D01569",
+     "onderwerp": "Aan minister KGG en minister EZ - afschrift vragen brief Centraal Dialoog Bonaire"
+    }
+   ]
+  },
+  "Mededeling (uitstel antwoord)": {
+   "totaal": 1036,
+   "selectie": 119,
+   "voorbeelden": [
+    {
+     "datum": "2025-12-17",
+     "nummer": "2025D52918",
+     "onderwerp": "Uitstel beantwoording vragen van het lid Jimmy Dijk over het bericht '56 procent van Nederlanders draait verwarming niet open vanwege te hoge energiekosten: 'Kiezen tussen warm blijven of eten op tafel'"
+    },
+    {
+     "datum": "2025-12-29",
+     "nummer": "2025D54066",
+     "onderwerp": "Uitstel beantwoording vragen van de leden Ellian en Michon-Derkzen over het bericht ‘Rechters geven op Schiphol betrapte drugskoeriers lagere straf door scheefgroei’"
+    },
+    {
+     "datum": "2025-12-17",
+     "nummer": "2025D52901",
+     "onderwerp": "Uitstel beantwoording vragen van het lid Van Oosterhout over de uitspraak van de rechtbank Noord-Nederland van 3 december 2025 aangaande de zout- en gaswinning onder de Waddenzee"
+    },
+    {
+     "datum": "2025-12-17",
+     "nummer": "2025D52838",
+     "onderwerp": "Uitstel beantwoording vragen van het lid Van Oosterhout over de opname van scope 3 uitstoot in Nederlandse milieueffectbeoordelingen naar aanleiding van de recente Noorse rechtszaak hieromtrent"
+    },
+    {
+     "datum": "2025-12-15",
+     "nummer": "2025D52256",
+     "onderwerp": "Uitstel beantwoording vragen van het lid Vermeer over de verhoogde kans op energiearmoede van kinderen in krimp- en grensregio’s"
+    },
+    {
+     "datum": "2026-01-14",
+     "nummer": "2026D01244",
+     "onderwerp": "Uitstel beantwoording vragen van het lid Kostic´ over het Arcadis-rapport Grondwaterkwaliteit Nederland 2024"
+    },
+    {
+     "datum": "2026-01-07",
+     "nummer": "2026D00186",
+     "onderwerp": "Uitstel beantwoording vragen van het lid Van Oosterhout over de financiële dekking van fossiele subsidies en mogelijke klimaatrechtszaken uit het Klimaatfonds"
+    },
+    {
+     "datum": "2026-01-07",
+     "nummer": "2026D00220",
+     "onderwerp": "Uitstel beantwoording vragen van het lid Van der Plas over het rapport 'Ontwikkeling van de bodemdiergemeenschap in de geulen van referentiegebied Rottum' "
+    }
+   ]
+  },
+  "Position paper": {
+   "totaal": 843,
+   "selectie": 110,
+   "voorbeelden": [
+    {
+     "datum": "2026-02-25",
+     "nummer": "2026D08691",
+     "onderwerp": "Position paper G40-stedennetwerk t.b.v. rondetafelgesprek Verduurzaming gebouwde omgeving d.d. 4 maart 2026"
+    },
+    {
+     "datum": "2026-02-25",
+     "nummer": "2026D08469",
+     "onderwerp": "Position paper Netbeheer Nederland t.b.v. rondetafelgesprek Verduurzaming gebouwde omgeving d.d. 4 maart 2026"
+    },
+    {
+     "datum": "2026-02-24",
+     "nummer": "2026D08463",
+     "onderwerp": "Position paper Aedes t.b.v. rondetafelgesprek Verduurzaming gebouwde omgeving d.d. 4 maart 2026"
+    },
+    {
+     "datum": "2026-02-24",
+     "nummer": "2026D08462",
+     "onderwerp": "Position paper VEH t.b.v. rondetafelgesprek Verduurzaming gebouwde omgeving d.d. 4 maart 2026"
+    },
+    {
+     "datum": "2026-02-24",
+     "nummer": "2026D08466",
+     "onderwerp": "Position paper Techniek Nederland t.b.v. rondetafelgesprek Verduurzaming gebouwde omgeving d.d. 4 maart 2026"
+    },
+    {
+     "datum": "2026-02-23",
+     "nummer": "2026D08465",
+     "onderwerp": "Position paper Bouwend Nederland t.b.v. rondetafelgesprek Verduurzaming gebouwde omgeving d.d. 4 maart 2026"
+    },
+    {
+     "datum": "2026-02-24",
+     "nummer": "2026D08467",
+     "onderwerp": "Position paper ING Bank t.b.v. rondetafelgesprek Verduurzaming gebouwde omgeving d.d. 4 maart 2026"
+    },
+    {
+     "datum": "2026-03-06",
+     "nummer": "2026D10363",
+     "onderwerp": "Position paper J. Kloosterman t.b.v. rondetafelgesprek Onderzoek en financiering van nieuwe vormen van kernenergie d.d. 11 maart 2026"
+    }
+   ]
+  },
+  "Agenda procedurevergadering": {
+   "totaal": 349,
+   "selectie": 104,
+   "voorbeelden": [
+    {
+     "datum": "2025-12-15",
+     "nummer": "2025D52063",
+     "onderwerp": "Agenda procedurevergadering Infrastructuur en Waterstaat d.d. 17 december 2025"
+    },
+    {
+     "datum": "2025-12-15",
+     "nummer": "2025D52318",
+     "onderwerp": "Agenda procedurevergadering commissie Europese Zaken d.d. 18 december 2025 "
+    },
+    {
+     "datum": "2025-12-15",
+     "nummer": "2025D52384",
+     "onderwerp": "Agenda procedurevergadering commissie Financiën - donderdag 18 december 2025"
+    },
+    {
+     "datum": "2026-01-26",
+     "nummer": "2026D03481",
+     "onderwerp": "Agenda procedurevergadering commissie Financiën - donderdag 29 januari 2026"
+    },
+    {
+     "datum": "2026-01-30",
+     "nummer": "2026D04551",
+     "onderwerp": "Herziene Agenda procedurevergadering procedurevergadering Klimaat en Groene Groei op 4 februari 2026"
+    },
+    {
+     "datum": "2026-01-19",
+     "nummer": "2026D01856",
+     "onderwerp": "Agenda procedurevergadering Infrastructuur en Waterstaat d.d. 21 januari 2026"
+    },
+    {
+     "datum": "2026-01-30",
+     "nummer": "2026D04417",
+     "onderwerp": "Agenda - procedurevergadering LVVN d.d. 4 februari 2026"
+    },
+    {
+     "datum": "2026-01-22",
+     "nummer": "2026D02838",
+     "onderwerp": "Agenda procedurevergadering Volkshuisvesting en Ruimtelijke Ordening d.d. 27 januari 2026"
+    }
+   ]
+  },
+  "Verslag van een commissiedebat": {
+   "totaal": 276,
+   "selectie": 99,
+   "voorbeelden": [
+    {
+     "datum": "2025-12-18",
+     "nummer": "2025D49670",
+     "onderwerp": "Verslag van een commissiedebat, gehouden op 27 november 2025, over Netcongestie en energie-infrastructuur (herdruk)"
+    },
+    {
+     "datum": "2025-12-24",
+     "nummer": "2025D50820",
+     "onderwerp": "Verslag van een commissiedebat, gehouden op 3 december 2025, over verslag Eurogroep/Ecofinraad d.d. 11 en 12 december 2025"
+    },
+    {
+     "datum": "2026-01-23",
+     "nummer": "2025D53939",
+     "onderwerp": "Verslag van een commissiedebat, gehouden op 17 december 2025, over kernenergie"
+    },
+    {
+     "datum": "2026-02-18",
+     "nummer": "2026D01617",
+     "onderwerp": "Verslag van een commissiedebat, gehouden op 14 januari 2026, over duurzaam vervoer"
+    },
+    {
+     "datum": "2026-02-18",
+     "nummer": "2026D01670",
+     "onderwerp": "Verslag van een commissiedebat, gehouden op 14 januari 2026, over gasmarkt en leveringszekerheid"
+    },
+    {
+     "datum": "2026-02-05",
+     "nummer": "2025D54030",
+     "onderwerp": "Verslag van een commissiedebat, gehouden op 18 december 2025, over spoor"
+    },
+    {
+     "datum": "2026-02-19",
+     "nummer": "2026D02713",
+     "onderwerp": "Verslag van een commissiedebat, gehouden op 14 januari 2026, over zoönosen en dierziekten"
+    },
+    {
+     "datum": "2026-02-19",
+     "nummer": "2026D01912",
+     "onderwerp": "Verslag van een commissiedebat, gehouden op 15 januari 2026, over uitkomsten van de COP30"
+    }
+   ]
+  },
+  "Motie (gewijzigd/nader)": {
+   "totaal": 398,
+   "selectie": 98,
+   "voorbeelden": [
+    {
+     "datum": "2025-12-16",
+     "nummer": "2025D51996",
+     "onderwerp": "Gewijzigde motie van het lid Bikker c.s. over de voorbereidingen treffen voor volledige uitvoering van het rapport-Van Geel (t.v.v. 33529-1356)"
+    },
+    {
+     "datum": "2025-12-16",
+     "nummer": "2025D52140",
+     "onderwerp": "Gewijzigde motie van het lid Kostić over de resultaten over de inzet van natuurvriendelijke oevers en natuurvriendelijk onderhoud expliciet meenemen in de verdere aanpak van de Amerikaanse rivierkreeft (t.v.v. 27625-727)"
+    },
+    {
+     "datum": "2025-12-18",
+     "nummer": "2025D53264",
+     "onderwerp": "Gewijzigde motie van het lid Grinwis c.s. over tot het aantreden van het nieuwe kabinet doorgaan met het zevende actieprogramma Nitraatrichtlijn (t.v.v. 33037-631)"
+    },
+    {
+     "datum": "2025-12-18",
+     "nummer": "2025D53419",
+     "onderwerp": "Gewijzigde motie van het lid Jimmy Dijk over 30 miljoen uit de onderuitputting bij het Klimaatfonds inzetten voor energiearmoede (t.v.v. 36850-6)"
+    },
+    {
+     "datum": "2026-01-20",
+     "nummer": "2026D02166",
+     "onderwerp": "Gewijzigde motie van het lid Flach over ten minste voor de groep kwetsbare afnemers het \"niet meer dan anders\"-principe van toepassing laten zijn (t.v.v. 36387-51)"
+    },
+    {
+     "datum": "2026-02-02",
+     "nummer": "2026D04944",
+     "onderwerp": "Gewijzigde motie van de leden Heutink en Stoffer over direct starten met het versimpelen van de nationale normen van de Kaderrichtlijn Water  t.v.v. 36800-J-10"
+    },
+    {
+     "datum": "2026-02-10",
+     "nummer": "2026D06320",
+     "onderwerp": "Gewijzigde motie van de leden Van der Plas en Heutink over maximaal gebruikmaken van uitzonderingsgronden bij het realiseren van de doelen uit de Kaderrichtlijn Water (t.v.v. 36800-J-14)"
+    },
+    {
+     "datum": "2026-02-02",
+     "nummer": "2026D04945",
+     "onderwerp": "Gewijzigde motie van het lid Kostić over een voorstel waarmee aantoonbaar voldoende waterbesparing wordt gerealiseerd t.v.v. 36800-J-19"
+    }
+   ]
+  },
+  "Convocatie inbreng": {
+   "totaal": 288,
+   "selectie": 95,
+   "voorbeelden": [
+    {
+     "datum": "2026-02-13",
+     "nummer": "2026D07193",
+     "onderwerp": "Convocatie inbreng feitelijke vragen Coalitieakkoord 2026-2030 'Aan de slag' en Budgettaire tabel"
+    },
+    {
+     "datum": "2026-02-18",
+     "nummer": "2026D07744",
+     "onderwerp": "Convocatie inbreng feitelijke vragen Doorrekening door het CPB van het Coalitieakkoord 2026-2030 'Aan de slag'"
+    },
+    {
+     "datum": "2026-02-25",
+     "nummer": "2026D08510",
+     "onderwerp": "Convocatie inbreng feitelijke vragen Voortgangsrapportage hersteloperatie toeslagen over de periode september - december 2025 (22e VGR)"
+    },
+    {
+     "datum": "2026-03-12",
+     "nummer": "2026D11437",
+     "onderwerp": "Convocatie inbreng feitelijke vragen Dienstuitvoering internationale treindienst Eindhoven- Düsseldorf d.d. 26 maart 2026"
+    },
+    {
+     "datum": "2026-03-12",
+     "nummer": "2026D11438",
+     "onderwerp": "Convocatie inbreng feitelijke vragen Opvolging motie-Grinwis c.s. over toekomstbestendig vernieuwen van spoorknoop Haarlem (Kamerstuk 36800-A-28) d.d. 26 maart 2026"
+    },
+    {
+     "datum": "2026-03-19",
+     "nummer": "2026D12505",
+     "onderwerp": "Convocatie inbreng feitelijke vragen 14e voortgangsrapportage Programma Hoogfrequent Spoorvervoer (PHS) d.d. 23 april 2026"
+    },
+    {
+     "datum": "2026-03-31",
+     "nummer": "2026D15033",
+     "onderwerp": "Convocatie inbreng feitelijke vragen Convocatie inbreng feitelijke vragen Wijziging van de begrotingsstaten van het ministerie van Financiën en de Nationale Schuld (IX) (wijziging samenhangende met de Voorjaarsnota 2026)"
+    },
+    {
+     "datum": "2026-03-31",
+     "nummer": "2026D15053",
+     "onderwerp": "Herziene convocatie inbreng feitelijke vragen wijz. begroting 2026 LVVN en DGF ivm VJN - inbreng do 9 april"
+    }
+   ]
+  },
+  "Amendement (gewijzigd/nader/vervangend)": {
+   "totaal": 436,
+   "selectie": 66,
+   "voorbeelden": [
+    {
+     "datum": "2025-12-17",
+     "nummer": "2025D52663",
+     "onderwerp": "Gewijzigd amendement van de leden Stultiens en Van Oosterhout ter vervanging van nr. 4 over middelen voor het Klimaatfonds"
+    },
+    {
+     "datum": "2025-12-18",
+     "nummer": "2025D53411",
+     "onderwerp": "Nader gewijzigd amendement van het lid Stultiens c.s. ter vervanging van nr. 5 over middelen voor het Klimaatfonds ten behoeve van het Tijdelijk Noodfonds Energie"
+    },
+    {
+     "datum": "2026-01-22",
+     "nummer": "2026D02687",
+     "onderwerp": "Amendement van de leden Stoffer en Grinwis ter vervanging van nr. 15 over extra middelen voor betere bescherming van de infrastructuur op de Noordzee"
+    },
+    {
+     "datum": "2026-01-22",
+     "nummer": "2026D02688",
+     "onderwerp": "Amendement van de leden Stoffer en Grinwis ter vervanging van nr. 16 over dekking voor extra middelen voor betere bescherming van de infrastructuur op de Noordzee"
+    },
+    {
+     "datum": "2026-02-11",
+     "nummer": "2026D06741",
+     "onderwerp": "Gewijzigd amendement van het lid Van Oosterhout c.s. ter vervanging van nr. 12 over middelen om de elektriciteitsprijzen op de BES-eilanden te verlagen door de groene productiecapaciteit te verhogen"
+    },
+    {
+     "datum": "2026-02-10",
+     "nummer": "2026D06539",
+     "onderwerp": "Amendement van het lid Ceder c.s. ter vervanging van nr. 13 over middelen voor de subsidie om de tarieven voor nutsvoorzieningen voor inwoners van Caribisch Nederland betaalbaar te houden"
+    },
+    {
+     "datum": "2026-02-11",
+     "nummer": "2026D06765",
+     "onderwerp": "Amendement van het lid Ceder c.s. ter vervanging van nr. 15 over middelen voor de subsidie om de tarieven voor nutsvoorzieningen voor inwoners van Caribisch Nederland betaalbaar te houden"
+    },
+    {
+     "datum": "2026-02-12",
+     "nummer": "2026D06904",
+     "onderwerp": "Nader gewijzigd amendement van het lid Van Oosterhout c.s. ter vervanging van nr. 17 over middelen om de elektriciteitsprijzen op de BES-eilanden te verlagen door de groene productiecapaciteit te verhogen"
+    }
+   ]
+  },
+  "Overig (openbaar)": {
+   "totaal": 94,
+   "selectie": 65,
+   "voorbeelden": [
+    {
+     "datum": "2025-12-18",
+     "nummer": "2025D52943",
+     "onderwerp": "Overzicht onbeantwoorde commissieverzoeken IenW d.d. 18-12-2025"
+    },
+    {
+     "datum": "2025-12-16",
+     "nummer": "2025D52555",
+     "onderwerp": "Presentatie Technische Briefing Instandhoudingsopgave (16 februari 2025)"
+    },
+    {
+     "datum": "2025-12-15",
+     "nummer": "2025D52047",
+     "onderwerp": "Overzicht onbeantwoorde commissieverzoeken IenW d.d. 15-12-2025"
+    },
+    {
+     "datum": "2026-01-16",
+     "nummer": "2026D01554",
+     "onderwerp": "Presentatie technische briefing rapport van de Algemene Rekenkamer 'Energiebesparing: stimuleren of verplichten?' "
+    },
+    {
+     "datum": "2026-01-23",
+     "nummer": "2026D03035",
+     "onderwerp": "Overzicht onbeantwoorde commissieverzoeken IenW d.d. 23-01-2026"
+    },
+    {
+     "datum": "2026-01-12",
+     "nummer": "2026D00559",
+     "onderwerp": "WUR- rapport ‘Wetenschappelijke review beleidskader Oostvaardersplassen’ "
+    },
+    {
+     "datum": "2026-01-28",
+     "nummer": "2026D03806",
+     "onderwerp": "Presentatie t.b.v. technische briefing duurzame brandstoffen voor luchtvaart, scheepvaart en wegverkeer"
+    },
+    {
+     "datum": "2026-01-19",
+     "nummer": "2026D01846",
+     "onderwerp": "Overzicht onbeantwoorde commissieverzoeken IenW d.d. 19-01-2026"
+    }
+   ]
+  },
+  "Verslag van een schriftelijk overleg": {
+   "totaal": 316,
+   "selectie": 58,
+   "voorbeelden": [
+    {
+     "datum": "2026-01-12",
+     "nummer": "2026D00689",
+     "onderwerp": "Verslag van een schriftelijk overleg over o.a. de Geannoteerde Agenda Telecomraad 5 december 2025 (Kamerstuk 21501-33-1165)"
+    },
+    {
+     "datum": "2026-02-10",
+     "nummer": "2026D06291",
+     "onderwerp": "Verslag van een schriftelijk overleg over o.a. de reactie op verzoek commissie over de brief van het Comité Schone Lucht NL (CSL), FERN EU en ClientEarth aan de ministeries van Economische Zaken en Klimaat, van Infrastructuur en Waterstaat en van Landbouw, Natuur en Voedselkwaliteit over “'Verstandiger met Hout'; handleiding voor verdergaande implementatie herziene EU Richtlijn hernieuwbare energie (RED III) bij onderdeel biomassaverbranding” (Kamerstuk 32813-1423)"
+    },
+    {
+     "datum": "2026-02-19",
+     "nummer": "2026D07994",
+     "onderwerp": "Verslag van een schriftelijk overleg over publicatie internetconsultatie Landelijke vrijwillige beëindigingsregeling veehouderijlocaties (Kamerstuk 28973-288)"
+    },
+    {
+     "datum": "2026-02-20",
+     "nummer": "2026D08131",
+     "onderwerp": "Verslag van een schriftelijk overleg over o.a. het ontwerpbesluit tot wijziging van het Vuurwerkbesluit en het Besluit vervoer gevaarlijke stoffen in verband met de Wet veilige jaarwisseling (Besluit veilige jaarwisseling) (Kamerstuk 35386-34)"
+    },
+    {
+     "datum": "2026-02-19",
+     "nummer": "2026D08005",
+     "onderwerp": "Verslag van een schriftelijk overleg over o.a. stand van zaken van een aantal moties in het domein Landelijk Gebied, Stikstof en Mest (Kamerstuk 35334-415)"
+    },
+    {
+     "datum": "2026-02-12",
+     "nummer": "2026D06905",
+     "onderwerp": "Verslag van een schriftelijk overleg over o.a. Onderwegpas geen onderdeel Sociaal Klimaatplan (Kamerstuk 23645-874)"
+    },
+    {
+     "datum": "2026-02-03",
+     "nummer": "2026D05000",
+     "onderwerp": "Verslag van een schriftelijk overleg over o.a. de geannoteerde Agenda van de Informele bijeenkomst van Milieuministers van 5 en 6 februari 2026 (Kamerstuk 21501-08-1022)"
+    },
+    {
+     "datum": "2026-02-03",
+     "nummer": "2026D04960",
+     "onderwerp": "Verslag van een schriftelijk overleg over laatste sets kerndoelen m.b.t. de leergebieden mens en maatschappij, mens en natuur, moderne vreemde talen, kunst en cultuur en bewegen en sport, door het landelijk expertisecentrum voor het curriculum (SLO) (Kamerstuk 31293-847)"
+    }
+   ]
+  },
+  "Brief lid / fractie": {
+   "totaal": 417,
+   "selectie": 50,
+   "voorbeelden": [
+    {
+     "datum": "2026-01-28",
+     "nummer": "2026D03796",
+     "onderwerp": "Voorstel van de leden Podt, Den Hollander en Van der Plas om inbreng SO Stikstof en mest uit te stellen tot vrijdag 30/01 "
+    },
+    {
+     "datum": "2026-01-02",
+     "nummer": "2026D00016",
+     "onderwerp": "Verzoek van het lid Dekker (FvD) om een rondetafelgesprek te organiseren over onderzoek en financiering van nieuwe vormen van kernenergie"
+    },
+    {
+     "datum": "2026-02-27",
+     "nummer": "2026D08804",
+     "onderwerp": "Verzoek van het lid Bikkers (VVD) om het commissiedebat Milieuraad van dinsdag 10 maart 2026 om te zetten in een schriftelijk overleg"
+    },
+    {
+     "datum": "2026-02-10",
+     "nummer": "2026D06403",
+     "onderwerp": "Twee voorstellen van het lid Van der Plas (BBB) ten behoeve van het commissiedebat Gewasbeschermingsmiddelen t.w. een kabinetsreactie vragen op de aangeboden petitie door jonge fruittelers op 10 februari 2026 en een werkbezoek organiseren aan jonge telers in het Rivierengebied."
+    },
+    {
+     "datum": "2026-02-24",
+     "nummer": "2026D08419",
+     "onderwerp": "Voorstel van het lid Van Asten (D66), gesteund door VVD, GroenLinks-PvdA en CDA, om voor 23 april a.s. een rondetafelgesprek over netcongestie en woningbouw in te plannen"
+    },
+    {
+     "datum": "2026-02-04",
+     "nummer": "2026D05400",
+     "onderwerp": "Verzoek van het Kostić (PvdD) om een brief voor de Informele Milieuraad op 5 en 6 februari 2026"
+    },
+    {
+     "datum": "2026-03-11",
+     "nummer": "2026D11064",
+     "onderwerp": "Verzoek van het lid Kröger (GroenLinks-PvdA) om een rondetafelgesprek te organiseren over de betaalbaarheid van de energierekening ter voorbereiding op het commissiedebat Betaalbare energierekening voor huishoudens op 9 april 2026"
+    },
+    {
+     "datum": "2026-03-11",
+     "nummer": "2026D11086",
+     "onderwerp": "Voorstel van het lid Stultiens (GL-PvdA) tot het voeren van een schriftelijk overleg over het thema Fiscale vergroening"
+    }
+   ]
+  },
+  "Inbreng verslag schriftelijk overleg": {
+   "totaal": 335,
+   "selectie": 50,
+   "voorbeelden": [
+    {
+     "datum": "2025-12-17",
+     "nummer": "2025D52821",
+     "onderwerp": "Inbreng verslag van een schriftelijk overleg over Laatste sets kerndoelen m.b.t. de leergebieden mens en maatschappij, mens en natuur, moderne vreemde talen, kunst en cultuur en bewegen en sport, door het landelijk expertisecentrum voor het curriculum (SLO) (Kamerstuk 31293-847)"
+    },
+    {
+     "datum": "2026-01-29",
+     "nummer": "2026D04223",
+     "onderwerp": "Inbreng verslag van een schriftelijk overleg over o.a. de geannoteerde Agenda van de Informele bijeenkomst van Milieuministers van 5 en 6 februari 2026 (Kamerstuk 21501-08-1022)"
+    },
+    {
+     "datum": "2026-01-28",
+     "nummer": "2026D04029",
+     "onderwerp": "Inbreng verslag van een schriftelijk overleg over o.a. de reactie op verzoek commissie over de brief van het Comité Schone Lucht NL (CSL), FERN EU en ClientEarth aan de ministeries van Economische Zaken en Klimaat, van Infrastructuur en Waterstaat en van Landbouw, Natuur en Voedselkwaliteit over “'Verstandiger met Hout'; handleiding voor verdergaande implementatie herziene EU Richtlijn hernieuwbare energie (RED III) bij onderdeel biomassaverbranding” (Kamerstuk 32813-1423)"
+    },
+    {
+     "datum": "2026-01-13",
+     "nummer": "2026D00943",
+     "onderwerp": "Inbreng verslag van een schriftelijk overleg over Fiche: Herziening Verordening Duurzaam Beleggen (Kamerstuk 22112-4218)"
+    },
+    {
+     "datum": "2026-01-26",
+     "nummer": "2026D03341",
+     "onderwerp": "Inbreng verslag van eens schriftelijk overleg over twee rapporten over gezondheidszorg en klimaat (Kamerstuk 32793-866)"
+    },
+    {
+     "datum": "2026-02-06",
+     "nummer": "2026D05950",
+     "onderwerp": "Inbreng verslag van een schriftelijk overleg over publicatie internetconsultatie Landelijke vrijwillige beëindigingsregeling veehouderijlocaties (Kamerstuk 28973-288)"
+    },
+    {
+     "datum": "2026-02-18",
+     "nummer": "2026D07689",
+     "onderwerp": "Inbreng verslag van een schriftelijk overleg over o.a. de voorhang ontwerpbesluit tot wijziging van het Luchthavenverkeerbesluit Schiphol (Kamerstuk 29665-585)"
+    },
+    {
+     "datum": "2026-02-02",
+     "nummer": "2026D04747",
+     "onderwerp": "Inbreng verslag van een schriftelijk overleg over o.a. Stand van zaken van een aantal moties in het domein Landelijk Gebied, Stikstof en Mest (Kamerstuk 35334-415)"
+    }
+   ]
+  },
+  "Voorstel van wet": {
+   "totaal": 266,
+   "selectie": 32,
+   "voorbeelden": [
+    {
+     "datum": "2025-12-18",
+     "nummer": "2025D53834",
+     "onderwerp": "Voorstel van wet"
+    },
+    {
+     "datum": "2025-12-17",
+     "nummer": "2025D54086",
+     "onderwerp": "Voorstel van wet "
+    },
+    {
+     "datum": "2026-01-12",
+     "nummer": "2026D00684",
+     "onderwerp": "Voorstel van wet "
+    },
+    {
+     "datum": "2026-01-12",
+     "nummer": "2026D00729",
+     "onderwerp": "Voorstel van wet"
+    },
+    {
+     "datum": "2026-01-12",
+     "nummer": "2026D00694",
+     "onderwerp": "Voorstel van wet "
+    },
+    {
+     "datum": "2026-02-03",
+     "nummer": "2026D05356",
+     "onderwerp": "Voorstel van wet"
+    },
+    {
+     "datum": "2026-02-17",
+     "nummer": "2026D07783",
+     "onderwerp": "Voorstel van wet "
+    },
+    {
+     "datum": "2026-04-02",
+     "nummer": "2026D10542",
+     "onderwerp": "Voorstel van wet"
+    }
+   ]
+  },
+  "Memorie van toelichting": {
+   "totaal": 266,
+   "selectie": 32,
+   "voorbeelden": [
+    {
+     "datum": "2025-12-17",
+     "nummer": "2025D54087",
+     "onderwerp": "Memorie van toelichting "
+    },
+    {
+     "datum": "2025-12-18",
+     "nummer": "2025D53835",
+     "onderwerp": "Memorie van toelichting"
+    },
+    {
+     "datum": "2026-01-12",
+     "nummer": "2026D00685",
+     "onderwerp": "Memorie van toelichting "
+    },
+    {
+     "datum": "2026-01-12",
+     "nummer": "2026D00695",
+     "onderwerp": "Memorie van toelichting"
+    },
+    {
+     "datum": "2026-01-12",
+     "nummer": "2026D00730",
+     "onderwerp": "Memorie van toelichting"
+    },
+    {
+     "datum": "2026-02-03",
+     "nummer": "2026D05366",
+     "onderwerp": "Memorie van toelichting"
+    },
+    {
+     "datum": "2026-02-17",
+     "nummer": "2026D07784",
+     "onderwerp": "Memorie van toelichting"
+    },
+    {
+     "datum": "2026-04-24",
+     "nummer": "2026D20447",
+     "onderwerp": "Memorie van toelichting"
+    }
+   ]
+  },
+  "Verslag (initiatief)wetsvoorstel (nader)": {
+   "totaal": 193,
+   "selectie": 31,
+   "voorbeelden": [
+    {
+     "datum": "2025-12-17",
+     "nummer": "2025D52720",
+     "onderwerp": "Verslag "
+    },
+    {
+     "datum": "2025-12-23",
+     "nummer": "2025D53980",
+     "onderwerp": "Verslag"
+    },
+    {
+     "datum": "2026-01-14",
+     "nummer": "2026D01266",
+     "onderwerp": "Verslag "
+    },
+    {
+     "datum": "2026-01-14",
+     "nummer": "2026D01270",
+     "onderwerp": "Verslag"
+    },
+    {
+     "datum": "2026-01-30",
+     "nummer": "2026D04606",
+     "onderwerp": "Verslag"
+    },
+    {
+     "datum": "2026-01-19",
+     "nummer": "2026D01947",
+     "onderwerp": "Verslag"
+    },
+    {
+     "datum": "2026-01-30",
+     "nummer": "2026D04490",
+     "onderwerp": "Verslag"
+    },
+    {
+     "datum": "2026-02-05",
+     "nummer": "2026D05785",
+     "onderwerp": "Verslag "
+    }
+   ]
+  },
+  "Brief Eerste Kamer": {
+   "totaal": 242,
+   "selectie": 28,
+   "voorbeelden": [
+    {
+     "datum": "2025-12-16",
+     "nummer": "2025D52711",
+     "onderwerp": "Besluit Eerste Kamer inzake Wijziging van de Wet milieubeheer in verband met de nadere operationalisering van het mechanisme voor een koolstofcorrectie aan de grens"
+    },
+    {
+     "datum": "2025-12-16",
+     "nummer": "2025D52706",
+     "onderwerp": "Besluit Eerste Kamer inzake Wijziging van de Wet belastingen op milieugrondslag in verband met differentiatie van het tarief van de vliegbelasting (Wet differentiatie vliegbelasting)"
+    },
+    {
+     "datum": "2026-01-27",
+     "nummer": "2026D04145",
+     "onderwerp": "Besluit Eerste Kamer inzake Wijziging van de begrotingsstaat van het Deltafonds voor het jaar 2025 (wijziging samenhangende met de Najaarsnota)"
+    },
+    {
+     "datum": "2026-02-12",
+     "nummer": "2026D06822",
+     "onderwerp": "Besluit Eerste Kamer inzake wijziging van de Omgevingswet (maatwerkaanpak PAS-projecten)"
+    },
+    {
+     "datum": "2026-03-31",
+     "nummer": "2026D15051",
+     "onderwerp": "Besluit Eerste Kamer inzake wijziging van de Wet milieubeheer en de Wet op de accijns in verband met de implementatie van Richtlijn (EU) 2023/2413 van het Europees Parlement en de Raad van 18 oktober 2023 tot wijziging van Richtlijn (EU) 2018/2001, verordening (EU) 2018/1999 en Richtlijn 98/70/EG wat de bevordering van energie uit hernieuwbare bronnen betreft, en tot intrekking van Richtlijn (EU) 2015/652 van de Raad"
+    },
+    {
+     "datum": "2026-04-22",
+     "nummer": "2026D19582",
+     "onderwerp": "Besluit Eerste Kamer inzake wijziging van de Luchtvaartwet BES in verband met de door ICAO vastgestelde eisen voor luchtvaartnavigatiedienstverlening "
+    },
+    {
+     "datum": "2026-04-09",
+     "nummer": "2026D16621",
+     "onderwerp": "Besluit Eerste Kamer inzake vaststelling van de begrotingsstaat van het Deltafonds voor het jaar 2026"
+    },
+    {
+     "datum": "2026-04-09",
+     "nummer": "2026D16633",
+     "onderwerp": "Besluit Eerste Kamer inzake wijziging van de Wet luchtvaart in verband met de bevoegdheidsverdeling voor buitenlandse luchthavens "
+    }
+   ]
+  },
+  "Advies Afdeling advisering Raad van State en Nader rapport": {
+   "totaal": 180,
+   "selectie": 26,
+   "voorbeelden": [
+    {
+     "datum": "2025-12-17",
+     "nummer": "2025D54100",
+     "onderwerp": "Advies Afdeling advisering Raad van State en Nader rapport"
+    },
+    {
+     "datum": "2025-12-18",
+     "nummer": "2025D53842",
+     "onderwerp": "Advies Afdeling advisering Raad van State en Nader rapport "
+    },
+    {
+     "datum": "2026-01-12",
+     "nummer": "2026D00731",
+     "onderwerp": "Advies Afdeling advisering Raad van State en Nader rapport"
+    },
+    {
+     "datum": "2026-01-12",
+     "nummer": "2026D00696",
+     "onderwerp": "Advies Afdeling advisering Raad van State en Nader rapport"
+    },
+    {
+     "datum": "2026-01-12",
+     "nummer": "2026D00686",
+     "onderwerp": "Advies Afdeling advisering Raad van State en Nader rapport"
+    },
+    {
+     "datum": "2026-02-17",
+     "nummer": "2026D07801",
+     "onderwerp": "Advies Afdeling advisering Raad van State en Nader rapport "
+    },
+    {
+     "datum": "2026-02-03",
+     "nummer": "2026D05379",
+     "onderwerp": "Advies Afdeling advisering Raad van State en Nader rapport"
+    },
+    {
+     "datum": "2026-04-24",
+     "nummer": "2026D20455",
+     "onderwerp": "Advies Afdeling advisering Raad van State en Nader rapport "
+    }
+   ]
+  },
+  "Brief commissie": {
+   "totaal": 199,
+   "selectie": 26,
+   "voorbeelden": [
+    {
+     "datum": "2026-01-30",
+     "nummer": "2026D04562",
+     "onderwerp": "Verzoek om toestemming ambtelijke briefing over gewasbeschermingsmiddelen"
+    },
+    {
+     "datum": "2026-02-12",
+     "nummer": "2026D06946",
+     "onderwerp": "Aan commissie LVVN - overbrengen belang Appreciatie tussentijdse evaluatie van het Natuur- en Milieubeleidsplan Caribisch Nederland"
+    },
+    {
+     "datum": "2026-02-12",
+     "nummer": "2026D07025",
+     "onderwerp": "Brief van de tijdelijke commissie Grondrechten en constitutionele toetsing over een advies over het wetsvoorstel Wijziging van de Tijdelijke wet Groningen en de Mijnbouwwet in verband met de uitvoering van diverse maatregelen uit de kabinetsreactie op het rapport van de parlementaire enquêtecommissie aardgaswinning Groningen"
+    },
+    {
+     "datum": "2026-04-23",
+     "nummer": "2026D19823",
+     "onderwerp": "Openbaarmaking van het tussentijds verslag van de EU-rapporteur over Herziening Kaderrichtlijn Water in verband met het RESourceEU actieplan"
+    },
+    {
+     "datum": "2026-05-21",
+     "nummer": "2026D23766",
+     "onderwerp": "Toestemming technische briefing over het wetsvoorstel Wet jaarverplichting hernieuwbare brandstoffen van niet-biologische oorsprong in de industrie"
+    },
+    {
+     "datum": "2026-05-28",
+     "nummer": "2026D25557",
+     "onderwerp": "Lijst EU-voorstellen - Raadpleging van de Europese Commissie over het EU-centrum voor kritieke grondstoffen.  "
+    },
+    {
+     "datum": "2026-05-22",
+     "nummer": "2026D24426",
+     "onderwerp": "Verzoek reactie op Commentaar Greenpeace Nederland t.b.v. technische briefing Rechtelijke uitspraak in de Bonaire-klimaatzaak d.d. 13 mei 2026"
+    },
+    {
+     "datum": "2026-05-27",
+     "nummer": "2026D25050",
+     "onderwerp": "Brief van de vaste commissie voor Infrastructuur en Waterstaat over een beroep op artikel 2.27 van de Comptabiliteitswet 2016 ten behoeve van het € 49-ticket voor de trein (Kamerstuk 36933-39)"
+    }
+   ]
+  },
+  "Advies Afdeling advisering Raad van State": {
+   "totaal": 145,
+   "selectie": 25,
+   "voorbeelden": [
+    {
+     "datum": "2025-12-18",
+     "nummer": "2025D53841",
+     "onderwerp": "36872 Advies Afdeling advisering Raad van State inzake wijziging van de Omgevingswet, Algemene wet bestuursrecht en de Wet windenergie op zee ter implementatie van onderdelen van de met Richtlijn 2023/2413 gewijzigde richtlijn hernieuwbare energie (REDIII, vergunnen)"
+    },
+    {
+     "datum": "2025-12-17",
+     "nummer": "2025D54099",
+     "onderwerp": "36876 Advies Afdeling advisering Raad van State inzake  Implementatie van Richtlijn (EU) 2024/1203 van het Europees Parlement en de Raad van 11 april 2024 inzake de bescherming van het milieu door middel van het strafrecht en tot vervanging van de Richtlijnen 2008/99/EG en 2009/123/EG (Implementatiewet herziene Europese richtlijn milieucriminaliteit) "
+    },
+    {
+     "datum": "2026-01-12",
+     "nummer": "2026D00687",
+     "onderwerp": "36879 Advies Afdeling advisering Raad van State inzake Wijziging van de Omgevingswet en de Algemene wet bestuursrecht in verband met de implementatie van de herziening van de richtlijn luchtkwaliteit"
+    },
+    {
+     "datum": "2026-01-12",
+     "nummer": "2026D00697",
+     "onderwerp": "36880 Advies Afdeling advisering Raad van State inzake Wijziging van de Wet milieubeheer en enkele andere wetten ter uitvoering van Verordening (EU) 2024/1157 van het Europees Parlement en de Raad van 11 april 2024 betreffende de overbrenging van afvalstoffen, ter gedeeltelijke implementatie van een daaraan gerelateerde richtlijn "
+    },
+    {
+     "datum": "2026-01-12",
+     "nummer": "2026D00732",
+     "onderwerp": "36881 Advies Afdeling advisering Raad van State inzake Wijziging van het voorstel van wet tot wijziging van de Algemene wet bestuursrecht, de Huisvestingswet 2014, de Omgevingswet, de Wet maatschappelijke  ondersteuning 2015 en de Woningwet in verband met de versterking van de regie op de volkshuisvesting en met het oog op enkele andere met de volkshuisvesting samenhangende maatregelen (Wet versterking regie volkshuisvesting)"
+    },
+    {
+     "datum": "2026-02-17",
+     "nummer": "2026D07800",
+     "onderwerp": "36897 Advies Afdeling advisering Raad van State inzake Wijziging van de Mijnbouwwet en enkele andere wetten in verband met de uitvoering van verordening (EU) 2024/1787 over de vermindering van methaanemissies in de energiesector (Uitvoeringswet methaanverordening)"
+    },
+    {
+     "datum": "2026-02-03",
+     "nummer": "2026D05383",
+     "onderwerp": "36892 Advies Afdeling advisering Raad van State inzake Wijziging van de Gemeentewet, de Provinciewet, de Waterschapswet en de Wet openbare lichamen Bonaire, Sint Eustatius en Saba in verband met de risicoanalyse bestuurlijke integriteit voor kandidaat-bestuurders (Wet bevorderen integriteit en functioneren decentraal bestuur tweede tranche)"
+    },
+    {
+     "datum": "2026-02-25",
+     "nummer": "2026D09807",
+     "onderwerp": "Advies Afdeling advisering Raad van State inzake het voorstel van wet van het lid Michon-Derkzen tot Wijziging van de Gemeentewet en de Wet openbare lichamen Bonaire, Sint Eustatius en Saba in verband met de toevoeging van een bevoegdheid voor burgemeesters en gezaghebbers ter bevordering van de handhaving van de openbare orde met betrekking tot online oproepen (Wet online aangejaagde openbare-ordeverstoring)"
+    }
+   ]
+  },
+  "Nota n.a.v. het (nader/tweede nader/enz.) verslag": {
+   "totaal": 139,
+   "selectie": 24,
+   "voorbeelden": [
+    {
+     "datum": "2026-01-30",
+     "nummer": "2026D04338",
+     "onderwerp": "Nota naar aanleiding van het verslag "
+    },
+    {
+     "datum": "2026-02-20",
+     "nummer": "2026D08128",
+     "onderwerp": "Nota naar aanleiding van het verslag"
+    },
+    {
+     "datum": "2026-02-23",
+     "nummer": "2026D08049",
+     "onderwerp": "Nota naar aanleiding van het verslag"
+    },
+    {
+     "datum": "2026-03-26",
+     "nummer": "2026D14257",
+     "onderwerp": "Nota naar aanleiding van het verslag"
+    },
+    {
+     "datum": "2026-03-18",
+     "nummer": "2026D11985",
+     "onderwerp": "Nota naar aanleiding van het verslag"
+    },
+    {
+     "datum": "2026-03-27",
+     "nummer": "2026D14573",
+     "onderwerp": "Nota naar aanleiding van het verslag"
+    },
+    {
+     "datum": "2026-04-13",
+     "nummer": "2026D17220",
+     "onderwerp": "Nota naar aanleiding van het verslag "
+    },
+    {
+     "datum": "2026-04-13",
+     "nummer": "2026D16718",
+     "onderwerp": "Nota naar aanleiding van het verslag"
+    }
+   ]
+  },
+  "Eindtekst": {
+   "totaal": 184,
+   "selectie": 24,
+   "voorbeelden": [
+    {
+     "datum": "2026-03-19",
+     "nummer": "2026D12476",
+     "onderwerp": "Eindtekst"
+    },
+    {
+     "datum": "2026-03-24",
+     "nummer": "2026D35548",
+     "onderwerp": "36800-J, eindtekst"
+    },
+    {
+     "datum": "2026-04-02",
+     "nummer": "2026D15911",
+     "onderwerp": "Eindtekst"
+    },
+    {
+     "datum": "2026-04-21",
+     "nummer": "2026D19794",
+     "onderwerp": "36836, eindtekst d.d. 21 april 2026"
+    },
+    {
+     "datum": "2026-04-20",
+     "nummer": "2026D18824",
+     "onderwerp": "36558, eindtekst"
+    },
+    {
+     "datum": "2026-06-17",
+     "nummer": "2026D30291",
+     "onderwerp": "36847, eindtekst"
+    },
+    {
+     "datum": "2026-06-09",
+     "nummer": "2026D28712",
+     "onderwerp": "36867, eindtekst d.d. 9 juni 2026"
+    },
+    {
+     "datum": "2026-06-18",
+     "nummer": "2026D32583",
+     "onderwerp": "36915-J, eindtekst"
+    }
+   ]
+  },
+  "Lijst van vragen": {
+   "totaal": 239,
+   "selectie": 23,
+   "voorbeelden": [
+    {
+     "datum": "2025-12-15",
+     "nummer": "2025D52328",
+     "onderwerp": "Lijst van vragen over de Kabinetsreactie op Deltaprogramma 2026 (Kamerstuk 36800-J-3)"
+    },
+    {
+     "datum": "2026-04-08",
+     "nummer": "2026D16574",
+     "onderwerp": "Lijst van vragen inzake Tussentijdse beleidsevaluatie Programma Noordzee 2022-2027 (Kamerstuk 35325-12)"
+    },
+    {
+     "datum": "2026-04-09",
+     "nummer": "2026D16957",
+     "onderwerp": "Verslag houdende een lijst van vragen over de Wijziging van de begrotingsstaat van het Klimaatfonds voor het jaar 2026 (wijziging samenhangende met de Voorjaarsnota)(Kamerstuk 36915-M)"
+    },
+    {
+     "datum": "2026-04-09",
+     "nummer": "2026D16913",
+     "onderwerp": "Verslag houdende een lijst van vragen inzake Wijziging van de begrotingsstaat van het Deltafonds voor het jaar 2026 (wijziging samenhangende met de Voorjaarsnota)(Kamerstuk 36915-J)"
+    },
+    {
+     "datum": "2026-05-13",
+     "nummer": "2026D22029",
+     "onderwerp": "Lijst van vragen over de Periodieke rapportage Omgevingsveiligheid en Milieurisico's 2018-2024 (Kamerstuk 28089-351)"
+    },
+    {
+     "datum": "2026-05-27",
+     "nummer": "2026D25259",
+     "onderwerp": "36945-J Verslag houdende een lijst van een vraag inzake Slotwet Deltafonds 2025"
+    },
+    {
+     "datum": "2026-05-27",
+     "nummer": "2026D25263",
+     "onderwerp": "Lijst van een vraag, gesteld aan de regering, over het rapport Resultaten verantwoordingsonderzoek 2025 bij het Deltafonds (Kamerstuk 36945-J-2)"
+    },
+    {
+     "datum": "2026-05-27",
+     "nummer": "2026D25303",
+     "onderwerp": "Lijst van vragen over het Jaarverslag Klimaatfonds 2025 (Kamerstuk 36945-M-1)"
+    }
+   ]
+  },
+  "Koninklijke boodschap": {
+   "totaal": 130,
+   "selectie": 20,
+   "voorbeelden": [
+    {
+     "datum": "2025-12-17",
+     "nummer": "2025D54101",
+     "onderwerp": "Koninklijke boodschap"
+    },
+    {
+     "datum": "2025-12-18",
+     "nummer": "2025D53843",
+     "onderwerp": "Koninklijke boodschap"
+    },
+    {
+     "datum": "2026-01-12",
+     "nummer": "2026D00734",
+     "onderwerp": "Koninklijke boodschap"
+    },
+    {
+     "datum": "2026-01-12",
+     "nummer": "2026D00716",
+     "onderwerp": "Koninklijke boodschap"
+    },
+    {
+     "datum": "2026-01-12",
+     "nummer": "2026D00688",
+     "onderwerp": "Koninklijke boodschap"
+    },
+    {
+     "datum": "2026-02-17",
+     "nummer": "2026D07869",
+     "onderwerp": "Koninklijke boodschap"
+    },
+    {
+     "datum": "2026-02-03",
+     "nummer": "2026D05386",
+     "onderwerp": "Koninklijke boodschap"
+    },
+    {
+     "datum": "2026-04-24",
+     "nummer": "2026D20464",
+     "onderwerp": "Koninklijke boodschap"
+    }
+   ]
+  },
+  "Nota van wijziging": {
+   "totaal": 126,
+   "selectie": 20,
+   "voorbeelden": [
+    {
+     "datum": "2026-01-30",
+     "nummer": "2026D04342",
+     "onderwerp": "Nota van wijziging"
+    },
+    {
+     "datum": "2026-01-16",
+     "nummer": "2026D01683",
+     "onderwerp": "Nota van wijziging"
+    },
+    {
+     "datum": "2026-01-14",
+     "nummer": "2026D00476",
+     "onderwerp": "Nota van wijziging"
+    },
+    {
+     "datum": "2026-02-23",
+     "nummer": "2026D08052",
+     "onderwerp": "Nota van wijziging"
+    },
+    {
+     "datum": "2026-03-02",
+     "nummer": "2026D09326",
+     "onderwerp": "Tweede nota van wijziging"
+    },
+    {
+     "datum": "2026-04-13",
+     "nummer": "2026D17223",
+     "onderwerp": "Nota van wijziging "
+    },
+    {
+     "datum": "2026-04-15",
+     "nummer": "2026D17230",
+     "onderwerp": "Tweede nota van wijziging "
+    },
+    {
+     "datum": "2026-04-13",
+     "nummer": "2026D16928",
+     "onderwerp": "Nota van wijziging"
+    }
+   ]
+  },
+  "Lijst van vragen en antwoorden": {
+   "totaal": 124,
+   "selectie": 17,
+   "voorbeelden": [
+    {
+     "datum": "2026-01-23",
+     "nummer": "2026D03074",
+     "onderwerp": "Lijst van vragen en antwoorden over de Kabinetsreactie op Deltaprogramma 2026 (Kamerstuk 36800-J-3)"
+    },
+    {
+     "datum": "2026-06-01",
+     "nummer": "2026D26390",
+     "onderwerp": "Lijst van vragen en antwoorden over tussentijdse beleidsevaluatie Programma Noordzee 2022-2027 (Kamerstuk 35325-12)"
+    },
+    {
+     "datum": "2026-06-09",
+     "nummer": "2026D28429",
+     "onderwerp": "Lijst van vragen en antwoorden over het Jaarverslag Klimaatfonds 2025 (Kamerstuk 36945-M-1)"
+    },
+    {
+     "datum": "2026-06-09",
+     "nummer": "2026D28310",
+     "onderwerp": "Lijst van vragen en antwoorden, gesteld aan de Algemene Rekenkamer, over het rapport Resultaten verantwoordingsonderzoek 2025 bij het Klimaatfonds (Kamerstuk 36945-M-2)"
+    },
+    {
+     "datum": "2026-06-09",
+     "nummer": "2026D28609",
+     "onderwerp": "Lijst van vragen en antwoorden, gesteld aan de Algemene Rekenkamer. over het rapport Resultaten verantwoordingsonderzoek 2025 bij het Deltafonds (Kamerstuk 36945-J-2)"
+    },
+    {
+     "datum": "2026-06-10",
+     "nummer": "2026D28757",
+     "onderwerp": "Lijst van vragen en antwoorden over het Jaarverslag Deltafonds 2025 (Kamerstuk 36945-J-1)"
+    },
+    {
+     "datum": "2026-06-04",
+     "nummer": "2026D27446",
+     "onderwerp": "Lijst van vragen en antwoorden over de Periodieke rapportage Omgevingsveiligheid en Milieurisico's 2018-2024 (Kamerstuk 28089-351)"
+    },
+    {
+     "datum": "2026-06-10",
+     "nummer": "2026D28758",
+     "onderwerp": "Lijst houdende een vraag en een antwoord, gesteld aan de regering, over het rapport Resultaten verantwoordingsonderzoek 2025 bij het Deltafonds (Kamerstuk 36945-J-2)"
+    }
+   ]
+  },
+  "Bijgewerkte tekst": {
+   "totaal": 112,
+   "selectie": 16,
+   "voorbeelden": [
+    {
+     "datum": "2026-01-16",
+     "nummer": "2026D02371",
+     "onderwerp": "36800-M, bijgewerkt t/m nr. 5 (NvW d.d. 16 januari 2026)"
+    },
+    {
+     "datum": "2026-01-30",
+     "nummer": "2026D05431",
+     "onderwerp": "36836, bijgewerkt t/m nr. 8 (NvW d.d. 30 januari 2026)"
+    },
+    {
+     "datum": "2026-01-14",
+     "nummer": "2026D02364",
+     "onderwerp": "36843, bijgewerkt t/m nr. 5 (NvW d.d. 14 januari 2026)"
+    },
+    {
+     "datum": "2026-02-23",
+     "nummer": "2026D09947",
+     "onderwerp": "36881, bijgewerkt t/m nr. 7 (NvW d.d. 23 februari 2026)"
+    },
+    {
+     "datum": "2026-04-21",
+     "nummer": "2025D24319",
+     "onderwerp": "35119-(R2116), bijgewerkt t/m nr. 6 (overnamebrief d.d. 21 april 2026)"
+    },
+    {
+     "datum": "2026-04-13",
+     "nummer": "2026D17838",
+     "onderwerp": "36892, bijgewerkt t/m nr. 7 (NvW d.d. 13 april 2026)"
+    },
+    {
+     "datum": "2026-04-21",
+     "nummer": "2026D19572",
+     "onderwerp": "36864, bijgewerkt t/m nr. 7 (NvW d.d. 21 april 2026)"
+    },
+    {
+     "datum": "2026-04-13",
+     "nummer": "2026D17620",
+     "onderwerp": "36867, bijgewerkt t/m nr. 10 (NvW d.d. 13 april 2026)"
+    }
+   ]
+  },
+  "Verslag van een wetgevingsoverleg": {
+   "totaal": 42,
+   "selectie": 13,
+   "voorbeelden": [
+    {
+     "datum": "2026-01-09",
+     "nummer": "2026D00492",
+     "onderwerp": "Verslag van een wetgevingsoverleg, gehouden op 8 december 2025, over incidentele suppletoire begroting inzake Ternaard  (Kamerstuk 36861)"
+    },
+    {
+     "datum": "2026-02-18",
+     "nummer": "2026D07809",
+     "onderwerp": "Verslag van een wetgevingsoverleg, gehouden op 15 januari 2026, over Begrotingsonderzoek Infrastructuur en Waterstaat"
+    },
+    {
+     "datum": "2026-02-25",
+     "nummer": "2026D08561",
+     "onderwerp": "Verslag van een wetgevingsoverleg. gehouden op 19 januari 2026, over de wet implementatie EU-richtlijn gegevensuitwisseling cryptoactiva"
+    },
+    {
+     "datum": "2026-03-30",
+     "nummer": "2026D14798",
+     "onderwerp": "Verslag van een wetgevingsoverleg, gehouden op 4 februari 2026, over Wet werkelijk rendement box 3 (voortzetting)"
+    },
+    {
+     "datum": "2026-03-05",
+     "nummer": "2026D10087",
+     "onderwerp": "Verslag van een wetgevingsoverleg, gehouden op 19 januari 2026Wet werkelijk rendement box 3"
+    },
+    {
+     "datum": "2026-03-26",
+     "nummer": "2026D14289",
+     "onderwerp": "Verslag van een wetgevingsoverleg, gehouden op 2 februari 2026, over water"
+    },
+    {
+     "datum": "2026-05-13",
+     "nummer": "2026D22014",
+     "onderwerp": "Verslag van een wetgevingsoverleg, gehouden op 16 maart 2026, over wetsvoorstel novelle Wet versterking regie volkshuisvesting (TK 36881)"
+    },
+    {
+     "datum": "2026-07-31",
+     "nummer": "2026D37757",
+     "onderwerp": "Verslag van een wetgevingsoverleg, gehouden op 8 juni 2026, over wijziging van de Omgevingswet, de Wet milieubeheer en de Wet belastingen op milieugrondslag in verband met de implementatie van de herziening van de Richtlijn industriële emissies en de uitvoering van de PIE-verordening"
+    }
+   ]
+  },
+  "Overzicht toezeggingen": {
+   "totaal": 50,
+   "selectie": 13,
+   "voorbeelden": [
+    {
+     "datum": "2025-12-15",
+     "nummer": "2025D52020",
+     "onderwerp": "Toezeggingen Tweeminutendebat Energiebesparing en betaalbare energierekening voor huishoudens (CD 3/7)"
+    },
+    {
+     "datum": "2025-12-15",
+     "nummer": "2025D52021",
+     "onderwerp": "Toezeggingen Tweeminutendebat Netcongestie en energie-infrastructuur (CD 27/11)"
+    },
+    {
+     "datum": "2025-12-16",
+     "nummer": "2025D52525",
+     "onderwerp": "Toezeggingen tweeminutendebat Leefomgeving en Externe veiligheid (CD 30/9)"
+    },
+    {
+     "datum": "2026-02-09",
+     "nummer": "2026D06159",
+     "onderwerp": "Toezeggingen Tweeminutendebat Uitkomsten van de COP30 (CD 15/1)"
+    },
+    {
+     "datum": "2026-02-09",
+     "nummer": "2026D06150",
+     "onderwerp": "Toezeggingen Tweeminutendebat Mijnbouw (CD 29/1)"
+    },
+    {
+     "datum": "2026-02-09",
+     "nummer": "2026D06160",
+     "onderwerp": "Toezeggingen Tweeminutendebat Kernenergie (CD 17/12)"
+    },
+    {
+     "datum": "2026-05-12",
+     "nummer": "2026D21699",
+     "onderwerp": "Toezeggingen tweeminutendebat Luchtvaart (CD 21/4)"
+    },
+    {
+     "datum": "2026-05-26",
+     "nummer": "2026D24786",
+     "onderwerp": "Toezeggingen Tweeminutendebat Netcongestie en elektriciteitsnet (CD 22/4)"
+    }
+   ]
+  },
+  "Overzicht verzoeken commissie-regeling van werkzaamheden": {
+   "totaal": 131,
+   "selectie": 13,
+   "voorbeelden": [
+    {
+     "datum": "2025-12-16",
+     "nummer": "2025D52578",
+     "onderwerp": "Definitief overzicht commissie-RvW procedurevergadering LVVN d.d. 17 december 2025"
+    },
+    {
+     "datum": "2026-01-20",
+     "nummer": "2026D02266",
+     "onderwerp": "Definitief overzicht commissie-RvW procedurevergadering LVVN d.d. 21 januari 2026"
+    },
+    {
+     "datum": "2026-02-03",
+     "nummer": "2026D05138",
+     "onderwerp": "Definitief overzicht commissie-RvW - procedurevergadering LVVN d.d.. 4 februari 2026"
+    },
+    {
+     "datum": "2026-03-03",
+     "nummer": "2026D09591",
+     "onderwerp": "Definitief overzicht verzoeken commissie-regeling van werkzaamheden - procedurevergadering LVVN d.d. 4 maart "
+    },
+    {
+     "datum": "2026-03-24",
+     "nummer": "2026D13606",
+     "onderwerp": "Definitief overzicht commissie-RvW - procedurevergadering LVVN d.d. 25 maart 2026"
+    },
+    {
+     "datum": "2026-04-21",
+     "nummer": "2026D19276",
+     "onderwerp": "Overzicht commissie-RvW- procedurevergadering LVVN d.d. 22 april 2026"
+    },
+    {
+     "datum": "2026-04-10",
+     "nummer": "2026D17069",
+     "onderwerp": "Definitief overzicht verzoeken commissie-regeling van werkzaamheden - procedurevergadering LVVN d.d. 8 april 2026"
+    },
+    {
+     "datum": "2026-05-19",
+     "nummer": "2026D23136",
+     "onderwerp": "Overzicht verzoeken commissie-regeling van werkzaamheden - procedurevergadering LVVN d.d. 20 mei 2026"
+    }
+   ]
+  },
+  "Verslag houdende een lijst van vragen en antwoorden": {
+   "totaal": 131,
+   "selectie": 12,
+   "voorbeelden": [
+    {
+     "datum": "2025-12-16",
+     "nummer": "2025D52167",
+     "onderwerp": "Verslag houdende een lijst van vragen en antwoorden "
+    },
+    {
+     "datum": "2025-12-16",
+     "nummer": "2025D53091",
+     "onderwerp": "Verslag houdende een lijst van vragen en antwoorden "
+    },
+    {
+     "datum": "2025-12-16",
+     "nummer": "2025D52468",
+     "onderwerp": "Verslag houdende een lijst van vragen en antwoorden "
+    },
+    {
+     "datum": "2026-04-21",
+     "nummer": "2026D18698",
+     "onderwerp": "Verslag houdende een lijst van vragen en antwoorden "
+    },
+    {
+     "datum": "2026-05-19",
+     "nummer": "2026D18644",
+     "onderwerp": "Verslag houdende een lijst van vragen en antwoorden"
+    },
+    {
+     "datum": "2026-06-11",
+     "nummer": "2026D28760",
+     "onderwerp": "Verslag houdende een lijst van een vraag en een antwoord "
+    },
+    {
+     "datum": "2026-10-01",
+     "nummer": "2026D46471",
+     "onderwerp": "Verslag houdende een lijst van vragen en antwoorden"
+    },
+    {
+     "datum": "2026-10-30",
+     "nummer": "2026D53950",
+     "onderwerp": "Verslag houdende een lijst van vragen en antwoorden "
+    }
+   ]
+  },
+  "Mondelinge vragen": {
+   "totaal": 98,
+   "selectie": 10,
+   "voorbeelden": [
+    {
+     "datum": "2026-02-10",
+     "nummer": "2026D06389",
+     "onderwerp": "Het bericht ‘Asbest in speelzand voor kinderen: ‘Dit is echt heel ernstig’’ (Ad.nl, 4 februari 2026) "
+    },
+    {
+     "datum": "2026-02-10",
+     "nummer": "2026D06390",
+     "onderwerp": "Het bericht ‘NVWA: zorgen om lage naleving toepassing gewasbeschermingsmiddelen in snijbloemen’ (Nvwa.nl, 3 februari 2026) "
+    },
+    {
+     "datum": "2026-03-10",
+     "nummer": "2026D10934",
+     "onderwerp": "Het bericht ‘Dieselprijs richting record, 'gaat ons allemaal pijn doen'’ (Nos.nl, 5 maart 2026) "
+    },
+    {
+     "datum": "2026-04-21",
+     "nummer": "2026D19246",
+     "onderwerp": "Het bericht ‘Start droogteseizoen: lage grondwaterstanden en eerste beperkingen op watergebruik’ (Waterschappen.nl) "
+    },
+    {
+     "datum": "2026-06-30",
+     "nummer": "2026D33893",
+     "onderwerp": "Het bericht 'Elektriciteitsnet in Brabant gaat vanaf 1 juli tijdelijk op slot' (Nu.nl, 26 juni 2026)  "
+    },
+    {
+     "datum": "2026-06-16",
+     "nummer": "2026D29994",
+     "onderwerp": "Het bericht ‘Herstel van de energiemarkt kost tijd ondanks het opengaan van Hormuz: ’Kan weleens één tot drie jaar kunnen duren’’ (Telegraaf.nl, 15 juni 2026) "
+    },
+    {
+     "datum": "2026-10-06",
+     "nummer": "2026D49001",
+     "onderwerp": "Het bericht 'Slimmer stroomnet kan miljarden aan uitbreiding schelen, zeggen experts' (Nos.nl, 5 oktober 2026) "
+    },
+    {
+     "datum": "2026-11-17",
+     "nummer": "2026D58548",
+     "onderwerp": "Het bericht 'Lijst met risicovolle pfas-vervuilingen vol fouten: 'Aanpak overheid deugt niet'' (Nos.nl, 17 november 2026) "
+    }
+   ]
+  },
+  "Brief Algemene Rekenkamer": {
+   "totaal": 66,
+   "selectie": 10,
+   "voorbeelden": [
+    {
+     "datum": "2026-01-15",
+     "nummer": "2026D01328",
+     "onderwerp": "Rapport \"Energiebesparing stimuleren of verplichten? Onderzoek naar overlap van energiebesparingsbeleid\""
+    },
+    {
+     "datum": "2026-03-04",
+     "nummer": "2026D09654",
+     "onderwerp": "Focus op industriële lozingen"
+    },
+    {
+     "datum": "2026-05-20",
+     "nummer": "2026D19173",
+     "onderwerp": "Aanbieding van het rapport Resultaten verantwoordingsonderzoek 2025 bij het Deltafonds"
+    },
+    {
+     "datum": "2026-05-12",
+     "nummer": "2026D21807",
+     "onderwerp": "Rapport 'Geen vangnet voor Caribisch Nederland; Gebrek aan strategische voorraden op Bonaire, Sint Eustatius en Saba'"
+    },
+    {
+     "datum": "2026-05-20",
+     "nummer": "2026D19211",
+     "onderwerp": "Aanbieding van het rapport Resultaten verantwoordingsonderzoek 2025 bij het Klimaatfonds"
+    },
+    {
+     "datum": "2026-06-23",
+     "nummer": "2026D31990",
+     "onderwerp": "Publicatie 'Focus op stikstof van veehouderijen'"
+    },
+    {
+     "datum": "2026-09-22",
+     "nummer": "2026D45235",
+     "onderwerp": "Aandachtspunten bij de ontwerpbegroting 2027 begrotingshoofdstukken XII van het ministerie van Infrastructuur en Waterstaat, A het Mobiliteitfonds en J het Deltafonds"
+    },
+    {
+     "datum": "2026-09-03",
+     "nummer": "2026D40891",
+     "onderwerp": "Rapport Zorgen over zoetwater; Onderzoek naar de voortgang van het Deltaprogramma Zoetwater"
+    }
+   ]
+  },
+  "Besluitenlijst strategische procedurevergadering": {
+   "totaal": 23,
+   "selectie": 7,
+   "voorbeelden": [
+    {
+     "datum": "2026-02-12",
+     "nummer": "2026D07003",
+     "onderwerp": "Besluitenlijst strategische procedurevergadering - commissie LVVN d.d. 11 februari 2026"
+    },
+    {
+     "datum": "2026-02-12",
+     "nummer": "2026D06220",
+     "onderwerp": "Gecorrigeerde besluitenlijst van de gecombineerde strategische procedurevergadering van de commissies Financiën en Rijksuitgaven op 5 februari 2026"
+    },
+    {
+     "datum": "2026-02-11",
+     "nummer": "2026D06723",
+     "onderwerp": "Besluitenlijst strategische procedurevergadering Volkshuisvesting en Ruimtelijke Ordening d.d. 10 februari 2026"
+    },
+    {
+     "datum": "2026-02-17",
+     "nummer": "2026D07633",
+     "onderwerp": "Besluitenlijst strategische procedurevergadering commissie Europese Zaken d.d. 12 februari 2026"
+    },
+    {
+     "datum": "2026-03-13",
+     "nummer": "2026D11637",
+     "onderwerp": "Besluitenlijst strategische procedurevergadering I&W d.d. 11 maart 2026"
+    },
+    {
+     "datum": "2026-04-23",
+     "nummer": "2026D19913",
+     "onderwerp": "Besluitenlijst strategische procedurevergadering Klimaat en Groene Groei op 23 april 2026"
+    },
+    {
+     "datum": "2026-11-12",
+     "nummer": "2026D57705",
+     "onderwerp": "Besluitenlijst strategische procedurevergadering"
+    }
+   ]
+  },
+  "Wetenschappelijke factsheet": {
+   "totaal": 22,
+   "selectie": 7,
+   "voorbeelden": [
+    {
+     "datum": "2026-04-14",
+     "nummer": "2026D17617",
+     "onderwerp": "Beoordeling voorstel Europese Commissie voor tijdelijke stikstofruimte t.b.v. uitbreiding stroomnet "
+    },
+    {
+     "datum": "2026-06-04",
+     "nummer": "2026D27473",
+     "onderwerp": "Kaderrichtlijn Water"
+    },
+    {
+     "datum": "2026-10-20",
+     "nummer": "2026D52473",
+     "onderwerp": "Wetenschappelijke factsheet dr. ing. Paul Peeters en ir. Joris Melkert \"Toekomst verduurzaming luchtvaart - update 2026\""
+    },
+    {
+     "datum": "2026-10-22",
+     "nummer": "2026D52512",
+     "onderwerp": "Wetenschappelijk factsheet TNO Nationaal Plan Energiesysteem 2026 - reflectie op effectiviteit, kosten en betrouwbaarheid "
+    },
+    {
+     "datum": "2026-10-22",
+     "nummer": "2026D52618",
+     "onderwerp": "Wetenschappelijk factscheet M. Dieperink 'Transitoir wetgeven in de energietransitie: richting geven, bijstellen en faseren' "
+    },
+    {
+     "datum": "2026-10-22",
+     "nummer": "2026D52518",
+     "onderwerp": "Wetenschappelijke factsheet R. Gerlagh over het Nationaal Plan Energiesysteem 2026"
+    },
+    {
+     "datum": "2026-12-02",
+     "nummer": "2026D62868",
+     "onderwerp": "Natuur & biodiversiteit"
+    }
+   ]
+  },
+  "Agenda strategische procedurevergadering": {
+   "totaal": 24,
+   "selectie": 6,
+   "voorbeelden": [
+    {
+     "datum": "2026-02-02",
+     "nummer": "2026D04940",
+     "onderwerp": "Agenda van de gecombineerde strategische procedurevergadering van de commissies Financiën en Rijksuitgaven op 5 februari 2026"
+    },
+    {
+     "datum": "2026-02-04",
+     "nummer": "2026D05349",
+     "onderwerp": "Agenda strategische procedurevergadering Volkshuisvesting en Ruimtelijke Ordening d.d. 10 februari 2026"
+    },
+    {
+     "datum": "2026-02-05",
+     "nummer": "2026D05715",
+     "onderwerp": "Agenda strategische procedurevergadering commissie Europese Zaken d.d. 12 februari 2026"
+    },
+    {
+     "datum": "2026-03-06",
+     "nummer": "2026D10326",
+     "onderwerp": "Agenda strategische procedurevergadering commissie IenW d.d. 11 maart 2026"
+    },
+    {
+     "datum": "2026-04-17",
+     "nummer": "2026D18565",
+     "onderwerp": "Agenda strategische procedurevergadering Klimaat en Groene Groei op 23 april 2026"
+    },
+    {
+     "datum": "2026-11-05",
+     "nummer": "2026D55916",
+     "onderwerp": "Agenda strategische procedurevergadering"
+    }
+   ]
+  },
+  "Brief Kamer": {
+   "totaal": 35,
+   "selectie": 3,
+   "voorbeelden": [
+    {
+     "datum": "2026-04-22",
+     "nummer": "2026D19628",
+     "onderwerp": "Brief van het Presidium over een adviesaanvraag aan de Raad voor het Openbaar Bestuur (ROB) over de democratische controle en zeggenschap bij keuzes rondom netbeheer"
+    },
+    {
+     "datum": "2026-10-07",
+     "nummer": "2026D49926",
+     "onderwerp": "Brief van de Voorzitter aan de voorzitter van de Wetenschappelijke Klimaatraad"
+    },
+    {
+     "datum": "2026-10-13",
+     "nummer": "2026D51369",
+     "onderwerp": "Brief van de Voorzitter aan de voorzitter van de Wetenschappelijke Klimaatraad inzake een advies over de opschaling van groene ketens"
+    }
+   ]
+  },
+  "Brief Presidium": {
+   "totaal": 27,
+   "selectie": 3,
+   "voorbeelden": [
+    {
+     "datum": "2026-09-30",
+     "nummer": "2026D47379",
+     "onderwerp": "Brief van het Presidium over een adviesaanvraag aan de Wetenschappelijke Klimaatraad over buitenlandse handels- en investeringsbeleid en klimaattransitie"
+    },
+    {
+     "datum": "2026-10-28",
+     "nummer": "2026D53592",
+     "onderwerp": "Brief van het Presidium over een adviesaanvraag aan de Raad voor de Leefomgeving en Infrastructuur over het toekomstperspectief van de luchtvaart"
+    },
+    {
+     "datum": "2026-10-07",
+     "nummer": "2026D49263",
+     "onderwerp": "Brief van het Presidium over een adviesaanvraag aan de Wetenschappelijke Klimaatraad over de opschaling van groene ketens"
+    }
+   ]
+  },
+  "Advies van andere adviesorganen": {
+   "totaal": 4,
+   "selectie": 3,
+   "voorbeelden": [
+    {
+     "datum": "2026-10-07",
+     "nummer": "2026D49122",
+     "onderwerp": "Reactie op de brief van het Presidium over een adviesaanvraag aan de Raad voor het Openbaar Bestuur over de democratische controle en zeggenschap bij keuzes rondom netbeheer"
+    },
+    {
+     "datum": "2026-11-20",
+     "nummer": "2026D59780",
+     "onderwerp": "Reactie op de brief van het presidium over een adviesaanvraag aan de Wetenschappelijke Klimaatraad over de opschaling van groene ketens"
+    },
+    {
+     "datum": "2026-12-03",
+     "nummer": "2026D63067",
+     "onderwerp": "Reactie op de brief van het presidium over een adviesaanvraag aan de Raad voor leefomgeving en infrastructuur over het toekomstperspectief van de luchtvaart"
+    }
+   ]
+  },
+  "Verslag van een notaoverleg": {
+   "totaal": 9,
+   "selectie": 3,
+   "voorbeelden": [
+    {
+     "datum": "2026-03-12",
+     "nummer": "2026D11259",
+     "onderwerp": "Verslag van een notaoverleg, gehouden op 26 januari 2026, over meerjarenprogramma Infrastructuur, Ruimte en Transport (MIRT)"
+    },
+    {
+     "datum": "2026-04-13",
+     "nummer": "2026D17515",
+     "onderwerp": "Verslag van een notaoverleg, gehouden op 9 maart 2026, over Ontwerp-Nota Ruimte "
+    },
+    {
+     "datum": "2026-06-10",
+     "nummer": "2026D28728",
+     "onderwerp": "Verslag van een notaoverleg, gehouden op 30 maart 2026, over Ontwerp-Nota Ruimte "
+    }
+   ]
+  },
+  "Verslag van een werkbezoek": {
+   "totaal": 22,
+   "selectie": 2,
+   "voorbeelden": [
+    {
+     "datum": "2026-02-13",
+     "nummer": "2026D08015",
+     "onderwerp": "Verslag van een werkbezoek aan Brussel in het kader van het EU-rapporteurschap Corporate Sustainability Due Diligence Directive (CSDDD) op 30 januari 2026"
+    },
+    {
+     "datum": "2026-11-26",
+     "nummer": "2026D61077",
+     "onderwerp": "Verslag van een werkbezoek aan Aruba, Curaçao en Bonaire door een delegatie van de vaste commissie voor Koninkrijksrelaties van 19 tot en met 23 oktober 2026"
+    }
+   ]
+  },
+  "Verslag van een politieke dialoog": {
+   "totaal": 2,
+   "selectie": 2,
+   "voorbeelden": [
+    {
+     "datum": "2026-02-23",
+     "nummer": "2026D08289",
+     "onderwerp": "Verslag van een politieke dialoog over de circulaire economie"
+    },
+    {
+     "datum": "2026-03-20",
+     "nummer": "2026D12892",
+     "onderwerp": "Verslag van een politieke dialoog over de herziening van de REACH-verordening inzake chemische stoffen"
+    }
+   ]
+  },
+  "Wetenschapstoets": {
+   "totaal": 5,
+   "selectie": 2,
+   "voorbeelden": [
+    {
+     "datum": "2026-06-24",
+     "nummer": "2026D32070",
+     "onderwerp": "Marktstabiliteitsreserve ETS"
+    },
+    {
+     "datum": "2026-10-02",
+     "nummer": "2026D48175",
+     "onderwerp": "[EU WETENSCHAPSTOETS] ETS-herziening "
+    }
+   ]
+  },
+  "Jaarverslag": {
+   "totaal": 31,
+   "selectie": 2,
+   "voorbeelden": [
+    {
+     "datum": "2026-05-20",
+     "nummer": "2026D19170",
+     "onderwerp": "Jaarverslag Deltafonds 2025"
+    },
+    {
+     "datum": "2026-05-20",
+     "nummer": "2026D19209",
+     "onderwerp": "Jaarverslag Klimaatfonds 2025"
+    }
+   ]
+  },
+  "Verslag van een rapporteur": {
+   "totaal": 8,
+   "selectie": 2,
+   "voorbeelden": [
+    {
+     "datum": "2026-06-08",
+     "nummer": "2026D27872",
+     "onderwerp": "Tussentijds verslag van de rapporteurs over de implementatie van de Corporate Sustainability Due Diligence Directive (CSDDD)/Omnibus I"
+    },
+    {
+     "datum": "2026-09-16",
+     "nummer": "2026D43814",
+     "onderwerp": "Tussentijds verslag van de rapporteurs over de implementatie van de Corporate Sustainability Due Diligence Directive (CSDDD)/Omnibus I"
+    }
+   ]
+  },
+  "Lijst met EU-voorstellen": {
+   "totaal": 121,
+   "selectie": 1,
+   "voorbeelden": [
+    {
+     "datum": "2026-09-23",
+     "nummer": "2026D45480",
+     "onderwerp": "EU-signalering- Informele Milieuraad 23 en 24 juli"
+    }
+   ]
+  },
+  "Voorstel van wet (initiatiefvoorstel)": {
+   "totaal": 13,
+   "selectie": 1,
+   "voorbeelden": [
+    {
+     "datum": "2026-05-21",
+     "nummer": "2026D24147",
+     "onderwerp": "Voorstel van wet zoals gewijzigd naar aanleiding van het advies van de Afdeling Advisering van de Raad van State "
+    }
+   ]
+  },
+  "Verslag van een bijeenkomst": {
+   "totaal": 32,
+   "selectie": 1,
+   "voorbeelden": [
+    {
+     "datum": "2026-09-14",
+     "nummer": "2026D43189",
+     "onderwerp": "Verslag van een interparlementaire conferentie over de toekomst van landbouw"
+    }
+   ]
+  },
+  "Advies Afdeling advisering Raad van State en Reactie van de initiatiefnemer(s)": {
+   "totaal": 10,
+   "selectie": 1,
+   "voorbeelden": [
+    {
+     "datum": "2026-05-21",
+     "nummer": "2026D24146",
+     "onderwerp": "Advies Afdeling advisering Raad van State en Reactie van de initiatiefnemer "
+    }
+   ]
+  },
+  "Memorie van toelichting (initiatiefvoorstel)": {
+   "totaal": 15,
+   "selectie": 1,
+   "voorbeelden": [
+    {
+     "datum": "2026-05-21",
+     "nummer": "2026D24148",
+     "onderwerp": "Memorie van toelichting zoals gewijzigd naar aanleiding van het advies van de Afdeling Advisering van de Raad van State "
+    }
+   ]
+  },
+  "Nader rapport": {
+   "totaal": 30,
+   "selectie": 1,
+   "voorbeelden": [
+    {
+     "datum": "2026-09-15",
+     "nummer": "2026D43766",
+     "onderwerp": "Nader rapport"
+    }
+   ]
+  },
+  "Nota van wijziging (initiatiefvoorstel)": {
+   "totaal": 3,
+   "selectie": 1,
+   "voorbeelden": [
+    {
+     "datum": "2026-12-01",
+     "nummer": "2026D62349",
+     "onderwerp": "Tweede nota van wijziging "
+    }
+   ]
+  },
+  "Geleidende brief": {
+   "totaal": 21,
+   "selectie": 0,
+   "voorbeelden": []
+  },
+  "Initiatiefnota": {
+   "totaal": 16,
+   "selectie": 0,
+   "voorbeelden": []
+  },
+  "Mededeling": {
+   "totaal": 9,
+   "selectie": 0,
+   "voorbeelden": []
+  },
+  "Sprekerslijst": {
+   "totaal": 702,
+   "selectie": 0,
+   "voorbeelden": []
+  },
+  "Lijst van ingekomen stukken": {
+   "totaal": 103,
+   "selectie": 0,
+   "voorbeelden": []
+  },
+  "Stemmingslijst": {
+   "totaal": 71,
+   "selectie": 0,
+   "voorbeelden": []
+  },
+  "Overig": {
+   "totaal": 8,
+   "selectie": 0,
+   "voorbeelden": []
+  },
+  "Brief informateur": {
+   "totaal": 4,
+   "selectie": 0,
+   "voorbeelden": []
+  },
+  "Agenda plenaire vergadering": {
+   "totaal": 36,
+   "selectie": 0,
+   "voorbeelden": []
+  },
+  "Verslag commissie Verzoekschriften en de Burgerinitiatieven": {
+   "totaal": 7,
+   "selectie": 0,
+   "voorbeelden": []
+  },
+  "Voorstel tot wijziging Reglement van Orde": {
+   "totaal": 1,
+   "selectie": 0,
+   "voorbeelden": []
+  },
+  "Brief formateur": {
+   "totaal": 1,
+   "selectie": 0,
+   "voorbeelden": []
+  },
+  "EU-voorstel": {
+   "totaal": 16,
+   "selectie": 0,
+   "voorbeelden": []
+  },
+  "Verslag van een hoorzitting / rondetafelgesprek": {
+   "totaal": 11,
+   "selectie": 0,
+   "voorbeelden": []
+  },
+  "Brief Voorzitter": {
+   "totaal": 2,
+   "selectie": 0,
+   "voorbeelden": []
+  },
+  "Brief CTIVD": {
+   "totaal": 1,
+   "selectie": 0,
+   "voorbeelden": []
+  },
+  "Brief Nationale ombudsman": {
+   "totaal": 2,
+   "selectie": 0,
+   "voorbeelden": []
+  },
+  "Voorlichting Afdeling advisering Raad van State": {
+   "totaal": 1,
+   "selectie": 0,
+   "voorbeelden": []
+  },
+  "Antwoord schriftelijke vragen (nader)": {
+   "totaal": 1,
+   "selectie": 0,
+   "voorbeelden": []
+  },
+  "Brief president Hoge Raad": {
+   "totaal": 1,
+   "selectie": 0,
+   "voorbeelden": []
+  },
+  "Rapport Algemene Rekenkamer": {
+   "totaal": 3,
+   "selectie": 0,
+   "voorbeelden": []
+  }
+ },
+ "rondetafelgesprekken": {
+  "2026A08455": {
+   "documenten": 1,
+   "voorbeelden": [
+    {
+     "soort": "Convocatie commissieactiviteit",
+     "titel": null,
+     "onderwerp": "Convocatie rondetafelgesprek over het initiatiefwetsvoorstel Ouwehand in verband met het beperken van het lijden van dieren bij de slacht op 28 januari 2027"
+    }
+   ],
+   "onderwerp": "Rondetafelgesprek over het initiatiefwetsvoorstel Ouwehand in verband met het beperken van het lijden van dieren bij de slacht",
+   "datum": "2027-01-28",
+   "commissie": "LVVN"
+  },
+  "2026A07634": {
+   "documenten": 1,
+   "voorbeelden": [
+    {
+     "soort": "Convocatie commissieactiviteit",
+     "titel": null,
+     "onderwerp": "Convocatie rondetafelgesprek over een verbod op fossiele reclame op 9 december 2026"
+    }
+   ],
+   "onderwerp": "Een verbod op fossiele reclame",
+   "datum": "2026-12-09",
+   "commissie": "K&GG"
+  },
+  "2026A07132": {
+   "documenten": 1,
+   "voorbeelden": [
+    {
+     "soort": "Convocatie commissieactiviteit",
+     "titel": null,
+     "onderwerp": "Convocatie rondetafelgesprek transparantie in de Europese besluitvorming"
+    }
+   ],
+   "onderwerp": "Transparantie ",
+   "datum": "2026-12-03",
+   "commissie": "EU"
+  },
+  "2026A07673": {
+   "documenten": 1,
+   "voorbeelden": [
+    {
+     "soort": "Convocatie commissieactiviteit",
+     "titel": null,
+     "onderwerp": "Herziene convocatie rondetafelgesprek Wet voorzieningen verzorgingsplaatsen d.d. 2 december 2026; sprekers, position papers toegevoegd"
+    }
+   ],
+   "onderwerp": "Wet voorzieningen verzorgingsplaatsen",
+   "datum": "2026-12-02",
+   "commissie": "I&W"
+  },
+  "2026A07824": {
+   "documenten": 1,
+   "voorbeelden": [
+    {
+     "soort": "Convocatie commissieactiviteit",
+     "titel": null,
+     "onderwerp": "5e Herziene convocatie rondetafelgesprek Esthetisch bouwen d.d. 25 november 2026"
+    }
+   ],
+   "onderwerp": "Esthetisch bouwen",
+   "datum": "2026-11-25",
+   "commissie": "VRO"
+  },
+  "2026A08247": {
+   "documenten": 1,
+   "voorbeelden": [
+    {
+     "soort": "Convocatie commissieactiviteit",
+     "titel": null,
+     "onderwerp": "Herziene convocatie rondetafelgesprek Staat van de infrastructuur d.d. 25 november 2026; position papers toegevoegd"
+    }
+   ],
+   "onderwerp": "Staat van de infrastructuur",
+   "datum": "2026-11-25",
+   "commissie": "I&W"
+  },
+  "2026A04089": {
+   "documenten": 1,
+   "voorbeelden": [
+    {
+     "soort": "Convocatie commissieactiviteit",
+     "titel": null,
+     "onderwerp": "Herziene convocatie rondetafelgesprek Toekomstige Marktordening Spoor d.d. 5 november 2026; sprekers gewijzigd"
+    }
+   ],
+   "onderwerp": "Toekomstige Marktordening Spoor",
+   "datum": "2026-11-05",
+   "commissie": "I&W"
+  },
+  "2026A04079": {
+   "documenten": 1,
+   "voorbeelden": [
+    {
+     "soort": "Convocatie commissieactiviteit",
+     "titel": null,
+     "onderwerp": "Herziene convocatie rondetafelgesprek Sustainable Aviation Fuel (SAF) d.d. 4 november 2026; sprekers toegevoegd"
+    }
+   ],
+   "onderwerp": "Sustainable Aviation Fuel (SAF)",
+   "datum": "2026-11-04",
+   "commissie": "I&W"
+  },
+  "2026A07012": {
+   "documenten": 1,
+   "voorbeelden": [
+    {
+     "soort": "Convocatie commissieactiviteit",
+     "titel": null,
+     "onderwerp": "Convocatie rondetafelgesprek AMvB Dierwaardige veehouderij op 4 november 2026"
+    }
+   ],
+   "onderwerp": "AMvB Dierwaardige veehouderij",
+   "datum": "2026-11-04",
+   "commissie": "LVVN"
+  },
+  "2026A04332": {
+   "documenten": 1,
+   "voorbeelden": [
+    {
+     "soort": "Convocatie commissieactiviteit",
+     "titel": null,
+     "onderwerp": "Convocatie rondetafelgesprek Biologische Landbouw op 29 oktober 2026"
+    }
+   ],
+   "onderwerp": "Biologische Landbouw",
+   "datum": "2026-10-29",
+   "commissie": "LVVN"
+  },
+  "2026A07432": {
+   "documenten": 1,
+   "voorbeelden": [
+    {
+     "soort": "Convocatie commissieactiviteit",
+     "titel": null,
+     "onderwerp": "Tweede herziene convocatie rondetafelgesprek Zon op dak: van potentie naar realisatie op 28 oktober 2026."
+    }
+   ],
+   "onderwerp": "Zon op dak: van potentie naar realisatie ",
+   "datum": "2026-10-28",
+   "commissie": "K&GG"
+  },
+  "2026A04260": {
+   "documenten": 1,
+   "voorbeelden": [
+    {
+     "soort": "Convocatie commissieactiviteit",
+     "titel": null,
+     "onderwerp": "Convocatie rondetafelgesprek Investeringsfonds Duurzame Landbouw (IDL) 07-10-2026"
+    }
+   ],
+   "onderwerp": "Investeringsfonds Duurzame Landbouw (IDL) ",
+   "datum": "2026-10-07",
+   "commissie": "LVVN"
+  },
+  "2026A05466": {
+   "documenten": 1,
+   "voorbeelden": [
+    {
+     "soort": "Convocatie commissieactiviteit",
+     "titel": null,
+     "onderwerp": "Herziene convocatie rondetafelgesprek - Beter benutten bestaande woningvoorraad d.d. 7 oktober 2026"
+    }
+   ],
+   "onderwerp": "Beter benutten bestaande woningvoorraad ",
+   "datum": "2026-10-07",
+   "commissie": "VRO"
+  },
+  "2026A05578": {
+   "documenten": 1,
+   "voorbeelden": [
+    {
+     "soort": "Convocatie commissieactiviteit",
+     "titel": null,
+     "onderwerp": "Herziene Convocatie rondetafelgesprek Advies Nationaal Burgerberaad Klimaat op 1 oktober 2026"
+    }
+   ],
+   "onderwerp": "Rondetafelgesprek Advies Nationaal Burgerberaad Klimaat",
+   "datum": "2026-10-01",
+   "commissie": "K&GG"
+  },
+  "2026A05283": {
+   "documenten": 1,
+   "voorbeelden": [
+    {
+     "soort": "Convocatie commissieactiviteit",
+     "titel": null,
+     "onderwerp": "HERZIENE convocatie rondetafelgesprek Proefdiergebruik in (bio)medisch onderzoek, inclusief alternatieven op 30 september 2026"
+    }
+   ],
+   "onderwerp": "Proefdiergebruik in (bio)medisch onderzoek, inclusief alternatieven",
+   "datum": "2026-09-30",
+   "commissie": "LVVN"
+  },
+  "2026A02516": {
+   "documenten": 1,
+   "voorbeelden": [
+    {
+     "soort": "Convocatie commissieactiviteit",
+     "titel": null,
+     "onderwerp": "Herziene convocatie rondetafelgesprek Hindermanagement bij waterbouwprojecten d.d. 24 september 2026; position papers toegevoegd"
+    }
+   ],
+   "onderwerp": "Hindermanagement bij waterbouwprojecten",
+   "datum": "2026-09-24",
+   "commissie": "I&W"
+  },
+  "2026A04788": {
+   "documenten": 1,
+   "voorbeelden": [
+    {
+     "soort": "Convocatie commissieactiviteit",
+     "titel": null,
+     "onderwerp": "Derde herziene convocatie rondetafelgesprek over de versnelde verzwakking van de Atlantische doorstroming (AMOC) op 23 september 2026"
+    }
+   ],
+   "onderwerp": "Versnelde verzwakking van de Atlantische doorstroming (AMOC)",
+   "datum": "2026-09-23",
+   "commissie": "K&GG"
+  },
+  "2026A04254": {
+   "documenten": 1,
+   "voorbeelden": [
+    {
+     "soort": "Convocatie commissieactiviteit",
+     "titel": null,
+     "onderwerp": "HERZIENE Convocatie rondetafelgesprek Voedselzekerheid"
+    }
+   ],
+   "onderwerp": "Voedselzekerheid",
+   "datum": "2026-09-10",
+   "commissie": "LVVN"
+  },
+  "2026A05326": {
+   "documenten": 1,
+   "voorbeelden": [
+    {
+     "soort": "Convocatie commissieactiviteit",
+     "titel": null,
+     "onderwerp": "Herziene convocatie rondetafelgesprek Een verbod op fossiele reclame op10 september 2026(GEANNULEERD WEGENS ONVOLDOENDE AANMELDINGEN)"
+    }
+   ],
+   "onderwerp": "Een verbod op fossiele reclame (GEANNULEERD WEGENS ONVOLDOENDE AANMELDINGEN)",
+   "datum": "2026-09-10",
+   "commissie": "K&GG"
+  },
+  "2025A04659": {
+   "documenten": 1,
+   "voorbeelden": [
+    {
+     "soort": "Convocatie commissieactiviteit",
+     "titel": null,
+     "onderwerp": "Vierde Herziene Convocatie rondetafelgesprek Volkshuisvesting en fiscaliteit d.d. 2 september 2026"
+    }
+   ],
+   "onderwerp": "Volkshuisvesting en fiscaliteit",
+   "datum": "2026-09-02",
+   "commissie": "VRO"
+  },
+  "2026A03565": {
+   "documenten": 1,
+   "voorbeelden": [
+    {
+     "soort": "Convocatie commissieactiviteit",
+     "titel": null,
+     "onderwerp": "Convocatie rondetafeldebat over het rapport van prof. dr. Meester stikstofdepositie - do 25 juni"
+    }
+   ],
+   "onderwerp": "Rondetafeldebat over het rapport van prof. dr. Meester aangaande de statistische relevantie van de berekende stikstofdepositie",
+   "datum": "2026-06-25",
+   "commissie": "LVVN"
+  },
+  "2026A03391": {
+   "documenten": 1,
+   "voorbeelden": [
+    {
+     "soort": "Convocatie commissieactiviteit",
+     "titel": null,
+     "onderwerp": "Derde herziene convocatie rondetafelgesprek over een verbod op fossiele reclame op 25 juni 2026 (VERPLAATST NAAR 10 SEPTEMBER 2026 WEGENS PLENAIRE SAMENLOOP)"
+    }
+   ],
+   "onderwerp": "Een verbod op fossiele reclame (VERPLAATST NAAR 10 SEPTEMBER 2026 WEGENS PLENAIRE SAMENLOOP)",
+   "datum": "2026-06-25",
+   "commissie": "K&GG"
+  },
+  "2026A03938": {
+   "documenten": 1,
+   "voorbeelden": [
+    {
+     "soort": "Convocatie commissieactiviteit",
+     "titel": null,
+     "onderwerp": "Convocatie rondetafelgesprek Implementatiewet herziene richtlijn consumentenkrediet"
+    }
+   ],
+   "onderwerp": "Implementatiewet herziene richtlijn consumentenkrediet",
+   "datum": "2026-06-25",
+   "commissie": "FIN"
+  },
+  "2026A04198": {
+   "documenten": 1,
+   "voorbeelden": [
+    {
+     "soort": "Convocatie commissieactiviteit",
+     "titel": null,
+     "onderwerp": "Herziene convocatie rondetafelgesprek Bouwregelgeving d.d. 24 juni 2026 (geannuleerd)"
+    }
+   ],
+   "onderwerp": "Bouwregelgeving (geannuleerd)",
+   "datum": "2026-06-24",
+   "commissie": "VRO"
+  },
+  "2026A03971": {
+   "documenten": 1,
+   "voorbeelden": [
+    {
+     "soort": "Convocatie commissieactiviteit",
+     "titel": null,
+     "onderwerp": "Herziene convocatie rondetafelgesprek Kaderrichtlijn Water d.d. 24 juni 2026; sprekers en position papers toegevoegd"
+    }
+   ],
+   "onderwerp": "Kaderrichtlijn Water",
+   "datum": "2026-06-24",
+   "commissie": "I&W"
+  },
+  "2026A04208": {
+   "documenten": 1,
+   "voorbeelden": [
+    {
+     "soort": "Convocatie commissieactiviteit",
+     "titel": null,
+     "onderwerp": "Tweede herziene convocatie rondetafelgesprek Wet Bijmengverplichting groen gas (i.v.m. toevoeging twee position papers)"
+    }
+   ],
+   "onderwerp": "Wet Bijmengverplichting groen gas",
+   "datum": "2026-06-24",
+   "commissie": "K&GG"
+  },
+  "2026A03947": {
+   "documenten": 1,
+   "voorbeelden": [
+    {
+     "soort": "Convocatie commissieactiviteit",
+     "titel": null,
+     "onderwerp": "Herziene convocatie rondetafelgesprek Wet jaarverplichting hernieuwbare brandstoffen van niet-biologische oorsprong in de industrie op 17 juni 2026"
+    }
+   ],
+   "onderwerp": "Wet jaarverplichting hernieuwbare brandstoffen van niet-biologische oorsprong in de industrie",
+   "datum": "2026-06-17",
+   "commissie": "K&GG"
+  },
+  "2026A03736": {
+   "documenten": 1,
+   "voorbeelden": [
+    {
+     "soort": "Convocatie commissieactiviteit",
+     "titel": null,
+     "onderwerp": "Convocatie rondetafelgesprek Kapitaalmarktintegratie en Toezichtcentralisatie Pakket (KTP) - woensdag 17 juni 18.00 - 20.15 uur"
+    }
+   ],
+   "onderwerp": "Kapitaalmarktintegratie en Toezichtcentralisatie Pakket (KTP)",
+   "datum": "2026-06-17",
+   "commissie": "FIN"
+  },
+  "2026A03818": {
+   "documenten": 1,
+   "voorbeelden": [
+    {
+     "soort": "Convocatie commissieactiviteit",
+     "titel": null,
+     "onderwerp": "Convocatie rondetafelgesprek Belastingmaatregelen ter ondersteuning van startups en scale-ups"
+    }
+   ],
+   "onderwerp": "Belastingmaatregelen ter ondersteuning van startups en scale-ups",
+   "datum": "2026-06-11",
+   "commissie": "FIN"
+  },
+  "2026A03918": {
+   "documenten": 1,
+   "voorbeelden": [
+    {
+     "soort": "Convocatie commissieactiviteit",
+     "titel": null,
+     "onderwerp": "Herziene convocatie rondetafelgesprek - Funderingsproblematiek d.d. 10 juni 2026"
+    }
+   ],
+   "onderwerp": "Funderingsproblematiek (GEANNULEERD)",
+   "datum": "2026-06-10",
+   "commissie": "VRO"
+  },
+  "2025A07136": {
+   "documenten": 1,
+   "voorbeelden": [
+    {
+     "soort": "Convocatie commissieactiviteit",
+     "titel": null,
+     "onderwerp": "Convocatie gesprek met DNB, CPB en AFM over de financiële stabiliteit in Nederland"
+    }
+   ],
+   "onderwerp": "Openbaar gesprek met DNB, CPB en AFM over de financiële stabiliteit in Nederland",
+   "datum": "2026-06-02",
+   "commissie": "FIN"
+  },
+  "2026A02719": {
+   "documenten": 1,
+   "voorbeelden": [
+    {
+     "soort": "Convocatie commissieactiviteit",
+     "titel": null,
+     "onderwerp": "Herziene convocatie rondetafelgesprek Bouwregelgeving d.d. 28 mei 2026"
+    }
+   ],
+   "onderwerp": "Bouwregelgeving (tot nader order uitgesteld)",
+   "datum": "2026-05-28",
+   "commissie": "VRO"
+  },
+  "2026A02543": {
+   "documenten": 1,
+   "voorbeelden": [
+    {
+     "soort": "Convocatie commissieactiviteit",
+     "titel": null,
+     "onderwerp": "Convocatie rondetafelgesprek Fiscale rechtsbescherming"
+    }
+   ],
+   "onderwerp": "Fiscale rechtsbescherming",
+   "datum": "2026-05-28",
+   "commissie": "FIN"
+  },
+  "2026A03712": {
+   "documenten": 1,
+   "voorbeelden": [
+    {
+     "soort": "Convocatie commissieactiviteit",
+     "titel": null,
+     "onderwerp": "Convocatie rondetafelgesprek EU van verschillende snelheden d.d. 28 mei 2026"
+    }
+   ],
+   "onderwerp": "EU van verschillende snelheden",
+   "datum": "2026-05-28",
+   "commissie": "EU"
+  },
+  "2026A03208": {
+   "documenten": 1,
+   "voorbeelden": [
+    {
+     "soort": "Convocatie commissieactiviteit",
+     "titel": null,
+     "onderwerp": "Herziene convocatie rondetafelgesprek over De toekomst van de visserij in Nederland - wo 27 mei"
+    }
+   ],
+   "onderwerp": "De toekomst van de visserij in Nederland",
+   "datum": "2026-05-27",
+   "commissie": "LVVN"
+  },
+  "2026A02568": {
+   "documenten": 1,
+   "voorbeelden": [
+    {
+     "soort": "Convocatie commissieactiviteit",
+     "titel": null,
+     "onderwerp": "Derde herziene convocatie rondetafelgesprek over een betaalbare energierekening voor huishoudens op 8 april 2026 (i.v.m. toevoeging position paper)"
+    }
+   ],
+   "onderwerp": "Betaalbare energierekening voor huishoudens",
+   "datum": "2026-04-08",
+   "commissie": "K&GG"
+  },
+  "2025A03989": {
+   "documenten": 1,
+   "voorbeelden": [
+    {
+     "soort": "Convocatie commissieactiviteit",
+     "titel": null,
+     "onderwerp": "Herziene convocatie rondetafelgesprek Doelsturing - donderdag 2 april"
+    }
+   ],
+   "onderwerp": "Doelsturing",
+   "datum": "2026-04-02",
+   "commissie": "LVVN"
+  },
+  "2026A00808": {
+   "documenten": 1,
+   "voorbeelden": [
+    {
+     "soort": "Convocatie commissieactiviteit",
+     "titel": null,
+     "onderwerp": "Herziene convocatie rondetafelgesprek Kansen en risico's Lelystad Airport d.d. 1 april 2026; position papers toegevoegd"
+    }
+   ],
+   "onderwerp": "Kansen en risico's Lelystad Airport",
+   "datum": "2026-04-01",
+   "commissie": "I&W"
+  },
+  "2026A00846": {
+   "documenten": 1,
+   "voorbeelden": [
+    {
+     "soort": "Convocatie commissieactiviteit",
+     "titel": null,
+     "onderwerp": "Herziene convocatie rondetafelgesprek Vereenvoudigingspakket voedsel- en diervoederveiligheid - do 26 maart"
+    }
+   ],
+   "onderwerp": "Vereenvoudigingspakket voedsel- en diervoederveiligheid",
+   "datum": "2026-03-26",
+   "commissie": "LVVN"
+  },
+  "2026A00916": {
+   "documenten": 1,
+   "voorbeelden": [
+    {
+     "soort": "Convocatie commissieactiviteit",
+     "titel": null,
+     "onderwerp": "Herziene convocatie rondetafelgesprek Veilig reizen in het openbaar vervoer d.d. 11 maart 2026"
+    }
+   ],
+   "onderwerp": "Veilig reizen in het openbaar vervoer",
+   "datum": "2026-03-11",
+   "commissie": "I&W"
+  },
+  "2026A00294": {
+   "documenten": 1,
+   "voorbeelden": [
+    {
+     "soort": "Convocatie commissieactiviteit",
+     "titel": null,
+     "onderwerp": "Derde herziene convocatie rondetafelgesprek Onderzoek en financiering van nieuwe vormen van kernenergie op 11 maart 2026 (i.v.m. toevoeging position paper)"
+    }
+   ],
+   "onderwerp": "Onderzoek en financiering van nieuwe vormen van kernenergie",
+   "datum": "2026-03-11",
+   "commissie": "K&GG"
+  },
+  "2026A00226": {
+   "documenten": 1,
+   "voorbeelden": [
+    {
+     "soort": "Convocatie commissieactiviteit",
+     "titel": null,
+     "onderwerp": "Herziene convocatie rondetafelgesprek over het dorp Moerdijk op 5 maart 2026 (i.v.m. toevoeging position papers)"
+    }
+   ],
+   "onderwerp": "Het dorp Moerdijk",
+   "datum": "2026-03-05",
+   "commissie": "K&GG"
+  },
+  "2026A01259": {
+   "documenten": 1,
+   "voorbeelden": [
+    {
+     "soort": "Convocatie commissieactiviteit",
+     "titel": null,
+     "onderwerp": "Convocatie rondetafelgesprek - Verduurzaming gebouwde omgeving d.d. 4 maart 2026"
+    }
+   ],
+   "onderwerp": "Verduurzaming gebouwde omgeving ",
+   "datum": "2026-03-04",
+   "commissie": "VRO"
+  },
+  "2026A00413": {
+   "documenten": 1,
+   "voorbeelden": [
+    {
+     "soort": "Convocatie commissieactiviteit",
+     "titel": null,
+     "onderwerp": "Herziene convocatie rondetafelgesprek met provincies over de ontwerp-Nota Ruimte d.d. 25 februari 2026"
+    }
+   ],
+   "onderwerp": "Rondetafelgesprek met provincies over de ontwerp-Nota Ruimte",
+   "datum": "2026-02-25",
+   "commissie": "VRO"
+  }
+ },
+ "zaaksoorten": {
+  "Brief regering": {
+   "totaal": 5252,
+   "selectie": 2155,
+   "voorbeelden": [
+    {
+     "datum": "2025-12-15",
+     "nummer": "2025Z22075",
+     "onderwerp": "Vervolgonderzoek trailing tax"
+    },
+    {
+     "datum": "2025-12-19",
+     "nummer": "2025Z22586",
+     "onderwerp": "Reactie op verzoek commissie over het rapport \"Green and progressive tax proposals for the Netherlands\" van Oxfam Novib en Milieudefensie"
+    },
+    {
+     "datum": "2025-12-19",
+     "nummer": "2025Z22639",
+     "onderwerp": "Voortgang toegang rijbewijzenregister"
+    },
+    {
+     "datum": "2025-12-18",
+     "nummer": "2025Z22376",
+     "onderwerp": "Conceptrapport marktonderzoek medische zorg huisdieren, opvolging motie en toezeggingen"
+    },
+    {
+     "datum": "2025-12-19",
+     "nummer": "2025Z22620",
+     "onderwerp": "Opvolging ACM-aanbevelingen en aangenomen moties over de spaarmarkt"
+    },
+    {
+     "datum": "2025-12-19",
+     "nummer": "2025Z22592",
+     "onderwerp": "Voortgang versterking VTH-stelsel december 2025"
+    },
+    {
+     "datum": "2025-12-16",
+     "nummer": "2025Z22156",
+     "onderwerp": "Rapport verkenning veiligheidsaspecten op afstand bestuurd varen"
+    },
+    {
+     "datum": "2025-12-15",
+     "nummer": "2025Z22093",
+     "onderwerp": "Monitoring van de effecten van de aanpak van belastingontwijking"
+    }
+   ]
+  },
+  "Motie": {
+   "totaal": 5731,
+   "selectie": 1197,
+   "voorbeelden": [
+    {
+     "datum": "2025-12-18",
+     "nummer": "2025Z22519",
+     "onderwerp": "Motie van de leden Grinwis en Flach over in samenspraak met decentrale overheden, netbeheerders en brancheorganisaties met oplossingen komen voor de knelpunten rond netbewuste nieuwbouw"
+    },
+    {
+     "datum": "2025-12-18",
+     "nummer": "2025Z22517",
+     "onderwerp": "Motie van het lid Flach over de verlenging van de termijn voor de energiebesparingsplicht alleen doorvoeren als financiële ondersteuning voor bijbehorende maatregelen mogelijk blijft en de genoemde belemmeringen aangepakt worden"
+    },
+    {
+     "datum": "2025-12-18",
+     "nummer": "2025Z22530",
+     "onderwerp": "Motie van het lid Klos over onderzoeken op welke wijze de voorstellen uit het EU Grid package zo snel mogelijk kunnen worden omgezet in Nederlandse wet- en regelgeving"
+    },
+    {
+     "datum": "2025-12-16",
+     "nummer": "2025Z22055",
+     "onderwerp": "Gewijzigde motie van het lid Kostić over de resultaten over de inzet van natuurvriendelijke oevers en natuurvriendelijk onderhoud expliciet meenemen in de verdere aanpak van de Amerikaanse rivierkreeft (t.v.v. 27625-727)"
+    },
+    {
+     "datum": "2025-12-18",
+     "nummer": "2025Z22534",
+     "onderwerp": "Motie van het lid Vermeer over geen onomkeerbare stappen zetten die consequenties hebben voor het voortbestaan van Moerdijk dan nadat vaststaat dat dit absoluut noodzakelijk is en alle inwoners van Moerdijk hier mee hebben ingestemd"
+    },
+    {
+     "datum": "2025-12-18",
+     "nummer": "2025Z22528",
+     "onderwerp": "Motie van het lid Van den Berg over uiterlijk binnen 6 maanden een voorstel aan de Kamer sturen voor een capaciteitsmechanisme gericht op leveringszekerheid"
+    },
+    {
+     "datum": "2025-12-18",
+     "nummer": "2025Z22443",
+     "onderwerp": "Motie van het lid Van der Plas over onderzoeken of en in welke mate waterrijke natuurgebieden nog van invloed zijn op de verspreiding van vogelgriep "
+    },
+    {
+     "datum": "2025-12-18",
+     "nummer": "2025Z22522",
+     "onderwerp": "Motie van het lid Kops over de kolencentrales openhouden"
+    }
+   ]
+  },
+  "Brief commissie": {
+   "totaal": 1035,
+   "selectie": 385,
+   "voorbeelden": [
+    {
+     "datum": "2025-12-17",
+     "nummer": "2025Z22351",
+     "onderwerp": "Aan de staatssecretaris van Infrastructuur en Waterstaat - Verzoek om schriftelijke toelichting op vertraging aanscherping geurnormen veehouderij"
+    },
+    {
+     "datum": "2025-12-17",
+     "nummer": "2025Z22350",
+     "onderwerp": "Aan de minister van Infrastructuur en Waterstaat - Verzoek om reactie op brief SATL m.b.t. Lelystad Airport"
+    },
+    {
+     "datum": "2025-12-17",
+     "nummer": "2025Z22378",
+     "onderwerp": "Verzoek om reactie op brief PAN Nederland mbt Omnibusverordening Food & Feed"
+    },
+    {
+     "datum": "2025-12-15",
+     "nummer": "2025Z22086",
+     "onderwerp": "Verzoek om informatie over de notificatie van het initiatiefwetsvoorstel van het lid Ouwehand (Kamerstuk 36562)"
+    },
+    {
+     "datum": "2025-12-17",
+     "nummer": "2025Z22292",
+     "onderwerp": "Aan de minister van Infrastructuur en Waterstaat - Verzoek om schriftelijke reactie over uitvoering motie-Kröger c.s. (Kamerstuk 31936, nr. 1252) uiterlijk 18 december 2025 aan de Kamer te doen toekomen"
+    },
+    {
+     "datum": "2025-12-17",
+     "nummer": "2025Z22323",
+     "onderwerp": "Aan de staatssecretaris van Infrastructuur en Waterstaat - Verzoek om reactie op het advies van de Commissie voor de milieueffectrapportage over het Circulair Materialenplan"
+    },
+    {
+     "datum": "2025-12-22",
+     "nummer": "2025Z22653",
+     "onderwerp": "Verzoek toestemming deelname ambtenaren Buitenlandse Zaken aan technische briefing EU-uitbreiding"
+    },
+    {
+     "datum": "2025-12-17",
+     "nummer": "2025Z22318",
+     "onderwerp": "Aan de minister van Infrastructuur en Waterstaat - Verzoek om voortgangsrapportage Woningbouw en Mobiliteit 2024 voor het kerstreces te ontvangen"
+    }
+   ]
+  },
+  "Position paper": {
+   "totaal": 844,
+   "selectie": 340,
+   "voorbeelden": [
+    {
+     "datum": "2026-02-27",
+     "nummer": "2026Z03936",
+     "onderwerp": "Position paper HTM t.b.v. rondetafelgesprek Veilig reizen in het openbaar vervoer d.d. 11 maart 2026"
+    },
+    {
+     "datum": "2026-02-27",
+     "nummer": "2026Z03897",
+     "onderwerp": "Position paper L. de Kroon t.b.v. rondetafelgesprek Het dorp Moerdijk d.d. 5 maart 2026"
+    },
+    {
+     "datum": "2026-02-27",
+     "nummer": "2026Z03931",
+     "onderwerp": "Position paper FNV Spoor t.b.v. rondetafelgesprek Veilig reizen in het openbaar vervoer d.d. 11 maart 2026"
+    },
+    {
+     "datum": "2026-02-27",
+     "nummer": "2026Z03922",
+     "onderwerp": "Position paper VVMC t.b.v. rondetafelgesprek Veilig reizen in het openbaar vervoer d.d. 11 maart 2026"
+    },
+    {
+     "datum": "2026-02-26",
+     "nummer": "2026Z03809",
+     "onderwerp": "Position paper G40-stedennetwerk t.b.v. rondetafelgesprek Verduurzaming gebouwde omgeving d.d. 4 maart 2026"
+    },
+    {
+     "datum": "2026-02-18",
+     "nummer": "2026Z03433",
+     "onderwerp": "Position paper KNV t.b.v. rondetafelgesprek Veilig reizen in het openbaar vervoer d.d. 11 maart 2026"
+    },
+    {
+     "datum": "2026-02-26",
+     "nummer": "2026Z03805",
+     "onderwerp": "Position paper SOMO t.b.v. rondetafelgesprek Het dorp Moerdijk d.d. 5 maart 2026"
+    },
+    {
+     "datum": "2026-02-27",
+     "nummer": "2026Z03896",
+     "onderwerp": "Position paper P. Meijer t.b.v. rondetafelgesprek Het dorp Moerdijk d.d. 5 maart 2026"
+    }
+   ]
+  },
+  "Schriftelijke vragen": {
+   "totaal": 2211,
+   "selectie": 247,
+   "voorbeelden": [
+    {
+     "datum": "2025-12-18",
+     "nummer": "2025Z22409",
+     "onderwerp": "De investeringsplannen van Schiphol"
+    },
+    {
+     "datum": "2025-12-17",
+     "nummer": "2025Z22312",
+     "onderwerp": "Het rapport Ontwikkeling van de bodemdiergemeenschap in de geulen van referentiegebied Rottum"
+    },
+    {
+     "datum": "2025-12-22",
+     "nummer": "2025Z22662",
+     "onderwerp": "Het bericht 'Nederlandse grensboeren halen doelen niet door vervuild water uit Duitsland: dit voelt wel oneerlijk'"
+    },
+    {
+     "datum": "2025-12-17",
+     "nummer": "2025Z22302",
+     "onderwerp": "De overstromingen in Marokko"
+    },
+    {
+     "datum": "2025-12-22",
+     "nummer": "2025Z22658",
+     "onderwerp": "Het meenemen van klimaatrisico’s bij ruimtelijke besluiten."
+    },
+    {
+     "datum": "2025-12-17",
+     "nummer": "2025Z22300",
+     "onderwerp": "De financiële dekking van fossiele subsidies en mogelijke klimaatrechtszaken uit het Klimaatfonds"
+    },
+    {
+     "datum": "2025-12-15",
+     "nummer": "2025Z22032",
+     "onderwerp": "Het Landbouwbesluit"
+    },
+    {
+     "datum": "2025-12-16",
+     "nummer": "2025Z22165",
+     "onderwerp": "De uitspraak van de rechtbank Noord-Nederland van 3 december 2025 aangaande de zout- en gaswinning onder de Waddenzee"
+    }
+   ]
+  },
+  "Verzoek bij commissie-regeling van werkzaamheden": {
+   "totaal": 670,
+   "selectie": 223,
+   "voorbeelden": [
+    {
+     "datum": "2025-12-16",
+     "nummer": "2025Z22186",
+     "onderwerp": "Verzoek van het lid Kostić (PvdD) om een gesprek in te plannen met de Expertgroep Gezondheid IJmond en de Commissie voor de milieueffectrapportage over de gezondheidseffecten van de Joint Letter of Intent met Tata Steel."
+    },
+    {
+     "datum": "2025-12-16",
+     "nummer": "2025Z22212",
+     "onderwerp": "Verzoek van het lid Bromet (GroenLinks-PvdA) m.b.t. 8e Actieprogramma Nitraatrichtlijn "
+    },
+    {
+     "datum": "2025-12-16",
+     "nummer": "2025Z21807",
+     "onderwerp": "Verzoek van de rapporteurs begroting en verantwoording, de leden Van Asten (D66) en De Hoop (GL-PvdA) om het WGO Begrotingsonderzoek van donderdag 15 januari 2026 13.00 uur - 16.00 uur te verplaatsen naar 16.45 uur - 19.45 uur i.v.m. overlap met de plenaire behandeling van de VRO-begroting."
+    },
+    {
+     "datum": "2025-12-16",
+     "nummer": "2025Z22187",
+     "onderwerp": "Verzoek van de rapporteurs Woningbouw en Mobiliteit, de leden Van Asten (D66) en De Hoop (GL-PvdA), aan de minister van IenW om de Voortgangsrapportage Woningbouw en Mobiliteit 2024 voor het kerstreces naar de Kamer te sturen. "
+    },
+    {
+     "datum": "2025-12-18",
+     "nummer": "2025Z22430",
+     "onderwerp": "De leden Kröger (GroenLinks-PvdA) en Ceder (ChristenUnie) verzoek voor het houden van een hoorzitting met de bedrijven die volgens het onderzoek van SOMO van 3 december samengewerkt hebben om de Corporate Sustainability Due Diligence Directive (CSDDD) te schrappen of aanzienlijk af te zwakken."
+    },
+    {
+     "datum": "2026-01-20",
+     "nummer": "2026Z00923",
+     "onderwerp": "Voorstel van het lid Kostić (PvdD) om de minister van LVVN uit te nodigen voor het wetgevingsoverleg Water op maandag 2 februari aanstaande."
+    },
+    {
+     "datum": "2026-01-20",
+     "nummer": "2026Z00866",
+     "onderwerp": "Voorstel van het lid Kröger (GroenLinks-PvdA) om een rondetafelgesprek te organiseren over hinderbeperking op Schiphol (nachtsluiting, het potentieel van stillere vliegtuigen, Nieuw Normen en Handhavingsstelsel, rechtszaken en een nieuw normenkader voor hinderbeleving)"
+    },
+    {
+     "datum": "2026-01-26",
+     "nummer": "2026Z01431",
+     "onderwerp": "Voorstel van het lid Stultiens (GL-PvdA) om het CPB en het PBL te verzoeken een doorrekening uit te voeren van het te verwachten akkoord van de partijen die onderhandelen over kabinetsvorming"
+    }
+   ]
+  },
+  "Amendement": {
+   "totaal": 1266,
+   "selectie": 198,
+   "voorbeelden": [
+    {
+     "datum": "2025-12-18",
+     "nummer": "2025Z22505",
+     "onderwerp": "Nader gewijzigd amendement van het lid Stultiens c.s. ter vervanging van nr. 5 over middelen voor het Klimaatfonds ten behoeve van het Tijdelijk Noodfonds Energie"
+    },
+    {
+     "datum": "2025-12-16",
+     "nummer": "2025Z22199",
+     "onderwerp": "Amendement van de leden Stultiens en Oosterhout over middelen voor het Klimaatfonds"
+    },
+    {
+     "datum": "2025-12-17",
+     "nummer": "2025Z22266",
+     "onderwerp": "Gewijzigd amendement van de leden Stultiens en Van Oosterhout ter vervanging van nr. 4 over middelen voor het Klimaatfonds"
+    },
+    {
+     "datum": "2026-01-08",
+     "nummer": "2026Z00148",
+     "onderwerp": "Amendement van het lid Bikker over het regelen dat digitaal vergaderen slechts in een crisis kan plaatsvinden"
+    },
+    {
+     "datum": "2026-01-15",
+     "nummer": "2026Z00572",
+     "onderwerp": "Amendement van het lid Grinwis over minder bezuinigen op ondersteuning bij verduurzaming van woningen"
+    },
+    {
+     "datum": "2026-01-20",
+     "nummer": "2026Z00932",
+     "onderwerp": "Amendement van het lid Stoffer over dekking voor extra middelen voor betere bescherming van de infrastructuur op de Noordzee"
+    },
+    {
+     "datum": "2026-01-20",
+     "nummer": "2026Z00931",
+     "onderwerp": "Amendement van het lid Stoffer over extra middelen voor betere bescherming van de infrastructuur op de Noordzee"
+    },
+    {
+     "datum": "2026-01-22",
+     "nummer": "2026Z01139",
+     "onderwerp": "Amendement van de leden Stoffer en Grinwis ter vervanging van nr. 16 over dekking voor extra middelen voor betere bescherming van de infrastructuur op de Noordzee"
+    }
+   ]
+  },
+  "Brief van lid/fractie/commissie": {
+   "totaal": 366,
+   "selectie": 128,
+   "voorbeelden": [
+    {
+     "datum": "2025-12-18",
+     "nummer": "2025Z22478",
+     "onderwerp": "Voorstel planning commissiedebatten tot aan het zomerreces"
+    },
+    {
+     "datum": "2025-12-19",
+     "nummer": "2025Z22540",
+     "onderwerp": "Verzoek om een brief van het kabinet te ontvangen over het voorstel 90 miljard Europees gezamenlijk te lenen voor Oekraïne"
+    },
+    {
+     "datum": "2025-12-17",
+     "nummer": "2025Z22368",
+     "onderwerp": "Brief van de initiatiefnemer over afschrift van de reactie van de Eurocommissaris op de notificatie (2025/0504/NL) van het initiatiefwetsvoorstel van het lid Ouwehand tot wijziging van de Wet dieren en de Wet op de economische delicten in verband met de afschaffing van de bio-industrie"
+    },
+    {
+     "datum": "2025-12-15",
+     "nummer": "2025Z22001",
+     "onderwerp": "Voorstel van het lid Van der Plas (BBB) voor een verzoek aan de minister BZ om informatie over de notificatie van het initiatiefwetsvoorstel van het lid Ouwehand (Kamerstuk 36562)"
+    },
+    {
+     "datum": "2026-01-19",
+     "nummer": "2026Z00800",
+     "onderwerp": "Verzoek van de voorbereidingsgroep Nota Ruimte om een technische briefing en gesprek te organiseren in aanloop naar het notaoverleg Nota Ruimte"
+    },
+    {
+     "datum": "2026-01-12",
+     "nummer": "2026Z00223",
+     "onderwerp": "Tweede voorstel van het lid Boswijk (CDA) omzetten CD RAZ op 13 januari in een SO"
+    },
+    {
+     "datum": "2026-01-21",
+     "nummer": "2026Z01017",
+     "onderwerp": "Verzoek van de leden Peter de Groot (VVD) en Jumelet (CDA) om zo spoedig mogelijk een hoorzitting te houden met de netbeheerders Alliander, Enexis en Stedin over de slimme elektriciteitsmeters uit China"
+    },
+    {
+     "datum": "2026-01-21",
+     "nummer": "2026Z01048",
+     "onderwerp": "Voorstel van het lid Den Hollander (VVD) om het commissiedebat Visserij tot nader order uit te stellen "
+    }
+   ]
+  },
+  "Overig": {
+   "totaal": 301,
+   "selectie": 97,
+   "voorbeelden": [
+    {
+     "datum": "2025-12-18",
+     "nummer": "2025Z22459",
+     "onderwerp": "Verslag van een commissiedebat, gehouden op 27 november 2025, over Netcongestie en energie-infrastructuur (herdruk)"
+    },
+    {
+     "datum": "2026-01-29",
+     "nummer": "2026Z04680",
+     "onderwerp": "Verslag van een commissiedebat, gehouden op 29 januari 2026, over Mijnbouw "
+    },
+    {
+     "datum": "2026-01-23",
+     "nummer": "2026Z01314",
+     "onderwerp": "Verslag van een commissiedebat, gehouden op 17 december 2025, over kernenergie"
+    },
+    {
+     "datum": "2026-02-20",
+     "nummer": "2026Z03522",
+     "onderwerp": "Verslag van een werkbezoek aan Brussel in het kader van het EU-rapporteurschap Corporate Sustainability Due Diligence Directive (CSDDD) op 30 januari 2026"
+    },
+    {
+     "datum": "2026-02-19",
+     "nummer": "2026Z03520",
+     "onderwerp": "Verslag van een commissiedebat, gehouden op 15 januari 2026, over uitkomsten van de COP30"
+    },
+    {
+     "datum": "2026-02-18",
+     "nummer": "2026Z03451",
+     "onderwerp": "Verslag van een commissiedebat, gehouden op 14 januari 2026, over gasmarkt en leveringszekerheid"
+    },
+    {
+     "datum": "2026-02-19",
+     "nummer": "2026Z03519",
+     "onderwerp": "Verslag van een commissiedebat, gehouden op 14 januari 2026, over zoönosen en dierziekten"
+    },
+    {
+     "datum": "2026-02-03",
+     "nummer": "2026Z02198",
+     "onderwerp": "Verslag van de plenaire conferentie van commissies voor Europese aangelegenheden van de parlementen van de Europese Unie, gehouden in Kopenhagen, Denemarken van 30 november tot en met 2 december 2025 "
+    }
+   ]
+  },
+  "Nota n.a.v. het (nader/tweede nader/enz.) verslag": {
+   "totaal": 138,
+   "selectie": 63,
+   "voorbeelden": [
+    {
+     "datum": "2025-12-18",
+     "nummer": "2025Z22490",
+     "onderwerp": "Nota naar aanleiding van het verslag"
+    },
+    {
+     "datum": "2026-01-29",
+     "nummer": "2026Z01889",
+     "onderwerp": "Nota naar aanleiding van het verslag"
+    },
+    {
+     "datum": "2026-01-23",
+     "nummer": "2026Z01302",
+     "onderwerp": "Nota naar aanleiding van het verslag"
+    },
+    {
+     "datum": "2026-02-20",
+     "nummer": "2026Z03546",
+     "onderwerp": "Nota naar aanleiding van het verslag"
+    },
+    {
+     "datum": "2026-02-12",
+     "nummer": "2026Z03212",
+     "onderwerp": "Nota naar aanleiding van het verslag "
+    },
+    {
+     "datum": "2026-02-02",
+     "nummer": "2026Z02109",
+     "onderwerp": "Nota naar aanleiding van het verslag "
+    },
+    {
+     "datum": "2026-02-17",
+     "nummer": "2026Z03362",
+     "onderwerp": "Nota naar aanleiding van het verslag "
+    },
+    {
+     "datum": "2026-02-20",
+     "nummer": "2026Z03563",
+     "onderwerp": "Nota naar aanleiding van het verslag"
+    }
+   ]
+  },
+  "Nota van wijziging": {
+   "totaal": 128,
+   "selectie": 57,
+   "voorbeelden": [
+    {
+     "datum": "2026-01-09",
+     "nummer": "2026Z00202",
+     "onderwerp": "Nota van wijziging "
+    },
+    {
+     "datum": "2026-01-16",
+     "nummer": "2026Z00725",
+     "onderwerp": "Nota van wijziging"
+    },
+    {
+     "datum": "2026-01-16",
+     "nummer": "2026Z00724",
+     "onderwerp": "Nota van wijziging"
+    },
+    {
+     "datum": "2026-01-29",
+     "nummer": "2026Z01891",
+     "onderwerp": "Nota van wijziging "
+    },
+    {
+     "datum": "2026-01-26",
+     "nummer": "2026Z01393",
+     "onderwerp": "Tweede nota van wijziging"
+    },
+    {
+     "datum": "2026-01-23",
+     "nummer": "2026Z01304",
+     "onderwerp": "Nota van wijziging"
+    },
+    {
+     "datum": "2026-02-20",
+     "nummer": "2026Z03547",
+     "onderwerp": "Nota van wijziging"
+    },
+    {
+     "datum": "2026-02-02",
+     "nummer": "2026Z02110",
+     "onderwerp": "Nota van wijziging "
+    }
+   ]
+  },
+  "Lijst met EU-voorstellen": {
+   "totaal": 122,
+   "selectie": 57,
+   "voorbeelden": [
+    {
+     "datum": "2025-12-15",
+     "nummer": "2025Z22134",
+     "onderwerp": "Lijst met EU-voorstellen op het terrein van de commissie Financiën d.d. 15 december 2025"
+    },
+    {
+     "datum": "2026-01-29",
+     "nummer": "2026Z01729",
+     "onderwerp": "Lijst van nieuwe EU-voorstellen procedurevergadering LVVN d.d. 4 februari 2026"
+    },
+    {
+     "datum": "2026-01-08",
+     "nummer": "2026Z00118",
+     "onderwerp": "Lijst van nieuwe EU-voorstellen 11 december 2025 t/m 8 januari 2026"
+    },
+    {
+     "datum": "2026-01-26",
+     "nummer": "2026Z01316",
+     "onderwerp": "Lijst met EU-voorstellen op het terrein van de commissie Financiën d.d. 26 januari 2026"
+    },
+    {
+     "datum": "2026-01-16",
+     "nummer": "2026Z00674",
+     "onderwerp": "Lijst met EU-voorstellen d.d. 16 januari 2026"
+    },
+    {
+     "datum": "2026-01-29",
+     "nummer": "2026Z01879",
+     "onderwerp": "Lijst met EU-voorstellen d.d. 29 januari 2026"
+    },
+    {
+     "datum": "2026-01-16",
+     "nummer": "2026Z00667",
+     "onderwerp": "Lijst van nieuwe EU-voorstellen procedurevergadering LVVN d.d. 21 januari 2026"
+    },
+    {
+     "datum": "2026-02-26",
+     "nummer": "2026Z03762",
+     "onderwerp": "Lijst van nieuwe EU-voorstellen procedurevergadering LVVN d.d. 4 maart 2026"
+    }
+   ]
+  },
+  "Wetgeving": {
+   "totaal": 135,
+   "selectie": 54,
+   "voorbeelden": [
+    {
+     "datum": "2025-12-30",
+     "nummer": "2025Z22734",
+     "onderwerp": "Implementatie van Richtlijn (EU) 2024/1203 van het Europees Parlement en de Raad van 11 april 2024 inzake de bescherming van het milieu door middel van het strafrecht en tot vervanging van de Richtlijnen 2008/99/EG en 2009/123/EG (Implementatiewet herziene Europese richtlijn milieucriminaliteit) "
+    },
+    {
+     "datum": "2025-12-22",
+     "nummer": "2025Z22644",
+     "onderwerp": "Wijziging van de Omgevingswet, Algemene wet bestuursrecht en de Wet windenergie op zee ter implementatie van onderdelen van de met Richtlijn 2023/2413 gewijzigde richtlijn hernieuwbare energie (REDIII, vergunnen)"
+    },
+    {
+     "datum": "2026-01-19",
+     "nummer": "2026Z00967",
+     "onderwerp": "Wijziging van de Wet op het financieel toezicht, de Bankwet 1998 en de Wet op de economische delicten ter implementatie van Richtlijn (EU) 2024/1619 met betrekking tot kapitaalvereisten voor banken en Richtlijn (EU) 2024/2994 met betrekking tot blootstellingen op centrale tegenpartijen (Implementatiewet kapitaalvereisten 2026) "
+    },
+    {
+     "datum": "2026-01-12",
+     "nummer": "2026Z00285",
+     "onderwerp": "Wijziging van de Wet milieubeheer en enkele andere wetten ter uitvoering van Verordening (EU) 2024/1157 van het Europees Parlement en de Raad van 11 april 2024 betreffende de overbrenging van afvalstoffen, ter gedeeltelijke implementatie van een daaraan gerelateerde richtlijn, ter aanvullende implementatie van Richtlijn (EU) 2018/851 van het Europees Parlement en de Raad van 30 mei 2018 tot wijziging van Richtlijn 2008/98/EG betreffende afvalstoffen en in verband met het opnemen van een grondslag voor de uitvoering van Verordening (EU) 2023/1542 van het Europees Parlement en de Raad van 12 juli 2023 inzake batterijen en afgedankte batterijen (Wet uitvoering EU-verordening overbrenging van afvalstoffen en implementatie enkele andere EU-rechtshandelingen)"
+    },
+    {
+     "datum": "2026-01-21",
+     "nummer": "2026Z01008",
+     "onderwerp": "Wijziging van de Woningwet in verband met het vervangen van de actuele waarde door de beleidswaarde"
+    },
+    {
+     "datum": "2026-01-12",
+     "nummer": "2026Z00282",
+     "onderwerp": "Wijziging van de Omgevingswet en de Algemene wet bestuursrecht in verband met de implementatie van de herziening van de richtlijn luchtkwaliteit"
+    },
+    {
+     "datum": "2026-01-12",
+     "nummer": "2026Z00295",
+     "onderwerp": "Wijziging van het voorstel van wet tot wijziging van de Algemene wet bestuursrecht, de Huisvestingswet 2014, de Omgevingswet, de Wet maatschappelijke  ondersteuning 2015 en de Woningwet in verband met de versterking van de regie op de volkshuisvesting en met het oog op enkele andere met de volkshuisvesting samenhangende maatregelen (Wet versterking regie volkshuisvesting)"
+    },
+    {
+     "datum": "2026-02-20",
+     "nummer": "2026Z03559",
+     "onderwerp": "Wijziging van de Landbouwkwaliteitswet en de Wet dieren in verband met de implementatie van Verordening (EU) 2024/1143 over kwaliteitsaanduidingen"
+    }
+   ]
+  },
+  "Rondvraagpunt procedurevergadering": {
+   "totaal": 68,
+   "selectie": 39,
+   "voorbeelden": [
+    {
+     "datum": "2026-01-21",
+     "nummer": "2026Z00973",
+     "onderwerp": "Technische briefing over de stand van zaken maatwerkafspraken Tata Steel"
+    },
+    {
+     "datum": "2026-02-04",
+     "nummer": "2026Z02334",
+     "onderwerp": "Voorstel van het lid Van der Plas (BBB) om de staatssecretaris te vragen om een brief over de stand van zaken over de mogelijke infractieprocedure hoofdrailnetconcessie."
+    },
+    {
+     "datum": "2026-02-12",
+     "nummer": "2026Z03158",
+     "onderwerp": "Verzoek Kröger update over nieuwsbericht - grondstoffen alliantie tussen VS, Japan en EU, een update over inzet, het traject en stand van zaken"
+    },
+    {
+     "datum": "2026-02-04",
+     "nummer": "2026Z02353",
+     "onderwerp": "Aanpassing programma rondetafelgesprek over het dorp Moerdijk"
+    },
+    {
+     "datum": "2026-02-04",
+     "nummer": "2026Z02508",
+     "onderwerp": "Voorstel van de commissievoorzitter om het door de Deltacommissaris aangeboden werkbezoek voorafgaand aan het eerstvolgende commissiedebat Water in te plannen."
+    },
+    {
+     "datum": "2026-03-26",
+     "nummer": "2026Z06409",
+     "onderwerp": "Verzoek van het lid Stultiens (GL-PvdA) om informatie over de gevolgen van de hack bij het ministerie van Financiën"
+    },
+    {
+     "datum": "2026-03-12",
+     "nummer": "2026Z04992",
+     "onderwerp": "Het lid Kröger (GL-PvdA) stelt voor de minister IenW te verzoeken om een schriftelijke reactie op het bericht dat de Afdeling bestuursrechtspraak van de Raad van State het versneld LVB Schiphol heeft vernietigd"
+    },
+    {
+     "datum": "2026-03-19",
+     "nummer": "2026Z05537",
+     "onderwerp": "Verzoek van het lid Dassen (Volt) om een kabinetsreactie op het rapport van Amnesty International over mensenrechtenschendingen in Tunesië \"Nobody hears you when you scream\"."
+    }
+   ]
+  },
+  "Begroting": {
+   "totaal": 132,
+   "selectie": 39,
+   "voorbeelden": [
+    {
+     "datum": "2026-04-02",
+     "nummer": "2026Z04499",
+     "onderwerp": "Wijziging van de begrotingsstaat van het Ministerie van Financiën (IXB) en de begrotingsstaat van Nationale Schuld (IXA) voor het jaar 2026 (wijziging samenhangende met de Voorjaarsnota)"
+    },
+    {
+     "datum": "2026-04-02",
+     "nummer": "2026Z04511",
+     "onderwerp": "Wijziging van de begrotingsstaten van het Ministerie van Landbouw, Visserij, Voedselzekerheid en Natuur (XIV) en het Diergezondheidsfonds (F) voor het jaar 2026 (wijziging samenhangende met de Voorjaarsnota)"
+    },
+    {
+     "datum": "2026-04-02",
+     "nummer": "2026Z04516",
+     "onderwerp": "Wijziging van de begrotingsstaten van het Ministerie van Volkshuisvesting en Ruimtelijke Ordening (XXII) voor het jaar 2026 (wijziging samenhangende met de Voorjaarsnota)"
+    },
+    {
+     "datum": "2026-04-02",
+     "nummer": "2026Z04503",
+     "onderwerp": "Wijziging van de begrotingsstaat van het Klimaatfonds voor het jaar 2026 (wijziging samenhangende met de Voorjaarsnota)"
+    },
+    {
+     "datum": "2026-04-02",
+     "nummer": "2026Z04491",
+     "onderwerp": "Wijziging van de begrotingsstaat van het Mobiliteitsfonds voor het jaar 2026 (wijziging samenhangende met de Voorjaarsnota)"
+    },
+    {
+     "datum": "2026-04-02",
+     "nummer": "2026Z04517",
+     "onderwerp": "Wijziging van de begrotingsstaten van het Ministerie van Klimaat en Groene Groei (XXIII) voor het jaar 2026 (wijziging samenhangende met de Voorjaarsnota)"
+    },
+    {
+     "datum": "2026-04-02",
+     "nummer": "2026Z04500",
+     "onderwerp": "Wijziging van de begrotingsstaat van het Deltafonds voor het jaar 2026 (wijziging samenhangende met de Voorjaarsnota)"
+    },
+    {
+     "datum": "2026-04-02",
+     "nummer": "2026Z04509",
+     "onderwerp": "Wijziging van de begrotingsstaten van het Ministerie van Infrastructuur en Waterstaat (XII) voor het jaar 2026 (wijziging samenhangende met de Voorjaarsnota)"
+    }
+   ]
+  },
+  "Rapport/brief Algemene Rekenkamer": {
+   "totaal": 86,
+   "selectie": 30,
+   "voorbeelden": [
+    {
+     "datum": "2026-01-15",
+     "nummer": "2026Z00555",
+     "onderwerp": "Rapport \"Energiebesparing stimuleren of verplichten? Onderzoek naar overlap van energiebesparingsbeleid\""
+    },
+    {
+     "datum": "2026-03-04",
+     "nummer": "2026Z04195",
+     "onderwerp": "Focus op industriële lozingen"
+    },
+    {
+     "datum": "2026-03-11",
+     "nummer": "2026Z04933",
+     "onderwerp": "Rapport 'Gevolgen groot, opbrengsten onbekend; Onderzoek naar de anti-witwasaanpak in de bankensector'"
+    },
+    {
+     "datum": "2026-04-23",
+     "nummer": "2026Z08833",
+     "onderwerp": "Inzicht in de rechtmatige besteding van EU-geld"
+    },
+    {
+     "datum": "2026-05-20",
+     "nummer": "2026Z08524",
+     "onderwerp": "Aanbieding van het rapport Resultaten verantwoordingsonderzoek 2025 bij het Ministerie van Landbouw, Visserij, Voedselzekerheid en Natuur en het Diergezondheidsfonds "
+    },
+    {
+     "datum": "2026-05-20",
+     "nummer": "2026Z08458",
+     "onderwerp": "Aanbieding van het rapport Resultaten verantwoordingsonderzoek 2025 bij het Mobiliteitsfonds"
+    },
+    {
+     "datum": "2026-05-20",
+     "nummer": "2026Z08570",
+     "onderwerp": "Aanbieding van het rapport Resultaten verantwoordingsonderzoek 2025 bij het Klimaatfonds"
+    },
+    {
+     "datum": "2026-05-20",
+     "nummer": "2026Z08453",
+     "onderwerp": "Aanbieding van het rapport Resultaten verantwoordingsonderzoek 2025 bij het Ministerie van Klimaat en Groene Groei "
+    }
+   ]
+  },
+  "Brief Eerste Kamer": {
+   "totaal": 241,
+   "selectie": 28,
+   "voorbeelden": [
+    {
+     "datum": "2025-12-16",
+     "nummer": "2025Z22286",
+     "onderwerp": "Besluit Eerste Kamer inzake Wijziging van de Wet milieubeheer in verband met de nadere operationalisering van het mechanisme voor een koolstofcorrectie aan de grens"
+    },
+    {
+     "datum": "2025-12-16",
+     "nummer": "2025Z22281",
+     "onderwerp": "Besluit Eerste Kamer inzake Wijziging van de Wet belastingen op milieugrondslag in verband met differentiatie van het tarief van de vliegbelasting (Wet differentiatie vliegbelasting)"
+    },
+    {
+     "datum": "2026-01-27",
+     "nummer": "2026Z01763",
+     "onderwerp": "Besluit Eerste Kamer inzake Wijziging van de begrotingsstaat van het Deltafonds voor het jaar 2025 (wijziging samenhangende met de Najaarsnota)"
+    },
+    {
+     "datum": "2026-02-12",
+     "nummer": "2026Z03058",
+     "onderwerp": "Besluit Eerste Kamer inzake wijziging van de Omgevingswet (maatwerkaanpak PAS-projecten)"
+    },
+    {
+     "datum": "2026-03-31",
+     "nummer": "2026Z06648",
+     "onderwerp": "Besluit Eerste Kamer inzake wijziging van de Wet milieubeheer en de Wet op de accijns in verband met de implementatie van Richtlijn (EU) 2023/2413 van het Europees Parlement en de Raad van 18 oktober 2023 tot wijziging van Richtlijn (EU) 2018/2001, verordening (EU) 2018/1999 en Richtlijn 98/70/EG wat de bevordering van energie uit hernieuwbare bronnen betreft, en tot intrekking van Richtlijn (EU) 2015/652 van de Raad"
+    },
+    {
+     "datum": "2026-04-09",
+     "nummer": "2026Z07437",
+     "onderwerp": "Besluit Eerste Kamer inzake wijziging van de Wet luchtvaart in verband met de bevoegdheidsverdeling voor buitenlandse luchthavens "
+    },
+    {
+     "datum": "2026-04-07",
+     "nummer": "2026Z07434",
+     "onderwerp": "Besluit Eerste Kamer inzake Wijziging van diverse wetten in verband met het overzetten van bepalingen uit de Vangnetregeling Omgevingswet naar de wet in formele zin, alsmede met het herstellen van wetstechnische gebreken en leemten"
+    },
+    {
+     "datum": "2026-04-09",
+     "nummer": "2026Z07430",
+     "onderwerp": "Besluit Eerste Kamer inzake vaststelling van de begrotingsstaat van het Deltafonds voor het jaar 2026"
+    }
+   ]
+  },
+  "Verzoek bij regeling van werkzaamheden": {
+   "totaal": 186,
+   "selectie": 28,
+   "voorbeelden": [
+    {
+     "datum": "2025-12-16",
+     "nummer": "2025Z22210",
+     "onderwerp": "Brief van de minister van Landbouw, Visserij, Voedselzekerheid en Natuur en de minister en staatssecretaris van Infrastructuur en Waterstaat over de knallende ruzie in het kabinet over mest (Nos.nl, 11 december 2025)"
+    },
+    {
+     "datum": "2026-01-13",
+     "nummer": "2026Z00378",
+     "onderwerp": "Brief van de ministers van Infrastructuur en Waterstaat en van Financiën over de chaos op Schiphol en de andere winterperikelen op zowel de weg als het spoor (Telegraaf.nl, 7 januari 2026) "
+    },
+    {
+     "datum": "2026-01-27",
+     "nummer": "2026Z01533",
+     "onderwerp": "Brief van de ministers van Klimaat en Groene Groei en van Defensie over het bericht ‘Britse inlichtingendiensten: klimaatverandering raakt nationale veiligheid’ (Nos.nl, 24 januari 2026) "
+    },
+    {
+     "datum": "2026-02-25",
+     "nummer": "2026Z03733",
+     "onderwerp": "Brief van de minister en staatssecretaris van Klimaat en Groene Groei over het bericht ‘Elektriciteitsnet vol in drie provincies: zelfs stroomaansluiting nieuwe woningen onzeker’ (Telegraaf.nl, 12 februari 2026) "
+    },
+    {
+     "datum": "2026-02-04",
+     "nummer": "2026Z02377",
+     "onderwerp": "Brief van de minister van Klimaat en Groene Groei en de staatssecretaris van Binnenlandse Zaken en Koninkrijksrelaties over de gerechtelijke uitspraak inzake de klimaatzaak Bonaire"
+    },
+    {
+     "datum": "2026-02-10",
+     "nummer": "2026Z02856",
+     "onderwerp": "Brief van de staatssecretaris van Volksgezondheid, Welzijn en Sport (Tielen) over het bericht ‘Asbest in speelzand voor kinderen: ‘Dit is echt heel ernstig’’ (Ad.nl, 4 februari 2026) "
+    },
+    {
+     "datum": "2026-03-31",
+     "nummer": "2026Z06657",
+     "onderwerp": "Brief van de minister en staatssecretaris van Landbouw, Visserij, Voedselzekerheid en Natuur  over de Kamerbrief ‘Samenhangende aanpak Landbouw, Natuur en Stikstof’ (36800-XIV-80) "
+    },
+    {
+     "datum": "2026-03-10",
+     "nummer": "2026Z04814",
+     "onderwerp": "Brief van de minister van Infrastructuur en Waterstaat over het bericht ‘De erfenis van Madlener: hoe de luchtvaartlobby het won van de omwonenden’ (Nrc.nl, 6 maart 2026) "
+    }
+   ]
+  },
+  "Wetenschappelijke factsheet": {
+   "totaal": 21,
+   "selectie": 15,
+   "voorbeelden": [
+    {
+     "datum": "2026-04-14",
+     "nummer": "2026Z07820",
+     "onderwerp": "Beoordeling voorstel Europese Commissie voor tijdelijke stikstofruimte t.b.v. uitbreiding stroomnet "
+    },
+    {
+     "datum": "2026-06-24",
+     "nummer": "2026Z14431",
+     "onderwerp": "Wetenschappelijk factsheet prof. dr. Dirk Bezemer en prof. dr. Mark Sanders (i.s.m. Job de Jager en Brenda Kramer): \"Een Europese kapitaalmarktunie voor de Europese economie - In zeven overwegingen en vier voorstellen\""
+    },
+    {
+     "datum": "2026-06-24",
+     "nummer": "2026Z14318",
+     "onderwerp": "Marktstabiliteitsreserve ETS"
+    },
+    {
+     "datum": "2026-06-24",
+     "nummer": "2026Z14433",
+     "onderwerp": "Wetenschappelijk factsheet van prof. dr. Bart Joosen en mr. dr. Marnix Wallinga: \"Spaar- en investeringsunie; kapitaalmarktintegratie en toezichtcentralisatiepakket\""
+    },
+    {
+     "datum": "2026-06-02",
+     "nummer": "2026Z11700",
+     "onderwerp": "Varianten EU-lidmaatschap "
+    },
+    {
+     "datum": "2026-06-04",
+     "nummer": "2026Z12089",
+     "onderwerp": "Kaderrichtlijn Water"
+    },
+    {
+     "datum": "2026-09-23",
+     "nummer": "2026Z19621",
+     "onderwerp": "Wetenschappelijke factsheet  Dr. Mart van Hulten: \"Side-by-side-pakket en stocktake\""
+    },
+    {
+     "datum": "2026-09-23",
+     "nummer": "2026Z19635",
+     "onderwerp": " Wetenschappelijke factsheet Dr. Saskia Kohlhase: \"Beoordeling van het Side-by-Side-pakket van de OECD\""
+    }
+   ]
+  },
+  "EU-voorstel": {
+   "totaal": 17,
+   "selectie": 15,
+   "voorbeelden": [
+    {
+     "datum": "2026-02-18",
+     "nummer": "2026Z03445",
+     "onderwerp": "EU-voorstel: Mededeling Oostelijke Grensregio’s COM (2026) 82 (Engelstalige versie)"
+    },
+    {
+     "datum": "2026-04-29",
+     "nummer": "2026Z09112",
+     "onderwerp": "EU-voorstel: Mededeling Betere Regelgeving COM (2026) 380 (Engelstalige versie)"
+    },
+    {
+     "datum": "2026-05-15",
+     "nummer": "2026Z09989",
+     "onderwerp": "EU-voorstel: Mededeling van de commissie aan het Europees Parlement, de Raad, het Europees Economische en Sociaal Comité en het Comité van de Regio’s over vereenvoudiging en betere handhaving van EU-regelgeving COM (2026) 380"
+    },
+    {
+     "datum": "2026-05-18",
+     "nummer": "2026Z10046",
+     "onderwerp": "EU-voorstel: Mededeling van de commissie aan het Europees parlement, de Europese raad, de raad, het Europees economisch en sociaal comité en het comité van de regio's"
+    },
+    {
+     "datum": "2026-05-15",
+     "nummer": "2026Z09987",
+     "onderwerp": "EU-voorstel: Verslag van de Commissie aan het Europees Parlement en de Raad over de uitvoering en toepassing van de handels- en samenwerkingsovereenkomst tussen de Europese Unie en het Verenigd Koninkrijk van Groot-Brittannië en Noord-Ierland COM (2026) 166"
+    },
+    {
+     "datum": "2026-05-18",
+     "nummer": "2026Z10047",
+     "onderwerp": "EU-voorstel: Verslag van de commissie aan het Europees parlement en de raad over de uitvoering en toepassing van de handels- en samenwerkingsovereenkomst tussen de Europese Unie en het Verenigd Koninkrijk van Groot-Brittannië en Noord-Ierland  "
+    },
+    {
+     "datum": "2026-06-29",
+     "nummer": "2026Z14798",
+     "onderwerp": "EU-voorstel: Omnibus over belastingen COM(2026) 560"
+    },
+    {
+     "datum": "2026-06-04",
+     "nummer": "2026Z12073",
+     "onderwerp": "Voorstel tot actualisering van de EU-Monaco-overeenkomst inzake de toepassing van EU-wetgeving"
+    }
+   ]
+  },
+  "Overig (openbaar)": {
+   "totaal": 22,
+   "selectie": 13,
+   "voorbeelden": [
+    {
+     "datum": "2026-02-20",
+     "nummer": "2026Z03553",
+     "onderwerp": "CPB publicatie analyse Coalitieakkoord 2026-2030"
+    },
+    {
+     "datum": "2026-03-25",
+     "nummer": "2026Z06096",
+     "onderwerp": "Speciaal Regeringsvertegenwoordiger Circulaire Economie (SRCE), dhr. Steven van Eijck"
+    },
+    {
+     "datum": "2026-03-27",
+     "nummer": "2026Z06380",
+     "onderwerp": "Samenvatting - Kiezen of verliezen"
+    },
+    {
+     "datum": "2026-04-09",
+     "nummer": "2026Z07504",
+     "onderwerp": "A4-brief april 26V2- Grootouders voor het Klimaat"
+    },
+    {
+     "datum": "2026-04-09",
+     "nummer": "2026Z07513",
+     "onderwerp": "Verzoek om instemming met vertrouwelijkheid briefing inzake vernietiging Versneld LVB Schiphol op woensdag 15 april"
+    },
+    {
+     "datum": "2026-05-13",
+     "nummer": "2026Z09772",
+     "onderwerp": "Presentatie technische briefing over Klimaatzaak Bonaire"
+    },
+    {
+     "datum": "2026-07-10",
+     "nummer": "2026Z17426",
+     "onderwerp": "Onderzoeksrapport van BDO in opdracht van het ministerie van Financiën inzake de datakluis van de Belastingdienst"
+    },
+    {
+     "datum": "2026-09-29",
+     "nummer": "2026Z28314",
+     "onderwerp": "Taakomschrijving externe commissie voor datakluis en afgeschermde omgevingen Belastingdienst (bijlage bij Kamerstuk 31066-1578)"
+    }
+   ]
+  },
+  "Mondelinge vragen": {
+   "totaal": 98,
+   "selectie": 10,
+   "voorbeelden": [
+    {
+     "datum": "2026-02-10",
+     "nummer": "2026Z02791",
+     "onderwerp": "Het bericht ‘NVWA: zorgen om lage naleving toepassing gewasbeschermingsmiddelen in snijbloemen’ (Nvwa.nl, 3 februari 2026) "
+    },
+    {
+     "datum": "2026-02-10",
+     "nummer": "2026Z02790",
+     "onderwerp": "Het bericht ‘Asbest in speelzand voor kinderen: ‘Dit is echt heel ernstig’’ (Ad.nl, 4 februari 2026) "
+    },
+    {
+     "datum": "2026-03-10",
+     "nummer": "2026Z04758",
+     "onderwerp": "Het bericht ‘Dieselprijs richting record, 'gaat ons allemaal pijn doen'’ (Nos.nl, 5 maart 2026) "
+    },
+    {
+     "datum": "2026-04-21",
+     "nummer": "2026Z08466",
+     "onderwerp": "Het bericht ‘Start droogteseizoen: lage grondwaterstanden en eerste beperkingen op watergebruik’ (Waterschappen.nl) "
+    },
+    {
+     "datum": "2026-06-30",
+     "nummer": "2026Z14991",
+     "onderwerp": "Het bericht 'Elektriciteitsnet in Brabant gaat vanaf 1 juli tijdelijk op slot' (Nu.nl, 26 juni 2026)  "
+    },
+    {
+     "datum": "2026-06-16",
+     "nummer": "2026Z13190",
+     "onderwerp": "Het bericht ‘Herstel van de energiemarkt kost tijd ondanks het opengaan van Hormuz: ’Kan weleens één tot drie jaar kunnen duren’’ (Telegraaf.nl, 15 juni 2026) "
+    },
+    {
+     "datum": "2026-10-06",
+     "nummer": "2026Z21175",
+     "onderwerp": "Het bericht 'Slimmer stroomnet kan miljarden aan uitbreiding schelen, zeggen experts' (Nos.nl, 5 oktober 2026) "
+    },
+    {
+     "datum": "2026-11-17",
+     "nummer": "2026Z25289",
+     "onderwerp": "Het bericht 'Lijst met risicovolle pfas-vervuilingen vol fouten: 'Aanpak overheid deugt niet'' (Nos.nl, 17 november 2026) "
+    }
+   ]
+  },
+  "Brief Kamer": {
+   "totaal": 33,
+   "selectie": 7,
+   "voorbeelden": [
+    {
+     "datum": "2026-04-22",
+     "nummer": "2026Z08786",
+     "onderwerp": "Brief van het Presidium over een adviesaanvraag aan de Raad voor het Openbaar Bestuur (ROB) over de democratische controle en zeggenschap bij keuzes rondom netbeheer"
+    },
+    {
+     "datum": "2026-06-17",
+     "nummer": "2026Z13436",
+     "onderwerp": "Brief van het Presidium over de aangenomen motie lid Boswijk contactgroep Noord-Europa"
+    },
+    {
+     "datum": "2026-07-02",
+     "nummer": "2026Z15909",
+     "onderwerp": "Parlementair behandelvoorbehoud bij het EU-voorstel: Omnibus over belastingen COM (2026) 560"
+    },
+    {
+     "datum": "2026-09-30",
+     "nummer": "2026Z20496",
+     "onderwerp": "Brief van het Presidium over een adviesaanvraag aan de Wetenschappelijke Klimaatraad over buitenlandse handels- en investeringsbeleid en klimaattransitie"
+    },
+    {
+     "datum": "2026-10-28",
+     "nummer": "2026Z23246",
+     "onderwerp": "Brief van het Presidium over een adviesaanvraag aan de Raad voor de Leefomgeving en Infrastructuur over het toekomstperspectief van de luchtvaart"
+    },
+    {
+     "datum": "2026-10-07",
+     "nummer": "2026Z21325",
+     "onderwerp": "Brief van het Presidium over een adviesaanvraag aan de Wetenschappelijke Klimaatraad over de opschaling van groene ketens"
+    },
+    {
+     "datum": "2026-10-30",
+     "nummer": "2026Z23645",
+     "onderwerp": "Reactie van het Presidium op brief commissie inzake aangenomen motie-Boswijk contactgroep Noord-Europa"
+    }
+   ]
+  },
+  "Verdrag": {
+   "totaal": 17,
+   "selectie": 5,
+   "voorbeelden": [
+    {
+     "datum": "2026-09-16",
+     "nummer": "2026Z18946",
+     "onderwerp": "Verdrag inzake de wijziging van het OSPAR-verdrag inzake de uitbreiding van het OSPAR-zeegebied; Vigo, 26 juni 2025 "
+    },
+    {
+     "datum": "2026-09-22",
+     "nummer": "2026Z19481",
+     "onderwerp": "Verdrag tussen het Koninkrijk der Nederlanden en het Koninkrijk Thailand tot het vermijden van dubbele belasting met betrekking tot belastingen naar het inkomen en het voorkomen van het ontduiken en ontwijken van belasting, met Protocol; Brussel, 21 november 2025"
+    },
+    {
+     "datum": "2026-09-16",
+     "nummer": "2026Z18942",
+     "onderwerp": "Verdrag inzake het Bureau van de Europese Burgerluchtvaart Conferentie (ECAC); Parijs, 22 mei 2025 "
+    },
+    {
+     "datum": "2026-09-30",
+     "nummer": "2026Z20500",
+     "onderwerp": "Verdrag tussen het Koninkrijk der Nederlanden en de Volksrepubliek Bangladesh tot het vermijden van dubbele belasting met betrekking tot belastingen naar het inkomen en het voorkomen van het ontduiken en ontwijken van belasting; Dhaka, 12 maart 2024"
+    },
+    {
+     "datum": "2026-11-09",
+     "nummer": "2026Z24393",
+     "onderwerp": "Goedkeuring van het voornemen tot opzegging van het op 9 februari 1994 te Brussel tot stand gekomen Verdrag inzake de heffing van rechten voor het gebruik van bepaalde wegen door zware vrachtwagens (Eurovignetverdrag)"
+    }
+   ]
+  },
+  "Initiatiefnota": {
+   "totaal": 14,
+   "selectie": 2,
+   "voorbeelden": [
+    {
+     "datum": "2026-06-24",
+     "nummer": "2026Z14369",
+     "onderwerp": "Initiatiefnota van de leden Inge van Dijk, Grinwis en Struijs over een toekomstbestendig giftenstelsel"
+    },
+    {
+     "datum": "2026-11-24",
+     "nummer": "2026Z26049",
+     "onderwerp": "Initiatiefnota van het lid Steen over de woningzoekende op 1"
+    }
+   ]
+  },
+  "Brief Europese Commissie": {
+   "totaal": 2,
+   "selectie": 2,
+   "voorbeelden": [
+    {
+     "datum": "2026-02-23",
+     "nummer": "2026Z03608",
+     "onderwerp": "Verslag van een politieke dialoog over de circulaire economie"
+    },
+    {
+     "datum": "2026-03-20",
+     "nummer": "2026Z05660",
+     "onderwerp": "Verslag van een politieke dialoog over de herziening van de REACH-verordening inzake chemische stoffen"
+    }
+   ]
+  },
+  "Wetenschapstoets": {
+   "totaal": 5,
+   "selectie": 2,
+   "voorbeelden": [
+    {
+     "datum": "2026-04-20",
+     "nummer": "2026Z08397",
+     "onderwerp": "EU-wetenschapstoets Vereenvoudigingspakket voedsel- en diervoederveiligheid"
+    },
+    {
+     "datum": "2026-10-02",
+     "nummer": "2026Z20922",
+     "onderwerp": "[EU WETENSCHAPSTOETS] ETS-herziening "
+    }
+   ]
+  },
+  "Initiatiefwetgeving": {
+   "totaal": 7,
+   "selectie": 1,
+   "voorbeelden": [
+    {
+     "datum": "2026-04-23",
+     "nummer": "2026Z08827",
+     "onderwerp": "Voorstel van wet van de leden Keijzer, Claassen en Clemminck tot wijziging van de Huisvestingswet 2014 inzake het verbod op voorrang voor vergunninghouders (Wet nieuwe regels inzake huisvesting vergunninghouders)"
+    }
+   ]
+  },
+  "Verzoekschrift": {
+   "totaal": 7,
+   "selectie": 0,
+   "voorbeelden": []
+  },
+  "Wijziging RvO": {
+   "totaal": 1,
+   "selectie": 0,
+   "voorbeelden": []
+  },
+  "Nationale ombudsman": {
+   "totaal": 1,
+   "selectie": 0,
+   "voorbeelden": []
+  },
+  "Voordrachten en benoemingen": {
+   "totaal": 1,
+   "selectie": 0,
+   "voorbeelden": []
+  }
+ },
+ "staatsblad": {},
+ "staatscourant": {}
+}

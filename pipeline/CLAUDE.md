@@ -143,6 +143,10 @@ Miljoenennota, de begrotingen van de twee nieuwste jaren en het laatste jaarvers
 XXII VRO, VII BZK), plus Belastingplan, Voorjaars- en Najaarsnota en het Financieel Jaarverslag van het Rijk.
 Elk met het hoofddocument (memorie van toelichting of jaarverslag) met `zaak`, `docId` en `bestand`.
 
+## Position papers (`data/tk/positionpapers.json`, sinds 12 dec 2026)
+
+- Documenten van soort `Position paper` vanaf de startdatum (`position_papers()`), alleen als ze bij een gevolgde activiteit horen: `pp_koppel()` leest organisatie en datum uit de titel ("Position paper HTM t.b.v. rondetafelgesprek X d.d. 11 maart 2026") en kiest het rondetafelgesprek, de hoorzitting of briefing op die dag met de meeste woorden gemeen (één kandidaat telt altijd). Velden: `id`, `docId`, `bestand`, `datum`, `organisatie`, `onderwerp`, `zaak`, `activiteit`, `link`.
+
 ## Overige scripts
 
 - `maak_ics.js`: `data/agenda.ics` met geplande en recente activiteiten plus mijlpalen met vaste datum, met de regels van de site (`themas.js`, `regels.js`); inbrengtermijnen
@@ -151,6 +155,7 @@ Elk met het hoofddocument (memorie van toelichting of jaarverslag) met `zaak`, `
 - `themas_review.js`: wekelijkse review (zie `assets/CLAUDE.md`, Thema's).
 - `mijlpaalkandidaten.py`: zinnen in Kamerbrieven met een moment ("eerste kwartaal van 2027", "voor de zomer") en een stap
   (consultatie, wetsvoorstel, besluit, strategie); print kandidaten, wijzigt niets. Leest de brieven via `bron.py` (netwerk).
+- `verken.py` (eenmalig, 12 dec 2026): telt per documentsoort, zaaksoort en Staatsblad/Staatscourant-rubriek de laatste 12 maanden (totaal en binnen de selectie) en de position papers bij rondetafelgesprekken, in `data/tk/verkenning.json`. Draait in `update.yml` alleen zolang dat bestand ontbreekt; weg zodra de nieuwe documentsoorten gebouwd zijn.
 - `controle.py`: de controle in `controle.yml`; schrijft alleen het issue, niets in `data/`. Grenzen staan bovenin het script.
 - `versie.js`: zet `?v=<hash van de inhoud>` bij elk bestand uit `assets/` in `index.html`.
 

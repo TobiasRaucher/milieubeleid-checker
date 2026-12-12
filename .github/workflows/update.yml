@@ -30,6 +30,12 @@ jobs:
         run: pip install pypdf
       - name: Data ophalen
         run: python3 pipeline/fetch_tk.py
+      # eenmalig (12 dec 2026): tellen welke documentsoorten er zijn; slaat over zodra data/tk/verkenning.json bestaat
+      - name: Verkenning documentsoorten (eenmalig)
+        if: hashFiles('data/tk/verkenning.json') == ''
+        continue-on-error: true
+        timeout-minutes: 30
+        run: python3 pipeline/verken.py
       - name: Agendafeed maken
         run: node pipeline/maak_ics.js
       # index.html (thema-lijst en versies) pas maken op de nieuwste main: tijdens het ophalen (9 minuten) kan er iets zijn gepusht

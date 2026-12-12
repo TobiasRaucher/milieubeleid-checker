@@ -142,14 +142,20 @@
     const knop = c.titel ? ` <button type="button" class="uitklap" aria-expanded="false" aria-label="${esc(def.knopLabel)}: ${cel.replace(/<[^>]+>/g, "").replace(/"/g, "&quot;")}">${ico("chevron")}</button>` : "";
     return `<td class="${c.tdCls || ""}">${cel}${knop}</td>`;
   }
-  // kop: de titel, op één rij met het zoekveld; links: een schakelaar op een eigen rij onder de titel (3 dec 2026); voet: een stille regel onder de tabel
-  function tabelPagina(def, kop, voet, zoekhint, links = "") {
+  // kop: de titel, op één rij met het zoekveld; links: een schakelaar op een eigen rij onder de titel (themapagina), of met opRij naast de titel (Wetgeving, 11 dec 2026); voet: een stille regel onder de tabel
+  function tabelPagina(def, kop, voet, zoekhint, links = "", opRij = false) {
     const st = tabelStaat(def);
-    return { html: `<div class="kopbalk"><div class="kop">${kop}</div>${werkbalk(zoekhint, st.q, "", false)}${links ? `<div class="kopschakelaar">${links}</div>` : ""}</div>
+    const naast = links && opRij ? `<div class="kopnaast">${links}</div>` : "";
+    // schakelaar op een eigen rij (themapagina): de schakelaar links en het zoekveld rechts op die rij (Tobias, 11 dec 2026)
+    const onder = links && !opRij ? `<div class="kopschakelaar">${links}</div>` : "";
+    return { html: `<div class="kopbalk"><div class="kop">${kop}</div>${naast}${onder}${werkbalk(zoekhint, st.q, "", false)}</div>
+      <p class="small muted telregel tabeltel" id="wtel"></p>
       <div class="tablewrap"><table class="motietabel" data-tab="${def.tab}"><thead id="mkop">${tabelKoppen(def, st)}</thead><tbody id="mbody"></tbody></table></div>
       ${voet ? `<p class="small muted">${voet}</p>` : ""}`, bind: () => bindTabel(def, st) };
   }
-  const paginaKop = (titel) => `<h1>${esc(titel)}</h1>`;
+  // kruimelpad boven de titel (UI-plan batch 2, 11 dec 2026): waar je bent en hoe je terug gaat; een stap zonder href is alleen tekst
+  const kruimel = (stappen) => `<nav class="terug kruimel" aria-label="Kruimelpad"><ol>${stappen.map(([t, h]) => `<li>${h ? `<a href="${esc(h)}">${esc(t)}</a>` : esc(t)}</li>`).join("")}</ol></nav>`;
+  const paginaKop = (titel, stappen = [["Documenten"]]) => `${kruimel(stappen)}<h1>${esc(titel)}</h1>`;
   const schakelaar = (label, opties, actief) => `<nav class="schakelaar" aria-label="${esc(label)}">
       ${opties.map(([k, l]) => `<a href="#${k}" data-tab="${k}" ${k === actief ? 'aria-current="page"' : ""}>${l}</a>`).join("")}
     </nav>`;
@@ -185,6 +191,9 @@
       tekenRijen();
       tekenWerkbalk(w);
       meldAantal(rows.length);
+      // zichtbaar aantal boven de tabel (UI-plan batch 6, bord G): "1.150 moties", gefilterd "23 van 1.150 moties"
+      const eenheid = def.eenheid.replace(/^Vragen/, "vragen");
+      $("#wtel").textContent = rows.length === alle.length ? `${nl(alle.length)} ${eenheid}` : `${nl(rows.length)} van ${nl(alle.length)} ${eenheid}`;
       schrijfAdres();
       // de schakelaar op Wetgeving neemt de gedeelde filters mee naar de andere helft
       document.querySelectorAll("#view .schakelaar a[data-tab]").forEach((a) => { a.href = `#${a.dataset.tab}${tabelQuery(def, st, def.gedeeld)}`; });
@@ -244,6 +253,6 @@
     if (d && e.relatedTarget && !d.contains(e.relatedTarget)) d.open = false;
   });
 
-  window.MRTabel = { nlSort, opVolgorde, leegCel, rijTitel, statusPunt, hashQuery, themaKolom, themaFilter, tabelStaat, tabelQuery, tabelPast, tabelGefilterd,
-    werkbalk, tekenWerkbalk, bindWerkbalk, meldAantal, tabelPagina, paginaKop, schakelaar };
+  window.MRTabel = { nlSort, opVolgorde, leegCel, rijTitel, statusPunt, hashQuery, themaKolom, themaFilter, themaCel, tabelStaat, tabelQuery, tabelPast, tabelGefilterd,
+    werkbalk, tekenWerkbalk, bindWerkbalk, meldAantal, tabelPagina, paginaKop, kruimel, schakelaar };
 })();
