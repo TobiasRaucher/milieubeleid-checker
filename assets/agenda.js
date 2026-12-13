@@ -8,7 +8,7 @@
   const tijdTekst = (i) => (i.tijd || "").startsWith("tot ") ? "uiterlijk " + i.tijd.slice(4) : (i.tijd || "") + (i.tijd && i.eind ? "–" + i.eind : "");
   const tijdHtml = (i) => (i.tijd || "").startsWith("tot ") ? `<span class="tl-pre">uiterlijk</span> ${esc(i.tijd.slice(4))}`
     : esc(i.tijd || "") + (i.tijd && i.eind ? `<span class="tl-eind">–${esc(i.eind)}</span>` : "");
-  const { dagNL, korteTitel, kamerstuk, tkUrl, motieHref, AGENDA_TYPES, AGENDA_TYPE_GROEP, agendaType, achternaam } = window.MRThemas;
+  const { dagNL, korteTitel, kamerstuk, tkUrl, motieHref, AGENDA_TYPES, AGENDA_TYPE_GROEP, agendaType } = window.MRThemas;
   const { plusDagen, tijdNL, opK, commissieNaam } = window.MRRegels;
   const { docRegel } = window.MRDocument;
   const { nlSort, opVolgorde, hashQuery, tabelStaat, tabelQuery, tabelPast, tabelGefilterd, werkbalk, tekenWerkbalk, bindWerkbalk, meldAantal } = window.MRTabel;
@@ -40,13 +40,10 @@
   const agendaTypeTag = (type, tekst = type) => (agendaType(type) ? soortTag(tekst, `#agenda?type=${encodeURIComponent(agendaType(type))}`) : soortTag(tekst));
   // de meta onder de titel (Tobias, 13 dec 2026): soort in het enkelvoud, waar (Plenair of Commissie ...), met wie (bewindspersonen)
   const ENKELVOUD = { "Plenaire debatten": "Plenair debat", Tweeminutendebatten: "Tweeminutendebat", Dertigledendebatten: "Dertigledendebat", Wetsbehandelingen: "Wetsbehandeling" };
-  const soortTekst = (i) => (i.eigen || i.stem || i.vragenuur ? i.type : ENKELVOUD[agendaType(i.type)] || i.type);
-  const waarTekst = (i) => { const c = i.a ? commissieNaam(i.a) : i.commissie; return !c ? "" : c === "Plenaire vergadering" ? "Plenair" : `Commissie ${c}`; };
-  const metTekst = (i) => {
-    const l = (i.a?.bewindspersonen || []).map((b) => { const n = achternaam(b.naam); return `${(b.functie || "").split(/\s/)[0].toLowerCase()} ${n.charAt(0).toUpperCase() + n.slice(1)}`.trim(); });
-    return l.length ? `met ${l.length > 1 ? `${l.slice(0, -1).join(", ")} en ${l[l.length - 1]}` : l[0]}` : "";
-  };
-  const metSpans = (i) => [waarTekst(i), metTekst(i)].filter(Boolean).map((t) => `<span>${esc(t)}</span>`).join("");
+  // de naam uit het filter Type (enkelvoud); NO/WGO houdt de eigen naam (Notaoverleg of Wetgevingsoverleg)
+  const soortTekst = (i) => { if (i.eigen || i.stem || i.vragenuur) return i.type; const t = agendaType(i.type); return ENKELVOUD[t] || (t && !t.includes("NO/WGO") ? t : i.type); };
+  // onder de titel alleen wat het is en welke commissie, met de waarden van de filters Type en Commissie (Tobias, 13 dec 2026)
+  const metSpans = (i) => commissieWaarden(i).map((t) => `<span>${esc(t)}</span>`).join("");
   // Komt eraan (MRRegels komend()): ruim gevuld (KOMT_MAX); na het tekenen haalt passKomtEraan() regels weg tot de kaart niet langer is dan Net binnen.
   const KOMT_MAX = 15;
   // vandaag en de eindtijd (of het tijdstip van de stemmingen) is voorbij: geweest, ook als de Kamer hem nog op Gepland heeft staan (3 dec 2026)
