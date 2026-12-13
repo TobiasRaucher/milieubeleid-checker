@@ -399,7 +399,7 @@
           ministerie: d.ministeries || [], sam: d, samHier: true, gepland: false, thema: TH.debat(d), url: d.tkLink || "" });
       }
       const eigen = eigenAgenda(data).map((i) => ({
-        id: "", datum: i.datum, k: volgordeKey(sortKey(i.datum), i.tijd), tijd: i.tijd || "", type: i.type || "Mijlpaal", titel: i.titel, eigen: true, url: i.url, bron: i.bron, brondatum: i.brondatum, citaat: i.citaat,
+        id: "", datum: i.datum, k: volgordeKey(sortKey(i.datum), i.tijd), tijd: i.tijd || "", type: i.type || "Mijlpaal", titel: i.titel, eigen: true, url: i.url, bron: i.bron, brondatum: i.brondatum, artikel: i.artikel, citaat: i.citaat,
         commissie: "", ministerie: [], thema: TH.agenda(i), gepland: true }));
       // vragenuur: elke dinsdag om 14:00, één regel per dag met de mondelinge vragen over milieu eronder (de activiteit Vragenuur zelf
       // haalt de pipeline niet op: die gaat niet per onderwerp)

@@ -456,10 +456,10 @@
   const { nlSort, opVolgorde, leegCel, rijTitel, statusPunt, hashQuery, themaKolom, themaFilter, werkbalk, tabelPagina, paginaKop, kruimel, schakelaar } = window.MRTabel;
   // Een pagina van een kolom (KOLOMMEN): de titel is de naam van de kolom, de schakelaar met zijn pagina's als tabs staat op de titelrij. Alle tabs van de kolom staan er altijd, ook als ze leeg zijn;
   // heeft de kolom één pagina, dan geen schakelaar. Zonder kolom (Debatten, Gesprekken): gewone titel.
-  function kolomPagina(sleutel, def, titel, voet, hint) {
+  function kolomPagina(sleutel, def, titel, voet, hint, boven = "") {
     const kol = kolomVan(sleutel);
-    if (!kol) return tabelPagina(def, paginaKop(titel), voet, hint);
-    return tabelPagina(def, paginaKop(kol.naam), voet, hint, kol.paginas.length > 1 ? schakelaar(kol.naam, kol.paginas, sleutel) : "", true);
+    if (!kol) return tabelPagina(def, paginaKop(titel), voet, hint, "", false, boven);
+    return tabelPagina(def, paginaKop(kol.naam), voet, hint, kol.paginas.length > 1 ? schakelaar(kol.naam, kol.paginas, sleutel) : "", true, boven);
   }
   // "A, B en C"
   const opsomming = (xs) => (xs.length > 1 ? `${xs.slice(0, -1).join(", ")} en ${xs[xs.length - 1]}` : xs.join(""));
@@ -1221,7 +1221,26 @@
   // elke groep is een eigen pagina (menu Documenten); de titel is de naam van de groep, zonder ondertitel (Tobias, 23 nov 2026)
   function kerndocumentenPagina() {
     const groep = kdGroep(), g = kdTabs().find((x) => x.id === groep) || {};
-    return kolomPagina(`kerndocumenten/${groep}`, kerndocDef(groep), g.label || "Kerndocumenten", "", "Zoek op titel, afkorting, uitgever of kenmerk");
+    return kolomPagina(`kerndocumenten/${groep}`, kerndocDef(groep), g.label || "Kerndocumenten", "", "Zoek op titel, afkorting, uitgever of kenmerk", groep === "begroting" ? begrotingscyclus() : "");
+  }
+  // Begrotingen: de begrotingscyclus (MRThemas.begrotingsMomenten) als de vijf stappen van de wetsfase, met het volgende moment eronder
+  function begrotingscyclus() {
+    const { jaar, stappen } = window.MRThemas.begrotingsMomenten(S.data, window.MRThemas.dagNL(new Date()));
+    const rijen = new Set(kdData().reeksen.map((d) => d.id)), nu = stappen.findIndex((s) => !s.klaar);
+    const kort = (d) => fmtKort(d).replace(/ \d{4}$/, "");
+    const datum = (s) => {
+      if (!s.datum) return "nog niet gepland";
+      if (s.tot && s.tot !== s.datum) return `${s.datum.slice(0, 4) === s.tot.slice(0, 4) ? kort(s.datum) : fmtKort(s.datum)} tot ${fmtKort(s.tot)}`;
+      return `${s.uiterlijk && !s.klaar ? "uiterlijk " : ""}${fmtKort(s.datum)}`;
+    };
+    const naam = (s) => { const id = s.doc && `${s.doc.soort}-${s.doc.jaar}`; return id && rijen.has(id) ? `<a href="#kerndocumenten/begroting?open=${encodeURIComponent(id)}">${esc(s.naam)}</a>` : esc(s.naam); };
+    const volgende = stappen[nu];
+    const debatten = stappen[1].debatten;
+    return `<h2>Begrotingscyclus ${jaar}-${jaar + 1}</h2>
+      <ol class="wfasen" aria-label="Begrotingscyclus">${stappen.map((s, i) => `<li class="${s.klaar ? "klaar" : i === nu ? "nu" : ""}"${i === nu ? ` aria-current="step"` : ""}>${naam(s)}<span class="wf-datum">${datum(s)}</span></li>`).join("")}</ol>
+      ${volgende?.wet ? `<div class="wp-stap"><p class="k">Volgende moment</p><p class="wp-stapnaam">${esc(volgende.naam)} ${volgende.datum.slice(0, 4)}</p>
+        <p class="wp-stapmeta"><span class="datum">${datum(volgende)}</span>${window.MRKern.bronSpan(volgende.wet)}</p></div>` : ""}
+      ${debatten.length ? `<p class="small muted">Begrotingsbehandelingen: ${debatten.map((d) => `<a href="#agenda/a-${esc(d.nummer)}">${esc(d.naam)}</a> ${kort(d.datum, true)}`).join(", ")}</p>` : ""}`;
   }
 
   function over() {

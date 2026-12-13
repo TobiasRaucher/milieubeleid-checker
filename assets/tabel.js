@@ -143,12 +143,13 @@
     return `<td class="${c.tdCls || ""}">${cel}${knop}</td>`;
   }
   // kop: de titel, op één rij met het zoekveld; links: een schakelaar op een eigen rij onder de titel (themapagina), of met opRij naast de titel (Wetgeving, 11 dec 2026); voet: een stille regel onder de tabel
-  function tabelPagina(def, kop, voet, zoekhint, links = "", opRij = false) {
+  function tabelPagina(def, kop, voet, zoekhint, links = "", opRij = false, boven = "") {
     const st = tabelStaat(def);
     const naast = links && opRij ? `<div class="kopnaast">${links}</div>` : "";
     // schakelaar op een eigen rij (themapagina): de schakelaar links en het zoekveld rechts op die rij (Tobias, 11 dec 2026)
     const onder = links && !opRij ? `<div class="kopschakelaar">${links}</div>` : "";
     return { html: `<div class="kopbalk"><div class="kop">${kop}</div>${naast}${onder}${werkbalk(zoekhint, st.q, "", false)}</div>
+      ${boven}
       <p class="small muted telregel tabeltel" id="wtel"></p>
       <div class="tablewrap"><table class="motietabel" data-tab="${def.tab}"><thead id="mkop">${tabelKoppen(def, st)}</thead><tbody id="mbody"></tbody></table></div>
       ${voet ? `<p class="small muted">${voet}</p>` : ""}`, bind: () => bindTabel(def, st) };

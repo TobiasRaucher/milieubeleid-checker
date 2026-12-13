@@ -49,7 +49,7 @@
   // "Woensdag 9 dec", met jaartal alleen buiten het lopende jaar (Tobias, 13 dec 2026: jaar weg waar onnodig)
   function fmtDag(d) { const t = fmtKort(d); return `${WEEKDAGEN[new Date(d + "T12:00:00").getDay()]} ${d.slice(0, 4) === VANDAAG.slice(0, 4) ? t.slice(0, -5) : t}`; }
   // bron van een eigen mijlpaal: "volgens Kamerbrief van 4 dec 2026", met de zin zelf bij aanwijzen (data/agenda.json)
-  const bronSpan = (i) => (i.brondatum ? `<span${i.citaat ? ` title="${esc(i.citaat)}"` : ""}>volgens ${esc(i.bron || "bron")} van ${fmtKort(i.brondatum)}</span>` : "");
+  const bronSpan = (i) => (i.brondatum || i.artikel ? `<span${i.citaat ? ` title="${esc(i.citaat)}"` : ""}>volgens ${esc(i.bron || "bron")}${i.artikel ? `, ${esc(i.artikel)}` : ` van ${fmtKort(i.brondatum)}`}</span>` : "");
   // "12 nov 2026 21:59" in Nederlandse tijd (zelfde datumformaat als de rest van de site)
   function fmtTijdstip(d) {
     const p = Object.fromEntries(new Intl.DateTimeFormat("nl-NL", { timeZone: "Europe/Amsterdam", hour: "2-digit", minute: "2-digit", day: "2-digit", month: "2-digit", year: "numeric", hour12: false })
