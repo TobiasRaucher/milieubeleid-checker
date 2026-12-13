@@ -401,13 +401,20 @@
       const eigen = eigenAgenda(data).map((i) => ({
         id: "", datum: i.datum, k: volgordeKey(sortKey(i.datum), i.tijd), tijd: i.tijd || "", type: i.type || "Mijlpaal", titel: i.titel, eigen: true, url: i.url, bron: i.bron, brondatum: i.brondatum, citaat: i.citaat,
         commissie: "", ministerie: [], thema: TH.agenda(i), gepland: true }));
-      // vragenuur: elke dinsdag om 14:00; elke mondelinge vraag over milieu is een eigen regel (de activiteit Vragenuur zelf
+      // vragenuur: elke dinsdag om 14:00, één regel per dag met de mondelinge vragen over milieu eronder (de activiteit Vragenuur zelf
       // haalt de pipeline niet op: die gaat niet per onderwerp)
       const vandaag = dagNL(new Date());
+      const perDag = new Map();
       for (const x of data.stukken || []) {
         if (x.soort !== "Mondelinge vragen" || !isDatum(x.datum)) continue;
-        items.push({ id: "v-" + x.id, datum: x.datum, k: volgordeKey(x.datum, "14:00"), tijd: "14:00", type: "Vragenuur", titel: x.onderwerp || x.titel,
-          commissie: "Plenaire vergadering", ministerie: [x.ministerie].filter(Boolean), thema: TH.stuk(x), gepland: x.datum >= vandaag, url: MRThemas.lijstHref("kamervragen", x.id) });
+        if (!perDag.has(x.datum)) perDag.set(x.datum, []);
+        perDag.get(x.datum).push(x);
+      }
+      for (const [datum, vragen] of perDag) {
+        const n = vragen.length;
+        items.push({ id: "v-" + datum, datum, k: volgordeKey(datum, "14:00"), tijd: "14:00", type: "Vragenuur", titel: n === 1 ? vragen[0].onderwerp || vragen[0].titel : `${n} mondelinge vragen`,
+          commissie: "Plenaire vergadering", ministerie: [...new Set(vragen.map((x) => x.ministerie).filter(Boolean))], thema: [...new Set(vragen.flatMap((x) => TH.stuk(x)))],
+          gepland: datum >= vandaag, vragen, vragenuur: true, url: "" });
       }
       return (_ti = { vast: [...items, ...eigen.filter((i) => isDatum(i.datum))].sort(opK), vaag: eigen.filter((i) => !isDatum(i.datum)).sort(opK) });
     }
@@ -434,6 +441,12 @@
         type: "Stemmingen", titel: [deel(t.m, "motie", "moties"), deel(t.a, "amendement", "amendementen")].filter(Boolean).join(" en "), zaken: t.zaken,
         commissie: "Plenaire vergadering", ministerie: [], thema: [...t.themas], gepland: true, stem: true }));
     }
+    // het commissiedebat van een tweeminutendebat en de tweeminutendebatten van een commissiedebat (als activiteiten)
+    function tweeminuten(nummer) {
+      const { tmdNaarCd, cdNaarTmd } = koppeling();
+      const actNr = new Map(activiteiten.map((a) => [a.Nummer, a]));
+      return { cd: tmdNaarCd.get(nummer) || null, tmds: (cdNaarTmd.get(nummer) || []).map((n) => actNr.get(n)).filter(Boolean) };
+    }
     // Aangevraagde plenaire debatten zonder datum (sinds 12 dec 2026; plan "Meer Kamerprocessen"): de Kamer zet ze op de lijst bij de
     // Regeling van werkzaamheden (datum in Noot). Een dertigleden- of meerderheidsdebat vervalt na 12 weken, tenzij verlengd (Reglement van Orde, art. 12.8);
     // reces niet meegeteld, daarom "rond". Tweeminutendebatten vervallen niet. Zelfde vorm als de items van tijdlijn() (voor de filters).
@@ -456,7 +469,7 @@
         .filter((i) => !slug || i.thema.includes(slug)).sort(opK);
     }
 
-    return { wetStb, wetActiviteiten, wetFase, wetFaseDatums, wetStatus, wetStappen, ingediendBij, motiesBij, stemStand, rijVan, netBinnen, samenvattingVan, tijdlijn, stemItems, komend, aangevraagd };
+    return { wetStb, wetActiviteiten, wetFase, wetFaseDatums, wetStatus, wetStappen, ingediendBij, motiesBij, stemStand, rijVan, netBinnen, samenvattingVan, tijdlijn, stemItems, komend, aangevraagd, tweeminuten };
   }
 
   return { maak, vervaltAangehouden, volgordeKey, opK, stemTabellen, kamerstukkenVan, plusDagen, tijdNL, actTijd, commissieNaam, tkActLink, tkPlenair, wetDelen, ANTWOORD_TERMIJN, dagenTot, vraagStand, zonderVoorletters, GEEN_ANTWOORD, isVraag, isBrief, vraagRijen, stukRij, WET_FASEN, AFGEDAAN };
