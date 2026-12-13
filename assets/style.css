@@ -436,6 +436,7 @@ button.tchip[aria-pressed="true"] { background: var(--accent); border-color: var
 .regelmeta, .zmeta { margin-top: 2px; } /* onder de titel (één regelpatroon: titel, dan datum, soort en context; Tobias, 11 dec 2026) */
 /* een themalabel (24) maakt de metaregel (22) niet hoger */
 :is(.regelmeta, .zmeta, .tl-meta) .tchips { margin-block: -2px; }
+.tl-item:not(.open) .tl-meta .tchips { display: none; } /* thema's alleen in een geopende regel (Tobias, 13 dec 2026) */
 .regelmeta .datum, .zmeta .datum { font-variant-numeric: tabular-nums; white-space: nowrap; }
 /* link in de metaregel (tweeminutendebat, commissiedebat): grijs en onderstreept, zwart bij aanwijzen, zoals de kruimel (Tobias, 13 dec 2026) */
 :is(.tl-meta, .aanvragen .regelmeta) > span > a:not([class]) { color: inherit; }
@@ -557,6 +558,7 @@ tr.detail.weg { animation: uitgang var(--d-kort) var(--ease) both; pointer-event
 .mdetail p { margin: 0; }
 .mstemming { display: grid; gap: 8px; }
 .mtelling { color: var(--ink); font-weight: 500; font-variant-numeric: tabular-nums; }
+.gaatover > .mtelling { margin: 0; } /* label direct boven de lijst, geen losse alinea (13 dec 2026) */
 .mstemmen { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 32px; }
 .mstemmen .k { color: var(--ink); font-weight: 500; }
 /* lijstje in een uitgeklapte rij: laatste stappen (Wetgeving), antwoorden (Kamervragen), Kamerstuk (Kamerbrieven) */

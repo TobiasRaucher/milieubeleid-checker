@@ -501,7 +501,7 @@
     const t = (titel || "").replace(/\s+/g, " ").trim(), gehad = new Set(), wetten = wetDelen(t), tabs = new Set(kdTabs().map((g) => g.id));
     const delen = [...wetten, ...window.MRRegels.docDelen(t, kdData().reeksen.filter((d) => tabs.has(d.groep)), wetten)].sort((a, b) => a[0] - b[0]);
     const links = delen.filter(([, , adres]) => adres && adres !== zelf && !gehad.has(adres) && gehad.add(adres)).map(([i, n, adres, waar]) => waar === "EUR-Lex" ? extLink(adres, t.slice(i, n)) : `<a href="${esc(adres)}">${esc(t.slice(i, n))}</a>`);
-    return links.length ? `<p>Gaat over ${links.join(", ")}</p>` : "";
+    return links.length ? `<div class="mstemming gaatover"><p class="mtelling">Gaat over:</p><ul class="mstappen">${links.map((l) => `<li>${l}</li>`).join("")}</ul></div>` : "";
   };
   window.MRKern.gaatOver = gaatOver;
   const wettenInTitel = (z) => gaatOver(z.titel || z.onderwerp);

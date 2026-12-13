@@ -8,7 +8,7 @@
   const tijdTekst = (i) => (i.tijd || "").startsWith("tot ") ? "uiterlijk " + i.tijd.slice(4) : (i.tijd || "") + (i.tijd && i.eind ? "–" + i.eind : "");
   const tijdHtml = (i) => (i.tijd || "").startsWith("tot ") ? `<span class="tl-pre">uiterlijk</span> ${esc(i.tijd.slice(4))}`
     : esc(i.tijd || "") + (i.tijd && i.eind ? `<span class="tl-eind">–${esc(i.eind)}</span>` : "");
-  const { dagNL, korteTitel, kamerstuk, tkUrl, motieHref, AGENDA_TYPES, AGENDA_TYPE_GROEP, agendaType } = window.MRThemas;
+  const { dagNL, korteTitel, kamerstuk, tkUrl, motieHref, AGENDA_TYPES, AGENDA_TYPE_GROEP, agendaType, achternaam } = window.MRThemas;
   const { plusDagen, tijdNL, opK, commissieNaam } = window.MRRegels;
   const { docRegel } = window.MRDocument;
   const { nlSort, opVolgorde, hashQuery, tabelStaat, tabelQuery, tabelPast, tabelGefilterd, werkbalk, tekenWerkbalk, bindWerkbalk, meldAantal } = window.MRTabel;
@@ -37,7 +37,16 @@
   const minderBeweging = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // de tag toont het echte type; de link filtert op de vaste optie waar het onder valt (agendaType)
-  const agendaTypeTag = (type) => (agendaType(type) ? soortTag(type, `#agenda?type=${encodeURIComponent(agendaType(type))}`) : soortTag(type));
+  const agendaTypeTag = (type, tekst = type) => (agendaType(type) ? soortTag(tekst, `#agenda?type=${encodeURIComponent(agendaType(type))}`) : soortTag(tekst));
+  // de meta onder de titel (Tobias, 13 dec 2026): soort in het enkelvoud, waar (Plenair of Commissie ...), met wie (bewindspersonen)
+  const ENKELVOUD = { "Plenaire debatten": "Plenair debat", Tweeminutendebatten: "Tweeminutendebat", Dertigledendebatten: "Dertigledendebat", Wetsbehandelingen: "Wetsbehandeling" };
+  const soortTekst = (i) => (i.eigen || i.stem || i.vragenuur ? i.type : ENKELVOUD[agendaType(i.type)] || i.type);
+  const waarTekst = (i) => { const c = i.a ? commissieNaam(i.a) : i.commissie; return !c ? "" : c === "Plenaire vergadering" ? "Plenair" : `Commissie ${c}`; };
+  const metTekst = (i) => {
+    const l = (i.a?.bewindspersonen || []).map((b) => { const n = achternaam(b.naam); return `${(b.functie || "").split(/\s/)[0].toLowerCase()} ${n.charAt(0).toUpperCase() + n.slice(1)}`.trim(); });
+    return l.length ? `met ${l.length > 1 ? `${l.slice(0, -1).join(", ")} en ${l[l.length - 1]}` : l[0]}` : "";
+  };
+  const metSpans = (i) => [waarTekst(i), metTekst(i)].filter(Boolean).map((t) => `<span>${esc(t)}</span>`).join("");
   // Komt eraan (MRRegels komend()): ruim gevuld (KOMT_MAX); na het tekenen haalt passKomtEraan() regels weg tot de kaart niet langer is dan Net binnen.
   const KOMT_MAX = 15;
   // vandaag en de eindtijd (of het tijdstip van de stemmingen) is voorbij: geweest, ook als de Kamer hem nog op Gepland heeft staan (3 dec 2026)
@@ -70,7 +79,7 @@
     const hier = i.a ? "a-" + i.a.Nummer : i.stem || i.vragenuur ? i.id : "";
     const titel = hier ? `<a class="ltitel" href="#agenda/${esc(hier)}${slug ? `?thema=${esc(slug)}` : ""}">${esc(i.titel)}</a>`
       : i.url ? `<a class="ltitel" href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.titel)}</a>` : `<span class="ltitel">${esc(i.titel)}</span>`;
-    return `<li>${titel}<div class="regelmeta"><span class="datum">${fmtKort(i.datum)}</span>${i.tijd ? `<span>${esc(tijdTekst(i))}</span>` : ""}${i.stem ? soortTag(i.type) : agendaTypeTag(i.type)}${i.commissie ? `<span>${esc(i.commissie)}</span>` : ""}${i.eigen ? bronSpan(i) : ""}</div></li>`;
+    return `<li>${titel}<div class="regelmeta"><span class="datum">${fmtKort(i.datum)}</span>${i.tijd ? `<span>${esc(tijdTekst(i))}</span>` : ""}${i.stem ? soortTag(i.type) : agendaTypeTag(i.type, soortTekst(i))}${metSpans(i)}${i.eigen ? bronSpan(i) : ""}</div></li>`;
   }
   // een motie of amendement opent op Moties of Amendementen (slug: op de tabel van dat thema) als opengeklapte rij; ook in Net binnen
   // titel, indiener en daaronder de stemming of uitslag (Tobias, 9 dec 2026)
@@ -273,7 +282,7 @@
     return `<button type="button" class="toggle knop licht" aria-expanded="${open}" aria-controls="b-${esc(id)}"><span class="pijltje" aria-hidden="true"></span><span class="dicht">${dicht}</span><span class="opn">Verberg ${wat}</span></button>
       <div class="body-wrap"><div class="body" id="b-${esc(id)}">
         ${!inhoud && !ppSec ? `<div class="deelnemers">${deelnemers}</div>` : zij ? `<div class="sam-raster"><div class="sam-hoofd">${inhoud}${ppSec}</div><div class="sam-zij">${zij}</div></div>` : `<div>${inhoud}${ppSec}</div>`}
-        <div class="uitvoet">${a.besluitenlijst ? docRegel(a.besluitenlijst, "Besluitenlijst") : ""}${verslagRegel(a)}${url ? extLink(url, "Bekijk op tweedekamer.nl") : ""}${transcript}<button type="button" class="linkknop inklap" data-inklap>${hoofd(wat)} inklappen</button></div>
+        <div class="uitvoet">${a.besluitenlijst ? docRegel(a.besluitenlijst, "Besluitenlijst") : ""}${verslagRegel(a)}${url ? extLink(url, "Bekijk op tweedekamer.nl") : ""}${a.zaal && commissieNaam(a) !== "Plenaire vergadering" ? `<span>Zaal: ${esc(a.zaal)}</span>` : ""}${transcript}<button type="button" class="linkknop inklap" data-inklap>${hoofd(wat)} inklappen</button></div>
       </div></div>`;
   }
 
@@ -394,7 +403,7 @@
         <div class="tl-tijd">${tijdHtml(i)}${i === eerst ? `<span class="badge alarm">Eerstvolgend</span>` : ""}</div>
         <div class="tl-inhoud">
           <div class="tl-titel">${titel}</div>
-          <div class="tl-meta"><span class="tag">${esc(i.type)}</span>${i.commissie ? `<span>${esc(i.commissie)}</span>` : ""}${i.eigen ? bronSpan(i) : ""}${i.a?.zaal ? `<span>${esc(i.a.zaal)}</span>` : ""}${tweeminutenSpan(i.a)}${i.a?.Besloten && !i.inbreng ? `<span class="badge stil">Besloten</span>` : ""}${metSam && i.sam.niveau === "kort" ? `<span class="badge stil" title="Korte samenvatting: alleen de hoofdlijn">Kort</span>` : ""}${i.thema.length && !i.stem ? themaChips(i.thema, S.af.thema) : ""}</div>
+          <div class="tl-meta"><span class="tag">${esc(soortTekst(i))}</span>${metSpans(i)}${i.eigen ? bronSpan(i) : ""}${tweeminutenSpan(i.a)}${i.a?.Besloten && !i.inbreng ? `<span class="badge stil">Besloten</span>` : ""}${metSam && i.sam.niveau === "kort" ? `<span class="badge stil" title="Korte samenvatting: alleen de hoofdlijn">Kort</span>` : ""}${i.thema.length && !i.stem ? themaChips(i.thema, S.af.thema) : ""}</div>
           ${i.sam && !metSam ? `<div class="tl-verwijs small"><a href="#agenda/d-${esc(i.sam.id)}">Samenvatting bij ${esc(i.sam.titel)}</a></div>` : ""}
         </div>
         ${live ? `<div class="tl-live"><a href="https://debatdirect.tweedekamer.nl/" target="_blank" rel="noopener">Live op Debat Direct</a></div>` : ""}
