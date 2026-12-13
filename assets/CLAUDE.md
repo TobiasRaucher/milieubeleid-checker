@@ -123,7 +123,7 @@ Filters, zoekterm en volgorde staan in de URL. Regels: DESIGN.md, "Tables".
 
 ## AMvB's (`#amvbs`) en Petities (`#petities`, sinds 12 dec 2026)
 
-- `AMVB_DEF` op `data/tk/amvbs.json` (kolommen Besluit over..., Thema, Gepubliceerd; detail met Staatsblad-nummer, volledige titel en link naar officielebekendmakingen.nl) en `PETITIE_DEF` op `data/tk/petities.json` (Petitie..., Aangeboden door, Commissie, Thema, Aangeboden). Thema via `S.TH.stuk()` op id en onderwerp. Een tab zonder rijen is er niet.
+- `AMVB_DEF` op `data/tk/amvbs.json` (Staatsblad, fase Vastgesteld) plus ontwerpen in voorhang uit Kamerbrieven (`voorhangRijen()`: Brief regering met voorhang of ontwerpbesluit in het onderwerp, een per onderwerp en dag; sleutel `v-<id>`; fase In voorhang tot 28 dagen na de brief, daarna Voorhang voorbij; sinds 13 dec 2026) (kolommen Besluit over..., Fase (filter), Thema, Datum; detail met Staatsblad-nummer, volledige titel en link naar officielebekendmakingen.nl, of bij een voorhang brief, de termijn van vier weken en de brief) en `PETITIE_DEF` op `data/tk/petities.json` (Petitie..., Aangeboden door, Commissie, Thema, Aangeboden). Thema via `S.TH.stuk()` op id en onderwerp. Een tab zonder rijen is er niet.
 
 ## Position papers (`#positionpapers`, sinds 12 dec 2026)
 
@@ -284,3 +284,5 @@ ontbreekt; voetnoten in een kaartje bij het cijfer; vanaf 3 tussenkoppen een inh
 ## Zoeken
 
 Zie `agent_docs/zoekfunctie.md`.
+
+- Agenda (sinds 13 dec 2026): een vergadering met position papers (`ppBij()` in `agenda.js`) toont ze als lijst "Position papers" naast Deelnemers (`sam-zij`), ook in de samenvatting; de knop zegt "Toon agenda en 10 position papers" of "Toon 10 position papers".

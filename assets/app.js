@@ -1002,26 +1002,47 @@
   function positionpapersPagina() {
     return kolomPagina("positionpapers", PP_DEF, "Position papers", "Inbreng van organisaties en deskundigen bij rondetafelgesprekken, hoorzittingen en briefings van de gevolgde commissies.", "Zoek op organisatie of gesprek");
   }
-  // AMvB's (#amvbs, sinds 12 dec 2026; deur Wetgeving): algemene maatregelen van bestuur uit het Staatsblad (data/tk/amvbs.json).
+  // AMvB's (#amvbs, sinds 12 dec 2026; deur Wetgeving): vastgestelde AMvB's uit het Staatsblad (data/tk/amvbs.json) en
+  // ontwerpen die het kabinet in voorhang naar de Kamer stuurt (Kamerbrieven; sinds 13 dec 2026). Bij een voorhang kan de Kamer meestal vier weken reageren.
+  const VOORHANG = /voorhang|ontwerp[- ]?besluit|ontwerp-amvb|ontwerpregeling/i, GEEN_VOORHANG = /kennisgeving overslaan|verslag van/i, VOORHANG_DAGEN = 28;
+  const { plusDagen } = window.MRRegels;
+  // een brief telt één keer per onderwerp en dag (dezelfde brief staat soms onder twee Kamerstukken)
+  const voorhangRijen = () => {
+    const gezien = new Set();
+    return (S.data.stukken || []).filter((x) => {
+      const t = `${x.onderwerp || ""} ${x.titel || ""}`, k = `${x.onderwerp}|${x.datum}`;
+      if (x.soort !== "Brief regering" || !VOORHANG.test(t) || GEEN_VOORHANG.test(t) || gezien.has(k)) return false;
+      gezien.add(k); return true;
+    }).map((x) => ({ ...x, voorhang: true, onderwerp: (x.onderwerp || x.titel).replace(/^Voorhang\s+/i, "").replace(/^./, (c) => c.toUpperCase()) }));
+  };
+  const amvbFase = (x) => (!x.voorhang ? "Vastgesteld" : plusDagen(x.datum, VOORHANG_DAGEN) >= VANDAAG ? "In voorhang" : "Voorhang voorbij");
   const AMVB_DEF = {
     tab: "amvbs", eenheid: "AMvB's", knopLabel: "Details",
-    rijen: () => S.data.amvbs || [],
-    datum: (x) => x.datum, sleutel: (x) => x.id,
-    zoektekst: (x) => `${x.titel} ${x.besluit || ""} ${x.id}`,
-    filters: { thema: themaFilter((x) => S.TH.stuk(x)) },
+    rijen: () => [...voorhangRijen(), ...(S.data.amvbs || [])],
+    datum: (x) => x.datum, sleutel: (x) => (x.voorhang ? `v-${x.id}` : x.id),
+    zoektekst: (x) => `${x.titel || ""} ${x.onderwerp || ""} ${x.besluit || ""} ${x.id}`,
+    filters: {
+      thema: themaFilter((x) => S.TH.stuk(x)),
+      fase: { label: "Fase", waarden: (x) => [amvbFase(x)], orde: opVolgorde(["In voorhang", "Voorhang voorbij", "Vastgesteld"]), tekst: (v) => esc(v) },
+    },
     kolommen: [
       { titel: true, kop: "Besluit over...", thCls: "ond", tdCls: "ond", cel: (x) => rijTitel(x.onderwerp) },
+      { filter: "fase", tdCls: "uitslag", cel: (x) => esc(amvbFase(x)) },
       themaKolom((x) => S.TH.stuk(x)),
-      { datum: true, kop: "Gepubliceerd" },
+      { datum: true, kop: "Datum" },
     ],
-    detail: (x) => `<div class="mdetail">
+    detail: (x) => x.voorhang ? `<div class="mdetail">
+        <p>Brief regering · ${fmtKort(x.datum)}</p>
+        <p>Bij een voorhang kan de Kamer meestal vier weken reageren voordat het kabinet het besluit vaststelt: tot rond ${fmtKort(plusDagen(x.datum, VOORHANG_DAGEN))}.</p>
+        ${mlinks(docKnop({ ...x, titel: x.onderwerp }, "Lees de brief", ""), extLink(x.link, "Bekijk op tweedekamer.nl"))}
+      </div>` : `<div class="mdetail">
         <p>Staatsblad <span class="mono">${esc(x.id)}</span> · gepubliceerd ${fmtKort(x.datum)}</p>
         <p>${esc(x.titel)}</p>
         ${mlinks("", x.link ? extLink(x.link, "Bekijk op officielebekendmakingen.nl") : "")}
       </div>`,
   };
   function amvbsPagina() {
-    return kolomPagina("amvbs", AMVB_DEF, "AMvB's", "Algemene maatregelen van bestuur over milieu, klimaat, energie, water, natuur en leefomgeving, zoals gepubliceerd in het Staatsblad.", "Zoek op onderwerp of besluit");
+    return kolomPagina("amvbs", AMVB_DEF, "AMvB's", "Algemene maatregelen van bestuur over milieu, klimaat, energie, water, natuur en leefomgeving: ontwerpen in voorhang bij de Kamer en vastgestelde besluiten uit het Staatsblad.", "Zoek op onderwerp of besluit");
   }
   // Petities (#petities, sinds 12 dec 2026; deur Inbreng van buiten): petities die aan een commissie zijn aangeboden (data/tk/petities.json).
   const petitieCommissie = (x) => commissieNaam({ Voortouwnaam: x.commissie, Voortouwafkorting: x.commissie ? "-" : null });
