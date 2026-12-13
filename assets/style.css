@@ -395,6 +395,8 @@ button.tchip[aria-pressed="true"] { background: var(--accent); border-color: var
 .facet::details-content { transition: content-visibility var(--d-kort) allow-discrete; } /* blijft zichtbaar tijdens het vervagen bij sluiten */
 .facet-menu { opacity: 0; transform: translateY(-4px) scale(0.98); transition: opacity var(--d-kort) var(--ease), transform var(--d-kort) var(--ease); position: absolute; z-index: 20; top: calc(100% + 4px); left: 0; min-width: 320px; max-width: min(520px, 90vw); max-height: 480px; overflow: auto; padding: 4px; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-card); /* 12 = regel 8 + ruimte 4 */ box-shadow: var(--schaduw-3); transform-origin: top left; }
 .facet-menu.rechts { transform-origin: top right; }
+/* Agenda: lange namen van commissies en vergadersoorten op één regel (Tobias, 13 dec 2026) */
+#wfacetten .facet:is([data-f="commissie"], [data-f="type"]) > .facet-menu { width: max-content; max-width: min(640px, 90vw); }
 .facet[open] > .facet-menu { opacity: 1; transform: none; transition-duration: var(--d-menu); }
 @starting-style { .facet[open] > .facet-menu { opacity: 0; transform: translateY(-4px) scale(0.98); } }
 .facet.al-open[open] > .facet-menu { transition: none; } /* opnieuw getekend terwijl open: niet opnieuw binnenkomen */
@@ -436,6 +438,9 @@ button.tchip[aria-pressed="true"] { background: var(--accent); border-color: var
 /* een themalabel (24) maakt de metaregel (22) niet hoger */
 :is(.regelmeta, .zmeta, .tl-meta) .tchips { margin-block: -2px; }
 .regelmeta .datum, .zmeta .datum { font-variant-numeric: tabular-nums; white-space: nowrap; }
+/* link in de metaregel (tweeminutendebat, commissiedebat): grijs en onderstreept, zwart bij aanwijzen, zoals de kruimel (Tobias, 13 dec 2026) */
+:is(.tl-meta, .aanvragen .regelmeta) > span > a:not([class]) { color: inherit; }
+:is(.tl-meta, .aanvragen .regelmeta) > span > a:not([class]):hover { color: var(--ink); }
 .regelmeta .tag, .zmeta .tag, .tl-meta .tag { padding: 0; box-shadow: none; border-radius: 0; font-size: inherit; line-height: inherit; font-weight: 500; color: var(--ink); text-decoration: none; }
 .regelmeta a.tag:hover, .zmeta a.tag:hover { text-decoration: underline; text-underline-offset: 3px; }
 .regel-staart { margin-top: 1px; font-size: var(--t-13); color: var(--muted); }
