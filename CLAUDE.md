@@ -74,7 +74,7 @@ het GitHub-issue met label `controle` bij; bij een alarm wordt de run rood en st
 | `pipeline/bron.py` | Ophalen bij de bronnen (OData, SRU, documenten) met één beleid voor opnieuw proberen; tekst uit pdf en Word | |
 | `pipeline/kamerstuk.py` | Kamerstuknummers (`label`, `sleutels`, `is_wet`) | |
 | `pipeline/config.json` | Sectoren, trefwoorden, dossiers, in- en uitsluitingen | Claude/Tobias |
-| `data/tk/*.json` | `activiteiten`, `zaken`, `stukken`, `stemmingen`, `teksten`, `toezeggingen`, `begrotingen`, `wetstukken`, `verzoeken`, `rapportcheck`, `positionpapers`, `verslagen`, `initiatiefnotas`, `meta` | alleen script |
+| `data/tk/*.json` | `activiteiten`, `zaken`, `stukken`, `stemmingen`, `teksten`, `toezeggingen`, `begrotingen`, `wetstukken`, `verzoeken`, `rapportcheck`, `positionpapers`, `verslagen`, `initiatiefnotas`, `amvbs`, `petities`, `meta` | alleen script |
 | `data/debatten.json` | Samenvattingen van debatten | Claude |
 | `data/agenda.json` | Eigen mijlpalen met bron en citaat (zie "Eigen mijlpalen") | Claude |
 | `data/kerndocumenten.json` | Handmatige kerndocumenten (reeksen met edities) | Claude |

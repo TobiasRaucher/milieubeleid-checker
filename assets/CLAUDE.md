@@ -16,7 +16,7 @@ Een pagina geeft html terug, of `{ html, bind }` als er na het tekenen nog iets 
 
 ## Kop en navigatie (sinds 17 nov 2026)
 
-- Tabs: Overzicht, Thema's, Agenda en Documenten (menu in drie kolommen van twee groepen, `.tab-kolom`, sinds 12 dec 2026: kolom 1 Regels en besluiten (Wetsvoorstellen `#wetgeving`, Geldende wetten `#wetgeving/wetten`, Moties, Amendementen) en Debat en overleg (Debatten `#debatten`, Gesprekken en briefings `#gesprekken`); kolom 2 Vragen en verzoeken (Kamervragen `#vragen`, Commissieverzoeken `#verzoeken`, Feitelijke vragen `#feitelijk`) en Brieven en plannen (Kamerbrieven, Kabinetsplannen, Initiatiefnota's `#initiatiefnotas`, Begrotingen); kolom 3 Inbreng (Position papers `#positionpapers`) en Achtergrond (Rapporten, Rechtspraak); opent bij hover (na 100 ms), klik of pijl omlaag; elke routewissel sluit het), dan
+- Tabs: Overzicht, Thema's, Agenda en Documenten (menu van vier kolommen met elk een kleine grijze kop en al zijn pagina's eronder, sinds 13 dec 2026; `KOLOMMEN` in app.js is de enige bron voor de menuregels en welke regel `aria-current` heeft; de menuregels worden daaruit getekend in `#docmenu`: Wetgevingsproces (Geldende wetten `#wetgeving/wetten`, Wetsvoorstellen `#wetgeving`, Amendementen, Moties, AMvB's `#amvbs`), Vanuit het kabinet (Kabinetsplannen, Begrotingen, Kamerbrieven), Vanuit de Kamer (Kamervragen, Commissievragen `#verzoeken`, Initiatiefnota's), Achtergrond en inbreng (Rapporten, Position papers, Rechtspraak, Petities `#petities`); elke pagina heeft de naam van zijn kolom als `h1` en de pagina's van die kolom als schakelaar op de titelrij (`kolomPagina()` in app.js; alle tabs van de kolom staan er altijd, ook lege (sinds 13 dec 2026), bij één pagina geen schakelaar; Debatten en Gesprekken hebben een gewone titel; `#feitelijk` gaat naar `#verzoeken?vorm=Feitelijke%20vragen` (Vorm is daar een filter: Commissieverzoek of Feitelijke vragen); Debatten en Gesprekken staan niet in het menu; het menu opent bij hover (na 100 ms), klik of pijl omlaag; elke routewissel sluit het), dan
   een zoekveld dat altijd zichtbaar is (`/` zet de cursor erin) en de stempel "Bijgewerkt". "Over" staat in de footer.
 - Op alle documentpagina's is Documenten actief en heeft de menuregel `aria-current` (`route()`, `kdGroep()`).
 - Kop en bediening zijn sinds 17 nov 2026 50% groter (`--h-klein` 48, tabelkop `--h-control` 56); tabeltekst weer 15/14 (zie DESIGN.md).
@@ -121,6 +121,10 @@ Filters, zoekterm en volgorde staan in de URL. Regels: DESIGN.md, "Tables".
 
 - `INITIATIEFNOTA_DEF` in `app.js` op `data/tk/initiatiefnotas.json` (ontbreekt zolang er geen zijn; leeg is "Geen initiatiefnota's gevonden"): titel, Ingediend door (filter), Thema (`S.TH.stuk`), Kamerstuk, Datum; de uitgeklapte rij noemt de indieners, het Kamerstuk en de Behandeling (links naar de Agenda).
 
+## AMvB's (`#amvbs`) en Petities (`#petities`, sinds 12 dec 2026)
+
+- `AMVB_DEF` op `data/tk/amvbs.json` (kolommen Besluit over..., Thema, Gepubliceerd; detail met Staatsblad-nummer, volledige titel en link naar officielebekendmakingen.nl) en `PETITIE_DEF` op `data/tk/petities.json` (Petitie..., Aangeboden door, Commissie, Thema, Aangeboden). Thema via `S.TH.stuk()` op id en onderwerp. Een tab zonder rijen is er niet.
+
 ## Position papers (`#positionpapers`, sinds 12 dec 2026)
 
 - `PP_DEF` in `app.js` op `data/tk/positionpapers.json`: rij per paper (organisatie als titel), titel is `organisatie`, anders `persoon` (op persoonlijke titel; `pp_afzender()` in de pipeline), filters Gesprek, Commissie, Thema (van het gesprek, `ppGesprek()`); de uitgeklapte rij linkt naar het gesprek op de Agenda.
@@ -135,7 +139,7 @@ Rondetafelgesprekken, hoorzittingen, technische briefings en gesprekken (`GESPRE
 
 ## Kamervragen en Kamerbrieven (`#vragen`, `#brieven`; twee pagina's sinds 17 nov 2026)
 
-- Drie vragenpagina's met één definitie (`VRAAG_PAGINAS`, `vraagDef()`, sinds 12 dec 2026): `#vragen` Kamervragen, `#verzoeken` Commissieverzoeken, `#feitelijk` Feitelijke vragen; geen Soort-filter. Schriftelijk overleg staat sinds 12 dec 2026 op `#debatten` (soort "Schriftelijk overleg", detail `verslagDetail()`); `#overleg` en `#overleg?open=<id>` gaan naar `#debatten?soort=Schriftelijk%20overleg` en `#debatten?open=<id>`. Oude links `#vragen?open=<id>` en `?soort=` gaan naar de pagina van die soort (`vraagPaginaVoor()`). Op themapagina's en in Zoeken blijven ze samen als "Vragen en antwoorden".
+- Twee vragenpagina's met één definitie (`VRAAG_PAGINAS`, `vraagDef()`, sinds 12 dec 2026): `#vragen` Kamervragen, `#verzoeken` Commissievragen (sinds 13 dec 2026 ook de feitelijke vragen; filter en kolom Vorm: Commissieverzoek of Feitelijke vragen; `#feitelijk` gaat naar `#verzoeken?vorm=Feitelijke%20vragen`); geen Soort-filter. Schriftelijk overleg staat sinds 12 dec 2026 op `#debatten` (soort "Schriftelijk overleg", detail `verslagDetail()`); `#overleg` en `#overleg?open=<id>` gaan naar `#debatten?soort=Schriftelijk%20overleg` en `#debatten?open=<id>`. Oude links `#vragen?open=<id>` en `?soort=` gaan naar de pagina van die soort (`vraagPaginaVoor()`). Op themapagina's en in Zoeken blijven ze samen als "Vragen en antwoorden".
 
 - `#vragen`: Kamervragen, één rij per zaak met het antwoord erbij; Status Beantwoord, Open of Termijn verstreken (na 21 dagen).
 - Status "Uitstel gemeld" (sinds 24 nov 2026): nog geen antwoord en een uitstelbericht (`uitstel` bij de vraag, uit de pipeline), ook binnen

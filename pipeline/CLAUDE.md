@@ -152,6 +152,14 @@ Elk met het hoofddocument (memorie van toelichting of jaarverslag) met `zaak`, `
 
 - Documenten van soort `Verslag van een commissiedebat`, `... wetgevingsoverleg` en `... notaoverleg` (`verslagen()`), gekoppeld door `verslag_koppel()` aan de gevolgde activiteit van dezelfde soort op de dag uit "gehouden op ..."; zijn er twee, dan telt het onderwerp (minstens twee woorden gemeen). Een herdruk vervangt het eerdere verslag van dezelfde activiteit. Velden: `id`, `docId`, `bestand`, `datum` (publicatie), `gehouden`, `onderwerp`, `zaak`, `activiteit`, `link`.
 
+## AMvB's (`data/tk/amvbs.json`, stap 15, sinds 12 dec 2026)
+
+- `amvbs()`: Staatsblad via `sru()` (`w.publicatienaam==Staatsblad AND dt.date>=<startdatum>`), alleen titels die met "Besluit van" beginnen (geen wetten of koninklijke besluiten) en met een sectortrefwoord in de titel. Velden: `id` (bv. `stb-2026-401`), `datum`, `titel`, `onderwerp` en `besluit` (`amvb_delen()`: wat na "houdende" of "tot" komt, zonder KetenID; de eerste gewijzigde Besluit-naam), `sectoren`, `link`.
+
+## Petities (`data/tk/petities.json`, stap 16, sinds 12 dec 2026)
+
+- `petities()`: activiteiten van soort `Petitie` vanaf de startdatum, binnen als het onderwerp een sectortrefwoord heeft of de voortouwcommissie wordt gevolgd. `petitie_delen()` haalt titel en organisatie uit het onderwerp ("Petitie WISE inzake X", "Petitie 'X' door Y", "namens de Y"); zonder organisatie is die `null`. Velden: `id` (activiteitnummer), `datum`, `titel`, `organisatie`, `onderwerp`, `commissie`, `status`, `link`.
+
 ## Overige scripts
 
 - `maak_ics.js`: `data/agenda.ics` met geplande en recente activiteiten plus mijlpalen met vaste datum, met de regels van de site (`themas.js`, `regels.js`); inbrengtermijnen
