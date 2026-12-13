@@ -350,8 +350,8 @@ button.tchip[aria-pressed="true"] { background: var(--accent); border-color: var
 .kopbalk > .kop { flex: 1 1 320px; }
 .kopbalk > .kop > :last-child { margin-bottom: 0; }
 .kopbalk > .kop > h1:last-child { margin-bottom: 0; } /* het midden van de titel op het midden van de tekst in schakelaar, filters en zoekveld (Tobias, 11 dec 2026, batch 10): midden van de x-hoogte (DM Sans 0,5 em); titel 32/40 met de basislijn 9 boven zijn onderrand, veldtekst 16 met de basislijn 13 boven de onderrand van 36: 9 + 8 = 13 + 4, dus onderranden gelijk */
-.kopbalk > .werkbalk { flex: 0 0 auto; max-width: 100%; margin: 24px 0 0 auto; }
-.kopbalk > .werkbalk input[type=search] { width: 440px; } /* anders telt de werkbalk het zoekveld te smal en breekt hij binnen zichzelf af */
+.kopbalk > .werkbalk { flex: 1 1 240px; max-width: 100%; margin: 24px 0 0 auto; }
+.kopbalk > .werkbalk input[type=search] { width: auto; flex: 0 1 440px; } /* het zoekveld krimpt tot 240 voordat de werkbalk afbreekt (13 dec 2026: Wetgevingsproces heeft vijf tabs) */
 .kopbalk > .kop:has(~ .kopschakelaar) { flex-basis: 100%; }
 .kopbalk > .kopschakelaar { flex: 0 0 auto; margin-top: var(--ruimte-kop); } /* themapagina: de schakelaar op een eigen rij onder de titel, het zoekveld rechts op die rij (Tobias, 11 dec 2026) */
 .kopbalk > .kop:has(+ .kopnaast) { flex: 0 0 auto; } /* Agenda en Wetgeving: titel, schakelaar en zoekveld op één rij (Tobias, 11 dec 2026) */
