@@ -55,6 +55,8 @@
     const wie = st.ondertekenaar ? ` - ${esc(st.ondertekenaar)}${st.functie ? ", " + esc(st.functie) : ""}` : "";
     const onderwerp = (st.onderwerp || "").trim();
     const herhaalt = puntTitel && onderwerp.toLowerCase() === String(puntTitel).trim().toLowerCase();
+    const pp = ppVanId(st.document);
+    if (pp) return ppRegel(pp);
     const motie = /^(motie|amendement)/i.test(st.soort || "");
     const stem = motie ? stemStatus(st.zaak) : "";
     // een brief of vraag die op de site staat (zelfde documentnummer): naar onze eigen rij, niet naar tweedekamer.nl
@@ -228,9 +230,24 @@
     const v = (S._verslagPerAct ||= new Map((S.data.verslagen || []).map((x) => [x.activiteit, x]))).get(a.Nummer);
     return v && (v.link || v.docId) ? docRegel({ ...v, titel: v.onderwerp }, "Verslag") : "";
   };
-  // position papers bij een gesprek (data/tk/positionpapers.json), als lijst met links naar de pagina Position papers
-  const ppLijst = (pp) => `<ul class="motielijst">${pp.map((x) => `<li><a href="#positionpapers?open=${encodeURIComponent(x.id)}">${esc(x.organisatie || x.persoon || x.onderwerp)}</a></li>`).join("")}</ul>`;
-  const ppBij = (a) => (a.Nummer ? (S.data.positionpapers || []).filter((x) => x.activiteit === a.Nummer) : []);
+  // position papers bij een gesprek (data/tk/positionpapers.json): links in de agendapunten, één regel per paper (Tobias, 13 dec 2026):
+  // "Position paper T. Bouman d.d. 18 juni 2026" als link naar onze pagina, daarna "t.b.v. rondetafelgesprek ... d.d. ..." als tekst
+  const ppVanId = (id) => id && (S._ppPerId ||= new Map((S.data.positionpapers || []).map((x) => [x.id, x]))).get(id);
+  const ppRegel = (x) => {
+    const m = /^(.*?)\s+(t\.b\.v\.\s.*)$/i.exec((x.onderwerp || "").trim());
+    const kop = (m ? m[1] : `Position paper ${x.organisatie || x.persoon || ""}`).trim();
+    return `<li><a href="#positionpapers?open=${encodeURIComponent(x.id)}">${esc(kop)}${x.datum ? ` d.d. ${fmtDatum(x.datum)}` : ""}</a>${m ? ` ${esc(m[2])}` : ""}</li>`;
+  };
+  // ook de papers van een verplaatste of geannuleerde keer van hetzelfde gesprek (de Kamer zet "(VERPLAATST NAAR ...)" achter het onderwerp)
+  const kaalOnderwerp = (o) => (o || "").replace(/\s*\((VERPLAATST|GEANNULEERD|UITGESTELD)\b[^)]*\)\s*$/i, "").trim().toLowerCase();
+  const ppBij = (a) => (a.Nummer ? (S.data.positionpapers || []).filter((x) => {
+    if (x.activiteit === a.Nummer) return true;
+    const b = actVanNr(x.activiteit);
+    return !!b && b.Status !== "Gepland" && b.Status !== "Uitgevoerd" && b.Soort === a.Soort && b.Voortouwafkorting === a.Voortouwafkorting && kaalOnderwerp(b.Onderwerp) === kaalOnderwerp(a.Onderwerp);
+  }) : []);
+  // papers die niet al bij een agendapunt staan, als eigen blok links onder de agendapunten
+  const ppLos = (a) => { const al = new Set(puntenVan(a).flatMap((ap) => (ap.stukken || []).map((st) => st.document))); return ppBij(a).filter((x) => !al.has(x.id)); };
+  const ppSectie = (pp) => (pp.length ? `<section><h4>Position papers</h4><ul class="stukken">${pp.map(ppRegel).join("")}</ul></section>` : "");
   function agendaBlok(a, id, ms = [], url = "") {
     const al = inPunten(a); ms = ms.filter((z) => !al.has(z.nummer));
     const n = heeftAgenda(a) ? puntenVan(a).length : 0, open = samOpen.has(id), deelnemers = deelnemersBlok(a), transcript = gehoordLinks(a), tz = a.Nummer ? toezeggingenVan([a.Nummer]) : [], pp = ppBij(a);
@@ -240,11 +257,11 @@
     const dicht = n && pp.length && !ms.length ? `Toon agenda en ${npp}` : n && ms.length ? `Toon agenda en ${nm}` : n ? `Toon agenda (${n} ${n === 1 ? "punt" : "punten"})` : pp.length && !ms.length ? `Toon ${npp}` : !ms.length ? (tz.length ? `Toon ${tz.length} ${tz.length === 1 ? "toezegging" : "toezeggingen"}` : "Toon deelnemers") : `Toon ${nm} (${ms.filter((z) => z.uitslag === "aangenomen").length} aangenomen)`;
     const wat = n && pp.length && !ms.length ? `agenda en ${npp}` : n && ms.length ? "agenda en moties" : n ? "agenda" : ms.length ? "moties" : pp.length ? npp : tz.length ? "toezeggingen" : "deelnemers";
     const inhoud = (n ? `<section><h4>Agendapunten${a.agendaGewijzigd ? ` (laatste wijziging: ${fmtKort(a.agendaGewijzigd)})` : ""}</h4>${deelAgenda(a, n)}${agendapuntenBlok(a)}</section>` : "") + (tz.length ? `<section><h4>Toezeggingen</h4>${toezeggingenLijst(tz)}</section>` : "") + (ms.length ? `<section><h4>Moties</h4>${motieLijst(ms)}</section>` : "");
-    const ppSec = pp.length ? `<section><h4>Position papers</h4>${ppLijst(pp)}</section>` : "";
-    const zij = `${ppSec}${deelnemers ? `<section><h4>Deelnemers</h4><div class="deelnemers">${deelnemers}</div></section>` : ""}`;
+    const ppSec = ppSectie(ppLos(a));
+    const zij = `${deelnemers ? `<section><h4>Deelnemers</h4><div class="deelnemers">${deelnemers}</div></section>` : ""}`;
     return `<button type="button" class="toggle knop licht" aria-expanded="${open}" aria-controls="b-${esc(id)}"><span class="pijltje" aria-hidden="true"></span><span class="dicht">${dicht}</span><span class="opn">Verberg ${wat}</span></button>
       <div class="body-wrap"><div class="body" id="b-${esc(id)}">
-        ${!inhoud ? `${ppSec}<div class="deelnemers">${deelnemers}</div>` : n && zij ? `<div class="sam-raster"><div class="sam-hoofd">${inhoud}</div><div class="sam-zij">${zij}</div></div>` : `<div>${inhoud}${ppSec}</div>`}
+        ${!inhoud && !ppSec ? `<div class="deelnemers">${deelnemers}</div>` : zij ? `<div class="sam-raster"><div class="sam-hoofd">${inhoud}${ppSec}</div><div class="sam-zij">${zij}</div></div>` : `<div>${inhoud}${ppSec}</div>`}
         <div class="uitvoet">${a.besluitenlijst ? docRegel(a.besluitenlijst, "Besluitenlijst") : ""}${verslagRegel(a)}${url ? extLink(url, "Bekijk op tweedekamer.nl") : ""}${transcript}<button type="button" class="linkknop inklap" data-inklap>${hoofd(wat)} inklappen</button></div>
       </div></div>`;
   }
@@ -312,9 +329,9 @@
         ${blok("Toezeggingen", toezeggingen || `<p class="muted">Geen toezeggingen</p>`)}
         ${blok("Moties", (s.moties ? `<p>${esc(s.moties)}</p>` : "") + motieLijst(S.regels.motiesBij([d.activiteit, ...(d.extraActiviteiten || [])]).filter((z) => !inPunten(a).has(z.nummer))))}
         ${blok("Vervolg", (s.vervolg || []).length ? lijst(s.vervolg) : "")}
+        ${a.Nummer ? ppSectie(ppLos(a)) : ""}
         </div><div class="sam-zij">
         ${blok("Agendapunten", agendapunten)}
-        ${blok("Position papers", ppBij(a).length ? ppLijst(ppBij(a)) : "")}
         ${blok("Deelnemers", deelnemers ? `<div class="deelnemers">${deelnemers}</div>` : "")}
         </div></div>
         <div class="peil voetregel">${d.niveau === "kort" ? "Korte samenvatting" : "Samenvatting"} · ${esc(d.samengevatDoor)} · ${fmtKort(d.samengevatOp)} · op basis van het automatische transcript</div>
