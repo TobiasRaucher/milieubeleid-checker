@@ -71,6 +71,15 @@
     "Stemmen - verworpen": "Verworpen door de Tweede Kamer.",
   };
   const WET_FASEN = ["Voorbereiding", "Debat", "Stemming", "Eerste Kamer", "Afgedaan"];
+  // De balk op de wetspagina (index = wetFase + 1): alleen stappen waar een campaigner invloed kan hebben; WET_FASEN blijft de tabelstatus
+  const WET_STAPPEN = [
+    { naam: "Kabinet", uitleg: "Het kabinet schrijft het voorstel, vraagt reacties via een internetconsultatie en advies aan de Raad van State.", invloed: "reageren op de internetconsultatie" },
+    { naam: "Schriftelijke ronde", uitleg: "Fracties stellen schriftelijk vragen in het verslag; het kabinet antwoordt in de nota naar aanleiding van het verslag.", invloed: "vragen aanleveren bij fracties voor het verslag" },
+    { naam: "Debat", uitleg: "De Kamer bespreekt het voorstel. Kamerleden dienen amendementen en moties in.", invloed: "amendementen en moties voorstellen aan Kamerleden" },
+    { naam: "Stemming Tweede Kamer", uitleg: "De Tweede Kamer stemt over de amendementen, de moties en het voorstel.", invloed: "fracties benaderen over hun stem" },
+    { naam: "Eerste Kamer", uitleg: "De Eerste Kamer kan het voorstel alleen nog aannemen of verwerpen.", invloed: "Eerste Kamerfracties benaderen" },
+    { naam: "Staatsblad", uitleg: "De wet wordt gepubliceerd en kan in werking treden.", invloed: "" },
+  ];
   const AFGEDAAN = ["aangenomen", "verworpen", "ingetrokken", "vervallen"];
 
   // de wet waar het voorstel over gaat vet (Tobias, 23 nov 2026): elke wet na "wijziging van (de)", anders de citeertitel tussen haakjes aan het eind
@@ -475,5 +484,5 @@
     return { wetStb, wetActiviteiten, wetFase, wetFaseDatums, wetStatus, wetStappen, ingediendBij, motiesBij, stemStand, rijVan, netBinnen, samenvattingVan, tijdlijn, stemItems, komend, aangevraagd, tweeminuten };
   }
 
-  return { maak, vervaltAangehouden, volgordeKey, opK, stemTabellen, kamerstukkenVan, plusDagen, tijdNL, actTijd, commissieNaam, tkActLink, tkPlenair, wetDelen, ANTWOORD_TERMIJN, dagenTot, vraagStand, zonderVoorletters, GEEN_ANTWOORD, isVraag, isBrief, vraagRijen, stukRij, WET_FASEN, AFGEDAAN };
+  return { maak, vervaltAangehouden, volgordeKey, opK, stemTabellen, kamerstukkenVan, plusDagen, tijdNL, actTijd, commissieNaam, tkActLink, tkPlenair, wetDelen, ANTWOORD_TERMIJN, dagenTot, vraagStand, zonderVoorletters, GEEN_ANTWOORD, isVraag, isBrief, vraagRijen, stukRij, WET_FASEN, WET_STAPPEN, AFGEDAAN };
 });

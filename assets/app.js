@@ -6,7 +6,7 @@
   // gedeelde regels (assets/themas.js): ook gebruikt door de zoekfunctie en de scripts in pipeline/
   const { dagNL, lijstHref, motieHref, wetHref, achternaam, korteTitel, kamerstuk, fractie, typeNaam, stukSoort, kamerstukLabel } = window.MRThemas;
   // regels over wetsvoorstellen, moties en vergaderingen (assets/regels.js); de functies met data worden in init() gezet
-  const { WET_FASEN, AFGEDAAN, ANTWOORD_TERMIJN, dagenTot, zonderVoorletters, GEEN_ANTWOORD, isVraag, isBrief, vraagRijen: maakVraagRijen, tkPlenair } = window.MRRegels;
+  const { WET_FASEN, WET_STAPPEN, AFGEDAAN, ANTWOORD_TERMIJN, dagenTot, zonderVoorletters, GEEN_ANTWOORD, isVraag, isBrief, vraagRijen: maakVraagRijen, tkPlenair } = window.MRRegels;
   const { zoeken, bindZoekveld, zoekVraag } = window.MRZoekpagina;
   const { agenda, komtEraan, komendNu, motieItems } = window.MRAgenda;
   // S.TH en S.regels worden pas in init() gezet: definities die bij het laden worden gemaakt (WET_DEF, BRIEF_DEF) lezen ze daarom in een pijlfunctie
@@ -534,11 +534,20 @@
     const fase = S.regels.wetFase(z), volgende = wetStappen(z).find((x) => x.gepland), dat = S.regels.wetFaseDatums(z);
     // onder een afgeronde fase de dag waarop die begon; onder de huidige de volgende datum als die bekend is
     const onder = (i) => (i === fase && fase < 4 ? (volgende ? `volgende: ${fmtKort(volgende.datum)}` : "") : dat[i] ? fmtKort(dat[i]) : "");
+    // stap 0 (Kabinet) is altijd klaar; stap i hoort bij wetFase i-1
+    const eind = z.uitslag && z.uitslag !== "aangenomen" ? z.uitslag[0].toUpperCase() + z.uitslag.slice(1) : "";
+    const li = (st, i) => {
+      const f = i - 1, naam = i === 5 && fase === 4 && eind ? eind : st.naam;
+      return `<li class="${f < fase || fase === 4 || i === 0 ? "klaar" : f === fase ? "nu" : ""}"${f === fase ? ` aria-current="step"` : ""} title="${esc(st.uitleg)}">${esc(naam)}${i && onder(f) ? `<span class="wf-datum">${onder(f)}</span>` : ""}</li>`;
+    };
+    // de huidige stap in één zin met wat je daar kunt doen (Tobias, 13 dec 2026: te volgen voor wie het proces niet kent)
+    const nu = WET_STAPPEN[fase + 1], invloed = nu?.invloed ? ` Invloed: ${esc(nu.invloed)}.` : "";
+    const nuZin = fase === 3 ? `Aangenomen door de Tweede Kamer; nu bij de Eerste Kamer.${invloed}` : fase < 4 ? `Nu: ${esc(nu.naam[0].toLowerCase() + nu.naam.slice(1))}.${invloed}` : "";
     return `<div class="mstemming">
-      <ol class="wfasen" aria-label="Fase">${WET_FASEN.map((f, i) => `<li class="${i < fase || fase === 4 ? "klaar" : i === fase ? "nu" : ""}"${i === fase ? ` aria-current="step"` : ""}>${f}${onder(i) ? `<span class="wf-datum">${onder(i)}</span>` : ""}</li>`).join("")}</ol>
+      <ol class="wfasen" aria-label="Fase">${WET_STAPPEN.map(li).join("")}</ol>
       ${volgende ? `<div class="wp-stap"><p class="k">Volgende stap</p><p class="wp-stapnaam">${volgende.html}</p>
-        <p class="wp-stapmeta"><span class="datum">${hoofd(dagKort(volgende.datum))}${volgende.tijd ? ` ${volgende.tijd}` : ""}</span>${volgende.wie ? `<span>${esc(volgende.wie)}</span>` : ""}${volgende.label || termijn("", volgende.datum)}</p></div>`
-        : fase === 3 ? `<p>Aangenomen door de Tweede Kamer; nu bij de Eerste Kamer.</p>`
+        <p class="wp-stapmeta"><span class="datum">${hoofd(dagKort(volgende.datum))}${volgende.tijd ? ` ${volgende.tijd}` : ""}</span>${volgende.wie ? `<span>${esc(volgende.wie)}</span>` : ""}${volgende.label || termijn("", volgende.datum)}</p>${nuZin ? `<p class="small muted">${nuZin}</p>` : ""}</div>`
+        : nuZin ? `<p>${nuZin}</p>`
         : S.regels.wetStb(z) ? `<p>Aangenomen door de Eerste Kamer en gepubliceerd in het Staatsblad (${fmtKort(S.regels.wetStb(z).datum)}).</p>` : ""}
     </div>`;
   }

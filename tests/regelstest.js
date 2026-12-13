@@ -23,6 +23,9 @@ is(fase(wet({}), { stemmingen: { W1: "2026-11-17" } }), 2, "stemming");
 is(fase(wet({ uitslag: "aangenomen" })), 3, "Eerste Kamer");
 is(fase(wet({ uitslag: "aangenomen" }), { wetstukken: { 36000: [{ kamer: "Staatsblad" }] } }), 4, "Staatsblad");
 is(fase(wet({ uitslag: "verworpen" })), 4, "verworpen");
+// de balk op de wetspagina: een stap meer dan WET_FASEN (index = wetFase + 1)
+is(R.WET_STAPPEN.map((s) => s.naam), ["Kabinet", "Schriftelijke ronde", "Debat", "Stemming Tweede Kamer", "Eerste Kamer", "Staatsblad"], "WET_STAPPEN");
+is(R.WET_STAPPEN.every((s) => s.uitleg && !s.uitleg.includes("\u2014")) && R.WET_STAPPEN.slice(0, 5).every((s) => s.invloed), true, "WET_STAPPEN uitleg en invloed");
 // de dag waarop elke fase begon: debat op de dag van het debat, stemming en Eerste Kamer op de stemdag, niets voor een latere fase
 {
   const z = wet({ gestartOp: "2026-09-01", uitslag: "aangenomen", besluiten: [{ soort: "Stemmen - aangenomen", datum: "2026-11-17" }, { soort: "Agenderen - stemmingen", datum: "2026-11-12" }] });
