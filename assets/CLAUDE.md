@@ -210,7 +210,7 @@ ontbreekt; voetnoten in een kaartje bij het cijfer; vanaf 3 tussenkoppen een inh
 - Regel in drie kolommen: tijd (als bereik "10:00–14:00" via `tijdHtml()`, een inbrengtermijn als "uiterlijk 14:00"; de regels houden "tot 14:00"; "Eerstvolgend" eronder (eerstvolgende vergadering of stemming, op begintijd)), inhoud (titel 18/500, daaronder meta met themalabels),
   rechts één uitklapknop (verticaal in het midden) en "Live op Debat Direct". Weekkop blijft staan bij scrollen. Alle lijnen even
   breed en overal 16px tussen lijn en tekst; binnen een dag op tijd, een inbrengtermijn bij gelijke tijd eerst.
-- Plenaire stemmingen per dag als regel (`S.regels.stemItems()`, ook voor Komt eraan), type Stemmingen, alleen in Komend; uitklapbaar
+- Plenaire stemmingen per dag als regel (`S.regels.stemItems()`, ook voor Komt eraan; met `{ geweest: true }` de stemdagen van Geweest, met de uitslag per motie), type Stemmingen; uitklapbaar
   met alle moties per dossier (`stemBlok()`, `#agenda/s-<datum>`).
 - Termijnen (`termijn()`) staan sinds 24 nov 2026 alleen nog in "Volgende stap" (`faseBlok()`), niet op Agenda en in Komt eraan.
 - De titel van een regel die uitklapt is tekst en klapt uit; de link naar tweedekamer.nl staat in de inhoud.

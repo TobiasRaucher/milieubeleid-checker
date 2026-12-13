@@ -156,7 +156,7 @@
       doel = vast.find((i) => i.id === sub) || vast.find((i) => i.a && "a-" + i.a.Nummer === sub) || null;
       if (doel && doel.sam && !doel.samHier) doel = vast.find((i) => i.sam === doel.sam && i.samHier) || doel;
       // een vergadering die is geweest staat in Terugblik
-      if (doel && doel.datum < VANDAAG && !S.af.terug) { S.af.terug = true; S.af.aan = false; history.replaceState(null, "", location.hash.split("?")[0] + afUrl().slice("#agenda".length)); }
+      if ((doel ? doel.datum : /^s-/.test(sub) && sub.slice(2)) < VANDAAG && !S.af.terug) { S.af.terug = true; S.af.aan = false; history.replaceState(null, "", location.hash.split("?")[0] + afUrl().slice("#agenda".length)); }
     }
     const bind = () => {
       bindWerkbalk(agendaWerkbalk());
@@ -253,7 +253,7 @@
   function stemBlok(i) {
     const open = samOpen.has(i.id), groepen = new Map();
     for (const z of i.zaken) { const d = z.dossiers[0]?.titel || "Overig"; if (!groepen.has(d)) groepen.set(d, []); groepen.get(d).push(z); }
-    const rij = (z) => { const appr = appreciatie(z); return `<li>${motieA(z, tkUrl(z))}${z.soort === "Amendement" ? "Amendement: " : ""}${esc(hoofd(korteTitel(z)))}</a><span class="small muted">${indienerKort(z)}${appr ? ` · Kabinet: ${esc(appr)}` : ""}</span></li>`; };
+    const rij = (z) => { const appr = appreciatie(z); return `<li>${motieA(z, tkUrl(z))}${z.soort === "Amendement" ? "Amendement: " : ""}${esc(hoofd(korteTitel(z)))}</a><span class="small muted">${indienerKort(z)}${appr ? ` · Kabinet: ${esc(appr)}` : ""}</span>${i.gepland ? "" : uitslagPill(z.uitslag)}</li>`; };
     return `<button type="button" class="toggle knop" aria-expanded="${open}" aria-controls="b-${esc(i.id)}"><span class="pijltje" aria-hidden="true"></span><span class="dicht">Toon ${esc(i.titel)}</span><span class="opn">Verberg ${esc(i.titel)}</span></button>
       <div class="body-wrap"><div class="body" id="b-${esc(i.id)}">
         ${[...groepen].map(([d, zs]) => `<section><h4>${esc(d)}</h4><ul class="motielijst stemdag">${zs.map(rij).join("")}</ul></section>`).join("")}
@@ -329,9 +329,9 @@
     const start = S.data.config.startdatum || "2025-11-12";
     const terug = S.af.terug, aan = S.af.aan;
     // binnen het zichtbare bereik; daarover gaan ook de aantallen in de filtermenu's
-    // plenaire stemmingen als eigen regel per dag (niet in Terugblik); de aantallen volgen het themafilter, zonder commissie
-    const stemRegels = terug ? [] : S.regels.stemItems(VANDAAG, S.af.thema);
-    const bereik = terug ? vast.filter(geweest) : [...stemRegels, ...vast.filter((i) => i.datum >= VANDAAG)];
+    // plenaire stemmingen als eigen regel per dag (ook in Geweest); de aantallen volgen het themafilter, zonder commissie
+    const stemRegels = S.regels.stemItems(VANDAAG, S.af.thema, { geweest: terug });
+    const bereik = terug ? [...stemRegels, ...vast.filter(geweest)] : [...stemRegels, ...vast.filter((i) => i.datum >= VANDAAG)];
     const aanBereik = aan ? S.regels.aangevraagd() : [];
     const items = (aan ? aanBereik : bereik).filter((i) => afPast(i));
     const nu = new Date();

@@ -420,12 +420,15 @@
     }
 
     // Plenaire stemmingen: moties en amendementen zonder uitslag met een stemmingsdatum vanaf vandaag, als één item per dag
-    // (vroegste tijd van die dag). slugs beperkt de telling tot die thema's; thema: alle thema's van de getelde moties (voor het themafilter).
-    function stemItems(vandaag, slugs = []) {
+    // (vroegste tijd van die dag); met { geweest: true } de stemdagen voor vandaag (voor Geweest; datum uit de stemmingen, anders
+    // het laatste besluit "Stemmen - ..."). slugs beperkt de telling tot die thema's; thema: alle thema's van de getelde moties (voor het themafilter).
+    function stemItems(vandaag, slugs = [], { geweest = false } = {}) {
       const perDag = new Map();
+      const laatste = (z) => (z.besluiten || []).filter((b) => /^Stemmen - /.test(b.soort || "") && b.datum).map((b) => b.datum.slice(0, 10)).sort().pop();
       for (const z of zaken) {
-        if ((z.soort !== "Motie" && z.soort !== "Amendement") || !stemStand(z, vandaag).gepland) continue;
-        const dag = stemmingen[z.nummer];
+        if (z.soort !== "Motie" && z.soort !== "Amendement") continue;
+        const dag = geweest ? stemmingen[z.nummer] || laatste(z) : stemmingen[z.nummer];
+        if (!dag || (geweest ? dag >= vandaag : !stemStand(z, vandaag).gepland)) continue;
         const th = TH.zaak(z);
         if (slugs.length && !th.some((x) => slugs.includes(x))) continue;
         const t = perDag.get(dag) || { m: 0, a: 0, tijd: "", themas: new Set(), zaken: [] };
@@ -439,7 +442,7 @@
       const deel = (n, een, meer) => (n ? `${n.toLocaleString("nl-NL")} ${n === 1 ? een : meer}` : "");
       return [...perDag].sort((a, b) => a[0].localeCompare(b[0])).map(([dag, t]) => ({ id: "s-" + dag, datum: dag, k: volgordeKey(dag, t.tijd, true), tijd: t.tijd,
         type: "Stemmingen", titel: [deel(t.m, "motie", "moties"), deel(t.a, "amendement", "amendementen")].filter(Boolean).join(" en "), zaken: t.zaken,
-        commissie: "Plenaire vergadering", ministerie: [], thema: [...t.themas], gepland: true, stem: true }));
+        commissie: "Plenaire vergadering", ministerie: [], thema: [...t.themas], gepland: !geweest, stem: true }));
     }
     // het commissiedebat van een tweeminutendebat en de tweeminutendebatten van een commissiedebat (als activiteiten)
     function tweeminuten(nummer) {
