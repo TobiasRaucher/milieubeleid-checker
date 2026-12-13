@@ -507,7 +507,7 @@
     zoektekst: (z) => `${z.titel} ${z.onderwerp} ${z.citeertitel || ""} ${z.nummer} ${kamerstukLabel(z.dossiers)} ${z.indieners.map((i) => i.naam).join(" ")}`,
     filters: {
       thema: themaFilter((z) => S.TH.zaak(z)),
-      status: { label: "Status", waarden: (z) => [S.regels.wetStatus(z)], orde: opVolgorde(["voorbereiding", "debat", "stemming", "Eerste Kamer", ...AFGEDAAN]), tekst: (v) => uitslagPill(v) },
+      status: { label: "Status", waarden: (z) => [S.regels.wetStatus(z)], orde: opVolgorde(["schriftelijke ronde", "debat", "stemming Tweede Kamer", "Eerste Kamer", ...AFGEDAAN]), tekst: (v) => uitslagPill(v) },
       soort: { label: "Ingediend door", waarden: (z) => [wetSoort(z)], orde: opVolgorde(["Regering", "Initiatiefwetsvoorstel"]), tekst: (v) => esc(v === "Regering" ? "Regering" : "Kamerleden (initiatief)") },
     },
     kolommen: [
@@ -540,14 +540,11 @@
       const f = i - 1, naam = i === 5 && fase === 4 && eind ? eind : st.naam;
       return `<li class="${f < fase || fase === 4 || i === 0 ? "klaar" : f === fase ? "nu" : ""}"${f === fase ? ` aria-current="step"` : ""} title="${esc(st.uitleg)}">${esc(naam)}${i && onder(f) ? `<span class="wf-datum">${onder(f)}</span>` : ""}</li>`;
     };
-    // de huidige stap in één zin met wat je daar kunt doen (Tobias, 13 dec 2026: te volgen voor wie het proces niet kent)
-    const nu = WET_STAPPEN[fase + 1], invloed = nu?.invloed ? ` Invloed: ${esc(nu.invloed)}.` : "";
-    const nuZin = fase === 3 ? `Aangenomen door de Tweede Kamer; nu bij de Eerste Kamer.${invloed}` : fase < 4 ? `Nu: ${esc(nu.naam[0].toLowerCase() + nu.naam.slice(1))}.${invloed}` : "";
     return `<div class="mstemming">
       <ol class="wfasen" aria-label="Fase">${WET_STAPPEN.map(li).join("")}</ol>
       ${volgende ? `<div class="wp-stap"><p class="k">Volgende stap</p><p class="wp-stapnaam">${volgende.html}</p>
-        <p class="wp-stapmeta"><span class="datum">${hoofd(dagKort(volgende.datum))}${volgende.tijd ? ` ${volgende.tijd}` : ""}</span>${volgende.wie ? `<span>${esc(volgende.wie)}</span>` : ""}${volgende.label || termijn("", volgende.datum)}</p>${nuZin ? `<p class="small muted">${nuZin}</p>` : ""}</div>`
-        : nuZin ? `<p>${nuZin}</p>`
+        <p class="wp-stapmeta"><span class="datum">${hoofd(dagKort(volgende.datum))}${volgende.tijd ? ` ${volgende.tijd}` : ""}</span>${volgende.wie ? `<span>${esc(volgende.wie)}</span>` : ""}${volgende.label || termijn("", volgende.datum)}</p></div>`
+        : fase === 3 ? `<p>Aangenomen door de Tweede Kamer; nu bij de Eerste Kamer.</p>`
         : S.regels.wetStb(z) ? `<p>Aangenomen door de Eerste Kamer en gepubliceerd in het Staatsblad (${fmtKort(S.regels.wetStb(z).datum)}).</p>` : ""}
     </div>`;
   }

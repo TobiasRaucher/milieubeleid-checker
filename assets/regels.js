@@ -70,15 +70,15 @@
     "Stemmen - zonder stemming aannemen": "Aangenomen door de Tweede Kamer, zonder stemming.",
     "Stemmen - verworpen": "Verworpen door de Tweede Kamer.",
   };
-  const WET_FASEN = ["Voorbereiding", "Debat", "Stemming", "Eerste Kamer", "Afgedaan"];
-  // De balk op de wetspagina (index = wetFase + 1): alleen stappen waar een campaigner invloed kan hebben; WET_FASEN blijft de tabelstatus
+  const WET_FASEN = ["Schriftelijke ronde", "Debat", "Stemming Tweede Kamer", "Eerste Kamer", "Afgedaan"]; // dezelfde namen als WET_STAPPEN (Tobias, 13 dec 2026)
+  // De balk op de wetspagina (index = wetFase + 1): alleen stappen waar een campaigner invloed kan hebben; WET_FASEN (tabelstatus) heeft dezelfde namen
   const WET_STAPPEN = [
-    { naam: "Kabinet", uitleg: "Het kabinet schrijft het voorstel, vraagt reacties via een internetconsultatie en advies aan de Raad van State.", invloed: "reageren op de internetconsultatie" },
-    { naam: "Schriftelijke ronde", uitleg: "Fracties stellen schriftelijk vragen in het verslag; het kabinet antwoordt in de nota naar aanleiding van het verslag.", invloed: "vragen aanleveren bij fracties voor het verslag" },
-    { naam: "Debat", uitleg: "De Kamer bespreekt het voorstel. Kamerleden dienen amendementen en moties in.", invloed: "amendementen en moties voorstellen aan Kamerleden" },
-    { naam: "Stemming Tweede Kamer", uitleg: "De Tweede Kamer stemt over de amendementen, de moties en het voorstel.", invloed: "fracties benaderen over hun stem" },
-    { naam: "Eerste Kamer", uitleg: "De Eerste Kamer kan het voorstel alleen nog aannemen of verwerpen.", invloed: "Eerste Kamerfracties benaderen" },
-    { naam: "Staatsblad", uitleg: "De wet wordt gepubliceerd en kan in werking treden.", invloed: "" },
+    { naam: "Kabinet", uitleg: "Het kabinet schrijft het voorstel, vraagt reacties via een internetconsultatie en advies aan de Raad van State." },
+    { naam: "Schriftelijke ronde", uitleg: "Fracties stellen schriftelijk vragen in het verslag; het kabinet antwoordt in de nota naar aanleiding van het verslag." },
+    { naam: "Debat", uitleg: "De Kamer bespreekt het voorstel. Kamerleden dienen amendementen en moties in." },
+    { naam: "Stemming Tweede Kamer", uitleg: "De Tweede Kamer stemt over de amendementen, de moties en het voorstel." },
+    { naam: "Eerste Kamer", uitleg: "De Eerste Kamer kan het voorstel alleen nog aannemen of verwerpen." },
+    { naam: "Staatsblad", uitleg: "De wet wordt gepubliceerd en kan in werking treden." },
   ];
   const AFGEDAAN = ["aangenomen", "verworpen", "ingetrokken", "vervallen"];
 
@@ -265,7 +265,7 @@
         .sort((a, b) => a.datum.localeCompare(b.datum));
     }
     // "Eerste Kamer" is een naam en houdt zijn hoofdletters
-    const wetStatus = (z) => { const f = wetFase(z); return f === 4 ? z.uitslag : f === 3 ? WET_FASEN[3] : WET_FASEN[f].toLowerCase(); };
+    const wetStatus = (z) => { const f = wetFase(z); return f === 4 ? z.uitslag : f === 3 ? WET_FASEN[3] : WET_FASEN[f][0].toLowerCase() + WET_FASEN[f].slice(1); };
 
     // Waar een motie of amendement is ingediend. Zegt de Kamer het zelf (z.ingediendBij uit de pipeline, ook alleen als tekst),
     // dan geldt dat. Anders (met de toevoeging van het dossier erbij: alle begrotingen zijn 37020):

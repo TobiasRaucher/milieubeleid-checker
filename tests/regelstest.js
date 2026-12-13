@@ -25,7 +25,7 @@ is(fase(wet({ uitslag: "aangenomen" }), { wetstukken: { 36000: [{ kamer: "Staats
 is(fase(wet({ uitslag: "verworpen" })), 4, "verworpen");
 // de balk op de wetspagina: een stap meer dan WET_FASEN (index = wetFase + 1)
 is(R.WET_STAPPEN.map((s) => s.naam), ["Kabinet", "Schriftelijke ronde", "Debat", "Stemming Tweede Kamer", "Eerste Kamer", "Staatsblad"], "WET_STAPPEN");
-is(R.WET_STAPPEN.every((s) => s.uitleg && !s.uitleg.includes("\u2014")) && R.WET_STAPPEN.slice(0, 5).every((s) => s.invloed), true, "WET_STAPPEN uitleg en invloed");
+is(R.WET_STAPPEN.every((s) => s.uitleg && !s.uitleg.includes("\u2014")), true, "WET_STAPPEN uitleg");
 // de dag waarop elke fase begon: debat op de dag van het debat, stemming en Eerste Kamer op de stemdag, niets voor een latere fase
 {
   const z = wet({ gestartOp: "2026-09-01", uitslag: "aangenomen", besluiten: [{ soort: "Stemmen - aangenomen", datum: "2026-11-17" }, { soort: "Agenderen - stemmingen", datum: "2026-11-12" }] });
@@ -236,7 +236,7 @@ const data = { zaken: lees("data/tk/zaken.json"), activiteiten: lees("data/tk/ac
 is(R.vervaltAangehouden({ uitslag: "aangehouden", besluiten: [{ soort: "Stemmen - aangehouden", datum: "2026-10-01" }, { soort: "Stemmen - aangehouden (al tijdens debat)", datum: "2026-12-09" }] }), "2027-03-03", "vervalt aangehouden motie");
 is(R.vervaltAangehouden({ uitslag: "aangenomen", besluiten: [] }), "", "niet aangehouden");
 
-const M = R.maak(data, {}), toegestaan = new Set([...R.WET_FASEN.slice(0, 3).map((f) => f.toLowerCase()), "Eerste Kamer", ...R.AFGEDAAN]);
+const M = R.maak(data, {}), toegestaan = new Set([...R.WET_FASEN.slice(0, 3).map((f) => f[0].toLowerCase() + f.slice(1)), "Eerste Kamer", ...R.AFGEDAAN]);
 const wetten = data.zaken.filter((z) => /wetgeving/i.test(z.soort));
 for (const z of wetten) if (!toegestaan.has(M.wetStatus(z))) { fout++; console.log(`FOUT status ${z.nummer}: ${M.wetStatus(z)}`); }
 
