@@ -285,4 +285,5 @@ ontbreekt; voetnoten in een kaartje bij het cijfer; vanaf 3 tussenkoppen een inh
 
 Zie `agent_docs/zoekfunctie.md`.
 
+- Agenda (sinds 13 dec 2026): alle agendapunten, ook algemene (`puntenVan`); de noot van een punt (programma, sprekers, hoofdvraag) staat onder de titel (`nootHtml`, veld `noot` uit Agendapunt.Noot).
 - Agenda (sinds 13 dec 2026): position papers (`ppBij()` in `agenda.js`, ook van een verplaatste of geannuleerde keer van hetzelfde gesprek) staan alleen links: in de agendapunten als "Position paper T. Bouman d.d. 18 juni 2026" (link naar `#positionpapers`) plus "t.b.v. rondetafelgesprek ... d.d. ..." (`ppRegel()`); papers die bij geen agendapunt staan in een blok "Position papers" eronder (Tobias, 13 dec 2026). De knop zegt "Toon agenda en 6 position papers".

@@ -39,6 +39,7 @@ Alleen de toezeggingen bijwerken (op basis van de bestaande activiteiten.json):
 
 Documentatie API: https://opendata.tweedekamer.nl
 """
+import html as html_lib
 import json
 import re
 import sys
@@ -212,7 +213,7 @@ def normaliseer_zaak(z, sector):
 ACT_SELECT = "Id,Nummer,Soort,Onderwerp,Datum,Aanvangstijd,Eindtijd,Locatie,Status,Voortouwnaam,Voortouwafkorting,Besloten,Noot,Kamer"
 # agendapunten met de te behandelen stukken, en deelnemers (voorzitter, Kamerleden, bewindspersonen)
 ACT_EXPAND = (
-    "Agendapunt($filter=Verwijderd eq false;$select=Volgorde,Onderwerp,GewijzigdOp;"
+    "Agendapunt($filter=Verwijderd eq false;$select=Volgorde,Onderwerp,GewijzigdOp,Noot;"
     "$expand=Zaak($select=Nummer,Soort,Onderwerp;"
     "$expand=Document($filter=Verwijderd eq false;$select=DocumentNummer,Soort,Datum,Onderwerp,Volgnummer;"
     "$expand=Kamerstukdossier($select=Nummer,Toevoeging),DocumentActor($select=ActorNaam,Functie,Relatie)))),"
@@ -262,7 +263,7 @@ def activiteiten(commissies, start, plenaire_termen):
 
 
 PV_EXPAND = (
-    "Agendapunt($filter=Verwijderd eq false;$select=Volgorde,Onderwerp,GewijzigdOp;"
+    "Agendapunt($filter=Verwijderd eq false;$select=Volgorde,Onderwerp,GewijzigdOp,Noot;"
     "$expand=Besluit($filter=Verwijderd eq false;$select=BesluitTekst,Status),Zaak($select=Nummer)),"
     "Document($filter=Verwijderd eq false and Soort eq 'Besluitenlijst procedurevergadering';$select=Id,DocumentNummer,ContentType)"
 )
@@ -296,7 +297,7 @@ def procedurevergaderingen(com_sectoren, start, relevant, sect):
             if zaken and not (alles or any(z in relevant for z in zaken) or sect.op_trefwoord(sect.schoon(ap.get("Onderwerp") or ""))):
                 continue
             voorstel = all(b.get("Status") == "Voorstel" for b in ap.get("Besluit") or [])
-            punten.append({"volgorde": ap.get("Volgorde"), "onderwerp": ap.get("Onderwerp"), "zaken": zaken,
+            punten.append({"volgorde": ap.get("Volgorde"), "onderwerp": ap.get("Onderwerp"), "noot": noot_tekst(ap.get("Noot")), "zaken": zaken,
                            "besluiten": teksten, "voorstel": voorstel, "stukken": []})
         if not any(p["zaken"] for p in punten) and not alles:
             continue
@@ -385,6 +386,16 @@ def _stuk(doc, zaak):
     }
 
 
+def noot_tekst(html):
+    """Noot van een agendapunt (html, bv. het programma van een rondetafelgesprek met sprekers per blok) als platte tekst met regels;
+    op de site onder het punt (Tobias, 13 dec 2026)."""
+    t = re.sub(r"<\s*(br|/p|/li|/div|/h\d)\s*/?>", "\n", html or "", flags=re.I)
+    t = re.sub(r"<\s*li[^>]*>", "\n- ", t, flags=re.I)
+    t = html_lib.unescape(re.sub(r"<[^>]+>", "", t)).replace("\xa0", " ")
+    regels = [re.sub(r"[ \t]+", " ", r).strip() for r in t.splitlines()]
+    return "\n".join(r for r in regels if r) or None
+
+
 def normaliseer_activiteit(a):
     agendapunten = []
     for ap in sorted(a.get("Agendapunt") or [], key=lambda x: x.get("Volgorde") or 0):
@@ -399,7 +410,7 @@ def normaliseer_activiteit(a):
                 rest = sorted([d for d in alle if d.get("Soort") != "Bijlage"] or alle, key=lambda d: d.get("Datum") or "", reverse=True)
                 docs = rest[:1]
             stukken += [_stuk(d, z) for d in docs]
-        agendapunten.append({"volgorde": ap.get("Volgorde"), "onderwerp": ap.get("Onderwerp"), "stukken": stukken})
+        agendapunten.append({"volgorde": ap.get("Volgorde"), "onderwerp": ap.get("Onderwerp"), "noot": noot_tekst(ap.get("Noot")), "stukken": stukken})
     actoren = sorted(a.get("ActiviteitActor") or [], key=lambda x: x.get("Volgorde") or 0)
     bewinds = [{"naam": x["ActorNaam"], "functie": x.get("Functie")} for x in actoren if "bewindspersoon" in (x.get("Relatie") or "").lower()]
     # organisaties (bv. een volgcommissie) zijn geen personen

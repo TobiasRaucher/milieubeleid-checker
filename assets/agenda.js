@@ -174,7 +174,17 @@
     zoek: (q) => { S.af.q = q; afToepassen(); }, zet: (f, vs) => { S.af[f] = vs; afToepassen(); }, wis: afWis });
 
   // agendapunten met de te behandelen stukken (op Kamerstuknummer); per agendapunt achter het eerste stuk van een Kamerstuk een link naar alle moties daarbij
-  const puntenVan = (a) => (a?.agendapunten || []).filter((ap) => (ap.stukken || []).length || !/:\s*$/.test(ap.onderwerp || ""));
+  // alle agendapunten, ook algemene punten zonder stukken (Tobias, 13 dec 2026: "algemene punten naast milieupunten")
+  const puntenVan = (a) => a?.agendapunten || [];
+  // noot bij een agendapunt (pipeline: noot_tekst), bv. het programma van een rondetafelgesprek: regels, "- " is een opsomming
+  const nootHtml = (ap) => {
+    const regels = (ap.noot || "").split("\n").filter((r, i) => !(i === 0 && r.trim().toLowerCase() === (ap.onderwerp || "").trim().toLowerCase()));
+    let uit = "", lijst = [];
+    const sluit = () => { if (lijst.length) uit += `<ul class="stukken">${lijst.map((r) => `<li>${esc(r)}</li>`).join("")}</ul>`; lijst = []; };
+    for (const r of regels) { if (r.startsWith("- ")) lijst.push(r.slice(2)); else { sluit(); uit += `<div class="small">${esc(r)}</div>`; } }
+    sluit();
+    return uit;
+  };
   const opKamerstuk = (x, y) => (x.kamerstuk || "~").localeCompare(y.kamerstuk || "~", "nl", { numeric: true });
   // een motie of amendement uit onze data die als stuk bij een agendapunt staat: die staat daar in de vorm van motieLijst()
   const stukMotie = (st) => (/^(motie|amendement)/i.test(st.soort || "") && zaakVanNr(st.zaak)) || null;
@@ -186,7 +196,7 @@
   const besluitPunt = (ap) => {
     const x = (ap.zaken || []).map(stukVanZaak).find(Boolean);
     const titel = esc((ap.onderwerp || "").replace(/:\s*$/, ""));
-    return `<li><b>${x ? `<a href="${esc(stukHref(x))}">${titel}</a>` : titel}</b>${ap.besluiten.length ? `<div class="small">${ap.voorstel ? "Voorstel" : "Besluit"}: ${ap.besluiten.map(esc).join(" ")}</div>` : ""}</li>`;
+    return `<li><b>${x ? `<a href="${esc(stukHref(x))}">${titel}</a>` : titel}</b>${nootHtml(ap)}${ap.besluiten.length ? `<div class="small">${ap.voorstel ? "Voorstel" : "Besluit"}: ${ap.besluiten.map(esc).join(" ")}</div>` : ""}</li>`;
   };
   // een procedurevergadering toont alleen de punten over milieu: zeg hoeveel van het geheel (Tobias, 11 dec 2026)
   const deelAgenda = (a, n) => (a.puntenTotaal > n ? `<p class="small muted">${n} van de ${a.puntenTotaal} agendapunten geselecteerd: algemene- en milieu-punten. ${extLink(a.tkLink, "Alle punten op tweedekamer.nl")}</p>` : "");
@@ -197,7 +207,7 @@
       if (ap.besluiten) return besluitPunt(ap);
       const st = [...(ap.stukken || [])].sort(opKamerstuk), ms = st.map(stukMotie).filter(Boolean), rest = st.filter((x) => !stukMotie(x)), gehad = new Set();
       const dossier = (x) => { const ks = (x.kamerstuk || "").replace(/-[^-]+$/, ""); return ks && !gehad.has(ks) && gehad.add(ks) && heeftMoties(ks) ? ks : ""; };
-      return `<li><b>${esc((ap.onderwerp || "").replace(/:\s*$/, ""))}</b>${rest.length ? `<div class="small muted">Te behandelen:</div><ul class="stukken">${rest.map((x) => stukRegel(x, ap.onderwerp, dossier(x))).join("")}</ul>` : ""}${motieLijst(ms)}</li>`;
+      return `<li><b>${esc((ap.onderwerp || "").replace(/:\s*$/, ""))}</b>${nootHtml(ap)}${rest.length ? `<div class="small muted">Te behandelen:</div><ul class="stukken">${rest.map((x) => stukRegel(x, ap.onderwerp, dossier(x))).join("")}</ul>` : ""}${motieLijst(ms)}</li>`;
     };
     // de nummers van de Kamer, zodat een punt op tweedekamer.nl terug te vinden is (ook als er punten tussen weg zijn)
     return `<ol class="agendapunten">${aps.map((ap) => (Number.isInteger(ap.volgorde) ? punt(ap).replace(/^\s*<li/, `<li value="${ap.volgorde}"`) : punt(ap))).join("")}</ol>`;
