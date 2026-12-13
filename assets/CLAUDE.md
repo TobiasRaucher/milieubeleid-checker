@@ -194,6 +194,8 @@ ontbreekt; voetnoten in een kaartje bij het cijfer; vanaf 3 tussenkoppen een inh
 
 ## Agenda (`#agenda`)
 
+- Filters sinds 13 dec 2026: Type (twee groepen via `groep` in de filterdefinitie en `AGENDA_TYPE_GROEP`; Interpellatie telt als Spoeddebat), Commissie (`commissieWaarden()` in `agenda.js`: "Plenair" plus de voortouwcommissie; vaste volgorde `COMMISSIES_VAST`) en Thema. Het filter Ministerie is weg (het veld `ministerie` blijft op de items). Bij precies één gekozen commissie staat onder de telregel de volgende procedurevergadering en het mailadres (`COMMISSIE_MAIL`, Groene11 7.3), bij Plenair een verwijzing naar de plenaire agenda.
+
 - Het filter Type op Agenda heeft vijftien vaste opties (`AGENDA_TYPES`, ook bij aantal 0; Vragenuur komt uit de mondelinge vragen in `data.stukken`, per vraag een regel in `tijdlijn()`); `agendaType(type)` in `themas.js` zet een type om naar zijn optie ("" voor eigen mijlpalen); de tag toont het echte type.
 - Eén tijdlijn per week en dag met geplande en gehouden Kameractiviteiten, samengevatte vergaderingen en eigen mijlpalen
   (`S.regels.tijdlijn()` in `regels.js`, `renderAgenda()` in `agenda.js`). Komt eraan neemt de geplande items daaruit

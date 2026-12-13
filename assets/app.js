@@ -183,7 +183,7 @@
     if (tab !== "vergaderingen") return null;  // #debatten is sinds 12 dec 2026 weer een eigen pagina
     const sub = pad.split("/")[1];
     const p = new URLSearchParams(location.hash.split("?")[1] || "");
-    const q = ["type", "ministerie", "thema"].filter((k) => p.get(k)).map((k) => `${k}=${encodeURIComponent(p.get(k))}`);
+    const q = ["type", "commissie", "thema"].filter((k) => p.get(k)).map((k) => `${k}=${encodeURIComponent(p.get(k))}`);
     if (!sub) q.push("terugblik=1");
     return `#agenda${sub ? "/" + sub : ""}${q.length ? "?" + q.join("&") : ""}`;
   }

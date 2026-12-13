@@ -140,8 +140,10 @@
   const typeNaam = (s) => TYPE_NORM[s] || s || "Overig";
   // vaste opties van het filter Type op de Agenda (lijst van Tobias, 12 en 13 dec 2026): altijd alle vijftien, in deze volgorde
   const AGENDA_TYPES = ["Plenaire debatten", "Tweeminutendebatten", "Dertigledendebatten", "Wetsbehandelingen", "Vragenuur", "Stemmingen", "Spoeddebat", "Procedurevergadering", "Commissiedebat", "Nota- en wetgevingsoverleg (NO/WGO)", "Schriftelijk overleg", "Inbreng feitelijke vragen", "Inbreng verslag", "Technische briefing", "Rondetafelgesprek"];
+  // twee groepen in het menu (Groene11 H2.1): de eerste zeven opties zijn plenair; "" (geen optie) hoort nergens bij
+  const AGENDA_TYPE_GROEP = (v) => { const n = AGENDA_TYPES.indexOf(v); return n < 0 ? "" : n < 7 ? "Plenair" : "Commissies"; };
   const AGENDA_TYPE_REGEL = [[/vragenuur|mondelinge vragen/i, "Vragenuur"], [/^stemming/i, "Stemmingen"], [/spoeddebat/i, "Spoeddebat"]];
-  const AGENDA_TYPE_VAST = { "Plenair debat": "Plenaire debatten", Interpellatie: "Plenaire debatten", Debat: "Plenaire debatten", Tweeminutendebat: "Tweeminutendebatten", Dertigledendebat: "Dertigledendebatten", "Plenair debat (wetgeving)": "Wetsbehandelingen", Procedurevergadering: "Procedurevergadering", Commissiedebat: "Commissiedebat", Notaoverleg: "Nota- en wetgevingsoverleg (NO/WGO)", Wetgevingsoverleg: "Nota- en wetgevingsoverleg (NO/WGO)", "Inbreng schriftelijk overleg": "Schriftelijk overleg", "Inbreng feitelijke vragen": "Inbreng feitelijke vragen", "Inbreng verslag": "Inbreng verslag", "Technische briefing": "Technische briefing", Rondetafelgesprek: "Rondetafelgesprek", Gesprek: "Rondetafelgesprek", Hoorzitting: "Rondetafelgesprek" };
+  const AGENDA_TYPE_VAST = { "Plenair debat": "Plenaire debatten", Interpellatie: "Spoeddebat", Debat: "Plenaire debatten", Tweeminutendebat: "Tweeminutendebatten", Dertigledendebat: "Dertigledendebatten", "Plenair debat (wetgeving)": "Wetsbehandelingen", Procedurevergadering: "Procedurevergadering", Commissiedebat: "Commissiedebat", Notaoverleg: "Nota- en wetgevingsoverleg (NO/WGO)", Wetgevingsoverleg: "Nota- en wetgevingsoverleg (NO/WGO)", "Inbreng schriftelijk overleg": "Schriftelijk overleg", "Inbreng feitelijke vragen": "Inbreng feitelijke vragen", "Inbreng verslag": "Inbreng verslag", "Technische briefing": "Technische briefing", Rondetafelgesprek: "Rondetafelgesprek", Gesprek: "Rondetafelgesprek", Hoorzitting: "Rondetafelgesprek" };
   // optie van het filter Type bij een genormaliseerd type (typeNaam); "" als geen optie past (eigen mijlpalen)
   const agendaType = (type) => (AGENDA_TYPE_REGEL.find(([re]) => re.test(type || "")) || [])[1] || AGENDA_TYPE_VAST[type] || "";
 
@@ -364,5 +366,5 @@
     return `https://www.tweedekamer.nl/zoeken?q=${encodeURIComponent(z.nummer)}`;
   }
 
-  return { THEMAS, SOORTEN, maak, tkUrl, kerndocumenten, kerndocReeksen, metRapport, norm, agendaSleutel, bronItems, themasVoor, sortKey, onthoud, samenvattingPerActiviteit, eigenAgenda, lijstHref, motieHref, wetHref, achternaam, korteTitel, stukTitel, stukSoort, kamerstukLabel, verzoekTitel, typeNaam, AGENDA_TYPES, agendaType, kamerstuk, fractie, isDebat, dagNL };
+  return { THEMAS, SOORTEN, maak, tkUrl, kerndocumenten, kerndocReeksen, metRapport, norm, agendaSleutel, bronItems, themasVoor, sortKey, onthoud, samenvattingPerActiviteit, eigenAgenda, lijstHref, motieHref, wetHref, achternaam, korteTitel, stukTitel, stukSoort, kamerstukLabel, verzoekTitel, typeNaam, AGENDA_TYPES, AGENDA_TYPE_GROEP, agendaType, kamerstuk, fractie, isDebat, dagNL };
 });
