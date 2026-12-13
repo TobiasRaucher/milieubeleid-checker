@@ -2,7 +2,7 @@
 (function () {
   "use strict";
   // gedeelde bouwstenen (assets/kern.js)
-  const { S, $, esc, VANDAAG, NIEUW_VANAF, WEEKDAGEN, termijn, GRENS_LABEL, fmtDatum, fmtKort, dagKop, fmtTijdstip, nl, hoofd, klein, ico, load, uitslagPill, uniek, soortTag, extLink, zaakVanNr, dagKort, minKort, stemStatus, themaChips, onthoud, motiesEnAmendementen, eersteIndiener, naamFractie, indienerKort, APPRECIATIES, appreciatie, stukHref } = window.MRKern;
+  const { S, $, esc, VANDAAG, NIEUW_VANAF, WEEKDAGEN, termijn, GRENS_LABEL, fmtDatum, fmtKort, fmtDag, dagKop, fmtTijdstip, nl, hoofd, klein, ico, load, uitslagPill, uniek, soortTag, extLink, zaakVanNr, dagKort, minKort, stemStatus, themaChips, onthoud, motiesEnAmendementen, eersteIndiener, naamFractie, indienerKort, APPRECIATIES, appreciatie, stukHref } = window.MRKern;
   // gedeelde regels (assets/themas.js): ook gebruikt door de zoekfunctie en de scripts in pipeline/
   const { dagNL, lijstHref, motieHref, wetHref, achternaam, korteTitel, kamerstuk, fractie, typeNaam, stukSoort, kamerstukLabel } = window.MRThemas;
   // regels over wetsvoorstellen, moties en vergaderingen (assets/regels.js); de functies met data worden in init() gezet
@@ -319,7 +319,7 @@
     const dag = (i, x = "") => { if (i.datum === vorige) return ""; vorige = i.datum; return `<li class="dagkop"${x}>${dagKop(i.datum)}</li>`; };
     const zichtbaar = items.map((i, n) => (oud > 0 && n === oud ? `<li class="grens" role="separator">${GRENS_LABEL}</li>` : "") + dag(i) + NET_HTML[i.soort](i, slug)).join("");
     const extra = rest.map((i) => dag(i, " data-extra") + NET_HTML[i.soort](i, slug).replace(/^<li/, "<li data-extra")).join("");
-    const meer = totaal ? `<li class="nognieuw"><button type="button" class="klapknop nogknop" aria-expanded="false">Nog ${nl(totaal)} nieuw sinds ${WEEKDAGEN[new Date(NIEUW_VANAF + "T12:00:00").getDay()].toLowerCase()} ${fmtKort(NIEUW_VANAF)}: ${
+    const meer = totaal ? `<li class="nognieuw"><button type="button" class="klapknop nogknop" aria-expanded="false">Nog ${nl(totaal)} nieuw sinds ${fmtDag(NIEUW_VANAF).toLowerCase()}: ${
       [...per].sort((a, b) => b[1] - a[1]).map(([param, n]) => aantal(param, n)).join(", ")}${ico("chevron")}</button></li>` : "";
     return zichtbaar + extra + meer || `<li class="empty">Nog niets binnen</li>`;
   }
