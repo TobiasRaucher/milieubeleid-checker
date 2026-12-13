@@ -84,12 +84,16 @@ het GitHub-issue met label `controle` bij; bij een alarm wordt de run rood en st
 | `data/themas.json` | Trefwoordregels voor thema's | Claude/Tobias |
 | `data/themas-mapping.json` | Goedgekeurde thema per item (uit de review) | review-script |
 | `data/zoeksynoniemen.json` | Synoniemen en afkortingen voor zoeken | Claude |
-| `assets/app.js` | Router (`PAGINAS`) en de pagina's | |
+| `assets/app.js` | Laden van de data, router (`PAGINAS`), kop en menu, Overzicht, Thema's, Over | |
 | `assets/kern.js` | Gedeelde bouwstenen van de pagina's: toestand `S`, datums, statuslabels, themachips, indieners van moties, `naar()` (`window.MRKern`) | |
-| `assets/tabel.js` | Tabelpatroon (`tabelPagina`, `bindTabel`) en de werkbalk met filters, ook op Agenda (`window.MRTabel`) | |
+| `assets/tabel.js` | Tabelpatroon (`tabelPagina`, `bindTabel`, `kolomPagina`, `KOLOMMEN` van het menu) en de werkbalk met filters, ook op Agenda (`window.MRTabel`) | |
 | `assets/agenda.js` | Agenda `#agenda` en Komt eraan (`window.MRAgenda`) | |
 | `assets/zoekpagina.js` | Zoekpagina `#zoeken` en het zoekveld met suggesties | |
-| `assets/regels.js` | Fase en stappen van een wetsvoorstel, moties bij vergaderingen, samenvatting bij een vergadering, items van de Agenda en Komt eraan (één volgorde) met de plenaire stemmingen, rijen van Kamervragen en hun termijn, wetten en EU-recht in titels (`MRRegels.maak(data, TH)`; ook in node: tests, `maak_ics.js`) | |
+| `assets/regels.js` | AMvB in voorhang (`voorhang()`, `amvbFase()`; woorden in `config.json`), indeling van de Agenda (`soortTekst()`, `commissieWaarden()`), fase en stappen van een wetsvoorstel, moties bij vergaderingen, samenvatting bij een vergadering, items van de Agenda en Komt eraan (één volgorde) met de plenaire stemmingen, rijen van Kamervragen en hun termijn, wetten en EU-recht in titels (`MRRegels.maak(data, TH)`; ook in node: tests, `maak_ics.js`) | |
+| `assets/kerndocumenten.js` | Pagina Kerndocumenten (`window.MRKerndocumenten`: `kdData`, `kerndocDef`, `kdDetail`, `begrotingscyclus`) | |
+| `assets/moties.js` | Pagina's Moties en Amendementen (`window.MRMoties`: `motieDef`, `motieDetail`, `motiePagina`) | |
+| `assets/wetgeving.js` | Pagina's Wetsvoorstellen, Geldende wetten en de pagina per wetsvoorstel (`window.MRWetgeving`) | |
+| `assets/documenten.js` | Kamervragen, Commissievragen, Kamerbrieven, Debatten, Gesprekken, Position papers, AMvB's, Petities, Initiatiefnota's (`window.MRDocumenten`) | |
 | `assets/document.js` | Documentweergave: pdf en Word in een venster (`docKnop`, `docRegel`, `mlinks`); tekst van moties en amendementen (`tekstBlok`, `vulTeksten`) | |
 | `assets/themas.js` | `THEMAS`, thematoekenning (`themasVoor`: één bron voor site, zoeken en review), `MRThemas.bronItems`, `tkUrl`, `kerndocumenten()`; gedeelde helpers (`korteTitel`, `kamerstuk`, `kamerstukLabel`, `stukSoort`, `agendaSleutel`, `eigenAgenda`, `samenvattingPerActiviteit`, `onthoud`, `sortKey`, `achternaam`, `lijstHref`, `motieHref`, `fractie`, `isDebat`, `typeNaam`, `dagNL`) | |
 | `assets/zoek.js` | Zoekindex (MiniSearch); gebruikt `themas.js` en `regels.js` | |

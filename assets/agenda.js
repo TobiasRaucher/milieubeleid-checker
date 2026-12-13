@@ -9,7 +9,7 @@
   const tijdHtml = (i) => (i.tijd || "").startsWith("tot ") ? `<span class="tl-pre">uiterlijk</span> ${esc(i.tijd.slice(4))}`
     : esc(i.tijd || "") + (i.tijd && i.eind ? `<span class="tl-eind">–${esc(i.eind)}</span>` : "");
   const { dagNL, korteTitel, kamerstuk, tkUrl, motieHref, AGENDA_TYPES, AGENDA_TYPE_GROEP, agendaType } = window.MRThemas;
-  const { plusDagen, tijdNL, opK, commissieNaam } = window.MRRegels;
+  const { plusDagen, tijdNL, opK, commissieNaam, soortTekst, commissieWaarden, COMMISSIES_VAST } = window.MRRegels;
   const { docRegel } = window.MRDocument;
   const { nlSort, opVolgorde, hashQuery, tabelStaat, tabelQuery, tabelPast, tabelGefilterd, werkbalk, tekenWerkbalk, bindWerkbalk, meldAantal } = window.MRTabel;
   // alleen de Agenda gebruikt deze
@@ -37,10 +37,6 @@
 
   // de tag toont het echte type; de link filtert op de vaste optie waar het onder valt (agendaType)
   const agendaTypeTag = (type, tekst = type) => (agendaType(type) ? soortTag(tekst, `#agenda?type=${encodeURIComponent(agendaType(type))}`) : soortTag(tekst));
-  // de meta onder de titel (Tobias, 13 dec 2026): soort in het enkelvoud, waar (Plenair of Commissie ...), met wie (bewindspersonen)
-  const ENKELVOUD = { "Plenaire debatten": "Plenair debat", Tweeminutendebatten: "Tweeminutendebat", Dertigledendebatten: "Dertigledendebat", Wetsbehandelingen: "Wetsbehandeling" };
-  // de naam uit het filter Type (enkelvoud); NO/WGO houdt de eigen naam (Notaoverleg of Wetgevingsoverleg)
-  const soortTekst = (i) => { if (i.eigen || i.stem || i.vragenuur) return i.type; const t = agendaType(i.type); return ENKELVOUD[t] || (t && !t.includes("NO/WGO") ? t : i.type); };
   // onder de titel alleen wat het is en welke commissie, met de waarden van de filters Type en Commissie (Tobias, 13 dec 2026)
   const metSpans = (i) => commissieWaarden(i).map((t) => `<span>${esc(t)}</span>`).join("");
   // Komt eraan (MRRegels komend()): ruim gevuld (KOMT_MAX); na het tekenen haalt passKomtEraan() regels weg tot de kaart niet langer is dan Net binnen.
@@ -99,14 +95,6 @@
 
   // filters van de werkbalk; thema's in de vaste volgorde uit THEMAS, de rest op aantal
   const opAantal = (vs, tel) => [...vs].sort((a, b) => tel.get(b) - tel.get(a) || nlSort.compare(a, b));
-  // filter Commissie (13 dec 2026, Tobias; bron: Groene11 "Hoe werkt de Tweede Kamer", H2.1): "Plenair" voor wat in de zaal gebeurt,
-  // plus de voortouwcommissie (ook bij een plenaire wetsbehandeling); de vier milieucommissies altijd, in de volgorde van het handboek
-  const COMMISSIES_VAST = ["Plenair", "Landbouw, Visserij, Voedselzekerheid en Natuur", "Klimaat en Groene Groei", "Infrastructuur en Waterstaat", "Volkshuisvesting en Ruimtelijke Ordening"];
-  function commissieWaarden(i) {
-    const c = i.a ? commissieNaam(i.a) : i.commissie;
-    const plenair = AGENDA_TYPE_GROEP(agendaType(i.type)) === "Plenair" || c === "Plenaire vergadering";
-    return [...(plenair ? ["Plenair"] : []), ...(c && c !== "Plenaire vergadering" ? [c] : [])];
-  }
   // brief aan de commissie (Groene11, H7.3): alleen deze commissies hebben hier een adres
   const COMMISSIE_MAIL = { "Landbouw, Visserij, Voedselzekerheid en Natuur": "cie.lvvn", "Infrastructuur en Waterstaat": "cie.iw", "Klimaat en Groene Groei": "cie.kgg", "Volkshuisvesting en Ruimtelijke Ordening": "cie.vro", "Economische Zaken": "cie.ez", Defensie: "cie.def" };
   function commissieRegel(c) {

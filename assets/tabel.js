@@ -5,6 +5,7 @@
   "use strict";
   const { S, $, esc, nl, hoofd, ico, uniek, fmtKort, fmtDatum, grensIndex, GRENS_LABEL, themaChips, gaatOverHtml } = window.MRKern;
   const { vulTeksten } = window.MRDocument;
+  const { fractie } = window.MRThemas;
   const nlSort = new Intl.Collator("nl", { sensitivity: "base" });
   // vaste volgorde in een filtermenu; onbekende waarden achteraan
   const opVolgorde = (vast) => (vs) => [...vast.filter((v) => vs.has(v)), ...[...vs].filter((v) => !vast.includes(v)).sort(nlSort.compare)];
@@ -196,7 +197,7 @@
       const eenheid = def.eenheid.replace(/^Vragen/, "vragen");
       $("#wtel").textContent = rows.length === alle.length ? `${nl(alle.length)} ${eenheid}` : `${nl(rows.length)} van ${nl(alle.length)} ${eenheid}`;
       schrijfAdres();
-      // de schakelaar van een kolom (KOLOMMEN in app.js) neemt de gedeelde filters mee naar de andere tab (standaard alleen thema)
+      // de schakelaar van een kolom (KOLOMMEN) neemt de gedeelde filters mee naar de andere tab (standaard alleen thema)
       document.querySelectorAll("#view .schakelaar a[data-tab]").forEach((a) => { a.href = `#${a.dataset.tab}${tabelQuery(def, st, def.gedeeld || ["thema"])}`; });
     };
     bindWerkbalk(w);
@@ -259,6 +260,25 @@
     if (d && e.relatedTarget && !d.contains(e.relatedTarget)) d.open = false;
   });
 
+  // Het menu Documenten (13 dec 2026, Tobias; app.js tekent het): vier kolommen, elk met een kleine grijze kop en al zijn pagina's eronder; een pagina is een bestaande route.
+  // Dit is de enige bron voor de menuregels, de tabs van de schakelaar op de titelrij en welke regel aria-current heeft.
+  const KOLOMMEN = [
+    { naam: "Wetgevingsproces", paginas: [["wetgeving/wetten", "Geldende wetten"], ["wetgeving", "Wetsvoorstellen"], ["amendementen", "Amendementen"], ["moties", "Moties"], ["amvbs", "AMvB's"]] },
+    { naam: "Vanuit het kabinet", paginas: [["kerndocumenten/kabinet", "Kabinetsplannen"], ["kerndocumenten/begroting", "Begrotingen"], ["brieven", "Kamerbrieven"]] },
+    { naam: "Vanuit de Kamer", paginas: [["vragen", "Kamervragen"], ["verzoeken", "Commissievragen"], ["initiatiefnotas", "Initiatiefnota's"]] },
+    // Debatten en Gesprekken staan niet in het menu (Tobias, 12 dec 2026): #debatten en #gesprekken blijven bereikbaar tot ze in Agenda, Geweest opgaan
+    { naam: "Achtergrond en inbreng", paginas: [["kerndocumenten/rapporten", "Rapporten"], ["positionpapers", "Position papers"], ["kerndocumenten/rechtspraak", "Rechtspraak"], ["petities", "Petities"]] },
+  ];
+  const kolomVan = (sleutel) => KOLOMMEN.find((k) => k.paginas.some(([r]) => r === sleutel));
+  // Een pagina van een kolom (KOLOMMEN): de titel is de naam van de kolom, de schakelaar met zijn pagina's als tabs staat op de titelrij. Alle tabs van de kolom staan er altijd, ook als ze leeg zijn;
+  // heeft de kolom één pagina, dan geen schakelaar. Zonder kolom (Debatten, Gesprekken): gewone titel.
+  function kolomPagina(sleutel, def, titel, voet, hint, boven = "") {
+    const kol = kolomVan(sleutel);
+    if (!kol) return tabelPagina(def, paginaKop(titel), voet, hint, "", false, boven);
+    return tabelPagina(def, paginaKop(kol.naam), voet, hint, kol.paginas.length > 1 ? schakelaar(kol.naam, kol.paginas, sleutel) : "", true, boven);
+  }
+  const fractieFilter = (label, indieners) => ({ label, waarden: (z) => uniek(indieners(z).map((i) => fractie(i.fractie)).filter(Boolean)), orde: opVolgorde([]), tekst: (v) => esc(v) });
+
   window.MRTabel = { nlSort, opVolgorde, leegCel, rijTitel, statusPunt, hashQuery, themaKolom, themaFilter, themaCel, tabelStaat, tabelQuery, tabelPast, tabelGefilterd,
-    werkbalk, tekenWerkbalk, bindWerkbalk, meldAantal, tabelPagina, paginaKop, kruimel, schakelaar };
+    werkbalk, tekenWerkbalk, bindWerkbalk, meldAantal, tabelPagina, paginaKop, kruimel, schakelaar, KOLOMMEN, kolomVan, kolomPagina, fractieFilter };
 })();

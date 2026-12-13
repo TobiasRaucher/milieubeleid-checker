@@ -781,6 +781,11 @@
     "uitsluiten": ["EU"],
     "allePunten": ["K&GG"]
   },
+  "voorhang": {
+    "_uitleg": "Welke Kamerbrieven (soort Brief regering) een ontwerp-AMvB in voorhang melden (pagina AMvB's, assets/regels.js voorhang()). Elk woord is een reguliere uitdrukking, hoofdletterongevoelig, gezocht in onderwerp en titel; een brief telt als de titel een woord uit woorden heeft en geen woord uit niet.",
+    "woorden": ["voorhang", "ontwerp[- ]?besluit", "ontwerp-amvb", "ontwerpregeling"],
+    "niet": ["kennisgeving overslaan", "verslag van"]
+  },
   "toezeggingen": {
     "_uitleg": "Toezeggingen uit het toezeggingenregister van de Tweede Kamer. Een toezegging komt in de checker als ze bij een gevolgde activiteit hoort, of als ze van een van deze ministeries is.",
     "altijdMinisteries": [

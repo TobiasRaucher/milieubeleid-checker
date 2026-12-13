@@ -1,6 +1,6 @@
 /* MilieuRadar: documentweergave. Opent pdf (pdf.js) en Word (docx-preview, JSZip) uit het gegevensmagazijn van de Kamer in
    een venster; de bibliotheken in vendor/ worden pas geladen bij het eerste document. Zie assets/CLAUDE.md, "Documentweergave".
-   app.js gebruikt docKnop(), docRegel() en mlinks(); een klik op .doclees opent het venster. Daarnaast de tekst van moties en
+   de pagina's gebruiken docKnop(), docRegel() en mlinks(); een klik op .doclees opent het venster. Daarnaast de tekst van moties en
    amendementen in een uitgeklapte rij (tekstBlok(), vulTeksten(); data/tk/teksten.json). */
 (function () {
   "use strict";

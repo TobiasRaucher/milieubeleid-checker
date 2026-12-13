@@ -6,7 +6,7 @@
   else root.MRRegels = factory(root.MRThemas);
 })(typeof self !== "undefined" ? self : this, function (MRThemas) {
   "use strict";
-  const { dagNL, typeNaam, sortKey, onthoud, samenvattingPerActiviteit, eigenAgenda } = MRThemas;
+  const { dagNL, typeNaam, sortKey, onthoud, samenvattingPerActiviteit, eigenAgenda, AGENDA_TYPE_GROEP, agendaType } = MRThemas;
   const plusDagen = (dag, n) => { const d = new Date(dag + "T12:00:00"); d.setDate(d.getDate() + n); return dagNL(d); };
 
   // stemmingen.json: {zaak: {datum, tijd, activiteit}} als drie platte tabellen
@@ -35,6 +35,22 @@
   // een plenaire vergadering (Stemmingen) op tweedekamer.nl
   const tkPlenair = (id) => `https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=${encodeURIComponent(id)}`;
   const tkActLink = (a) => a.tkLink || `https://berthub.eu/tkconv/activiteit.html?nummer=${a.Nummer}`;
+  // AMvB in voorhang (pagina AMvB's): de Kamer kan meestal vier weken reageren; de fase volgt uit de datum van de brief
+  const VOORHANG_DAGEN = 28;
+  const amvbFase = (x, vandaag) => (!x.voorhang ? "Vastgesteld" : plusDagen(x.datum, VOORHANG_DAGEN) >= vandaag ? "In voorhang" : "Voorhang voorbij");
+
+  // de meta onder een agendaregel (Tobias, 13 dec 2026): soort in het enkelvoud, en de waarden van het filter Commissie
+  const ENKELVOUD = { "Plenaire debatten": "Plenair debat", Tweeminutendebatten: "Tweeminutendebat", Dertigledendebatten: "Dertigledendebat", Wetsbehandelingen: "Wetsbehandeling" };
+  // de naam uit het filter Type (enkelvoud); NO/WGO houdt de eigen naam (Notaoverleg of Wetgevingsoverleg)
+  const soortTekst = (i) => { if (i.eigen || i.stem || i.vragenuur) return i.type; const t = agendaType(i.type); return ENKELVOUD[t] || (t && !t.includes("NO/WGO") ? t : i.type); };
+  // filter Commissie (13 dec 2026, Tobias; bron: Groene11 "Hoe werkt de Tweede Kamer", H2.1): "Plenair" voor wat in de zaal gebeurt,
+  // plus de voortouwcommissie (ook bij een plenaire wetsbehandeling); de vier milieucommissies altijd, in de volgorde van het handboek
+  const COMMISSIES_VAST = ["Plenair", "Landbouw, Visserij, Voedselzekerheid en Natuur", "Klimaat en Groene Groei", "Infrastructuur en Waterstaat", "Volkshuisvesting en Ruimtelijke Ordening"];
+  function commissieWaarden(i) {
+    const c = i.a ? commissieNaam(i.a) : i.commissie;
+    const plenair = AGENDA_TYPE_GROEP(agendaType(i.type)) === "Plenair" || c === "Plenaire vergadering";
+    return [...(plenair ? ["Plenair"] : []), ...(c && c !== "Plenaire vergadering" ? [c] : [])];
+  }
   const isDatum = (d) => /^\d{4}-\d{2}-\d{2}$/.test(d || "");
   // volgorde op Agenda en in Komt eraan: dag, tijd ("tot 14:00" telt als 14:00), zonder tijd achteraan de dag; bij gelijke tijd
   // een inbrengtermijn (en een stemming) eerst. Vergelijken op code (opK): "~" komt na de cijfers.
@@ -532,8 +548,20 @@
         .filter((i) => !slug || i.thema.includes(slug)).sort(opK);
     }
 
-    return { wetStb, wetActiviteiten, wetFase, wetFaseDatums, wetStatus, wetStappen, ingediendBij, motiesBij, stemStand, rijVan, netBinnen, samenvattingVan, kerndoc, verwijzingen: verwijzingenVan, tijdlijn, stemItems, komend, aangevraagd, tweeminuten };
+    // Kamerbrieven met een ontwerp in voorhang (woorden uit config.json, "voorhang"); een brief telt één keer per onderwerp en dag
+    // (dezelfde brief staat soms onder twee Kamerstukken)
+    let voorhangRijen = null;
+    const voorhang = () => voorhangRijen ||= (() => {
+      const { woorden = [], niet = [] } = (data.config || {}).voorhang || {}, ja = new RegExp(woorden.join("|"), "i"), nee = new RegExp(niet.join("|"), "i"), gezien = new Set();
+      return (data.stukken || []).filter((x) => {
+        const t = `${x.onderwerp || ""} ${x.titel || ""}`, k = `${x.onderwerp}|${x.datum}`;
+        if (x.soort !== "Brief regering" || !woorden.length || !ja.test(t) || (niet.length && nee.test(t)) || gezien.has(k)) return false;
+        gezien.add(k); return true;
+      }).map((x) => ({ ...x, voorhang: true, onderwerp: (x.onderwerp || x.titel).replace(/^Voorhang\s+/i, "").replace(/^./, (c) => c.toUpperCase()) }));
+    })();
+
+    return { wetStb, wetActiviteiten, wetFase, wetFaseDatums, wetStatus, wetStappen, ingediendBij, motiesBij, stemStand, rijVan, netBinnen, samenvattingVan, kerndoc, verwijzingen: verwijzingenVan, tijdlijn, stemItems, komend, aangevraagd, tweeminuten, voorhang };
   }
 
-  return { maak, vervaltAangehouden, volgordeKey, opK, stemTabellen, kamerstukkenVan, plusDagen, tijdNL, actTijd, commissieNaam, tkActLink, tkPlenair, wetDelen, docDelen, verwijzingen, ANTWOORD_TERMIJN, dagenTot, vraagStand, zonderVoorletters, GEEN_ANTWOORD, isVraag, isBrief, vraagRijen, stukRij, WET_FASEN, WET_STAPPEN, AFGEDAAN };
+  return { maak, amvbFase, VOORHANG_DAGEN, soortTekst, commissieWaarden, COMMISSIES_VAST, ENKELVOUD, vervaltAangehouden, volgordeKey, opK, stemTabellen, kamerstukkenVan, plusDagen, tijdNL, actTijd, commissieNaam, tkActLink, tkPlenair, wetDelen, docDelen, verwijzingen, ANTWOORD_TERMIJN, dagenTot, vraagStand, zonderVoorletters, GEEN_ANTWOORD, isVraag, isBrief, vraagRijen, stukRij, WET_FASEN, WET_STAPPEN, AFGEDAAN };
 });

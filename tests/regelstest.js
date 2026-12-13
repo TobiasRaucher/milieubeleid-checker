@@ -259,6 +259,33 @@ is(R.vervaltAangehouden({ uitslag: "aangenomen", besluiten: [] }), "", "niet aan
   is(v("Een titel zonder verwijzing"), [], "verwijzingen: niets");
 }
 
+// AMvB in voorhang: brieven uit config.json ("voorhang"), een per onderwerp en dag, het voorvoegsel "Voorhang " weg
+{
+  const config = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "pipeline/config.json"), "utf8"));
+  const brief = (id, onderwerp, datum, soort = "Brief regering") => ({ id, soort, onderwerp, datum });
+  const stukken = [brief("1", "Voorhang ontwerpbesluit Omgevingsregeling", "2026-11-20"), brief("2", "Voorhang ontwerpbesluit Omgevingsregeling", "2026-11-20"),
+    brief("3", "Voorhang ontwerpbesluit overslaan; kennisgeving overslaan", "2026-11-21"), brief("4", "Brief over het weer", "2026-11-22"), brief("5", "Voorhang AMvB", "2026-11-23", "Schriftelijke vragen")];
+  const rijen = R.maak({ stukken, config }).voorhang();
+  is(rijen.map((x) => [x.id, x.onderwerp, x.voorhang]), [["1", "Ontwerpbesluit Omgevingsregeling", true]], "voorhang: selectie, dubbele, uitsluiting, voorvoegsel");
+  is(R.maak({ stukken }).voorhang(), [], "voorhang: zonder config niets");
+  is(R.amvbFase({}, "2026-12-13"), "Vastgesteld", "amvbFase Staatsblad");
+  const x = { voorhang: true, datum: "2026-11-15" }; // 15 nov + 28 dagen = 13 dec
+  is([R.amvbFase(x, "2026-12-13"), R.amvbFase(x, "2026-12-14")], ["In voorhang", "Voorhang voorbij"], "amvbFase grens van 28 dagen");
+}
+
+// agenda-indeling: soort in het enkelvoud en de waarden van het filter Commissie
+{
+  const cd = { type: "Commissiedebat", a: { Voortouwnaam: "vaste commissie voor Klimaat en Groene Groei", Voortouwafkorting: "K&GG" } };
+  is(R.commissieWaarden({ type: "Plenair debat", a: { Voortouwafkorting: "TK" } }), ["Plenair"], "commissieWaarden plenair");
+  is(R.commissieWaarden(cd), ["Klimaat en Groene Groei"], "commissieWaarden commissiedebat");
+  is(R.commissieWaarden({ type: "Plenair debat (wetgeving)", a: { Voortouwnaam: "vaste commissie voor Infrastructuur en Waterstaat", Voortouwafkorting: "I&W" } }), ["Plenair", "Infrastructuur en Waterstaat"], "commissieWaarden wetsbehandeling");
+  is(R.soortTekst({ type: "Plenair debat" }), "Plenair debat", "soortTekst plenair debat");
+  is(R.soortTekst({ type: "Tweeminutendebat" }), "Tweeminutendebat", "soortTekst meervoud naar enkelvoud");
+  is(R.soortTekst({ type: "Plenair debat (wetgeving)" }), "Wetsbehandeling", "soortTekst wetsbehandeling");
+  is([R.soortTekst({ type: "Notaoverleg" }), R.soortTekst({ type: "Wetgevingsoverleg" })], ["Notaoverleg", "Wetgevingsoverleg"], "soortTekst NO/WGO houdt eigen naam");
+  is(R.soortTekst({ type: "Mijlpaal", eigen: true }), "Mijlpaal", "soortTekst eigen mijlpaal");
+}
+
 const M = R.maak(data, {}), toegestaan = new Set([...R.WET_FASEN.slice(0, 3).map((f) => f[0].toLowerCase() + f.slice(1)), "Eerste Kamer", ...R.AFGEDAAN]);
 const wetten = data.zaken.filter((z) => /wetgeving/i.test(z.soort));
 for (const z of wetten) if (!toegestaan.has(M.wetStatus(z))) { fout++; console.log(`FOUT status ${z.nummer}: ${M.wetStatus(z)}`); }
