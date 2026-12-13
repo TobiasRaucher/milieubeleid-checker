@@ -374,9 +374,8 @@
       if (!dagen.has(dag)) dagen.set(dag, []);
       if (item) dagen.get(dag).push(item);
     };
-    // Komend: inbrengtermijnen staan onder een eigen kop boven de tijdlijn (13 dec 2026); Geweest houdt ze in de tijdlijn
-    const inbreng = terug || aan ? [] : items.filter((i) => i.inbreng && !nuVoorbij(i, nu)).sort(opK);
-    if (!aan) { for (const i of items) if (terug || !i.inbreng) voeg(i.datum, i); if (!terug) voeg(VANDAAG, null); }
+    // inbrengtermijnen staan in de tijdlijn op de dag van de deadline (Tobias, 13 dec 2026: een apart blok bovenin maakte de overgang onoverzichtelijk)
+    if (!aan) { for (const i of items) voeg(i.datum, i); if (!terug) voeg(VANDAAG, null); }
     const dezeWeek = maandagVan(VANDAAG);
     const volgorde = (a, b) => (terug ? b.localeCompare(a) : a.localeCompare(b));
     // een regel: tijd (met Eerstvolgend), inhoud (meta met thema's, titel) en rechts de uitklapknop; de uitgeklapte inhoud over de volle breedte
@@ -436,7 +435,6 @@
           : `<p class="empty">${afGefilterd() ? `Niets met deze filters <button type="button" class="linkknop" data-wisalles>Filters wissen</button>` : "Geen aangevraagde debatten zonder datum"}</p>`}`;
     } else el.innerHTML = `
       ${afGefilterd() ? `<p class="small muted telregel">${nl(items.length)} ${items.length === 1 ? "item" : "items"} ${terug ? "sinds het begin van de Kamerperiode" : "vanaf vandaag"}${S.af.commissie.length === 1 && commissieRegel(S.af.commissie[0]) ? `<br>${commissieRegel(S.af.commissie[0])}` : ""}</p>` : ""}
-      ${inbreng.length ? `<h3 class="groepkop">Inbreng</h3><div class="tijdlijn">${[...new Set(inbreng.map((i) => i.datum))].sort().map((dag) => `<div class="tl-dag"><div class="tl-datum"><span class="dag">${dagKort(dag)}</span></div><ul class="tl-lijst">${inbreng.filter((i) => i.datum === dag).map(regel).join("")}</ul></div>`).join("")}</div>` : ""}
       <div class="tijdlijn">${weekHtml || `<p class="empty">${afGefilterd() ? `Niets met deze filters <button type="button" class="linkknop" data-wisalles>Filters wissen</button>` : "Niets in deze periode"}</p>`}</div>
       ${terug ? `<p class="small muted">Begin van de Kamerperiode (${fmtKort(start)})</p><a class="knop naar-ander" href="${esc(afUrl(""))}" data-modus="">Naar komende vergaderingen</a>` : ""}
       ${vaagHier.length ? `<h3 class="groepkop">Mijlpalen zonder vaste dag</h3><ul class="list">${vaagHier.map((i) => `<li>${i.url ? `<a class="ltitel" href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.titel)}</a>` : `<span class="ltitel">${esc(i.titel)}</span>`}<div class="regelmeta"><span class="datum">${fmtDatum(i.datum)}</span>${soortTag(i.type)}${bronSpan(i)}</div>${themaChips(i.thema, S.af.thema)}</li>`).join("")}</ul>` : ""}`;
