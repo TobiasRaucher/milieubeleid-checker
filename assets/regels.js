@@ -140,6 +140,37 @@
     return uit.sort((a, b) => a[0] - b[0]);
   }
 
+  // de kerndocumenten (plannen, rapporten, begrotingen, uitspraken) in een titel: [begin, eind, adres, "Kerndocumenten"]. docs: de reeksen
+  // ({id, groep, titel, alias, afkorting, eerder}) van groepen op een eigen tab; bezet: al gevonden delen (wetDelen). Voorzichtig: de volledige titel
+  // zonder jaar of haakjes (minstens 11 tekens, zodat Najaarsnota meedoet, hoofdletters maakt niet uit) of een afkorting van één woord in hoofdletters; elk document één keer.
+  const DOC_NIET = new Set(["WKR"]); // een organisatie, geen document
+  const jaarVan = (d) => d.jaar || (/(\d{4})(?:-\d{4})?$/.exec(d.titel) || [])[1];
+  function docDelen(t, docs, bezet = []) {
+    const kans = [];
+    for (const d of docs) {
+      const adres = `#kerndocumenten/${d.groep}?open=${encodeURIComponent(d.id)}`, jaren = new Set([d, ...(d.eerder || [])].map((e) => String(jaarVan(e))));
+      for (const naam of [d.titel, ...(d.alias || [])]) {
+        const kort = naam.replace(/ \(.*$/, "").replace(/\s+\d{4}(?:-\d{4})?$/, "").trim();
+        if (kort.length >= 11) kans.push({ kort, i: "i", adres, jaren, id: d.id });
+      }
+      if (/^[A-Z]{3,}$/.test(d.afkorting || "") && !DOC_NIET.has(d.afkorting)) kans.push({ kort: d.afkorting, i: "", adres, jaren, id: d.id });
+    }
+    const uit = [], gehad = new Set();
+    for (const k of kans.sort((a, b) => b.kort.length - a.kort.length)) {
+      if (gehad.has(k.id)) continue;
+      const re = new RegExp(`(?<![\\wë])${k.kort.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/\s+/g, "\\s+")}(?![\\wë])`, k.i + "g");
+      for (const m of t.matchAll(re)) {
+        let n = m.index + m[0].length;
+        const jaar = /^\s+((?:19|20)\d\d)(?![\d\/-])/.exec(t.slice(n)); // "KEV 2025": de editie van dat jaar, als er een is
+        if (jaar && k.jaren.has(jaar[1])) n += jaar[0].length;
+        if ([...bezet, ...uit].some((x) => m.index < x[1] && n > x[0])) continue;
+        uit.push([m.index, n, k.adres, "Kerndocumenten"]); gehad.add(k.id);
+        break;
+      }
+    }
+    return uit.sort((a, b) => a[0] - b[0]);
+  }
+
   // Kamervragen: het kabinet heeft 21 dagen om te antwoorden; r: {vraag, antwoorden, uitstel, datum} (een rij van vraagRijen())
   const ANTWOORD_TERMIJN = 21;
   const dagenTot = (van, tot) => Math.round((Date.parse(tot) - Date.parse(van)) / 864e5);
@@ -484,5 +515,5 @@
     return { wetStb, wetActiviteiten, wetFase, wetFaseDatums, wetStatus, wetStappen, ingediendBij, motiesBij, stemStand, rijVan, netBinnen, samenvattingVan, tijdlijn, stemItems, komend, aangevraagd, tweeminuten };
   }
 
-  return { maak, vervaltAangehouden, volgordeKey, opK, stemTabellen, kamerstukkenVan, plusDagen, tijdNL, actTijd, commissieNaam, tkActLink, tkPlenair, wetDelen, ANTWOORD_TERMIJN, dagenTot, vraagStand, zonderVoorletters, GEEN_ANTWOORD, isVraag, isBrief, vraagRijen, stukRij, WET_FASEN, WET_STAPPEN, AFGEDAAN };
+  return { maak, vervaltAangehouden, volgordeKey, opK, stemTabellen, kamerstukkenVan, plusDagen, tijdNL, actTijd, commissieNaam, tkActLink, tkPlenair, wetDelen, docDelen, ANTWOORD_TERMIJN, dagenTot, vraagStand, zonderVoorletters, GEEN_ANTWOORD, isVraag, isBrief, vraagRijen, stukRij, WET_FASEN, WET_STAPPEN, AFGEDAAN };
 });

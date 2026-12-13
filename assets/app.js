@@ -496,9 +496,11 @@
   };
   // de wetten uit de titel als links in de uitgeklapte rij (de titel zelf heeft in een lijst geen eigen links; UI-plan batch 6)
   // ook in de uitgeklapte agenda (agenda.js, via MRKern.gaatOver): elk adres één keer
-  const gaatOver = (titel) => {
-    const t = (titel || "").replace(/\s+/g, " ").trim(), gehad = new Set();
-    const links = wetDelen(t).filter(([, , adres]) => adres && !gehad.has(adres) && gehad.add(adres)).map(([i, n, adres, waar]) => waar === "EUR-Lex" ? extLink(adres, t.slice(i, n)) : `<a href="${esc(adres)}">${esc(t.slice(i, n))}</a>`);
+  // ook de kerndocumenten (rapporten, plannen, begrotingen, uitspraken; MRRegels.docDelen) naar hun eigen rij; zelf: het adres van de rij waar de regel in staat (geen link naar jezelf)
+  const gaatOver = (titel, zelf) => {
+    const t = (titel || "").replace(/\s+/g, " ").trim(), gehad = new Set(), wetten = wetDelen(t), tabs = new Set(kdTabs().map((g) => g.id));
+    const delen = [...wetten, ...window.MRRegels.docDelen(t, kdData().reeksen.filter((d) => tabs.has(d.groep)), wetten)].sort((a, b) => a[0] - b[0]);
+    const links = delen.filter(([, , adres]) => adres && adres !== zelf && !gehad.has(adres) && gehad.add(adres)).map(([i, n, adres, waar]) => waar === "EUR-Lex" ? extLink(adres, t.slice(i, n)) : `<a href="${esc(adres)}">${esc(t.slice(i, n))}</a>`);
     return links.length ? `<p>Gaat over ${links.join(", ")}</p>` : "";
   };
   window.MRKern.gaatOver = gaatOver;

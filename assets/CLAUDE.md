@@ -190,6 +190,10 @@ ontbreekt; voetnoten in een kaartje bij het cijfer; vanaf 3 tussenkoppen een inh
   van een wetsvoorstel is vet (`wetDelen()`, `wetTitel()`): Nederlandse wetten linken naar die rij (`geldendeWet()`: op titel of `alias`),
   EU-recht naar EUR-Lex (CELEX berekend uit soort en nummer; zonder nummer via `EU_NAMEN`). EU-recht staat niet op Geldende wetten.
   Een nieuwe Nederlandse wet in een titel: rij toevoegen in `data/kerndocumenten.json` (groep `wet`), BWBR-nummer controleren.
+- "Gaat over" (`gaatOver()` in app.js, `window.MRKern.gaatOver`) staat bovenaan elke uitgeklapte tabelrij (`bindTabel` in `tabel.js` zet hem uit de tekst
+  van de titelcel; een detail met al een "Gaat over" krijgt hem niet dubbel) en in de uitgeklapte Agenda. Naast wetten en EU-recht ook kerndocumenten
+  en rapporten (`MRRegels.docDelen()`): volledige titel zonder jaar (minstens 12 tekens) of een afkorting van één woord in hoofdletters (niet `WKR`),
+  naar `#kerndocumenten/<groep>?open=<id>`; een link naar de rij zelf wordt weggelaten.
 - Links via het Kamerstuknummer (`MRThemas.tkUrl`); OpenTK alleen als tweede link in de details.
 
 ## Agenda (`#agenda`)

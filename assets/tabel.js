@@ -219,7 +219,12 @@
       if (open) { nxt.classList.add("weg"); setTimeout(() => nxt.remove(), 150); } // vervaagt eerst (--d-kort), zoals hij binnenkwam
       else {
         const d = document.createElement("tr"); d.className = "detail";
-        d.innerHTML = `<td colspan="${n}">${def.detail(rows[+tr.dataset.i])}</td>`;
+        const z = rows[+tr.dataset.i];
+        let html = def.detail(z);
+        // overal "Gaat over" (wetten, EU-recht, kerndocumenten in de titel) bovenaan; Wetsvoorstellen en Agenda hebben hem al
+        const go = html.includes("Gaat over ") ? "" : window.MRKern.gaatOver?.(tr.querySelector("td.ond")?.textContent, `#${def.tab}?open=${encodeURIComponent(def.sleutel(z))}`) || "";
+        html = /^\s*<div class="mdetail">/.test(html) ? html.replace(/^(\s*<div class="mdetail">)/, (m) => m + go) : go + html;
+        d.innerHTML = `<td colspan="${n}">${html}</td>`;
         tr.after(d);
         vulTeksten(d);
       }

@@ -236,6 +236,17 @@ const data = { zaken: lees("data/tk/zaken.json"), activiteiten: lees("data/tk/ac
 is(R.vervaltAangehouden({ uitslag: "aangehouden", besluiten: [{ soort: "Stemmen - aangehouden", datum: "2026-10-01" }, { soort: "Stemmen - aangehouden (al tijdens debat)", datum: "2026-12-09" }] }), "2027-03-03", "vervalt aangehouden motie");
 is(R.vervaltAangehouden({ uitslag: "aangenomen", besluiten: [] }), "", "niet aangehouden");
 
+// kerndocumenten in een titel (docDelen): volledige titel zonder jaar, afkorting alleen in hoofdletters en niet WKR, editie van het genoemde jaar
+{
+  const docs = [{ id: "kev-2026", groep: "rapporten", titel: "Klimaat- en Energieverkenning 2026", afkorting: "KEV", eerder: [{ titel: "Klimaat- en Energieverkenning 2025" }] },
+    { id: "wkr-x", groep: "rapporten", titel: "Advies X", afkorting: "WKR" }, { id: "mn", groep: "begroting", titel: "Miljoenennota 2027", afkorting: "MN" }];
+  const dd = (t) => R.docDelen(t, docs).map(([i, n, a]) => [t.slice(i, n), a]);
+  is(dd("Brief over de KEV 2025 en de kev"), [["KEV 2025", "#kerndocumenten/rapporten?open=kev-2026"]], "docDelen afkorting en editie");
+  is(dd("Over de klimaat- en energieverkenning (KEV)").map((x) => x[0]), ["klimaat- en energieverkenning"], "docDelen titel, elk document één keer");
+  is(dd("De WKR en de Miljoenennota 2030").map((x) => x[0]), ["Miljoenennota"], "docDelen WKR en MN niet, jaar zonder editie niet mee");
+  is(dd("Gekev en KEVs"), [], "docDelen woordgrens");
+}
+
 const M = R.maak(data, {}), toegestaan = new Set([...R.WET_FASEN.slice(0, 3).map((f) => f[0].toLowerCase() + f.slice(1)), "Eerste Kamer", ...R.AFGEDAAN]);
 const wetten = data.zaken.filter((z) => /wetgeving/i.test(z.soort));
 for (const z of wetten) if (!toegestaan.has(M.wetStatus(z))) { fout++; console.log(`FOUT status ${z.nummer}: ${M.wetStatus(z)}`); }
