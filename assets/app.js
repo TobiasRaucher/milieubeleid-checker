@@ -495,11 +495,14 @@
     return href ? `<a class="ltitel wet" href="${href}">${html}</a>` : html;
   };
   // de wetten uit de titel als links in de uitgeklapte rij (de titel zelf heeft in een lijst geen eigen links; UI-plan batch 6)
-  const wettenInTitel = (z) => {
-    const t = (z.titel || z.onderwerp || "").replace(/\s+/g, " ").trim();
-    const links = wetDelen(t).filter(([, , adres]) => adres).map(([i, n, adres, waar]) => waar === "EUR-Lex" ? extLink(adres, t.slice(i, n)) : `<a href="${esc(adres)}">${esc(t.slice(i, n))}</a>`);
+  // ook in de uitgeklapte agenda (agenda.js, via MRKern.gaatOver): elk adres één keer
+  const gaatOver = (titel) => {
+    const t = (titel || "").replace(/\s+/g, " ").trim(), gehad = new Set();
+    const links = wetDelen(t).filter(([, , adres]) => adres && !gehad.has(adres) && gehad.add(adres)).map(([i, n, adres, waar]) => waar === "EUR-Lex" ? extLink(adres, t.slice(i, n)) : `<a href="${esc(adres)}">${esc(t.slice(i, n))}</a>`);
     return links.length ? `<p>Gaat over ${links.join(", ")}</p>` : "";
   };
+  window.MRKern.gaatOver = gaatOver;
+  const wettenInTitel = (z) => gaatOver(z.titel || z.onderwerp);
   const WET_DEF = {
     tab: "wetgeving", eenheid: "wetsvoorstellen", knopLabel: "Details",
     rijen: () => wetsvoorstellenTK(),
