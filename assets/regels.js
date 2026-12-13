@@ -401,6 +401,14 @@
       const eigen = eigenAgenda(data).map((i) => ({
         id: "", datum: i.datum, k: volgordeKey(sortKey(i.datum), i.tijd), tijd: i.tijd || "", type: i.type || "Mijlpaal", titel: i.titel, eigen: true, url: i.url, bron: i.bron, brondatum: i.brondatum, citaat: i.citaat,
         commissie: "", ministerie: [], thema: TH.agenda(i), gepland: true }));
+      // vragenuur: elke dinsdag om 14:00; elke mondelinge vraag over milieu is een eigen regel (de activiteit Vragenuur zelf
+      // haalt de pipeline niet op: die gaat niet per onderwerp)
+      const vandaag = dagNL(new Date());
+      for (const x of data.stukken || []) {
+        if (x.soort !== "Mondelinge vragen" || !isDatum(x.datum)) continue;
+        items.push({ id: "v-" + x.id, datum: x.datum, k: volgordeKey(x.datum, "14:00"), tijd: "14:00", type: "Vragenuur", titel: x.onderwerp || x.titel,
+          commissie: "Plenaire vergadering", ministerie: [x.ministerie].filter(Boolean), thema: TH.stuk(x), gepland: x.datum >= vandaag, url: MRThemas.lijstHref("kamervragen", x.id) });
+      }
       return (_ti = { vast: [...items, ...eigen.filter((i) => isDatum(i.datum))].sort(opK), vaag: eigen.filter((i) => !isDatum(i.datum)).sort(opK) });
     }
 
