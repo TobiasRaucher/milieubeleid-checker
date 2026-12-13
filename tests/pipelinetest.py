@@ -257,5 +257,19 @@ _pe = fetch_tk.petities("2025-11-12")
 fetch_tk.odata = _oud
 gelijk([(x["id"], x["organisatie"], x["commissie"], x["link"].endswith("details?id=P1")) for x in _pe], [("P1", "WISE", "Vaste commissie voor X", True)], "petities: selectie")
 
+# datum_uit_tekst en kies_activiteit (gedeeld door pp_koppel en verslag_koppel)
+gelijk([fetch_tk.datum_uit_tekst(x) for x in ("d.d. 11 maart 2026", "gehouden op 5 December 2025, over X", "geen datum", None)], ["2026-03-11", "2025-12-05", None, None], "datum_uit_tekst")
+_ka = lambda n, o: {"Nummer": n, "Onderwerp": o}
+_k = [_ka("A", "Stikstof en landbouw"), _ka("B", "Klimaat en energie transitie"), _ka("C", "Klimaat en energie transitie")]
+gelijk(fetch_tk.kies_activiteit(_k, "klimaat energie")["Nummer"], "B", "kies_activiteit: eerste bij gelijke stand")
+gelijk(fetch_tk.kies_activiteit(_k, "klimaat"), None, "kies_activiteit: één woord gemeen is te weinig")
+gelijk(fetch_tk.kies_activiteit([_ka("A", "Water")], "water")["Nummer"], "A", "kies_activiteit: onderwerp van één woord")
+gelijk(fetch_tk.kies_activiteit(_k, "briefing klimaat energie", ("briefing",))["Nummer"], "B", "kies_activiteit: stopwoord")
+gelijk(fetch_tk.kies_activiteit([_ka("A", "Herdruk")], "herdruk")["Nummer"], "A", "kies_activiteit: zonder stopwoord telt het woord")
+gelijk(fetch_tk.kies_activiteit([_ka("A", "Herdruk")], "x", ("herdruk",), nul_ok=True, stop_ook_act=True)["Nummer"], "A", "kies_activiteit: nul gemeen met nul_ok")
+gelijk(fetch_tk.kies_activiteit([_ka("A", "Herdruk")], "x", ("herdruk",), stop_ook_act=True), None, "kies_activiteit: nul gemeen zonder nul_ok")
+gelijk(fetch_tk.per_dag_van([{"Soort": "Hoorzitting", "Datum": "2026-03-11T10:00:00Z", "Nummer": 1}, {"Soort": "Debat", "Datum": "2026-03-11T10:00:00Z"}, {"Soort": "Hoorzitting"}], ("Hoorzitting",)),
+       {"2026-03-11": [{"Soort": "Hoorzitting", "Datum": "2026-03-11T10:00:00Z", "Nummer": 1}]}, "per_dag_van")
+
 print("\n".join(fouten) if fouten else "pipelinetest: goed")
 sys.exit(1 if fouten else 0)

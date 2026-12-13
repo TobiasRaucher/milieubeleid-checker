@@ -247,6 +247,18 @@ is(R.vervaltAangehouden({ uitslag: "aangenomen", besluiten: [] }), "", "niet aan
   is(dd("Gekev en KEVs"), [], "docDelen woordgrens");
 }
 
+// "Gaat over" (verwijzingen): wet, EU-recht (extern), kerndocument, elk adres één keer, zelf overgeslagen, op volgorde in de titel
+{
+  const reeksen = { wetten: [{ id: "wm", groep: "wet", titel: "Wet milieubeheer" }], docs: [{ id: "kev-2026", groep: "rapporten", titel: "Klimaat- en Energieverkenning 2026", afkorting: "KEV" }] };
+  const v = (t, zelf) => R.verwijzingen(t, reeksen, zelf).map((x) => [x.tekst, x.adres, x.extern]);
+  is(v("Wijziging van de Wet milieubeheer"), [["Wet milieubeheer", "#wetgeving/wetten?open=wm", false]], "verwijzingen wet");
+  is(v("Wijziging van de Wet milieubeheer en Verordening (EU) 2018/1999").map((x) => [x[0], x[2]]), [["Wet milieubeheer", false], ["Verordening (EU) 2018/1999", true]], "verwijzingen EU-recht extern, op volgorde");
+  is(v("Brief over de KEV 2026"), [["KEV 2026", "#kerndocumenten/rapporten?open=kev-2026", false]], "verwijzingen kerndocument");
+  is(v("Wijziging van de Wet milieubeheer en de Wet milieubeheer").length, 1, "verwijzingen: elk adres één keer");
+  is(v("Wijziging van de Wet milieubeheer", "#wetgeving/wetten?open=wm"), [], "verwijzingen: zelf overgeslagen");
+  is(v("Een titel zonder verwijzing"), [], "verwijzingen: niets");
+}
+
 const M = R.maak(data, {}), toegestaan = new Set([...R.WET_FASEN.slice(0, 3).map((f) => f[0].toLowerCase() + f.slice(1)), "Eerste Kamer", ...R.AFGEDAAN]);
 const wetten = data.zaken.filter((z) => /wetgeving/i.test(z.soort));
 for (const z of wetten) if (!toegestaan.has(M.wetStatus(z))) { fout++; console.log(`FOUT status ${z.nummer}: ${M.wetStatus(z)}`); }

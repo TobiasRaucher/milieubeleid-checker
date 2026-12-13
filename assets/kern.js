@@ -94,10 +94,31 @@
   const SOORT_PAGINA = { Kamerbrief: "#brieven", Kamervragen: "#vragen", "Antwoord Kamervragen": "#vragen", "Feitelijke vragen": "#verzoeken?vorm=Feitelijke%20vragen", "Schriftelijk overleg": "#debatten?soort=Schriftelijk%20overleg", Commissieverzoek: "#verzoeken", Motie: "#moties", Amendement: "#amendementen", Wetsvoorstel: "#wetgeving", Stemmingen: "#moties" };
   const soortTag = (soort, href = SOORT_PAGINA[soort]) => (href ? `<a class="tag" href="${esc(href)}">${esc(soort)}</a>` : `<span class="tag">${esc(soort)}</span>`);
 
-  let _zaakNr = null;
-  const zaakVanNr = (n) => (_zaakNr ||= new Map((S.data.zaken || []).map((z) => [z.nummer, z]))).get(n);
-  let _actNr = null;
-  const actVanNr = (n) => (_actNr ||= new Map((S.data.activiteiten || []).map((a) => [a.Nummer, a]))).get(n);
+  // opzoektabel op sleutel, onthouden op de lijst zelf: wordt de data opnieuw geladen, dan is het een andere lijst en bouwt hij opnieuw
+  const _per = new WeakMap(), LEEG = new Map();
+  const per = (naam, lijst, sleutel) => {
+    if (!lijst) return LEEG;
+    let m = _per.get(lijst); if (!m) _per.set(lijst, m = {});
+    return m[naam] ||= new Map(lijst.map((x) => [sleutel(x), x]));
+  };
+  const zaakVanNr = (n) => per("zaak", S.data.zaken, (z) => z.nummer).get(n);
+  const actVanNr = (n) => per("act", S.data.activiteiten, (a) => a.Nummer).get(n);
+  const verslagVan = (a) => per("verslag", S.data.verslagen, (v) => v.activiteit).get(a.Nummer);
+  const ppVanId = (id) => id && per("pp", S.data.positionpapers, (x) => x.id).get(id);
+  // position papers bij een vergadering, ook die van een verplaatste of geannuleerde keer van hetzelfde gesprek (de Kamer zet "(VERPLAATST NAAR ...)" achter het onderwerp)
+  const kaalOnderwerp = (o) => (o || "").replace(/\s*\((VERPLAATST|GEANNULEERD|UITGESTELD)\b[^)]*\)\s*$/i, "").trim().toLowerCase();
+  const ppBij = (a) => (a.Nummer ? (S.data.positionpapers || []).filter((x) => {
+    if (x.activiteit === a.Nummer) return true;
+    const b = actVanNr(x.activiteit);
+    return !!b && b.Status !== "Gepland" && b.Status !== "Uitgevoerd" && b.Soort === a.Soort && b.Voortouwafkorting === a.Voortouwafkorting && kaalOnderwerp(b.Onderwerp) === kaalOnderwerp(a.Onderwerp);
+  }) : []);
+  const minderBeweging = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // "A, B en C"
+  const opsomming = (xs) => (xs.length > 1 ? `${xs.slice(0, -1).join(", ")} en ${xs[xs.length - 1]}` : xs.join(""));
+  // "1 motie", "4 moties"
+  const telwoord = (n, een, meer) => `${nl(n)} ${n === 1 ? een : meer}`;
+  // "Gaat over:" met de rijen van S.regels.verwijzingen (wetten, EU-recht, kerndocumenten in een titel); leeg als er geen zijn
+  const gaatOverHtml = (rijen) => (rijen.length ? `<div class="mstemming gaatover"><p class="mtelling">Gaat over:</p><ul class="mstappen">${rijen.map((r) => `<li>${r.extern ? extLink(r.adres, r.tekst) : `<a href="${esc(r.adres)}">${esc(r.tekst)}</a>`}</li>`).join("")}</ul></div>` : "");
   // "di 17 nov"
   const dagKort = (dag) => `${WEEKDAGEN[new Date(dag + "T12:00:00").getDay()].slice(0, 2).toLowerCase()} ${+dag.slice(8)} ${MAANDEN_KORT[+dag.slice(5, 7) - 1]}`;
   // ministeries voluit, ook in de grijze regel (Tobias, 11 dec 2026: geen afkortingen die niet iedereen kent)
@@ -157,5 +178,5 @@
   // de rij van een Kamerbrief, vraag of antwoord op de site (S.regels.rijVan)
   const stukHref = (x, slug) => lijstHref(...S.regels.rijVan(x), slug);
 
-  window.MRKern = Object.assign(K, { S, minKort, $, esc, MAANDEN_KORT, MAANDEN, VANDAAG, NIEUW_VANAF, grensIndex, termijn, WEEKDAGEN, GRENS_LABEL, fmtDatum, fmtKort, fmtDag, dagKop, bronSpan, fmtTijdstip, nl, hoofd, klein, ico, sortKey, load, uitslagPill, uniek, soortTag, extLink, zaakVanNr, actVanNr, dagKort, stemStatus, themaChips, opAgenda, statusPill, onthoud, laadTeksten, motiesEnAmendementen, eersteIndiener, naamFractie, indienerKort, APPRECIATIES, appreciatie, stukHref });
+  window.MRKern = Object.assign(K, { S, minKort, $, esc, MAANDEN_KORT, MAANDEN, VANDAAG, NIEUW_VANAF, grensIndex, termijn, WEEKDAGEN, GRENS_LABEL, fmtDatum, fmtKort, fmtDag, dagKop, bronSpan, fmtTijdstip, nl, hoofd, klein, ico, sortKey, load, uitslagPill, uniek, soortTag, extLink, zaakVanNr, actVanNr, verslagVan, ppVanId, ppBij, minderBeweging, opsomming, telwoord, gaatOverHtml, per, dagKort, stemStatus, themaChips, opAgenda, statusPill, onthoud, laadTeksten, motiesEnAmendementen, eersteIndiener, naamFractie, indienerKort, APPRECIATIES, appreciatie, stukHref });
 })();

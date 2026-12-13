@@ -3,7 +3,7 @@
    De items komen uit MRRegels (S.regels.tijdlijn); filters zoals de tabellen (assets/tabel.js). Laadt na tabel.js. */
 (function () {
   "use strict";
-  const { S, $, esc, VANDAAG, MAANDEN_KORT, WEEKDAGEN, fmtDatum, fmtKort, dagKop, bronSpan, nl, hoofd, uitslagPill, soortTag, extLink, zaakVanNr, actVanNr, stemStatus, themaChips, opAgenda, statusPill, onthoud, indienerKort, eersteIndiener, naamFractie, appreciatie, stukHref, dagKort } = window.MRKern;
+  const { S, $, esc, VANDAAG, MAANDEN_KORT, WEEKDAGEN, fmtDatum, fmtKort, dagKop, bronSpan, nl, hoofd, uitslagPill, soortTag, extLink, zaakVanNr, actVanNr, verslagVan, ppVanId, ppBij, minderBeweging, opsomming, telwoord, gaatOverHtml, stemStatus, themaChips, opAgenda, statusPill, onthoud, indienerKort, eersteIndiener, naamFractie, appreciatie, stukHref, dagKort } = window.MRKern;
   // tijd van een agendaregel: een bereik "10:00–14:00"; een inbrengtermijn ("tot 14:00" in de regels) leest als "uiterlijk 14:00"
   const tijdTekst = (i) => (i.tijd || "").startsWith("tot ") ? "uiterlijk " + i.tijd.slice(4) : (i.tijd || "") + (i.tijd && i.eind ? "–" + i.eind : "");
   const tijdHtml = (i) => (i.tijd || "").startsWith("tot ") ? `<span class="tl-pre">uiterlijk</span> ${esc(i.tijd.slice(4))}`
@@ -34,7 +34,6 @@
     if (!t) return "";
     return `<span>${t.Datum ? `Tweeminutendebat <a href="#agenda/a-${esc(t.Nummer)}">${dagKort(dagNL(new Date(t.Datum)))}</a>` : `<a href="#agenda?aangevraagd=1">Tweeminutendebat aangevraagd</a>`}</span>`;
   }
-  const minderBeweging = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // de tag toont het echte type; de link filtert op de vaste optie waar het onder valt (agendaType)
   const agendaTypeTag = (type, tekst = type) => (agendaType(type) ? soortTag(tekst, `#agenda?type=${encodeURIComponent(agendaType(type))}`) : soortTag(tekst));
@@ -243,24 +242,16 @@
   };
   // officieel verslag (data/tk/verslagen.json), net als de besluitenlijst een regel in de voet
   const verslagRegel = (a) => {
-    const v = (S._verslagPerAct ||= new Map((S.data.verslagen || []).map((x) => [x.activiteit, x]))).get(a.Nummer);
+    const v = verslagVan(a);
     return v && (v.link || v.docId) ? docRegel({ ...v, titel: v.onderwerp }, "Verslag") : "";
   };
   // position papers bij een gesprek (data/tk/positionpapers.json): links in de agendapunten, één regel per paper (Tobias, 13 dec 2026):
   // "Position paper T. Bouman d.d. 18 juni 2026" als link naar onze pagina, daarna "t.b.v. rondetafelgesprek ... d.d. ..." als tekst
-  const ppVanId = (id) => id && (S._ppPerId ||= new Map((S.data.positionpapers || []).map((x) => [x.id, x]))).get(id);
   const ppRegel = (x) => {
     const m = /^(.*?)\s+(t\.b\.v\.\s.*)$/i.exec((x.onderwerp || "").trim());
     const kop = (m ? m[1] : `Position paper ${x.organisatie || x.persoon || ""}`).trim();
     return `<li><a href="#positionpapers?open=${encodeURIComponent(x.id)}">${esc(kop)}${x.datum ? ` d.d. ${fmtDatum(x.datum)}` : ""}</a>${m ? ` ${esc(m[2])}` : ""}</li>`;
   };
-  // ook de papers van een verplaatste of geannuleerde keer van hetzelfde gesprek (de Kamer zet "(VERPLAATST NAAR ...)" achter het onderwerp)
-  const kaalOnderwerp = (o) => (o || "").replace(/\s*\((VERPLAATST|GEANNULEERD|UITGESTELD)\b[^)]*\)\s*$/i, "").trim().toLowerCase();
-  const ppBij = (a) => (a.Nummer ? (S.data.positionpapers || []).filter((x) => {
-    if (x.activiteit === a.Nummer) return true;
-    const b = actVanNr(x.activiteit);
-    return !!b && b.Status !== "Gepland" && b.Status !== "Uitgevoerd" && b.Soort === a.Soort && b.Voortouwafkorting === a.Voortouwafkorting && kaalOnderwerp(b.Onderwerp) === kaalOnderwerp(a.Onderwerp);
-  }) : []);
   // papers die niet al bij een agendapunt staan, als eigen blok links onder de agendapunten
   const ppLos = (a) => { const al = new Set(puntenVan(a).flatMap((ap) => (ap.stukken || []).map((st) => st.document))); return ppBij(a).filter((x) => !al.has(x.id)); };
   const ppSectie = (pp) => (pp.length ? `<section><h4>Position papers</h4><ul class="stukken">${pp.map(ppRegel).join("")}</ul></section>` : "");
@@ -268,12 +259,12 @@
     const al = inPunten(a); ms = ms.filter((z) => !al.has(z.nummer));
     const n = heeftAgenda(a) ? puntenVan(a).length : 0, open = samOpen.has(id), deelnemers = deelnemersBlok(a), transcript = gehoordLinks(a), tz = a.Nummer ? toezeggingenVan([a.Nummer]) : [], pp = ppBij(a);
     if (!n && !ms.length && !tz.length && !pp.length && !(deelnemers && transcript)) return "";
-    const npp = `${pp.length} position papers`.replace("1 position papers", "1 position paper");
-    const nm = `${ms.length} ${ms.length === 1 ? "motie" : "moties"}`;
-    const dicht = n && pp.length && !ms.length ? `Toon agenda en ${npp}` : n && ms.length ? `Toon agenda en ${nm}` : n ? `Toon agenda (${n} ${n === 1 ? "punt" : "punten"})` : pp.length && !ms.length ? `Toon ${npp}` : !ms.length ? (tz.length ? `Toon ${tz.length} ${tz.length === 1 ? "toezegging" : "toezeggingen"}` : "Toon deelnemers") : `Toon ${nm} (${ms.filter((z) => z.uitslag === "aangenomen").length} aangenomen)`;
-    const wat = n && pp.length && !ms.length ? `agenda en ${npp}` : n && ms.length ? "agenda en moties" : n ? "agenda" : ms.length ? "moties" : pp.length ? npp : tz.length ? "toezeggingen" : "deelnemers";
+    // de delen van de knop: [tekst bij Toon, tekst bij Verberg]; alleen wat er is, zonder deelnemers
+    const delen = [n && ["agenda", "agenda"], ms.length && [telwoord(ms.length, "motie", "moties"), "moties"], pp.length && [telwoord(pp.length, "position paper", "position papers")], tz.length && [telwoord(tz.length, "toezegging", "toezeggingen"), "toezeggingen"]].filter(Boolean);
+    const dicht = !delen.length ? "Toon deelnemers" : delen.length > 1 ? `Toon ${opsomming(delen.map((d) => d[0]))}` : n ? `Toon agenda (${telwoord(n, "punt", "punten")})` : ms.length ? `Toon ${delen[0][0]} (${ms.filter((z) => z.uitslag === "aangenomen").length} aangenomen)` : `Toon ${delen[0][0]}`;
+    const wat = opsomming(delen.map((d) => d[1] || d[0])) || "deelnemers";
     const inhoud0 = (n ? `<section><h4>Agendapunten${a.agendaGewijzigd ? ` (laatste wijziging: ${fmtKort(a.agendaGewijzigd)})` : ""}</h4>${deelAgenda(a, n)}${agendapuntenBlok(a)}</section>` : "") + (tz.length ? `<section><h4>Toezeggingen</h4>${toezeggingenLijst(tz)}</section>` : "") + (ms.length ? `<section><h4>Moties</h4>${motieLijst(ms)}</section>` : "");
-    const inhoud = inhoud0 && window.MRKern.gaatOver(a.Onderwerp) + inhoud0;
+    const inhoud = inhoud0 && gaatOverHtml(S.regels.verwijzingen(a.Onderwerp)) + inhoud0;
     const ppSec = ppSectie(ppLos(a));
     const zij = `${deelnemers ? `<section><h4>Deelnemers</h4><div class="deelnemers">${deelnemers}</div></section>` : ""}`;
     return `<button type="button" class="toggle knop licht" aria-expanded="${open}" aria-controls="b-${esc(id)}"><span class="pijltje" aria-hidden="true"></span><span class="dicht">${dicht}</span><span class="opn">Verberg ${wat}</span></button>

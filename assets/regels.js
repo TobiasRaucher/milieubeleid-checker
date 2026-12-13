@@ -171,6 +171,15 @@
     return uit.sort((a, b) => a[0] - b[0]);
   }
 
+  // "Gaat over" bij een titel: de wetten, het EU-recht en de kerndocumenten erin als rijen { tekst, adres, extern }, op volgorde in de titel.
+  // reeksen: { wetten, docs } (kerndoc() in maak); zelf: het adres van de rij waar het in staat (geen link naar jezelf); elk adres één keer
+  function verwijzingen(titel, reeksen, zelf) {
+    const t = (titel || "").replace(/\s+/g, " ").trim(), gehad = new Set(), wetten = wetDelen(t, reeksen.wetten);
+    return [...wetten, ...docDelen(t, reeksen.docs, wetten)].sort((a, b) => a[0] - b[0])
+      .filter(([, , adres]) => adres && adres !== zelf && !gehad.has(adres) && gehad.add(adres))
+      .map(([i, n, adres, waar]) => ({ tekst: t.slice(i, n), adres, extern: waar === "EUR-Lex" }));
+  }
+
   // Kamervragen: het kabinet heeft 21 dagen om te antwoorden; r: {vraag, antwoorden, uitstel, datum} (een rij van vraagRijen())
   const ANTWOORD_TERMIJN = 21;
   const dagenTot = (van, tot) => Math.round((Date.parse(tot) - Date.parse(van)) / 864e5);
@@ -404,6 +413,17 @@
       return items.sort((a, b) => b.datum.localeCompare(a.datum) || FEED_ORDE[a.soort] - FEED_ORDE[b.soort]);
     }
 
+    // de kerndocumenten (data/kerndocumenten.json plus begrotingen, rapporten en stukken): één keer; reeksen = de nieuwste editie per reeks.
+    // Voor "Gaat over": de wetten uit groep "wet", de documenten uit de groepen met een eigen tab (zonder pagina)
+    let _kd = null;
+    const kerndoc = () => _kd ||= (() => {
+      const alle = MRThemas.kerndocumenten(data.kerndocumenten, data.begrotingen, data.rapporten, data.stukken);
+      const groepen = ((data.kerndocumenten || {}).groepen || []).filter((g) => !g.verborgen), tabs = new Set(groepen.filter((g) => !g.pagina).map((g) => g.id));
+      const reeksen = MRThemas.kerndocReeksen(alle);
+      return { alle, groepen, reeksen, verwijs: { wetten: reeksen.filter((d) => d.groep === "wet"), docs: reeksen.filter((d) => tabs.has(d.groep)) } };
+    })();
+    const verwijzingenVan = (titel, zelf) => verwijzingen(titel, kerndoc().verwijs, zelf);
+
     let _sam = null;
     const samenvattingVan = (a) => (_sam ||= samenvattingPerActiviteit(data.debatten)).get(a.Nummer);
 
@@ -512,8 +532,8 @@
         .filter((i) => !slug || i.thema.includes(slug)).sort(opK);
     }
 
-    return { wetStb, wetActiviteiten, wetFase, wetFaseDatums, wetStatus, wetStappen, ingediendBij, motiesBij, stemStand, rijVan, netBinnen, samenvattingVan, tijdlijn, stemItems, komend, aangevraagd, tweeminuten };
+    return { wetStb, wetActiviteiten, wetFase, wetFaseDatums, wetStatus, wetStappen, ingediendBij, motiesBij, stemStand, rijVan, netBinnen, samenvattingVan, kerndoc, verwijzingen: verwijzingenVan, tijdlijn, stemItems, komend, aangevraagd, tweeminuten };
   }
 
-  return { maak, vervaltAangehouden, volgordeKey, opK, stemTabellen, kamerstukkenVan, plusDagen, tijdNL, actTijd, commissieNaam, tkActLink, tkPlenair, wetDelen, docDelen, ANTWOORD_TERMIJN, dagenTot, vraagStand, zonderVoorletters, GEEN_ANTWOORD, isVraag, isBrief, vraagRijen, stukRij, WET_FASEN, WET_STAPPEN, AFGEDAAN };
+  return { maak, vervaltAangehouden, volgordeKey, opK, stemTabellen, kamerstukkenVan, plusDagen, tijdNL, actTijd, commissieNaam, tkActLink, tkPlenair, wetDelen, docDelen, verwijzingen, ANTWOORD_TERMIJN, dagenTot, vraagStand, zonderVoorletters, GEEN_ANTWOORD, isVraag, isBrief, vraagRijen, stukRij, WET_FASEN, WET_STAPPEN, AFGEDAAN };
 });

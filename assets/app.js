@@ -2,7 +2,7 @@
 (function () {
   "use strict";
   // gedeelde bouwstenen (assets/kern.js)
-  const { S, $, esc, VANDAAG, NIEUW_VANAF, WEEKDAGEN, termijn, GRENS_LABEL, fmtDatum, fmtKort, fmtDag, dagKop, fmtTijdstip, nl, hoofd, klein, ico, load, uitslagPill, uniek, soortTag, extLink, zaakVanNr, dagKort, minKort, stemStatus, themaChips, onthoud, motiesEnAmendementen, eersteIndiener, naamFractie, indienerKort, APPRECIATIES, appreciatie, stukHref } = window.MRKern;
+  const { S, $, esc, VANDAAG, NIEUW_VANAF, WEEKDAGEN, termijn, GRENS_LABEL, fmtDatum, fmtKort, fmtDag, dagKop, fmtTijdstip, nl, hoofd, klein, ico, load, uitslagPill, uniek, soortTag, extLink, zaakVanNr, actVanNr, verslagVan, ppBij, minderBeweging, opsomming, telwoord, gaatOverHtml, dagKort, minKort, stemStatus, themaChips, onthoud, motiesEnAmendementen, eersteIndiener, naamFractie, indienerKort, APPRECIATIES, appreciatie, stukHref } = window.MRKern;
   // gedeelde regels (assets/themas.js): ook gebruikt door de zoekfunctie en de scripts in pipeline/
   const { dagNL, lijstHref, motieHref, wetHref, achternaam, korteTitel, kamerstuk, fractie, typeNaam, stukSoort, kamerstukLabel } = window.MRThemas;
   // regels over wetsvoorstellen, moties en vergaderingen (assets/regels.js); de functies met data worden in init() gezet
@@ -65,7 +65,6 @@
   GLIJ.className = "tab-glij"; GLIJ.setAttribute("aria-hidden", "true");
   NAV.prepend(GLIJ); NAV.classList.add("glij");
   let _glijGezet = false;
-  const minderBeweging = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
   // De aanduiding beweegt via een CSS-overgang op transform: die start altijd vanaf de huidige stand, dus snel wisselen blijft vloeiend.
   function zetGlij(animeer) {
     const a = NAV.querySelector(":scope > a.active, :scope > .tab-menu.active");
@@ -461,8 +460,6 @@
     if (!kol) return tabelPagina(def, paginaKop(titel), voet, hint, "", false, boven);
     return tabelPagina(def, paginaKop(kol.naam), voet, hint, kol.paginas.length > 1 ? schakelaar(kol.naam, kol.paginas, sleutel) : "", true, boven);
   }
-  // "A, B en C"
-  const opsomming = (xs) => (xs.length > 1 ? `${xs.slice(0, -1).join(", ")} en ${xs[xs.length - 1]}` : xs.join(""));
 
   /* ---------- Tekst van moties en amendementen, en de documentweergave (assets/document.js) ---------- */
 
@@ -486,25 +483,18 @@
   // de wetten in een titel (MRRegels.wetDelen), met de Geldende wetten uit Kerndocumenten
   const wetDelen = (t) => window.MRRegels.wetDelen(t, kdData().reeksen.filter((d) => d.groep === "wet"));
   // de titel met de wetten (en EU-recht) vet; in een lijst één link naar het wetsvoorstel, zonder href (de pagina zelf) platte tekst.
-  // Geen links in een titel (Tobias, 11 dec 2026): die staan onder "Gaat over" (wettenInTitel)
+  // Geen links in een titel (Tobias, 11 dec 2026): die staan onder "Gaat over"
+  const wetTekst = (z) => (z.titel || z.onderwerp || "").replace(/\s+/g, " ").trim();
   const wetTitel = (z, href = wetHref(z)) => {
-    const t = (z.titel || z.onderwerp || "").replace(/\s+/g, " ").trim();
+    const t = wetTekst(z);
     let pos = 0, html = "";
     for (const [i, n] of wetDelen(t)) { html += `${esc(t.slice(pos, i))}<strong>${esc(t.slice(i, n))}</strong>`; pos = n; }
     html += esc(t.slice(pos));
     return href ? `<a class="ltitel wet" href="${href}">${html}</a>` : html;
   };
-  // de wetten uit de titel als links in de uitgeklapte rij (de titel zelf heeft in een lijst geen eigen links; UI-plan batch 6)
-  // ook in de uitgeklapte agenda (agenda.js, via MRKern.gaatOver): elk adres één keer
-  // ook de kerndocumenten (rapporten, plannen, begrotingen, uitspraken; MRRegels.docDelen) naar hun eigen rij; zelf: het adres van de rij waar de regel in staat (geen link naar jezelf)
-  const gaatOver = (titel, zelf) => {
-    const t = (titel || "").replace(/\s+/g, " ").trim(), gehad = new Set(), wetten = wetDelen(t), tabs = new Set(kdTabs().map((g) => g.id));
-    const delen = [...wetten, ...window.MRRegels.docDelen(t, kdData().reeksen.filter((d) => tabs.has(d.groep)), wetten)].sort((a, b) => a[0] - b[0]);
-    const links = delen.filter(([, , adres]) => adres && adres !== zelf && !gehad.has(adres) && gehad.add(adres)).map(([i, n, adres, waar]) => waar === "EUR-Lex" ? extLink(adres, t.slice(i, n)) : `<a href="${esc(adres)}">${esc(t.slice(i, n))}</a>`);
-    return links.length ? `<div class="mstemming gaatover"><p class="mtelling">Gaat over:</p><ul class="mstappen">${links.map((l) => `<li>${l}</li>`).join("")}</ul></div>` : "";
-  };
-  window.MRKern.gaatOver = gaatOver;
-  const wettenInTitel = (z) => gaatOver(z.titel || z.onderwerp);
+  // "Gaat over" (de wetten, het EU-recht en de kerndocumenten in een titel) staat bovenaan elke uitgeklapte rij: tabel.js tekent hem uit de rij
+  // (kolom met `tekst`), op de wetspagina en in de uitgeklapte agenda staat hij hier en in agenda.js
+  const wettenInTitel = (z) => gaatOverHtml(S.regels.verwijzingen(wetTekst(z)));
   const WET_DEF = {
     tab: "wetgeving", eenheid: "wetsvoorstellen", knopLabel: "Details",
     rijen: () => wetsvoorstellenTK(),
@@ -516,7 +506,7 @@
       soort: { label: "Ingediend door", waarden: (z) => [wetSoort(z)], orde: opVolgorde(["Regering", "Initiatiefwetsvoorstel"]), tekst: (v) => esc(v === "Regering" ? "Regering" : "Kamerleden (initiatief)") },
     },
     kolommen: [
-      { titel: true, kop: "Wetsvoorstel", thCls: "ond", tdCls: "ond", cel: (z) => wetTitel(z) },
+      { titel: true, kop: "Wetsvoorstel", thCls: "ond", tdCls: "ond", tekst: wetTekst, cel: (z) => wetTitel(z) },
       { filter: "status", tdCls: "uitslag", cel: (z) => uitslagPill(S.regels.wetStatus(z)) },
       { filter: "soort", tdCls: "indiener", cel: (z) => (z.soort === "Initiatiefwetgeving" ? indienerKort(z) : "Regering") },
       themaKolom((z) => S.TH.zaak(z)),
@@ -529,7 +519,6 @@
       const ks = z.dossiers[0];
       return `<div class="mdetail">
         <p>Zaak <span class="mono">${esc(z.nummer)}</span>${ks ? ` · Kamerstuk <span class="mono">${esc(kamerstukLabel(z.dossiers))}</span>` : ""} · ingediend ${fmtKort(z.gestartOp)}${door.length ? `, door ${opsomming(door)}` : ""}</p>
-        ${wettenInTitel(z)}
         ${faseBlok(z)}
         ${mlinks("", `<a href="${wetHref(z)}">Alles over dit wetsvoorstel</a>${extLink(tkUrl(z), "Bekijk op tweedekamer.nl")}${extLink(z.link, "Bekijk op OpenTK")}`)}
       </div>`;
@@ -557,7 +546,6 @@
   /* Pagina per wetsvoorstel (#wetgeving/<Kamerstuknummer>): fase, dan één tijdlijn per dag (oudste boven) met de stappen,
      Kamerstukken, vergaderingen, eigen mijlpalen (agenda.json met "kamerstuk") en moties en amendementen per stemdag;
      onderaan Kamervragen die het Kamerstuknummer of de titel noemen ("Mogelijk gerelateerd"). */
-  const telwoord = (n, een, meer) => `${nl(n)} ${n === 1 ? een : meer}`;
   function stemBlokken(z) {
     const nr = wetNr(z), perDag = new Map();
     for (const x of motiesEnAmendementen().filter((x) => x.dossiers.some((d) => String(d.nummer) === nr))) {
@@ -634,7 +622,7 @@
       zoektekst: (d) => [d.titel, d.afkorting, d.kenmerk, d.uitgever].filter(Boolean).join(" "),
       filters: { thema: themaFilter(K.themasVan) },
       kolommen: [
-        { titel: true, kop: "Wet", thCls: "ond", tdCls: "ond", cel: (d) => rijTitel(d.titel) },
+        { titel: true, kop: "Wet", thCls: "ond", tdCls: "ond", tekst: (d) => d.titel },
         themaKolom(K.themasVan),
         { kop: "Kenmerk", thCls: "rechts", tdCls: "kamerstuk rechts mono", cel: (d) => (d.kenmerk ? esc(d.kenmerk) : leegCel("Geen kenmerk")) },
       ],
@@ -681,7 +669,7 @@
       },
       kolommen: [
         // de titel gaat naar de eigen pagina van de motie (Tobias, 2 dec 2026); de rest van de rij klapt uit
-        { titel: true, kop: `${soort} over...`, thCls: "ond", tdCls: "ond", cel: (z) => `<a class="ltitel" href="${esc(motieHref(z))}">${esc(hoofd(onderwerpKlein(z)))}</a>` },
+        { titel: true, kop: `${soort} over...`, thCls: "ond", tdCls: "ond", tekst: (z) => hoofd(onderwerpKlein(z)), cel: (z) => `<a class="ltitel" href="${esc(motieHref(z))}">${esc(hoofd(onderwerpKlein(z)))}</a>` },
         { filter: "uitslag", tdCls: "uitslag", cel: uitslagCel },
         { filter: "appreciatie", tdCls: "appr", cel: (z) => { const a = appreciatie(z), ruw = (z.kabinetsappreciatie || "").trim(); return a ? esc(a) : leegCel(ruw || "Geen appreciatie"); } },
         { filter: "fractie", tdCls: "indiener", cel: indienerKort },
@@ -854,7 +842,7 @@
       ministerie: { label: "Gericht aan", waarden: (r) => (r.ministeries.length ? r.ministeries : [""]), orde: opVolgorde([]), tekst: (v) => esc(v || "Onbekend") },
     },
     kolommen: [
-      { titel: true, kop: "Vragen over...", thCls: "ond", tdCls: "ond", cel: (r) => rijTitel(overKlein(r.titel)) },
+      { titel: true, kop: "Vragen over...", thCls: "ond", tdCls: "ond", tekst: (r) => overKlein(r.titel) },
       { filter: "soort", tdCls: "uitslag", cel: vraagSoort },
       { filter: "status", tdCls: "uitslag", cel: vraagStatus },
       { filter: "fractie", tdCls: "indiener", cel: vragenstellerKort },
@@ -896,7 +884,7 @@
       rapport: { label: "Rapport?", waarden: (x) => [(x.bijlagen || []).some(metRapport) ? "ja" : "nee"], orde: opVolgorde(["ja", "nee"]), tekst: (v) => (v === "ja" ? "Bevat rapport" : "Zonder rapport") },
     },
     kolommen: [
-      { titel: true, kop: "Kamerbrief over...", thCls: "ond", tdCls: "ond", cel: (x) => rijTitel(overKlein(x.onderwerp || x.titel)) },
+      { titel: true, kop: "Kamerbrief over...", thCls: "ond", tdCls: "ond", tekst: (x) => overKlein(x.onderwerp || x.titel) },
       { filter: "ministerie", tdCls: "uitslag ministerie", cel: (x) => esc(x.ministerie || "Onbekend") },
       { filter: "kamer", tdCls: "uitslag", cel: (x) => esc(x.kamer || "Tweede Kamer") },
       { filter: "rapport", tdCls: "rapport", cel: (x) => ((x.bijlagen || []).some(metRapport) ? `${ico("vink")}<span class="sr-only">Bevat rapport</span>` : leegCel("Zonder rapport")) },
@@ -919,7 +907,7 @@
   };
   // Debatten (#debatten, sinds 12 dec 2026; plan nieuwe documentsoorten): gehouden debatten met de samenvatting, als die er is.
   // De volledige samenvatting blijft op de Agenda; hier de kern en de links. Verslagen en Handelingen komen later.
-  const samenvattingVan = (a) => (S._samPerAct ||= window.MRThemas.samenvattingPerActiviteit(S.data.debatten)).get(a.Nummer);
+  const samenvattingVan = (a) => S.regels.samenvattingVan(a);
   const commissieNaam = window.MRRegels.commissieNaam;
   // Soorten die geen debat zijn maar een gesprek of briefing: eigen pagina Gesprekken en briefings (#gesprekken)
   const GESPREK_SOORTEN = ["Rondetafelgesprek", "Technische briefing", "Hoorzitting", "Gesprek"];
@@ -934,9 +922,8 @@
   const commNaam = (a) => (a.so ? a.so.commissie || a.so.ministerie || "Kamercommissie" : commissieNaam(a));
   const themasDebat = (a) => (a.so ? S.TH.stuk(a.so) : S.TH.act(a));
   // Officieel verslag van een commissiedebat, wetgevingsoverleg of notaoverleg (data/tk/verslagen.json)
-  const verslagBij = (a) => (S._verslagPerAct ||= new Map((S.data.verslagen || []).map((v) => [v.activiteit, v]))).get(a.Nummer);
   function debatDetail(a, extra = "", gesprek = false) {
-    const d = samenvattingVan(a), gehoord = (S.data.gehoord[a.Nummer] || []), v = verslagBij(a);
+    const d = samenvattingVan(a), gehoord = (S.data.gehoord[a.Nummer] || []), v = verslagVan(a);
     return `<div class="mdetail">
       <p>${esc(soortNaam(a))} · ${fmtKort(a.Datum)}${commNaam(a) ? ` · ${esc(commNaam(a))}` : ""}</p>
       ${d ? `<p>${esc(d.gist)}</p>` : gesprek ? "" : `<p class="muted">Nog niet samengevat.</p>`}
@@ -957,10 +944,10 @@
       soort: { label: "Soort", waarden: (a) => [soortNaam(a)], orde: opVolgorde([]), tekst: (v) => esc(v) },
       commissie: { label: "Commissie", waarden: (a) => [commNaam(a)], orde: opVolgorde([]), tekst: (v) => esc(v || "Onbekend") },
       samenvatting: { label: "Samenvatting", waarden: (a) => [samenvattingVan(a) ? "ja" : "nee"], orde: opVolgorde(["ja", "nee"]), tekst: (v) => (v === "ja" ? "Samengevat" : "Niet samengevat") },
-      verslag: { label: "Verslag", waarden: (a) => [verslagBij(a) ? "ja" : "nee"], orde: opVolgorde(["ja", "nee"]), tekst: (v) => (v === "ja" ? "Met verslag" : "Zonder verslag") },
+      verslag: { label: "Verslag", waarden: (a) => [verslagVan(a) ? "ja" : "nee"], orde: opVolgorde(["ja", "nee"]), tekst: (v) => (v === "ja" ? "Met verslag" : "Zonder verslag") },
     },
     kolommen: [
-      { titel: true, kop: "Debat over...", thCls: "ond", tdCls: "ond", cel: (a) => rijTitel(overKlein(a.Onderwerp || soortNaam(a))) },
+      { titel: true, kop: "Debat over...", thCls: "ond", tdCls: "ond", tekst: (a) => overKlein(a.Onderwerp || soortNaam(a)) },
       { filter: "soort", tdCls: "uitslag", cel: (a) => esc(soortNaam(a)) },
       { filter: "commissie", tdCls: "uitslag ministerie", cel: (a) => esc(commNaam(a) || "Onbekend") },
       { filter: "samenvatting", tdCls: "rapport", cel: (a) => (samenvattingVan(a) ? `${ico("vink")}<span class="sr-only">Samengevat</span>` : leegCel("Niet samengevat")) },
@@ -970,7 +957,6 @@
     detail: (a) => (a.so ? verslagDetail(a.so) : debatDetail(a)),
   };
   // Gesprekken en briefings (#gesprekken, sinds 12 dec 2026): rondetafelgesprekken, hoorzittingen en briefings, met de position papers erbij
-  const ppBij = (a) => (S.data.positionpapers || []).filter((x) => x.activiteit === a.Nummer);
   const GESPREK_DEF = {
     ...DEBAT_DEF, tab: "gesprekken", eenheid: "gesprekken en briefings", rijen: gesprekRijen,
     filters: Object.fromEntries(Object.entries(DEBAT_DEF.filters).filter(([k]) => k !== "samenvatting")),
@@ -982,7 +968,7 @@
   };
   // Position papers (#positionpapers, sinds 12 dec 2026; menu Inbreng): inbreng van organisaties bij gevolgde rondetafelgesprekken,
   // hoorzittingen en briefings (data/tk/positionpapers.json). Thema en commissie komen van het gesprek.
-  const ppGesprek = (x) => (S._actPerNr ||= new Map((S.data.activiteiten || []).map((a) => [a.Nummer, a]))).get(x.activiteit) || {};
+  const ppGesprek = (x) => actVanNr(x.activiteit) || {};
   const PP_DEF = {
     tab: "positionpapers", eenheid: "position papers", knopLabel: "Details",
     rijen: () => S.data.positionpapers || [],
@@ -994,7 +980,7 @@
       commissie: { label: "Commissie", waarden: (x) => [commissieNaam(ppGesprek(x))], orde: opVolgorde([]), tekst: (v) => esc(v || "Onbekend") },
     },
     kolommen: [
-      { titel: true, kop: "Position paper van...", thCls: "ond", tdCls: "ond", cel: (x) => rijTitel(x.organisatie || x.persoon) },
+      { titel: true, kop: "Position paper van...", thCls: "ond", tdCls: "ond", tekst: (x) => x.organisatie || x.persoon },
       { filter: "gesprek", tdCls: "uitslag", cel: (x) => esc(ppGesprek(x).Onderwerp || "") },
       { filter: "commissie", tdCls: "uitslag ministerie", cel: (x) => esc(commissieNaam(ppGesprek(x))) },
       themaKolom((x) => S.TH.act(ppGesprek(x))),
@@ -1037,7 +1023,7 @@
       fase: { label: "Fase", waarden: (x) => [amvbFase(x)], orde: opVolgorde(["In voorhang", "Voorhang voorbij", "Vastgesteld"]), tekst: (v) => esc(v) },
     },
     kolommen: [
-      { titel: true, kop: "Besluit over...", thCls: "ond", tdCls: "ond", cel: (x) => rijTitel(x.onderwerp) },
+      { titel: true, kop: "Besluit over...", thCls: "ond", tdCls: "ond", tekst: (x) => x.onderwerp },
       { filter: "fase", tdCls: "uitslag", cel: (x) => esc(amvbFase(x)) },
       themaKolom((x) => S.TH.stuk(x)),
       { datum: true, kop: "Datum" },
@@ -1067,7 +1053,7 @@
       commissie: { label: "Commissie", waarden: (x) => [petitieCommissie(x)], orde: opVolgorde([]), tekst: (v) => esc(v || "Onbekend") },
     },
     kolommen: [
-      { titel: true, kop: "Petitie...", thCls: "ond", tdCls: "ond", cel: (x) => rijTitel(x.titel) },
+      { titel: true, kop: "Petitie...", thCls: "ond", tdCls: "ond", tekst: (x) => x.titel },
       { kop: "Aangeboden door", tdCls: "indiener", cel: (x) => (x.organisatie ? esc(x.organisatie) : leegCel("Onbekend")) },
       { filter: "commissie", tdCls: "uitslag ministerie", cel: (x) => esc(petitieCommissie(x)) },
       themaKolom((x) => S.TH.stuk(x)),
@@ -1094,14 +1080,14 @@
       fractie: fractieFilter("Ingediend door", (x) => x.indieners),
     },
     kolommen: [
-      { titel: true, kop: "Initiatiefnota over...", thCls: "ond", tdCls: "ond", cel: (x) => rijTitel(overKlein(x.onderwerp.replace(/^initiatiefnota\b.*? over /i, ""))) },
+      { titel: true, kop: "Initiatiefnota over...", thCls: "ond", tdCls: "ond", tekst: (x) => overKlein(x.onderwerp.replace(/^initiatiefnota\b.*? over /i, "")) },
       { filter: "fractie", tdCls: "indiener", cel: (x) => indienerKort(x) || leegCel("Indiener onbekend") },
       themaKolom((x) => S.TH.stuk(x)),
       { kop: "Kamerstuk", thCls: "rechts", tdCls: "kamerstuk rechts mono", cel: (x) => esc(x.kamerstuk || "") },
       { datum: true, kop: "Datum" },
     ],
     detail: (x) => {
-      const acts = x.activiteiten.map((n) => (S._actPerNr ||= new Map((S.data.activiteiten || []).map((a) => [a.Nummer, a]))).get(n)).filter(Boolean);
+      const acts = x.activiteiten.map(actVanNr).filter(Boolean);
       return `<div class="mdetail">
         <p>Zaak <span class="mono">${esc(x.id)}</span> · ingediend ${fmtKort(x.datum)}${x.indieners.length ? ` door ${x.indieners.map(naamFractie).join(", ")}` : ""}</p>
         ${x.kamerstuk ? `<div class="mstemming"><p class="mtelling">Kamerstuk</p><ul class="mstappen"><li><span class="mono">${esc(x.kamerstuk)}</span> ${esc(((x.dossiers || [])[0] || {}).titel || "")}</li></ul></div>` : ""}
@@ -1165,9 +1151,7 @@
   let _kd = null;
   function kdData() {
     if (_kd && _kd.bron === S.data.kerndocumenten) return _kd;
-    const M = window.MRThemas, alle = M.kerndocumenten(S.data.kerndocumenten, S.data.begrotingen, S.data.rapporten, S.data.stukken);
-    const groepen = (S.data.kerndocumenten.groepen || []).filter((g) => !g.verborgen);
-    const reeksen = M.kerndocReeksen(alle);
+    const { alle, groepen, reeksen } = S.regels.kerndoc();
     const themasVan = onthoud(S.TH.kerndoc, (d) => d.id);
     // naam per begrotingshoofdstuk (XII: Infrastructuur en Waterstaat)
     const hoofdstukNaam = new Map((S.data.begrotingen || []).filter((b) => b.hoofdstuk && b.naam).map((b) => [b.hoofdstuk, b.naam]));
@@ -1194,7 +1178,7 @@
       tekst: (v) => (v ? `<span class="mono">${esc(v)}</span> ${esc(K.hoofdstukNaam.get(v) || "")}` : "Rijksbreed") };
     if (!groep) filters.groep = { label: "Groep", waarden: (d) => [d.groep], orde: opVolgorde(K.groepen.map((g) => g.id)), tekst: (v) => esc(groepLabel.get(v) || v) };
     const kolommen = [
-      { titel: true, kop: groep === "rapporten" ? "Rapport" : "Document", thCls: "ond", tdCls: "ond", cel: (d) => rijTitel(d.titel) },
+      { titel: true, kop: groep === "rapporten" ? "Rapport" : "Document", thCls: "ond", tdCls: "ond", tekst: (d) => d.titel },
       ...(groep ? [] : [{ filter: "groep", tdCls: "uitslag", cel: (d) => esc(groepLabel.get(d.groep) || "") }]),
       ...(groep === "rapporten" ? [] : [{ filter: "soort", tdCls: "uitslag", cel: (d) => esc(d.soort || "Document") }]),
       ...(groep === "begroting" ? [{ filter: "hoofdstuk", tdCls: "kamerstuk mono", cel: (d) => (d.hoofdstuk ? `<span title="${esc(K.hoofdstukNaam.get(d.hoofdstuk) || "")}">${esc(d.hoofdstuk)}</span>` : leegCel("Rijksbreed")) }] : []),

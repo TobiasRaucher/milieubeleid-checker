@@ -749,22 +749,44 @@ _PP_DATUM = re.compile(r"(\d{1,2}) (" + "|".join(MAANDEN_NL) + r") (\d{4})", re.
 _PP_SOORTEN = ("Rondetafelgesprek", "Hoorzitting", "Technische briefing", "Gesprek")
 
 
+def datum_uit_tekst(tekst):
+    """Eerste Nederlandse datum in een tekst ("d.d. 11 maart 2026") als "2026-03-11"; anders None."""
+    d = _PP_DATUM.search(tekst or "")
+    return f"{d.group(3)}-{MAANDEN_NL.index(d.group(2).lower()) + 1:02d}-{int(d.group(1)):02d}" if d else None
+
+
+def per_dag_van(act_lijst, soorten):
+    """Activiteiten van de gegeven soorten (met datum) per dag: {"2026-03-11": [activiteit, ...]}."""
+    per_dag = {}
+    for a in act_lijst:
+        if a.get("Soort") in soorten and a.get("Datum"):
+            per_dag.setdefault(a["Datum"][:10], []).append(a)
+    return per_dag
+
+
+def kies_activiteit(kandidaten, tekst, stop=(), nul_ok=False, stop_ook_act=False):
+    """De activiteit met de meeste woorden (4+ letters, zonder stopwoorden `stop`) gemeen met de tekst; de eerste bij gelijke stand.
+    Minstens twee woorden gemeen (of alle, bij een onderwerp van minder woorden); nul gemeen telt alleen met `nul_ok`.
+    `stop_ook_act`: de stopwoorden gaan ook uit het onderwerp van de activiteit. Niets passends: None."""
+    wd = lambda t, stoppen: set(re.findall(r"\w{4,}", (t or "").lower())) - (set(stop) if stoppen else set())
+    woorden = wd(tekst, True)
+    score = [(len(woorden & wd(a.get("Onderwerp"), stop_ook_act)), len(wd(a.get("Onderwerp"), stop_ook_act)), a) for a in kandidaten]
+    top = max((n for n, _, _ in score), default=0)
+    return next((a for n, k, a in score if n == top and n >= min(2, k) and (n or nul_ok)), None)
+
+
 def pp_koppel(onderwerp, per_dag):
     """Organisatie en gesprek bij een position paper uit de titel ("Position paper HTM t.b.v. rondetafelgesprek X d.d. 11 maart 2026").
     Het gesprek: een gevolgde activiteit op die dag (rondetafelgesprek, hoorzitting, briefing) met de meeste woorden gemeen; anders None."""
     m = _PP.match(onderwerp)
-    d = _PP_DATUM.search(onderwerp)
-    if not m or not d:
+    dag = datum_uit_tekst(onderwerp)
+    if not m or not dag:
         return None, None
-    dag = f"{d.group(3)}-{MAANDEN_NL.index(d.group(2).lower()) + 1:02d}-{int(d.group(1)):02d}"
     rest = m.group("rest").lower()
     soort = next((sl for w, sl in (("rondetafel", "Rondetafelgesprek"), ("hoorzitting", "Hoorzitting"), ("briefing", "Technische briefing"), ("gesprek", "Gesprek")) if w in rest), None)
-    woorden = set(re.findall(r"\w{4,}", rest)) - {"rondetafelgesprek", "hoorzitting", "technische", "briefing", "gesprek", "over", "inzake"}
-    aw = lambda a: set(re.findall(r"\w{4,}", (a.get("Onderwerp") or "").lower()))
     # zelfde soort gesprek, en minstens twee woorden van het onderwerp gemeen (of alle, bij een onderwerp van één woord)
-    kand = [(len(woorden & aw(a)), a) for a in per_dag.get(dag, []) if a.get("Soort") == soort]
-    kand = [(n, a) for n, a in kand if n and n >= min(2, len(aw(a)))]
-    return m.group("org").strip(), max(kand, key=lambda t: t[0])[1] if kand else None
+    kand = [a for a in per_dag.get(dag, []) if a.get("Soort") == soort]
+    return m.group("org").strip(), kies_activiteit(kand, rest, ("rondetafelgesprek", "hoorzitting", "technische", "briefing", "gesprek", "over", "inzake"))
 
 
 def pp_afzender(naam):
@@ -778,10 +800,7 @@ def pp_afzender(naam):
 
 def position_papers(start, act_lijst):
     """Position papers bij de rondetafelgesprekken, hoorzittingen en briefings die de checker volgt (sinds 12 dec 2026)."""
-    per_dag = {}
-    for a in act_lijst:
-        if a.get("Soort") in _PP_SOORTEN and a.get("Datum"):
-            per_dag.setdefault(a["Datum"][:10], []).append(a)
+    per_dag = per_dag_van(act_lijst, _PP_SOORTEN)
     rec = odata("Document", {"$filter": f"Verwijderd eq false and Soort eq 'Position paper' and Datum ge {start}T00:00:00Z",
                              "$select": "Id,DocumentNummer,Onderwerp,Datum,ContentType", "$orderby": "Datum desc,Id",
                              "$expand": "Zaak($select=Nummer)"}, max_pages=40)
@@ -809,26 +828,19 @@ def verslag_koppel(onderwerp, per_dag):
     """Dag en activiteit bij een verslag ("Verslag van een commissiedebat, gehouden op 27 november 2025, over X (herdruk)").
     De activiteit: dezelfde dag en soort; zijn het er meer, dan die met de meeste woorden van het onderwerp gemeen (minstens twee); anders None."""
     m = _VERSLAG.match(onderwerp)
-    d = _PP_DATUM.search(onderwerp)
-    if not m or not d:
+    dag = datum_uit_tekst(onderwerp)
+    if not m or not dag:
         return None, None
-    dag = f"{d.group(3)}-{MAANDEN_NL.index(d.group(2).lower()) + 1:02d}-{int(d.group(1)):02d}"
     soort = _VERSLAG_SOORTEN[m.group(1).lower()]
     kand = [a for a in per_dag.get(dag, []) if a.get("Soort") == soort]
-    if len(kand) > 1:
-        wd = lambda t: set(re.findall(r"\w{4,}", (t or "").lower())) - {"herdruk"}
-        score = [(len(wd(m.group("over")) & wd(a.get("Onderwerp"))), a) for a in kand]
-        kand = [a for n, a in score if n >= min(2, len(wd(a.get("Onderwerp")))) and n == max(s for s, _ in score)]
-    return dag, kand[0] if kand else None
+    # één kandidaat op die dag en soort volstaat, ook zonder woorden gemeen
+    return dag, kand[0] if len(kand) == 1 else kies_activiteit(kand, m.group("over"), ("herdruk",), nul_ok=True, stop_ook_act=True)
 
 
 def verslagen(start, act_lijst):
     """Officiële verslagen van gevolgde commissiedebatten, wetgevingsoverleggen en notaoverleggen (sinds 12 dec 2026).
     Een herdruk vervangt het eerdere verslag van dezelfde activiteit."""
-    per_dag = {}
-    for a in act_lijst:
-        if a.get("Soort") in _VERSLAG_SOORTEN.values() and a.get("Datum"):
-            per_dag.setdefault(a["Datum"][:10], []).append(a)
+    per_dag = per_dag_van(act_lijst, _VERSLAG_SOORTEN.values())
     soorten = " or ".join(f"Soort eq 'Verslag van een {s}'" for s in _VERSLAG_SOORTEN)
     rec = odata("Document", {"$filter": f"Verwijderd eq false and ({soorten}) and Datum ge {start}T00:00:00Z",
                              "$select": "Id,DocumentNummer,Onderwerp,Datum,ContentType", "$orderby": "Datum desc,Id",

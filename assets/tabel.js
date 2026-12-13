@@ -3,7 +3,7 @@
    tabelPagina(def, ...) geeft { html, bind } voor de router in app.js. Filters en zoekterm staan in de URL. Laadt na kern.js en document.js. */
 (function () {
   "use strict";
-  const { S, $, esc, nl, hoofd, ico, uniek, fmtKort, fmtDatum, grensIndex, GRENS_LABEL, themaChips } = window.MRKern;
+  const { S, $, esc, nl, hoofd, ico, uniek, fmtKort, fmtDatum, grensIndex, GRENS_LABEL, themaChips, gaatOverHtml } = window.MRKern;
   const { vulTeksten } = window.MRDocument;
   const nlSort = new Intl.Collator("nl", { sensitivity: "base" });
   // vaste volgorde in een filtermenu; onbekende waarden achteraan
@@ -138,7 +138,7 @@
   // de titelcel draagt de uitklapknop (rechts, altijd zichtbaar); het label noemt de rij, aria-expanded de stand
   function tabelCel(def, c, z) {
     if (c.datum) return `<td class="datum rechts">${def.datum(z) ? fmtKort(def.datum(z)) + (def.datumStaart ? `<span class="cel-staart">${esc(def.datumStaart(z))}</span>` : "") : leegCel("Geen datum")}</td>`;
-    const cel = c.cel(z);
+    const cel = c.cel ? c.cel(z) : rijTitel(c.tekst(z));
     const knop = c.titel ? ` <button type="button" class="uitklap" aria-expanded="false" aria-label="${esc(def.knopLabel)}: ${cel.replace(/<[^>]+>/g, "").replace(/"/g, "&quot;")}">${ico("chevron")}</button>` : "";
     return `<td class="${c.tdCls || ""}">${cel}${knop}</td>`;
   }
@@ -220,9 +220,9 @@
       else {
         const d = document.createElement("tr"); d.className = "detail";
         const z = rows[+tr.dataset.i];
+        // overal "Gaat over" (wetten, EU-recht, kerndocumenten in de titel) bovenaan, uit de platte titel van de rij (`tekst` van de titelkolom)
+        const kol = def.kolommen.find((c) => c.titel), go = gaatOverHtml(S.regels.verwijzingen(hoofd(kol.tekst(z)), `#${def.tab}?open=${encodeURIComponent(def.sleutel(z))}`));
         let html = def.detail(z);
-        // overal "Gaat over" (wetten, EU-recht, kerndocumenten in de titel) bovenaan; Wetsvoorstellen en Agenda hebben hem al
-        const go = html.includes("Gaat over:") ? "" : window.MRKern.gaatOver?.(tr.querySelector("td.ond")?.textContent, `#${def.tab}?open=${encodeURIComponent(def.sleutel(z))}`) || "";
         html = /^\s*<div class="mdetail">/.test(html) ? html.replace(/^(\s*<div class="mdetail">)/, (m) => m + go) : go + html;
         d.innerHTML = `<td colspan="${n}">${html}</td>`;
         tr.after(d);
