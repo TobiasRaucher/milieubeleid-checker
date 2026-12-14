@@ -1,5 +1,40 @@
 [
  {
+  "id": "2026D65949",
+  "docId": "99f6d733-c9ef-4883-a472-93657bce0d82",
+  "bestand": "DOCX",
+  "soort": "Schriftelijke vragen",
+  "datum": "2026-12-14",
+  "titel": null,
+  "onderwerp": "De offshorewindketen",
+  "zaak": "2026Z28432",
+  "ministerie": "Klimaat en Groene Groei",
+  "ondertekenaar": "S. van Veldhoven-van der Meer",
+  "functie": "minister van Klimaat en Groene Groei",
+  "kamerstuk": null,
+  "dossiers": [],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/kamervragen/detail?id=2026Z28432&did=2026D65949",
+  "ministeries": [
+   "Klimaat en Groene Groei",
+   "Economische Zaken en Klimaat"
+  ],
+  "indieners": [
+   {
+    "naam": "J.G.L.M. Bühler",
+    "fractie": "CDA",
+    "relatie": "Eerste ondertekenaar"
+   },
+   {
+    "naam": "L. Boelsma-Hoekstra",
+    "fractie": "CDA",
+    "relatie": "Mede ondertekenaar"
+   }
+  ]
+ },
+ {
   "id": "2026D65592",
   "docId": "02f0dc5b-6eb9-4b61-8244-01949afb57ac",
   "bestand": "DOCX",
@@ -2336,14 +2371,20 @@
   "bestand": "DOCX",
   "soort": "Brief regering",
   "datum": "2026-11-30",
-  "titel": null,
+  "titel": "Aanpassing aan klimaatverandering: strategie en beleid",
   "onderwerp": "Reactie op de HCSS-analyse ‘Klimaat als strategische factor’",
   "zaak": "2026Z26743",
   "ministerie": "Defensie",
   "ondertekenaar": "D. Yeşilgöz-Zegerius",
   "functie": "minister van Defensie",
-  "kamerstuk": null,
-  "dossiers": [],
+  "kamerstuk": "33470-6",
+  "dossiers": [
+   {
+    "nummer": 33470,
+    "toevoeging": null,
+    "titel": "Aanpassing aan klimaatverandering: strategie en beleid"
+   }
+  ],
   "sectoren": [
    "klimaat-energie"
   ],
@@ -2455,14 +2496,20 @@
   "bestand": "DOCX",
   "soort": "Brief regering",
   "datum": "2026-11-27",
-  "titel": null,
+  "titel": "Kabinetsaanpak Klimaatbeleid",
   "onderwerp": "Uitvoering ETS2 opt-in glastuinbouw",
   "zaak": "2026Z26693",
   "ministerie": "Klimaat en Groene Groei",
   "ondertekenaar": "S. van Veldhoven-van der Meer",
   "functie": "minister van Klimaat en Groene Groei",
-  "kamerstuk": null,
-  "dossiers": [],
+  "kamerstuk": "32813-1601",
+  "dossiers": [
+   {
+    "nummer": 32813,
+    "toevoeging": null,
+    "titel": "Kabinetsaanpak Klimaatbeleid"
+   }
+  ],
   "sectoren": [
    "klimaat-energie"
   ],
@@ -2635,14 +2682,20 @@
   "bestand": "DOCX",
   "soort": "Brief regering",
   "datum": "2026-11-27",
-  "titel": null,
+  "titel": "Integrale visie op de woningmarkt",
   "onderwerp": "Klimaatbewuster doorbouwen met Routekaart wlc-gwp (whole-life-cycle global-warming-potential)",
   "zaak": "2026Z26677",
   "ministerie": "Volkshuisvesting en Ruimtelijke Ordening",
   "ondertekenaar": "E. Boekholt-O’Sullivan",
   "functie": "minister van Volkshuisvesting en Ruimtelijke Ordening",
-  "kamerstuk": null,
-  "dossiers": [],
+  "kamerstuk": "32847-1522",
+  "dossiers": [
+   {
+    "nummer": 32847,
+    "toevoeging": null,
+    "titel": "Integrale visie op de woningmarkt"
+   }
+  ],
   "sectoren": [
    "klimaat-energie"
   ],
