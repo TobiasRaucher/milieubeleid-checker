@@ -1239,7 +1239,7 @@
  {
   "id": "2026D63973",
   "docId": "4f9e8c54-8893-4956-8aa4-9d6cb4ec65ed",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "soort": "Schriftelijke vragen",
   "datum": "2026-12-07",
   "titel": null,
@@ -2488,6 +2488,50 @@
   ]
  },
  {
+  "id": "2026D61670",
+  "docId": "ee317c39-f088-4d36-846b-1c5ce37aa419",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-11-27",
+  "titel": "Internationale klimaatafspraken ",
+  "onderwerp": "Inzet 2026 VN Waterconferentie",
+  "zaak": "2026Z26651",
+  "ministerie": "Infrastructuur en Waterstaat",
+  "ondertekenaar": "V.P.G. Karremans",
+  "functie": "minister van Infrastructuur en Waterstaat",
+  "kamerstuk": "31793-312",
+  "dossiers": [
+   {
+    "nummer": 31793,
+    "toevoeging": null,
+    "titel": "Internationale klimaatafspraken "
+   }
+  ],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z26651&did=2026D61670",
+  "bijlagen": [
+   {
+    "id": "2026D61671",
+    "titel": "Beslisnota bij Kamerbrief bij inzet 2026 VN Waterconferentie",
+    "bestand": "PDF",
+    "docId": "e8a4e79a-9b9e-4809-bbe0-07160b98b4c5",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D61671"
+   }
+  ],
+  "besluiten": [
+   {
+    "datum": "2026-12-02",
+    "activiteit": "2026A01350",
+    "commissie": "I&W",
+    "teksten": [
+     "Voor kennisgeving aangenomen."
+    ]
+   }
+  ]
+ },
+ {
   "id": "2026D61621",
   "docId": "095382b2-ce7b-4dad-afd3-48ede7fd62da",
   "bestand": "DOCX",
@@ -2540,6 +2584,48 @@
     "bestand": "PDF",
     "docId": "c4319983-95bf-4558-bb49-aa375eba4f4f",
     "link": "https://www.tweedekamer.nl/downloads/document?id=2026D61784"
+   }
+  ]
+ },
+ {
+  "id": "2026D61607",
+  "docId": "e145d386-d2c4-4af8-839b-79b1b0d4ac08",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-11-27",
+  "titel": "Toekomstvisie agrarische sector",
+  "onderwerp": "Kabinetsreactie op het SER-advies ‘Samenwerken aan een duurzaam en toekomstbestendig agrosysteem’",
+  "zaak": "2026Z26630",
+  "ministerie": "Landbouw, Visserij, Voedselzekerheid en Natuur",
+  "ondertekenaar": "J. van Essen",
+  "functie": "minister van Landbouw, Visserij, Voedselzekerheid en Natuur",
+  "kamerstuk": "30252-230",
+  "dossiers": [
+   {
+    "nummer": 30252,
+    "toevoeging": null,
+    "titel": "Toekomstvisie agrarische sector"
+   }
+  ],
+  "sectoren": [
+   "natuur-stikstof-landbouw"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z26630&did=2026D61607",
+  "bijlagen": [
+   {
+    "id": "2026D61609",
+    "titel": "Beslisnota bij Kabinetsreactie op het SER-advies ‘Samenwerken aan een duurzaam en toekomstbestendig agrosysteem’",
+    "bestand": "PDF",
+    "docId": "e874e212-1a90-48d5-8475-aaedeb153181",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D61609"
+   },
+   {
+    "id": "2026D61608",
+    "titel": "SER advies Naar een duurzaam toekomstbestendig agrosysteem",
+    "bestand": "PDF",
+    "docId": "30a4d306-487b-4d6c-bd29-577008e806d7",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D61608",
+    "rapport": true
    }
   ]
  },
@@ -2636,6 +2722,41 @@
     "bestand": "PDF",
     "docId": "9a2c9238-9c4c-4013-9dd8-f126aad1a631",
     "link": "https://www.tweedekamer.nl/downloads/document?id=2026D61756"
+   }
+  ]
+ },
+ {
+  "id": "2026D61633",
+  "docId": "da62bddb-06b1-47f4-a936-b31069f842e3",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-11-27",
+  "titel": "Problematiek rondom stikstof en PFAS",
+  "onderwerp": "Reactie op een burgerbrief over notitie 'Als de prijs verdubbeld, wie kan dan nog ons dagelijks voedsel betalen??'",
+  "zaak": "2026Z26638",
+  "ministerie": "Landbouw, Visserij, Voedselzekerheid en Natuur",
+  "ondertekenaar": "J. van Essen",
+  "functie": "minister van Landbouw, Visserij, Voedselzekerheid en Natuur",
+  "kamerstuk": "35334-494",
+  "dossiers": [
+   {
+    "nummer": 35334,
+    "toevoeging": null,
+    "titel": "Problematiek rondom stikstof en PFAS"
+   }
+  ],
+  "sectoren": [
+   "natuur-stikstof-landbouw",
+   "circulair-vervuiling"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z26638&did=2026D61633",
+  "bijlagen": [
+   {
+    "id": "2026D61634",
+    "titel": "Beslisnota bij Kamerbrief met reactie op brief \"Aanbieding notitie 'Als de prijs verdubbeld, wie kan dan nog ons dagelijks voedsel betalen??'\"",
+    "bestand": "PDF",
+    "docId": "28489961-cc54-4049-9c11-f012dc3a7c1f",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D61634"
    }
   ]
  },
@@ -3463,7 +3584,7 @@
    {
     "id": "2026D60586",
     "titel": "Vervolgonderzoek naar de grenseffecten bij de accijnswijzigingen op brandstoffen",
-    "bestand": "DOCX",
+    "bestand": "PDF",
     "docId": "013a1a30-cd40-4dfe-abf8-4738e32d5250",
     "link": "https://www.tweedekamer.nl/downloads/document?id=2026D60586"
    }
@@ -11023,7 +11144,7 @@
  {
   "id": "2026D51839",
   "docId": "0dc5ba09-cb62-47db-931e-70153b886d3b",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "soort": "Brief regering",
   "datum": "2026-10-16",
   "titel": "Kabinetsaanpak Klimaatbeleid",
@@ -11228,7 +11349,7 @@
  {
   "id": "2026D51896",
   "docId": "dc6affd7-c962-4be2-aa95-a92fe0ce42b9",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "soort": "Brief regering",
   "datum": "2026-10-16",
   "titel": "Kabinetsaanpak Klimaatbeleid",
