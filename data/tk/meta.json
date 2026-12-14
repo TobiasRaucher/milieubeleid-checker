@@ -1,5 +1,5 @@
 {
- "bijgewerkt": "2026-12-14T23:05:36+00:00",
+ "bijgewerkt": "2026-12-14T23:29:53+00:00",
  "status": "gedeeltelijk",
  "aantalZaken": 1635,
  "aantalActiviteiten": 675,
@@ -21,7 +21,7 @@
   "pdf": 104
  },
  "fouten": [
-  "Eerste Kamer: Mislukt na 4 pogingen: https://repository.overheid.nl/sru?operation=searchRetrieve&version=2.0&maximumRecords=1000&startRecord=1&query=c.product-area%3D%3Dofficielepublicaties+AND+w.publicatienaam%3D%3DKamerstuk+AND+dt.creator%3D%22Eerste+Kamer+der+Staten-Generaal%22+AND+dt.date%3E%3D2025-11-12"
+  "Eerste Kamer: Mislukt na 4 pogingen: https://repository.overheid.nl/sru?operation=searchRetrieve&version=2.0&maximumRecords=1000&startRecord=1&query=c.product-area%3D%3Dofficielepublicaties+AND+w.publicatienaam%3D%3DStaatsblad+AND+w.behandeldDossier%3D%3D34534"
  ],
  "bron": "Tweede Kamer open data (gegevensmagazijn.tweedekamer.nl); Eerste Kamer en Staatsblad via officielebekendmakingen.nl"
 }
