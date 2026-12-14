@@ -3,7 +3,7 @@
 (function () {
   "use strict";
   const { AFGEDAAN, WET_FASEN, WET_STAPPEN, isVraag, tkPlenair } = window.MRRegels;
-  const { S, VANDAAG, dagKort, esc, extLink, fmtKort, gaatOverHtml, hoofd, indienerKort, motiesEnAmendementen, naamFractie, nl, onderwerpKlein, opsomming, stemStatus, telwoord, termijn, themaChips, uitslagPill, wetNr, wetsvoorstellenTK, zaakVanNr } = window.MRKern;
+  const { S, VANDAAG, deelKnoppen, uitleg, dagKort, esc, extLink, fmtKort, gaatOverHtml, hoofd, indienerKort, motiesEnAmendementen, naamFractie, nl, onderwerpKlein, opsomming, stemStatus, telwoord, termijn, themaChips, uitslagPill, wetNr, wetsvoorstellenTK, zaakVanNr } = window.MRKern;
   const { docKnop, docRegel, mlinks, vulTeksten } = window.MRDocument;
   const { kamerstukLabel, tkUrl, wetHref } = window.MRThemas;
   const { kdData, kdDetail } = window.MRKerndocumenten;
@@ -38,7 +38,7 @@
   // (kolom met `tekst`), op de wetspagina en in de uitgeklapte agenda staat hij hier en in agenda.js
   const wettenInTitel = (z) => gaatOverHtml(S.regels.verwijzingen(wetTekst(z)));
   const WET_DEF = {
-    tab: "wetgeving", eenheid: "wetsvoorstellen", knopLabel: "Details",
+    tab: "wetgeving", pagina: wetHref, eenheid: "wetsvoorstellen", knopLabel: "Details",
     rijen: () => wetsvoorstellenTK(),
     datum: (z) => z.gestartOp, sleutel: (z) => z.nummer,
     zoektekst: (z) => `${z.titel} ${z.onderwerp} ${z.citeertitel || ""} ${z.nummer} ${kamerstukLabel(z.dossiers)} ${z.indieners.map((i) => i.naam).join(" ")}`,
@@ -141,8 +141,8 @@
     const cijfer = (n, een, meer, href) => `<${href ? `a href="${href}"` : "div"} class="stat"><div class="num">${nl(n)}</div><div class="lbl">${n === 1 ? een : meer}</div></${href ? "a" : "div"}>`;
     const stats = `<div class="stats vier wp-stats">${cijfer(wetStappen(z).filter((x) => x.soort === "stuk").length, "Kamerstuk", "Kamerstukken")}${cijfer(mea.length - am, "motie", "moties", `#moties?q=${nr}`)}${cijfer(am, "amendement", "amendementen", `#amendementen?q=${nr}`)}${cijfer(vragen.length, "Kamervraag", "Kamervragen")}</div>`;
     return `${terug}
-      <h1 class="wp-titel">${wetTitel(z, "")}</h1>
-      <p class="wp-meta"><span>Kamerstuk <span class="mono">${esc(kamerstukLabel(z.dossiers))}</span></span><span>ingediend ${fmtKort(z.gestartOp)}</span><span>${esc(door)}</span>${themaChips(S.TH.zaak(z))}</p>
+      <h1 class="wp-titel">${wetTitel(z, "")}</h1>${uitleg("wetgeving")}
+      <p class="wp-meta"><span>Kamerstuk <span class="mono">${esc(kamerstukLabel(z.dossiers))}</span></span><span>ingediend ${fmtKort(z.gestartOp)}</span><span>${esc(door)}</span>${themaChips(S.TH.zaak(z))}${deelKnoppen(wetHref(z))}</p>
       ${wettenInTitel(z)}
       ${stats}
       <div class="wp-fase">${faseBlok(z)}</div>
@@ -157,7 +157,7 @@
   function wettenDef() {
     const K = kdData(), groepen = new Set(K.groepen.filter((g) => g.pagina === "wetgeving").map((g) => g.id));
     return {
-      tab: "wetgeving/wetten", eenheid: "wetten", knopLabel: "Details", gedeeld: ["thema"],
+      tab: "wetgeving/wetten", geenPagina: true, eenheid: "wetten", knopLabel: "Details", gedeeld: ["thema"],
       // op alfabet (Tobias, 26 nov 2026): zonder datum laat tabelVolgorde deze volgorde staan
       rijen: () => K.reeksen.filter((d) => groepen.has(d.groep)).sort((a, b) => a.titel.localeCompare(b.titel, "nl")),
       datum: () => "", sleutel: (d) => d.id,

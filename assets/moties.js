@@ -2,7 +2,7 @@
    Laadt na tabel.js en document.js, voor wetgeving.js. */
 (function () {
   "use strict";
-  const { $, APPRECIATIES, S, VANDAAG, appreciatie, dagKort, eersteIndiener, esc, extLink, fmtKort, hoofd, indienerKort, motiesEnAmendementen, naamFractie, nl, onderwerpKlein, opsomming, stemStatus, themaChips, uitslagPill, wetNr, wetsvoorstellenTK, zaakVanNr } = window.MRKern;
+  const { $, APPRECIATIES, deelKnoppen, uitleg, S, VANDAAG, appreciatie, dagKort, eersteIndiener, esc, extLink, fmtKort, hoofd, indienerKort, motiesEnAmendementen, naamFractie, nl, onderwerpKlein, opsomming, stemStatus, themaChips, uitslagPill, wetNr, wetsvoorstellenTK, zaakVanNr } = window.MRKern;
   const { dagNL, kamerstuk, kamerstukLabel, korteTitel, motieHref, tkUrl, typeNaam, wetHref } = window.MRThemas;
   const { docKnop, mlinks, tekstBlok, vulTeksten } = window.MRDocument;
   const { fractieFilter, kolomPagina, kruimel, leegCel, nlSort, opVolgorde, themaFilter, themaKolom } = window.MRTabel;
@@ -38,7 +38,7 @@
       ],
       // de datum is die van de stemming, anders van het indienen: de staart zegt welke
       datumStaart: (z) => (z.stemtelling?.datum ? "gestemd" : "ingediend"),
-      detail: motieDetail,
+      detail: motieDetail, pagina: motieHref,
     };
   }
   function moties() {
@@ -100,8 +100,8 @@
     if (!z || !/^(Motie|Amendement)$/.test(z.soort)) return `${terug}<h1>Niet gevonden</h1><p>Zaak ${esc(nr)} staat niet tussen de ${tab} op deze site.</p>`;
     const eerste = eersteIndiener(z), door = [eerste, ...z.indieners.filter((i) => i !== eerste)].filter(Boolean).map(naamFractie);
     return { html: `${terug}
-      <h1 class="wp-titel">${esc(z.soort)} over ${esc(onderwerpKlein(z))}</h1>
-      <p class="wp-meta">${stemStatus(z.nummer, z.uitslag) || uitslagPill(z.uitslag)}<span>ingediend ${fmtKort(z.gestartOp)}</span>${door.length ? `<span>${opsomming(door)}</span>` : ""}${z.dossiers[0] ? `<span>Kamerstuk <span class="mono">${esc(kamerstukLabel(z.dossiers))}</span></span>` : ""}${themaChips(S.TH.zaak(z))}</p>
+      <h1 class="wp-titel">${esc(z.soort)} over ${esc(onderwerpKlein(z))}</h1>${uitleg(tab)}
+      <p class="wp-meta">${stemStatus(z.nummer, z.uitslag) || uitslagPill(z.uitslag)}<span>ingediend ${fmtKort(z.gestartOp)}</span>${door.length ? `<span>${opsomming(door)}</span>` : ""}${z.dossiers[0] ? `<span>Kamerstuk <span class="mono">${esc(kamerstukLabel(z.dossiers))}</span></span>` : ""}${themaChips(S.TH.zaak(z))}${deelKnoppen(motieHref(z))}</p>
       <div class="mp-body">${motieDetail(z, true)}</div>`, bind: () => vulTeksten($("#view")) };
   }
   // "Ingediend bij" (vergadering op de Agenda) en "Stemming" (plenaire Stemmingen op tweedekamer.nl)

@@ -72,7 +72,7 @@
     </div>`;
   }
   const VRAAG_DEF = {
-    tab: "vragen", eenheid: "Vragen en antwoorden", knopLabel: "Vraag en antwoord",
+    tab: "vragen", pagina: (r) => `#${VRAAG_PAGINA_VAN[vraagSoort(r)]}/${encodeURIComponent(r.id)}`, eenheid: "Vragen en antwoorden", knopLabel: "Vraag en antwoord",
     rijen: vraagRijen, datum: (r) => r.datum, sleutel: (r) => r.id,
     zoektekst: (r) => `${r.titel} ${r.zaak || ""} ${r.kamerstuk || ""} ${r.indieners.map((i) => `${i.naam} ${i.fractie || ""}`).join(" ")} ${r.verzoek ? `${r.id} ${r.verzoek.commissie} ${r.verzoek.gerichtAan.join(" ")} ` : ""}${r.ministeries.join(" ")} ${[r.vraag, ...r.antwoorden].filter(Boolean).map((x) => `${x.id} ${x.ondertekenaar || ""} ${x.onderwerp || ""}`).join(" ")} ${r.dossiers.map((d) => `${d.nummer} ${d.titel || ""}`).join(" ")}`,
     filters: {

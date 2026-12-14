@@ -185,5 +185,34 @@
   const onderwerpZin = (z) => hoofd(korteTitel(z).replace(/\s+/g, " "));
   const onderwerpKlein = (z) => klein(korteTitel(z).replace(/\s+/g, " "));
 
-  window.MRKern = Object.assign(K, { S, minKort, $, esc, MAANDEN_KORT, MAANDEN, VANDAAG, NIEUW_VANAF, grensIndex, termijn, WEEKDAGEN, GRENS_LABEL, fmtDatum, fmtKort, fmtDag, dagKop, bronSpan, fmtTijdstip, nl, hoofd, klein, ico, sortKey, load, uitslagPill, uniek, soortTag, extLink, zaakVanNr, actVanNr, verslagVan, ppVanId, ppBij, minderBeweging, opsomming, telwoord, gaatOverHtml, per, dagKort, stemStatus, themaChips, opAgenda, statusPill, onthoud, laadTeksten, motiesEnAmendementen, eersteIndiener, naamFractie, indienerKort, APPRECIATIES, appreciatie, stukHref, wetsvoorstellenTK, wetNr, onderwerpZin, onderwerpKlein });
+  // wat voor stuk dit is, voor wie de site niet kent (op de eigen pagina van een stuk; sleutel is de tab)
+  const UITLEG = {
+    moties: "Een motie is een verzoek of uitspraak van de Tweede Kamer aan het kabinet. Het kabinet laat weten wat het met een aangenomen motie doet.",
+    amendementen: "Een amendement is een voorstel van Kamerleden om de tekst van een wetsvoorstel te wijzigen.",
+    wetgeving: "Een wetsvoorstel wordt eerst door de Tweede Kamer en daarna door de Eerste Kamer behandeld voordat het wet wordt.",
+    brieven: "Een Kamerbrief is een brief van een minister of staatssecretaris aan de Kamer, bijvoorbeeld over nieuw beleid of de voortgang ervan.",
+    vragen: "Kamerleden stellen schriftelijke vragen aan het kabinet; het kabinet hoort binnen drie weken te antwoorden.",
+    verzoeken: "Een commissie van de Tweede Kamer vraagt het kabinet om informatie of een reactie.",
+    debatten: "Een vergadering van de Tweede Kamer of een van haar commissies.",
+    gesprekken: "Een gesprek waarin Kamerleden zich laten informeren door deskundigen en organisaties.",
+    positionpapers: "Schriftelijke inbreng van een organisatie of deskundige voor een gesprek in de Tweede Kamer.",
+    amvbs: "Een algemene maatregel van bestuur is regelgeving van het kabinet op basis van een wet; de Kamer kan bij een voorhang vooraf reageren.",
+    petities: "Een petitie is een verzoek van burgers of organisaties, aangeboden aan een commissie van de Tweede Kamer.",
+    initiatiefnotas: "Een initiatiefnota is een beleidsvoorstel van een of meer Kamerleden.",
+  };
+  const uitleg = (tab) => (UITLEG[tab] ? `<p class="uitleg muted">${esc(UITLEG[tab])}</p>` : "");
+  // Kopieer link en Delen (alleen als de browser delen kent): href is het vaste adres van het stuk (#moties/<zaak>)
+  const deelKnoppen = (href) => {
+    const url = esc(location.origin + location.pathname + href);
+    return `<span class="deel"><button type="button" class="linkknop" data-deel="kopieer" data-url="${url}">Kopieer link</button>${navigator.share ? `<button type="button" class="linkknop" data-deel="deel" data-url="${url}">Delen</button>` : ""}</span>`;
+  };
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-deel]");
+    if (!b) return;
+    const url = b.dataset.url;
+    if (b.dataset.deel === "deel") navigator.share({ title: document.title, url }).catch(() => {}); // AbortError: gebruiker sloot het venster
+    else navigator.clipboard.writeText(url).then(() => { b.textContent = "Link gekopieerd"; setTimeout(() => { b.textContent = "Kopieer link"; }, 2000); }).catch(() => {});
+  });
+
+  window.MRKern = Object.assign(K, { UITLEG, uitleg, deelKnoppen, S, minKort, $, esc, MAANDEN_KORT, MAANDEN, VANDAAG, NIEUW_VANAF, grensIndex, termijn, WEEKDAGEN, GRENS_LABEL, fmtDatum, fmtKort, fmtDag, dagKop, bronSpan, fmtTijdstip, nl, hoofd, klein, ico, sortKey, load, uitslagPill, uniek, soortTag, extLink, zaakVanNr, actVanNr, verslagVan, ppVanId, ppBij, minderBeweging, opsomming, telwoord, gaatOverHtml, per, dagKort, stemStatus, themaChips, opAgenda, statusPill, onthoud, laadTeksten, motiesEnAmendementen, eersteIndiener, naamFractie, indienerKort, APPRECIATIES, appreciatie, stukHref, wetsvoorstellenTK, wetNr, onderwerpZin, onderwerpKlein });
 })();

@@ -51,7 +51,7 @@
       { datum: true, kop: "Datum" },
     ];
     return {
-      tab: groep ? `kerndocumenten/${groep}` : "kerndocumenten", eenheid: "kerndocumenten", knopLabel: "Details",
+      tab: groep ? `kerndocumenten/${groep}` : "kerndocumenten", geenPagina: true, eenheid: "kerndocumenten", knopLabel: "Details",
       rijen: () => K.reeksen.filter((d) => (groep ? d.groep === groep : K.groepen.some((g) => g.id === d.groep))),
       datum: (d) => d.datum, sleutel: (d) => d.id,
       zoektekst: (d) => [d.titel, d.afkorting, d.uitgever, d.kenmerk, kdKenmerk(d.kenmerk), d.soort, d.document, d.documentSoort, d.hoofdstuk, K.hoofdstukNaam.get(d.hoofdstuk), ...(d.eerder || []).map((e) => e.titel)].filter(Boolean).join(" "),
