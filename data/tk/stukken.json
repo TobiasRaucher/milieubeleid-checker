@@ -70,6 +70,34 @@
   ]
  },
  {
+  "id": "2026D66201",
+  "docId": "29612b1c-f2e6-444f-b782-f0d5feb05ae1",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-14",
+  "titel": null,
+  "onderwerp": "Reactie op de brief van Meten=Weten over de mogelijke gevolgen van het gebruik van gewasbeschermingsmiddelen voor de volksgezondheid en de natuur",
+  "zaak": "2026Z28518",
+  "ministerie": "Landbouw, Visserij, Voedselzekerheid en Natuur",
+  "ondertekenaar": "S.P.A. Erkens",
+  "functie": "staatssecretaris van Landbouw, Visserij, Voedselzekerheid en Natuur",
+  "kamerstuk": null,
+  "dossiers": [],
+  "sectoren": [
+   "natuur-stikstof-landbouw"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28518&did=2026D66201",
+  "bijlagen": [
+   {
+    "id": "2026D66202",
+    "titel": "Beslisnota bij Kamerbrief met reactie op de brief van Meten=Weten over de mogelijke gevolgen van het gebruik van gewasbeschermingsmiddelen voor de volksgezondheid en de natuur",
+    "bestand": "PDF",
+    "docId": "fdb10ac0-7687-440e-af28-430b850121c1",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D66202"
+   }
+  ]
+ },
+ {
   "id": "2026D66095",
   "docId": "a989b61c-63eb-4e81-b560-fad95fbcc01d",
   "bestand": "DOCX",
@@ -4508,6 +4536,15 @@
     "naam": "I. Kostić",
     "fractie": "PvdD",
     "relatie": "Eerste ondertekenaar"
+   }
+  ],
+  "uitstel": [
+   {
+    "id": "2026D66189",
+    "docId": "620c2567-129a-47e4-9b6f-8172e9eb026e",
+    "bestand": "DOCX",
+    "datum": "2026-12-14",
+    "link": "https://www.tweedekamer.nl/kamerstukken/kamervragen/detail?id=2026Z25666&did=2026D66189"
    }
   ]
  },
@@ -11274,7 +11311,7 @@
  {
   "id": "2026D51884",
   "docId": "5f9dfe74-ea61-417e-bec4-51ea89dc37d3",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "soort": "Brief regering",
   "datum": "2026-10-16",
   "titel": "Gezondheid en milieu",

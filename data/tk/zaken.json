@@ -219,6 +219,47 @@
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z28381"
  },
  {
+  "id": "258c9409-80a6-4918-be2d-fe59330a0eb1",
+  "nummer": "2026Z28523",
+  "soort": "Amendement",
+  "titel": "Wijziging van de Omgevingswet (spoedwet vervangen omgevingswaarden stikstofdepositie door omgevingswaarden stikstofemissie)",
+  "onderwerp": "Amendement van het lid Beckerman over bij amvb een prioriteringskader voor vergunningverlening vaststellen",
+  "citeertitel": null,
+  "gestartOp": "2026-12-14",
+  "vergaderjaar": "2026-2027",
+  "afgedaan": false,
+  "kabinetsappreciatie": "Nog niet bekend",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 37052,
+    "toevoeging": null,
+    "titel": "Wijziging van de Omgevingswet (spoedwet vervangen omgevingswaarden stikstofdepositie door omgevingswaarden stikstofemissie)"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "S.M. Beckerman",
+    "fractie": "SP",
+    "relatie": "Indiener"
+   }
+  ],
+  "ministerie": null,
+  "besluiten": [],
+  "uitslag": "in behandeling",
+  "stemtelling": null,
+  "sectoren": [
+   "natuur-stikstof-landbouw",
+   "ruimte-mobiliteit"
+  ],
+  "document": "2026D66223",
+  "docId": "825e407f-0f6a-4317-b975-585df0ca336c",
+  "bestand": "DOCX",
+  "volgnummer": 10,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z28523&did=2026D66223",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z28523"
+ },
+ {
   "id": "73acdec1-d264-408b-b616-7a1d4854f0bb",
   "nummer": "2026Z28107",
   "soort": "Motie",
