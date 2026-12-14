@@ -1,9 +1,9 @@
 {
- "bijgewerkt": "2026-12-14T15:14:50+00:00",
+ "bijgewerkt": "2026-12-14T16:15:38+00:00",
  "status": "ok",
- "aantalZaken": 1633,
+ "aantalZaken": 1634,
  "aantalActiviteiten": 675,
- "aantalStukken": 1988,
+ "aantalStukken": 1989,
  "aantalVerzoeken": 130,
  "aantalToezeggingen": 408,
  "aantalPositionPapers": 146,
@@ -18,7 +18,7 @@
  },
  "teksten": {
   "ob": 1400,
-  "pdf": 102
+  "pdf": 103
  },
  "fouten": [],
  "bron": "Tweede Kamer open data (gegevensmagazijn.tweedekamer.nl); Eerste Kamer en Staatsblad via officielebekendmakingen.nl"

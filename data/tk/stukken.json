@@ -1,5 +1,40 @@
 [
  {
+  "id": "2026D66143",
+  "docId": "2b207088-3ce5-4b57-a85e-64814e82c915",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-14",
+  "titel": null,
+  "onderwerp": "Afschrift reactie op statement van Vereniging Vruchtbare Kringloop Oost (VK-Oost) over uitwerking stikstofbeleid",
+  "zaak": "2026Z28500",
+  "ministerie": "Landbouw, Visserij, Voedselzekerheid en Natuur",
+  "ondertekenaar": "J. van Essen",
+  "functie": "minister van Landbouw, Visserij, Voedselzekerheid en Natuur",
+  "kamerstuk": null,
+  "dossiers": [],
+  "sectoren": [
+   "natuur-stikstof-landbouw"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28500&did=2026D66143",
+  "bijlagen": [
+   {
+    "id": "2026D66145",
+    "titel": "Beslisnota bij afschrift reactie op statement van Vereniging Vruchtbare Kringloop Oost (VK-Oost) over uitwerking stikstofbeleid",
+    "bestand": "PDF",
+    "docId": "8e996e1d-d5d5-471c-b630-0970914e557d",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D66145"
+   },
+   {
+    "id": "2026D66144",
+    "titel": "Reactie op statement VK-Oost m.b.t. uitwerking stikstofbeleid",
+    "bestand": "PDF",
+    "docId": "387ca0ba-de64-4651-b38b-1c492a026d94",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D66144"
+   }
+  ]
+ },
+ {
   "id": "2026D65949",
   "docId": "99f6d733-c9ef-4883-a472-93657bce0d82",
   "bestand": "DOCX",
@@ -1010,7 +1045,7 @@
  {
   "id": "2026D64416",
   "docId": "06d3ec0d-04c9-4f62-bc14-c880ae810856",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "soort": "Schriftelijke vragen",
   "datum": "2026-12-08",
   "titel": null,
@@ -2367,14 +2402,20 @@
   "bestand": "DOCX",
   "soort": "Brief regering",
   "datum": "2026-11-30",
-  "titel": null,
+  "titel": "Beleidsdoorlichting Economische Zaken en Klimaat",
   "onderwerp": "Voortgang periodieke rapportage Circulaire Economie en toezegging budgetten en instrumenten",
   "zaak": "2026Z26834",
   "ministerie": "Klimaat en Groene Groei",
   "ondertekenaar": "S. van Veldhoven-van der Meer",
   "functie": "minister van Klimaat en Groene Groei",
-  "kamerstuk": null,
-  "dossiers": [],
+  "kamerstuk": "30991-39",
+  "dossiers": [
+   {
+    "nummer": 30991,
+    "toevoeging": null,
+    "titel": "Beleidsdoorlichting Economische Zaken en Klimaat"
+   }
+  ],
   "sectoren": [
    "circulair-vervuiling",
    "klimaat-energie"
@@ -2516,14 +2557,20 @@
   "bestand": "DOCX",
   "soort": "Brief regering",
   "datum": "2026-11-30",
-  "titel": null,
+  "titel": "Waddenzeebeleid",
   "onderwerp": "Reactie op de gewijzigde motie van het lid Beckerman over voorkomen dat de Waddenzee op de lijst van bedreigd werelderfgoed komt (t.v.v. 37020-XIV-76)",
   "zaak": "2026Z26845",
   "ministerie": "Landbouw, Visserij, Voedselzekerheid en Natuur",
   "ondertekenaar": "J. van Essen",
   "functie": "minister van Landbouw, Visserij, Voedselzekerheid en Natuur",
-  "kamerstuk": null,
-  "dossiers": [],
+  "kamerstuk": "29684-312",
+  "dossiers": [
+   {
+    "nummer": 29684,
+    "toevoeging": null,
+    "titel": "Waddenzeebeleid"
+   }
+  ],
   "sectoren": [
    "water-adaptatie"
   ],
@@ -4587,7 +4634,7 @@
  {
   "id": "2026D59515",
   "docId": "f3464284-7305-49a7-8e73-8415257dc3d2",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "soort": "Antwoord schriftelijke vragen",
   "datum": "2026-11-19",
   "titel": null,
@@ -9694,7 +9741,7 @@
    {
     "id": "2026D59842",
     "docId": "d9a44567-e8da-44dc-bbae-531835683c34",
-    "bestand": "DOCX",
+    "bestand": "PDF",
     "datum": "2026-11-20",
     "link": "https://www.tweedekamer.nl/kamerstukken/kamervragen/detail?id=2026Z23397&did=2026D59842"
    }
@@ -11602,7 +11649,7 @@
  {
   "id": "2026D51926",
   "docId": "8c1c7285-3711-4ea4-afe9-b23a46301a7b",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "soort": "Brief regering",
   "datum": "2026-10-16",
   "titel": "Hoogwaterbeschermingsprogramma",
@@ -16753,7 +16800,7 @@
  {
   "id": "2026D46906",
   "docId": "0e6ab650-30a4-40e0-bcb5-89aae60cc5da",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "soort": "Brief regering",
   "datum": "2026-09-28",
   "titel": "Wijziging van de Wet milieubeheer en de Wet op de economische delicten in verband met het verhogen van het aandeel van gas uit hernieuwbare bronnen in de totale leveringen van gas aan afnemers (Wet bijmengverplichting groen gas) ",

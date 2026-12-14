@@ -1962,7 +1962,7 @@
     "noot": null,
     "stukken": [
      {
-      "kamerstuk": null,
+      "kamerstuk": "30991-39",
       "soort": "Brief regering",
       "datum": "2026-11-30",
       "onderwerp": "Voortgang periodieke rapportage Circulaire Economie en toezegging budgetten en instrumenten",
@@ -2056,8 +2056,20 @@
    }
   ],
   "agendaGewijzigd": "2026-11-30",
-  "bewindspersonen": [],
-  "ministeries": [],
+  "bewindspersonen": [
+   {
+    "naam": "E. Heinen",
+    "functie": "minister van Financiën"
+   },
+   {
+    "naam": "K.T. van Bruggen",
+    "functie": "staatssecretaris van Justitie en Veiligheid"
+   }
+  ],
+  "ministeries": [
+   "Financiën",
+   "Justitie en Veiligheid"
+  ],
   "voorzitter": null,
   "deelnemers": [
    {
@@ -3836,6 +3848,11 @@
    {
     "naam": "J.C. Koorevaar",
     "fractie": "CDA",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "M.C.G. Keijzer",
+    "fractie": "Keijzer",
     "functie": "Tweede Kamerlid"
    }
   ],
