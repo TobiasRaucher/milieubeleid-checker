@@ -1,5 +1,189 @@
 [
  {
+  "id": "fc19a7fb-471e-4624-8455-dbc4950651f3",
+  "nummer": "2026Z28383",
+  "soort": "Amendement",
+  "titel": "Wijziging van de Omgevingswet (spoedwet vervangen omgevingswaarden stikstofdepositie door omgevingswaarden stikstofemissie)",
+  "onderwerp": "Amendement van de leden Grinwis en Goudzwaard over voorhang van wijzigingen van het programma Landbouw, Natuur en Stikstof",
+  "citeertitel": null,
+  "gestartOp": "2026-12-14",
+  "vergaderjaar": "2026-2027",
+  "afgedaan": false,
+  "kabinetsappreciatie": "Nog niet bekend",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 37052,
+    "toevoeging": null,
+    "titel": "Wijziging van de Omgevingswet (spoedwet vervangen omgevingswaarden stikstofdepositie door omgevingswaarden stikstofemissie)"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "M. Goudzwaard",
+    "fractie": "JA21",
+    "relatie": "Medeindiener"
+   },
+   {
+    "naam": "P.A. Grinwis",
+    "fractie": "ChristenUnie",
+    "relatie": "Indiener"
+   }
+  ],
+  "ministerie": null,
+  "besluiten": [],
+  "uitslag": "in behandeling",
+  "stemtelling": null,
+  "sectoren": [
+   "natuur-stikstof-landbouw"
+  ],
+  "document": "2026D65807",
+  "docId": "f8d3ab0f-af0b-4f7b-ad03-423e38427e37",
+  "bestand": "DOCX",
+  "volgnummer": 8,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z28383&did=2026D65807",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z28383",
+  "zoekterm": "stikstof"
+ },
+ {
+  "id": "bbbcb4ff-d616-4b0e-b2dd-55ec3bf752bf",
+  "nummer": "2026Z28385",
+  "soort": "Amendement",
+  "titel": "Wijziging van de Omgevingswet (spoedwet vervangen omgevingswaarden stikstofdepositie door omgevingswaarden stikstofemissie)",
+  "onderwerp": "Amendement van de leden Grinwis en Goudzwaard over de randvoorwaarden scheppen voor uitvoering van het programma LNS",
+  "citeertitel": null,
+  "gestartOp": "2026-12-14",
+  "vergaderjaar": "2026-2027",
+  "afgedaan": false,
+  "kabinetsappreciatie": "Nog niet bekend",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 37052,
+    "toevoeging": null,
+    "titel": "Wijziging van de Omgevingswet (spoedwet vervangen omgevingswaarden stikstofdepositie door omgevingswaarden stikstofemissie)"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "P.A. Grinwis",
+    "fractie": "ChristenUnie",
+    "relatie": "Indiener"
+   },
+   {
+    "naam": "M. Goudzwaard",
+    "fractie": "JA21",
+    "relatie": "Medeindiener"
+   }
+  ],
+  "ministerie": null,
+  "besluiten": [],
+  "uitslag": "in behandeling",
+  "stemtelling": null,
+  "sectoren": [
+   "natuur-stikstof-landbouw",
+   "ruimte-mobiliteit"
+  ],
+  "document": "2026D65810",
+  "docId": "255d87fb-0c0b-4227-b6d5-8269074b8418",
+  "bestand": "DOCX",
+  "volgnummer": 9,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z28385&did=2026D65810",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z28385"
+ },
+ {
+  "id": "826a5540-84cd-445e-8bcb-85560bb22a2f",
+  "nummer": "2026Z28382",
+  "soort": "Amendement",
+  "titel": "Wijziging van de Omgevingswet (spoedwet vervangen omgevingswaarden stikstofdepositie door omgevingswaarden stikstofemissie)",
+  "onderwerp": "Amendement van de leden Grinwis en Struijs over het schrappen van de reductiebovengrenzen",
+  "citeertitel": null,
+  "gestartOp": "2026-12-14",
+  "vergaderjaar": "2026-2027",
+  "afgedaan": false,
+  "kabinetsappreciatie": "Nog niet bekend",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 37052,
+    "toevoeging": null,
+    "titel": "Wijziging van de Omgevingswet (spoedwet vervangen omgevingswaarden stikstofdepositie door omgevingswaarden stikstofemissie)"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "J.A. Struijs",
+    "fractie": "50PLUS",
+    "relatie": "Medeindiener"
+   },
+   {
+    "naam": "P.A. Grinwis",
+    "fractie": "ChristenUnie",
+    "relatie": "Indiener"
+   }
+  ],
+  "ministerie": null,
+  "besluiten": [],
+  "uitslag": "in behandeling",
+  "stemtelling": null,
+  "sectoren": [
+   "natuur-stikstof-landbouw",
+   "ruimte-mobiliteit"
+  ],
+  "document": "2026D65806",
+  "docId": "aa6167b4-5f55-4851-afa7-78828bcc99da",
+  "bestand": "DOCX",
+  "volgnummer": 7,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z28382&did=2026D65806",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z28382"
+ },
+ {
+  "id": "d93f411c-07f8-456f-b54d-e606d636edbf",
+  "nummer": "2026Z28381",
+  "soort": "Amendement",
+  "titel": "Wijziging van de Omgevingswet (spoedwet vervangen omgevingswaarden stikstofdepositie door omgevingswaarden stikstofemissie)",
+  "onderwerp": "Amendement van de leden Grinwis en Struijs over een evaluatie na drie en vervolgens steeds na vijf jaar",
+  "citeertitel": null,
+  "gestartOp": "2026-12-14",
+  "vergaderjaar": "2026-2027",
+  "afgedaan": false,
+  "kabinetsappreciatie": "Nog niet bekend",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 37052,
+    "toevoeging": null,
+    "titel": "Wijziging van de Omgevingswet (spoedwet vervangen omgevingswaarden stikstofdepositie door omgevingswaarden stikstofemissie)"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "P.A. Grinwis",
+    "fractie": "ChristenUnie",
+    "relatie": "Indiener"
+   },
+   {
+    "naam": "J.A. Struijs",
+    "fractie": "50PLUS",
+    "relatie": "Medeindiener"
+   }
+  ],
+  "ministerie": null,
+  "besluiten": [],
+  "uitslag": "in behandeling",
+  "stemtelling": null,
+  "sectoren": [
+   "natuur-stikstof-landbouw",
+   "ruimte-mobiliteit"
+  ],
+  "document": "2026D65803",
+  "docId": "14bd194b-4e7e-4b05-9b16-f0741fa681f3",
+  "bestand": "DOCX",
+  "volgnummer": 6,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z28381&did=2026D65803",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z28381"
+ },
+ {
   "id": "73acdec1-d264-408b-b616-7a1d4854f0bb",
   "nummer": "2026Z28107",
   "soort": "Motie",
