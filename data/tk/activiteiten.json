@@ -2943,6 +2943,39 @@
   ]
  },
  {
+  "Id": "bb72eb53-64b3-4fc8-b924-d07c165f4838",
+  "Nummer": "2026A09405",
+  "Soort": "Gesprek",
+  "Onderwerp": "Nepalese delegatie",
+  "Datum": "2027-01-14T11:30:00+01:00",
+  "Aanvangstijd": "2027-01-14T11:30:00+01:00",
+  "Eindtijd": "2027-01-14T12:15:00+01:00",
+  "Locatie": null,
+  "Status": "Gepland",
+  "Voortouwnaam": "vaste commissie voor Klimaat en Groene Groei",
+  "Voortouwafkorting": "K&GG",
+  "Besloten": true,
+  "Noot": null,
+  "agendapunten": [
+   {
+    "volgorde": 1,
+    "onderwerp": "Verzoek Government of Nepal, namens delegatie uit Nepal, om gesprek d.d. 12-15 januari 2026",
+    "noot": null,
+    "stukken": []
+   }
+  ],
+  "agendaGewijzigd": "2026-12-14",
+  "bewindspersonen": [],
+  "ministeries": [],
+  "voorzitter": null,
+  "deelnemers": [],
+  "zaal": "Suze Groenewegzaal",
+  "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A09405",
+  "sectoren": [
+   "klimaat-energie"
+  ]
+ },
+ {
   "Id": "f0b9abd3-a2fb-418b-b406-08e97b4d2ae3",
   "Nummer": "2026A05097",
   "Soort": "Commissiedebat",
@@ -4288,7 +4321,7 @@
    {
     "volgorde": 58,
     "onderwerp": "Geplande commissieactiviteiten",
-    "noot": "Voorstel: Ter informatie.\nProcedurevergaderingenProcedurevergaderingen t/m juli 2027\nwo 17-02-2027 11.15 - 12.15 Strategische procedurevergadering Infrastructuur en Waterstaat\nOverig\nwo 16-12-2026 13.00 - 17.00 Commissiedebat Verkeersveiligheid (4u, 5m)wo 06-01 t/m vr 08-01 Werkbezoek Kennisthema Gratis openbaar vervoer (Luxemburg)*\ndo 21-01-2027 14.00 - 16.15 Rondetafelgesprek EU-pakket Klimaatweerbaarheid*wo 27-01-2027 14.00 - 17.00 Commissiedebat Duurzaam vervoer (3u, 4m)\nwo 10-02-2027 10.00 - 13.00 Commissiedebat Maritiem (3u, 4m)\nwo 03-03-2027 13.00 - 16.00 Commissiedebat Wadden (3u, 4m)\nwo 10-03-2027 13.00 - 16.00 Commissiedebat Leefomgeving (3u, 4m)\nma 22-03-2027 13.30 - 17.00 Werkbezoek Veiligheid Schiphol (o.v.b.)*\nwo 24-03-2027 13.00 - 16.00 Commissiedebat Strategische keuzes bereikbaarheid (3u, 4m)*\nwo 14-04-2027 13.00 - 17.00 Commissiedebat Luchtvaart (4u, 5m)\ndo 22-04-2027 13.00 - 16.00 Commissiedebat Openbaar vervoer en taxi (3u, 4m)\ndi 27-04-2027 - vr 30-04-2027 Werkbezoek Militaire mobiliteit aan Polen en Zweden*\nwo 12-05-2027 13.00 - 17.00 Commissiedebat Externe veiligheid (4u, 5m)\nwo 19-05-2027 13.00 - 17.00 Commissiedebat Verkeersveiligheid (4u, 5m)\nwo 26-05-2027 13.00 - 17.00 Commissiedebat Spoor (4u, 5m)*\ndo 03-06-2027 10.00 - 13.00 Commissiedebat Spoorveiligheid en ERTMS (3u, 4m)*\nwo 16-06-2027 13.00 - 17.00 Commissiedebat Water (5u, 5m)*\ndo 24-06-2027 13.00 - 16.00 Wetgevingsoverleg Jaarverslagen Infrastructuur en Waterstaat (3u, spreektijd volgt)*\nwo 30-06-2027 12.30 - 17.30 Commissiedebat MIRT (5u, 5m)*\n*Ten behoeve van deze activiteit zal een stafnotitie/reader/wetgevingsrapport/EU-signalering worden verspreid.",
+    "noot": "Voorstel: Ter informatie.\nProcedurevergaderingenProcedurevergaderingen t/m juli 2027\nwo 17-02-2027 12.00 - 13.00 Strategische procedurevergadering Infrastructuur en Waterstaat\nOverig\nwo 16-12-2026 13.00 - 17.00 Commissiedebat Verkeersveiligheid (4u, 5m)wo 06-01 t/m vr 08-01 Werkbezoek Kennisthema Gratis openbaar vervoer (Luxemburg)*\ndo 21-01-2027 14.00 - 16.15 Rondetafelgesprek EU-pakket Klimaatweerbaarheid*wo 27-01-2027 14.00 - 17.00 Commissiedebat Duurzaam vervoer (3u, 4m)\nwo 10-02-2027 10.00 - 13.00 Commissiedebat Maritiem (3u, 4m)\nwo 03-03-2027 13.00 - 16.00 Commissiedebat Wadden (3u, 4m)\nwo 10-03-2027 13.00 - 16.00 Commissiedebat Leefomgeving (3u, 4m)\nma 22-03-2027 13.30 - 17.00 Werkbezoek Veiligheid Schiphol (o.v.b.)*\nwo 24-03-2027 13.00 - 16.00 Commissiedebat Strategische keuzes bereikbaarheid (3u, 4m)*\nwo 14-04-2027 13.00 - 17.00 Commissiedebat Luchtvaart (4u, 5m)\ndo 22-04-2027 13.00 - 16.00 Commissiedebat Openbaar vervoer en taxi (3u, 4m)\ndi 27-04-2027 - vr 30-04-2027 Werkbezoek Militaire mobiliteit aan Polen en Zweden*\nwo 12-05-2027 13.00 - 17.00 Commissiedebat Externe veiligheid (4u, 5m)\nwo 19-05-2027 13.00 - 17.00 Commissiedebat Verkeersveiligheid (4u, 5m)\nwo 26-05-2027 13.00 - 17.00 Commissiedebat Spoor (4u, 5m)*\ndo 03-06-2027 10.00 - 13.00 Commissiedebat Spoorveiligheid en ERTMS (3u, 4m)*\nwo 16-06-2027 13.00 - 17.00 Commissiedebat Water (5u, 5m)*\ndo 24-06-2027 13.00 - 16.00 Wetgevingsoverleg Jaarverslagen Infrastructuur en Waterstaat (3u, spreektijd volgt)*\nwo 30-06-2027 12.30 - 17.30 Commissiedebat MIRT (5u, 5m)*\n*Ten behoeve van deze activiteit zal een stafnotitie/reader/wetgevingsrapport/EU-signalering worden verspreid.",
     "zaken": [],
     "besluiten": [],
     "voorstel": true,
