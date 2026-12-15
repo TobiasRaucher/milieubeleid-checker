@@ -15,7 +15,7 @@
   const { KOLOMMEN, hashQuery, kruimel, tabelPagina } = window.MRTabel;
   const { ingediendNaam, motieDef, moties } = window.MRMoties;
   const { kdGroep, kerndocDef, kerndocumentenPagina } = window.MRKerndocumenten;
-  const { onderwerpZin, UITLEG } = window.MRKern;
+  const { onderwerpZin } = window.MRKern;
   // S.TH en S.regels worden pas in init() gezet: definities die bij het laden worden gemaakt (WET_DEF, BRIEF_DEF) lezen ze daarom in een pijlfunctie
   async function init() {
     // shortcut: alle data in één keer (17 nov 2026: ~8 MB, ~0,8 MB met gzip, zaken.json parsen ~30 ms); per pagina laden pas
@@ -226,7 +226,7 @@
     _vorigeTab = tab;
     zetKopHoogte(); zetGlij(!eerste);
     // Thema's: overzicht en detail zijn aparte pagina's binnen dezelfde tab, dus ook daartussen bovenaan beginnen (of herstellen bij terug/vooruit)
-    const themaWissel = ["themas", "wetgeving", "moties", "amendementen", ...Object.keys(UITLEG)].includes(tab) && pad !== _vorigPad && !eerste;
+    const themaWissel = ["themas", "wetgeving", "moties", "amendementen", "brieven", "vragen", "verzoeken", "debatten", "gesprekken", "positionpapers", "amvbs", "petities", "initiatiefnotas"].includes(tab) && pad !== _vorigPad && !eerste;
     if ((tabGewisseld && !eerste && !pad.includes("/")) || themaWissel) {
       const bewaard = _klik ? null : _scrollBij.get(location.hash || "#overzicht");
       if (bewaard != null) setTimeout(() => window.scrollTo(0, bewaard), 0);

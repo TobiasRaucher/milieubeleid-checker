@@ -3,7 +3,7 @@
 (function () {
   "use strict";
   const { AFGEDAAN, WET_FASEN, WET_STAPPEN, isVraag, tkPlenair } = window.MRRegels;
-  const { S, VANDAAG, deelKnoppen, uitleg, dagKort, esc, extLink, fmtKort, gaatOverHtml, hoofd, indienerKort, motiesEnAmendementen, naamFractie, nl, onderwerpKlein, opsomming, stemStatus, telwoord, termijn, themaChips, uitslagPill, wetNr, wetsvoorstellenTK, zaakVanNr } = window.MRKern;
+  const { S, VANDAAG, deelKnoppen, dagKort, esc, extLink, fmtKort, gaatOverHtml, hoofd, indienerKort, motiesEnAmendementen, naamFractie, nl, onderwerpKlein, opsomming, stemStatus, telwoord, termijn, themaChips, uitslagPill, wetNr, wetsvoorstellenTK, zaakVanNr } = window.MRKern;
   const { docKnop, docRegel, mlinks, vulTeksten } = window.MRDocument;
   const { kamerstukLabel, tkUrl, wetHref } = window.MRThemas;
   const { kdData, kdDetail } = window.MRKerndocumenten;
@@ -141,7 +141,7 @@
     const cijfer = (n, een, meer, href) => `<${href ? `a href="${href}"` : "div"} class="stat"><div class="num">${nl(n)}</div><div class="lbl">${n === 1 ? een : meer}</div></${href ? "a" : "div"}>`;
     const stats = `<div class="stats vier wp-stats">${cijfer(wetStappen(z).filter((x) => x.soort === "stuk").length, "Kamerstuk", "Kamerstukken")}${cijfer(mea.length - am, "motie", "moties", `#moties?q=${nr}`)}${cijfer(am, "amendement", "amendementen", `#amendementen?q=${nr}`)}${cijfer(vragen.length, "Kamervraag", "Kamervragen")}</div>`;
     return `${terug}
-      <h1 class="wp-titel">${wetTitel(z, "")}</h1>${uitleg("wetgeving")}
+      <h1 class="wp-titel">${wetTitel(z, "")}</h1>
       <p class="wp-meta"><span>Kamerstuk <span class="mono">${esc(kamerstukLabel(z.dossiers))}</span></span><span>ingediend ${fmtKort(z.gestartOp)}</span><span>${esc(door)}</span>${themaChips(S.TH.zaak(z))}${deelKnoppen(wetHref(z))}</p>
       ${wettenInTitel(z)}
       ${stats}

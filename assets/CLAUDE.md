@@ -291,3 +291,9 @@ Zie `agent_docs/zoekfunctie.md`.
 
 - Agenda (sinds 13 dec 2026): alle agendapunten, ook algemene (`puntenVan`); de noot van een punt (programma, sprekers, hoofdvraag) staat onder de titel (`nootHtml`, veld `noot` uit Agendapunt.Noot).
 - Agenda (sinds 13 dec 2026): position papers (`ppBij()` in `agenda.js`, ook van een verplaatste of geannuleerde keer van hetzelfde gesprek) staan alleen links: in de agendapunten als "Position paper T. Bouman d.d. 18 juni 2026" (link naar `#positionpapers`) plus "t.b.v. rondetafelgesprek ... d.d. ..." (`ppRegel()`); papers die bij geen agendapunt staan in een blok "Position papers" eronder (Tobias, 13 dec 2026). De knop zegt "Toon agenda en 6 position papers".
+
+## Vaste adressen en delen (sinds 15 dec 2026)
+
+- Elke rij van een tabelpagina heeft een eigen pagina `#<tab>/<sleutel>` (`itemPagina()` via `kolomPagina()` in tabel.js; `itemHref(def, z)`, of `def.pagina` bij moties, amendementen, wetsvoorstellen en Kamervragen). Kerndocumenten en Geldende wetten niet (`geenPagina`).
+- "Kopieer link" (en "Delen" als de browser dat kent; `deelKnoppen()` in kern.js) rechts op de metaregel van een eigen pagina en onder elke uitgeklapte rij.
+- Interne links (Net binnen, zoeken, Agenda) blijven de rij in de lijst openen (`?open=`; Tobias, 15 dec 2026). Geen uitlegzin per soort onder de titel (geprobeerd en weg, 15 dec 2026). CSV-export staat in de wacht.

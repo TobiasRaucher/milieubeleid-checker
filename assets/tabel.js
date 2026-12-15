@@ -3,7 +3,7 @@
    tabelPagina(def, ...) geeft { html, bind } voor de router in app.js. Filters en zoekterm staan in de URL. Laadt na kern.js en document.js. */
 (function () {
   "use strict";
-  const { S, $, esc, nl, hoofd, ico, uniek, fmtKort, fmtDatum, grensIndex, GRENS_LABEL, themaChips, gaatOverHtml, uitleg, deelKnoppen } = window.MRKern;
+  const { S, $, esc, nl, hoofd, ico, uniek, fmtKort, fmtDatum, grensIndex, GRENS_LABEL, themaChips, gaatOverHtml, deelKnoppen } = window.MRKern;
   const { vulTeksten } = window.MRDocument;
   const { fractie } = window.MRThemas;
   const nlSort = new Intl.Collator("nl", { sensitivity: "base" });
@@ -176,7 +176,7 @@
     if (!z) return `${terug}<h1>Niet gevonden</h1><p>Dit stuk staat niet tussen de ${esc(def.eenheid)} op deze site.</p>`;
     const naam = hoofd(def.kolommen.find((c) => c.titel).tekst(z)), th = def.filters.thema ? def.filters.thema.waarden(z).filter(Boolean) : [];
     return { html: `${terug}
-      <h1 class="wp-titel">${esc(naam)}</h1>${uitleg(tab)}
+      <h1 class="wp-titel">${esc(naam)}</h1>
       <p class="wp-meta">${def.datum(z) ? `<span>${fmtKort(def.datum(z))}</span>` : ""}${themaChips(th)}${deelKnoppen(itemHref(def, z))}</p>
       <div class="mp-body">${rijDetail(def, z)}</div>`, bind: () => { document.title = `${naam} · milieuradar`; vulTeksten($("#view")); } };
   }

@@ -585,7 +585,6 @@ tr.detail.weg { animation: uitgang var(--d-kort) var(--ease) both; pointer-event
 .deel { display: inline-flex; gap: 16px; }
 .wp-meta .deel { margin-left: auto; } /* Kopieer link rechts op de regel onder de titel */
 td > .deel { margin-top: 16px; margin-left: -4px; } /* onder de details van een uitgeklapte rij, tekst op de lijn van de details */
-.uitleg { max-width: var(--leesbreedte); margin: 0 0 8px; font-size: var(--t-16); line-height: 24px; }
 .wp-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; margin: 0 0 8px; font-size: var(--t-13); color: var(--muted); }
 /* volgende stap: wat, wanneer en bij wie, als eigen blok */
 .wp-stap { display: grid; gap: 2px; margin-top: 16px; padding: 16px 24px; background: var(--card); border: 2px solid var(--accent); border-radius: var(--r-card); color: var(--muted); }
