@@ -621,7 +621,7 @@
       "commissies": [
         "I&W",
         "VRO",
-        "BZK",
+        "BiZa",
         "DEF"
       ],
       "kamerstukdossiers": [
@@ -805,7 +805,7 @@
   },
   "petities": {
     "_uitleg": "Petities komen erin met een trefwoord van een sector of een gevolgde commissie als voortouw; de commissies in nietOpCommissie alleen met een trefwoord (die volgen we alleen voor enkele vergaderingen; 15 dec 2026).",
-    "nietOpCommissie": ["BZK", "DEF"]
+    "nietOpCommissie": ["BiZa", "DEF"]
   },
   "procedurevergaderingen": {
     "_uitleg": "Procedurevergaderingen van de commissies van de sectoren, met het besluit per agendapunt (sinds 27 nov 2026). Bij de commissies in allePunten alle punten met een besluit; bij de andere (brede) commissies alleen punten over een zaak die de checker volgt. Een komende vergadering (vandaag of later) van de commissies in komendAltijd blijft ook zonder zulke punten staan, omdat de agenda dan vaak nog niet is gepubliceerd (sinds 15 dec 2026). Commissies in uitsluiten nooit (EU: overzichten van BNC-fiches zijn EU-documenten, die komen later; Tobias, 7 dec 2026).",
