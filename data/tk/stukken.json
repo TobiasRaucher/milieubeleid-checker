@@ -1,5 +1,103 @@
 [
  {
+  "id": "2026D66232",
+  "docId": "01a5975c-ddd5-4695-84c7-1234fd940c13",
+  "bestand": "DOCX",
+  "soort": "Antwoord schriftelijke vragen",
+  "datum": "2026-12-15",
+  "titel": null,
+  "onderwerp": "Antwoord op vragen van de leden Vermeer en Wiersma over de toegankelijkheid van het Noodfonds Energie voor mensen onder bewindvoering",
+  "zaak": null,
+  "ministerie": "Sociale Zaken en Werkgelegenheid",
+  "ondertekenaar": "J.A. Vijlbrief",
+  "functie": "minister van Sociale Zaken en Werkgelegenheid",
+  "kamerstuk": null,
+  "dossiers": [],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/detail?did=2026D66232",
+  "bijlagen": [
+   {
+    "id": "2026D66234",
+    "titel": "Beslisnota bij antwoord op vragen van de leden Vermeer en Wiersma over de toegankelijkheid van het Noodfonds Energie voor mensen onder bewindvoering",
+    "bestand": "PDF",
+    "docId": "393d2ada-8bc2-4700-9653-6b260bd2a740",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D66234"
+   },
+   {
+    "id": "2026D66233",
+    "titel": "Aanbiedingsbrief",
+    "bestand": "DOCX",
+    "docId": "cbc078fa-41fa-4ac6-afd1-f37cee9399ce",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D66233"
+   }
+  ]
+ },
+ {
+  "id": "2026D66229",
+  "docId": "9f335e96-1e46-450d-bf2f-8cc27bd40c44",
+  "bestand": "DOCX",
+  "soort": "Antwoord schriftelijke vragen",
+  "datum": "2026-12-15",
+  "titel": null,
+  "onderwerp": "Antwoord op vragen van het lid Bolhuis over het artikel \"Noodfonds Energie opent op 4 januari, 'verborgen energiearmoede niet opgelost\"",
+  "zaak": null,
+  "ministerie": "Sociale Zaken en Werkgelegenheid",
+  "ondertekenaar": "J.A. Vijlbrief",
+  "functie": "minister van Sociale Zaken en Werkgelegenheid",
+  "kamerstuk": null,
+  "dossiers": [],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/detail?did=2026D66229",
+  "bijlagen": [
+   {
+    "id": "2026D66231",
+    "titel": "Beslisnota bij antwoord op vragen van het lid Bolhuis over het artikel \"Noodfonds Energie opent op 4 januari, 'verborgen energiearmoede niet opgelost\"",
+    "bestand": "PDF",
+    "docId": "13aa351c-08b4-460f-8c83-582e6413278d",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D66231"
+   },
+   {
+    "id": "2026D66230",
+    "titel": "Aanbiedingsbrief",
+    "bestand": "DOCX",
+    "docId": "8e1640ab-b0a0-4186-9134-4a0cc3aedfb2",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D66230"
+   }
+  ]
+ },
+ {
+  "id": "2026D66235",
+  "docId": "cf247e35-9d51-44f1-8e8e-e32ad2e118ea",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-15",
+  "titel": null,
+  "onderwerp": "Energiearmoede offensief",
+  "zaak": "2026Z28528",
+  "ministerie": "Sociale Zaken en Werkgelegenheid",
+  "ondertekenaar": "J.A. Vijlbrief",
+  "functie": "minister van Sociale Zaken en Werkgelegenheid",
+  "kamerstuk": null,
+  "dossiers": [],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28528&did=2026D66235",
+  "bijlagen": [
+   {
+    "id": "2026D66236",
+    "titel": "Beslisnota bij Kamerbrief over energiearmoede offensief",
+    "bestand": "PDF",
+    "docId": "de8aaa29-b62a-4ce7-a59c-ecc7817e8ee0",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D66236"
+   }
+  ]
+ },
+ {
   "id": "2026D66143",
   "docId": "2b207088-3ce5-4b57-a85e-64814e82c915",
   "bestand": "DOCX",
@@ -4293,7 +4391,7 @@
  {
   "id": "2026D59744",
   "docId": "669270bc-de6b-45b1-8b4b-0beee6694765",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "soort": "Antwoord schriftelijke vragen",
   "datum": "2026-11-20",
   "titel": null,
@@ -4321,7 +4419,7 @@
  {
   "id": "2026D59740",
   "docId": "5d4adfb5-8ff5-4071-afb6-679b1f328986",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "soort": "Antwoord schriftelijke vragen",
   "datum": "2026-11-20",
   "titel": null,
