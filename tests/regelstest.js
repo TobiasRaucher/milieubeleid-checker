@@ -234,6 +234,17 @@ const data = { zaken: lees("data/tk/zaken.json"), activiteiten: lees("data/tk/ac
 }
 
 is(R.vervaltAangehouden({ uitslag: "aangehouden", besluiten: [{ soort: "Stemmen - aangehouden", datum: "2026-10-01" }, { soort: "Stemmen - aangehouden (al tijdens debat)", datum: "2026-12-09" }] }), "2027-03-03", "vervalt aangehouden motie");
+{
+  const rec = [{ naam: "Kerstreces", van: "2026-12-18", tot: "2027-01-11" }];
+  is(R.naReces("2026-12-24", rec), "2027-01-12", "naReces binnen");
+  is(R.naReces("2026-12-18", rec), "2027-01-12", "naReces eerste dag");
+  is(R.naReces("2027-01-11", rec), "2027-01-12", "naReces laatste dag");
+  is(R.naReces("2026-12-17", rec), "2026-12-17", "naReces ervoor");
+  is(R.naReces("2027-01-12", rec), "2027-01-12", "naReces erna");
+  is(R.recesOp("2026-12-25", rec)?.naam, "Kerstreces", "recesOp");
+  is(R.recesOp("2026-12-25"), null, "recesOp zonder recessen");
+  is(R.vervaltAangehouden({ uitslag: "aangehouden", besluiten: [{ soort: "Stemmen - aangehouden", datum: "2026-10-01" }] }, rec), "2027-01-12", "aangehouden vervalt na reces");
+}
 is(R.vervaltAangehouden({ uitslag: "aangenomen", besluiten: [] }), "", "niet aangehouden");
 
 // kerndocumenten in een titel (docDelen): volledige titel zonder jaar, afkorting alleen in hoofdletters en niet WKR, editie van het genoemde jaar

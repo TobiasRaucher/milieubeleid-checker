@@ -76,6 +76,7 @@ het GitHub-issue met label `controle` bij; bij een alarm wordt de run rood en st
 | `pipeline/config.json` | Sectoren, trefwoorden, dossiers, in- en uitsluitingen | Claude/Tobias |
 | `data/tk/*.json` | `activiteiten`, `zaken`, `stukken`, `stemmingen`, `teksten`, `toezeggingen`, `begrotingen`, `wetstukken`, `verzoeken`, `rapportcheck`, `positionpapers`, `verslagen`, `initiatiefnotas`, `amvbs`, `petities`, `meta` | alleen script |
 | `data/debatten.json` | Samenvattingen van debatten | Claude |
+| `data/recessen.json` | Recessen van de Kamer (van en tot met; Agenda en vervaldatum van aangehouden moties en aangevraagde debatten) | Claude |
 | `data/agenda.json` | Eigen mijlpalen met bron en citaat (zie "Eigen mijlpalen") | Claude |
 | `data/kerndocumenten.json` | Handmatige kerndocumenten (reeksen met edities) | Claude |
 | `data/rapporten.json` | Beoordeling van rapportkandidaten (bijlagen bij Kamerbrieven): ja met uitgever, of nee met reden | Claude |
@@ -119,6 +120,7 @@ Bij "werk de checker bij" (of "werk MilieuRadar bij"):
    een aankondiging of gedeeltelijk antwoord telt niet.
 4. Eigen mijlpalen (zie "Eigen mijlpalen"): werk de meldingen onder "Mijlpalen" in het issue af en draai
    `python3 pipeline/mijlpaalkandidaten.py <datum van bijgewerkt in data/agenda.json>`; zet alleen wat aan de regel voldoet in `data/agenda.json`.
+   - Publiceert de Kamer nieuwe recesdata (tweedekamer.nl/debat_en_vergadering/recessen): zet ze in `data/recessen.json`.
    - Zet bij elke wijziging `bijgewerkt` bovenin het gewijzigde bestand (ISO, UTC, bv. `2026-11-12T15:49:00Z`).
      De kop van de site toont het nieuwste tijdstip van alle bestanden in Nederlandse tijd.
    - Nieuwe editie van een kerndocument (Prinsjesdag: Troonrede, KEN, KEV, MEV, Deltaprogramma; Voorjaarsnota;

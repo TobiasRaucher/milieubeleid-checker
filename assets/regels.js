@@ -22,11 +22,14 @@
   const tijdNL = (iso) => iso ? new Intl.DateTimeFormat("nl-NL", { timeZone: "Europe/Amsterdam", hour: "2-digit", minute: "2-digit" }).format(new Date(iso)) : "";
   const klok = (a) => ((x) => (x === "00:00" ? "" : x))(tijdNL(a.Aanvangstijd || a.Datum));
   // aangehouden motie: vervalt als er niet is gestemd in de eerste vergadering twaalf weken na het besluit tot aanhouden (RvO art. 8.23 lid 2);
-  // reces en een ander besluit van de Kamer staan niet in de data, daarom "rond". Leeg als de motie niet is aangehouden.
-  const vervaltAangehouden = (z) => {
+  // valt die dag in een reces (data/recessen.json), dan de eerste dag erna; een ander besluit van de Kamer staat niet in de data.
+  // Leeg als de motie niet is aangehouden.
+  const recesOp = (dag, recessen = []) => recessen.find((r) => r.van <= dag && dag <= r.tot) || null;
+  const naReces = (dag, recessen = []) => { const r = recesOp(dag, recessen); return r ? plusDagen(r.tot, 1) : dag; };
+  const vervaltAangehouden = (z, recessen = []) => {
     if (z.uitslag !== "aangehouden") return "";
     const d = (z.besluiten || []).filter((b) => /^Stemmen - aangehouden/.test(b.soort || "") && b.datum).map((b) => b.datum.slice(0, 10)).sort().pop();
-    return d ? plusDagen(d, 84) : "";
+    return d ? naReces(plusDagen(d, 84), recessen) : "";
   };
   const isInbreng = (a) => /^Inbreng/.test(a.Soort || "");
   // een inbrengtermijn sluit op die tijd: "tot 14:00"
@@ -528,14 +531,15 @@
     }
     // Aangevraagde plenaire debatten zonder datum (sinds 12 dec 2026; plan "Meer Kamerprocessen"): de Kamer zet ze op de lijst bij de
     // Regeling van werkzaamheden (datum in Noot). Een dertigleden- of meerderheidsdebat vervalt na 12 weken, tenzij verlengd (Reglement van Orde, art. 12.8);
-    // reces niet meegeteld, daarom "rond". Tweeminutendebatten vervallen niet. Zelfde vorm als de items van tijdlijn() (voor de filters).
+    // valt dat in een reces, dan de eerste dag erna. Tweeminutendebatten vervallen niet. Zelfde vorm als de items van tijdlijn() (voor de filters).
     const MND = ["januari", "februari", "maart", "april", "mei", "juni", "juli", "augustus", "september", "oktober", "november", "december"];
+    const recessen = data.recessen?.recessen || [];
     function aangevraagd() {
       return (data.activiteiten || []).filter((a) => !a.Datum && a.Status === "Gepland" && (a.Soort || "").startsWith("Plenair debat") && /Regeling van werkzaamheden/i.test(a.Noot || ""))
         .map((a) => {
           const m = /van (\d{1,2}) ([a-z]+) (\d{4})/i.exec(String(a.Noot).replace(/<[^>]+>/g, ""));
           const dag = m && MND.includes(m[2].toLowerCase()) ? `${m[3]}-${String(MND.indexOf(m[2].toLowerCase()) + 1).padStart(2, "0")}-${m[1].padStart(2, "0")}` : "";
-          const vervalt = dag && /dertigleden|\(debat\)/.test(a.Soort) ? plusDagen(dag, 84) : "";
+          const vervalt = dag && /dertigleden|\(debat\)/.test(a.Soort) ? naReces(plusDagen(dag, 84), recessen) : "";
           return { id: "a-" + a.Nummer, aangevraagd: dag, vervalt, type: typeNaam(a.Soort), titel: a.Onderwerp, commissie: commissieNaam(a),
             ministerie: a.ministeries || [], thema: TH.act(a), a, gepland: true, url: tkActLink(a) };
         }).sort((x, y) => y.aangevraagd.localeCompare(x.aangevraagd));
@@ -563,5 +567,5 @@
     return { wetStb, wetActiviteiten, wetFase, wetFaseDatums, wetStatus, wetStappen, ingediendBij, motiesBij, stemStand, rijVan, netBinnen, samenvattingVan, kerndoc, verwijzingen: verwijzingenVan, tijdlijn, stemItems, komend, aangevraagd, tweeminuten, voorhang };
   }
 
-  return { maak, amvbFase, VOORHANG_DAGEN, soortTekst, commissieWaarden, COMMISSIES_VAST, ENKELVOUD, vervaltAangehouden, volgordeKey, opK, stemTabellen, kamerstukkenVan, plusDagen, tijdNL, actTijd, commissieNaam, tkActLink, tkPlenair, wetDelen, docDelen, verwijzingen, ANTWOORD_TERMIJN, dagenTot, vraagStand, zonderVoorletters, GEEN_ANTWOORD, isVraag, isBrief, vraagRijen, stukRij, WET_FASEN, WET_STAPPEN, AFGEDAAN };
+  return { maak, amvbFase, VOORHANG_DAGEN, soortTekst, commissieWaarden, COMMISSIES_VAST, ENKELVOUD, vervaltAangehouden, naReces, recesOp, volgordeKey, opK, stemTabellen, kamerstukkenVan, plusDagen, tijdNL, actTijd, commissieNaam, tkActLink, tkPlenair, wetDelen, docDelen, verwijzingen, ANTWOORD_TERMIJN, dagenTot, vraagStand, zonderVoorletters, GEEN_ANTWOORD, isVraag, isBrief, vraagRijen, stukRij, WET_FASEN, WET_STAPPEN, AFGEDAAN };
 });

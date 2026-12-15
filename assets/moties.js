@@ -11,7 +11,7 @@
   const SOORT_VAN_TAB = { moties: "Motie", amendementen: "Amendement" };
   const motieDatum = (z) => z.stemtelling?.datum || z.gestartOp || "";
   // uitslag (of de stemmingsdatum) met daaronder de stemverhouding in zetels
-  const uitslagCel = (z) => { const t = z.stemtelling, v = window.MRRegels.vervaltAangehouden(z); return `${stemStatus(z.nummer, z.uitslag) || uitslagPill(z.uitslag)}${t && t.voor + t.tegen ? `<span class="cel-staart">Voor ${nl(t.voor)} / Tegen ${nl(t.tegen)}</span>` : ""}${v >= VANDAAG ? `<span class="cel-staart" title="Een aangehouden motie vervalt als er twaalf weken na het aanhouden niet over is gestemd (Reglement van Orde, art. 8.23)">vervalt rond ${fmtKort(v)}</span>` : ""}`; };
+  const uitslagCel = (z) => { const t = z.stemtelling, v = window.MRRegels.vervaltAangehouden(z, S.data.recessen?.recessen); return `${stemStatus(z.nummer, z.uitslag) || uitslagPill(z.uitslag)}${t && t.voor + t.tegen ? `<span class="cel-staart">Voor ${nl(t.voor)} / Tegen ${nl(t.tegen)}</span>` : ""}${v >= VANDAAG ? `<span class="cel-staart" title="Een aangehouden motie vervalt als er twaalf weken na het aanhouden niet over is gestemd (Reglement van Orde, art. 8.23); valt dat in een reces, dan de eerste dag erna">vervalt ${fmtKort(v)}</span>` : ""}`; };
   const UITSLAG_ORDE = ["aangenomen", "in behandeling", "aangehouden", "verworpen", "ingetrokken", "vervallen", "vervangen"];
   function motieDef(tab) {
     const soort = SOORT_VAN_TAB[tab];
