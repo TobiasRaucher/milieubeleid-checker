@@ -35,6 +35,66 @@
   ]
  },
  {
+  "id": "2026D66401",
+  "docId": "9dc8b642-343b-4fe7-8f7c-221a449f0e81",
+  "bestand": "DOCX",
+  "soort": "Schriftelijke vragen",
+  "datum": "2026-12-15",
+  "titel": null,
+  "onderwerp": "Het veenweidebeleid in de Nota Ruimte",
+  "zaak": "2026Z28596",
+  "ministerie": "Volkshuisvesting en Ruimtelijke Ordening",
+  "ondertekenaar": "E. Boekholt-O’Sullivan",
+  "functie": "minister van Volkshuisvesting en Ruimtelijke Ordening",
+  "kamerstuk": null,
+  "dossiers": [],
+  "sectoren": [
+   "ruimte-mobiliteit"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/kamervragen/detail?id=2026Z28596&did=2026D66401",
+  "ministeries": [
+   "Volkshuisvesting en Ruimtelijke Ordening",
+   "Landbouw, Visserij, Voedselzekerheid en Natuur"
+  ],
+  "indieners": [
+   {
+    "naam": "H.S. Steen",
+    "fractie": "CDA",
+    "relatie": "Eerste ondertekenaar"
+   }
+  ]
+ },
+ {
+  "id": "2026D66487",
+  "docId": "5e2f2ecd-8372-4b67-9991-59ec3aa19d88",
+  "bestand": "DOCX",
+  "soort": "Mondelinge vragen",
+  "datum": "2026-12-15",
+  "titel": null,
+  "onderwerp": "Het bericht 'Onzichtbare waterstofbrand op Maasvlakte mogelijk sabotageactie van ander land' (Nu.nl, 10 december 2026) ",
+  "zaak": "2026Z28582",
+  "ministerie": "Justitie en Veiligheid",
+  "ondertekenaar": "D.M. van Weel",
+  "functie": "minister van Justitie en Veiligheid",
+  "kamerstuk": null,
+  "dossiers": [],
+  "sectoren": [
+   "klimaat-energie",
+   "water-adaptatie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/kamervragen/detail?id=2026Z28582&did=2026D66487",
+  "ministeries": [
+   "Justitie en Veiligheid"
+  ],
+  "indieners": [
+   {
+    "naam": "M. Mathlouti",
+    "fractie": "D66",
+    "relatie": "Eerste ondertekenaar"
+   }
+  ]
+ },
+ {
   "id": "2026D66229",
   "docId": "9f335e96-1e46-450d-bf2f-8cc27bd40c44",
   "bestand": "DOCX",
@@ -66,6 +126,70 @@
     "bestand": "DOCX",
     "docId": "8e1640ab-b0a0-4186-9134-4a0cc3aedfb2",
     "link": "https://www.tweedekamer.nl/downloads/document?id=2026D66230"
+   }
+  ]
+ },
+ {
+  "id": "2026D66433",
+  "docId": "1314524c-01e6-4c6b-9880-9614827d1319",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-15",
+  "titel": null,
+  "onderwerp": "Appreciatie van de motie van het lid Van der Plas over stijging van de vrachttarieven gelijktrekken met de indexatie onder de huidige Waddenveerconcessie (Kamerstuk 37020-A-31)",
+  "zaak": "2026Z28615",
+  "ministerie": "Infrastructuur en Waterstaat",
+  "ondertekenaar": "A.W.H. Bertram",
+  "functie": "staatssecretaris van Infrastructuur en Waterstaat",
+  "kamerstuk": null,
+  "dossiers": [],
+  "sectoren": [
+   "water-adaptatie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28615&did=2026D66433",
+  "bijlagen": [
+   {
+    "id": "2026D66434",
+    "titel": "Beslisnota bij Kamerbrief over appreciatie van de motie van het lid Van der Plas over stijging van de vrachttarieven gelijktrekken met de indexatie onder de huidige Waddenveerconcessie (Kamerstuk 37020-A-31)",
+    "bestand": "PDF",
+    "docId": "94077776-5d53-4bd7-8f36-eae474398317",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D66434"
+   }
+  ]
+ },
+ {
+  "id": "2026D66399",
+  "docId": "0bc6a6df-50dc-4498-b644-a61dee178ee6",
+  "bestand": "DOCX",
+  "soort": "Schriftelijke vragen",
+  "datum": "2026-12-15",
+  "titel": null,
+  "onderwerp": "Het bericht dat de ligging van waterstofleidingen op de Maasvlakte nog steeds eenvoudig online te vinden is",
+  "zaak": "2026Z28594",
+  "ministerie": "Klimaat en Groene Groei",
+  "ondertekenaar": "S. van Veldhoven-van der Meer",
+  "functie": "minister van Klimaat en Groene Groei",
+  "kamerstuk": null,
+  "dossiers": [],
+  "sectoren": [
+   "klimaat-energie",
+   "water-adaptatie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/kamervragen/detail?id=2026Z28594&did=2026D66399",
+  "ministeries": [
+   "Klimaat en Groene Groei",
+   "Defensie"
+  ],
+  "indieners": [
+   {
+    "naam": "H.G. Jumelet",
+    "fractie": "CDA",
+    "relatie": "Eerste ondertekenaar"
+   },
+   {
+    "naam": "M.R.H. van Lanschot",
+    "fractie": "CDA",
+    "relatie": "Mede ondertekenaar"
    }
   ]
  },
@@ -1040,7 +1164,7 @@
  {
   "id": "2026D64849",
   "docId": "2a945c4f-db2b-42a8-9359-9cddcdb50e12",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "soort": "Schriftelijke vragen",
   "datum": "2026-12-09",
   "titel": null,
@@ -2609,14 +2733,20 @@
   "bestand": "DOCX",
   "soort": "Brief regering",
   "datum": "2026-12-01",
-  "titel": null,
+  "titel": "Mijnbouw",
   "onderwerp": "Advies seismisch risicobeheersing gezamenlijke adviseurs",
   "zaak": "2026Z26960",
   "ministerie": "Klimaat en Groene Groei",
   "ondertekenaar": "S. van Veldhoven-van der Meer",
   "functie": "minister van Klimaat en Groene Groei",
-  "kamerstuk": null,
-  "dossiers": [],
+  "kamerstuk": "32849-328",
+  "dossiers": [
+   {
+    "nummer": 32849,
+    "toevoeging": null,
+    "titel": "Mijnbouw"
+   }
+  ],
   "sectoren": [
    "klimaat-energie"
   ],
@@ -2700,19 +2830,69 @@
   ]
  },
  {
+  "id": "2026D62318",
+  "docId": "cb89c73d-d7bb-4f4a-9a2d-3a305bde438d",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-01",
+  "titel": "Kernenergie",
+  "onderwerp": "Appreciatie gewijzigde motie van het lid Van den Berg over een SMR- of AMR-projectafspraak sluiten met de regio (Kamerstuk 32645-198)",
+  "zaak": "2026Z26925",
+  "ministerie": "Economische Zaken en Klimaat",
+  "ondertekenaar": "J. de Bat",
+  "functie": "staatssecretaris van Economische Zaken en Klimaat",
+  "kamerstuk": "32645-199",
+  "dossiers": [
+   {
+    "nummer": 32645,
+    "toevoeging": null,
+    "titel": "Kernenergie"
+   }
+  ],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z26925&did=2026D62318",
+  "bijlagen": [
+   {
+    "id": "2026D62319",
+    "titel": "Beslisnota bij appreciatie gewijzigde motie van het lid Van den Berg over een SMR- of AMR-projectafspraak sluiten met de regio (t.v.v. 32645-180)",
+    "bestand": "PDF",
+    "docId": "2c476b7a-61ad-4754-876e-466531c52447",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D62319"
+   }
+  ],
+  "besluiten": [
+   {
+    "datum": "2026-12-08",
+    "activiteit": "2026A04786",
+    "commissie": "K&GG",
+    "teksten": [
+     "Betrokken bij de stemming over de motie op 1 december 2026."
+    ]
+   }
+  ]
+ },
+ {
   "id": "2026D62460",
   "docId": "9f6510ce-4bef-4234-9b2e-639b95924d7c",
   "bestand": "DOCX",
   "soort": "Brief regering",
   "datum": "2026-12-01",
-  "titel": null,
+  "titel": "Luchtvaartbeleid",
   "onderwerp": "Actieagenda publiek belang internationale verbondenheid: Connect NL",
   "zaak": "2026Z26964",
   "ministerie": "Infrastructuur en Waterstaat",
   "ondertekenaar": "V.P.G. Karremans",
   "functie": "minister van Infrastructuur en Waterstaat",
-  "kamerstuk": null,
-  "dossiers": [],
+  "kamerstuk": "31936-1340",
+  "dossiers": [
+   {
+    "nummer": 31936,
+    "toevoeging": null,
+    "titel": "Luchtvaartbeleid"
+   }
+  ],
   "sectoren": [
    "ruimte-mobiliteit"
   ],
@@ -15427,7 +15607,7 @@
  {
   "id": "2026D49330",
   "docId": "c87a4072-f006-4069-8039-210b2996fa0a",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "soort": "Brief regering",
   "datum": "2026-10-07",
   "titel": "Structuurvisie Windenergie op Zee (SV WoZ)",
@@ -19445,7 +19625,7 @@
  {
   "id": "2026D46437",
   "docId": "e341d26b-b307-4778-ae50-d0be42716fda",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "soort": "Brief regering",
   "datum": "2026-09-25",
   "titel": "Evaluatie Schipholbeleid",
@@ -29680,7 +29860,7 @@
  {
   "id": "2026D37642",
   "docId": "de12d683-c9dc-407d-afe6-7af6d22aca42",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "soort": "Brief regering",
   "datum": "2026-07-30",
   "titel": "Landbouw- en Visserijraad",

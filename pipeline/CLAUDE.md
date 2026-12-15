@@ -21,7 +21,7 @@ Geldt naast de root `CLAUDE.md`. Selectie aanpassen gebeurt in `config.json`, no
   (`wetgeving.insluiten`, met al hun moties en amendementen, ook box 3). Zet amendementen op het Belastingplan zonder
   milieu bij de themareview niet op leeg: dan haalt de relevantiepoort ze weg.
 - Sinds 15 dec 2026 erbij na vergelijking met de weekagenda van de G11 (MIRT, bereikbaarheid, slacht, Raad Algemene Zaken, BZK regeldruk,
-  Defensie Industrie/Noordzee): trefwoorden bij `ruimte-mobiliteit`, `natuur-stikstof-landbouw` en `europa`, en de commissies BZK en DEF bij
+  Defensie Industrie/Noordzee): trefwoorden bij `ruimte-mobiliteit`, `natuur-stikstof-landbouw` en `europa`, en de commissies BiZa (Binnenlandse Zaken; afkorting in de Kamerdata, niet BZK) en DEF bij
   `ruimte-mobiliteit`. Die commissies halen alleen activiteiten met een trefwoord binnen, maar ook petities (`petities()`) en procedurevergaderingen met een gevolgde zaak.
 - Inbrengtermijnen bij wetsvoorstellen (sinds 15 dec 2026, `inbreng_bij_wetten()`, na stap 4): de Inbreng-activiteiten van elke commissie met een
   agendapunt over een gevolgd wetsvoorstel komen er ook in (anders ontbreekt de inbreng bij een niet-gevolgde commissie, bv. BZK), met de sectoren van de wet.
