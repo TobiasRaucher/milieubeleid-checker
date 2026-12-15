@@ -185,5 +185,18 @@
   const onderwerpZin = (z) => hoofd(korteTitel(z).replace(/\s+/g, " "));
   const onderwerpKlein = (z) => klein(korteTitel(z).replace(/\s+/g, " "));
 
-  window.MRKern = Object.assign(K, { S, minKort, $, esc, MAANDEN_KORT, MAANDEN, VANDAAG, NIEUW_VANAF, grensIndex, termijn, WEEKDAGEN, GRENS_LABEL, fmtDatum, fmtKort, fmtDag, dagKop, bronSpan, fmtTijdstip, nl, hoofd, klein, ico, sortKey, load, uitslagPill, uniek, soortTag, extLink, zaakVanNr, actVanNr, verslagVan, ppVanId, ppBij, minderBeweging, opsomming, telwoord, gaatOverHtml, per, dagKort, stemStatus, themaChips, opAgenda, statusPill, onthoud, laadTeksten, motiesEnAmendementen, eersteIndiener, naamFractie, indienerKort, APPRECIATIES, appreciatie, stukHref, wetsvoorstellenTK, wetNr, onderwerpZin, onderwerpKlein });
+  // Kopieer link en Delen (alleen als de browser delen kent): href is het vaste adres van het stuk (#moties/<zaak>)
+  const deelKnoppen = (href) => {
+    const url = esc(location.origin + location.pathname + href);
+    return `<span class="deel"><button type="button" class="linkknop" data-deel="kopieer" data-url="${url}">Kopieer link</button>${navigator.share ? `<button type="button" class="linkknop" data-deel="deel" data-url="${url}">Delen</button>` : ""}</span>`;
+  };
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-deel]");
+    if (!b) return;
+    const url = b.dataset.url;
+    if (b.dataset.deel === "deel") navigator.share({ title: document.title, url }).catch(() => {}); // AbortError: gebruiker sloot het venster
+    else navigator.clipboard.writeText(url).then(() => { b.textContent = "Link gekopieerd"; setTimeout(() => { b.textContent = "Kopieer link"; }, 2000); }).catch(() => {});
+  });
+
+  window.MRKern = Object.assign(K, { deelKnoppen, S, minKort, $, esc, MAANDEN_KORT, MAANDEN, VANDAAG, NIEUW_VANAF, grensIndex, termijn, WEEKDAGEN, GRENS_LABEL, fmtDatum, fmtKort, fmtDag, dagKop, bronSpan, fmtTijdstip, nl, hoofd, klein, ico, sortKey, load, uitslagPill, uniek, soortTag, extLink, zaakVanNr, actVanNr, verslagVan, ppVanId, ppBij, minderBeweging, opsomming, telwoord, gaatOverHtml, per, dagKort, stemStatus, themaChips, opAgenda, statusPill, onthoud, laadTeksten, motiesEnAmendementen, eersteIndiener, naamFractie, indienerKort, APPRECIATIES, appreciatie, stukHref, wetsvoorstellenTK, wetNr, onderwerpZin, onderwerpKlein });
 })();

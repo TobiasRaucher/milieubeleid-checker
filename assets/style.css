@@ -582,6 +582,9 @@ tr.detail.weg { animation: uitgang var(--d-kort) var(--ease) both; pointer-event
 .wf-datum { display: block; font-size: var(--t-13); line-height: 18px; font-weight: 400; color: var(--muted); font-variant-numeric: tabular-nums; } /* dag onder een fase (A4, 3 dec 2026) */
 /* pagina per wetsvoorstel (#wetgeving/<Kamerstuk>): kop, fase, links, dan de tijdlijn per dag (datum links, oudste boven) */
 .wp-titel { max-width: var(--leesbreedte); }
+.deel { display: inline-flex; gap: 16px; }
+.wp-meta .deel { margin-left: auto; } /* Kopieer link rechts op de regel onder de titel */
+td > .deel { margin-top: 16px; margin-left: -4px; } /* onder de details van een uitgeklapte rij, tekst op de lijn van de details */
 .wp-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; margin: 0 0 8px; font-size: var(--t-13); color: var(--muted); }
 /* volgende stap: wat, wanneer en bij wie, als eigen blok */
 .wp-stap { display: grid; gap: 2px; margin-top: 16px; padding: 16px 24px; background: var(--card); border: 2px solid var(--accent); border-radius: var(--r-card); color: var(--muted); }
@@ -990,7 +993,7 @@ details.thematermen > p.termen { color: var(--ink); }
 /* Afdrukken: alleen de inhoud, alles uitgeklapt */
 @media print {
   header.top { position: static; }
-  nav.tabs, form.zoek, .filters, .werkbalk, .actieve-filters, .naarboven, .debat .toggle, .skiplink, #agendaknoppen, .mi-tip, .mi-hover, .mi-wetten { display: none !important; }
+  nav.tabs, form.zoek, .filters, .werkbalk, .actieve-filters, .naarboven, .deel, .kruimel, .debat .toggle, .skiplink, #agendaknoppen, .mi-tip, .mi-hover, .mi-wetten { display: none !important; }
   .debat .body-wrap { grid-template-rows: 1fr; visibility: visible; }
   .card, .tl-dag, tr { break-inside: avoid; }
   a { color: inherit; }

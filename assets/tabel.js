@@ -3,7 +3,7 @@
    tabelPagina(def, ...) geeft { html, bind } voor de router in app.js. Filters en zoekterm staan in de URL. Laadt na kern.js en document.js. */
 (function () {
   "use strict";
-  const { S, $, esc, nl, hoofd, ico, uniek, fmtKort, fmtDatum, grensIndex, GRENS_LABEL, themaChips, gaatOverHtml } = window.MRKern;
+  const { S, $, esc, nl, hoofd, ico, uniek, fmtKort, fmtDatum, grensIndex, GRENS_LABEL, themaChips, gaatOverHtml, deelKnoppen } = window.MRKern;
   const { vulTeksten } = window.MRDocument;
   const { fractie } = window.MRThemas;
   const nlSort = new Intl.Collator("nl", { sensitivity: "base" });
@@ -162,6 +162,25 @@
       ${opties.map(([k, l]) => `<a href="#${k}" data-tab="${k}" ${k === actief ? 'aria-current="page"' : ""}>${l}</a>`).join("")}
     </nav>`;
 
+  // vast adres van een rij: de eigen pagina (moties, wetsvoorstellen) of #<tab>/<sleutel>; op een themapagina nog steeds dat van de echte lijst
+  const itemHref = (def, z) => (def.pagina ? def.pagina(z) : `#${def.tab}/${encodeURIComponent(def.sleutel(z))}`);
+  // de details van een rij met "Gaat over" bovenaan (wetten, EU-recht, kerndocumenten in de titel), uit de platte titel van de rij (`tekst` van de titelkolom)
+  function rijDetail(def, z) {
+    const kol = def.kolommen.find((c) => c.titel), go = gaatOverHtml(S.regels.verwijzingen(hoofd(kol.tekst(z)), `#${def.tab}?open=${encodeURIComponent(def.sleutel(z))}`));
+    const html = def.detail(z);
+    return /^\s*<div class="mdetail">/.test(html) ? html.replace(/^(\s*<div class="mdetail">)/, (m) => m + go) : go + html;
+  }
+  // eigen pagina van een rij (#<tab>/<sleutel>) voor wie de site niet kent: titel, datum, thema's, wat het is, delen, de details
+  function itemPagina(def, titel, tab, id) {
+    const terug = kruimel([["Documenten"], [titel, "#" + tab]]), z = def.rijen().find((x) => String(def.sleutel(x)) === id);
+    if (!z) return `${terug}<h1>Niet gevonden</h1><p>Dit stuk staat niet tussen de ${esc(def.eenheid)} op deze site.</p>`;
+    const naam = hoofd(def.kolommen.find((c) => c.titel).tekst(z)), th = def.filters.thema ? def.filters.thema.waarden(z).filter(Boolean) : [];
+    return { html: `${terug}
+      <h1 class="wp-titel">${esc(naam)}</h1>
+      <p class="wp-meta">${def.datum(z) ? `<span>${fmtKort(def.datum(z))}</span>` : ""}${themaChips(th)}${deelKnoppen(itemHref(def, z))}</p>
+      <div class="mp-body">${rijDetail(def, z)}</div>`, bind: () => { document.title = `${naam} · milieuradar`; vulTeksten($("#view")); } };
+  }
+
   function bindTabel(def, st) {
     const alle = def.rijen();
     let rows = [];
@@ -221,11 +240,7 @@
       else {
         const d = document.createElement("tr"); d.className = "detail";
         const z = rows[+tr.dataset.i];
-        // overal "Gaat over" (wetten, EU-recht, kerndocumenten in de titel) bovenaan, uit de platte titel van de rij (`tekst` van de titelkolom)
-        const kol = def.kolommen.find((c) => c.titel), go = gaatOverHtml(S.regels.verwijzingen(hoofd(kol.tekst(z)), `#${def.tab}?open=${encodeURIComponent(def.sleutel(z))}`));
-        let html = def.detail(z);
-        html = /^\s*<div class="mdetail">/.test(html) ? html.replace(/^(\s*<div class="mdetail">)/, (m) => m + go) : go + html;
-        d.innerHTML = `<td colspan="${n}">${html}</td>`;
+        d.innerHTML = `<td colspan="${n}">${rijDetail(def, z)}${def.geenPagina ? "" : deelKnoppen(itemHref(def, z))}</td>`;
         tr.after(d);
         vulTeksten(d);
       }
@@ -273,6 +288,8 @@
   // Een pagina van een kolom (KOLOMMEN): de titel is de naam van de kolom, de schakelaar met zijn pagina's als tabs staat op de titelrij. Alle tabs van de kolom staan er altijd, ook als ze leeg zijn;
   // heeft de kolom één pagina, dan geen schakelaar. Zonder kolom (Debatten, Gesprekken): gewone titel.
   function kolomPagina(sleutel, def, titel, voet, hint, boven = "") {
+    const [pt, pid] = location.hash.slice(1).split("?")[0].split("/");
+    if (pid && pt === def.tab && !def.geenPagina) return itemPagina(def, titel, def.tab, decodeURIComponent(pid));
     const kol = kolomVan(sleutel);
     if (!kol) return tabelPagina(def, paginaKop(titel), voet, hint, "", false, boven);
     return tabelPagina(def, paginaKop(kol.naam), voet, hint, kol.paginas.length > 1 ? schakelaar(kol.naam, kol.paginas, sleutel) : "", true, boven);
@@ -280,5 +297,5 @@
   const fractieFilter = (label, indieners) => ({ label, waarden: (z) => uniek(indieners(z).map((i) => fractie(i.fractie)).filter(Boolean)), orde: opVolgorde([]), tekst: (v) => esc(v) });
 
   window.MRTabel = { nlSort, opVolgorde, leegCel, rijTitel, statusPunt, hashQuery, themaKolom, themaFilter, themaCel, tabelStaat, tabelQuery, tabelPast, tabelGefilterd,
-    werkbalk, tekenWerkbalk, bindWerkbalk, meldAantal, tabelPagina, paginaKop, kruimel, schakelaar, KOLOMMEN, kolomVan, kolomPagina, fractieFilter };
+    werkbalk, tekenWerkbalk, bindWerkbalk, meldAantal, tabelPagina, paginaKop, kruimel, itemHref, schakelaar, KOLOMMEN, kolomVan, kolomPagina, fractieFilter };
 })();
