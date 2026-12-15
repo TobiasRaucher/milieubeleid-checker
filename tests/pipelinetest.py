@@ -271,5 +271,22 @@ gelijk(fetch_tk.kies_activiteit([_ka("A", "Herdruk")], "x", ("herdruk",), stop_o
 gelijk(fetch_tk.per_dag_van([{"Soort": "Hoorzitting", "Datum": "2026-03-11T10:00:00Z", "Nummer": 1}, {"Soort": "Debat", "Datum": "2026-03-11T10:00:00Z"}, {"Soort": "Hoorzitting"}], ("Hoorzitting",)),
        {"2026-03-11": [{"Soort": "Hoorzitting", "Datum": "2026-03-11T10:00:00Z", "Nummer": 1}]}, "per_dag_van")
 
+# inbreng bij gevolgde wetsvoorstellen van een andere commissie
+_ib = lambda soort, *nrs: {"Soort": soort, "Agendapunt": [{"Zaak": [{"Nummer": n} for n in nrs]}]}
+_wet = {"2026Z1": ["ruimte-mobiliteit"], "2026Z2": ["klimaat-energie"]}
+gelijk(fetch_tk.inbreng_sectoren(_ib("Inbreng verslag", "2026Z1"), _wet), ["ruimte-mobiliteit"], "inbreng: gevolgde wet")
+gelijk(fetch_tk.inbreng_sectoren(_ib("Inbreng verslag", "2026Z1", "2026Z2", "X"), _wet), ["klimaat-energie", "ruimte-mobiliteit"], "inbreng: twee wetten")
+gelijk(fetch_tk.inbreng_sectoren(_ib("Inbreng verslag", "X"), _wet), [], "inbreng: wet niet gevolgd")
+gelijk(fetch_tk.inbreng_sectoren(_ib("Commissiedebat", "2026Z1"), _wet), [], "inbreng: geen inbreng")
+gelijk(fetch_tk.inbreng_sectoren({"Soort": "Inbreng verslag"}, _wet), [], "inbreng: zonder agendapunten")
+
+# komende procedurevergaderingen van brede commissies
+_pv = lambda c, d: {"Voortouwafkorting": c, "Datum": d}
+_kc = {"komendAltijd": ["LVVN", "I&W"]}
+gelijk([fetch_tk.komende_pv(_pv("LVVN", "2027-01-13T09:00:00Z"), _kc, "2026-12-15"), fetch_tk.komende_pv(_pv("LVVN", "2026-12-15T09:00:00Z"), _kc, "2026-12-15"),
+        fetch_tk.komende_pv(_pv("LVVN", "2026-12-10T09:00:00Z"), _kc, "2026-12-15"), fetch_tk.komende_pv(_pv("FIN", "2027-01-13T09:00:00Z"), _kc, "2026-12-15"),
+        fetch_tk.komende_pv(_pv("LVVN", None), _kc, "2026-12-15"), fetch_tk.komende_pv(_pv("LVVN", "2027-01-13"), {}, "2026-12-15")],
+       [True, True, False, False, False, False], "komende_pv")
+
 print("\n".join(fouten) if fouten else "pipelinetest: goed")
 sys.exit(1 if fouten else 0)

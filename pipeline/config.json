@@ -471,7 +471,8 @@
         "\\bklimaat",
         "\\bvoedsel",
         "\\bwolf",
-        "\\bgrutto|\\bweidevogel|\\bVogelrichtlijn"
+        "\\bgrutto|\\bweidevogel|\\bVogelrichtlijn",
+        "\\bslacht"
       ],
       "plenaireZoektermen": [
         "Stikstof",
@@ -607,7 +608,9 @@
       "actief": true,
       "commissies": [
         "I&W",
-        "VRO"
+        "VRO",
+        "BZK",
+        "DEF"
       ],
       "kamerstukdossiers": [
         {
@@ -664,7 +667,12 @@
         "\\bgeluid",
         "\\bemissie",
         "\\bmaritiem",
-        "\\bisolatie"
+        "\\bisolatie",
+        "\\bMIRT\\b",
+        "\\bbereikbaarheid",
+        "\\bregeldruk",
+        "\\bDefensie Industrie",
+        "\\bNoordzee"
       ],
       "plenaireZoektermen": [
         "Ruimtelijke Ordening",
@@ -732,7 +740,7 @@
       ]
     },
     "europa": {
-      "_uitleg": "Alleen gesprekken met Eurocommissaris Hoekstra (klimaat) bij de commissie EU (Tobias, 7 dec 2026). EU-documenten in het algemeen komen later.",
+      "_uitleg": "Gesprekken met Eurocommissaris Hoekstra (klimaat) en commissiedebatten over de Raad Algemene Zaken (deregulering, sinds 15 dec 2026) bij de commissie EU (Tobias, 7 dec 2026). EU-documenten in het algemeen komen later.",
       "naam": "Europa",
       "actief": true,
       "commissies": ["EU"],
@@ -740,7 +748,7 @@
       "zoektermen": [],
       "stukDossiers": [],
       "trefwoorden": [],
-      "activiteitTrefwoorden": ["\\bHoekstra\\b"]
+      "activiteitTrefwoorden": ["\\bHoekstra\\b", "\\bRaad Algemene Zaken"]
     }
   },
   "verzoeken": {
@@ -783,10 +791,15 @@
       "21501-33"
     ]
   },
+  "petities": {
+    "_uitleg": "Petities komen erin met een trefwoord van een sector of een gevolgde commissie als voortouw; de commissies in nietOpCommissie alleen met een trefwoord (die volgen we alleen voor enkele vergaderingen; 15 dec 2026).",
+    "nietOpCommissie": ["BZK", "DEF"]
+  },
   "procedurevergaderingen": {
-    "_uitleg": "Procedurevergaderingen van de commissies van de sectoren, met het besluit per agendapunt (sinds 27 nov 2026). Bij de commissies in allePunten alle punten met een besluit; bij de andere (brede) commissies alleen punten over een zaak die de checker volgt. Commissies in uitsluiten nooit (EU: overzichten van BNC-fiches zijn EU-documenten, die komen later; Tobias, 7 dec 2026).",
+    "_uitleg": "Procedurevergaderingen van de commissies van de sectoren, met het besluit per agendapunt (sinds 27 nov 2026). Bij de commissies in allePunten alle punten met een besluit; bij de andere (brede) commissies alleen punten over een zaak die de checker volgt. Een komende vergadering (vandaag of later) van de commissies in komendAltijd blijft ook zonder zulke punten staan, omdat de agenda dan vaak nog niet is gepubliceerd (sinds 15 dec 2026). Commissies in uitsluiten nooit (EU: overzichten van BNC-fiches zijn EU-documenten, die komen later; Tobias, 7 dec 2026).",
     "uitsluiten": ["EU"],
-    "allePunten": ["K&GG"]
+    "allePunten": ["K&GG"],
+    "komendAltijd": ["LVVN", "I&W", "VRO"]
   },
   "voorhang": {
     "_uitleg": "Welke Kamerbrieven (soort Brief regering) een ontwerp-AMvB in voorhang melden (pagina AMvB's, assets/regels.js voorhang()). Elk woord is een reguliere uitdrukking, hoofdletterongevoelig, gezocht in onderwerp en titel; een brief telt als de titel een woord uit woorden heeft en geen woord uit niet.",
