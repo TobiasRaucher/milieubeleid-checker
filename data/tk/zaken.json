@@ -1,5 +1,51 @@
 [
  {
+  "id": "a2e34a4d-ecc9-4650-adae-4cfac1e757ec",
+  "nummer": "2026Z28527",
+  "soort": "Amendement",
+  "titel": "Wijziging van de Omgevingswet (spoedwet vervangen omgevingswaarden stikstofdepositie door omgevingswaarden stikstofemissie)",
+  "onderwerp": "Amendement van de leden Grinwis en Bromet over emissiereductiedoelen voor 2030 voor de sectoren industrie en mobiliteit",
+  "citeertitel": null,
+  "gestartOp": "2026-12-15",
+  "vergaderjaar": "2026-2027",
+  "afgedaan": false,
+  "kabinetsappreciatie": "Nog niet bekend",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 37052,
+    "toevoeging": null,
+    "titel": "Wijziging van de Omgevingswet (spoedwet vervangen omgevingswaarden stikstofdepositie door omgevingswaarden stikstofemissie)"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "L. Bromet",
+    "fractie": "PRO",
+    "relatie": "Medeindiener"
+   },
+   {
+    "naam": "P.A. Grinwis",
+    "fractie": "ChristenUnie",
+    "relatie": "Indiener"
+   }
+  ],
+  "ministerie": null,
+  "besluiten": [],
+  "uitslag": "in behandeling",
+  "stemtelling": null,
+  "sectoren": [
+   "natuur-stikstof-landbouw",
+   "ruimte-mobiliteit"
+  ],
+  "document": "2026D66227",
+  "docId": "4bf99e9e-d283-4c8c-a967-49e7a99ae62c",
+  "bestand": "DOCX",
+  "volgnummer": 11,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z28527&did=2026D66227",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z28527"
+ },
+ {
   "id": "fc19a7fb-471e-4624-8455-dbc4950651f3",
   "nummer": "2026Z28383",
   "soort": "Amendement",
