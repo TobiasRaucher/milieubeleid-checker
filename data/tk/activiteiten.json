@@ -111804,6 +111804,38 @@
   ]
  },
  {
+  "Id": "ba03b5c6-ad60-448e-b4fe-8a091e6d866c",
+  "Nummer": "2026A09553",
+  "Soort": "Plenair debat (dertigledendebat)",
+  "Onderwerp": "Dertigledendebat over de waterstofbrand op de Maasvlakte",
+  "Datum": null,
+  "Aanvangstijd": null,
+  "Eindtijd": null,
+  "Locatie": null,
+  "Status": "Gepland",
+  "Voortouwnaam": "TK",
+  "Voortouwafkorting": "TK",
+  "Besloten": false,
+  "Noot": "Aangevraagd tijdens de <a href=\"https://parlisweb.tweedekamer.nl/parlis/activiteit.aspx?id=29f2cdd1-5351-4305-87b6-001355c877c5\">Regeling van werkzaamheden </a>van 15 december 2026",
+  "agendapunten": [],
+  "agendaGewijzigd": null,
+  "bewindspersonen": [],
+  "ministeries": [],
+  "voorzitter": null,
+  "deelnemers": [
+   {
+    "naam": "S. Mutluer",
+    "fractie": "PRO",
+    "functie": "Tweede Kamerlid"
+   }
+  ],
+  "zaal": "Plenaire zaal",
+  "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A09553",
+  "sectoren": [
+   "water-adaptatie"
+  ]
+ },
+ {
   "Id": "2068849b-ce28-45cd-822f-ab7b507d2b44",
   "Nummer": "2026A06151",
   "Soort": "Plenair debat (debat)",
