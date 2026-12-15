@@ -1,7 +1,7 @@
 /* MilieuRadar: de vaste indeling in tien thema's (THEMAS) met 38 onderwerpen (TAGS, elk bij precies één thema), de regels die
    een item zijn onderwerpen geven (data/tags.json, alleen regels, geen handmatige mapping) en één lijst van alle items
    die een onderwerp kunnen krijgen. Een thema heeft eigen, bredere termen plus alle items van zijn onderwerpen.
-   Werkt in de browser (window.MRTags) en in Node (pipeline/themas_noscript.js, tests). */
+   Werkt in de browser (window.MRTags) en in Node (pipeline/noscript.js, tests). */
 (function (root, factory) {
   if (typeof module === "object" && module.exports) module.exports = factory();
   else root.MRTags = factory();

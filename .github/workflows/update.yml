@@ -54,7 +54,7 @@ jobs:
             git reset -q FETCH_HEAD
             git add data/tk data/agenda.ics
             git checkout -q -- .
-            node pipeline/themas_noscript.js
+            node pipeline/noscript.js
             node pipeline/versie.js
             git add index.html
             if git diff --cached --quiet; then echo "Geen wijzigingen."; exit 0; fi
