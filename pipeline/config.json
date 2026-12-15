@@ -469,7 +469,9 @@
         "\\bglyfosaat",
         "\\bvisserij",
         "\\bklimaat",
-        "\\bvoedsel"
+        "\\bvoedsel",
+        "\\bwolf",
+        "\\bgrutto|\\bweidevogel|\\bVogelrichtlijn"
       ],
       "plenaireZoektermen": [
         "Stikstof",
@@ -483,7 +485,11 @@
         "Landbouw",
         "landbouw",
         "veehouderij",
-        "Natura 2000"
+        "Natura 2000",
+        "Voedselzekerheid",
+        "voedselzekerheid",
+        "Wolf",
+        "wolf"
       ]
     },
     "circulair-vervuiling": {
@@ -657,7 +663,8 @@
         "\\bduurza",
         "\\bgeluid",
         "\\bemissie",
-        "\\bmaritiem"
+        "\\bmaritiem",
+        "\\bisolatie"
       ],
       "plenaireZoektermen": [
         "Ruimtelijke Ordening",
