@@ -1,13 +1,13 @@
 {
- "bijgewerkt": "2026-12-15T15:23:57+00:00",
- "status": "gedeeltelijk",
- "aantalZaken": 1645,
- "aantalActiviteiten": 631,
- "aantalStukken": 2111,
+ "bijgewerkt": "2026-12-15T16:15:10+00:00",
+ "status": "ok",
+ "aantalZaken": 1705,
+ "aantalActiviteiten": 820,
+ "aantalStukken": 2112,
  "aantalVerzoeken": 136,
- "aantalToezeggingen": 380,
- "aantalPositionPapers": 80,
- "aantalVerslagen": 47,
+ "aantalToezeggingen": 445,
+ "aantalPositionPapers": 146,
+ "aantalVerslagen": 65,
  "aantalInitiatiefnotas": 0,
  "aantalAmvbs": 66,
  "aantalPetities": 104,
@@ -17,11 +17,9 @@
   "verzoeken": 0
  },
  "teksten": {
-  "ob": 1391,
+  "ob": 1451,
   "pdf": 118
  },
- "fouten": [
-  "activiteiten klimaat-energie: Mislukt na 4 pogingen: https://gegevensmagazijn.tweedekamer.nl/OData/v4/2.0/Activiteit?$filter=Verwijderd%20eq%20false%20and%20(startswith(Soort,'Plenair%20debat'))%20and%20(contains(Onderwerp,'Klimaat')%20or%20contains(Onderwerp,'klimaat')%20or%20contains(Onderwerp,'Energie')%20or%20contains(Onderwerp,'energie'))%20and%20(Datum%20ge%202025-11-12T00:00:00Z%20or%20(Status%20eq%20'Gepland'%20and%20Datum%20eq%20null))&$select=Id,Nummer,Soort,Onderwerp,Datum,Aanvangstijd,Eindtijd,Locatie,Status,Voortouwnaam,Voortouwafkorting,Besloten,Noot,Kamer&$expand=Agendapunt($filter%3DVerwijderd%20eq%20false%3B$select%3DVolgorde,Onderwerp,GewijzigdOp,Noot%3B$expand%3DZaak($select%3DNummer,Soort,Onderwerp%3B$expand%3DDocument($filter%3DVerwijderd%20eq%20false%3B$select%3DDocumentNummer,Soort,Datum,Onderwerp,Volgnummer%3B$expand%3DKamerstukdossier($select%3DNummer,Toevoeging),DocumentActor($select%3DActorNaam,Functie,Relatie)))),ActiviteitActor($filter%3DVerwijderd%20eq%20false%3B$select%3DActorNaam,ActorFractie,Functie,Relatie,Volgorde),Reservering($expand%3DZaal($select%3DNaam))&$orderby=Datum%20desc"
- ],
+ "fouten": [],
  "bron": "Tweede Kamer open data (gegevensmagazijn.tweedekamer.nl); Eerste Kamer en Staatsblad via officielebekendmakingen.nl"
 }
