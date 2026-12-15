@@ -265,7 +265,8 @@
         "\\bfossiel",
         "\\bCCS\\b|\\bafvang",
         "\\bBonaire",
-        "\\bgasproject"
+        "\\bgasproject",
+        "\\bgroen gas"
       ]
     },
     "water-adaptatie": {
@@ -326,6 +327,9 @@
         35325,
         "37020-J",
         "36800-J",
+        "37060-J",
+        "37020-XII",
+        "37060-XII",
         29684,
         33450
       ],
@@ -341,7 +345,7 @@
         "(?-i:\\bdijk(en|versterking|bewaking|ring)?\\b)",
         "\\bdroogte",
         "\\bKaderrichtlijn Water|\\bKRW\\b",
-        "\\bWaddenzee",
+        "\\bWadden",
         "\\bNoordzee",
         "\\bzeespiegel",
         "\\brivier(en|gebied)",
@@ -429,7 +433,10 @@
         28973,
         30252,
         28625,
-        29842
+        29842,
+        "21501-32",
+        "37020-XIV",
+        "37060-XIV"
       ],
       "trefwoorden": [
         "\\bstikstof",
@@ -453,7 +460,11 @@
         "(?-i:\\bwol(f|ven)\\b)",
         "\\bkoraal",
         "\\bzeehond",
-        "\\bpesticide"
+        "\\bpesticide",
+        "\\bvoedselzekerheid",
+        "\\bagrifood",
+        "\\bvisserij|\\bvisgebied",
+        "\\bgroene braak"
       ],
       "activiteitTrefwoorden": [
         "\\bstikstof",
@@ -574,7 +585,8 @@
         "\\bexterne veiligheid",
         "\\bgevaarlijke stoffen",
         "\\bschadelijke stoffen|\\bgiftige stof",
-        "\\bstaalslak"
+        "\\bstaalslak",
+        "\\bIJmond"
       ],
       "activiteitTrefwoorden": [
         "\\bcirculair",
