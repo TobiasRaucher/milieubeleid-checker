@@ -314,7 +314,7 @@ for (const z of wetten) if (!toegestaan.has(M.wetStatus(z))) { fout++; console.l
   is(kapot, [], "elke regel is een geldige reguliere expressie");
   for (const [bestand, lijst] of [["data/kerndocumenten.json", lees("data/kerndocumenten.json").documenten], ["data/rapporten.json", Object.values(lees("data/rapporten.json").beoordeeld || {})]]) {
     is((lijst || []).filter((d) => "themas" in d).length, 0, `${bestand}: geen veld themas meer`);
-    is((lijst || []).flatMap((d) => d.tags || []).filter((t) => !slugs.includes(t)), [], `${bestand}: elke tag bestaat`);
+    is((lijst || []).flatMap((d) => d.tags || []).filter((t) => !slugs.includes(t) && !T.THEMAS.some((th) => th.slug === t)), [], `${bestand}: elke tag bestaat`);
   }
   const E = T.maak(regels);
   is(E.voor("Motie over het stroomnet", []), ["stroomnet"], "onderwerp: trefwoord in de titel");
@@ -324,6 +324,10 @@ for (const z of wetten) if (!toegestaan.has(M.wetStatus(z))) { fout++; console.l
   is(E.voor("Verslag", [], ["21501-08 Milieuraad"]), ["europa"], "onderwerp: 21501-08 geeft europa");
   is(E.voor("Verslag", [], ["121501 Iets"]), [], "onderwerp: dossiernummer alleen aan het begin");
   is(E.voor("Vragen over een fietspad", []), ["verkeer"], "onderwerp: fiets");
+  is(E.voor("Motie over de energietransitie", []), ["energie-klimaat"], "thema: brede term zonder passende tag");
+  is(E.voor("Motie over energie en het stroomnet", []), ["stroomnet"], "thema: niet apart als een van zijn tags past");
+  is(E.voor("Brief over milieu en energie", []), ["energie-klimaat"], "thema: zwakke term alleen als niets anders past");
+  is(E.voor("Verslag", [], ["99999 Wijziging van de wet over energie"]), ["energie-klimaat"], "thema: dossiertitel als de tekst niets oplevert");
   is(E.voor("Brief over de agenda", [], ["99999 Overleg"]), [], "onderwerp: geen treffer geeft []");
 }
 
