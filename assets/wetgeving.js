@@ -3,11 +3,11 @@
 (function () {
   "use strict";
   const { AFGEDAAN, WET_FASEN, WET_STAPPEN, isVraag, tkPlenair } = window.MRRegels;
-  const { S, VANDAAG, deelKnoppen, dagKort, esc, extLink, fmtKort, gaatOverHtml, hoofd, indienerKort, motiesEnAmendementen, naamFractie, nl, onderwerpKlein, opsomming, stemStatus, telwoord, termijn, themaChips, uitslagPill, wetNr, wetsvoorstellenTK, zaakVanNr } = window.MRKern;
+  const { S, VANDAAG, deelKnoppen, dagKort, esc, extLink, fmtKort, gaatOverHtml, hoofd, indienerKort, motiesEnAmendementen, naamFractie, nl, onderwerpKlein, opsomming, stemStatus, telwoord, termijn, tagChips, uitslagPill, wetNr, wetsvoorstellenTK, zaakVanNr } = window.MRKern;
   const { docKnop, docRegel, mlinks, vulTeksten } = window.MRDocument;
-  const { kamerstukLabel, tkUrl, wetHref } = window.MRThemas;
+  const { kamerstukLabel, tkUrl, wetHref } = window.MRTags;
   const { kdData, kdDetail } = window.MRKerndocumenten;
-  const { kolomPagina, kruimel, leegCel, opVolgorde, themaFilter, themaKolom } = window.MRTabel;
+  const { kolomPagina, kruimel, leegCel, opVolgorde, tagFilter, tagKolom } = window.MRTabel;
   const { motieDetail } = window.MRMoties;
   /* ---------- Wetgeving ---------- */
   // Wetsvoorstellen uit de open data van de Kamer (soort Wetgeving of Initiatiefwetgeving in de gevolgde Kamerstukdossiers).
@@ -43,7 +43,7 @@
     datum: (z) => z.gestartOp, sleutel: (z) => z.nummer,
     zoektekst: (z) => `${z.titel} ${z.onderwerp} ${z.citeertitel || ""} ${z.nummer} ${kamerstukLabel(z.dossiers)} ${z.indieners.map((i) => i.naam).join(" ")}`,
     filters: {
-      thema: themaFilter((z) => S.TH.zaak(z)),
+      onderwerp: tagFilter((z, TH) => TH.zaak(z)),
       status: { label: "Status", waarden: (z) => [S.regels.wetStatus(z)], orde: opVolgorde(["schriftelijke ronde", "debat", "stemming Tweede Kamer", "Eerste Kamer", ...AFGEDAAN]), tekst: (v) => uitslagPill(v) },
       soort: { label: "Ingediend door", waarden: (z) => [wetSoort(z)], orde: opVolgorde(["Regering", "Initiatiefwetsvoorstel"]), tekst: (v) => esc(v === "Regering" ? "Regering" : "Kamerleden (initiatief)") },
     },
@@ -51,7 +51,7 @@
       { titel: true, kop: "Wetsvoorstel", thCls: "ond", tdCls: "ond", tekst: wetTekst, cel: (z) => wetTitel(z) },
       { filter: "status", tdCls: "uitslag", cel: (z) => uitslagPill(S.regels.wetStatus(z)) },
       { filter: "soort", tdCls: "indiener", cel: (z) => (z.soort === "Initiatiefwetgeving" ? indienerKort(z) : "Regering") },
-      themaKolom((z) => S.TH.zaak(z)),
+      tagKolom((z, TH) => TH.zaak(z)),
       { kop: "Kamerstuk", thCls: "rechts", tdCls: "kamerstuk rechts mono", cel: (z) => esc(kamerstukLabel(z.dossiers)) },
       { datum: true, kop: "Ingediend" },
     ],
@@ -119,7 +119,7 @@
     const terug = kruimel([["Documenten"], ["Wetsvoorstellen", "#wetgeving"]]);
     const z = wetsvoorstellenTK().find((x) => wetNr(x) === nr);
     if (!z) return `${terug}<h1>Wetsvoorstel niet gevonden</h1><p>Kamerstuk ${esc(nr)} staat niet tussen de wetsvoorstellen op deze site. ${extLink(tkUrl({ soort: "Wetgeving", dossiers: [{ nummer: nr }] }), "Zoek het op tweedekamer.nl")}</p>`;
-    const mijlpalen = window.MRThemas.eigenAgenda(S.data).filter((m) => String(m.kamerstuk || "") === nr && /^\d{4}-\d{2}-\d{2}/.test(m.datum || ""))
+    const mijlpalen = window.MRTags.eigenAgenda(S.data).filter((m) => String(m.kamerstuk || "") === nr && /^\d{4}-\d{2}-\d{2}/.test(m.datum || ""))
       .map((m) => ({ datum: m.datum.slice(0, 10), gepland: m.datum.slice(0, 10) >= VANDAAG, html: `${esc(m.type || "Mijlpaal")}: ${extLink(m.url, m.titel)} (volgens ${esc(m.bron || "bron")} van ${fmtKort(m.brondatum)})` }));
     const items = [...wetStappen(z), ...stemBlokken(z), ...mijlpalen].filter((x) => x.datum).sort((a, b) => a.datum.localeCompare(b.datum));
     const dagen = new Map();
@@ -142,7 +142,7 @@
     const stats = `<div class="stats vier wp-stats">${cijfer(wetStappen(z).filter((x) => x.soort === "stuk").length, "Kamerstuk", "Kamerstukken")}${cijfer(mea.length - am, "motie", "moties", `#moties?q=${nr}`)}${cijfer(am, "amendement", "amendementen", `#amendementen?q=${nr}`)}${cijfer(vragen.length, "Kamervraag", "Kamervragen")}</div>`;
     return `${terug}
       <h1 class="wp-titel">${wetTitel(z, "")}</h1>
-      <p class="wp-meta"><span>Kamerstuk <span class="mono">${esc(kamerstukLabel(z.dossiers))}</span></span><span>ingediend ${fmtKort(z.gestartOp)}</span><span>${esc(door)}</span>${themaChips(S.TH.zaak(z))}${deelKnoppen(wetHref(z))}</p>
+      <p class="wp-meta"><span>Kamerstuk <span class="mono">${esc(kamerstukLabel(z.dossiers))}</span></span><span>ingediend ${fmtKort(z.gestartOp)}</span><span>${esc(door)}</span>${tagChips(S.TH.zaak(z))}${deelKnoppen(wetHref(z))}</p>
       ${wettenInTitel(z)}
       ${stats}
       <div class="wp-fase">${faseBlok(z)}</div>
@@ -157,15 +157,15 @@
   function wettenDef() {
     const K = kdData(), groepen = new Set(K.groepen.filter((g) => g.pagina === "wetgeving").map((g) => g.id));
     return {
-      tab: "wetgeving/wetten", geenPagina: true, eenheid: "wetten", knopLabel: "Details", gedeeld: ["thema"],
+      tab: "wetgeving/wetten", geenPagina: true, eenheid: "wetten", knopLabel: "Details", gedeeld: ["onderwerp"],
       // op alfabet (Tobias, 26 nov 2026): zonder datum laat tabelVolgorde deze volgorde staan
       rijen: () => K.reeksen.filter((d) => groepen.has(d.groep)).sort((a, b) => a.titel.localeCompare(b.titel, "nl")),
       datum: () => "", sleutel: (d) => d.id,
       zoektekst: (d) => [d.titel, d.afkorting, d.kenmerk, d.uitgever].filter(Boolean).join(" "),
-      filters: { thema: themaFilter(K.themasVan) },
+      filters: { onderwerp: tagFilter((d, TH) => TH.kerndoc(d)) },
       kolommen: [
         { titel: true, kop: "Wet", thCls: "ond", tdCls: "ond", tekst: (d) => d.titel },
-        themaKolom(K.themasVan),
+        tagKolom((d, TH) => TH.kerndoc(d)),
         { kop: "Kenmerk", thCls: "rechts", tdCls: "kamerstuk rechts mono", cel: (d) => (d.kenmerk ? esc(d.kenmerk) : leegCel("Geen kenmerk")) },
       ],
       detail: kdDetail,

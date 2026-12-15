@@ -14,7 +14,7 @@ Wat er wordt opgehaald (per actieve sector in pipeline/config.json):
   * wetsvoorstellen vanaf wetgeving.startdatum (2019) die over milieubeleid gaan (zie "wetgeving" in config.json)
   * alle moties en amendementen vanaf de startdatum met een trefwoord van een sector in het onderwerp,
     of bij een gevolgd wetsvoorstel, of ingediend tijdens een gevolgde vergadering
-  * daarna gaan items die bij de themareview bewust geen thema kregen eruit (data/themas-mapping.json)
+  * daarna gaan items die met de hand als niet relevant zijn beoordeeld eruit (data/niet-relevant.json)
   * activiteiten (debatten, rondetafelgesprekken, briefings) van de opgegeven commissies
     (bij sectoren met activiteitTrefwoorden alleen activiteiten waarvan het onderwerp een
     trefwoord bevat)
@@ -1141,18 +1141,15 @@ def breed_zoeken(alle_zaken, sect, wet_dossiers, start, act_sectoren=None):
     log(f"== moties en amendementen: {len(ruw)} bekeken, {len(gekozen)} erbij ({via_act} via een gevolgde vergadering)")
 
 
-def relevantiepoort(alle_zaken, stuk_lijst, verzoek_lijst, mapping):
-    """Items die bij de themareview bewust geen thema kregen (mapping uit data/themas-mapping.json, themas leeg) zijn niet
-    relevant voor milieubeleid en gaan eruit. Een Kamervraag en haar antwoord gaan samen. Zonder mapping gaat er niets uit."""
-    if not mapping:
-        return alle_zaken, stuk_lijst, verzoek_lijst, {}
-    leeg = {k for k, v in mapping.items() if isinstance(v, dict) and not v.get("themas")}
-    zaken_uit = {i: z for i, z in alle_zaken.items() if f"zaak:{z['nummer']}" not in leeg}
-    weg_zaken = {s["zaak"] for s in stuk_lijst if f"stuk:{s['id']}" in leeg and s.get("zaak") and vraag_of_antwoord(s["soort"])}
-    stukken_uit = [s for s in stuk_lijst if f"stuk:{s['id']}" not in leeg and s.get("zaak") not in weg_zaken]
-    verzoeken_uit = [v for v in verzoek_lijst if f"verzoek:{v['id']}" not in leeg]
+def relevantiepoort(alle_zaken, stuk_lijst, verzoek_lijst, weg):
+    """Items die niet over milieubeleid gaan (weg: sleutels uit data/niet-relevant.json) gaan eruit.
+    Een Kamervraag en haar antwoord gaan samen."""
+    zaken_uit = {i: z for i, z in alle_zaken.items() if f"zaak:{z['nummer']}" not in weg}
+    weg_zaken = {s["zaak"] for s in stuk_lijst if f"stuk:{s['id']}" in weg and s.get("zaak") and vraag_of_antwoord(s["soort"])}
+    stukken_uit = [s for s in stuk_lijst if f"stuk:{s['id']}" not in weg and s.get("zaak") not in weg_zaken]
+    verzoeken_uit = [v for v in verzoek_lijst if f"verzoek:{v['id']}" not in weg]
     telling = {"zaken": len(alle_zaken) - len(zaken_uit), "stukken": len(stuk_lijst) - len(stukken_uit), "verzoeken": len(verzoek_lijst) - len(verzoeken_uit)}
-    log(f"== niet relevant (review zonder thema): {telling}")
+    log(f"== niet relevant: {telling}")
     return zaken_uit, stukken_uit, verzoeken_uit, telling
 
 
@@ -1504,12 +1501,9 @@ def main():
     log(f"== {len(verzoek_lijst)} commissieverzoeken, {len(tz_lijst)} toezeggingen, "
         f"stemmingsdatum voor {len(stem_data or {})} zaken, {len(begr)} begrotingsstukken")
 
-    # 7. wat bij de review "zonder thema" kreeg, is niet relevant en gaat eruit
-    try:
-        mapping = json.loads((ROOT / "data" / "themas-mapping.json").read_text(encoding="utf-8"))
-    except Exception:
-        mapping = {}
-    alle_zaken, stuk_lijst, verzoek_lijst, uitgesloten = relevantiepoort(alle_zaken, stuk_lijst, verzoek_lijst, mapping)
+    # 7. wat met de hand als niet relevant is beoordeeld, gaat eruit; ontbreekt het bestand, dan staat dat in meta.fouten (alarm)
+    weg = stap("niet relevant", lambda: set(json.loads((ROOT / "data" / "niet-relevant.json").read_text(encoding="utf-8"))["sleutels"]), anders=set())
+    alle_zaken, stuk_lijst, verzoek_lijst, uitgesloten = relevantiepoort(alle_zaken, stuk_lijst, verzoek_lijst, weg)
     stem_data = alleen_gevolgd(stem_data, alle_zaken.values())
 
     # 8. procedurevergaderingen met besluiten (na de relevantiepoort: alleen punten over gevolgde zaken);

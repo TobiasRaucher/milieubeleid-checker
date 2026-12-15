@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=DM+Mono:wght@400;500&display=swap">
-  <link rel="stylesheet" href="assets/style.css?v=afaed583">
+  <link rel="stylesheet" href="assets/style.css?v=9a6958f2">
   <noscript><style>.skelet { display: none; }</style></noscript>
 </head>
 <body>
@@ -27,13 +27,15 @@
       </a>
       <nav class="tabs" aria-label="Onderdelen">
         <a href="#overzicht" data-tab="overzicht">Overzicht</a>
-        <a href="#themas" data-tab="themas">Thema's</a>
         <a href="#agenda" data-tab="agenda">Agenda</a>
+        <a href="#onderwerpen" data-tab="onderwerpen">Onderwerpen</a>
+        <a href="#dossiers" data-tab="dossiers">Dossiers</a>
         <div class="tab-menu" data-tab="documenten">
           <button type="button" class="tab-knop" id="docknop" aria-expanded="false" aria-controls="docmenu">Documenten <svg class="ico chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
           <div class="tab-lijst" id="docmenu" aria-labelledby="docknop"></div><!-- kolommen komen uit KOLOMMEN in tabel.js -->
         </div>
       </nav>
+      <div class="kopzoek">
       <form class="zoek" id="zoekform" role="search">
         <label for="zoekveld" class="sr-only">Zoek in milieuradar</label>
         <svg class="ico zoek-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
@@ -41,6 +43,7 @@
         <kbd class="zoek-toets" aria-hidden="true" title="Druk op / om te zoeken">/</kbd>
       </form>
       <div class="stamp" id="stamp"></div>
+      </div>
     </div>
   </header>
   <main class="wrap">
@@ -51,22 +54,24 @@
         <div class="sk sk-uitstoot"></div>
       </div>
       <noscript>
-        <!-- themas:begin (geschreven door pipeline/themas_noscript.js; niet met de hand aanpassen) -->
-        <p class="note">milieuradar heeft JavaScript nodig om alle gegevens te tonen. Hieronder de thema's met het aantal items per thema.</p>
-        <h2>Thema's</h2>
-        <ul class="noscript-themas">
-          <li><b>Energie &amp; klimaat</b>: 1.669 items (61 wetten · 119 amendementen · 485 moties · 439 brieven · 186 vragen · 152 antwoorden · 96 vergaderingen · 41 op de agenda · 90 kerndocumenten). Klimaatdoelen en de Klimaatwet, uitstoot van broeikasgassen, het energiesysteem, het stroomnet, gas, kernenergie en duurzame energie.</li>
-          <li><b>Industrie &amp; circulaire economie</b>: 559 items (19 wetten · 22 amendementen · 159 moties · 136 brieven · 89 vragen · 71 antwoorden · 17 vergaderingen · 10 op de agenda · 36 kerndocumenten). Verduurzaming van de industrie en maatwerkafspraken, grondstoffen, afval en recycling, en chemische stoffen zoals pfas.</li>
-          <li><b>Mobiliteit &amp; infrastructuur</b>: 594 items (30 wetten · 56 amendementen · 171 moties · 193 brieven · 51 vragen · 20 antwoorden · 41 vergaderingen · 9 op de agenda · 23 kerndocumenten). Wegverkeer, openbaar vervoer, luchtvaart en scheepvaart, en de infrastructuur waarover dat gaat.</li>
-          <li><b>Gebouwde omgeving</b>: 252 items (8 wetten · 23 amendementen · 78 moties · 63 brieven · 22 vragen · 23 antwoorden · 18 vergaderingen · 3 op de agenda · 14 kerndocumenten). Woningen en gebouwen: bouwen, isoleren en verwarmen, en de verduurzaming van de bestaande voorraad.</li>
-          <li><b>Landbouw, natuur &amp; stikstof</b>: 1.163 items (20 wetten · 25 amendementen · 325 moties · 428 brieven · 137 vragen · 84 antwoorden · 68 vergaderingen · 30 op de agenda · 46 kerndocumenten). Stikstof, mest en veehouderij, gewasbescherming, natuurherstel, Natura 2000 en biodiversiteit.</li>
-          <li><b>Water &amp; bodem</b>: 249 items (9 wetten · 4 amendementen · 74 moties · 55 brieven · 40 vragen · 25 antwoorden · 21 vergaderingen · 5 op de agenda · 16 kerndocumenten). Waterkwaliteit, drinkwater en grondwater, de Kaderrichtlijn Water, bodemkwaliteit en bodemdaling.</li>
-          <li><b>Luchtkwaliteit</b>: 49 items (1 wet · 12 moties · 27 brieven · 2 vragen · 1 antwoord · 2 vergaderingen · 1 op de agenda · 3 kerndocumenten). Fijnstof, luchtverontreiniging en uitstoot van schadelijke stoffen naar de lucht, en de gevolgen voor gezondheid.</li>
-          <li><b>Oceanen</b>: 297 items (9 wetten · 8 amendementen · 89 moties · 107 brieven · 23 vragen · 14 antwoorden · 29 vergaderingen · 9 op de agenda · 9 kerndocumenten). De Noordzee en de Waddenzee, visserij, mariene natuur, diepzeemijnbouw en internationale afspraken over de oceaan.</li>
-          <li><b>Adaptatie</b>: 126 items (1 wet · 21 moties · 39 brieven · 22 vragen · 16 antwoorden · 8 vergaderingen · 7 op de agenda · 12 kerndocumenten). Aanpassen aan klimaatverandering: waterveiligheid en dijken, zeespiegelstijging, droogte, hitte en wateroverlast.</li>
-          <li><b>Sectoroverstijgend</b>: 295 items (10 wetten · 14 amendementen · 74 moties · 98 brieven · 22 vragen · 6 antwoorden · 22 vergaderingen · 9 op de agenda · 40 kerndocumenten). Beleid dat alle sectoren raakt: het stelsel van milieuwetten en de Omgevingswet, ruimtelijke ordening, vergunningverlening en handhaving, de EU-Milieuraad en brede verkenningen.</li>
+        <!-- onderwerpen:begin (geschreven door pipeline/noscript.js; niet met de hand aanpassen) -->
+        <p class="note">milieuradar heeft JavaScript nodig om alle gegevens te tonen. Hieronder de thema's en hun onderwerpen met het aantal items.</p>
+        <h2>Onderwerpen</h2>
+        <ul class="noscript-onderwerpen">
+          <li><b>Energie &amp; klimaat</b>: 1.678 items (61 wetten · 122 amendementen · 476 moties · 448 brieven · 205 vragen · 159 antwoorden · 93 vergaderingen · 41 op de agenda · 73 kerndocumenten). Klimaatdoelen en de Klimaatwet, uitstoot van broeikasgassen, het energiesysteem, het stroomnet, gas, kernenergie en duurzame energie. Onderwerpen: Klimaatbeleid (400), CO2 (107), Stroomnet (228), Datacenters (26), Wind en zon (96), Kernenergie (120), Fossiel (388), Groningen (123), Waterstof (34), Biobrandstof (92), Energieprijzen (221).</li>
+          <li><b>Industrie &amp; circulaire economie</b>: 569 items (19 wetten · 25 amendementen · 146 moties · 147 brieven · 95 vragen · 74 antwoorden · 16 vergaderingen · 11 op de agenda · 36 kerndocumenten). Verduurzaming van de industrie en maatwerkafspraken, grondstoffen, afval en recycling, en chemische stoffen zoals pfas. Onderwerpen: Industrie (193), Afval (85), Circulaire economie (91), Chemische stoffen (147), Duurzame economie (46).</li>
+          <li><b>Mobiliteit &amp; infrastructuur</b>: 600 items (28 wetten · 55 amendementen · 178 moties · 198 brieven · 49 vragen · 20 antwoorden · 42 vergaderingen · 10 op de agenda · 20 kerndocumenten). Wegverkeer, openbaar vervoer, luchtvaart en scheepvaart, en de infrastructuur waarover dat gaat. Onderwerpen: Luchtvaart (342), Verkeer (186).</li>
+          <li><b>Gebouwde omgeving</b>: 496 items (23 wetten · 31 amendementen · 172 moties · 124 brieven · 39 vragen · 37 antwoorden · 32 vergaderingen · 13 op de agenda · 25 kerndocumenten). Woningen en gebouwen: bouwen, isoleren en verwarmen, en de verduurzaming van de bestaande voorraad. Onderwerpen: Warmte en isolatie (161), Ruimtelijke ordening (311).</li>
+          <li><b>Landbouw, natuur &amp; stikstof</b>: 1.188 items (20 wetten · 27 amendementen · 341 moties · 442 brieven · 127 vragen · 83 antwoorden · 68 vergaderingen · 33 op de agenda · 47 kerndocumenten). Stikstof, mest en veehouderij, gewasbescherming, natuurherstel, Natura 2000 en biodiversiteit. Onderwerpen: Stikstof (260), Mest (92), Landbouw (405), Gewasbescherming (103), Dieren (138), Natuur (421).</li>
+          <li><b>Water &amp; bodem</b>: 283 items (9 wetten · 4 amendementen · 92 moties · 64 brieven · 39 vragen · 26 antwoorden · 23 vergaderingen · 5 op de agenda · 21 kerndocumenten). Waterkwaliteit, drinkwater en grondwater, de Kaderrichtlijn Water, bodemkwaliteit en bodemdaling. Onderwerpen: Water (169), Bodem (78).</li>
+          <li><b>Lucht en gezondheid</b>: 120 items (2 wetten · 2 amendementen · 40 moties · 59 brieven · 4 vragen · 1 antwoord · 4 vergaderingen · 2 op de agenda · 6 kerndocumenten). Fijnstof, luchtverontreiniging en uitstoot van schadelijke stoffen naar de lucht, en de gevolgen voor gezondheid.</li>
+          <li><b>Zee</b>: 294 items (8 wetten · 9 amendementen · 68 moties · 111 brieven · 31 vragen · 20 antwoorden · 27 vergaderingen · 10 op de agenda · 10 kerndocumenten). De Noordzee en de Waddenzee, visserij, mariene natuur, diepzeemijnbouw en internationale afspraken over de oceaan.</li>
+          <li><b>Klimaatadaptatie</b>: 136 items (1 wet · 1 amendement · 23 moties · 44 brieven · 23 vragen · 16 antwoorden · 8 vergaderingen · 7 op de agenda · 13 kerndocumenten). Aanpassen aan klimaatverandering: waterveiligheid en dijken, zeespiegelstijging, droogte, hitte en wateroverlast.</li>
+          <li><b>Sectoroverstijgend</b>: 1.029 items (20 wetten · 125 amendementen · 307 moties · 331 brieven · 48 vragen · 25 antwoorden · 78 vergaderingen · 30 op de agenda · 65 kerndocumenten). Beleid dat alle sectoren raakt: het stelsel van milieuwetten en de Omgevingswet, ruimtelijke ordening, vergunningverlening en handhaving, de EU-Milieuraad en brede verkenningen. Onderwerpen: Vergunningen (85), Handhaving (92), Europa (409), Begroting en belastingen (313), Caribisch Nederland (98), Defensie (23), Regeldruk (15).</li>
         </ul>
-        <!-- themas:end -->
+        <h2>Dossiers</h2>
+        <p>187 officiële Kamerstukdossiers met minstens één bestand op deze site.</p>
+        <!-- onderwerpen:end -->
       </noscript>
     </div>
   </main>
@@ -79,19 +84,20 @@
     <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>
   </button>
   <script src="assets/vendor/minisearch.min.js?v=c03abe40"></script>
-  <script src="assets/themas.js?v=7c1aa4c6"></script>
-  <script src="assets/kern.js?v=84101732"></script>
-  <script src="assets/regels.js?v=7b55295f"></script>
-  <script src="assets/zoek.js?v=b18a995c"></script>
+  <script src="assets/tags.js?v=12de671d"></script>
+  <script src="assets/kern.js?v=d0dec0d6"></script>
+  <script src="assets/regels.js?v=993b2f24"></script>
+  <script src="assets/zoek.js?v=dd095c9b"></script>
   <script src="assets/milieu.js?v=613ad337"></script>
   <script src="assets/document.js?v=6a73b739"></script>
-  <script src="assets/tabel.js?v=6c5efee2"></script>
-  <script src="assets/agenda.js?v=383a7a21"></script>
-  <script src="assets/zoekpagina.js?v=f4010d31"></script>
-  <script src="assets/kerndocumenten.js?v=8778038f"></script>
-  <script src="assets/moties.js?v=d280678b"></script>
-  <script src="assets/wetgeving.js?v=2a9e8881"></script>
-  <script src="assets/documenten.js?v=dbf60858"></script>
-  <script src="assets/app.js?v=711c3cd8"></script>
+  <script src="assets/tabel.js?v=0645c617"></script>
+  <script src="assets/agenda.js?v=0f63d6a9"></script>
+  <script src="assets/zoekpagina.js?v=a494d273"></script>
+  <script src="assets/kerndocumenten.js?v=d2b3d99f"></script>
+  <script src="assets/moties.js?v=a06a8ead"></script>
+  <script src="assets/wetgeving.js?v=089fbee1"></script>
+  <script src="assets/documenten.js?v=f99cbba1"></script>
+  <script src="assets/dossiers.js?v=8ec444ea"></script>
+  <script src="assets/app.js?v=32aee180"></script>
 </body>
 </html>

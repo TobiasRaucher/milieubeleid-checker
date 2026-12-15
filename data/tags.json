@@ -1,0 +1,1262 @@
+{
+  "_uitleg": "Regels voor de 38 onderwerpen (tags). Een item krijgt een tag als een trefwoord in de titel staat, als een trefwoord in minstens twee agendapunten staat (alleen vergaderingen), of als een van zijn Kamerstukdossiers past bij een dossierpatroon. Alle regels zijn reguliere expressies op tekst in kleine letters zonder accenten; dossiers worden getoond als nummer plus titel, zoals \"21501-08 Milieuraad\". Onder 'themas' staan de bredere termen van de thema's: ze bepalen mee wat op de pagina van het thema staat. Een item zonder enige tag krijgt de tag onder 'vangnet' van zijn thema; past ook dat niet, dan tellen de dossierpatronen onder 'vangnet' van de tags (begrotingen en fondsen). De naam van een thema is zelf nooit een tag. 'alleenZonderAndere' telt alleen als niets anders past; levert de tekst niets op, dan telt de titel van het dossier. Thema's met één tag (Lucht en gezondheid, Zee, Klimaatadaptatie) hebben geen eigen termen. Een fout herstel je door een regel te verbeteren.",
+  "tags": {
+    "klimaatbeleid": {
+      "trefwoorden": [
+        "broeikas",
+        "\\bkev\\b",
+        "burgerberaad",
+        "klimaat(?!adapt|bestend|robuust|weerbaar| en groene groei)",
+        "(?<!stikstof)(?<!fijnstof)(?<!schadelijke )uitstoot(?! van (fijn|stikstof))",
+        "\\bcop ?(2[6-9]|3\\d)\\b",
+        "klimaattop",
+        "eurocommissaris hoekstra",
+        "\\bipcc",
+        "temperatuurreeks"
+      ],
+      "dossiers": [
+        "^32813\\b",
+        "^31793\\b"
+      ],
+      "vangnet": [
+        "klimaatfonds"
+      ]
+    },
+    "co2": {
+      "trefwoorden": [
+        "\\bets ?2?\\b",
+        "emissiehandel",
+        "emissierecht",
+        "\\bcbam",
+        "\\bccu?s\\b",
+        "koolstof",
+        "\\bbeccs",
+        "\\bikc\\b",
+        "\\bco2(?!-?bedwelm)",
+        "\\bdac\\b",
+        "indirecte kosten ?compensatie",
+        "beprijzing"
+      ],
+      "dossiers": []
+    },
+    "stroomnet": {
+      "trefwoorden": [
+        "netcongest",
+        "stroomnet",
+        "netbeheer",
+        "hoogspanning",
+        "tennet",
+        "nettarie",
+        "congestie",
+        "het net\\b",
+        "energieopslag",
+        "batterij",
+        "\\bnet(uitbreid|capac|verzwar)",
+        "slimme meter",
+        "energiesysteem",
+        "\\bnpe\\b",
+        "datacent",
+        "aansluitstop|aansluitoffensief|aansluitcontract|aansluitcapac|netaansluit|stroomstoring|\\baansluitin",
+        "\\benergiewet",
+        "capaciteitsmechanisme",
+        "capaciteitsverdeling",
+        "invoedingstarief",
+        "stopcontact op zee",
+        "\\bnet op zee",
+        "\\bnetbelasting",
+        "tweerichtingscontract",
+        "\\bcfd",
+        "elektricit(?!eitsbelasting)",
+        "hyperscale",
+        "grid package",
+        "tijdsafhankelijke tarieven",
+        "tweewijzige contract"
+      ],
+      "dossiers": []
+    },
+    "datacenters": {
+      "trefwoorden": [
+        "datacent",
+        "gigafabr",
+        "hyperscale"
+      ],
+      "dossiers": []
+    },
+    "wind-en-zon": {
+      "trefwoorden": [
+        "offshore",
+        "\\bzonne",
+        "\\bzon\\b",
+        "zon-pv",
+        "\\bsde\\b",
+        "\\bsalderingsregel|\\bsaldering(?! tussen)",
+        "\\bwind(?!fall|\\.nu)",
+        "stopcontact op zee",
+        "\\bnet op zee",
+        "agri-?pv",
+        "\\bpv\\b",
+        "ijmuiden ver"
+      ],
+      "dossiers": []
+    },
+    "kernenergie": {
+      "trefwoorden": [
+        "kernenerg",
+        "kerncentral",
+        "kerninstall",
+        "nucleair",
+        "\\bcovra",
+        "borssele",
+        "kernreactor",
+        "stralings",
+        "\\bsmr",
+        "\\banvs",
+        "urenco",
+        "kernafval",
+        "radioactief afval",
+        "eindberging"
+      ],
+      "dossiers": [
+        "^32645\\b",
+        "^36847\\b"
+      ]
+    },
+    "fossiel": {
+      "trefwoorden": [
+        "aardgas",
+        "\\blng\\b",
+        "leveringszeker",
+        "voorzieningszeker",
+        "mijnraad",
+        "\\bolie",
+        "\\bkolen",
+        "fossiel",
+        "aardbeving",
+        "\\bnij begun",
+        "hormuz",
+        "(?<!groen )(?<!bio-?)\\bgas(?!t)",
+        "(?<!stad )groningen(?! airport| als locatie)",
+        "(?<!diepzee)mijnbouw(?!er\\b)",
+        "kolencentrale",
+        "\\bdiesel",
+        "\\bnam\\b",
+        "methaanverordening",
+        "arctisch",
+        "\\bfossil\\b",
+        "staatstoezicht op de mijnen",
+        "aardolie",
+        "qatarenergy",
+        "winningsplan",
+        "\\boil\\b",
+        "methaanregel"
+      ],
+      "dossiers": [
+        "^33529\\b",
+        "^32849\\b",
+        "^36836\\b"
+      ]
+    },
+    "groningen": {
+      "trefwoorden": [
+        "nij begun",
+        "aardbeving",
+        "\\bncg\\b",
+        "(?<!stad )groningen(?! airport| als locatie)",
+        "gronings perspectief",
+        "seismisch"
+      ],
+      "dossiers": [
+        "^36836\\b"
+      ]
+    },
+    "waterstof": {
+      "trefwoorden": [
+        "waterstof",
+        "rfnbo"
+      ],
+      "dossiers": []
+    },
+    "biobrandstof": {
+      "trefwoorden": [
+        "groen gas",
+        "biogas",
+        "bijmeng",
+        "biomassa",
+        "biobrandst",
+        "hernieuwbare brandst",
+        "houtpellet",
+        "biobased",
+        "groengas",
+        "\\bsaf\\b",
+        "luchtvaartbrandstof",
+        "duurzame brandstof",
+        "\\bhbe\\b",
+        "biogrondstof",
+        "bio-?lng",
+        "red-? ?iii[- ]*(implementatie|vervoer)|implementatie red-? ?iii"
+      ],
+      "dossiers": [
+        "^36947\\b"
+      ]
+    },
+    "energieprijzen": {
+      "trefwoorden": [
+        "energierekening",
+        "energiearmoede",
+        "energiebelasting",
+        "energiekosten",
+        "energie-? ?en brandstofprij",
+        "energieprij",
+        "noodfonds energie",
+        "noodpakket",
+        "brandstofprij",
+        "benzine",
+        "betaalba\\w* (van )?energie",
+        "tanken",
+        "overwinst",
+        "accijns(?! op (tabak|alcohol|sigaret))",
+        "(?<!klimaat- en )(?<!klimaat en )energiefonds",
+        "\\bdieselprij",
+        "\\bdat tanken\\b",
+        "windfall",
+        "energiecontract",
+        "elektriciteitsbelasting",
+        "btw op energie",
+        "energieplafond",
+        "brandstofaccijn",
+        "accijn.{0,20}brandstof",
+        "energietoeslag",
+        "energiecrisis",
+        "belastingen op energie",
+        "timmermanstaks"
+      ],
+      "dossiers": [
+        "^36933\\b"
+      ]
+    },
+    "industrie": {
+      "trefwoorden": [
+        "chemie",
+        "chemelot",
+        "\\bmaatwerkafspra",
+        "\\bstaal(?!slak)",
+        "(?<!vee-|ai-|wind|defensie )industrie",
+        "\\btata\\b",
+        "industrial accelerator|de-industrialis",
+        "\\byara\\b",
+        "nyrstar",
+        "zeeland refinery",
+        "\\bcbam\\b",
+        "bedrijventerrein",
+        "\\bbbt\\b",
+        "industriele emissies",
+        "\\bikc\\b",
+        "gratis emissierecht",
+        "\\bsabic",
+        "coldenhove",
+        "raffinage"
+      ],
+      "dossiers": [
+        "^29826\\b",
+        "^36864\\b"
+      ]
+    },
+    "afval": {
+      "trefwoorden": [
+        "recycl",
+        "plastic",
+        "verpakking",
+        "statiegeld",
+        "wegwerp",
+        "stortplaats",
+        "vuilstort",
+        "selibon",
+        "afgedankte",
+        "(?<!kern)(?<!radioactief )afval(?!lig|water)",
+        "bodemas"
+      ],
+      "dossiers": []
+    },
+    "circulaire-economie": {
+      "trefwoorden": [
+        "textiel",
+        "kleding",
+        "ecodesign",
+        "producentenverantw",
+        "circula(?!ire (bijzondere|bewaken))",
+        "(?<!water)hergebruik",
+        "(?<!diervoeder)(?<!ontbossingsvrije )grondstof",
+        "recht op reparatie|reparatiefonds|reparatieverplicht|(meer|financiele prikkels|btw.{0,30}op) reparatie|garantie- en reparatie",
+        "\\bupv\\b",
+        "kritieke metalen",
+        "fast fashion",
+        "biobased",
+        "ecologisch ontwerp|duurzame producten",
+        "afgedankte",
+        "levensduurverlenging",
+        "reparatie van goederen"
+      ],
+      "dossiers": []
+    },
+    "chemische-stoffen": {
+      "trefwoorden": [
+        "pfas",
+        "chemours",
+        "zorgwekkende stof",
+        "\\bzzs",
+        "gevaarlijke stof",
+        "asbest",
+        "microplastic",
+        "\\breach\\b",
+        "chemische",
+        "schadelijke stof",
+        "externe veiligheid",
+        "staalslak",
+        "\\bpfoa",
+        "\\bgenx",
+        "zeer zorgwekkend",
+        "\\bbrzo\\b",
+        "omgevingsveiligheid",
+        "\\bchroom-?6"
+      ],
+      "dossiers": []
+    },
+    "duurzame-economie": {
+      "trefwoorden": [
+        "duurzaamheidsrapp",
+        "duurzaam beleg",
+        "groen beleg",
+        "\\bcsrd",
+        "\\bcsddd",
+        "fossiele (subsid|regel)",
+        "groene bel",
+        "\\bmia\\b",
+        "brede welvaart",
+        "\\bsdg",
+        "duurzame ontwikk",
+        "exportkrediet",
+        "greenwash",
+        "milieubelasting",
+        "vergroenin",
+        "green deal(?! duurzame zorg)",
+        "\\bekv\\b",
+        "groene obligatie",
+        "fiscale vergroening",
+        "\\beia en mia\\b",
+        "duurzameontwikkelingsdoel",
+        "planetaire grenzen",
+        "duurzaamheidsverslag"
+      ],
+      "dossiers": []
+    },
+    "luchtvaart": {
+      "trefwoorden": [
+        "luchtvaart",
+        "schiphol",
+        "vliegveld",
+        "lelystad airport",
+        "eindhoven airport",
+        "luchthaven",
+        "vlieg(en|tax|bel)",
+        "kerosine",
+        "privejet",
+        "vliegtuig(?!meting)",
+        "vliegtaks",
+        "balanced approach",
+        "premiumvlucht",
+        "connect.?nl\\b",
+        "\\bvlucht(?!ig|eling)"
+      ],
+      "dossiers": [
+        "^29665\\b",
+        "^31936\\b",
+        "^36655\\b",
+        "^36862\\b",
+        "^36815\\b"
+      ]
+    },
+    "verkeer": {
+      "trefwoorden": [
+        "elektrisch(e)? (auto|rij|voertuig)",
+        "laadpa",
+        "laadinfra",
+        "openbaar vervoer",
+        "\\bov\\b",
+        "\\btrein",
+        "\\bauto(?!mat|rit|no)",
+        "maximumsnel",
+        "emissiezone",
+        "fiets",
+        "mobiliteit",
+        "snelweg",
+        "\\bmrb\\b",
+        "\\bbpm\\b",
+        "motorrijt",
+        "\\bmirt",
+        "scheepv",
+        "binnenvaart",
+        "walstroom",
+        "\\bvervoer",
+        "voertuig",
+        "(?<!lucht)(?<!luchthaven)(?<!transfer)verkeer(?!sleid)",
+        "vracht(?!vlucht)",
+        "(?<!per )\\bspoor(?!boek| [23]\\b)",
+        "\\bhavens?\\b(?!- en industrie)",
+        "prorail",
+        "dalurenticket",
+        "rekeningrijden",
+        "betalen naar gebruik",
+        "stadslogistiek",
+        "zeevaart",
+        "oldtimer|youngtimer",
+        "zero-? ?emissie (truck|zone)",
+        "zero- emissiezone",
+        "lelylijn",
+        "(begroting\\w*|jaarverslag\\w*) infrastructuur en waterstaat",
+        "wadden-?ve(er|ren)(?!iging)",
+        "milieuzone"
+      ],
+      "dossiers": [],
+      "vangnet": [
+        "mobiliteitsfonds"
+      ]
+    },
+    "warmte-en-isolatie": {
+      "trefwoorden": [
+        "\\bwarmte(?!stress)",
+        "isol(at|er)",
+        "aardwarmte",
+        "geothermie",
+        "energielabel",
+        "energiebespar",
+        "verduurzam\\w* (van )?\\w* ?(woning|gebouw|huis|huiz|school)",
+        "energieprestatie",
+        "gebouwde omgeving",
+        "aardgasvrij",
+        "van het gas af",
+        "\\bsvve\\b",
+        "verenigingen van eigenaars",
+        "woningverduurzam",
+        "isole",
+        "emissiegebouw"
+      ],
+      "dossiers": [
+        "^36387\\b"
+      ]
+    },
+    "ruimtelijke-ordening": {
+      "trefwoorden": [
+        "omgevingswet",
+        "omgevingsrecht",
+        "ruimtelijk",
+        "nota ruimte",
+        "omgevingsvisie",
+        "woningbouw",
+        "\\bnovex",
+        "grondbeleid",
+        "\\bbouwwerken|\\bbouwbesluit|\\bbouwplan|\\bnieuwbouw|\\bbouwlocati|\\bbouwopgave|\\bbouwregel",
+        "(?<!inspectie )leefomgeving",
+        "gebiedsontwikkeling",
+        "grondbank",
+        "kustpact",
+        "omgevingsplan",
+        "ruimtegebruik",
+        "\\bdso\\b",
+        "ontstenen",
+        "\\bmoerdijk"
+      ],
+      "dossiers": [
+        "^33118\\b",
+        "^29435\\b",
+        "^34682\\b"
+      ]
+    },
+    "stikstof": {
+      "trefwoorden": [
+        "stikstof",
+        "ammoniak",
+        "\\bkdw\\b",
+        "\\bpas-?melder",
+        "depositie",
+        "piekbelast",
+        "rekenkundige ondergrens"
+      ],
+      "dossiers": [
+        "^35334\\b",
+        "^37052\\b"
+      ]
+    },
+    "mest": {
+      "trefwoorden": [
+        "\\bmest",
+        "derogatie",
+        "nitraat",
+        "fosfaat"
+      ],
+      "dossiers": [
+        "^33037\\b"
+      ]
+    },
+    "landbouw": {
+      "trefwoorden": [
+        "veehoud",
+        "\\bboer",
+        "agrar",
+        "tuinbouw",
+        "melkvee",
+        "\\bglb\\b",
+        "pluimvee",
+        "varkens",
+        "dierrecht",
+        "houderij",
+        "landbouw(?!, visserij)",
+        "voedsel(?!veilig|contact|waren|-? en diervoeder)",
+        "eco-?regeling|groene braak",
+        "sierteelt",
+        "\\bvee\\b",
+        "agrifood",
+        "gve-norm",
+        "destructiebestel"
+      ],
+      "dossiers": [
+        "^28973\\b",
+        "^30252\\b"
+      ]
+    },
+    "gewasbescherming": {
+      "trefwoorden": [
+        "gewasbesch",
+        "pesticid",
+        "glyfosaat",
+        "bestrijdingsmid",
+        "biocide",
+        "\\bctgb",
+        "spuitvrij"
+      ],
+      "dossiers": [
+        "^27858\\b"
+      ]
+    },
+    "dieren": {
+      "trefwoorden": [
+        "dierenwelz",
+        "dierproe",
+        "\\bdier(en)?\\b",
+        "stal(brand|len)",
+        "\\bwol(f|ven)(?!stone)",
+        "stierenvecht",
+        "dierwaardig",
+        "dierentuin",
+        "dierenambulance"
+      ],
+      "dossiers": [
+        "^28286\\b"
+      ]
+    },
+    "natuur": {
+      "trefwoorden": [
+        "biodivers",
+        "\\bbos(sen)?\\b",
+        "\\bbomen",
+        "\\bvogel(?!griep)",
+        "weidevogel",
+        "insect",
+        "\\bbijen",
+        "ontboss",
+        "houtkap",
+        "fauna",
+        "(?<!voedselzekerheid en )(?<!voedsel en )natuur(?!lijk)(?!\\s?&\\s?milieu)",
+        "natura ?2000",
+        "\\bwol(f|ven)(?!stone)",
+        "kwelder",
+        "exoten",
+        "migrerende soorten",
+        "zeehond",
+        "tropical forest",
+        "veluwe",
+        "beheersubsid",
+        "geo-?engineering"
+      ],
+      "dossiers": [
+        "^33576\\b"
+      ]
+    },
+    "water": {
+      "trefwoorden": [
+        "\\bkrw",
+        "waterkwal",
+        "kaderrichtlijn water",
+        "drinkwater",
+        "grondwater",
+        "oppervlaktewater",
+        "lozing",
+        "^(?!.*pensioen).*waterschap",
+        "afvalwater",
+        "zwemwater",
+        "waterbeheer",
+        "^(tweeminutendebat )?water\\b",
+        "waterbespar|watertekort|waterschaars",
+        "zoetwater",
+        "vervuild water|watervervuiling",
+        "(begroting\\w*|jaarverslag\\w*) infrastructuur en waterstaat"
+      ],
+      "dossiers": [
+        "^27625\\b"
+      ]
+    },
+    "bodem": {
+      "trefwoorden": [
+        "veenweide",
+        "grondverzet",
+        "diepe ondergrond",
+        "(?<!eigen )\\bbodem(?!as\\b|diergemeenschap|beroerend| kas)",
+        "staalslak",
+        "water en bodem sturend",
+        "\\bveen(herstel|gebied)"
+      ],
+      "dossiers": [
+        "^30015\\b"
+      ]
+    },
+    "lucht-en-gezondheid": {
+      "trefwoorden": [
+        "luchtkwal",
+        "fijnstof",
+        "schone lucht",
+        "houtstook",
+        "ultrafijn",
+        "milieugezond",
+        "\\bgeur",
+        "gezonde leefomg",
+        "gezondheidsris",
+        "ijmond",
+        "\\bnox",
+        "geluid(?!ssignal)",
+        "luchtver(?!keer)",
+        "\\bpm ?2[.,]?5",
+        "\\bpm ?10\\b",
+        "stikstofdioxide",
+        "\\bno2\\b",
+        "houtrook",
+        "\\broet",
+        "emissies? naar de lucht",
+        "uitstoot naar de lucht",
+        "vuurwerk",
+        "jaarwisseling",
+        "geo-?engineering"
+      ],
+      "dossiers": [
+        "^28089\\b"
+      ]
+    },
+    "zee": {
+      "trefwoorden": [
+        "noordzee",
+        "\\bvis\\b",
+        "marien",
+        "oceaan",
+        "diepzee",
+        "zeebodem",
+        "garnal",
+        "bbnj",
+        "(?<!landbouw, )visser",
+        "wadden(?!veren(?!iging)|eilanden)",
+        "(?<!op )\\bzee\\b",
+        "visgebied",
+        "schelpenwinning",
+        "zeehond",
+        "ocea",
+        "zeegebied",
+        "bruinvis",
+        "zeerecht",
+        "allseas",
+        "\\bamoc\\b",
+        "\\bnioz\\b",
+        "fisher(y|ies)",
+        "bodemdiergemeenschap"
+      ],
+      "dossiers": [
+        "^36899\\b",
+        "^26737\\b",
+        "^29684\\b"
+      ]
+    },
+    "klimaatadaptatie": {
+      "trefwoorden": [
+        "adaptati",
+        "klimaat(bestend|robuust|weerbaar)",
+        "delta(fonds|programma|plan|beslis|commis)",
+        "waterveilig",
+        "overstrom",
+        "zeespiegel",
+        "hoogwater",
+        "hoog water",
+        "hitte",
+        "wateroverlast",
+        "droogte",
+        "wolkbreuk",
+        "hwbp",
+        "(?<!diederik van )\\bdijk",
+        "extreme (neerslag|regen)",
+        "water- en klimaatschade",
+        "waterschaars|watertekort",
+        "\\bkering",
+        "laag ?water",
+        "ruimte voor de rivier",
+        "kust(pact|verdediging)",
+        "zandsuppletie",
+        "waterkering|deltacommissaris|verdroging|extreem weer",
+        "klimaatzaak bonaire",
+        "bonaire.{0,40}klimaat",
+        "klimaat.{0,40}bonaire"
+      ],
+      "dossiers": [
+        "^32698\\b",
+        "^31710\\b"
+      ],
+      "vangnet": [
+        "deltafonds"
+      ]
+    },
+    "vergunningen": {
+      "trefwoorden": [
+        "vergunning",
+        "milieueffect",
+        "m\\.e\\.r",
+        "\\bmer-",
+        "vergunba",
+        "aarhus"
+      ],
+      "dossiers": []
+    },
+    "handhaving": {
+      "trefwoorden": [
+        "handhav",
+        "omgevingsdienst",
+        "milieucrim",
+        "milieudelict",
+        "\\bvth\\b",
+        "milieuaanspr",
+        "(?<!financieel )toezicht(?! accountant)",
+        "milieuhandhaving",
+        "jaarplan ilt"
+      ],
+      "dossiers": [
+        "^22343\\b",
+        "^36876\\b"
+      ]
+    },
+    "europa": {
+      "trefwoorden": [
+        "milieuraad",
+        "energieraad",
+        "landbouw- en visserijraad",
+        "\\bfiche",
+        "omnibus",
+        "raad voor vervoer",
+        "eu-pakket",
+        "raad algemene zaken",
+        "milieuminister",
+        "aarhus"
+      ],
+      "dossiers": [
+        "^21501\\b",
+        "^22112\\b"
+      ]
+    },
+    "begroting-en-belastingen": {
+      "trefwoorden": [
+        "begroting",
+        "belastingplan",
+        "voorjaarsnota",
+        "verantwoordingsonderz",
+        "slotwet",
+        "miljoenennota",
+        "najaarsnota",
+        "(?<!half)jaarverslag(?! delfstoffen)",
+        "\\bfiscaliteit",
+        "kosten van adviesraden"
+      ],
+      "dossiers": [
+        "belastingplan"
+      ],
+      "vangnet": [
+        "^(?!.*(delta|klimaat|mobiliteits)fonds).*begrotingssta"
+      ]
+    },
+    "caribisch-nederland": {
+      "trefwoorden": [
+        "caribisch",
+        "bonaire",
+        "eustatius",
+        "\\bsaba\\b",
+        "\\bbes\\b"
+      ],
+      "dossiers": [
+        "^36867\\b"
+      ]
+    },
+    "defensie": {
+      "trefwoorden": [
+        "militair",
+        "\\bnavo",
+        "(?<!milieu)defensie",
+        "luchtmacht",
+        "oefenterrein"
+      ],
+      "dossiers": []
+    },
+    "regeldruk": {
+      "trefwoorden": [
+        "regeldruk",
+        "nationale kop",
+        "administratieve last",
+        "\\batr\\b",
+        "nalevingskosten",
+        "bedrijfseffectentoets"
+      ],
+      "dossiers": []
+    }
+  },
+  "themas": {
+    "energie-klimaat": {
+      "trefwoorden": [
+        "klimaat(?!adaptatie|bestendig|robuust|weerbaar)",
+        "eurocommissaris hoekstra",
+        "\\bco2(?!-?bedwelm)",
+        "broeikas",
+        "\\bets ?2?\\b",
+        "emissiehandel",
+        "\\bccs\\b",
+        "\\bccus?\\b",
+        "koolstof",
+        "\\bcop ?(2[6-9]|3\\d)\\b",
+        "klimaattop",
+        "energie",
+        "elektricit",
+        "\\bstroom(?!stoot|lijn)",
+        "netcongestie",
+        "\\bnet(beheer|uitbreiding|tarie|aansluit|capaciteit)",
+        "\\bhoogspanning",
+        "stopcontact op zee",
+        "aardgas",
+        "groen gas",
+        "\\blng\\b",
+        "waterstof",
+        "\\bwind(?!\\.nu)",
+        "\\bzonne",
+        "\\bzon op",
+        "\\bzon\\b",
+        "kernenergie",
+        "kerncentrale",
+        "nucleair",
+        "stralingsbescherming",
+        "\\bcovra\\b",
+        "borssele",
+        "\\bwarmte(?!stress|golf)",
+        "\\bsde\\b",
+        "\\bsde\\+",
+        "\\bolie\\b",
+        "olie- en gas",
+        "(?<!diepzee)mijnbouw(?!er\\b)",
+        "(?<!stad )groningen(?! airport| als locatie)",
+        "\\bnam\\b",
+        "biomassa",
+        "houtpellets",
+        "\\bbeccs\\b",
+        "leveringszekerheid",
+        "brandstof",
+        "\\bcfd",
+        "batterij",
+        "\\bacm\\b",
+        "netbeheerder",
+        "geothermie",
+        "aardwarmte",
+        "burgerberaad",
+        "\\bkev\\b",
+        "(?<!ministers? .{0,60})\\bkgg\\b",
+        "fossiele subsidie",
+        "fossiel",
+        "\\bgas(?!t)",
+        "capaciteitsmechanisme",
+        "capaciteitsverdeling",
+        "\\bdiesel",
+        "\\bfuel",
+        "\\bfossil",
+        "powerport",
+        "agri-?pv",
+        "\\bpv\\b",
+        "koelwater",
+        "\\bwkr\\b",
+        "timmermans",
+        "geelbroek",
+        "aardbeving",
+        "\\bncg\\b",
+        "\\bamoc\\b",
+        "\\bnet op zee",
+        "\\bsmr",
+        "kernreactor",
+        "kolencentrale",
+        "aansluitstop",
+        "netbelasting",
+        "\\bnpe\\b",
+        "rfnbo",
+        "\\banvs\\b",
+        "kerninstallatie",
+        "urenco",
+        "tennet",
+        "(?<!grondstoffen)voorzieningszekerheid",
+        "slimme meter",
+        "energy union",
+        "\\bdac\\b",
+        "ijzerpoeder",
+        "indirecte kosten compensatie",
+        "\\bikc\\b",
+        "beprijzing",
+        "mijnraad",
+        "hormuz",
+        "nutsvoorziening",
+        "datacent",
+        "zonnepane",
+        "elektrificatie",
+        "emissierecht",
+        "methaan",
+        "arctisch",
+        "\\bboren\\b",
+        "overwinst",
+        "windfall",
+        "oliebedrij",
+        "accijns.*(benzine|diesel|brandstof)",
+        "\\bbenzine",
+        "\\bdat tanken\\b"
+      ],
+      "alleenZonderAndere": [
+        "\\bkgg\\b"
+      ],
+      "vangnet": "klimaatbeleid"
+    },
+    "industrie-circulaire-economie": {
+      "trefwoorden": [
+        "(?<!vee-|ai-|wind|defensie )industrie",
+        "maatwerkafspra",
+        "tata steel",
+        "chemelot",
+        "\\byara\\b",
+        "nyrstar",
+        "\\bdow\\b",
+        "zeeland refinery",
+        "\\bstaal",
+        "circulai(?!re (bijzondere|bewaken))",
+        "(?<!kern)(?<!radioactief )afval(?!lig|water)",
+        "recycl",
+        "(?<!diervoeder)(?<!ontbossingsvrije )grondstof",
+        "plastic",
+        "verpakking",
+        "statiegeld",
+        "textiel",
+        "\\bpfas",
+        "\\bpfoa",
+        "\\bgenx",
+        "chemische",
+        "\\bchemie",
+        "zeer zorgwekkend",
+        "\\bzzs\\b",
+        "\\breach\\b",
+        "chemours",
+        "ecodesign",
+        "garantietermijn|garantie- en reparatie|langere garantie",
+        "producentenverantwoordelijk",
+        "\\bupv\\b",
+        "wegwerp",
+        "kritieke (grond)?stof",
+        "kritieke metalen",
+        "\\bbrzo\\b",
+        "externe veiligheid",
+        "omgevingsveiligheid",
+        "asbest",
+        "\\bcbam\\b",
+        "bedrijventerrein",
+        "emissies? van (de )?industrie",
+        "\\bbbt\\b",
+        "\\brie\\b",
+        "industriele emissies",
+        "ecologisch ontwerp",
+        "duurzame producten",
+        "fast fashion",
+        "kleding",
+        "\\bmoerdijk",
+        "schadelijke stoffen",
+        "productketen",
+        "biobased",
+        "selibon",
+        "vuilstort",
+        "stortplaats",
+        "\\bmvoi\\b",
+        "maatschappelijk verantwoord (opdrachtgeven|inkopen)",
+        "indirecte kosten compensatie",
+        "\\bikc\\b",
+        "gratis emissierecht",
+        "huishoudapparaten"
+      ],
+      "vangnet": "duurzame-economie"
+    },
+    "mobiliteit-infrastructuur": {
+      "trefwoorden": [
+        "mobiliteit",
+        "verkeer",
+        "\\bauto(?!rit|no|mat)",
+        "elektrisch rijden",
+        "laadpa",
+        "laadinfra",
+        "openbaar vervoer",
+        "\\bov\\b",
+        "\\bov-",
+        "\\bns\\b",
+        "(?<!per )\\bspoor(?!boek| [23]\\b)",
+        "\\btrein",
+        "prorail",
+        "dalurenticket",
+        "luchtvaart",
+        "vliegveld",
+        "luchthaven",
+        "schiphol",
+        "connect.?nl\\b",
+        "lelystad airport",
+        "eindhoven airport",
+        "vliegtaks",
+        "vliegbelasting",
+        "kerosine",
+        "\\bvlieg(?!wiel|tuigmeting)",
+        "scheepvaart",
+        "binnenvaart",
+        "zeevaart",
+        "\\bhaven",
+        "vrachtwagen",
+        "vrachtverkeer",
+        "vrachtauto",
+        "snelweg",
+        "rijksweg",
+        "\\bmirt\\b",
+        "infrastructu(?!ur en (waterstaat|milieu))",
+        "fiets",
+        "\\bbrug(gen)?\\b",
+        "tunnel",
+        "\\bbpm\\b",
+        "motorrijtuigenbelasting",
+        "\\bmrb\\b",
+        "betalen naar gebruik",
+        "rekeningrijden",
+        "stadslogistiek",
+        "maximumsnelheid",
+        "\\bvervoer",
+        "balanced approach",
+        "transport(?! en levering)",
+        "\\bvlucht(?!ig|eling)",
+        "auto('s)?\\b",
+        "(nul|zero)-?emissiezone",
+        "voertuig",
+        "(?<!(laten|mee|zwaar|zwaarder) )\\bwegen\\b",
+        "wegverkeer",
+        "wegenbouw",
+        "wegbeheer",
+        "wegennet",
+        "premiumvlucht",
+        "privejet",
+        "oldtimer",
+        "youngtimer",
+        "maritiem",
+        "knooppunt(?!en)",
+        "bereikbaarheid(?! van pin)"
+      ],
+      "vangnet": "verkeer"
+    },
+    "gebouwde-omgeving": {
+      "trefwoorden": [
+        "gebouwde omgeving",
+        "\\bgebouw",
+        "woning",
+        "\\bwonen\\b",
+        "\\bhuur",
+        "isoler",
+        "warmtepomp",
+        "warmtenet",
+        "warmtewet",
+        "collectieve warmte",
+        "energielabel",
+        "energieprestatie",
+        "aardgasvrij",
+        "van het gas af",
+        "(?<!natuur en )\\bbouw(en|sector|vrijstelling|opgave|besluit|regelgeving|productie)?\\b(?! van)(?!, nijverheid)",
+        "woningbouw",
+        "nieuwbouw",
+        "(?<!(van|te) )\\bwijk(en|aanpak|gericht)?\\b",
+        "vastgoed",
+        "\\bhuizen",
+        "grondbeleid",
+        "gebiedsontwikkeling",
+        "\\bvve\\b",
+        "\\bvve-",
+        "volkshuisvest",
+        "bebouwde omgeving",
+        "grondbank",
+        "ontstenen",
+        "\\bbouwproject",
+        "kustpact",
+        "woningisolatie",
+        "isolatie(maatregel|aanpak|programma|norm|subsidie)",
+        "isolatieprogramma",
+        "isolatie van (woningen|huizen|gebouwen)"
+      ],
+      "vangnet": "ruimtelijke-ordening"
+    },
+    "landbouw-natuur-stikstof": {
+      "trefwoorden": [
+        "stikstof",
+        "landbouw",
+        "agrar",
+        "\\bboer",
+        "veehouder",
+        "\\bvee\\b",
+        "\\bvarken",
+        "melkvee",
+        "pluimvee",
+        "\\bkoeien",
+        "dierrechten",
+        "fosfaat",
+        "\\bmest",
+        "derogatie",
+        "natuur(?!lijk)(?!\\s?&\\s?milieu)",
+        "biodiversiteit",
+        "natura ?2000",
+        "\\bkdw\\b",
+        "kritische depositie",
+        "pas-melder",
+        "ammoniak",
+        "\\bnh3\\b",
+        "gewasbescherming",
+        "bestrijdingsmiddel",
+        "glyfosaat",
+        "pesticide",
+        "\\bbos(sen|strategie|beheer)?\\b",
+        "\\bbomen",
+        "ontbossing",
+        "houtkap",
+        "\\bwolf(?!stone)",
+        "\\bwolven",
+        "\\bfauna",
+        "\\bflora",
+        "weidevogel",
+        "insect",
+        "\\bbijen",
+        "voedsel",
+        "tuinbouw",
+        "^(?!.*pinauto).*landelijk gebied",
+        "\\bnplg\\b",
+        "veenweide",
+        "wadden(?!ve(er|ren)(?!iging)|eilanden)",
+        "(?<!ministers? .{0,60})\\blvvn\\b",
+        "\\bnatuurherstel",
+        "\\bpiekbelast",
+        "\\bemissiearm",
+        "uitkoop",
+        "zoonose",
+        "vogelgriep",
+        "houderij",
+        "\\bgeit",
+        "spuitvrij",
+        "gewaspercel",
+        "\\banlb\\b",
+        "veluwe",
+        "\\bpeel\\b",
+        "\\bvogel",
+        "biodiversity",
+        "tropical forest",
+        "regenwoud",
+        "sierteelt",
+        "\\brozen\\b",
+        "potgrond",
+        "substra",
+        "\\bnatuurinclusie",
+        "nitraat",
+        "\\bklei\\b|\\bklei-|kleigebied|kleigrond",
+        "\\bveen",
+        "landbouwvrijstelling",
+        "landbouwbesluit",
+        "onbewerkte biologische"
+      ],
+      "alleenZonderAndere": [
+        "\\blvvn\\b"
+      ],
+      "vangnet": "landbouw"
+    },
+    "water-bodem": {
+      "trefwoorden": [
+        "\\bwater(?!schap|staat|stof|veiligheid|kering|overlast|schaarste|tekort)",
+        "kaderrichtlijn water",
+        "\\bkrw\\b",
+        "drinkwater",
+        "grondwater",
+        "oppervlaktewater",
+        "zwemwater",
+        "afvalwater",
+        "rioolwater",
+        "riolering",
+        "(?<!(europese|nederlandse|eigen|vaderlandse) )\\bbodem(?!as\\b|diergemeenschap|beroerend| kas)",
+        "grondverzet",
+        "verontreinigde grond",
+        "^(?!.*pensioen).*waterschap",
+        "\\brivier(?!verruiming|kreeft)",
+        "\\bmaas\\b",
+        "(?<!van )\\brijn\\b",
+        "\\bijssel",
+        "verzilting",
+        "zoutindringing",
+        "water en bodem sturend",
+        "\\bwbs\\b",
+        "lozing",
+        "zuivering",
+        "nutsvoorziening"
+      ],
+      "vangnet": "water"
+    },
+    "sectoroverstijgend": {
+      "trefwoorden": [
+        "milieuraad",
+        "milieubeleidskader",
+        "\\bnmbk\\b",
+        "omgevingsdienst",
+        "\\bvth\\b",
+        "vergunningverlening, toezicht en handhaving",
+        "milieuhandhaving",
+        "milieucriminaliteit",
+        "milieudelict",
+        "\\brli\\b",
+        "raad voor de leefomgeving",
+        "balans van de leefomgeving",
+        "milieueffectrapport",
+        "\\bm\\.e\\.r",
+        "\\bmer-",
+        "milieuomnibus",
+        "omnibus (voor )?milieu",
+        "\\bdso\\b",
+        "digitaal stelsel omgevingswet"
+      ],
+      "alleenZonderAndere": [
+        "(?<!natuur & )\\bmilieu",
+        "leefomgeving",
+        "omgevingswet",
+        "\\bpbl\\b",
+        "planbureau",
+        "begrotingsstaten",
+        "vergunningverlening",
+        "nationale koppen?\\b",
+        "wet milieubeheer",
+        "ruimtelijke ordening",
+        "nota ruimte",
+        "\\bruimtelijk",
+        "omgevingsplan",
+        "ruimtegebruik"
+      ]
+    }
+  }
+}

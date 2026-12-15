@@ -3,13 +3,13 @@
    een verkeerd resultaat gaf; zo merken we het als een latere wijziging iets breekt. */
 const fs = require("fs"), path = require("path");
 const Z = require("../assets/zoek.js");
-const T = require("../assets/themas.js");
+const T = require("../assets/tags.js");
 const lees = (p) => JSON.parse(fs.readFileSync(path.join(__dirname, "..", p), "utf8"));
 const D = {
   debatten: lees("data/debatten.json").debatten, zaken: lees("data/tk/zaken.json"),
   stukken: lees("data/tk/stukken.json"), verzoeken: lees("data/tk/verzoeken.json"), activiteiten: lees("data/tk/activiteiten.json"), agenda: lees("data/agenda.json").items, toezeggingen: lees("data/tk/toezeggingen.json"),
   kerndocumenten: lees("data/kerndocumenten.json"), begrotingen: lees("data/tk/begrotingen.json"), rapporten: lees("data/rapporten.json"), teksten: lees("data/tk/teksten.json"),
-  T: T.maak(lees("data/themas.json"), lees("data/themas-mapping.json")),
+  T: T.maak(lees("data/tags.json")),
 };
 const z = Z.maak(D, lees("data/zoeksynoniemen.json"));
 
@@ -68,11 +68,12 @@ const TESTS = [
 // soortwoorden: alle resultaten moeten van die soort zijn
 const SOORT_TESTS = [
   ["motie stikstof", (d) => d.soort === "Motie"],
-  ["commissieverzoek schiphol", (d) => d.soort === "Commissieverzoek"],
+  ["commissieverzoek schiphol", (d) => d.soort === "Commissievraag" && d.verzoek],
   ["kamerbrief netcongestie", (d) => d.soort === "Kamerbrief" || d.soort === "Kamerbrief, Eerste Kamer"],
   ["commissiedebat water", (d) => /^Commissiedebat/.test(d.soort)],
   ["toezegging drinkwater", (d) => d.soort === "Toezegging"],
-  ["kamervragen wolf", (d) => d.soort === "Kamervragen" || d.soort === "Antwoord Kamervragen"],
+  ["kamervragen wolf", (d) => d.soort === "Kamervraag"],
+  ["antwoorden wolf", (d) => d.soort === "Kamervraag" && d.antwoord],
 ];
 let fout = 0;
 for (const [q, verwacht, n] of TESTS) {
@@ -102,10 +103,14 @@ for (const [q, test] of SOORT_TESTS) {
   console.log(`${ok ? "ok  " : "FOUT"} ${"kernenergie".padEnd(28)} geen treffers alleen via tikfoutcorrectie`);
 }
 // namen en fracties in de zoekvraag worden een keuze "Alleen ..."; GroenLinks telt als PRO
-// een item uit de review heeft in de zoekresultaten de thema's uit de mapping (zoals op de site)
-const gemapt = Object.entries(lees("data/themas-mapping.json")).find(([k, v]) => k.startsWith("zaak:") && v.themas && v.themas.length && D.zaken.some((x) => "zaak:" + x.nummer === k));
+// een zoekresultaat heeft dezelfde onderwerpen als de site (MRTags.tagsVoor)
+const TH = T.tagsVoor(D.T, D);
+const getagd = D.zaken.find((x) => TH.zaak(x).length);
+// documentsoorten: één lijst (tags.js); daarbuiten alleen vergaderingen, eigen mijlpalen en toezeggingen
+const SOORTEN = ["Wetsvoorstel", "Amendement", "Motie", "Kabinetsplan", "Begroting", "Kamerbrief", "Kamervraag", "Commissievraag", "Rapport", "Wet", "Rechtspraak", "Schriftelijk overleg", "Dossier"];
 const extra = [
-  ["zoeken volgt de review-mapping", () => { const nr = gemapt[0].slice(5); const r = z.zoek(nr).resultaten.find((x) => x.doc.id === gemapt[0]); return r && r.doc.themas.join() === D.T.item(gemapt[0]).join(); }],
+  ["documentsoorten volgens de lijst", () => z.docs.filter((d) => !["agenda", "debatten", "toezeggingen"].includes(d.cat)).every((d) => SOORTEN.includes(d.soort.replace(/, Eerste Kamer$/, "")))],
+  ["zoekresultaat heeft dezelfde onderwerpen als de site", () => { const r = z.zoek(getagd.nummer).resultaten.find((x) => x.doc.id === "zaak:" + getagd.nummer); return r && r.doc.tags.join() === TH.zaak(getagd).join(); }],
   ["Eerste Kamer-brief onder Kamerbrieven", () => { const x = D.stukken.find((s) => s.kamer); return z.zoek("kamerbrief " + x.id).resultaten.some((r) => r.doc.id === "stuk:" + x.id && r.doc.menu === "kamerbrieven"); }],
   ["pvv stikstof herkent PVV", () => z.zoek("pvv stikstof").wieOpties[0]?.k === "f:pvv"],
   ["groenlinks herkent PRO", () => z.zoek("groenlinks wind").wieOpties.some((w) => w.k === "f:pro")],
@@ -121,6 +126,9 @@ const extra = [
   // synoniemen tellen één keer: een stuk met kernenergie in de titel staat in de top 10
   // een exact nummer zet zijn item voorop: Kamerstuk van een wetsvoorstel, zaak, document
   ["Kamerstuk 37052 -> wetsvoorstel", () => { const r = z.zoek("37052").resultaten[0]; return r?.exact && r.doc.link === "#wetgeving/37052"; }],
+  ["Kamerstuk 33576 -> dossier", () => { const r = z.zoek("33576").resultaten[0]; return r?.exact && r.doc.link === "#dossiers/33576"; }],
+  ["21501-08 -> dossier", () => { const r = z.zoek("21501-08").resultaten[0]; return r?.exact && r.doc.titel === "Milieuraad"; }],
+  ["dossier natuurbeleid: alleen dossiers", () => { const r = z.zoek("dossier natuurbeleid").resultaten; return r.length > 0 && r.every((x) => x.doc.soort === "Dossier"); }],
   ["zaaknummer -> die motie", () => { const m = D.zaken.find((x) => x.soort === "Motie"); const r = z.zoek(m.nummer.toLowerCase()).resultaten[0]; return r?.exact && r.doc.id === "zaak:" + m.nummer; }],
   ["documentnummer -> dat stuk", () => { const x = D.stukken[0]; const r = z.zoek(x.id).resultaten[0]; return r?.exact && r.doc.id === "stuk:" + x.id; }],
   ["kernenergie: titeltreffers bovenaan", () => z.zoek("kernenergie").resultaten.slice(0, 10).filter((r) => r.inTitel).length >= 8],

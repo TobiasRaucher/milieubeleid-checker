@@ -12,19 +12,19 @@
    - "tussen aanhalingstekens" zoekt een exacte woordgroep;
    - samengestelde woorden worden in de index ook gesplitst (klimaatwet → klimaat + wet), zodat "wet" ook "Klimaatwet" vindt;
    - soortwoorden werken als filter: "motie stikstof" toont alleen moties;
-   - thema's (data/themas.json) tellen mee, zodat "adaptatie" ook vergaderingen over dat thema vindt;
+   - onderwerpen (data/tags.json) tellen mee, zodat "adaptatie" ook vergaderingen daarover vindt;
    - alle woorden moeten voorkomen; levert dat niets op, dan volstaat een deel van de woorden.
 */
 (function (root, factory) {
-  if (typeof module === "object" && module.exports) module.exports = factory(require("./vendor/minisearch.min.js"), require("./themas.js"), require("./regels.js"));
-  else root.MRZoek = factory(root.MiniSearch, root.MRThemas, root.MRRegels);
-})(typeof self !== "undefined" ? self : this, function (MiniSearch, MRThemas, MRRegels) {
+  if (typeof module === "object" && module.exports) module.exports = factory(require("./vendor/minisearch.min.js"), require("./tags.js"), require("./regels.js"));
+  else root.MRZoek = factory(root.MiniSearch, root.MRTags, root.MRRegels);
+})(typeof self !== "undefined" ? self : this, function (MiniSearch, MRTags, MRRegels) {
   "use strict";
 
   /* ---------- normalisatie ---------- */
-  // MRThemas.norm (kleine letters zonder accenten), plus I&W, Kamerstuknummers en apostroffen
+  // MRTags.norm (kleine letters zonder accenten), plus I&W, Kamerstuknummers en apostroffen
   function norm(s) {
-    return MRThemas.norm(s)
+    return MRTags.norm(s)
       .replace(/i\s*&\s*w/g, "ienw")
       .replace(/\b(\d{2}) (\d{3})\b/g, "$1$2")
       .replace(/[’']/g, "");
@@ -94,7 +94,7 @@
 
   /* ---------- documenten ----------
      cat: soort document voor het zoeken (gewicht, soortwoorden); menu: de groep op de resultatenpagina, zoals het menu Documenten */
-  const { korteTitel, fractie } = MRThemas;
+  const { korteTitel, fractie } = MRTags;
   // ontdubbeld samenvoegen: agendapunten en hun stukken hebben vaak dezelfde tekst; dubbel indexeren telde dubbel mee
   const j = (arr) => [...new Set(arr.filter(Boolean).map((x) => String(x).trim()))].join(" · ");
   const zonderVoorletters = (naam) => String(naam || "").replace(/^(?:(?:[A-Z][a-z]{0,2}|IJ)\.\s*)+/, "").trim();
@@ -124,16 +124,16 @@
     WIE = new Map();
     const docs = [];
     const T = D.T;
-    // thema's: dezelfde als op de site (mapping, dan het themas-veld, dan de regels; MRThemas.themasVoor)
-    const TH = T && MRThemas.themasVoor(T, D);
+    // onderwerpen: dezelfde als op de site (MRTags.tagsVoor)
+    const TH = T && MRTags.tagsVoor(T, D);
     const add = (d) => {
       const doc = { titel: "", kern: "", tekst: "", volledig: "", dossier: "", personen: "", sectoren: [], wie: [], ...d };
-      if (T && !doc.themas) doc.themas = T.voor(doc.titel, []);
-      if (T) doc.themanamen = (doc.themas || []).map((id) => T.naam(id)).join(" ");
+      if (T && !doc.tags) doc.tags = T.voor(doc.titel, []);
+      if (T) doc.tagnamen = (doc.tags || []).map((id) => T.naam(id)).join(" ");
       docs.push(doc);
     };
     const actPerNr = new Map((D.activiteiten || []).map((a) => [a.Nummer, a]));
-    const samengevat = MRThemas.samenvattingPerActiviteit(D.debatten);
+    const samengevat = MRTags.samenvattingPerActiviteit(D.debatten);
 
     for (const d of D.debatten || []) {
       const s = d.samenvatting || {};
@@ -147,7 +147,7 @@
           ...(a.bewindspersonen || []).map((b) => b.naam)]),
         wie: wieVan([...(s.partijen || []).map((p) => p.spreker), d.bewindspersoon, ...(a.bewindspersonen || []).map((b) => b.naam)], (s.partijen || []).map((p) => p.fractie)),
         link: "#agenda/d-" + d.id, niveau: d.niveau,
-        themas: TH && TH.debat(d),
+        tags: TH && TH.debat(d),
       });
     }
     for (const z of D.zaken || []) {
@@ -162,43 +162,43 @@
         dossier: dossierTekst(z.dossiers) + (z.titel && !(z.dossiers || []).some((x) => x.titel === z.titel) && !isWet ? " · " + z.titel : ""),
         personen: j((z.indieners || []).map((i) => `${i.naam} ${i.fractie || ""}`)),
         wie: wieVan((z.indieners || []).map((i) => i.naam), (z.indieners || []).map((i) => i.fractie)),
-        indiener: (() => { const i = (z.indieners || []).find((x) => /^indiener|eerste/i.test(x.relatie || "")) || (z.indieners || [])[0]; return i ? `${hoofdletter(MRThemas.achternaam(i.naam))}${i.fractie ? ` (${i.fractie})` : ""}${z.indieners.length > 1 ? " c.s." : ""}` : ""; })(),
-        kamerstuk: MRThemas.kamerstukLabel(z.dossiers), nummer: z.nummer,
+        indiener: (() => { const i = (z.indieners || []).find((x) => /^indiener|eerste/i.test(x.relatie || "")) || (z.indieners || [])[0]; return i ? `${hoofdletter(MRTags.achternaam(i.naam))}${i.fractie ? ` (${i.fractie})` : ""}${z.indieners.length > 1 ? " c.s." : ""}` : ""; })(),
+        kamerstuk: MRTags.kamerstukLabel(z.dossiers), nummer: z.nummer,
         // wetsvoorstel: de eigen pagina per Kamerstuk; moties en amendementen: hun rij op Moties of Amendementen, opengeklapt
-        link: isWet ? (z.dossiers?.[0] ? MRThemas.wetHref(z) : MRThemas.tkUrl(z)) : MRThemas.motieHref(z),
-        extern: isWet && !z.dossiers?.[0], uitslag: z.uitslag, themas: TH && TH.zaak(z),
+        link: isWet ? (z.dossiers?.[0] ? MRTags.wetHref(z) : MRTags.tkUrl(z)) : MRTags.motieHref(z),
+        extern: isWet && !z.dossiers?.[0], uitslag: z.uitslag, tags: TH && TH.zaak(z),
       });
     }
     // de rij van een stuk op Kamerbrieven of Kamervragen (een vraag en haar antwoorden delen één rij)
     const rij = MRRegels.stukRij(D.stukken || []);
     for (const x of D.stukken || []) {
       add({
-        id: "stuk:" + x.id, cat: "stukken", menu: MRRegels.isBrief(x) ? "kamerbrieven" : "kamervragen", soort: MRThemas.stukSoort(x), datum: x.datum, sectoren: x.sectoren || [],
+        id: "stuk:" + x.id, cat: "stukken", menu: MRRegels.isBrief(x) ? "kamerbrieven" : "kamervragen", soort: MRTags.stukSoort(x), antwoord: /^Antwoord/.test(x.soort), datum: x.datum, sectoren: x.sectoren || [],
         titel: x.onderwerp || x.titel, tekst: j([x.titel !== (x.onderwerp || x.titel) ? x.titel : "", x.kamerstuk, x.id, x.ministerie && "ministerie van " + x.ministerie, ...(x.bijlagen || []).map((b) => b.titel)]),
         dossier: dossierTekst(x.dossiers),
         personen: j([x.ondertekenaar, x.functie, ...(x.indieners || []).map((i) => `${i.naam} ${i.fractie || ""}`)]), ministerie: x.ministerie,
-        link: MRThemas.lijstHref(...rij(x)), extern: false,
-        wie: wieVan([...(x.indieners || []).map((i) => i.naam), x.ondertekenaar], (x.indieners || []).map((i) => i.fractie)), zaak: x.zaak, themas: TH && TH.stuk(x),
+        link: MRTags.lijstHref(...rij(x)), extern: false,
+        wie: wieVan([...(x.indieners || []).map((i) => i.naam), x.ondertekenaar], (x.indieners || []).map((i) => i.fractie)), zaak: x.zaak, tags: TH && TH.stuk(x),
       });
     }
     // commissieverzoeken: een rij in de tabel Kamervragen
     for (const v of D.verzoeken || []) {
       add({
-        id: "verzoek:" + v.id, cat: "stukken", menu: "kamervragen", soort: "Commissieverzoek", datum: v.datum, sectoren: v.sectoren, titel: MRThemas.verzoekTitel(v),
+        id: "verzoek:" + v.id, cat: "stukken", menu: "kamervragen", soort: "Commissievraag", verzoek: true, datum: v.datum, sectoren: v.sectoren, titel: MRTags.verzoekTitel(v),
         tekst: j([v.commissie, v.id, v.zaak, ...v.ministeries.map((m) => "ministerie van " + m)]), personen: j(v.gerichtAan), ministerie: v.ministeries[0],
-        link: MRThemas.lijstHref("kamervragen", v.id), extern: false, wie: wieVan(v.gerichtAan, []), zaak: v.zaak, themas: TH && TH.verzoek(v),
+        link: MRTags.lijstHref("kamervragen", v.id), extern: false, wie: wieVan(v.gerichtAan, []), zaak: v.zaak, tags: TH && TH.verzoek(v),
       });
     }
     for (const a of D.activiteiten || []) {
       if (samengevat.has(a.Nummer) || !["Gepland", "Uitgevoerd"].includes(a.Status)) continue;
       const gepland = a.Status === "Gepland";
       add({
-        id: "act:" + a.Nummer, cat: gepland ? "agenda" : "debatten", menu: "agenda", soort: MRThemas.typeNaam(a.Soort) + (gepland || a.Soort === "Procedurevergadering" ? "" : " (niet samengevat)"),
+        id: "act:" + a.Nummer, cat: gepland ? "agenda" : "debatten", menu: "agenda", soort: MRTags.typeNaam(a.Soort) + (gepland || a.Soort === "Procedurevergadering" ? "" : " (niet samengevat)"),
         datum: dag(a.Datum), sectoren: a.sectoren || [], titel: a.Onderwerp,
         tekst: j([...(a.agendapunten || []).flatMap((ap) => [ap.onderwerp, ...(ap.besluiten || []), ...(ap.stukken || []).map((st) => st.onderwerp)]), a.Voortouwnaam, a.Nummer]),
         personen: j((a.bewindspersonen || []).map((b) => b.naam)),
         wie: wieVan((a.bewindspersonen || []).map((b) => b.naam), []),
-        link: "#agenda/a-" + a.Nummer, themas: TH && TH.act(a),
+        link: "#agenda/a-" + a.Nummer, tags: TH && TH.act(a),
       });
     }
     for (const t of D.toezeggingen || []) {
@@ -208,22 +208,26 @@
         link: t.activiteit ? "#agenda/a-" + t.activiteit : "#agenda?terugblik=1", status: t.status,
       });
     }
-    for (const i of MRThemas.eigenAgenda(D)) {
+    for (const i of MRTags.eigenAgenda(D)) {
       add({
         id: "agenda:" + (i.datum || "") + ":" + (i.titel || "").slice(0, 40), cat: "agenda", menu: "agenda", soort: i.type || "Agenda", datum: i.datum,
-        sectoren: i.sectoren || (i.sector ? [i.sector] : []), titel: i.titel, tekst: [i.citaat, i.bron].filter(Boolean).join(" "), link: i.url, extern: !!i.url, themas: TH && TH.agenda(i),
+        sectoren: i.sectoren || (i.sector ? [i.sector] : []), titel: i.titel, tekst: [i.citaat, i.bron].filter(Boolean).join(" "), link: i.url, extern: !!i.url, tags: TH && TH.agenda(i),
       });
     }
     // kerndocumenten (alle edities; begrotingsstukken uit de Kamerdata inbegrepen)
     {
-      for (const k of MRThemas.kerndocumenten(D.kerndocumenten, D.begrotingen, D.rapporten, D.stukken)) {
+      for (const k of MRTags.kerndocumenten(D.kerndocumenten, D.begrotingen, D.rapporten, D.stukken)) {
         add({
-          id: "kerndoc:" + k.id, cat: "kerndocumenten", menu: "kerndocumenten", soort: k.soort || "Kerndocument", datum: k.datum, titel: k.titel,
-          tekst: j([k.afkorting, k.kenmerk, k.document, k.uitgever, k.documentSoort]), personen: "",
-          link: k.url, extern: true, themas: TH && TH.kerndoc(k),
+          id: "kerndoc:" + k.id, cat: "kerndocumenten", menu: "kerndocumenten", soort: MRTags.kerndocSoort(k), datum: k.datum, titel: k.titel,
+          tekst: j([k.soort, k.afkorting, k.kenmerk, k.document, k.uitgever, k.documentSoort]), personen: "",
+          link: k.url, extern: true, tags: TH && TH.kerndoc(k),
         });
       }
     }
+    // Kamerstukdossiers, op titel en nummer; wetsvoorstellen staan er al als wetsvoorstel in
+    for (const d of MRTags.dossiers(D).values()) if (!d.wet) add({
+      id: "dossier:" + d.nr, cat: "dossiers", menu: "dossiers", soort: "Dossier", datum: d.laatste, titel: d.titel, tekst: j([d.nr, d.officieel !== d.titel && d.officieel]), link: "#dossiers/" + encodeURIComponent(d.nr), extern: false, tags: TH && TH.dossier(d),
+    });
     // dubbele id's (zelfde agendaregel) overslaan
     const gezien = new Set();
     return docs.filter((d) => (gezien.has(d.id) ? false : (gezien.add(d.id), true)));
@@ -236,20 +240,22 @@
     [["motie", "moties"], "moties", (d) => d.soort === "Motie"],
     [["amendement", "amendementen"], "amendementen", (d) => d.soort === "Amendement"],
     [["kamerbrief", "kamerbrieven", "brief", "brieven"], "Kamerbrieven", (d) => d.menu === "kamerbrieven"],
-    [["kamervragen", "kamervraag", "vragen"], "Kamervragen en antwoorden", (d) => d.soort === "Kamervragen" || d.soort === "Mondelinge vraag" || d.soort === "Antwoord Kamervragen"],
-    [["commissieverzoek", "commissieverzoeken"], "commissieverzoeken", (d) => d.soort === "Commissieverzoek"],
-    [["antwoord", "antwoorden"], "antwoorden op Kamervragen", (d) => d.soort === "Antwoord Kamervragen"],
+    [["kamervragen", "kamervraag", "vragen"], "Kamervragen en antwoorden", (d) => d.soort === "Kamervraag"],
+    [["commissieverzoek", "commissieverzoeken"], "commissieverzoeken", (d) => d.verzoek],
+    [["commissievraag", "commissievragen"], "Commissievragen", (d) => d.soort === "Commissievraag"],
+    [["antwoord", "antwoorden"], "antwoorden op Kamervragen", (d) => d.antwoord],
     [["commissiedebat", "commissiedebatten"], "commissiedebatten", (d) => /^Commissiedebat/.test(d.soort)],
     [["tweeminutendebat", "tweeminutendebatten"], "tweeminutendebatten", (d) => /Tweeminutendebat/.test(d.soort)],
     [["briefing", "briefings"], "technische briefings", (d) => /briefing/i.test(d.soort)],
     [["rondetafelgesprek", "rondetafelgesprekken", "rondetafel"], "rondetafelgesprekken", (d) => /Rondetafel/.test(d.soort)],
     [["debat", "debatten", "vergadering", "vergaderingen"], "vergaderingen", (d) => d.cat === "debatten"],
     [["wetsvoorstel", "wetsvoorstellen"], "wetsvoorstellen", (d) => /^Wetsvoorstel/.test(d.soort)],
+    [["dossier", "dossiers"], "dossiers", (d) => d.cat === "dossiers"],
     [["agenda"], "agenda", (d) => d.cat === "agenda"],
     [["toezegging", "toezeggingen"], "toezeggingen", (d) => d.cat === "toezeggingen"],
     [["kerndocument", "kerndocumenten"], "kerndocumenten", (d) => d.cat === "kerndocumenten"],
   ];
-  const CAT_GEWICHT = { debatten: 1.25, wetgeving: 1.4, moties: 1, stukken: 1, agenda: 1.05, toezeggingen: 1, kerndocumenten: 1.3 };
+  const CAT_GEWICHT = { debatten: 1.25, wetgeving: 1.4, moties: 1, stukken: 1, dossiers: 1.2, agenda: 1.05, toezeggingen: 1, kerndocumenten: 1.3 };
 
   function maak(D, synoniemen) {
     const docs = bouwDocumenten(D);
@@ -281,12 +287,12 @@
     }
     const indexTokens = (s) => { const t = tokens(s); return t.concat(t.flatMap(splits)); };
     const ms = new MiniSearch({
-      fields: ["titel", "kern", "tekst", "volledig", "dossier", "personen", "themanamen"],
+      fields: ["titel", "kern", "tekst", "volledig", "dossier", "personen", "tagnamen"],
       tokenize: (s) => indexTokens(s),
       processTerm: (t) => term(t),
       searchOptions: {
         tokenize: (s) => tokens(s),
-        boost: { titel: 4, personen: 2, kern: 1.5, tekst: 1, volledig: 0.5, dossier: 0.3, themanamen: 0.7 },
+        boost: { titel: 4, personen: 2, kern: 1.5, tekst: 1, volledig: 0.5, dossier: 0.3, tagnamen: 0.7 },
         prefix: (t) => t.length >= 4,
         fuzzy: (t) => (t.length >= 5 ? 0.2 : false),
         // afgeleide woorden (kernenergie -> kernenergiewet, tikfouten) tellen minder dan het woord zelf
@@ -368,7 +374,7 @@
       }).sort((a, b) => b.score - a.score);
     }
 
-    const exactDoc = (nr) => (/^\d{5}$/.test(nr) ? docs.find((d) => d.cat === "wetgeving" && d.link === "#wetgeving/" + nr)
+    const exactDoc = (nr) => perId.get("dossier:" + nr) || (/^\d{5}$/.test(nr) ? docs.find((d) => d.cat === "wetgeving" && d.link === "#wetgeving/" + nr)
       : /^\d{4}Z\d+$/.test(nr) ? perId.get("zaak:" + nr) || docs.find((d) => d.zaak === nr)
       : /^\d{4}D\d+$/.test(nr) ? perId.get("stuk:" + nr) : null);
     function zoek(q, opts = {}) {
@@ -497,7 +503,7 @@
       return k ? esc(k.length > lengte ? k.slice(0, lengte).replace(/\s+\S*$/, "") + " …" : k) : "";
     }
 
-    return { zoek, markeer, fragment, suggesties, aantal: docs.length, wieInfo: (k) => wieMap.get(k) };
+    return { zoek, markeer, fragment, suggesties, docs, aantal: docs.length, wieInfo: (k) => wieMap.get(k) };
   }
 
   return { maak, stam, tokens, norm };

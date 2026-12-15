@@ -44,7 +44,7 @@ jobs:
         run: python3 pipeline/verken.py --bekendmakingen
       - name: Agendafeed maken
         run: node pipeline/maak_ics.js
-      # index.html (thema-lijst en versies) pas maken op de nieuwste main: tijdens het ophalen (9 minuten) kan er iets zijn gepusht
+      # index.html (onderwerpenlijst en versies) pas maken op de nieuwste main: tijdens het ophalen (9 minuten) kan er iets zijn gepusht
       - name: Wijzigingen opslaan
         run: |
           git config user.name "checker-bot"
@@ -54,7 +54,7 @@ jobs:
             git reset -q FETCH_HEAD
             git add data/tk data/agenda.ics
             git checkout -q -- .
-            node pipeline/themas_noscript.js
+            node pipeline/noscript.js
             node pipeline/versie.js
             git add index.html
             if git diff --cached --quiet; then echo "Geen wijzigingen."; exit 0; fi

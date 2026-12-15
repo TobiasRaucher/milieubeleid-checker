@@ -4,8 +4,8 @@
   "use strict";
   const { S, $, esc, nl, hoofd, fmtKort, sortKey, dagKort, MAANDEN, VANDAAG, soortTag, uitslagPill, statusPill, zaakVanNr, laadTeksten } = window.MRKern;
   const { plusDagen } = window.MRRegels;
-  const { agendaType } = window.MRThemas;
-  const { themaCel } = window.MRTabel; // één thema plus "+n", zoals in de tabellen (UI-plan batch 4)
+  const { THEMAS, agendaType } = window.MRTags;
+  const { tagCel } = window.MRTabel; // één onderwerp plus "+n", zoals in de tabellen (UI-plan batch 4)
   // Zoekresultaat: vergaderingen naar de Agenda op dat type (geweest: Terugblik), documenten naar hun lijstpagina
   const zoekSoortTag = (d) => (["agenda", "debatten"].includes(d.cat)
     ? soortTag(d.soort, "#agenda?" + new URLSearchParams([["type", agendaType(d.soort.replace(/ \(niet samengevat\)$/, ""))], ["terugblik", d.cat === "debatten" ? "1" : ""]].filter(([, v]) => v)).toString().replace(/\+/g, "%20"))
@@ -131,7 +131,7 @@
     return { html: `<h1>Zoeken</h1><div id="zoekres" aria-live="polite"></div>`, bind: renderZoekResultaten };
   }
   // dezelfde soorten en namen als het menu Documenten; vergaderingen en toezeggingen vallen onder Agenda
-  const ZOEK_CATS = [["", "Alles"], ["agenda", "Agenda"], ["wetgeving", "Wetgeving"], ["moties", "Moties"], ["amendementen", "Amendementen"], ["kamervragen", "Vragen en antwoorden"], ["kamerbrieven", "Kamerbrieven"], ["kerndocumenten", "Kerndocumenten"]];
+  const ZOEK_CATS = [["", "Alles"], ["agenda", "Agenda"], ["dossiers", "Dossiers"], ["wetgeving", "Wetgeving"], ["moties", "Moties"], ["amendementen", "Amendementen"], ["kamervragen", "Vragen en antwoorden"], ["kamerbrieven", "Kamerbrieven"], ["kerndocumenten", "Kerndocumenten"]];
 
   function renderZoekResultaten() {
     const el = $("#zoekres");
@@ -157,7 +157,7 @@
     const uit = Z.zoek(q, { wie: P.get("wie") || "" });
     if (P.get("wie") && !uit.wie) history.replaceState(null, "", zoekUrl({ wie: "" }));
     const alle = voegSamen(uit.resultaten);
-    const isKomend = (r) => zoekWanneer(r.doc) >= VANDAAG;
+    const isKomend = (r) => r.doc.cat !== "dossiers" && zoekWanneer(r.doc) >= VANDAAG;
     const vanaf = periodeVan(periode);
     const binnen = vanaf ? alle.filter((r) => isKomend(r) || (r.doc.datum && sortKey(r.doc.datum) >= vanaf)) : alle;
     const tel = Object.fromEntries(ZOEK_CATS.map(([c]) => [c, c ? binnen.filter((r) => r.doc.menu === c).length : binnen.length]));
@@ -169,10 +169,10 @@
       const stem = stemOp(d);
       return `<li>
         <a class="ztitel" ${link}>${Z.markeer(d.titel, termen, esc)}${d.extern ? `<span class="sr-only"> (opent nieuwe pagina)</span>` : ""}</a>
-        <div class="zmeta">${zoekDatum(d)}${zoekSoortTag(d)}${d.uitslag ? uitslagPill(zoekStatus(d)) : ""}${d.cat === "toezeggingen" ? statusPill(d.status) : ""}${d.niveau === "kort" ? `<span class="badge stil">Kort</span>` : ""}${stem >= VANDAAG ? `<span>Stemming ${esc(dagKort(stem))}</span>` : ""}${d.indiener ? `<span>${esc(d.indiener)}</span>` : ""}${ook && ook.length && d.kamerstuk ? `<span>Kamerstuk ${esc(d.kamerstuk)}</span>` : ""}${d.ministerie ? `<span>${esc(d.ministerie)}</span>` : ""}</div>
+        <div class="zmeta">${zoekDatum(d)}${zoekSoortTag(d)}${d.antwoord ? "<span>Antwoord</span>" : ""}${d.uitslag ? uitslagPill(zoekStatus(d)) : ""}${d.cat === "toezeggingen" ? statusPill(d.status) : ""}${d.niveau === "kort" ? `<span class="badge stil">Kort</span>` : ""}${stem >= VANDAAG ? `<span>Stemming ${esc(dagKort(stem))}</span>` : ""}${d.indiener ? `<span>${esc(d.indiener)}</span>` : ""}${ook && ook.length && d.kamerstuk ? `<span>Kamerstuk ${esc(d.kamerstuk)}</span>` : ""}${d.ministerie ? `<span>${esc(d.ministerie)}</span>` : ""}</div>
         <div class="zfrag">${Z.fragment(d, termen, esc)}</div>
         ${ook && ook.length ? `<ul class="zook">${ook.map(({ doc: o }) => `<li><span class="muted">Ook:</span> <a href="${esc(o.link)}"${o.extern ? ` target="_blank" rel="noopener"` : ""}>${esc(o.soort)}${o.indiener ? ` ${esc(o.indiener)}` : ""}${o.kamerstuk ? `, Kamerstuk ${esc(o.kamerstuk)}` : ""}${o.extern ? `<span class="sr-only"> (opent nieuwe pagina)</span>` : ""}</a>${o.uitslag ? uitslagPill(zoekStatus(o)) : ""}${o.datum ? `<span class="datum">${fmtKort(o.datum)}</span>` : ""}</li>`).join("")}</ul>` : ""}
-        ${d.themas && d.themas.length ? `<div class="zthema">${themaCel(d.themas)}</div>` : ""}
+        ${d.tags && d.tags.length ? `<div class="ztags">${tagCel(d.tags)}</div>` : ""}
       </li>`;
     };
     const ul = (l) => `<ul class="list zoeklijst">${l.map(item).join("")}</ul>`;
@@ -216,8 +216,8 @@
         const spelling = sug.filter((s) => s.soort === "spelling"), woord = sug.filter((s) => s.soort === "woord");
         if (spelling.length) tips.push(`<p>Bedoelde je ${spelling.map((s) => knop({ q: s.q }, `${esc(s.q)} <span class="n">${nl(s.n)}</span>`)).join(" ")}</p>`);
         if (woord.length) tips.push(`<p>Niets met al deze woorden samen. Wel resultaten voor ${woord.map((s) => knop({ q: s.q }, `${esc(s.q)} <span class="n">${nl(s.n)}</span>`)).join(" ")}</p>`);
-        tips.push(`<p class="muted">Zoek op een korter woord, een Kamerstuknummer (bv. <code>36169</code>) of een naam, of kijk per thema:</p>
-          <div class="filters">${S.T.lijst.map((t) => `<a class="chip" href="#themas/${esc(t.slug)}">${esc(t.label)}</a>`).join("")}</div>`);
+        tips.push(`<p class="muted">Zoek op een korter woord, een Kamerstuknummer (bv. <code>36169</code>) of een naam, of kijk per onderwerp:</p>
+          <div class="filters">${THEMAS.map((t) => `<a class="chip" href="#onderwerpen/${esc(t.slug)}">${esc(t.label)}</a>`).join("")}</div>`);
       }
       return `<div class="card empty zleeg">${tips.join("") || "Geen resultaten. Probeer een ander of korter woord."}</div>`;
     };

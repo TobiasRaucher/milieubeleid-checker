@@ -2,11 +2,11 @@
    vergadering). Geen DOM: dezelfde code draait in de browser (window.MRRegels) en in node (tests/regelstest.js).
    maak(data) krijgt de geladen data (zoals S.data in app.js) en geeft functies terug die hun uitkomst onthouden. */
 (function (root, factory) {
-  if (typeof module === "object" && module.exports) module.exports = factory(require("./themas.js"));
-  else root.MRRegels = factory(root.MRThemas);
-})(typeof self !== "undefined" ? self : this, function (MRThemas) {
+  if (typeof module === "object" && module.exports) module.exports = factory(require("./tags.js"));
+  else root.MRRegels = factory(root.MRTags);
+})(typeof self !== "undefined" ? self : this, function (MRTags) {
   "use strict";
-  const { dagNL, typeNaam, sortKey, onthoud, samenvattingPerActiviteit, eigenAgenda, AGENDA_TYPE_GROEP, agendaType } = MRThemas;
+  const { dagNL, typeNaam, sortKey, onthoud, samenvattingPerActiviteit, eigenAgenda, AGENDA_TYPE_GROEP, agendaType } = MRTags;
   const plusDagen = (dag, n) => { const d = new Date(dag + "T12:00:00"); d.setDate(d.getDate() + n); return dagNL(d); };
 
   // stemmingen.json: {zaak: {datum, tijd, activiteit}} als drie platte tabellen
@@ -208,7 +208,7 @@
     return { dagen, status: r.antwoorden.length ? "Beantwoord" : r.uitstel.length ? "Uitstel gemeld" : dagen > ANTWOORD_TERMIJN ? "Termijn verstreken" : "Open" };
   }
 
-  // TH: thema's per item (MRThemas.themasVoor); alleen nodig voor de Agenda (tijdlijn, stemItems, komend)
+  // TH: tags per item (MRTags.tagsVoor); alleen nodig voor de Agenda (tijdlijn, stemItems, komend)
   // Kamerleden zonder voorletters, zoals in de motietabel: "van het lid A.B. (Anne) Jansen" -> "van het lid Jansen".
   // Alleen in titels die "het lid" of "de leden" noemen, en alleen direct na lid/leden/en/komma (niet "Inzet C.W. Artikel 2.25").
   const zonderVoorletters = (t) => (/\b(het lid|de leden)\b/i.test(t)
@@ -239,7 +239,7 @@
       const a = r.antwoorden[0], v = r.vraag;
       r.id = v ? v.id : a.id;
       r.datum = v ? v.datum : a.datum;
-      r.titel = v ? v.onderwerp || v.titel : MRThemas.stukTitel(a);
+      r.titel = v ? v.onderwerp || v.titel : MRTags.stukTitel(a);
       r.indieners = v ? v.indieners || [] : vragenstellersUitTitel(zonderVoorletters(a.onderwerp || a.titel)).map((naam) => ({ naam }));
       r.ministeries = v ? (v.ministeries && v.ministeries.length ? v.ministeries : [v.ministerie].filter(Boolean)) : [...new Set(r.antwoorden.map((x) => x.ministerie).filter(Boolean))];
       r.link = (v || a).link;
@@ -254,13 +254,13 @@
       id: x.id, zaak: x.zaak, verslag: x, vraag: null, antwoorden: [], uitstel: [], datum: x.datum, titel: x.onderwerp || x.titel,
       indieners: [], ministeries: [x.ministerie].filter(Boolean), link: x.link, dagen: null, dossiers: x.dossiers || [], kamerstuk: x.kamerstuk, status: "Beantwoord" });
     for (const x of verzoeken || []) rijen.push({
-      id: x.id, zaak: x.zaak, verzoek: x, vraag: null, antwoorden: [], uitstel: [], datum: x.datum, titel: MRThemas.verzoekTitel(x),
+      id: x.id, zaak: x.zaak, verzoek: x, vraag: null, antwoorden: [], uitstel: [], datum: x.datum, titel: MRTags.verzoekTitel(x),
       indieners: [], ministeries: x.ministeries, link: x.link, dagen: null, dossiers: [], kamerstuk: null,
       status: x.antwoorden.length ? "Beantwoord" : GEEN_ANTWOORD });
     return rijen.sort((a, b) => (b.datum || "").localeCompare(a.datum || ""));
   }
   // rij van een stuk op de site: een Kamerbrief op Kamerbrieven, een vraag of antwoord in zijn rij van vraagRijen().
-  // Geeft (x) => [param, sleutel] voor MRThemas.lijstHref.
+  // Geeft (x) => [param, sleutel] voor MRTags.lijstHref.
   function stukRij(stukken) {
     const rij = new Map(vraagRijen(stukken, [], "").flatMap((r) => [r.vraag, r.verslag, ...r.antwoorden].filter(Boolean).map((x) => [x.id, r.id])));
     // een verslag van schriftelijk overleg staat op Debatten (sinds 12 dec 2026)
@@ -407,28 +407,33 @@
 
     // de rij van een Kamerbrief, vraag of antwoord op de site (stukRij), één keer per geladen data
     let _rij = null;
+    // de Kamerstukdossiers (MRTags.dossiers), één keer; dossierHref: de pagina van een dossier of zijn wetsvoorstel, "" als het niet op de site staat
+    let _dossiers = null;
+    const dossiers = () => _dossiers ||= MRTags.dossiers(data);
+    const dossierHref = (d) => { const x = dossiers().get(MRTags.dossierNr(d)); return !x ? "" : x.wet ? `#wetgeving/${x.nr.split("-")[0]}` : `#dossiers/${encodeURIComponent(x.nr)}`; };
+
     const rijVan = (x) => (_rij ||= stukRij(data.stukken || []))(x);
 
     // Net binnen: wat er net is gebeurd, nieuwste eerst. Alleen datums op de dag nauwkeurig en niet in de toekomst; geen tijden in de data,
     // dus binnen één dag Wetgeving, Stemming, Ingediend, Stuk. Ingediende moties en amendementen zonder stemming: één item per
-    // vergadering (of dag) en soort (Tobias, 24 nov 2026). param: de lijstpagina (lijstHref); n: hoeveel het item telt. slug: alleen dat thema.
-    function netBinnen(vandaag, slug) {
-      const isDag = (d) => isDatum(d) && d <= vandaag, past = (th) => !slug || th.includes(slug);
+    // vergadering (of dag) en soort (Tobias, 24 nov 2026). param: de lijstpagina (lijstHref); n: hoeveel het item telt. keuze: alleen deze tags of thema's.
+    function netBinnen(vandaag, keuze = []) {
+      const isDag = (d) => isDatum(d) && d <= vandaag, past = (th) => !keuze.length || th.some((x) => keuze.includes(x));
       const lijst = (z) => (z.soort === "Amendement" ? "amendementen" : "moties");
       const items = [], ingediend = new Map();
       for (const z of zaken) {
         if (z.soort === "Wetgeving" || z.soort === "Initiatiefwetgeving") {
-          if (isDag(z.gestartOp) && past(TH.zaak(z))) items.push({ soort: "Wetgeving", datum: z.gestartOp, param: "wetten", n: 1, zaak: z });
+          if (isDag(z.gestartOp) && past(TH.alle.zaak(z))) items.push({ soort: "Wetgeving", datum: z.gestartOp, param: "wetten", n: 1, zaak: z });
           continue;
         }
-        if ((z.soort !== "Motie" && z.soort !== "Amendement") || !past(TH.zaak(z))) continue;
+        if ((z.soort !== "Motie" && z.soort !== "Amendement") || !past(TH.alle.zaak(z))) continue;
         if (z.stemtelling) { if (isDag(z.stemtelling.datum)) items.push({ soort: "Stemming", datum: z.stemtelling.datum, param: lijst(z), n: 1, zaak: z }); continue; }
         if (!isDag(z.gestartOp)) continue;
         const bij = ingediendBij(z), k = `${bij?.act?.Nummer || bij?.tekst || z.gestartOp}|${z.soort}`;
         if (!ingediend.has(k)) { const g = { soort: "Ingediend", datum: z.gestartOp, param: lijst(z), n: 0, zaken: [], bij }; ingediend.set(k, g); items.push(g); }
         const g = ingediend.get(k); g.zaken.push(z); g.n++;
       }
-      for (const x of data.stukken || []) if (isDag(x.datum) && past(TH.stuk(x))) items.push({ soort: "Stuk", datum: x.datum, param: rijVan(x)[0], n: 1, stuk: x });
+      for (const x of data.stukken || []) if (isDag(x.datum) && past(TH.alle.stuk(x))) items.push({ soort: "Stuk", datum: x.datum, param: rijVan(x)[0], n: 1, stuk: x });
       return items.sort((a, b) => b.datum.localeCompare(a.datum) || FEED_ORDE[a.soort] - FEED_ORDE[b.soort]);
     }
 
@@ -436,9 +441,9 @@
     // Voor "Gaat over": de wetten uit groep "wet", de documenten uit de groepen met een eigen tab (zonder pagina)
     let _kd = null;
     const kerndoc = () => _kd ||= (() => {
-      const alle = MRThemas.kerndocumenten(data.kerndocumenten, data.begrotingen, data.rapporten, data.stukken);
+      const alle = MRTags.kerndocumenten(data.kerndocumenten, data.begrotingen, data.rapporten, data.stukken);
       const groepen = ((data.kerndocumenten || {}).groepen || []).filter((g) => !g.verborgen), tabs = new Set(groepen.filter((g) => !g.pagina).map((g) => g.id));
-      const reeksen = MRThemas.kerndocReeksen(alle);
+      const reeksen = MRTags.kerndocReeksen(alle);
       return { alle, groepen, reeksen, verwijs: { wetten: reeksen.filter((d) => d.groep === "wet"), docs: reeksen.filter((d) => tabs.has(d.groep)) } };
     })();
     const verwijzingenVan = (titel, zelf) => verwijzingen(titel, kerndoc().verwijs, zelf);
@@ -470,16 +475,16 @@
         const datum = dagNL(new Date(a.Datum));
         return { id: hier ? "d-" + sam.id : "a-" + a.Nummer, datum, k: volgordeKey(datum, tijd, inbreng), tijd: actTijd(a), eind: eind > tijd ? eind : "", inbreng,
           type: typeNaam(a.Soort), titel: a.Onderwerp, commissie: commissieNaam(a), ministerie: [...new Set([...ministeriesVan(a), ...((sam && sam.ministeries) || [])])],
-          a, sam, samHier: hier, gepland: a.Status === "Gepland", thema: sam ? TH.debat(sam) : TH.act(a), url: tkActLink(a) };
+          a, sam, samHier: hier, gepland: a.Status === "Gepland", tags: sam ? TH.debat(sam) : TH.act(a), onderwerpen: sam ? TH.alle.debat(sam) : TH.alle.act(a), url: tkActLink(a) };
       });
       for (const d of data.debatten || []) {
         if (getoond.has(d.id) || !isDatum(d.datum)) continue;
         items.push({ id: "d-" + d.id, datum: d.datum, k: volgordeKey(d.datum), tijd: "", type: typeNaam(d.type), titel: d.titel, commissie: d.commissie || "",
-          ministerie: d.ministeries || [], sam: d, samHier: true, gepland: false, thema: TH.debat(d), url: d.tkLink || "" });
+          ministerie: d.ministeries || [], sam: d, samHier: true, gepland: false, tags: TH.debat(d), onderwerpen: TH.alle.debat(d), url: d.tkLink || "" });
       }
       const eigen = eigenAgenda(data).map((i) => ({
         id: "", datum: i.datum, k: volgordeKey(sortKey(i.datum), i.tijd), tijd: i.tijd || "", type: i.type || "Mijlpaal", titel: i.titel, eigen: true, url: i.url, bron: i.bron, brondatum: i.brondatum, artikel: i.artikel, citaat: i.citaat,
-        commissie: "", ministerie: [], thema: TH.agenda(i), gepland: true }));
+        commissie: "", ministerie: [], tags: TH.agenda(i), onderwerpen: TH.alle.agenda(i), gepland: true }));
       // vragenuur: elke dinsdag om 14:00, één regel per dag met de mondelinge vragen over milieu eronder (de activiteit Vragenuur zelf
       // haalt de pipeline niet op: die gaat niet per onderwerp)
       const vandaag = dagNL(new Date());
@@ -492,7 +497,7 @@
       for (const [datum, vragen] of perDag) {
         const n = vragen.length;
         items.push({ id: "v-" + datum, datum, k: volgordeKey(datum, "14:00"), tijd: "14:00", type: "Vragenuur", titel: n === 1 ? vragen[0].onderwerp || vragen[0].titel : `${n} mondelinge vragen`,
-          commissie: "Plenaire vergadering", ministerie: [...new Set(vragen.map((x) => x.ministerie).filter(Boolean))], thema: [...new Set(vragen.flatMap((x) => TH.stuk(x)))],
+          commissie: "Plenaire vergadering", ministerie: [...new Set(vragen.map((x) => x.ministerie).filter(Boolean))], tags: [...new Set(vragen.flatMap((x) => TH.stuk(x)))], onderwerpen: [...new Set(vragen.flatMap((x) => TH.alle.stuk(x)))],
           gepland: datum >= vandaag, vragen, vragenuur: true, url: "" });
       }
       return (_ti = { vast: [...items, ...eigen.filter((i) => isDatum(i.datum))].sort(opK), vaag: eigen.filter((i) => !isDatum(i.datum)).sort(opK) });
@@ -500,19 +505,20 @@
 
     // Plenaire stemmingen: moties en amendementen zonder uitslag met een stemmingsdatum vanaf vandaag, als één item per dag
     // (vroegste tijd van die dag); met { geweest: true } de stemdagen voor vandaag (voor Geweest; datum uit de stemmingen, anders
-    // het laatste besluit "Stemmen - ..."). slugs beperkt de telling tot die thema's; thema: alle thema's van de getelde moties (voor het themafilter).
-    function stemItems(vandaag, slugs = [], { geweest = false } = {}) {
+    // het laatste besluit "Stemmen - ..."). keuze beperkt de telling tot die tags of thema's; tags en onderwerpen (met de thema's, voor het filter): van alle getelde moties.
+    function stemItems(vandaag, keuze = [], { geweest = false } = {}) {
       const perDag = new Map();
       const laatste = (z) => (z.besluiten || []).filter((b) => /^Stemmen - /.test(b.soort || "") && b.datum).map((b) => b.datum.slice(0, 10)).sort().pop();
       for (const z of zaken) {
         if (z.soort !== "Motie" && z.soort !== "Amendement") continue;
         const dag = geweest ? stemmingen[z.nummer] || laatste(z) : stemmingen[z.nummer];
         if (!dag || (geweest ? dag >= vandaag : !stemStand(z, vandaag).gepland)) continue;
-        const th = TH.zaak(z);
-        if (slugs.length && !th.some((x) => slugs.includes(x))) continue;
-        const t = perDag.get(dag) || { m: 0, a: 0, tijd: "", themas: new Set(), zaken: [] };
+        const th = TH.alle.zaak(z);
+        if (keuze.length && !th.some((x) => keuze.includes(x))) continue;
+        const t = perDag.get(dag) || { m: 0, a: 0, tijd: "", tags: new Set(), onderwerpen: new Set(), zaken: [] };
         if (z.soort === "Amendement") t.a++; else t.m++;
-        th.forEach((x) => t.themas.add(x));
+        TH.zaak(z).forEach((x) => t.tags.add(x));
+        th.forEach((x) => t.onderwerpen.add(x));
         t.zaken.push(z);
         const tijd = (data.stemTijd || {})[z.nummer];
         if (tijd && (!t.tijd || tijd < t.tijd)) t.tijd = tijd;
@@ -521,7 +527,7 @@
       const deel = (n, een, meer) => (n ? `${n.toLocaleString("nl-NL")} ${n === 1 ? een : meer}` : "");
       return [...perDag].sort((a, b) => a[0].localeCompare(b[0])).map(([dag, t]) => ({ id: "s-" + dag, datum: dag, k: volgordeKey(dag, t.tijd, true), tijd: t.tijd,
         type: "Stemmingen", titel: [deel(t.m, "motie", "moties"), deel(t.a, "amendement", "amendementen")].filter(Boolean).join(" en "), zaken: t.zaken,
-        commissie: "Plenaire vergadering", ministerie: [], thema: [...t.themas], gepland: !geweest, stem: true }));
+        commissie: "Plenaire vergadering", ministerie: [], tags: [...t.tags], onderwerpen: [...t.onderwerpen], gepland: !geweest, stem: true }));
     }
     // het commissiedebat van een tweeminutendebat en de tweeminutendebatten van een commissiedebat (als activiteiten)
     function tweeminuten(nummer) {
@@ -541,15 +547,15 @@
           const dag = m && MND.includes(m[2].toLowerCase()) ? `${m[3]}-${String(MND.indexOf(m[2].toLowerCase()) + 1).padStart(2, "0")}-${m[1].padStart(2, "0")}` : "";
           const vervalt = dag && /dertigleden|\(debat\)/.test(a.Soort) ? naReces(plusDagen(dag, 84), recessen) : "";
           return { id: "a-" + a.Nummer, aangevraagd: dag, vervalt, type: typeNaam(a.Soort), titel: a.Onderwerp, commissie: commissieNaam(a),
-            ministerie: a.ministeries || [], thema: TH.act(a), a, gepland: true, url: tkActLink(a) };
+            ministerie: a.ministeries || [], tags: TH.act(a), onderwerpen: TH.alle.act(a), a, gepland: true, url: tkActLink(a) };
         }).sort((x, y) => y.aangevraagd.localeCompare(x.aangevraagd));
     }
     // Komt eraan: wat vanaf vandaag gepland staat op de Agenda (zonder procedurevergaderingen), eigen mijlpalen zonder precieze datum
-    // en de eerstvolgende stemming; in de volgorde van de Agenda. slug: alleen dat thema.
-    function komend(vandaag, slug) {
+    // en de eerstvolgende stemming; in de volgorde van de Agenda. keuze: alleen deze tags of thema's.
+    function komend(vandaag, keuze = []) {
       const { vast, vaag } = tijdlijn();
-      return [...vast.filter((i) => i.gepland && i.datum >= vandaag && i.a?.Soort !== "Procedurevergadering"), ...vaag, ...stemItems(vandaag, slug ? [slug] : []).slice(0, 1)]
-        .filter((i) => !slug || i.thema.includes(slug)).sort(opK);
+      return [...vast.filter((i) => i.gepland && i.datum >= vandaag && i.a?.Soort !== "Procedurevergadering"), ...vaag, ...stemItems(vandaag, keuze).slice(0, 1)]
+        .filter((i) => !keuze.length || i.onderwerpen.some((x) => keuze.includes(x))).sort(opK);
     }
 
     // Kamerbrieven met een ontwerp in voorhang (woorden uit config.json, "voorhang"); een brief telt één keer per onderwerp en dag
@@ -564,7 +570,7 @@
       }).map((x) => ({ ...x, voorhang: true, onderwerp: (x.onderwerp || x.titel).replace(/^Voorhang\s+/i, "").replace(/^./, (c) => c.toUpperCase()) }));
     })();
 
-    return { wetStb, wetActiviteiten, wetFase, wetFaseDatums, wetStatus, wetStappen, ingediendBij, motiesBij, stemStand, rijVan, netBinnen, samenvattingVan, kerndoc, verwijzingen: verwijzingenVan, tijdlijn, stemItems, komend, aangevraagd, tweeminuten, voorhang };
+    return { wetStb, wetActiviteiten, wetFase, wetFaseDatums, wetStatus, wetStappen, ingediendBij, motiesBij, stemStand, rijVan, dossiers, dossierHref, netBinnen, samenvattingVan, kerndoc, verwijzingen: verwijzingenVan, tijdlijn, stemItems, komend, aangevraagd, tweeminuten, voorhang };
   }
 
   return { maak, amvbFase, VOORHANG_DAGEN, soortTekst, commissieWaarden, COMMISSIES_VAST, ENKELVOUD, vervaltAangehouden, naReces, recesOp, volgordeKey, opK, stemTabellen, kamerstukkenVan, plusDagen, tijdNL, actTijd, commissieNaam, tkActLink, tkPlenair, wetDelen, docDelen, verwijzingen, ANTWOORD_TERMIJN, dagenTot, vraagStand, zonderVoorletters, GEEN_ANTWOORD, isVraag, isBrief, vraagRijen, stukRij, WET_FASEN, WET_STAPPEN, AFGEDAAN };

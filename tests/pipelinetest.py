@@ -152,12 +152,11 @@ gelijk([fetch_tk.act_status({"Status": "Gepland", "Onderwerp": o}) for o in (
     + [fetch_tk.act_status({"Status": "Uitgevoerd", "Onderwerp": "Wadden - verplaatst naar 8 oktober 2026"})],
     ["Verplaatst", "Verplaatst", "Geannuleerd", "Geannuleerd", "Gepland", "Uitgevoerd"], "act_status")
 
-# relevantiepoort: wat bij de review geen thema kreeg gaat eruit, een vraag met haar antwoord samen; zonder mapping niets
+# relevantiepoort: wat niet relevant is gaat eruit, een vraag met haar antwoord samen
 zs = {"Z1": {"nummer": "Z1"}, "Z2": {"nummer": "Z2"}}
 st = [{"id": "D1", "zaak": "Z9", "soort": "Schriftelijke vragen"}, {"id": "D2", "zaak": "Z9", "soort": "Antwoord schriftelijke vragen"}, {"id": "D3", "zaak": "Z8", "soort": "Brief regering"}]
-uit = fetch_tk.relevantiepoort(zs, st, [], {"zaak:Z2": {"themas": []}, "stuk:D1": {"themas": []}, "stuk:D3": {"themas": ["klimaat"]}})
+uit = fetch_tk.relevantiepoort(zs, st, [], {"zaak:Z2", "stuk:D1"})
 gelijk([sorted(uit[0]), [x["id"] for x in uit[1]], uit[3]], [["Z1"], ["D3"], {"zaken": 1, "stukken": 2, "verzoeken": 0}], "relevantiepoort")
-gelijk(fetch_tk.relevantiepoort(zs, st, [], {})[3], {}, "relevantiepoort zonder mapping")
 # Sectoren.schoon: namen van indieners tellen niet als trefwoord
 gelijk(S.schoon("Motie van het lid Klimaat over water"), "water", "schoon zonder indiener")
 

@@ -46,19 +46,18 @@ Naslag (lees bij de taak):
 | Openstaand werk en alarm (geen AI; zelftest met `--test`) | `python3 pipeline/controle.py <uitvoer.md>` |
 | Alleen begrotingen (Kerndocumenten) | `python3 pipeline/fetch_tk.py --begrotingen` |
 | Agendafeed `data/agenda.ics` | `node pipeline/maak_ics.js` |
-| Thema's in het `<noscript>`-blok van `index.html` | `node pipeline/themas_noscript.js` |
+| Onderwerpen in het `<noscript>`-blok van `index.html` | `node pipeline/noscript.js` |
 | Versies `?v=<hash>` in `index.html` (na elke wijziging in `assets/`) | `node pipeline/versie.js` |
 | Zoektest | `node tests/zoektest.js` |
 | Ontwerptest (maten, letters, kleuren volgens DESIGN.md) | `node tests/ontwerptest.js` |
 | Test selectie commissieverzoeken en rapporten | `python3 tests/verzoektest.py` |
 | Test fase en stappen van een wetsvoorstel, moties bij vergaderingen, Agenda en Komt eraan, Kamervragen (`assets/regels.js`) | `node tests/regelstest.js` |
 | Test pipeline-bouwstenen (sectoren, Kamerstuknummers, ministerie, samenvoegen, opnieuw proberen; geen netwerk) | `python3 tests/pipelinetest.py` |
-| Themareview: CSV met nieuwe items | `node pipeline/themas_review.js --nieuw` |
-| Themareview: nagekeken CSV in de mapping | `node pipeline/themas_review.js --import <csv>` |
+| Aantal items zonder onderwerp | `node pipeline/noscript.js --zonder` |
 | Site lokaal (poort 8765) | `preview_start` met naam `site` (`.claude/launch.json`) |
 
 De Action `.github/workflows/update.yml` draait op werkdagen elk uur van 8 tot 19 (gestart door cron-job.org, zie `agent_docs/elk-uur.md`; GitHub-schema 05:17 en 17:17 UTC als vangnet) `fetch_tk.py`,
-`maak_ics.js`, `themas_noscript.js` en `versie.js`, en commit `data/tk`, `data/agenda.ics` en `index.html`.
+`maak_ics.js`, `noscript.js` en `versie.js`, en commit `data/tk`, `data/agenda.ics` en `index.html`.
 De Action `.github/workflows/controle.yml` draait op werkdagen `controle.py` (data te oud of gekrompen, tests, openstaand werk, agenda, dode links) en werkt
 het GitHub-issue met label `controle` bij; bij een alarm wordt de run rood en stuurt GitHub een mail.
 `fetch_tk.py` heeft `pypdf` nodig (voorlopige teksten uit pdf).
@@ -82,10 +81,10 @@ het GitHub-issue met label `controle` bij; bij een alarm wordt de run rood en st
 | `data/rapporten.json` | Beoordeling van rapportkandidaten (bijlagen bij Kamerbrieven): ja met uitgever, of nee met reden | Claude |
 | `data/gehoord.json` | Debat op gehoord.de per activiteitnummer (link in de uitgeklapte agenda) | Claude |
 | `data/toezeggingen.json` | Brief bij een toezegging die in het register nog openstaat | Claude |
-| `data/themas.json` | Trefwoordregels voor thema's | Claude/Tobias |
-| `data/themas-mapping.json` | Goedgekeurde thema per item (uit de review) | review-script |
+| `data/tags.json` | Trefwoordregels voor onderwerpen (tags) en thema's | Claude/Tobias |
+| `data/niet-relevant.json` | Items die niet over milieubeleid gaan; `fetch_tk.py` laat ze weg | Claude/Tobias |
 | `data/zoeksynoniemen.json` | Synoniemen en afkortingen voor zoeken | Claude |
-| `assets/app.js` | Laden van de data, router (`PAGINAS`), kop en menu, Overzicht, Thema's, Over | |
+| `assets/app.js` | Laden van de data, router (`PAGINAS`), kop en menu, Overzicht, Onderwerpen, Over | |
 | `assets/kern.js` | Gedeelde bouwstenen van de pagina's: toestand `S`, datums, statuslabels, themachips, indieners van moties, `naar()` (`window.MRKern`) | |
 | `assets/tabel.js` | Tabelpatroon (`tabelPagina`, `bindTabel`, `kolomPagina`, `KOLOMMEN` van het menu) en de werkbalk met filters, ook op Agenda (`window.MRTabel`) | |
 | `assets/agenda.js` | Agenda `#agenda` en Komt eraan (`window.MRAgenda`) | |
@@ -95,13 +94,13 @@ het GitHub-issue met label `controle` bij; bij een alarm wordt de run rood en st
 | `assets/moties.js` | Pagina's Moties en Amendementen (`window.MRMoties`: `motieDef`, `motieDetail`, `motiePagina`) | |
 | `assets/wetgeving.js` | Pagina's Wetsvoorstellen, Geldende wetten en de pagina per wetsvoorstel (`window.MRWetgeving`) | |
 | `assets/documenten.js` | Kamervragen, Commissievragen, Kamerbrieven, Debatten, Gesprekken, Position papers, AMvB's, Petities, Initiatiefnota's (`window.MRDocumenten`) | |
+| `assets/dossiers.js` | Pagina's Dossiers en per Kamerstukdossier; `ONDERDELEN`, de tabellen in de schakelaar van een dossier en een thema (`window.MRDossiers`) | |
 | `assets/document.js` | Documentweergave: pdf en Word in een venster (`docKnop`, `docRegel`, `mlinks`); tekst van moties en amendementen (`tekstBlok`, `vulTeksten`) | |
-| `assets/themas.js` | `THEMAS`, thematoekenning (`themasVoor`: één bron voor site, zoeken en review), `MRThemas.bronItems`, `tkUrl`, `kerndocumenten()`; gedeelde helpers (`korteTitel`, `kamerstuk`, `kamerstukLabel`, `stukSoort`, `agendaSleutel`, `eigenAgenda`, `samenvattingPerActiviteit`, `onthoud`, `sortKey`, `achternaam`, `lijstHref`, `motieHref`, `fractie`, `isDebat`, `typeNaam`, `dagNL`) | |
-| `assets/zoek.js` | Zoekindex (MiniSearch); gebruikt `themas.js` en `regels.js` | |
+| `assets/tags.js` | `THEMAS`, thematoekenning (`tagsVoor`: één bron voor site en zoeken), `MRTags.bronItems`, `tkUrl`, `kerndocumenten()`; gedeelde helpers (`korteTitel`, `kamerstuk`, `kamerstukLabel`, `stukSoort`, `agendaSleutel`, `eigenAgenda`, `samenvattingPerActiviteit`, `onthoud`, `sortKey`, `achternaam`, `lijstHref`, `motieHref`, `fractie`, `isDebat`, `typeNaam`, `dagNL`) | |
+| `assets/zoek.js` | Zoekindex (MiniSearch); gebruikt `tags.js` en `regels.js` | |
 | `assets/milieu.js` | Grafiek "Wat Nederland uitstoot" | |
 | `assets/style.css` | Ontwerpknoppen (tokens) bovenaan | |
 | `assets/vendor/` | MiniSearch, pdf.js, docx-preview, JSZip (niet wijzigen) | |
-| `data/dossiers.json` | Wordt niet meer gelezen (zie Grenzen) | |
 
 ## Werk de checker bij
 
@@ -118,6 +117,8 @@ Bij "werk de checker bij" (of "werk MilieuRadar bij"):
    Draai `python3 pipeline/toezeggingbrieven.py <datum van bijgewerkt in data/toezeggingen.json>`, lees de kandidaten en zet alleen
    zekere koppelingen (de brief noemt de toezegging of het debat en levert precies wat is toegezegd) in `data/toezeggingen.json`;
    een aankondiging of gedeeltelijk antwoord telt niet.
+   Onderwerpen gaan vanzelf (`data/tags.json`); geen review per item. Gaat een item niet over milieubeleid: zet zijn sleutel in
+   `data/niet-relevant.json`. Mist een onderwerp vaak: pas een regel in `data/tags.json` aan en draai `node tests/regelstest.js`.
 4. Eigen mijlpalen (zie "Eigen mijlpalen"): werk de meldingen onder "Mijlpalen" in het issue af en draai
    `python3 pipeline/mijlpaalkandidaten.py <datum van bijgewerkt in data/agenda.json>`; zet alleen wat aan de regel voldoet in `data/agenda.json`.
    - Publiceert de Kamer nieuwe recesdata (tweedekamer.nl/debat_en_vergadering/recessen): zet ze in `data/recessen.json`.
@@ -143,7 +144,7 @@ Een mijlpaal is een verwachting van het kabinet met bron, geen eigen voorspellin
 Niet: Kamerdebatten en stemmingen (komen vanzelf), voortgangsbrieven, verzamelbrieven, antwoorden op Kamervragen, rapporten zonder besluit
 (de KEV en dergelijke zijn kerndocumenten), toezeggingen om een brief te sturen. Hoogstens zo'n tien open mijlpalen.
 De site toont "volgens Kamerbrief van 4 dec 2026" met het citaat bij aanwijzen, verbergt items zonder bron en een vage datum zodra
-die periode voorbij is (`eigenAgenda()` in `themas.js`). `controle.py` meldt items zonder bron, een nieuwere brief over hetzelfde
+die periode voorbij is (`eigenAgenda()` in `tags.js`). `controle.py` meldt items zonder bron, een nieuwere brief over hetzelfde
 (`zoek`, `kamerstuk`) en een bron die langer dan 120 dagen niet is gecontroleerd; zet na nalezen `gecontroleerd`.
 
 ## Codestijl
@@ -153,7 +154,7 @@ die periode voorbij is (`eigenAgenda()` in `themas.js`). `controle.py` meldt ite
 - Lijstpagina's volgen één tabelpatroon (`tabelPagina()`/`bindTabel()` met een definitie per pagina); filters, zoekterm
   en volgorde staan in de URL. Zie `assets/CLAUDE.md` en DESIGN.md, "Tables".
 - Ontwerpwaarden alleen als tokens uit `assets/style.css`; geen inline `style=""`.
-- Links naar documenten gaan naar tweedekamer.nl (`MRThemas.tkUrl`), nooit naar `downloads/document` (dat slaat het bestand op).
+- Links naar documenten gaan naar tweedekamer.nl (`MRTags.tkUrl`), nooit naar `downloads/document` (dat slaat het bestand op).
 - Teksten op de site: datums als `11 nov 2026`, cijfers in Nederlandse notatie (DESIGN.md, Rules, Typography 7).
 
 ## Grenzen
@@ -173,16 +174,16 @@ die periode voorbij is (`eigenAgenda()` in `themas.js`). `controle.py` meldt ite
 - Een transcript samenvatten van een minder relevant debat (kost 30k tot 60k tokens).
 
 **Bewust weg** (op verzoek van Tobias; data blijft soms bestaan)
-- Dossiers (sinds 13 nov 2026): geen dossierfilters, -labels of -kaarten, ook niet op Wetgeving. Geen `dossiers`-veld
-  in samenvattingen. "Kamerstuk" (bv. `36169`) is geen dossier in deze zin en blijft overal staan; de pagina per
-  wetsvoorstel (`#wetgeving/<Kamerstuk>`, sinds 19 nov 2026, op verzoek) is dus geen dossierpagina.
+- Zelfgemaakte dossiers (sinds 13 nov 2026): geen eigen dossierindeling, -filters, -labels of -kaarten, en geen `dossiers`-veld in
+  samenvattingen. De officiële Kamerstukdossiers hebben sinds 15 dec 2026, op verzoek, een eigen pagina (`#dossiers`).
+- Pagina's of een tab per commissie (15 dec 2026): de Kamer noemt bij moties, amendementen en Kamervragen geen commissie. Het filter Commissie op Agenda blijft.
 - Pagina's Toezeggingen en Per fractie, de abonneerknop van de agendafeed, de algemene sectorfilter.
 - Op Overzicht: CO2-band, kerncijfers, Aandachtsdossier, Laatste samenvattingen, planetaire grenzen, Recente stemmingen
   en Nieuwste stukken als losse blokken (met `fetch_milieu.py`). Zie `agent_docs/uitstoot-grafiek.md` voor wat de grafiek bewust weglaat.
-- Introteksten en ondertitels boven tabellen en op Agenda (ondertitels weer weg sinds 23 nov 2026); tellingen en introtekst op `#themas`.
+- Introteksten en ondertitels boven tabellen en op Agenda (ondertitels weer weg sinds 23 nov 2026); tellingen en introtekst op `#onderwerpen`.
 - Lichtgroen, overal (sinds 24 nov 2026).
 - Grijze vlakken en het roze vlak onder de uitstootlijn (sinds 23 nov 2026).
-- Het label "Nieuw" op `#themas` (sinds 23 nov 2026).
+- Het label "Nieuw" op `#onderwerpen` (sinds 23 nov 2026).
 - De knop "Eerdere vergaderingen" op Agenda (sinds 23 nov 2026).
 - De labels "Sluit over n dagen", "Stemming vandaag" en "Gesloten" op Agenda en in Komt eraan (sinds 24 nov 2026).
 - Kerndocumenten in de groep "Europese Unie" (`"verborgen": true`) en EU-documenten in het algemeen: komt later.
@@ -197,11 +198,11 @@ die periode voorbij is (`eigenAgenda()` in `themas.js`). `controle.py` meldt ite
 - Debatten van vóór april 2026 staan niet op gehoord.de en kunnen niet worden samengevat.
 - Sleutels in de CBS-tabellen zijn soms met spaties opgevuld: filter met `startswith(...)`, niet met `eq`.
 - De Titel van een motie in de TK-data is de titel van het dossier; zoektermen kijken daarom alleen naar het onderwerp.
-- graphify kent alleen `function`-declaraties: helpers als `const esc = …` (138 in app.js, ook in zoek.js, themas.js,
-  milieu.js) staan niet in de graaf. Zoek die met grep. Verbanden van app.js naar `esc()` in `themas_noscript.js`
+- graphify kent alleen `function`-declaraties: helpers als `const esc = …` (138 in app.js, ook in zoek.js, tags.js,
+  milieu.js) staan niet in de graaf. Zoek die met grep. Verbanden van app.js naar `esc()` in `noscript.js`
   zijn daardoor fout.
 - Zie je een wijziging niet op de site: eerst hard herladen (Cmd+Shift+R); controleer of `versie.js` is gedraaid.
-- `themas-review*.csv` en `graphify-out/` staan niet in git.
+- `graphify-out/` staat niet in git.
 
 ## Skills to use
 
@@ -220,7 +221,7 @@ Use these installed skills whenever the situation fits. You don't need to be ask
 - If `graphify-out/` doesn't exist and the task needs a wide understanding of the codebase, offer to run `/graphify .` first.
 - After big structural changes (new modules, moved files), offer to rebuild the graph.
 - In deze repo (`graphify-out/graph.json`; code in assets/*.js, pipeline/, tests/, de Action, plus CLAUDE.md, DESIGN.md,
-  README.md en index.html; niet `data/tk/`, `assets/vendor/`, `data/debatten.json`, `data/themas-mapping.json`, `data/dossiers.json`):
+  README.md en index.html; niet `data/tk/`, `assets/vendor/`, `data/debatten.json`):
   - Code: eerst `graphify query "<vraag>"`, dan alleen de aangewezen regels lezen. Verband: `graphify path "A" "B"`;
     één begrip: `graphify explain "ingediendBij"`.
   - Regels uit CLAUDE.md of DESIGN.md: `graphify query` geeft bestand en regel; lees dan alleen dat stuk met Read en offset.
