@@ -346,6 +346,8 @@ for (const z of wetten) if (!toegestaan.has(M.wetStatus(z))) { fout++; console.l
   is(t("Vaststelling van de begrotingsstaat van het Deltafonds voor het jaar 2027"), "Begroting Deltafonds 2027", "dossierTitel fonds");
   is(t("Wijziging van de begrotingsstaat van het Deltafonds voor het jaar 2026 (wijziging samenhangende met de Voorjaarsnota)"), "Wijziging van de begrotingsstaat van het Deltafonds voor het jaar 2026 (wijziging samenhangende met de Voorjaarsnota)", "dossierTitel past niet");
   is([T.dossierNr({ nummer: "37020 XIV" }), T.dossierNr({ nummer: 37020, toevoeging: "XIV" })], ["37020-XIV", "37020-XIV"], "dossierNr Eerste en Tweede Kamer gelijk");
+  // een nieuwe documentsoort van de Kamer moet eerst een naam krijgen in STUK_SOORT (tags.js); een schriftelijk overleg is een vergadering
+  is([...new Set(JSON.parse(fs.readFileSync(path.join(__dirname, "../data/tk/stukken.json"))).map((s) => T.stukSoort(s).split(",")[0]))].filter((x) => !["Kamerbrief", "Kamervraag", "Commissievraag", "Schriftelijk overleg"].includes(x)), [], "documentsoorten: elk stuk heeft een soort uit de vaste lijst");
   const k = (nummer, toevoeging) => [{ nummer, toevoeging, titel: "x" }];
   is([...T.dossiers({ zaken: [{ soort: "Wetgeving", dossiers: k(37020, "XIV") }, { soort: "Motie", dossiers: k(37020, "XXIII") }], stukken: [{ kamer: "Eerste Kamer", dossiers: k("37020 XIV") }] }).values()].map((d) => [d.nr, d.aantal, d.wet]), [["37020-XIV", 2, true], ["37020-XXIII", 1, false]], "dossiers: alleen het eigen nummer van een wetsvoorstel");
   const stukken = JSON.parse(fs.readFileSync(path.join(__dirname, "../data/tk/stukken.json"), "utf8")), alle = { zaken: data.zaken, stukken };
