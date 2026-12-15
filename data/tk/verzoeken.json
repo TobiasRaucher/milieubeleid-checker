@@ -186,6 +186,33 @@
   "antwoorden": []
  },
  {
+  "id": "2026D45971",
+  "docId": "13922a76-285b-4883-8b3f-f7f5c70d7c83",
+  "bestand": "PDF",
+  "datum": "2026-09-24",
+  "onderwerp": "Aan de minister van Infrastructuur en Waterstaat - Verzoek om reactie op commentaar provincie Friesland t.b.v. commissiedebat Wadden",
+  "zaak": "2026Z19872",
+  "commissie": "vaste commissie voor Infrastructuur en Waterstaat",
+  "gerichtAan": [
+   "V.P.G. Karremans"
+  ],
+  "ministeries": [
+   "Infrastructuur en Waterstaat"
+  ],
+  "sectoren": [
+   "water-adaptatie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z19872&did=2026D45971",
+  "antwoorden": [
+   {
+    "zaak": "2026Z27309",
+    "datum": "2026-12-03",
+    "onderwerp": "Reactie op verzoek commissie over lobbyfiche provincie Fryslân ",
+    "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z27309&did=2026D63334"
+   }
+  ]
+ },
+ {
   "id": "2026D45962",
   "docId": "c0ba41ad-03f7-4729-8fef-f64cb6595a68",
   "bestand": "PDF",
@@ -206,6 +233,33 @@
   ],
   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z19869&did=2026D45962",
   "antwoorden": []
+ },
+ {
+  "id": "2026D45941",
+  "docId": "252c0efb-ac3e-4fe6-8757-abb12adaf861",
+  "bestand": "PDF",
+  "datum": "2026-09-24",
+  "onderwerp": "Aan de minister van Infrastructuur en Waterstaat - Verzoek om reactie op petitie 'Bescherm de leefbaarheid en het toerisme in het gehele Waddengebied' door Stichting Wij zijn de Wadden",
+  "zaak": "2026Z19862",
+  "commissie": "vaste commissie voor Infrastructuur en Waterstaat",
+  "gerichtAan": [
+   "V.P.G. Karremans"
+  ],
+  "ministeries": [
+   "Infrastructuur en Waterstaat"
+  ],
+  "sectoren": [
+   "water-adaptatie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z19862&did=2026D45941",
+  "antwoorden": [
+   {
+    "zaak": "2026Z21192",
+    "datum": "2026-10-06",
+    "onderwerp": "Verzamelbrief Waddengebied commissiedebat Wadden 8 oktober 2026",
+    "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z21192&did=2026D48937"
+   }
+  ]
  },
  {
   "id": "2026D45842",
@@ -745,6 +799,33 @@
   ]
  },
  {
+  "id": "2026D29662",
+  "docId": "2443350d-a063-4f49-aea9-7e7d15a771c3",
+  "bestand": "PDF",
+  "datum": "2026-06-15",
+  "onderwerp": "Aan staatssecretaris LVVN - Verzoek om een brief voorafgaand aan het commissiedebat Visserij en Landbouw- en Visserijraad op 16 juni 2026 inzake de ontwikkelingen omtrent de Omnibus Food and Feed Safety Simplification Package",
+  "zaak": "2026Z13213",
+  "commissie": "vaste commissie voor Landbouw, Visserij, Voedselzekerheid en Natuur",
+  "gerichtAan": [
+   "S.P.A. Erkens"
+  ],
+  "ministeries": [
+   "Landbouw, Visserij, Voedselzekerheid en Natuur"
+  ],
+  "sectoren": [
+   "natuur-stikstof-landbouw"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z13213&did=2026D29662",
+  "antwoorden": [
+   {
+    "zaak": "2026Z13210",
+    "datum": "2026-06-16",
+    "onderwerp": "Uitkomst COREPER van 12 juni 2026 inzake Omnibus voorstel veiligheid van voedsel en diervoeder",
+    "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z13210&did=2026D29944"
+   }
+  ]
+ },
+ {
   "id": "2026D28944",
   "docId": "2db7d3d4-43d8-45ec-8f4c-a0f7837d94df",
   "bestand": "PDF",
@@ -846,6 +927,33 @@
   ]
  },
  {
+  "id": "2026D27288",
+  "docId": "caf56b0d-b406-4fe3-a36e-668bcac3ab65",
+  "bestand": "PDF",
+  "datum": "2026-06-04",
+  "onderwerp": "Aan de minister van Infrastructuur en Waterstaat - Verzoek om reactie op aangenomen motie 'Leefbaarheid en lokale zeggenschap Waddeneilanden' door gemeenteraad Schiermonnikoog",
+  "zaak": "2026Z12011",
+  "commissie": "vaste commissie voor Infrastructuur en Waterstaat",
+  "gerichtAan": [
+   "V.P.G. Karremans"
+  ],
+  "ministeries": [
+   "Infrastructuur en Waterstaat"
+  ],
+  "sectoren": [
+   "water-adaptatie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z12011&did=2026D27288",
+  "antwoorden": [
+   {
+    "zaak": "2026Z21335",
+    "datum": "2026-10-07",
+    "onderwerp": "Reactie op verzoek commissie over Natura2000 Wadden consultatie bewoners en stakeholders",
+    "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z21335&did=2026D49275"
+   }
+  ]
+ },
+ {
   "id": "2026D27287",
   "docId": "89cb8b8b-816c-4fd8-9d17-3f8fa3a865ed",
   "bestand": "PDF",
@@ -912,6 +1020,34 @@
   ],
   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z12044&did=2026D27076",
   "antwoorden": []
+ },
+ {
+  "id": "2026D26945",
+  "docId": "b64a4064-bcca-4af9-b407-8f3fcd9e25c9",
+  "bestand": "PDF",
+  "datum": "2026-06-03",
+  "onderwerp": "Aan bewindslieden LVVN - Verzoek om reactie op position paper J. van der Meer tbv rondetafelgesprek van 27 mei jl over De Toekomst van de visserij in Nederland",
+  "zaak": "2026Z11840",
+  "commissie": "vaste commissie voor Landbouw, Visserij, Voedselzekerheid en Natuur",
+  "gerichtAan": [
+   "S.P.A. Erkens",
+   "J. van Essen"
+  ],
+  "ministeries": [
+   "Landbouw, Visserij, Voedselzekerheid en Natuur"
+  ],
+  "sectoren": [
+   "natuur-stikstof-landbouw"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z11840&did=2026D26945",
+  "antwoorden": [
+   {
+    "zaak": "2026Z13205",
+    "datum": "2026-06-16",
+    "onderwerp": "Reactie op position paper 'De toekomst van de visserij in ecologisch perspectief'",
+    "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z13205&did=2026D29934"
+   }
+  ]
  },
  {
   "id": "2026D27051",
@@ -1592,6 +1728,34 @@
   ]
  },
  {
+  "id": "2026D16459",
+  "docId": "145113ef-0ffd-4f3b-a653-11f872719c2f",
+  "bestand": "PDF",
+  "datum": "2026-04-08",
+  "onderwerp": "Aan bewindslieden LVVN - Verzoek om reactie op brief Comité Anti Stierenvechten tbv commissiedebat Landbouw- en Visserijraad op 22 april",
+  "zaak": "2026Z08025",
+  "commissie": "vaste commissie voor Landbouw, Visserij, Voedselzekerheid en Natuur",
+  "gerichtAan": [
+   "J. van Essen",
+   "S.P.A. Erkens"
+  ],
+  "ministeries": [
+   "Landbouw, Visserij, Voedselzekerheid en Natuur"
+  ],
+  "sectoren": [
+   "natuur-stikstof-landbouw"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z08025&did=2026D16459",
+  "antwoorden": [
+   {
+    "zaak": "2026Z09364",
+    "datum": "2026-05-07",
+    "onderwerp": "Reactie op verzoek commissie over brief CAS International over stierenvechten",
+    "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z09364&did=2026D21072"
+   }
+  ]
+ },
+ {
   "id": "2026D16171",
   "docId": "a2ace596-4206-4bf9-9f1c-c4b852735188",
   "bestand": "PDF",
@@ -1906,6 +2070,7 @@
    "Infrastructuur en Waterstaat"
   ],
   "sectoren": [
+   "water-adaptatie",
    "natuur-stikstof-landbouw"
   ],
   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z05010&did=2026D11405",

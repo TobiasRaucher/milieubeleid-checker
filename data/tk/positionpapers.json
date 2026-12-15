@@ -1,65 +1,5 @@
 [
  {
-  "id": "2026D55935",
-  "docId": "1025fe68-54a1-4644-95cd-0f0268903ebf",
-  "bestand": "PDF",
-  "datum": "2026-11-05",
-  "organisatie": "VleesNL",
-  "persoon": null,
-  "onderwerp": "Position paper VleesNL t.b.v. rondetafelgesprek AMvB Dierwaardige veehouderij d.d. 4 november 2026",
-  "zaak": "2026Z24211",
-  "activiteit": "2026A07012",
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z24211&did=2026D55935"
- },
- {
-  "id": "2026D54406",
-  "docId": "824ab48d-3480-4999-bd50-40f6874973ea",
-  "bestand": "PDF",
-  "datum": "2026-10-30",
-  "organisatie": "Caring Farmers",
-  "persoon": null,
-  "onderwerp": "Position paper Caring Farmers t.b.v. rondetafelgesprek AMvB Dierwaardige veehouderij d.d. 4 november 2026",
-  "zaak": "2026Z23624",
-  "activiteit": "2026A07012",
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z23624&did=2026D54406"
- },
- {
-  "id": "2026D53803",
-  "docId": "bbaab53a-780b-4ad6-a0c6-687bf45abfc6",
-  "bestand": "PDF",
-  "datum": "2026-10-28",
-  "organisatie": "Lidl Nederland",
-  "persoon": null,
-  "onderwerp": "Position paper Lidl Nederland t.b.v. rondetafelgesprek Biologische Landbouw d.d. 29 oktober 2026",
-  "zaak": "2026Z23328",
-  "activiteit": "2026A04332",
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z23328&did=2026D53803"
- },
- {
-  "id": "2026D53880",
-  "docId": "c2769d09-8b70-4ee0-b105-aa5f4886744a",
-  "bestand": "PDF",
-  "datum": "2026-10-28",
-  "organisatie": "Albert Heijn",
-  "persoon": null,
-  "onderwerp": "Position paper Albert Heijn t.b.v. rondetafelgesprek Biologische Landbouw d.d. 29 oktober 2026",
-  "zaak": "2026Z23366",
-  "activiteit": "2026A04332",
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z23366&did=2026D53880"
- },
- {
-  "id": "2026D53679",
-  "docId": "41816eec-99f6-4291-a4d5-eafb1d875ce6",
-  "bestand": "PDF",
-  "datum": "2026-10-28",
-  "organisatie": "Royal A-ware",
-  "persoon": null,
-  "onderwerp": "Position paper Royal A-ware t.b.v. rondetafelgesprek Biologische Landbouw d.d. 29 oktober 2026",
-  "zaak": "2026Z23279",
-  "activiteit": "2026A04332",
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z23279&did=2026D53679"
- },
- {
   "id": "2026D53354",
   "docId": "5cbd6875-c8cc-4423-8cb2-3792a6f563a0",
   "bestand": "PDF",
@@ -82,78 +22,6 @@
   "zaak": "2026Z22926",
   "activiteit": "2026A07432",
   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z22926&did=2026D52767"
- },
- {
-  "id": "2026D53198",
-  "docId": "00efa69a-6e66-4f8c-b62d-c6c3e43ca955",
-  "bestand": "PDF",
-  "datum": "2026-10-22",
-  "organisatie": "Dierenbescherming",
-  "persoon": null,
-  "onderwerp": "Position paper Dierenbescherming t.b.v. rondetafelgesprek AMvB Dierwaardige veehouderij d.d. 4 november 2026",
-  "zaak": "2026Z23068",
-  "activiteit": "2026A07012",
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z23068&did=2026D53198"
- },
- {
-  "id": "2026D52861",
-  "docId": "eb25de29-9cc0-4599-b7b4-cbf9467a6fc9",
-  "bestand": "PDF",
-  "datum": "2026-10-22",
-  "organisatie": "Bioplant",
-  "persoon": null,
-  "onderwerp": "Position paper Bioplant t.b.v. rondetafelgesprek Biologische Landbouw d.d. 29 oktober 2026",
-  "zaak": "2026Z22960",
-  "activiteit": "2026A04332",
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z22960&did=2026D52861"
- },
- {
-  "id": "2026D52576",
-  "docId": "cc33fc14-04d2-4967-8dc4-ec9ac2ca7d58",
-  "bestand": "PDF",
-  "datum": "2026-10-22",
-  "organisatie": "EonA",
-  "persoon": null,
-  "onderwerp": "Position paper EonA t.b.v. rondetafelgesprek AMvB Dierwaardige veehouderij d.d. 4 november 2026",
-  "zaak": "2026Z22850",
-  "activiteit": "2026A07012",
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z22850&did=2026D52576"
- },
- {
-  "id": "2026D52566",
-  "docId": "ab3768d3-6230-42ec-9053-0b4b4599ed96",
-  "bestand": "PDF",
-  "datum": "2026-10-21",
-  "organisatie": "Questionmark",
-  "persoon": null,
-  "onderwerp": "Position paper Questionmark t.b.v. rondetafelgesprek Biologische Landbouw d.d. 29 oktober 2026",
-  "zaak": "2026Z22843",
-  "activiteit": "2026A04332",
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z22843&did=2026D52566"
- },
- {
-  "id": "2026D52575",
-  "docId": "ed96ba3f-f58b-40c7-8312-22f383043532",
-  "bestand": "PDF",
-  "datum": "2026-10-21",
-  "organisatie": "Dierencoalitie",
-  "persoon": null,
-  "onderwerp": "Position paper Dierencoalitie t.b.v. rondetafelgesprek AMvB Dierwaardige veehouderij d.d. 4 november 2026",
-  "zaak": "2026Z22849",
-  "activiteit": "2026A07012",
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z22849&did=2026D52575"
- },
- {
-  "id": "2026D52577",
-  "docId": "ca2c2a1e-8587-44d0-882a-24f85c2ac449",
-  "bestand": "PDF",
-  "datum": "2026-10-21",
-  "organisatie": "Stichting Dier&Recht",
-  "persoon": null,
-  "onderwerp": "Position paper Stichting Dier&Recht t.b.v. rondetafelgesprek AMvB Dierwaardige veehouderij d.d. 4 november 2026",
-  "zaak": "2026Z22851",
-  "activiteit": "2026A07012",
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z22851&did=2026D52577"
  },
  {
   "id": "2026D52377",
@@ -180,42 +48,6 @@
   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z22738&did=2026D52386"
  },
  {
-  "id": "2026D52564",
-  "docId": "10e8c481-5349-46d9-a36e-adc52bbb03fe",
-  "bestand": "PDF",
-  "datum": "2026-10-21",
-  "organisatie": null,
-  "persoon": "F. Hoorweg",
-  "onderwerp": "Position paper F. Hoorweg t.b.v. rondetafelgesprek AMvB Dierwaardige veehouderij d.d. 4 november 2026",
-  "zaak": "2026Z22842",
-  "activiteit": "2026A07012",
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z22842&did=2026D52564"
- },
- {
-  "id": "2026D52574",
-  "docId": "63fa2a3a-6645-4bf0-8e91-b4f71a219237",
-  "bestand": "PDF",
-  "datum": "2026-10-21",
-  "organisatie": null,
-  "persoon": "S. Arndt",
-  "onderwerp": "Position paper S. Arndt t.b.v. rondetafelgesprek AMvB Dierwaardige veehouderij d.d. 4 november 2026",
-  "zaak": "2026Z22848",
-  "activiteit": "2026A07012",
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z22848&did=2026D52574"
- },
- {
-  "id": "2026D52568",
-  "docId": "4832e113-c4cf-4c23-b6cd-f9e3901b6cce",
-  "bestand": "PDF",
-  "datum": "2026-10-21",
-  "organisatie": "LTO Nederland",
-  "persoon": null,
-  "onderwerp": "Position paper LTO Nederland t.b.v. rondetafelgesprek AMvB Dierwaardige veehouderij d.d. 4 november 2026",
-  "zaak": "2026Z22845",
-  "activiteit": "2026A07012",
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z22845&did=2026D52568"
- },
- {
   "id": "2026D52501",
   "docId": "ae9eb052-8d3e-495d-b148-fbed9d88a92c",
   "bestand": "PDF",
@@ -226,18 +58,6 @@
   "zaak": "2026Z22808",
   "activiteit": "2026A07432",
   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z22808&did=2026D52501"
- },
- {
-  "id": "2026D52563",
-  "docId": "53690645-7473-4608-99c4-12bd167f1c1a",
-  "bestand": "PDF",
-  "datum": "2026-10-20",
-  "organisatie": null,
-  "persoon": "T. Rodenburg",
-  "onderwerp": "Position paper T. Rodenburg t.b.v. rondetafelgesprek AMvB Dierwaardige veehouderij d.d. 4 november 2026",
-  "zaak": "2026Z22841",
-  "activiteit": "2026A07012",
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z22841&did=2026D52563"
  },
  {
   "id": "2026D52376",
@@ -252,90 +72,6 @@
   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z22734&did=2026D52376"
  },
  {
-  "id": "2026D50903",
-  "docId": "31f61ba9-c536-4593-9b46-649bfc3f1b62",
-  "bestand": "PDF",
-  "datum": "2026-10-13",
-  "organisatie": null,
-  "persoon": "B. Tijdens",
-  "onderwerp": "Position paper B. Tijdens t.b.v. rondetafelgesprek Biologische Landbouw d.d. 29 oktober 2026",
-  "zaak": "2026Z22094",
-  "activiteit": "2026A04332",
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z22094&did=2026D50903"
- },
- {
-  "id": "2026D48878",
-  "docId": "3b277cef-bdec-4616-b32b-ed30dfe8b582",
-  "bestand": "PDF",
-  "datum": "2026-10-06",
-  "organisatie": "LTO Nederland",
-  "persoon": null,
-  "onderwerp": "Position paper LTO Nederland t.b.v. rondetafelgesprek Investeringsfonds Duurzame Landbouw (IDL) d.d. 7 oktober 2026",
-  "zaak": "2026Z21162",
-  "activiteit": "2026A04260",
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z21162&did=2026D48878"
- },
- {
-  "id": "2026D48876",
-  "docId": "42ee020a-8cfd-40ee-9b72-ee3951a4f6d3",
-  "bestand": "DOCX",
-  "datum": "2026-10-06",
-  "organisatie": null,
-  "persoon": "J. Aantjes",
-  "onderwerp": "Position paper J. Aantjes t.b.v. rondetafelgesprek Investeringsfonds Duurzame Landbouw (IDL) d.d. 7 oktober 2026",
-  "zaak": "2026Z21160",
-  "activiteit": "2026A04260",
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z21160&did=2026D48876"
- },
- {
-  "id": "2026D48881",
-  "docId": "18477875-7427-4bfe-ba7a-7f24c127c2ea",
-  "bestand": "PDF",
-  "datum": "2026-10-05",
-  "organisatie": "Eko Holland",
-  "persoon": null,
-  "onderwerp": "Position paper Eko Holland t.b.v. rondetafelgesprek Biologische Landbouw d.d. 29 oktober 2026",
-  "zaak": "2026Z21164",
-  "activiteit": "2026A04332",
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z21164&did=2026D48881"
- },
- {
-  "id": "2026D47874",
-  "docId": "bc1e274a-dd7d-4ddb-ba6f-0ac662ebcfaf",
-  "bestand": "PDF",
-  "datum": "2026-09-30",
-  "organisatie": "ABN AMRO Bank NV",
-  "persoon": null,
-  "onderwerp": "Position paper ABN AMRO Bank NV t.b.v. rondetafelgesprek Investeringsfonds Duurzame Landbouw (IDL) d.d. 7 oktober 2026",
-  "zaak": "2026Z20770",
-  "activiteit": "2026A04260",
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z20770&did=2026D47874"
- },
- {
-  "id": "2026D48095",
-  "docId": "551361f2-0266-45ff-b89b-157e5fd07457",
-  "bestand": "PDF",
-  "datum": "2026-09-30",
-  "organisatie": "Rabobank Nederland",
-  "persoon": null,
-  "onderwerp": "Position paper Rabobank Nederland t.b.v. rondetafelgesprek Investeringsfonds Duurzame Landbouw (IDL) d.d. 7 oktober 2026",
-  "zaak": "2026Z20881",
-  "activiteit": "2026A04260",
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z20881&did=2026D48095"
- },
- {
-  "id": "2026D48101",
-  "docId": "d06f4c00-ae9a-41ba-8df0-b0ed6699dcdb",
-  "bestand": "PDF",
-  "datum": "2026-09-30",
-  "organisatie": "BO Akkerbouw",
-  "persoon": null,
-  "onderwerp": "Position paper BO Akkerbouw t.b.v. rondetafelgesprek Investeringsfonds Duurzame Landbouw (IDL) d.d. 7 oktober 2026",
-  "zaak": "2026Z20884",
-  "activiteit": "2026A04260",
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z20884&did=2026D48101"
- },
- {
   "id": "2026D47547",
   "docId": "202923d8-e32f-468a-bf72-ca30a45c20e1",
   "bestand": "DOCX",
@@ -346,30 +82,6 @@
   "zaak": "2026Z20591",
   "activiteit": "2026A05578",
   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z20591&did=2026D47547"
- },
- {
-  "id": "2026D48103",
-  "docId": "6f9d0435-f8fc-4432-9aa8-cde0499e54fd",
-  "bestand": "PDF",
-  "datum": "2026-09-30",
-  "organisatie": "Nationaal Groenfonds",
-  "persoon": null,
-  "onderwerp": "Position paper Nationaal Groenfonds t.b.v. rondetafelgesprek Investeringsfonds Duurzame Landbouw (IDL) d.d. 7 oktober 2026",
-  "zaak": "2026Z20886",
-  "activiteit": "2026A04260",
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z20886&did=2026D48103"
- },
- {
-  "id": "2026D48119",
-  "docId": "a5b812aa-8aac-4ebe-8e54-ed3ded1a1fc1",
-  "bestand": "PDF",
-  "datum": "2026-09-30",
-  "organisatie": "Livar",
-  "persoon": null,
-  "onderwerp": "Position paper Livar t.b.v. rondetafelgesprek Investeringsfonds Duurzame Landbouw (IDL) d.d. 7 oktober 2026",
-  "zaak": "2026Z20904",
-  "activiteit": "2026A04260",
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z20904&did=2026D48119"
  },
  {
   "id": "2026D47056",
@@ -636,18 +348,6 @@
   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z18392&did=2026D42083"
  },
  {
-  "id": "2026D41628",
-  "docId": "de3c2713-82e9-4151-8e47-c4b71eccaeb3",
-  "bestand": "PDF",
-  "datum": "2026-09-08",
-  "organisatie": "Holmbeck EcoConsult",
-  "persoon": null,
-  "onderwerp": "Position paper Holmbeck EcoConsult t.b.v. rondetafelgesprek Voedselzekerheid d.d. 10 september 2026",
-  "zaak": "2026Z18215",
-  "activiteit": "2026A04254",
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z18215&did=2026D41628"
- },
- {
   "id": "2026D41839",
   "docId": "4eef5c05-285a-4e8b-a43b-e432f844e493",
   "bestand": "PDF",
@@ -660,30 +360,6 @@
   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z18266&did=2026D41839"
  },
  {
-  "id": "2026D41408",
-  "docId": "48a67e93-8061-44a4-8592-791b21be1ab8",
-  "bestand": "PDF",
-  "datum": "2026-09-07",
-  "organisatie": null,
-  "persoon": "H. Harwatt",
-  "onderwerp": "Position paper H. Harwatt t.b.v. rondetafelgesprek Voedselzekerheid d.d. 10 september 2026",
-  "zaak": "2026Z18126",
-  "activiteit": "2026A04254",
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z18126&did=2026D41408"
- },
- {
-  "id": "2026D41038",
-  "docId": "5cd514ec-acaa-4976-ac0d-19d3f85490e6",
-  "bestand": "DOCX",
-  "datum": "2026-09-04",
-  "organisatie": null,
-  "persoon": "I. de Boer",
-  "onderwerp": "Position paper I. de Boer t.b.v. rondetafelgesprek Voedselzekerheid d.d. 10 september 2026",
-  "zaak": "2026Z18007",
-  "activiteit": "2026A04254",
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z18007&did=2026D41038"
- },
- {
   "id": "2026D40422",
   "docId": "7b0112ed-0de2-4d3c-80ed-22df664f07d3",
   "bestand": "PDF",
@@ -694,30 +370,6 @@
   "zaak": "2026Z17675",
   "activiteit": "2026A02516",
   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z17675&did=2026D40422"
- },
- {
-  "id": "2026D40958",
-  "docId": "40cca293-4143-4c9d-8b6d-48c65ff577f9",
-  "bestand": "PDF",
-  "datum": "2026-08-27",
-  "organisatie": null,
-  "persoon": "J. de Jonge",
-  "onderwerp": "Position paper J. de Jonge t.b.v. rondetafelgesprek Voedselzekerheid d.d. 10 september 2026",
-  "zaak": "2026Z17965",
-  "activiteit": "2026A04254",
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z17965&did=2026D40958"
- },
- {
-  "id": "2026D40956",
-  "docId": "f0d86fd7-15cf-4ad7-8db7-de3bc690f4f7",
-  "bestand": "PDF",
-  "datum": "2026-08-27",
-  "organisatie": null,
-  "persoon": "J. Lammers",
-  "onderwerp": "Position paper J. Lammers t.b.v. rondetafelgesprek Voedselzekerheid d.d. 10 september 2026",
-  "zaak": "2026Z17964",
-  "activiteit": "2026A04254",
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z17964&did=2026D40956"
  },
  {
   "id": "2026D38640",
@@ -862,18 +514,6 @@
   "zaak": "2026Z13882",
   "activiteit": "2026A04208",
   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z13882&did=2026D31131"
- },
- {
-  "id": "2026D30737",
-  "docId": "bd5d38c3-bccb-4718-aec2-51e50d8c01a1",
-  "bestand": "PDF",
-  "datum": "2026-06-18",
-  "organisatie": null,
-  "persoon": "J. Hanekamp",
-  "onderwerp": "Position paper J. Hanekamp t.b.v. rondetafelgesprek Rondetafeldebat over het rapport van prof. dr. Meester aangaande de statistische relevantie van de berekende stikstofdepositie d.d. 25 juni 2026",
-  "zaak": "2026Z13660",
-  "activiteit": "2026A03565",
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z13660&did=2026D30737"
  },
  {
   "id": "2026D31128",
@@ -1140,18 +780,6 @@
   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z13208&did=2026D29941"
  },
  {
-  "id": "2026D30745",
-  "docId": "f4746292-9cef-44a0-865a-dff419492c22",
-  "bestand": "DOCX",
-  "datum": "2026-06-15",
-  "organisatie": null,
-  "persoon": "H. Lindeboom",
-  "onderwerp": "Position paper H. Lindeboom t.b.v. rondetafelgesprek Rondetafeldebat over het rapport van prof. dr. Meester aangaande de statistische relevantie van de berekende stikstofdepositie d.d. 25 juni 2026",
-  "zaak": "2026Z13668",
-  "activiteit": "2026A03565",
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z13668&did=2026D30745"
- },
- {
   "id": "2026D28865",
   "docId": "d46beeb1-7a18-4124-a4dc-193cd26f4a7d",
   "bestand": "PDF",
@@ -1200,102 +828,6 @@
   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z12674&did=2026D28730"
  },
  {
-  "id": "2026D23864",
-  "docId": "8a3b1aad-5966-4e7f-bfa4-52f5aaf92b16",
-  "bestand": "PDF",
-  "datum": "2026-05-20",
-  "organisatie": null,
-  "persoon": "J. van der Meer",
-  "onderwerp": "Position paper J. van der Meer t.b.v. rondetafelgesprek De toekomst van de visserij in Nederland d.d. 27 mei 2026",
-  "zaak": "2026Z10564",
-  "activiteit": "2026A03208",
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z10564&did=2026D23864"
- },
- {
-  "id": "2026D23842",
-  "docId": "e262198e-da58-494f-b03b-76fcd22711e8",
-  "bestand": "PDF",
-  "datum": "2026-05-20",
-  "organisatie": "CIWF",
-  "persoon": null,
-  "onderwerp": "Position paper CIWF t.b.v. rondetafelgesprek De toekomst van de visserij in Nederland d.d. 27 mei 2026",
-  "zaak": "2026Z10541",
-  "activiteit": "2026A03208",
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z10541&did=2026D23842"
- },
- {
-  "id": "2026D23853",
-  "docId": "b7d4515f-e151-40bd-ace1-82358f0fc84d",
-  "bestand": "DOCX",
-  "datum": "2026-05-20",
-  "organisatie": "ProSea",
-  "persoon": null,
-  "onderwerp": "Position paper ProSea t.b.v. rondetafelgesprek De toekomst van de visserij in Nederland d.d. 27 mei 2026",
-  "zaak": "2026Z10547",
-  "activiteit": "2026A03208",
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z10547&did=2026D23853"
- },
- {
-  "id": "2026D23837",
-  "docId": "8f93262b-66ca-4a97-a1d1-ea42b6825ec7",
-  "bestand": "DOCX",
-  "datum": "2026-05-20",
-  "organisatie": null,
-  "persoon": "D. Kraak",
-  "onderwerp": "Position paper D. Kraak t.b.v. rondetafelgesprek De toekomst van de visserij in Nederland d.d. 27 mei 2026",
-  "zaak": "2026Z10539",
-  "activiteit": "2026A03208",
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z10539&did=2026D23837"
- },
- {
-  "id": "2026D23866",
-  "docId": "f9f2bb99-e5d8-41ad-88e4-eec27632a2e3",
-  "bestand": "PDF",
-  "datum": "2026-05-20",
-  "organisatie": "WUR",
-  "persoon": null,
-  "onderwerp": "Position paper WUR t.b.v. rondetafelgesprek De toekomst van de visserij in Nederland d.d. 27 mei 2026",
-  "zaak": "2026Z10566",
-  "activiteit": "2026A03208",
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z10566&did=2026D23866"
- },
- {
-  "id": "2026D23859",
-  "docId": "560e0f2c-a37a-42dc-9134-f001094123d7",
-  "bestand": "PDF",
-  "datum": "2026-05-20",
-  "organisatie": "SDN en WNF",
-  "persoon": null,
-  "onderwerp": "Position paper SDN en WNF t.b.v. rondetafelgesprek De toekomst van de visserij in Nederland d.d. 27 mei 2026",
-  "zaak": "2026Z10551",
-  "activiteit": "2026A03208",
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z10551&did=2026D23859"
- },
- {
-  "id": "2026D23830",
-  "docId": "e10ada28-dcc4-4fcc-a42d-1a9defe6c499",
-  "bestand": "DOCX",
-  "datum": "2026-05-18",
-  "organisatie": null,
-  "persoon": "H. Buitjes",
-  "onderwerp": "Position paper H. Buitjes t.b.v. rondetafelgesprek De toekomst van de visserij in Nederland d.d. 27 mei 2026",
-  "zaak": "2026Z10533",
-  "activiteit": "2026A03208",
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z10533&did=2026D23830"
- },
- {
-  "id": "2026D23835",
-  "docId": "182d7ead-6786-4c99-9c4b-351dd2677eb3",
-  "bestand": "PDF",
-  "datum": "2026-05-18",
-  "organisatie": "Nederlandse Vissersbond",
-  "persoon": null,
-  "onderwerp": "Position paper Nederlandse Vissersbond t.b.v. rondetafelgesprek De toekomst van de visserij in Nederland d.d. 27 mei 2026",
-  "zaak": "2026Z10538",
-  "activiteit": "2026A03208",
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z10538&did=2026D23835"
- },
- {
   "id": "2026D21230",
   "docId": "b68b659c-c8bb-4616-875b-e076f4910bfc",
   "bestand": "PDF",
@@ -1306,30 +838,6 @@
   "zaak": "2026Z09435",
   "activiteit": "2026A02992",
   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z09435&did=2026D21230"
- },
- {
-  "id": "2026D20951",
-  "docId": "8cde6a22-162a-4244-a8d7-3ae2a7dd0db3",
-  "bestand": "PDF",
-  "datum": "2026-05-06",
-  "organisatie": null,
-  "persoon": "G. Ros",
-  "onderwerp": "Position paper G. Ros t.b.v. technische briefing over het rapport 'De Nederlandse stikstofcrisis. Van verwarring naar verbinding' d.d. 13 mei 2026",
-  "zaak": "2026Z09327",
-  "activiteit": "2026A03641",
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z09327&did=2026D20951"
- },
- {
-  "id": "2026D20669",
-  "docId": "dbdc7aca-e07c-44c4-abec-e63d85ea9f0c",
-  "bestand": "PDF",
-  "datum": "2026-04-30",
-  "organisatie": null,
-  "persoon": "J. Erisman",
-  "onderwerp": "Position paper J. Erisman t.b.v. technische briefing over het rapport ‘De Nederlandse stikstofcrisis. Van verwarring naar verbinding’ d.d. 13 mei 2026",
-  "zaak": "2026Z09209",
-  "activiteit": "2026A03641",
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z09209&did=2026D20669"
  },
  {
   "id": "2026D16467",
@@ -1440,30 +948,6 @@
   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z06918&did=2026D15571"
  },
  {
-  "id": "2026D14121",
-  "docId": "95d36190-2e47-441e-85c2-3a846729671d",
-  "bestand": "PDF",
-  "datum": "2026-03-26",
-  "organisatie": "M=W",
-  "persoon": null,
-  "onderwerp": "Position paper M=W t.b.v. rondetafelgesprek Vereenvoudigingspakket voedsel- en diervoederveiligheid d.d. 26 maart 2026",
-  "zaak": "2026Z06272",
-  "activiteit": "2026A00846",
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z06272&did=2026D14121"
- },
- {
-  "id": "2026D12847",
-  "docId": "05bb609f-853e-4524-8efd-61e869f61826",
-  "bestand": "PDF",
-  "datum": "2026-03-13",
-  "organisatie": "De Drentse Lelie",
-  "persoon": null,
-  "onderwerp": "Position paper De Drentse Lelie t.b.v. rondetafelgesprek Vereenvoudigingspakket voedsel- en diervoederveiligheid d.d. 26 maart 2026",
-  "zaak": "2026Z05630",
-  "activiteit": "2026A00846",
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z05630&did=2026D12847"
- },
- {
   "id": "2026D11752",
   "docId": "6dac4a33-fc89-4da9-a6be-9ad6dbc6cd80",
   "bestand": "PDF",
@@ -1486,78 +970,6 @@
   "zaak": "2026Z04965",
   "activiteit": "2025A08281",
   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z04965&did=2026D11323"
- },
- {
-  "id": "2026D12838",
-  "docId": "b89214cf-1fed-41e4-ae22-43fb15601704",
-  "bestand": "PDF",
-  "datum": "2026-03-12",
-  "organisatie": "Natuur & Milieu",
-  "persoon": null,
-  "onderwerp": "Position paper Natuur & Milieu t.b.v. rondetafelgesprek Vereenvoudigingspakket voedsel- en diervoederveiligheid d.d. 26 maart 2026",
-  "zaak": "2026Z05625",
-  "activiteit": "2026A00846",
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z05625&did=2026D12838"
- },
- {
-  "id": "2026D12829",
-  "docId": "01fbcabc-2075-48fd-9e84-b5f4b6a1d93e",
-  "bestand": "PDF",
-  "datum": "2026-03-12",
-  "organisatie": "GLTN",
-  "persoon": null,
-  "onderwerp": "Position paper GLTN t.b.v. rondetafelgesprek Vereenvoudigingspakket voedsel- en diervoederveiligheid d.d. 26 maart 2026",
-  "zaak": "2026Z05620",
-  "activiteit": "2026A00846",
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z05620&did=2026D12829"
- },
- {
-  "id": "2026D12844",
-  "docId": "2c4fdb87-177a-49e0-a03f-b831eccdda73",
-  "bestand": "PDF",
-  "datum": "2026-03-12",
-  "organisatie": "Europese Commissie",
-  "persoon": null,
-  "onderwerp": "Position paper Europese Commissie t.b.v. rondetafelgesprek Vereenvoudigingspakket voedsel- en diervoederveiligheid d.d. 26 maart 2026",
-  "zaak": "2026Z05628",
-  "activiteit": "2026A00846",
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z05628&did=2026D12844"
- },
- {
-  "id": "2026D12834",
-  "docId": "b66677d5-8dc7-4b0d-bfde-c520554e198e",
-  "bestand": "PDF",
-  "datum": "2026-03-12",
-  "organisatie": "BO Akkerbouw",
-  "persoon": null,
-  "onderwerp": "Position paper BO Akkerbouw t.b.v. rondetafelgesprek Vereenvoudigingspakket voedsel- en diervoederveiligheid d.d. 26 maart 2026",
-  "zaak": "2026Z05623",
-  "activiteit": "2026A00846",
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z05623&did=2026D12834"
- },
- {
-  "id": "2026D12830",
-  "docId": "a310c8cb-22a0-456b-8114-e41fca706c2d",
-  "bestand": "PDF",
-  "datum": "2026-03-12",
-  "organisatie": "CropLife NL",
-  "persoon": null,
-  "onderwerp": "Position paper CropLife NL t.b.v. rondetafelgesprek Vereenvoudigingspakket voedsel- en diervoederveiligheid d.d. 26 maart 2026",
-  "zaak": "2026Z05621",
-  "activiteit": "2026A00846",
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z05621&did=2026D12830"
- },
- {
-  "id": "2026D12831",
-  "docId": "a8e2e154-4598-48a9-82c5-5a43c0eb8dcf",
-  "bestand": "PDF",
-  "datum": "2026-03-10",
-  "organisatie": "GroentenFruit Huis",
-  "persoon": null,
-  "onderwerp": "Position paper GroentenFruit Huis t.b.v. rondetafelgesprek Vereenvoudigingspakket voedsel- en diervoederveiligheid d.d. 26 maart 2026",
-  "zaak": "2026Z05622",
-  "activiteit": "2026A00846",
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z05622&did=2026D12831"
  },
  {
   "id": "2026D10363",
@@ -1738,17 +1150,5 @@
   "zaak": "2026Z03899",
   "activiteit": "2026A00226",
   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z03899&did=2026D08881"
- },
- {
-  "id": "2026D12825",
-  "docId": "85a03310-41fd-4f90-9c59-55f4164d1ec8",
-  "bestand": "PDF",
-  "datum": "2026-01-09",
-  "organisatie": "Ctgb",
-  "persoon": null,
-  "onderwerp": "Position paper Ctgb t.b.v. rondetafelgesprek Vereenvoudigingspakket voedsel- en diervoederveiligheid d.d. 26 maart 2026",
-  "zaak": "2026Z05618",
-  "activiteit": "2026A00846",
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z05618&did=2026D12825"
  }
 ]

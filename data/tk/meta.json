@@ -1,15 +1,15 @@
 {
- "bijgewerkt": "2026-12-15T08:17:17+00:00",
- "status": "ok",
- "aantalZaken": 1636,
- "aantalActiviteiten": 675,
- "aantalStukken": 1993,
- "aantalVerzoeken": 130,
- "aantalToezeggingen": 408,
- "aantalPositionPapers": 146,
- "aantalVerslagen": 59,
+ "bijgewerkt": "2026-12-15T09:22:54+00:00",
+ "status": "gedeeltelijk",
+ "aantalZaken": 1583,
+ "aantalActiviteiten": 559,
+ "aantalStukken": 2106,
+ "aantalVerzoeken": 136,
+ "aantalToezeggingen": 236,
+ "aantalPositionPapers": 96,
+ "aantalVerslagen": 49,
  "aantalInitiatiefnotas": 0,
- "aantalAmvbs": 64,
+ "aantalAmvbs": 66,
  "aantalPetities": 104,
  "uitgesloten": {
   "zaken": 0,
@@ -17,9 +17,12 @@
   "verzoeken": 0
  },
  "teksten": {
-  "ob": 1400,
-  "pdf": 105
+  "ob": 1339,
+  "pdf": 108
  },
- "fouten": [],
+ "fouten": [
+  "activiteiten natuur-stikstof-landbouw: HTTP Error 400: Bad Request",
+  "activiteiten ruimte-mobiliteit: HTTP Error 400: Bad Request"
+ ],
  "bron": "Tweede Kamer open data (gegevensmagazijn.tweedekamer.nl); Eerste Kamer en Staatsblad via officielebekendmakingen.nl"
 }
