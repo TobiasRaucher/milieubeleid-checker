@@ -251,16 +251,20 @@ def _act_query(filter_expr, max_pages=40):
 
 def activiteiten(commissies, start, plenaire_termen):
     soort = " or ".join(f"Soort eq '{s}'" for s in ACTIVITEIT_SOORTEN)
-    voortouw = " or ".join(f"Voortouwafkorting eq '{c}'" for c in commissies)
     datum = f"(Datum ge {start}T00:00:00Z or (Status eq 'Gepland' and Datum eq null))"
-    uit = _act_query(f"Verwijderd eq false and ({soort}) and ({voortouw}) and {datum}")
-    uit += _act_query(f"Verwijderd eq false and {INBRENG_FILTER} and ({voortouw}) and {datum}")
+    # per commissie en per zes termen: een langere of-lijst overschrijdt de limiet van 100 knopen (HTTP 400, 15 dec 2026)
+    uit = []
+    for c in commissies:
+        voortouw = f"Voortouwafkorting eq '{c}'"
+        uit += _act_query(f"Verwijderd eq false and ({soort}) and {voortouw} and {datum}")
+        uit += _act_query(f"Verwijderd eq false and {INBRENG_FILTER} and {voortouw} and {datum}")
     # plenaire debatten hebben geen commissie als voortouw: zoek op termen in het onderwerp
-    if plenaire_termen:
-        psoort = "startswith(Soort,'Plenair debat')"
-        termen = " or ".join(f"contains(Onderwerp,'{t}')" for t in plenaire_termen)
+    psoort = "startswith(Soort,'Plenair debat')"
+    for i in range(0, len(plenaire_termen), 6):
+        termen = " or ".join(f"contains(Onderwerp,'{t}')" for t in plenaire_termen[i:i + 6])
         uit += _act_query(f"Verwijderd eq false and ({psoort}) and ({termen}) and {datum}")
-    return [normaliseer_activiteit(a) for a in uit]
+    uniek = {a["Id"]: a for a in uit}
+    return [normaliseer_activiteit(a) for a in uniek.values()]
 
 
 PV_EXPAND = (
