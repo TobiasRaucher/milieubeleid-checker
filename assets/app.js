@@ -20,7 +20,7 @@
   async function init() {
     // shortcut: alle data in één keer (17 nov 2026: ~8 MB, ~0,8 MB met gzip, zaken.json parsen ~30 ms); per pagina laden pas
     // als de data flink groeit of de eerste weergave merkbaar traag wordt (audit .impeccable/audit/, P2 "All data loads up front")
-    const [config, debatten, agenda, zaken, activiteiten, meta, stukken, synoniemen, themas, toezeggingenData, themaMapping, stemmingen, kerndocumenten, begrotingen, wetstukken, rapporten, verzoeken, gehoord, toezeggingBrieven, positionpapers, verslagen, initiatiefnotas, amvbs, petities, recessen] = await Promise.all([
+    const [config, debatten, agenda, zaken, activiteiten, meta, stukken, synoniemen, themas, toezeggingenData, stemmingen, kerndocumenten, begrotingen, wetstukken, rapporten, verzoeken, gehoord, toezeggingBrieven, positionpapers, verslagen, initiatiefnotas, amvbs, petities, recessen] = await Promise.all([
       load("pipeline/config.json", { sectoren: {} }),
       load("data/debatten.json", { debatten: [] }),
       load("data/agenda.json", { items: [] }),
@@ -29,9 +29,8 @@
       load("data/tk/meta.json", {}),
       load("data/tk/stukken.json", []),
       load("data/zoeksynoniemen.json", { groepen: [] }),
-      load("data/themas.json", { regels: {} }),
+      load("data/tags.json", { tags: {} }),
       load("data/tk/toezeggingen.json", []),
-      load("data/themas-mapping.json", {}),
       load("data/tk/stemmingen.json", {}),
       load("data/kerndocumenten.json", {}),
       load("data/tk/begrotingen.json", []),
@@ -53,7 +52,7 @@
       $("#view").innerHTML = `<div class="card empty laadfout"><h2>De gegevens konden niet worden geladen</h2><p>Controleer je verbinding en probeer het opnieuw.</p><button type="button" class="knop" onclick="location.reload()">Opnieuw proberen</button></div>`;
       return;
     }
-    S.T = window.MRThemas.maak(themas, themaMapping);
+    S.T = window.MRThemas.maak(themas);
     S.TH = window.MRThemas.themasVoor(S.T, S.data);
     S.regels = window.MRRegels.maak(S.data, S.TH);
     // meest recente moment waarop data of samenvattingen zijn bijgewerkt
@@ -391,7 +390,7 @@
     return { ...def, filters, kolommen: def.kolommen.filter((c) => c.filter !== "thema"),
       rijen: () => def.rijen().filter((z) => inThema(z).includes(slug)), adres: `themas/${slug}`, vast: `type=${param}` };
   }
-  // trefwoord uit data/themas.json als leesbare term(en): "\\bnet(beheer|werk)" -> netbeheer, netwerk; "\\bpm ?10\\b" -> pm 10
+  // trefwoord uit data/tags.json als leesbare term(en): "\\bnet(beheer|werk)" -> netbeheer, netwerk; "\\bpm ?10\\b" -> pm 10
   function leesbareTermen(re) {
     const t = re.replace(/\(\?[!=<][^)]*\)/g, "").replace(/\\b|\^|\$/g, "").replace(/\\s[?*+]?/g, " ").replace(/\\d\+?/g, "…")
       .replace(/\[([^\]])[^\]]*\]\??/g, "$1").replace(/\\(.)/g, "$1");
@@ -403,11 +402,11 @@
   }
   // uitklapblok onder de beschrijving van een thema: de trefwoorden waarop items automatisch dit thema krijgen
   function themaTermen(slug) {
-    const tw = ((S.data.themas.regels || {})[slug] || {}).trefwoorden || [];
+    const tw = ((S.data.themas.tags || {})[slug] || {}).trefwoorden || [];
     if (!tw.length) return "";
     const termen = uniek(tw.flatMap(leesbareTermen).filter(Boolean));
     return `<details class="meer thematermen"><summary>Welke termen horen bij dit thema</summary>
-      <p>Een item krijgt dit thema als een van deze termen in de titel staat, ook als deel van een langer woord. Bij de wekelijkse review kan een item ook met de hand anders zijn ingedeeld.</p>
+      <p>Een item krijgt dit thema als een van deze termen in de titel staat, ook als deel van een langer woord.</p>
       <p class="termen">${termen.map(esc).join(", ")}</p></details>`;
   }
   function themaDetail(slug) {

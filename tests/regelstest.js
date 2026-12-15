@@ -301,5 +301,31 @@ const M = R.maak(data, {}), toegestaan = new Set([...R.WET_FASEN.slice(0, 3).map
 const wetten = data.zaken.filter((z) => /wetgeving/i.test(z.soort));
 for (const z of wetten) if (!toegestaan.has(M.wetStatus(z))) { fout++; console.log(`FOUT status ${z.nummer}: ${M.wetStatus(z)}`); }
 
+// onderwerpen (assets/themas.js, data/tags.json)
+{
+  const lees = (p) => JSON.parse(fs.readFileSync(path.join(__dirname, "..", p), "utf8"));
+  const regels = lees("data/tags.json"), slugs = T.TAGS.map((t) => t.slug);
+  is(slugs.length, 38, "38 onderwerpen");
+  is(new Set(slugs).size, slugs.length, "onderwerpen: slugs uniek");
+  is(T.TAGS.filter((t) => T.THEMAS.filter((th) => th.slug === t.thema).length !== 1).map((t) => t.slug), [], "elk onderwerp hoort bij precies één thema");
+  is(Object.keys(regels.tags), slugs, "tags.json heeft de slugs van TAGS, in dezelfde volgorde");
+  let kapot = [];
+  for (const [s, r] of Object.entries(regels.tags)) for (const x of [...r.trefwoorden, ...r.dossiers]) { try { new RegExp(x); } catch (e) { kapot.push(`${s}: ${x}`); } }
+  is(kapot, [], "elke regel is een geldige reguliere expressie");
+  for (const [bestand, lijst] of [["data/kerndocumenten.json", lees("data/kerndocumenten.json").documenten], ["data/rapporten.json", Object.values(lees("data/rapporten.json").beoordeeld || {})]]) {
+    is((lijst || []).filter((d) => "themas" in d).length, 0, `${bestand}: geen veld themas meer`);
+    is((lijst || []).flatMap((d) => d.tags || []).filter((t) => !slugs.includes(t)), [], `${bestand}: elke tag bestaat`);
+  }
+  const E = T.maak(regels);
+  is(E.voor("Motie over het stroomnet", []), ["stroomnet"], "onderwerp: trefwoord in de titel");
+  is(E.voor("Debat", ["Netcongestie en het stroomnet", "Iets anders"]), [], "onderwerp: een agendapunt is niet genoeg");
+  is(E.voor("Debat", ["Netcongestie en het stroomnet", "Aansluiten op het net"]), ["stroomnet"], "onderwerp: twee agendapunten");
+  is(E.voor("Brief over de warmtewet", [], ["32813 Klimaatwet"]), ["klimaatbeleid", "warmte-en-isolatie"], "onderwerp: dossier naast een trefwoord in de titel");
+  is(E.voor("Verslag", [], ["21501-08 Milieuraad"]), ["europa"], "onderwerp: 21501-08 geeft europa");
+  is(E.voor("Verslag", [], ["121501 Iets"]), [], "onderwerp: dossiernummer alleen aan het begin");
+  is(E.voor("Vragen over een fietspad", []), ["verkeer"], "onderwerp: fiets");
+  is(E.voor("Brief over de agenda", [], ["99999 Overleg"]), [], "onderwerp: geen treffer geeft []");
+}
+
 console.log(fout ? `regelstest: ${fout} fout(en)` : `regelstest: goed (${wetten.length} wetsvoorstellen)`);
 process.exit(fout ? 1 : 0);

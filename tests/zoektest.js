@@ -9,7 +9,7 @@ const D = {
   debatten: lees("data/debatten.json").debatten, zaken: lees("data/tk/zaken.json"),
   stukken: lees("data/tk/stukken.json"), verzoeken: lees("data/tk/verzoeken.json"), activiteiten: lees("data/tk/activiteiten.json"), agenda: lees("data/agenda.json").items, toezeggingen: lees("data/tk/toezeggingen.json"),
   kerndocumenten: lees("data/kerndocumenten.json"), begrotingen: lees("data/tk/begrotingen.json"), rapporten: lees("data/rapporten.json"), teksten: lees("data/tk/teksten.json"),
-  T: T.maak(lees("data/themas.json"), lees("data/themas-mapping.json")),
+  T: T.maak(lees("data/tags.json")),
 };
 const z = Z.maak(D, lees("data/zoeksynoniemen.json"));
 
@@ -102,10 +102,11 @@ for (const [q, test] of SOORT_TESTS) {
   console.log(`${ok ? "ok  " : "FOUT"} ${"kernenergie".padEnd(28)} geen treffers alleen via tikfoutcorrectie`);
 }
 // namen en fracties in de zoekvraag worden een keuze "Alleen ..."; GroenLinks telt als PRO
-// een item uit de review heeft in de zoekresultaten de thema's uit de mapping (zoals op de site)
-const gemapt = Object.entries(lees("data/themas-mapping.json")).find(([k, v]) => k.startsWith("zaak:") && v.themas && v.themas.length && D.zaken.some((x) => "zaak:" + x.nummer === k));
+// een zoekresultaat heeft dezelfde onderwerpen als de site (MRThemas.themasVoor)
+const TH = T.themasVoor(D.T, D);
+const getagd = D.zaken.find((x) => TH.zaak(x).length);
 const extra = [
-  ["zoeken volgt de review-mapping", () => { const nr = gemapt[0].slice(5); const r = z.zoek(nr).resultaten.find((x) => x.doc.id === gemapt[0]); return r && r.doc.themas.join() === D.T.item(gemapt[0]).join(); }],
+  ["zoekresultaat heeft dezelfde onderwerpen als de site", () => { const r = z.zoek(getagd.nummer).resultaten.find((x) => x.doc.id === "zaak:" + getagd.nummer); return r && r.doc.themas.join() === TH.zaak(getagd).join(); }],
   ["Eerste Kamer-brief onder Kamerbrieven", () => { const x = D.stukken.find((s) => s.kamer); return z.zoek("kamerbrief " + x.id).resultaten.some((r) => r.doc.id === "stuk:" + x.id && r.doc.menu === "kamerbrieven"); }],
   ["pvv stikstof herkent PVV", () => z.zoek("pvv stikstof").wieOpties[0]?.k === "f:pvv"],
   ["groenlinks herkent PRO", () => z.zoek("groenlinks wind").wieOpties.some((w) => w.k === "f:pro")],

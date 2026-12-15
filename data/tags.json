@@ -1,0 +1,591 @@
+{
+  "_uitleg": "Regels voor de 38 onderwerpen (tags). Een item krijgt een tag als een trefwoord in de titel staat, als een trefwoord in minstens twee agendapunten staat (alleen vergaderingen), of als een van zijn Kamerstukdossiers past bij een dossierpatroon. Alle regels zijn reguliere expressies op tekst in kleine letters zonder accenten; dossiers worden getoond als nummer plus titel, zoals \"21501-08 Milieuraad\". Een fout herstel je door een regel te verbeteren.",
+  "tags": {
+    "klimaatbeleid": {
+      "trefwoorden": [
+        "klimaat(?!adapt|bestend|robuust|weerbaar)",
+        "broeikas",
+        "\\bkev\\b",
+        "burgerberaad",
+        "\\bcop ?\\d",
+        "uitstoot"
+      ],
+      "dossiers": [
+        "^32813\\b",
+        "^31793\\b"
+      ]
+    },
+    "co2": {
+      "trefwoorden": [
+        "\\bco2",
+        "\\bets ?2?\\b",
+        "emissiehandel",
+        "emissierecht",
+        "\\bcbam",
+        "\\bccu?s\\b",
+        "koolstof",
+        "\\bbeccs",
+        "\\bikc\\b"
+      ],
+      "dossiers": []
+    },
+    "stroomnet": {
+      "trefwoorden": [
+        "netcongest",
+        "stroomnet",
+        "elektricit",
+        "netbeheer",
+        "hoogspanning",
+        "tennet",
+        "aansluit",
+        "nettarie",
+        "congestie",
+        "het net\\b",
+        "energieopslag",
+        "batterij",
+        "\\bnet(uitbreid|capac|verzwar)",
+        "slimme meter",
+        "energiewet",
+        "energiesysteem",
+        "\\bnpe\\b",
+        "datacent"
+      ],
+      "dossiers": []
+    },
+    "datacenters": {
+      "trefwoorden": [
+        "datacent",
+        "gigafabr"
+      ],
+      "dossiers": []
+    },
+    "wind-en-zon": {
+      "trefwoorden": [
+        "\\bwind(?!fall)",
+        "offshore",
+        "\\bzonne",
+        "\\bzon\\b",
+        "salder",
+        "zon-pv",
+        "\\bsde\\b"
+      ],
+      "dossiers": []
+    },
+    "kernenergie": {
+      "trefwoorden": [
+        "kernenerg",
+        "kerncentral",
+        "kerninstall",
+        "nucleair",
+        "\\bcovra",
+        "borssele",
+        "kernreactor",
+        "stralings",
+        "\\bsmr",
+        "\\banvs",
+        "urenco"
+      ],
+      "dossiers": [
+        "^32645\\b",
+        "^36847\\b"
+      ]
+    },
+    "fossiel": {
+      "trefwoorden": [
+        "\\bgas(?!t)",
+        "aardgas",
+        "\\blng\\b",
+        "leveringszeker",
+        "voorzieningszeker",
+        "groningen",
+        "mijnbouw",
+        "mijnraad",
+        "\\bolie",
+        "\\bkolen",
+        "fossiel",
+        "aardbeving",
+        "\\bnij begun",
+        "hormuz"
+      ],
+      "dossiers": [
+        "^33529\\b",
+        "^32849\\b",
+        "^36836\\b"
+      ]
+    },
+    "groningen": {
+      "trefwoorden": [
+        "groningen",
+        "nij begun",
+        "aardbeving",
+        "\\bncg\\b"
+      ],
+      "dossiers": [
+        "^36836\\b"
+      ]
+    },
+    "waterstof": {
+      "trefwoorden": [
+        "waterstof",
+        "rfnbo"
+      ],
+      "dossiers": []
+    },
+    "biobrandstof": {
+      "trefwoorden": [
+        "groen gas",
+        "biogas",
+        "bijmeng",
+        "biomassa",
+        "biobrandst",
+        "hernieuwbare brandst",
+        "houtpellet",
+        "biobased"
+      ],
+      "dossiers": []
+    },
+    "energieprijzen": {
+      "trefwoorden": [
+        "energierekening",
+        "energiearmoede",
+        "energiebelasting",
+        "energiekosten",
+        "energie-? ?en brandstofprij",
+        "energieprij",
+        "energiefonds",
+        "noodfonds energie",
+        "noodpakket",
+        "accijns",
+        "brandstofprij",
+        "benzine",
+        "betaalba\\w* (van )?energie",
+        "tanken",
+        "overwinst"
+      ],
+      "dossiers": [
+        "^36933\\b"
+      ]
+    },
+    "industrie": {
+      "trefwoorden": [
+        "industrie",
+        "maatwerk",
+        "chemie",
+        "\\bstaal",
+        "tata",
+        "chemelot"
+      ],
+      "dossiers": [
+        "^29826\\b"
+      ]
+    },
+    "afval": {
+      "trefwoorden": [
+        "afval",
+        "recycl",
+        "plastic",
+        "verpakking",
+        "statiegeld",
+        "wegwerp",
+        "stortplaats",
+        "vuilstort"
+      ],
+      "dossiers": []
+    },
+    "circulaire-economie": {
+      "trefwoorden": [
+        "circula",
+        "grondstof",
+        "textiel",
+        "kleding",
+        "hergebruik",
+        "reparatie",
+        "ecodesign",
+        "producentenverantw"
+      ],
+      "dossiers": [
+        "^32852\\b"
+      ]
+    },
+    "chemische-stoffen": {
+      "trefwoorden": [
+        "pfas",
+        "chemours",
+        "zorgwekkende stof",
+        "\\bzzs",
+        "gevaarlijke stof",
+        "asbest",
+        "microplastic",
+        "\\breach\\b",
+        "chemische",
+        "schadelijke stof",
+        "externe veiligheid",
+        "staalslak"
+      ],
+      "dossiers": []
+    },
+    "duurzame-economie": {
+      "trefwoorden": [
+        "duurzaamheidsrapp",
+        "duurzaam beleg",
+        "groen beleg",
+        "\\bcsrd",
+        "\\bcsddd",
+        "fossiele (subsid|regel)",
+        "vergroen",
+        "groene bel",
+        "milieubel",
+        "\\bmia\\b",
+        "brede welvaart",
+        "\\bsdg",
+        "duurzame ontwikk",
+        "exportkrediet",
+        "greenwash",
+        "green deal"
+      ],
+      "dossiers": [
+        "^31239\\b"
+      ]
+    },
+    "luchtvaart": {
+      "trefwoorden": [
+        "luchtvaart",
+        "schiphol",
+        "vliegveld",
+        "vliegtuig",
+        "lelystad airport",
+        "eindhoven airport",
+        "luchthaven",
+        "vlieg(en|tax|bel)",
+        "kerosine",
+        "privejet"
+      ],
+      "dossiers": [
+        "^29665\\b",
+        "^31936\\b",
+        "^36655\\b"
+      ]
+    },
+    "verkeer": {
+      "trefwoorden": [
+        "elektrisch(e)? (auto|rij|voertuig)",
+        "laadpa",
+        "laadinfra",
+        "openbaar vervoer",
+        "\\bov\\b",
+        "\\btrein",
+        "\\bspoor(?!boek)",
+        "\\bauto(?!mat|rit|no)",
+        "verkeer",
+        "maximumsnel",
+        "emissiezone",
+        "fiets",
+        "mobiliteit",
+        "snelweg",
+        "vracht",
+        "\\bmrb\\b",
+        "\\bbpm\\b",
+        "motorrijt",
+        "\\bmirt",
+        "scheepv",
+        "binnenvaart",
+        "\\bhavens?\\b",
+        "walstroom",
+        "\\bvervoer",
+        "voertuig"
+      ],
+      "dossiers": []
+    },
+    "warmte-en-isolatie": {
+      "trefwoorden": [
+        "\\bwarmte(?!stress)",
+        "isol(at|er)",
+        "aardwarmte",
+        "geothermie",
+        "energielabel",
+        "energiebespar",
+        "verduurzam\\w* (van )?\\w* ?(woning|gebouw|huis|huiz|school)",
+        "energieprestatie",
+        "gebouwde omgeving"
+      ],
+      "dossiers": []
+    },
+    "ruimtelijke-ordening": {
+      "trefwoorden": [
+        "omgevingswet",
+        "omgevingsrecht",
+        "ruimtelijk",
+        "nota ruimte",
+        "omgevingsvisie",
+        "woningbouw",
+        "\\bbouw",
+        "\\bnovex",
+        "grondbeleid",
+        "leefomgeving"
+      ],
+      "dossiers": [
+        "^33118\\b",
+        "^29435\\b",
+        "^34682\\b",
+        "^32847\\b"
+      ]
+    },
+    "stikstof": {
+      "trefwoorden": [
+        "stikstof",
+        "ammoniak",
+        "\\bkdw\\b",
+        "\\bpas-?melder",
+        "depositie",
+        "piekbelast"
+      ],
+      "dossiers": [
+        "^35334\\b"
+      ]
+    },
+    "mest": {
+      "trefwoorden": [
+        "\\bmest",
+        "derogatie",
+        "nitraat",
+        "fosfaat"
+      ],
+      "dossiers": [
+        "^33037\\b"
+      ]
+    },
+    "landbouw": {
+      "trefwoorden": [
+        "veehoud",
+        "landbouw",
+        "\\bboer",
+        "agrar",
+        "tuinbouw",
+        "melkvee",
+        "\\bglb\\b",
+        "pluimvee",
+        "varkens",
+        "dierrecht",
+        "houderij",
+        "voedsel"
+      ],
+      "dossiers": [
+        "^28973\\b",
+        "^30252\\b"
+      ]
+    },
+    "gewasbescherming": {
+      "trefwoorden": [
+        "gewasbesch",
+        "pesticid",
+        "glyfosaat",
+        "bestrijdingsmid",
+        "biocide",
+        "\\bctgb",
+        "spuitvrij"
+      ],
+      "dossiers": [
+        "^27858\\b"
+      ]
+    },
+    "dieren": {
+      "trefwoorden": [
+        "dierenwelz",
+        "dierproe",
+        "\\bdier(en)?\\b",
+        "\\bwol(f|ven)\\b",
+        "stal(brand|len)"
+      ],
+      "dossiers": [
+        "^28286\\b"
+      ]
+    },
+    "natuur": {
+      "trefwoorden": [
+        "natuur(?!lijk)",
+        "biodivers",
+        "natura 2000",
+        "\\bwol(f|ven)\\b",
+        "\\bbos(sen)?\\b",
+        "\\bbomen",
+        "\\bvogel(?!griep)",
+        "weidevogel",
+        "insect",
+        "\\bbijen",
+        "ontboss",
+        "houtkap",
+        "fauna"
+      ],
+      "dossiers": [
+        "^33576\\b"
+      ]
+    },
+    "water": {
+      "trefwoorden": [
+        "\\bkrw",
+        "waterkwal",
+        "kaderrichtlijn water",
+        "drinkwater",
+        "grondwater",
+        "oppervlaktewater",
+        "lozing",
+        "waterschap",
+        "afvalwater",
+        "zwemwater",
+        "waterbeheer"
+      ],
+      "dossiers": [
+        "^27625\\b"
+      ]
+    },
+    "bodem": {
+      "trefwoorden": [
+        "(?<!eigen )\\bbodem",
+        "veenweide",
+        "grondverzet",
+        "diepe ondergrond"
+      ],
+      "dossiers": [
+        "^30015\\b"
+      ]
+    },
+    "lucht-en-gezondheid": {
+      "trefwoorden": [
+        "luchtkwal",
+        "luchtver",
+        "fijnstof",
+        "schone lucht",
+        "houtstook",
+        "ultrafijn",
+        "geluid",
+        "milieugezond",
+        "\\bgeur",
+        "gezonde leefomg",
+        "gezondheidsris",
+        "ijmond",
+        "\\bnox"
+      ],
+      "dossiers": [
+        "^28089\\b"
+      ]
+    },
+    "zee": {
+      "trefwoorden": [
+        "noordzee",
+        "wadden",
+        "visser",
+        "\\bvis\\b",
+        "marien",
+        "oceaan",
+        "diepzee",
+        "zeebodem",
+        "garnal",
+        "bbnj",
+        "\\bzee\\b"
+      ],
+      "dossiers": []
+    },
+    "klimaatadaptatie": {
+      "trefwoorden": [
+        "adaptati",
+        "klimaat(bestend|robuust|weerbaar)",
+        "delta(fonds|programma|plan|beslis|commis)",
+        "waterveilig",
+        "\\bdijk",
+        "overstrom",
+        "zeespiegel",
+        "hoogwater",
+        "hoog water",
+        "hitte",
+        "wateroverlast",
+        "droogte",
+        "wolkbreuk",
+        "hwbp"
+      ],
+      "dossiers": []
+    },
+    "vergunningen": {
+      "trefwoorden": [
+        "vergunning",
+        "milieueffect",
+        "m\\.e\\.r",
+        "\\bmer-"
+      ],
+      "dossiers": []
+    },
+    "handhaving": {
+      "trefwoorden": [
+        "handhav",
+        "omgevingsdienst",
+        "milieucrim",
+        "milieudelict",
+        "\\bvth\\b",
+        "milieuaanspr",
+        "toezicht"
+      ],
+      "dossiers": [
+        "^22343\\b",
+        "^36947\\b",
+        "^36876\\b"
+      ]
+    },
+    "europa": {
+      "trefwoorden": [
+        "milieuraad",
+        "energieraad",
+        "landbouw- en visserijraad",
+        "\\bfiche",
+        "omnibus",
+        "raad voor vervoer",
+        "eu-pakket"
+      ],
+      "dossiers": [
+        "^21501\\b",
+        "^22112\\b"
+      ]
+    },
+    "begroting-en-belastingen": {
+      "trefwoorden": [
+        "begroting",
+        "belastingplan",
+        "voorjaarsnota",
+        "verantwoordingsonderz",
+        "jaarverslag",
+        "slotwet",
+        "miljoenennota",
+        "najaarsnota"
+      ],
+      "dossiers": [
+        "begrotingssta",
+        "belastingplan",
+        "jaarverslag"
+      ]
+    },
+    "caribisch-nederland": {
+      "trefwoorden": [
+        "caribisch",
+        "bonaire",
+        "eustatius",
+        "\\bsaba\\b",
+        "\\bbes\\b"
+      ],
+      "dossiers": []
+    },
+    "defensie": {
+      "trefwoorden": [
+        "defensie",
+        "militair",
+        "\\bnavo"
+      ],
+      "dossiers": []
+    },
+    "regeldruk": {
+      "trefwoorden": [
+        "regeldruk",
+        "nationale kop",
+        "administratieve last"
+      ],
+      "dossiers": []
+    }
+  }
+}

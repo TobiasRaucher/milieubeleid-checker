@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* MilieuRadar: schrijft de lijst van thema's met tellingen in het <noscript>-blok van index.html,
    zodat de indeling ook zonder JavaScript leesbaar is. Draait in de Action na fetch_tk.py; los: node pipeline/themas_noscript.js
-   Tellingen komen uit dezelfde bron als de pagina Thema's (MRThemas.bronItems + mapping + regels).
+   Tellingen komen uit dezelfde bron als de pagina Thema's (MRThemas.bronItems + data/tags.json).
    Bekende beperking: zonder JavaScript werken de hash-links (#themas/<slug>) niet, dus de lijst heeft geen links. */
 "use strict";
 const fs = require("fs");
@@ -18,15 +18,15 @@ const data = {
   debatten: lees("data/debatten.json", { debatten: [] }).debatten, agenda: lees("data/agenda.json", { items: [] }).items,
   kerndocumenten: lees("data/kerndocumenten.json", {}), begrotingen: lees("data/tk/begrotingen.json", []), rapporten: lees("data/rapporten.json", {}),
 };
-const T = M.maak(lees("data/themas.json", {}), lees("data/themas-mapping.json", {}));
+const T = M.maak(lees("data/tags.json", {}));
 const TH = M.themasVoor(T, data);
 const per = new Map(M.THEMAS.map((t) => [t.slug, []]));
 const gezien = new Set();
 for (const x of M.bronItems(data)) {
   if (gezien.has(x.sleutel)) continue;
   gezien.add(x.sleutel);
-  const th = TH.item(x);
-  for (const s of th) per.get(s).push(x);
+  // een item telt één keer per thema, ook met meer onderwerpen in dat thema
+  for (const s of new Set(TH.item(x).map((tag) => T.thema(tag).thema))) per.get(s).push(x);
 }
 const telRegel = (l) => M.SOORTEN.map((s) => { const n = l.filter((x) => x.soort === s.code).length; return n ? `${nl(n)} ${n === 1 ? s.een : s.veel}` : ""; }).filter(Boolean).join(" · ");
 
