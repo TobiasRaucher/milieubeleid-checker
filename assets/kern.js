@@ -2,7 +2,7 @@
    en opzoeken van zaken. Gebruikt door app.js en de paginabestanden (tabel.js, agenda.js, zoekpagina.js, document.js, moties.js, wetgeving.js, documenten.js, kerndocumenten.js); laadt na tags.js. */
 (function () {
   "use strict";
-  const { dagNL, sortKey, achternaam, lijstHref, onderwerpHref, onthoud, korteTitel } = window.MRTags;
+  const { dagNL, sortKey, achternaam, lijstHref, onderwerpHref, onthoud, korteTitel, kamerstuk, dossierTitel } = window.MRTags;
   // data, T (tags en thema's), TH (tags per item) en regels (MRRegels.maak) worden in init() van app.js gezet
   const S = { data: null, T: null, TH: null, regels: null, zoekMax: 30, zoekKomendAlles: false };
   const $ = (sel, el = document) => el.querySelector(sel);
@@ -91,7 +91,7 @@
 
 
   // De soort vooraan een regel (DESIGN.md, "Rows"): een link naar zijn lijstpagina als die bestaat, anders gewone tekst.
-  const SOORT_PAGINA = { Kamerbrief: "#brieven", Kamervraag: "#vragen", Commissievraag: "#verzoeken", "Schriftelijk overleg": "#debatten?soort=Schriftelijk%20overleg", Motie: "#moties", Amendement: "#amendementen", Wetsvoorstel: "#wetgeving", Stemmingen: "#moties",
+  const SOORT_PAGINA = { Dossier: "#dossiers", Kamerbrief: "#brieven", Kamervraag: "#vragen", Commissievraag: "#verzoeken", "Schriftelijk overleg": "#debatten?soort=Schriftelijk%20overleg", Motie: "#moties", Amendement: "#amendementen", Wetsvoorstel: "#wetgeving", Stemmingen: "#moties",
     Wet: "#wetgeving/wetten", Kabinetsplan: "#kerndocumenten/kabinet", Begroting: "#kerndocumenten/begroting", Rapport: "#kerndocumenten/rapporten", Rechtspraak: "#kerndocumenten/rechtspraak" };
   const soortTag = (soort, href = SOORT_PAGINA[soort]) => (href ? `<a class="tag" href="${esc(href)}">${esc(soort)}</a>` : `<span class="tag">${esc(soort)}</span>`);
 
@@ -181,6 +181,9 @@
   // de rij van een Kamerbrief, vraag of antwoord op de site (S.regels.rijVan)
   const stukHref = (x, slug) => lijstHref(...S.regels.rijVan(x), slug);
 
+  // een Kamerstukdossier in een uitgeklapte rij: nummer en titel, met een link naar het dossier (of zijn wetsvoorstel) als dat op de site staat
+  const dossierRegel = (d) => { const h = S.regels.dossierHref(d), t = esc(dossierTitel(d.titel || "")); return `<span class="mono">${esc(kamerstuk(d))}</span> ${h && t ? `<a href="${esc(h)}">${t}</a>` : t}`; };
+
   // wetsvoorstellen uit de open data van de Kamer (soort Wetgeving of Initiatiefwetgeving in de gevolgde Kamerstukdossiers) en hun Kamerstuknummer
   const wetsvoorstellenTK = () => S.data.zaken.filter((z) => (z.soort === "Wetgeving" || z.soort === "Initiatiefwetgeving"));
   const wetNr = (z) => String(z.dossiers[0]?.nummer || "");
@@ -201,5 +204,5 @@
     else navigator.clipboard.writeText(url).then(() => { b.textContent = "Link gekopieerd"; setTimeout(() => { b.textContent = "Kopieer link"; }, 2000); }).catch(() => {});
   });
 
-  window.MRKern = Object.assign(K, { deelKnoppen, S, minKort, $, esc, MAANDEN_KORT, MAANDEN, VANDAAG, NIEUW_VANAF, grensIndex, termijn, WEEKDAGEN, GRENS_LABEL, fmtDatum, fmtKort, fmtDag, dagKop, bronSpan, fmtTijdstip, nl, hoofd, klein, ico, sortKey, load, uitslagPill, uniek, soortTag, extLink, zaakVanNr, actVanNr, verslagVan, ppVanId, ppBij, minderBeweging, opsomming, telwoord, gaatOverHtml, per, dagKort, stemStatus, tagChip, tagChips, opAgenda, statusPill, onthoud, laadTeksten, motiesEnAmendementen, eersteIndiener, naamFractie, indienerKort, APPRECIATIES, appreciatie, stukHref, wetsvoorstellenTK, wetNr, onderwerpZin, onderwerpKlein });
+  window.MRKern = Object.assign(K, { deelKnoppen, dossierRegel, S, minKort, $, esc, MAANDEN_KORT, MAANDEN, VANDAAG, NIEUW_VANAF, grensIndex, termijn, WEEKDAGEN, GRENS_LABEL, fmtDatum, fmtKort, fmtDag, dagKop, bronSpan, fmtTijdstip, nl, hoofd, klein, ico, sortKey, load, uitslagPill, uniek, soortTag, extLink, zaakVanNr, actVanNr, verslagVan, ppVanId, ppBij, minderBeweging, opsomming, telwoord, gaatOverHtml, per, dagKort, stemStatus, tagChip, tagChips, opAgenda, statusPill, onthoud, laadTeksten, motiesEnAmendementen, eersteIndiener, naamFractie, indienerKort, APPRECIATIES, appreciatie, stukHref, wetsvoorstellenTK, wetNr, onderwerpZin, onderwerpKlein });
 })();

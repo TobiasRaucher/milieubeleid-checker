@@ -131,7 +131,7 @@
     return { html: `<h1>Zoeken</h1><div id="zoekres" aria-live="polite"></div>`, bind: renderZoekResultaten };
   }
   // dezelfde soorten en namen als het menu Documenten; vergaderingen en toezeggingen vallen onder Agenda
-  const ZOEK_CATS = [["", "Alles"], ["agenda", "Agenda"], ["wetgeving", "Wetgeving"], ["moties", "Moties"], ["amendementen", "Amendementen"], ["kamervragen", "Vragen en antwoorden"], ["kamerbrieven", "Kamerbrieven"], ["kerndocumenten", "Kerndocumenten"]];
+  const ZOEK_CATS = [["", "Alles"], ["agenda", "Agenda"], ["dossiers", "Dossiers"], ["wetgeving", "Wetgeving"], ["moties", "Moties"], ["amendementen", "Amendementen"], ["kamervragen", "Vragen en antwoorden"], ["kamerbrieven", "Kamerbrieven"], ["kerndocumenten", "Kerndocumenten"]];
 
   function renderZoekResultaten() {
     const el = $("#zoekres");
@@ -157,7 +157,7 @@
     const uit = Z.zoek(q, { wie: P.get("wie") || "" });
     if (P.get("wie") && !uit.wie) history.replaceState(null, "", zoekUrl({ wie: "" }));
     const alle = voegSamen(uit.resultaten);
-    const isKomend = (r) => zoekWanneer(r.doc) >= VANDAAG;
+    const isKomend = (r) => r.doc.cat !== "dossiers" && zoekWanneer(r.doc) >= VANDAAG;
     const vanaf = periodeVan(periode);
     const binnen = vanaf ? alle.filter((r) => isKomend(r) || (r.doc.datum && sortKey(r.doc.datum) >= vanaf)) : alle;
     const tel = Object.fromEntries(ZOEK_CATS.map(([c]) => [c, c ? binnen.filter((r) => r.doc.menu === c).length : binnen.length]));

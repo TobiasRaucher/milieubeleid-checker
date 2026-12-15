@@ -107,7 +107,7 @@ for (const [q, test] of SOORT_TESTS) {
 const TH = T.tagsVoor(D.T, D);
 const getagd = D.zaken.find((x) => TH.zaak(x).length);
 // documentsoorten: één lijst (tags.js); daarbuiten alleen vergaderingen, eigen mijlpalen en toezeggingen
-const SOORTEN = ["Wetsvoorstel", "Amendement", "Motie", "Kabinetsplan", "Begroting", "Kamerbrief", "Kamervraag", "Commissievraag", "Rapport", "Wet", "Rechtspraak", "Schriftelijk overleg"];
+const SOORTEN = ["Wetsvoorstel", "Amendement", "Motie", "Kabinetsplan", "Begroting", "Kamerbrief", "Kamervraag", "Commissievraag", "Rapport", "Wet", "Rechtspraak", "Schriftelijk overleg", "Dossier"];
 const extra = [
   ["documentsoorten volgens de lijst", () => z.docs.filter((d) => !["agenda", "debatten", "toezeggingen"].includes(d.cat)).every((d) => SOORTEN.includes(d.soort.replace(/, Eerste Kamer$/, "")))],
   ["zoekresultaat heeft dezelfde onderwerpen als de site", () => { const r = z.zoek(getagd.nummer).resultaten.find((x) => x.doc.id === "zaak:" + getagd.nummer); return r && r.doc.tags.join() === TH.zaak(getagd).join(); }],
@@ -126,6 +126,9 @@ const extra = [
   // synoniemen tellen één keer: een stuk met kernenergie in de titel staat in de top 10
   // een exact nummer zet zijn item voorop: Kamerstuk van een wetsvoorstel, zaak, document
   ["Kamerstuk 37052 -> wetsvoorstel", () => { const r = z.zoek("37052").resultaten[0]; return r?.exact && r.doc.link === "#wetgeving/37052"; }],
+  ["Kamerstuk 33576 -> dossier", () => { const r = z.zoek("33576").resultaten[0]; return r?.exact && r.doc.link === "#dossiers/33576"; }],
+  ["21501-08 -> dossier", () => { const r = z.zoek("21501-08").resultaten[0]; return r?.exact && r.doc.titel === "Milieuraad"; }],
+  ["dossier natuurbeleid: alleen dossiers", () => { const r = z.zoek("dossier natuurbeleid").resultaten; return r.length > 0 && r.every((x) => x.doc.soort === "Dossier"); }],
   ["zaaknummer -> die motie", () => { const m = D.zaken.find((x) => x.soort === "Motie"); const r = z.zoek(m.nummer.toLowerCase()).resultaten[0]; return r?.exact && r.doc.id === "zaak:" + m.nummer; }],
   ["documentnummer -> dat stuk", () => { const x = D.stukken[0]; const r = z.zoek(x.id).resultaten[0]; return r?.exact && r.doc.id === "stuk:" + x.id; }],
   ["kernenergie: titeltreffers bovenaan", () => z.zoek("kernenergie").resultaten.slice(0, 10).filter((r) => r.inTitel).length >= 8],

@@ -327,6 +327,34 @@
   // commissieverzoek zonder aanhef: "Aan de minister van X - Verzoek om ..." -> "Verzoek om ..."
   const verzoekTitel = (v) => String(v.onderwerp || "").replace(/^Aan [^-]+?\s*-\s*/i, "");
 
+  /* ---------- Dossiers ----------
+     De officiële Kamerstukdossiers van alle zaken en stukken op de site, per nummer met toevoeging ("21501-08"): titel, aantal bestanden
+     en de laatste dag met activiteit. wet: het dossier van een wetsvoorstel; dat staat onder Wetgeving en niet op de pagina Dossiers. */
+  // de Eerste Kamer schrijft "37020 XIV", de Tweede Kamer 37020 met toevoeging XIV
+  const dossierNr = (d) => kamerstuk(d).replace(/\s+/g, "-");
+  // "Vaststelling van de begrotingsstaten van het Ministerie van X (XXIII) voor het jaar 2027" -> "Begroting X 2027"; de rest houdt zijn officiële titel
+  const dossierTitel = (titel) => {
+    const m = /^Vaststelling van de begrotingssta(?:at|ten) (?:van|voor) (.+) voor het jaar (\d{4})$/.exec(titel);
+    return m ? `Begroting ${m[1].replace(/ \([^)]*\)/g, "").replace(/de begrotingsstaat van /, "").replace(/^(het )?(Ministerie van )?/, "")} ${m[2]}` : titel;
+  };
+  const inDossier = (x, nr) => (x.dossiers || []).some((d) => dossierNr(d) === nr);
+  function dossiers(data) {
+    const wetten = new Set((data.zaken || []).filter((z) => /wetgeving/i.test(z.soort)).flatMap((z) => (z.dossiers || []).map(dossierNr)));
+    const per = new Map();
+    for (const x of [...(data.zaken || []), ...(data.stukken || [])]) {
+      const dag = x.stemtelling?.datum || x.gestartOp || x.datum || "";
+      for (const d of x.dossiers || []) {
+        const nr = dossierNr(d), oud = per.get(nr) || { nr, aantal: 0, laatste: "", wet: wetten.has(nr) };
+        // de titel is soms op twee manieren geschreven: die van de Tweede Kamer gaat voor, daarna die bij het nieuwste bestand
+        const rang = `${x.kamer ? 0 : 1}${dag}`;
+        if (d.titel && rang > (oud.rang || "")) { oud.officieel = d.titel.replace(/\s+/g, " ").trim(); oud.rang = rang; }
+        per.set(nr, { ...oud, aantal: oud.aantal + 1, laatste: dag > oud.laatste ? dag : oud.laatste });
+      }
+    }
+    for (const d of per.values()) d.titel = dossierTitel(d.officieel ||= `Kamerstuk ${d.nr}`);
+    return per;
+  }
+
   // dossiers van een zaak of stuk als "21501-08 Milieuraad": de regels voor onderwerpen lezen nummer en titel
   const dossierTekst = (x) => (x.dossiers || []).map((d) => `${kamerstuk(d)} ${d.titel || ""}`);
 
@@ -393,6 +421,8 @@
       stuk: onthoud((x) => T.voorstel(stukTitel(x), [], ds(x)), (x) => x.id),
       verzoek: onthoud((v) => T.voorstel(verzoekTitel(v), []), (v) => v.id),
       agenda: (i) => T.voorstel(i.titel, []),
+      // een Kamerstukdossier zelf (dossiers()), niet de onderwerpen van al zijn bestanden
+      dossier: onthoud((d) => T.voorstel(d.titel, [], [`${d.nr} ${d.officieel}`]), (d) => d.nr),
       // met de hand ingevuld; een thema (sectoroverstijgend) mag ook, maar is geen tag
       kerndoc: (d) => { const l = (d.tags || []).filter((s) => PER_TAG.has(s)); return { tags: sorteer(l.filter((s) => PER_TAG.get(s).thema !== s)), alle: metThemas(l) }; },
       // een procedurevergadering heeft de onderwerpen van de brieven op haar agenda, niet van alle agendapunten bij elkaar
@@ -460,5 +490,5 @@
     return `https://www.tweedekamer.nl/zoeken?q=${encodeURIComponent(z.nummer)}`;
   }
 
-  return { THEMAS, TAGS, SOORTEN, maak, tkUrl, kerndocumenten, kerndocReeksen, metRapport, norm, agendaSleutel, bronItems, tagsVoor, sortKey, onthoud, samenvattingPerActiviteit, eigenAgenda, begrotingsMomenten, lijstHref, onderwerpHref, motieHref, wetHref, achternaam, korteTitel, stukTitel, stukSoort, kerndocSoort, kamerstukLabel, verzoekTitel, typeNaam, AGENDA_TYPES, AGENDA_TYPE_GROEP, agendaType, kamerstuk, fractie, isDebat, dagNL };
+  return { THEMAS, TAGS, SOORTEN, maak, tkUrl, kerndocumenten, kerndocReeksen, metRapport, norm, agendaSleutel, bronItems, tagsVoor, sortKey, onthoud, samenvattingPerActiviteit, eigenAgenda, begrotingsMomenten, lijstHref, onderwerpHref, motieHref, wetHref, achternaam, korteTitel, stukTitel, stukSoort, kerndocSoort, kamerstukLabel, verzoekTitel, typeNaam, AGENDA_TYPES, AGENDA_TYPE_GROEP, agendaType, kamerstuk, dossierNr, dossierTitel, dossiers, inDossier, OB_DOSSIER, fractie, isDebat, dagNL };
 });

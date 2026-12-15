@@ -224,6 +224,10 @@
         });
       }
     }
+    // Kamerstukdossiers, op titel en nummer; wetsvoorstellen staan er al als wetsvoorstel in
+    for (const d of MRTags.dossiers(D).values()) if (!d.wet) add({
+      id: "dossier:" + d.nr, cat: "dossiers", menu: "dossiers", soort: "Dossier", datum: d.laatste, titel: d.titel, tekst: j([d.nr, d.officieel !== d.titel && d.officieel]), link: "#dossiers/" + encodeURIComponent(d.nr), extern: false, tags: TH && TH.dossier(d),
+    });
     // dubbele id's (zelfde agendaregel) overslaan
     const gezien = new Set();
     return docs.filter((d) => (gezien.has(d.id) ? false : (gezien.add(d.id), true)));
@@ -246,11 +250,12 @@
     [["rondetafelgesprek", "rondetafelgesprekken", "rondetafel"], "rondetafelgesprekken", (d) => /Rondetafel/.test(d.soort)],
     [["debat", "debatten", "vergadering", "vergaderingen"], "vergaderingen", (d) => d.cat === "debatten"],
     [["wetsvoorstel", "wetsvoorstellen"], "wetsvoorstellen", (d) => /^Wetsvoorstel/.test(d.soort)],
+    [["dossier", "dossiers"], "dossiers", (d) => d.cat === "dossiers"],
     [["agenda"], "agenda", (d) => d.cat === "agenda"],
     [["toezegging", "toezeggingen"], "toezeggingen", (d) => d.cat === "toezeggingen"],
     [["kerndocument", "kerndocumenten"], "kerndocumenten", (d) => d.cat === "kerndocumenten"],
   ];
-  const CAT_GEWICHT = { debatten: 1.25, wetgeving: 1.4, moties: 1, stukken: 1, agenda: 1.05, toezeggingen: 1, kerndocumenten: 1.3 };
+  const CAT_GEWICHT = { debatten: 1.25, wetgeving: 1.4, moties: 1, stukken: 1, dossiers: 1.2, agenda: 1.05, toezeggingen: 1, kerndocumenten: 1.3 };
 
   function maak(D, synoniemen) {
     const docs = bouwDocumenten(D);
@@ -369,7 +374,7 @@
       }).sort((a, b) => b.score - a.score);
     }
 
-    const exactDoc = (nr) => (/^\d{5}$/.test(nr) ? docs.find((d) => d.cat === "wetgeving" && d.link === "#wetgeving/" + nr)
+    const exactDoc = (nr) => perId.get("dossier:" + nr) || (/^\d{5}$/.test(nr) ? docs.find((d) => d.cat === "wetgeving" && d.link === "#wetgeving/" + nr)
       : /^\d{4}Z\d+$/.test(nr) ? perId.get("zaak:" + nr) || docs.find((d) => d.zaak === nr)
       : /^\d{4}D\d+$/.test(nr) ? perId.get("stuk:" + nr) : null);
     function zoek(q, opts = {}) {

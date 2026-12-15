@@ -407,6 +407,11 @@
 
     // de rij van een Kamerbrief, vraag of antwoord op de site (stukRij), één keer per geladen data
     let _rij = null;
+    // de Kamerstukdossiers (MRTags.dossiers), één keer; dossierHref: de pagina van een dossier of zijn wetsvoorstel, "" als het niet op de site staat
+    let _dossiers = null;
+    const dossiers = () => _dossiers ||= MRTags.dossiers(data);
+    const dossierHref = (d) => { const x = dossiers().get(MRTags.dossierNr(d)); return !x ? "" : x.wet ? `#wetgeving/${x.nr.split("-")[0]}` : `#dossiers/${encodeURIComponent(x.nr)}`; };
+
     const rijVan = (x) => (_rij ||= stukRij(data.stukken || []))(x);
 
     // Net binnen: wat er net is gebeurd, nieuwste eerst. Alleen datums op de dag nauwkeurig en niet in de toekomst; geen tijden in de data,
@@ -565,7 +570,7 @@
       }).map((x) => ({ ...x, voorhang: true, onderwerp: (x.onderwerp || x.titel).replace(/^Voorhang\s+/i, "").replace(/^./, (c) => c.toUpperCase()) }));
     })();
 
-    return { wetStb, wetActiviteiten, wetFase, wetFaseDatums, wetStatus, wetStappen, ingediendBij, motiesBij, stemStand, rijVan, netBinnen, samenvattingVan, kerndoc, verwijzingen: verwijzingenVan, tijdlijn, stemItems, komend, aangevraagd, tweeminuten, voorhang };
+    return { wetStb, wetActiviteiten, wetFase, wetFaseDatums, wetStatus, wetStappen, ingediendBij, motiesBij, stemStand, rijVan, dossiers, dossierHref, netBinnen, samenvattingVan, kerndoc, verwijzingen: verwijzingenVan, tijdlijn, stemItems, komend, aangevraagd, tweeminuten, voorhang };
   }
 
   return { maak, amvbFase, VOORHANG_DAGEN, soortTekst, commissieWaarden, COMMISSIES_VAST, ENKELVOUD, vervaltAangehouden, naReces, recesOp, volgordeKey, opK, stemTabellen, kamerstukkenVan, plusDagen, tijdNL, actTijd, commissieNaam, tkActLink, tkPlenair, wetDelen, docDelen, verwijzingen, ANTWOORD_TERMIJN, dagenTot, vraagStand, zonderVoorletters, GEEN_ANTWOORD, isVraag, isBrief, vraagRijen, stukRij, WET_FASEN, WET_STAPPEN, AFGEDAAN };

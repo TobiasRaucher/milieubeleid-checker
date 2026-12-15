@@ -43,6 +43,8 @@ const blok = [
   `${IN}<ul class="noscript-onderwerpen">`,
   ...M.THEMAS.map((t) => { const l = per.get(t.slug), tags = M.TAGS.filter((x) => x.thema === t.slug); return `${IN}  <li><b>${esc(t.label)}</b>: ${l.length ? `${nl(l.length)} ${l.length === 1 ? "item" : "items"} (${esc(telRegel(l))})` : "nog geen items"}. ${esc(t.description)}${tags.length > 1 ? ` Onderwerpen: ${tags.map((x) => `${esc(x.label)} (${nl(per.get(x.slug).length)})`).join(", ")}.` : ""}</li>`; }),
   `${IN}</ul>`,
+  `${IN}<h2>Dossiers</h2>`,
+  `${IN}<p>${nl([...M.dossiers(data).values()].filter((d) => !d.wet).length)} officiële Kamerstukdossiers met minstens één bestand op deze site.</p>`,
 ].join("\n");
 
 const pad = path.join(ROOT, "index.html");

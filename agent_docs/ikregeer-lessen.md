@@ -131,7 +131,7 @@ C1, C3, C4, C5 and C6 are safe to start with. Propose C8, C2 and C7 to Tobias to
 - Purple accent, party colour per fractie, filled pills (AANGENOMEN), uppercase tracked labels. DESIGN.md forbids them: Don't 4, 5 and 7.
 - Promotion blocks and the marketing home page. Overzicht stays measurement plus parliament (DESIGN.md "Template check").
 - Accounts, follow buttons, feed, chat, "Wrapped". They are out of scope.
-- Dossier pages, filters and labels. They are "Bewust weg"; the Kamerstuk page (`#wetgeving/<nr>`) is our version.
+- Hand-made dossier filters and labels. They are "Bewust weg". Official Kamerstukdossiers have pages since 15 Dec 2026 (`#dossiers/<nummer>`).
 - Sorting the party list by seats. MilieuRadar gives every fractie equal weight, so it stays alphabetical.
 - A Per fractie or Kamerlid page. It is "Bewust weg"; A7 is the allowed alternative.
 

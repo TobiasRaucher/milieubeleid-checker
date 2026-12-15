@@ -16,7 +16,7 @@ Een pagina geeft html terug, of `{ html, bind }` als er na het tekenen nog iets 
 
 ## Kop en navigatie (sinds 17 nov 2026)
 
-- Tabs: Overzicht, Agenda, Onderwerpen en Documenten (menu van vier kolommen met elk een kleine grijze kop en al zijn pagina's eronder, sinds 13 dec 2026; `KOLOMMEN` in tabel.js is de enige bron voor de menuregels en welke regel `aria-current` heeft; de menuregels worden daaruit getekend in `#docmenu`: Wetgevingsproces (Geldende wetten `#wetgeving/wetten`, Wetsvoorstellen `#wetgeving`, Amendementen, Moties, AMvB's `#amvbs`), Vanuit het kabinet (Kabinetsplannen, Begrotingen, Kamerbrieven), Vanuit de Kamer (Kamervragen, Commissievragen `#verzoeken`, Initiatiefnota's), Achtergrond en inbreng (Rapporten, Position papers, Rechtspraak, Petities `#petities`); elke pagina heeft de naam van zijn kolom als `h1` en de pagina's van die kolom als schakelaar op de titelrij (`kolomPagina()` in tabel.js; alle tabs van de kolom staan er altijd, ook lege (sinds 13 dec 2026), bij één pagina geen schakelaar; Debatten en Gesprekken hebben een gewone titel; `#feitelijk` gaat naar `#verzoeken?vorm=Feitelijke%20vragen` (Vorm is daar een filter: Commissieverzoek of Feitelijke vragen); Debatten en Gesprekken staan niet in het menu; het menu opent bij hover (na 100 ms), klik of pijl omlaag; elke routewissel sluit het), dan
+- Tabs: Overzicht, Agenda, Onderwerpen, Dossiers en Documenten (menu van vier kolommen met elk een kleine grijze kop en al zijn pagina's eronder, sinds 13 dec 2026; `KOLOMMEN` in tabel.js is de enige bron voor de menuregels en welke regel `aria-current` heeft; de menuregels worden daaruit getekend in `#docmenu`: Wetgevingsproces (Geldende wetten `#wetgeving/wetten`, Wetsvoorstellen `#wetgeving`, Amendementen, Moties, AMvB's `#amvbs`), Vanuit het kabinet (Kabinetsplannen, Begrotingen, Kamerbrieven), Vanuit de Kamer (Kamervragen, Commissievragen `#verzoeken`, Initiatiefnota's), Achtergrond en inbreng (Rapporten, Position papers, Rechtspraak, Petities `#petities`); elke pagina heeft de naam van zijn kolom als `h1` en de pagina's van die kolom als schakelaar op de titelrij (`kolomPagina()` in tabel.js; alle tabs van de kolom staan er altijd, ook lege (sinds 13 dec 2026), bij één pagina geen schakelaar; Debatten en Gesprekken hebben een gewone titel; `#feitelijk` gaat naar `#verzoeken?vorm=Feitelijke%20vragen` (Vorm is daar een filter: Commissieverzoek of Feitelijke vragen); Debatten en Gesprekken staan niet in het menu; het menu opent bij hover (na 100 ms), klik of pijl omlaag; elke routewissel sluit het), dan
   een zoekveld dat altijd zichtbaar is (`/` zet de cursor erin) en de stempel "Bijgewerkt". "Over" staat in de footer.
 - Op alle documentpagina's is Documenten actief en heeft de menuregel `aria-current` (`route()`, `kdGroep()`).
 - Kop en bediening zijn sinds 17 nov 2026 50% groter (`--h-klein` 48, tabelkop `--h-control` 56); tabeltekst weer 15/14 (zie DESIGN.md).
@@ -35,6 +35,16 @@ Een pagina geeft html terug, of `{ html, bind }` als er na het tekenen nog iets 
 | `#stukken` | `#vragen` |
 | `#documenten/<groep>…` | `#kerndocumenten/<groep>…` |
 | `#kerndocumenten/ramingen`, `#kerndocumenten/advies` | `#kerndocumenten/rapporten` (sinds 20 nov 2026) |
+
+## Dossiers (`dossiers.js`, sinds 15 dec 2026)
+
+- `MRTags.dossiers(data)` (in de site `S.regels.dossiers()`): elk Kamerstukdossier van een zaak of stuk, per nummer met toevoeging (`dossierNr()`; de Eerste
+  Kamer schrijft `37020 XIV`, dat wordt `37020-XIV`). Een toevoeging is een eigen dossier. De titel van de Tweede Kamer gaat voor; alleen een begroting wordt ingekort (`dossierTitel()`).
+- `#dossiers`: alle dossiers behalve die van een wetsvoorstel (`wet: true`); `#dossiers/<nummer>` van een wetsvoorstel gaat naar `#wetgeving/<nummer>`.
+- `#dossiers/<nummer>?type=<param>`: de bestaande tabellen (`ONDERDELEN`, ook van de themapagina), beperkt tot het dossier. Bestanden is precies de som van die tabellen (`tests/regelstest.js`).
+- De onderwerpen van een dossier komen uit zijn titel en nummer (`TH.dossier`), niet uit zijn bestanden.
+- `dossierRegel(d)` (kern.js) linkt een Kamerstuk in een uitgeklapte rij naar het dossier of het wetsvoorstel.
+- De bron is officielebekendmakingen.nl: tweedekamer.nl heeft geen pagina per dossier.
 
 ## Onderwerpen
 

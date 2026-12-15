@@ -3,9 +3,9 @@
 (function () {
   "use strict";
   const { ANTWOORD_TERMIJN, GEEN_ANTWOORD, dagenTot, isBrief, vraagRijen: maakVraagRijen } = window.MRRegels;
-  const { S, VANDAAG, actVanNr, esc, extLink, fmtKort, hoofd, ico, indienerKort, klein, naamFractie, nl, onthoud, opsomming, ppBij, uniek, verslagVan } = window.MRKern;
+  const { S, VANDAAG, actVanNr, dossierRegel, esc, extLink, fmtKort, hoofd, ico, indienerKort, klein, naamFractie, nl, onthoud, opsomming, ppBij, uniek, verslagVan } = window.MRKern;
   const { docKnop, docRegel, mlinks } = window.MRDocument;
-  const { fractie, kamerstuk, stukSoort, typeNaam } = window.MRTags;
+  const { fractie, stukSoort, typeNaam } = window.MRTags;
   const { fractieFilter, hashQuery, kolomPagina, leegCel, nlSort, opVolgorde, statusPunt, tagFilter, tagKolom } = window.MRTabel;
   /* ---------- Vragen & Brieven ---------- */
   // Kamerbrieven, Kamervragen en antwoorden daarop (data/tk/stukken.json). Een vraag en haar antwoord delen het zaaknummer
@@ -56,7 +56,7 @@
     const ds = x.dossiers || [];
     return `<div class="mdetail">
       <p>Document <span class="mono">${esc(x.id)}</span> · ${fmtKort(x.datum)}${x.ondertekenaar ? `; antwoorden van ${esc(x.ondertekenaar)}${x.functie ? ` (${esc(x.functie)})` : ""}` : ""}</p>
-      ${ds.length ? `<div class="mstemming"><p class="mtelling">Kamerstuk</p><ul class="mstappen">${ds.map((d) => `<li><span class="mono">${esc(kamerstuk(d))}</span> ${esc(d.titel || "")}</li>`).join("")}</ul></div>` : ""}
+      ${ds.length ? `<div class="mstemming"><p class="mtelling">Kamerstuk</p><ul class="mstappen">${ds.map((d) => `<li>${dossierRegel(d)}</li>`).join("")}</ul></div>` : ""}
       ${mlinks(docKnop({ ...x, titel: x.onderwerp || x.titel }, "Lees vragen en antwoorden", ""), extLink(x.link, "Bekijk op tweedekamer.nl"))}
       ${bijlagenBlok([x])}
     </div>`;
@@ -140,7 +140,7 @@
       const verz = x.zaak ? (S.data.verzoeken || []).filter((v) => v.antwoorden.some((a) => a.zaak === x.zaak)) : [];
       return `<div class="mdetail">
         <p>${x.kamer ? `${esc(x.ekSoort || "Kamerstuk")} aan de Eerste Kamer · ` : ""}Document <span class="mono">${esc(x.id)}</span> · ${fmtKort(x.datum)}${x.ondertekenaar ? `, ondertekend door ${esc(x.ondertekenaar)}${x.functie ? ` (${esc(x.functie)})` : ""}` : ""}</p>
-        ${ds.length ? `<div class="mstemming"><p class="mtelling">Kamerstuk</p><ul class="mstappen">${ds.map((d) => `<li><span class="mono">${esc(kamerstuk(d))}</span> ${esc(d.titel || "")}</li>`).join("")}</ul></div>` : ""}
+        ${ds.length ? `<div class="mstemming"><p class="mtelling">Kamerstuk</p><ul class="mstappen">${ds.map((d) => `<li>${dossierRegel(d)}</li>`).join("")}</ul></div>` : ""}
         ${verz.length ? `<div class="mstemming"><p class="mtelling">Op verzoek van</p><ul class="mstappen">${verz.map((v) => `<li><span class="datum">${fmtKort(v.datum)}</span> Commissie ${esc(commissieKort(v))}: <a href="#vragen?open=${encodeURIComponent(v.id)}">${esc(window.MRTags.verzoekTitel(v))}</a></li>`).join("")}</ul></div>` : ""}
         ${(x.besluiten || []).length ? `<div class="mstemming"><p class="mtelling">Besluit commissie</p><ul class="mstappen">${x.besluiten.map((b) => `<li><span class="datum">${fmtKort(b.datum)}</span> <a href="#agenda/a-${encodeURIComponent(b.activiteit)}">Procedurevergadering ${esc(b.commissie)}</a>: ${b.teksten.map(esc).join(" ")}</li>`).join("")}</ul></div>` : ""}
         ${mlinks(docKnop({ ...x, titel: x.onderwerp || x.titel }, "Lees de brief", ""), extLink(x.link, x.kamer ? "Bekijk op officielebekendmakingen.nl" : "Bekijk op tweedekamer.nl"))}
@@ -323,7 +323,7 @@
       const acts = x.activiteiten.map(actVanNr).filter(Boolean);
       return `<div class="mdetail">
         <p>Zaak <span class="mono">${esc(x.id)}</span> · ingediend ${fmtKort(x.datum)}${x.indieners.length ? ` door ${x.indieners.map(naamFractie).join(", ")}` : ""}</p>
-        ${x.kamerstuk ? `<div class="mstemming"><p class="mtelling">Kamerstuk</p><ul class="mstappen"><li><span class="mono">${esc(x.kamerstuk)}</span> ${esc(((x.dossiers || [])[0] || {}).titel || "")}</li></ul></div>` : ""}
+        ${(x.dossiers || []).length ? `<div class="mstemming"><p class="mtelling">Kamerstuk</p><ul class="mstappen"><li>${dossierRegel(x.dossiers[0])}</li></ul></div>` : ""}
         ${acts.length ? `<div class="mstemming"><p class="mtelling">Behandeling</p><ul class="mstappen">${acts.map((a) => `<li><span class="datum">${fmtKort(a.Datum)}</span> <a href="#agenda/a-${esc(a.Nummer)}">${esc(typeNaam(a.Soort))}: ${esc(a.Onderwerp)}</a></li>`).join("")}</ul></div>` : ""}
         ${mlinks(x.document ? docKnop({ ...x.document, titel: x.onderwerp }, "Lees de initiatiefnota", "") : "", extLink(x.link, "Bekijk op tweedekamer.nl"))}
       </div>`;

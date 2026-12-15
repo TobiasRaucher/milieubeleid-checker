@@ -10,13 +10,14 @@
   const { zoeken, bindZoekveld, zoekVraag } = window.MRZoekpagina;
   const { agenda, komtEraan, komendNu, motieItems } = window.MRAgenda;
   // pagina's per familie (assets/moties.js, wetgeving.js, documenten.js, kerndocumenten.js) en de gedeelde tabelhelpers (assets/tabel.js)
-  const { BRIEF_DEF, FV_SOORT, SO_SOORT, VRAAG_DEF, VRAAG_PAGINAS, amvbsPagina, debattenPagina, gesprekkenPagina, initiatiefnotasPagina, petitiesPagina, positionpapersPagina, vraagPaginaVoor, vragenBrieven, vragenstellerKort } = window.MRDocumenten;
-  const { WET_DEF, wetgeving } = window.MRWetgeving;
+  const { FV_SOORT, SO_SOORT, VRAAG_PAGINAS, amvbsPagina, debattenPagina, gesprekkenPagina, initiatiefnotasPagina, petitiesPagina, positionpapersPagina, vraagPaginaVoor, vragenBrieven, vragenstellerKort } = window.MRDocumenten;
+  const { wetgeving } = window.MRWetgeving;
   const { KOLOMMEN, hashQuery, kruimel, tabelPagina } = window.MRTabel;
-  const { ingediendNaam, motieDef, moties } = window.MRMoties;
-  const { kdGroep, kerndocDef, kerndocumentenPagina } = window.MRKerndocumenten;
+  const { ingediendNaam, moties } = window.MRMoties;
+  const { kdGroep, kerndocumentenPagina } = window.MRKerndocumenten;
   const { onderwerpZin } = window.MRKern;
-  // S.TH en S.regels worden pas in init() gezet: definities die bij het laden worden gemaakt (WET_DEF, BRIEF_DEF) lezen ze daarom in een pijlfunctie
+  const { ONDERDELEN, dossiersPagina } = window.MRDossiers;
+  // S.TH en S.regels worden pas in init() gezet: definities die bij het laden worden gemaakt (WET_DEF in wetgeving.js, BRIEF_DEF in documenten.js) lezen ze daarom in een pijlfunctie
   async function init() {
     // shortcut: alle data in één keer (17 nov 2026: ~8 MB, ~0,8 MB met gzip, zaken.json parsen ~30 ms); per pagina laden pas
     // als de data flink groeit of de eerste weergave merkbaar traag wordt (audit .impeccable/audit/, P2 "All data loads up front")
@@ -172,6 +173,8 @@
     // Ramingen en Adviezen zijn sinds 20 nov 2026 samen Rapporten
     if (/^kerndocumenten\/(ramingen|advies)$/.test(pad)) return "#kerndocumenten/rapporten";
     if (tab === "wetgeving" && pad.includes("/") && pad !== "wetgeving/wetten" && !/^wetgeving\/\d+$/.test(pad)) return "#wetgeving";
+    // het dossier van een wetsvoorstel is de pagina van dat wetsvoorstel
+    if (tab === "dossiers" && pad.includes("/")) { const d = S.regels.dossiers().get(decodeURIComponent(pad.split("/")[1])); if (d?.wet) return `#wetgeving/${d.nr.split("-")[0]}`; }
     if (tab === "toezeggingen" || tab === "fracties") return "#agenda?terugblik=1";
     // tot 15 dec 2026 heette Onderwerpen "Thema's", en het filter "thema"; de slugs van de thema's zijn gelijk gebleven
     if (tab === "themas") return "#onderwerpen" + location.hash.slice("#themas".length);
@@ -192,6 +195,7 @@
   const PAGINAS = {
     overzicht: { view: overzicht },
     onderwerpen: { view: onderwerpenPagina, eigenPad: true, titel: (sub) => (sub ? `${S.T.thema(sub)?.label || "Onderwerp niet gevonden"} · Onderwerpen` : "Onderwerpen") },
+    dossiers: { view: dossiersPagina, eigenPad: true, titel: (sub) => { const d = sub && S.regels.dossiers().get(decodeURIComponent(sub)); return sub ? `${d ? d.titel : "Dossier niet gevonden"} · Dossiers` : "Dossiers"; } },
     agenda: { view: agenda, titel: "Agenda", eigenPad: true },
     wetgeving: { view: wetgeving, titel: (sub) => (/^\d+$/.test(sub) ? `Kamerstuk ${sub} · Wetsvoorstellen` : sub === "wetten" ? "Geldende wetten" : "Wetsvoorstellen"), doc: true, eigenPad: true }, moties: { view: moties, titel: (sub) => motieTitel(sub, "Moties"), doc: true, eigenPad: true },
     amendementen: { view: moties, titel: (sub) => motieTitel(sub, "Amendementen"), doc: true, eigenPad: true },
@@ -229,7 +233,7 @@
     _vorigeTab = tab;
     zetKopHoogte(); zetGlij(!eerste);
     // Onderwerpen: overzicht en detail zijn aparte pagina's binnen dezelfde tab, dus ook daartussen bovenaan beginnen (of herstellen bij terug/vooruit)
-    const themaWissel = ["onderwerpen", "wetgeving", "moties", "amendementen", "brieven", "vragen", "verzoeken", "debatten", "gesprekken", "positionpapers", "amvbs", "petities", "initiatiefnotas"].includes(tab) && pad !== _vorigPad && !eerste;
+    const themaWissel = ["onderwerpen", "dossiers", "wetgeving", "moties", "amendementen", "brieven", "vragen", "verzoeken", "debatten", "gesprekken", "positionpapers", "amvbs", "petities", "initiatiefnotas"].includes(tab) && pad !== _vorigPad && !eerste;
     if ((tabGewisseld && !eerste && !pad.includes("/")) || themaWissel) {
       const bewaard = _klik ? null : _scrollBij.get(location.hash || "#overzicht");
       if (bewaard != null) setTimeout(() => window.scrollTo(0, bewaard), 0);
@@ -373,14 +377,6 @@
   }
   // Themapagina: een rij met de tags van het thema (niets gekozen: het hele thema) en een schakelaar tussen Overzicht (Net binnen en
   // Komt eraan) en de documentsoorten: dezelfde tabellen als op hun eigen pagina, zonder kolom Onderwerp.
-  const THEMA_TABS = [
-    { param: "wetten", label: "Wetten", def: () => WET_DEF, hint: "Zoek op titel, Kamerstuknummer of indiener", alle: "Wetsvoorstellen" },
-    { param: "amendementen", label: "Amendementen", def: () => motieDef("amendementen"), hint: "Zoek op onderwerp, Kamerlid of Kamerstuknummer", alle: "Amendementen" },
-    { param: "moties", label: "Moties", def: () => motieDef("moties"), hint: "Zoek op onderwerp, Kamerlid of Kamerstuknummer", alle: "Moties" },
-    { param: "kamerbrieven", label: "Kamerbrieven", def: () => BRIEF_DEF, hint: "Zoek op onderwerp of Kamerstuk", alle: "Kamerbrieven" },
-    { param: "kamervragen", label: "Vragen en antwoorden", def: () => VRAAG_DEF, hint: "Zoek op onderwerp, Kamerlid of ministerie", alle: "Vragen en antwoorden" },
-    { param: "kerndocumenten", label: "Achtergrond", def: () => kerndocDef(null), hint: "Zoek op titel, afkorting, uitgever of kenmerk", alle: "Kerndocumenten" },
-  ];
   // een tabeldefinitie beperkt tot een thema of een paar tags (keuze): zonder kolom en filter Onderwerp, met het adres van de themapagina
   function themaDef(def, slug, param, keuze) {
     const { onderwerp, ...filters } = def.filters;
@@ -426,7 +422,7 @@
     // een thema met één tag (Zee) heeft geen rij: thema en tag zijn dan hetzelfde
     const gekozen = tags.length > 1 ? tags.filter((x) => (q.onderwerp || []).includes(x.slug)) : [], keuze = gekozen.length ? gekozen.map((x) => x.slug) : [slug];
     // welke onderdelen er zijn hangt af van het hele thema, zodat de schakelaar niet verandert bij een andere keuze
-    const tabs = THEMA_TABS.filter((tb) => themaDef(tb.def(), slug, tb.param, [slug]).rijen().length);
+    const tabs = ONDERDELEN.filter((tb) => themaDef(tb.def(), slug, tb.param, [slug]).rijen().length);
     let gevraagd = (q.type || [])[0] || "";
     if (gevraagd === "antwoorden") gevraagd = "kamervragen";
     const actief = tabs.find((tb) => tb.param === gevraagd) || null;

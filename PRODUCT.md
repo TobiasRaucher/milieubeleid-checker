@@ -37,7 +37,7 @@ The emissions chart ("Wat Nederland uitstoot", CBS and PBL figures against the l
 - Static site without a build step (`index.html`, `assets/`), published from `main` by GitHub Pages; data from a Python pipeline over the Tweede Kamer open data (`pipeline/`, `data/tk/`).
 - Pages: Overzicht, Thema's, Agenda, and under Documenten: Wetgeving, Moties, Amendementen, Kamervragen, Kamerbrieven and five Kerndocumenten groups; site-wide search.
 - Priority subject: the change of the Klimaatwet after the Klimaatzaak Bonaire.
-- Removed on purpose and not to be brought back without asking: see "Bewust weg" in `CLAUDE.md` (dossiers, Toezeggingen and Per fractie pages, kerncijfers on Overzicht, intro texts above tables, EU documents for now).
+- Removed on purpose and not to be brought back without asking: see "Bewust weg" in `CLAUDE.md` (hand-made dossiers, Toezeggingen and Per fractie pages, kerncijfers on Overzicht, intro texts above tables, EU documents for now).
 - Undecided: a signature visual for the site (the Meetlint idea was dropped on 17 Nov 2026); the rework of the themes.
 
 ## Brand Commitments

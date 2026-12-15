@@ -94,6 +94,7 @@ het GitHub-issue met label `controle` bij; bij een alarm wordt de run rood en st
 | `assets/moties.js` | Pagina's Moties en Amendementen (`window.MRMoties`: `motieDef`, `motieDetail`, `motiePagina`) | |
 | `assets/wetgeving.js` | Pagina's Wetsvoorstellen, Geldende wetten en de pagina per wetsvoorstel (`window.MRWetgeving`) | |
 | `assets/documenten.js` | Kamervragen, Commissievragen, Kamerbrieven, Debatten, Gesprekken, Position papers, AMvB's, Petities, Initiatiefnota's (`window.MRDocumenten`) | |
+| `assets/dossiers.js` | Pagina's Dossiers en per Kamerstukdossier; `ONDERDELEN`, de tabellen in de schakelaar van een dossier en een thema (`window.MRDossiers`) | |
 | `assets/document.js` | Documentweergave: pdf en Word in een venster (`docKnop`, `docRegel`, `mlinks`); tekst van moties en amendementen (`tekstBlok`, `vulTeksten`) | |
 | `assets/tags.js` | `THEMAS`, thematoekenning (`tagsVoor`: één bron voor site, zoeken en review), `MRTags.bronItems`, `tkUrl`, `kerndocumenten()`; gedeelde helpers (`korteTitel`, `kamerstuk`, `kamerstukLabel`, `stukSoort`, `agendaSleutel`, `eigenAgenda`, `samenvattingPerActiviteit`, `onthoud`, `sortKey`, `achternaam`, `lijstHref`, `motieHref`, `fractie`, `isDebat`, `typeNaam`, `dagNL`) | |
 | `assets/zoek.js` | Zoekindex (MiniSearch); gebruikt `tags.js` en `regels.js` | |
@@ -172,9 +173,9 @@ die periode voorbij is (`eigenAgenda()` in `tags.js`). `controle.py` meldt items
 - Een transcript samenvatten van een minder relevant debat (kost 30k tot 60k tokens).
 
 **Bewust weg** (op verzoek van Tobias; data blijft soms bestaan)
-- Dossiers (sinds 13 nov 2026): geen dossierfilters, -labels of -kaarten, ook niet op Wetgeving. Geen `dossiers`-veld
-  in samenvattingen. "Kamerstuk" (bv. `36169`) is geen dossier in deze zin en blijft overal staan; de pagina per
-  wetsvoorstel (`#wetgeving/<Kamerstuk>`, sinds 19 nov 2026, op verzoek) is dus geen dossierpagina.
+- Zelfgemaakte dossiers (sinds 13 nov 2026): geen eigen dossierindeling, -filters, -labels of -kaarten, en geen `dossiers`-veld in
+  samenvattingen. De officiële Kamerstukdossiers hebben sinds 15 dec 2026, op verzoek, een eigen pagina (`#dossiers`).
+- Pagina's of een tab per commissie (15 dec 2026): de Kamer noemt bij moties, amendementen en Kamervragen geen commissie. Het filter Commissie op Agenda blijft.
 - Pagina's Toezeggingen en Per fractie, de abonneerknop van de agendafeed, de algemene sectorfilter.
 - Op Overzicht: CO2-band, kerncijfers, Aandachtsdossier, Laatste samenvattingen, planetaire grenzen, Recente stemmingen
   en Nieuwste stukken als losse blokken (met `fetch_milieu.py`). Zie `agent_docs/uitstoot-grafiek.md` voor wat de grafiek bewust weglaat.

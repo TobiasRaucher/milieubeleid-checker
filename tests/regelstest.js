@@ -338,5 +338,24 @@ for (const z of wetten) if (!toegestaan.has(M.wetStatus(z))) { fout++; console.l
   is(E.voor("Brief over de agenda", [], ["99999 Overleg"]), [], "onderwerp: geen treffer geeft []");
 }
 
+// Kamerstukdossiers (MRTags.dossiers)
+{
+  const t = (x) => T.dossierTitel(x);
+  is(t("Vaststelling van de begrotingsstaten van het Ministerie van Landbouw, Visserij, Voedselzekerheid en Natuur (XIV) en het Diergezondheidsfonds (F) voor het jaar 2027"), "Begroting Landbouw, Visserij, Voedselzekerheid en Natuur en het Diergezondheidsfonds 2027", "dossierTitel ministerie");
+  is(t("Vaststelling van de begrotingsstaten van Klimaat en Groene Groei (XXIII) voor het jaar 2027"), "Begroting Klimaat en Groene Groei 2027", "dossierTitel zonder 'het Ministerie van'");
+  is(t("Vaststelling van de begrotingsstaat van het Deltafonds voor het jaar 2027"), "Begroting Deltafonds 2027", "dossierTitel fonds");
+  is(t("Wijziging van de begrotingsstaat van het Deltafonds voor het jaar 2026 (wijziging samenhangende met de Voorjaarsnota)"), "Wijziging van de begrotingsstaat van het Deltafonds voor het jaar 2026 (wijziging samenhangende met de Voorjaarsnota)", "dossierTitel past niet");
+  is([T.dossierNr({ nummer: "37020 XIV" }), T.dossierNr({ nummer: 37020, toevoeging: "XIV" })], ["37020-XIV", "37020-XIV"], "dossierNr Eerste en Tweede Kamer gelijk");
+  const k = (nummer, toevoeging) => [{ nummer, toevoeging, titel: "x" }];
+  is([...T.dossiers({ zaken: [{ soort: "Wetgeving", dossiers: k(37020, "XIV") }, { soort: "Motie", dossiers: k(37020, "XXIII") }], stukken: [{ kamer: "Eerste Kamer", dossiers: k("37020 XIV") }] }).values()].map((d) => [d.nr, d.aantal, d.wet]), [["37020-XIV", 2, true], ["37020-XXIII", 1, false]], "dossiers: alleen het eigen nummer van een wetsvoorstel");
+  const stukken = JSON.parse(fs.readFileSync(path.join(__dirname, "../data/tk/stukken.json"), "utf8")), alle = { zaken: data.zaken, stukken };
+  const ds = T.dossiers(alle), uit = [], bestanden = [...data.zaken, ...stukken];
+  // elk dossier van een zaak of stuk staat in de lijst; het aantal is de som van de tabellen op zijn pagina (assets/dossiers.js)
+  for (const x of bestanden) for (const d of x.dossiers || []) if (!ds.has(T.dossierNr(d))) uit.push(T.dossierNr(d));
+  const tabellen = [data.zaken.filter((z) => z.soort === "Amendement"), data.zaken.filter((z) => z.soort === "Motie"), stukken.filter(R.isBrief), R.vraagRijen(stukken, [], "2026-12-15")];
+  for (const d of ds.values()) { const n = tabellen.flat().filter((x) => T.inDossier(x, d.nr)).length; if (!d.wet && n !== d.aantal) uit.push(`${d.nr}: ${n} in de tabellen, ${d.aantal} geteld`); }
+  is(uit, [], "dossiers compleet en aantallen gelijk");
+}
+
 console.log(fout ? `regelstest: ${fout} fout(en)` : `regelstest: goed (${wetten.length} wetsvoorstellen)`);
 process.exit(fout ? 1 : 0);
