@@ -1,5 +1,5 @@
 """Kamerstuknummers: "36169", "21501-33" en met volgnummer "36169-5". Werkt met records uit de OData (Nummer, Toevoeging)
-en met onze eigen vorm (nummer, toevoeging). Dezelfde regel staat voor de site in assets/themas.js (kamerstuk())."""
+en met onze eigen vorm (nummer, toevoeging). Dezelfde regel staat voor de site in assets/tags.js (kamerstuk())."""
 
 
 def label(d, volgnummer=None):

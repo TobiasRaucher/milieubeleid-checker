@@ -5,8 +5,8 @@
   const { ANTWOORD_TERMIJN, GEEN_ANTWOORD, dagenTot, isBrief, vraagRijen: maakVraagRijen } = window.MRRegels;
   const { S, VANDAAG, actVanNr, esc, extLink, fmtKort, hoofd, ico, indienerKort, klein, naamFractie, nl, onthoud, opsomming, ppBij, uniek, verslagVan } = window.MRKern;
   const { docKnop, docRegel, mlinks } = window.MRDocument;
-  const { fractie, kamerstuk, stukSoort, typeNaam } = window.MRThemas;
-  const { fractieFilter, hashQuery, kolomPagina, leegCel, nlSort, opVolgorde, statusPunt, themaFilter, themaKolom } = window.MRTabel;
+  const { fractie, kamerstuk, stukSoort, typeNaam } = window.MRTags;
+  const { fractieFilter, hashQuery, kolomPagina, leegCel, nlSort, opVolgorde, statusPunt, tagFilter, tagKolom } = window.MRTabel;
   /* ---------- Vragen & Brieven ---------- */
   // Kamerbrieven, Kamervragen en antwoorden daarop (data/tk/stukken.json). Een vraag en haar antwoord delen het zaaknummer
   // en staan samen in één rij van de tabel Kamervragen. Antwoordtermijn: drie weken (Reglement van Orde).
@@ -15,7 +15,7 @@
   let _vragen = null;
   // rijen van de tabel Kamervragen (MRRegels.vraagRijen), één keer per geladen data
   const vraagRijen = () => (_vragen && _vragen.bron === S.data.stukken ? _vragen : (_vragen = { bron: S.data.stukken, rijen: maakVraagRijen(S.data.stukken, S.data.verzoeken, VANDAAG) })).rijen;
-  const themasVraag = onthoud((r) => r.verzoek ? S.TH.verzoek(r.verzoek) : uniek([r.vraag, r.verslag, ...r.antwoorden].filter(Boolean).flatMap(S.TH.stuk)), (r) => r.id);
+  const tagsVraag = (r, TH) => (r.verzoek ? TH.verzoek(r.verzoek) : uniek([r.vraag, r.verslag, ...r.antwoorden].filter(Boolean).flatMap(TH.stuk)));
   const VRAAG_STATUS = { Beantwoord: "afgedaan", Open: "openstaand", "Uitstel gemeld": "openstaand", "Termijn verstreken": "openstaand", [GEEN_ANTWOORD]: "ingetrokken" };
   const vraagSoort = (r) => (r.verzoek ? "Commissieverzoek" : r.verslag ? stukSoort(r.verslag) : "Kamervraag");
   const vraagStatus = (r) => statusPunt(r.status, VRAAG_STATUS[r.status]);
@@ -29,7 +29,7 @@
   // titels lezen door op de kolomkop ("Vragen over...", "Kamerbrief over...")
   const overKlein = (t) => klein(String(t || "").trim().replace(/\s+/g, " ").replace(/^(vragen en antwoorden over|over|inzake) /i, ""));
   // bijlagen bij een Kamerbrief of antwoord (beslisnota, rapporten, analyses), uit de Kamerdata
-  const metRapport = (b) => window.MRThemas.metRapport(b, S.data.rapporten);
+  const metRapport = (b) => window.MRTags.metRapport(b, S.data.rapporten);
   // beslisnota's staan altijd bovenaan (Tobias, 24 nov 2026); in het venster gaat "Op tweedekamer.nl" naar de brief of het antwoord (link)
   const isBeslisnota = (b) => /beslisnota/i.test(b.titel);
   const bijlagenBlok = (stukken) => {
@@ -76,7 +76,7 @@
     rijen: vraagRijen, datum: (r) => r.datum, sleutel: (r) => r.id,
     zoektekst: (r) => `${r.titel} ${r.zaak || ""} ${r.kamerstuk || ""} ${r.indieners.map((i) => `${i.naam} ${i.fractie || ""}`).join(" ")} ${r.verzoek ? `${r.id} ${r.verzoek.commissie} ${r.verzoek.gerichtAan.join(" ")} ` : ""}${r.ministeries.join(" ")} ${[r.vraag, ...r.antwoorden].filter(Boolean).map((x) => `${x.id} ${x.ondertekenaar || ""} ${x.onderwerp || ""}`).join(" ")} ${r.dossiers.map((d) => `${d.nummer} ${d.titel || ""}`).join(" ")}`,
     filters: {
-      thema: themaFilter(themasVraag),
+      onderwerp: tagFilter(tagsVraag),
       soort: { label: "Soort", waarden: (r) => [vraagSoort(r)], orde: opVolgorde(["Kamervraag", "Schriftelijk overleg", "Feitelijke vragen", "Commissieverzoek"]), tekst: (v) => esc(v) },
       status: { label: "Status", waarden: (r) => [r.status], orde: opVolgorde(["Beantwoord", "Open", "Uitstel gemeld", "Termijn verstreken", GEEN_ANTWOORD]), tekst: (v) => statusPunt(v, VRAAG_STATUS[v]) },
       fractie: { label: "Gesteld door", waarden: (r) => (r.verzoek ? [`Commissie ${commissieKort(r.verzoek)}`] : r.verslag ? ["Kamercommissie"] : uniek(r.indieners.map((i) => fractie(i.fractie)).filter(Boolean))),
@@ -89,7 +89,7 @@
       { filter: "status", tdCls: "uitslag", cel: vraagStatus },
       { filter: "fractie", tdCls: "indiener", cel: vragenstellerKort },
       { filter: "ministerie", tdCls: "ministerie", cel: (r) => ministerieKort(r.ministeries) },
-      themaKolom(themasVraag),
+      tagKolom(tagsVraag),
       { datum: true, kop: "Gesteld" },
     ],
     detail: (r) => {
@@ -120,7 +120,7 @@
     datum: (x) => x.datum, sleutel: (x) => x.id,
     zoektekst: (x) => `${x.onderwerp} ${x.titel} ${x.ondertekenaar || ""} ${x.ministerie || ""} ${x.kamerstuk || ""} ${x.id} ${(x.dossiers || []).map((d) => `${d.nummer} ${d.titel || ""}`).join(" ")} ${(x.bijlagen || []).map((b) => `${b.id} ${b.titel}`).join(" ")}`,
     filters: {
-      thema: themaFilter((x) => S.TH.stuk(x)),
+      onderwerp: tagFilter((x, TH) => TH.stuk(x)),
       ministerie: { label: "Ministerie", waarden: (x) => [x.ministerie || ""], orde: opVolgorde([]), tekst: (v) => esc(v || "Onbekend") },
       kamer: { label: "Kamer", waarden: (x) => [x.kamer || "Tweede Kamer"], orde: opVolgorde(["Tweede Kamer", "Eerste Kamer"]), tekst: (v) => esc(v) },
       rapport: { label: "Rapport?", waarden: (x) => [(x.bijlagen || []).some(metRapport) ? "ja" : "nee"], orde: opVolgorde(["ja", "nee"]), tekst: (v) => (v === "ja" ? "Bevat rapport" : "Zonder rapport") },
@@ -130,7 +130,7 @@
       { filter: "ministerie", tdCls: "uitslag ministerie", cel: (x) => esc(x.ministerie || "Onbekend") },
       { filter: "kamer", tdCls: "uitslag", cel: (x) => esc(x.kamer || "Tweede Kamer") },
       { filter: "rapport", tdCls: "rapport", cel: (x) => ((x.bijlagen || []).some(metRapport) ? `${ico("vink")}<span class="sr-only">Bevat rapport</span>` : leegCel("Zonder rapport")) },
-      themaKolom((x) => S.TH.stuk(x)),
+      tagKolom((x, TH) => TH.stuk(x)),
       { kop: "Kamerstuk", thCls: "rechts", tdCls: "kamerstuk rechts mono", cel: (x) => esc(x.kamerstuk || ((x.dossiers || [])[0] || {}).nummer || "") },
       { datum: true, kop: "Datum" },
     ],
@@ -140,7 +140,7 @@
       return `<div class="mdetail">
         <p>${x.kamer ? `${esc(x.ekSoort || "Kamerstuk")} aan de Eerste Kamer · ` : ""}Document <span class="mono">${esc(x.id)}</span> · ${fmtKort(x.datum)}${x.ondertekenaar ? `, ondertekend door ${esc(x.ondertekenaar)}${x.functie ? ` (${esc(x.functie)})` : ""}` : ""}</p>
         ${ds.length ? `<div class="mstemming"><p class="mtelling">Kamerstuk</p><ul class="mstappen">${ds.map((d) => `<li><span class="mono">${esc(kamerstuk(d))}</span> ${esc(d.titel || "")}</li>`).join("")}</ul></div>` : ""}
-        ${verz.length ? `<div class="mstemming"><p class="mtelling">Op verzoek van</p><ul class="mstappen">${verz.map((v) => `<li><span class="datum">${fmtKort(v.datum)}</span> Commissie ${esc(commissieKort(v))}: <a href="#vragen?open=${encodeURIComponent(v.id)}">${esc(window.MRThemas.verzoekTitel(v))}</a></li>`).join("")}</ul></div>` : ""}
+        ${verz.length ? `<div class="mstemming"><p class="mtelling">Op verzoek van</p><ul class="mstappen">${verz.map((v) => `<li><span class="datum">${fmtKort(v.datum)}</span> Commissie ${esc(commissieKort(v))}: <a href="#vragen?open=${encodeURIComponent(v.id)}">${esc(window.MRTags.verzoekTitel(v))}</a></li>`).join("")}</ul></div>` : ""}
         ${(x.besluiten || []).length ? `<div class="mstemming"><p class="mtelling">Besluit commissie</p><ul class="mstappen">${x.besluiten.map((b) => `<li><span class="datum">${fmtKort(b.datum)}</span> <a href="#agenda/a-${encodeURIComponent(b.activiteit)}">Procedurevergadering ${esc(b.commissie)}</a>: ${b.teksten.map(esc).join(" ")}</li>`).join("")}</ul></div>` : ""}
         ${mlinks(docKnop({ ...x, titel: x.onderwerp || x.titel }, "Lees de brief", ""), extLink(x.link, x.kamer ? "Bekijk op officielebekendmakingen.nl" : "Bekijk op tweedekamer.nl"))}
         ${bijlagenBlok([x])}
@@ -156,13 +156,13 @@
   const SO_SOORT = "Schriftelijk overleg";
   // Debatten: gehouden debatten plus de verslagen van schriftelijk overleg (een stuk, in dezelfde vorm als een activiteit; r.so is het stuk)
   const debatRijen = () => [
-    ...(S.data.activiteiten || []).filter((a) => window.MRThemas.isDebat(a) && !GESPREK_SOORTEN.includes(a.Soort) && a.Status === "Uitgevoerd" && a.Datum),
+    ...(S.data.activiteiten || []).filter((a) => window.MRTags.isDebat(a) && !GESPREK_SOORTEN.includes(a.Soort) && a.Status === "Uitgevoerd" && a.Datum),
     ...(S.data.stukken || []).filter((x) => stukSoort(x) === SO_SOORT).map((x) => ({ so: x, Nummer: x.id, Datum: x.datum, Soort: SO_SOORT, Onderwerp: x.onderwerp || x.titel })),
   ];
   const gesprekRijen = () => (S.data.activiteiten || []).filter((a) => GESPREK_SOORTEN.includes(a.Soort) && a.Status === "Uitgevoerd" && a.Datum);
   const soortNaam = (a) => (a.so ? SO_SOORT : typeNaam(a.Soort));
   const commNaam = (a) => (a.so ? a.so.commissie || a.so.ministerie || "Kamercommissie" : commissieNaam(a));
-  const themasDebat = (a) => (a.so ? S.TH.stuk(a.so) : S.TH.act(a));
+  const tagsDebat = (a, TH) => (a.so ? TH.stuk(a.so) : TH.act(a));
   // Officieel verslag van een commissiedebat, wetgevingsoverleg of notaoverleg (data/tk/verslagen.json)
   function debatDetail(a, extra = "", gesprek = false) {
     const d = samenvattingVan(a), gehoord = (S.data.gehoord[a.Nummer] || []), v = verslagVan(a);
@@ -182,7 +182,7 @@
     datum: (a) => a.Datum, sleutel: (a) => a.Nummer,
     zoektekst: (a) => `${a.Onderwerp} ${soortNaam(a)} ${a.Voortouwnaam || ""} ${a.so?.ministerie || ""} ${a.Nummer} ${(a.bewindspersonen || []).map((b) => b.naam || b).join(" ")} ${samenvattingVan(a)?.gist || ""}`,
     filters: {
-      thema: themaFilter(themasDebat),
+      onderwerp: tagFilter(tagsDebat),
       soort: { label: "Soort", waarden: (a) => [soortNaam(a)], orde: opVolgorde([]), tekst: (v) => esc(v) },
       commissie: { label: "Commissie", waarden: (a) => [commNaam(a)], orde: opVolgorde([]), tekst: (v) => esc(v || "Onbekend") },
       samenvatting: { label: "Samenvatting", waarden: (a) => [samenvattingVan(a) ? "ja" : "nee"], orde: opVolgorde(["ja", "nee"]), tekst: (v) => (v === "ja" ? "Samengevat" : "Niet samengevat") },
@@ -193,7 +193,7 @@
       { filter: "soort", tdCls: "uitslag", cel: (a) => esc(soortNaam(a)) },
       { filter: "commissie", tdCls: "uitslag ministerie", cel: (a) => esc(commNaam(a) || "Onbekend") },
       { filter: "samenvatting", tdCls: "rapport", cel: (a) => (samenvattingVan(a) ? `${ico("vink")}<span class="sr-only">Samengevat</span>` : leegCel("Niet samengevat")) },
-      themaKolom(themasDebat),
+      tagKolom(tagsDebat),
       { datum: true, kop: "Datum" },
     ],
     detail: (a) => (a.so ? verslagDetail(a.so) : debatDetail(a)),
@@ -217,7 +217,7 @@
     datum: (x) => x.datum, sleutel: (x) => x.id,
     zoektekst: (x) => `${x.organisatie || ""} ${x.persoon || ""} ${x.onderwerp} ${ppGesprek(x).Onderwerp || ""} ${x.id}`,
     filters: {
-      thema: themaFilter((x) => S.TH.act(ppGesprek(x))),
+      onderwerp: tagFilter((x, TH) => TH.act(ppGesprek(x))),
       gesprek: { label: "Gesprek", waarden: (x) => [ppGesprek(x).Onderwerp || ""], orde: opVolgorde([]), tekst: (v) => esc(v || "Onbekend") },
       commissie: { label: "Commissie", waarden: (x) => [commissieNaam(ppGesprek(x))], orde: opVolgorde([]), tekst: (v) => esc(v || "Onbekend") },
     },
@@ -225,7 +225,7 @@
       { titel: true, kop: "Position paper van...", thCls: "ond", tdCls: "ond", tekst: (x) => x.organisatie || x.persoon },
       { filter: "gesprek", tdCls: "uitslag", cel: (x) => esc(ppGesprek(x).Onderwerp || "") },
       { filter: "commissie", tdCls: "uitslag ministerie", cel: (x) => esc(commissieNaam(ppGesprek(x))) },
-      themaKolom((x) => S.TH.act(ppGesprek(x))),
+      tagKolom((x, TH) => TH.act(ppGesprek(x))),
       { datum: true, kop: "Datum" },
     ],
     detail: (x) => {
@@ -251,13 +251,13 @@
     datum: (x) => x.datum, sleutel: (x) => (x.voorhang ? `v-${x.id}` : x.id),
     zoektekst: (x) => `${x.titel || ""} ${x.onderwerp || ""} ${x.besluit || ""} ${x.id}`,
     filters: {
-      thema: themaFilter((x) => S.TH.stuk(x)),
+      onderwerp: tagFilter((x, TH) => TH.stuk(x)),
       fase: { label: "Fase", waarden: (x) => [amvbFase(x)], orde: opVolgorde(["In voorhang", "Voorhang voorbij", "Vastgesteld"]), tekst: (v) => esc(v) },
     },
     kolommen: [
       { titel: true, kop: "Besluit over...", thCls: "ond", tdCls: "ond", tekst: (x) => x.onderwerp },
       { filter: "fase", tdCls: "uitslag", cel: (x) => esc(amvbFase(x)) },
-      themaKolom((x) => S.TH.stuk(x)),
+      tagKolom((x, TH) => TH.stuk(x)),
       { datum: true, kop: "Datum" },
     ],
     detail: (x) => x.voorhang ? `<div class="mdetail">
@@ -281,14 +281,14 @@
     datum: (x) => x.datum, sleutel: (x) => x.id,
     zoektekst: (x) => `${x.titel} ${x.organisatie || ""} ${x.onderwerp} ${x.id}`,
     filters: {
-      thema: themaFilter((x) => S.TH.stuk(x)),
+      onderwerp: tagFilter((x, TH) => TH.stuk(x)),
       commissie: { label: "Commissie", waarden: (x) => [petitieCommissie(x)], orde: opVolgorde([]), tekst: (v) => esc(v || "Onbekend") },
     },
     kolommen: [
       { titel: true, kop: "Petitie...", thCls: "ond", tdCls: "ond", tekst: (x) => x.titel },
       { kop: "Aangeboden door", tdCls: "indiener", cel: (x) => (x.organisatie ? esc(x.organisatie) : leegCel("Onbekend")) },
       { filter: "commissie", tdCls: "uitslag ministerie", cel: (x) => esc(petitieCommissie(x)) },
-      themaKolom((x) => S.TH.stuk(x)),
+      tagKolom((x, TH) => TH.stuk(x)),
       { datum: true, kop: "Aangeboden" },
     ],
     detail: (x) => `<div class="mdetail">
@@ -308,13 +308,13 @@
     datum: (x) => x.datum, sleutel: (x) => x.id,
     zoektekst: (x) => `${x.onderwerp} ${x.kamerstuk || ""} ${x.id} ${x.indieners.map((i) => `${i.naam} ${i.fractie || ""}`).join(" ")}`,
     filters: {
-      thema: themaFilter((x) => S.TH.stuk(x)),
+      onderwerp: tagFilter((x, TH) => TH.stuk(x)),
       fractie: fractieFilter("Ingediend door", (x) => x.indieners),
     },
     kolommen: [
       { titel: true, kop: "Initiatiefnota over...", thCls: "ond", tdCls: "ond", tekst: (x) => overKlein(x.onderwerp.replace(/^initiatiefnota\b.*? over /i, "")) },
       { filter: "fractie", tdCls: "indiener", cel: (x) => indienerKort(x) || leegCel("Indiener onbekend") },
-      themaKolom((x) => S.TH.stuk(x)),
+      tagKolom((x, TH) => TH.stuk(x)),
       { kop: "Kamerstuk", thCls: "rechts", tdCls: "kamerstuk rechts mono", cel: (x) => esc(x.kamerstuk || "") },
       { datum: true, kop: "Datum" },
     ],

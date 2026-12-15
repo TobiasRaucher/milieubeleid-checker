@@ -11,7 +11,7 @@
 "use strict";
 const fs = require("fs");
 const path = require("path");
-const M = require("../assets/themas.js");
+const M = require("../assets/tags.js");
 
 const ROOT = path.join(__dirname, "..");
 const lees = (p, fb) => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, p), "utf8")); } catch (e) { return fb; } };

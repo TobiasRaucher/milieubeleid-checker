@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 /* MilieuRadar: schrijft de lijst van thema's met tellingen in het <noscript>-blok van index.html,
    zodat de indeling ook zonder JavaScript leesbaar is. Draait in de Action na fetch_tk.py; los: node pipeline/themas_noscript.js
-   Tellingen komen uit dezelfde bron als de pagina Thema's (MRThemas.bronItems + data/tags.json).
+   Tellingen komen uit dezelfde bron als de pagina Thema's (MRTags.bronItems + data/tags.json).
    Bekende beperking: zonder JavaScript werken de hash-links (#themas/<slug>) niet, dus de lijst heeft geen links. */
 "use strict";
 const fs = require("fs");
 const path = require("path");
-const M = require("../assets/themas.js");
+const M = require("../assets/tags.js");
 
 const ROOT = path.join(__dirname, "..");
 const lees = (p, fb) => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, p), "utf8")); } catch (e) { return fb; } };
@@ -19,7 +19,7 @@ const data = {
   kerndocumenten: lees("data/kerndocumenten.json", {}), begrotingen: lees("data/tk/begrotingen.json", []), rapporten: lees("data/rapporten.json", {}),
 };
 const T = M.maak(lees("data/tags.json", {}));
-const TH = M.themasVoor(T, data);
+const TH = M.tagsVoor(T, data);
 const per = new Map(M.THEMAS.map((t) => [t.slug, []]));
 const gezien = new Set();
 for (const x of M.bronItems(data)) {

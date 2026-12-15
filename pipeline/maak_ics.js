@@ -2,11 +2,11 @@
 /* Maakt data/agenda.ics: een agendafeed (iCalendar) met geplande en recente Kameractiviteiten en mijlpalen met een vaste datum.
    Abonneer in Google Agenda, Apple Agenda of Outlook op:
      https://tobiasraucher.github.io/milieubeleid-checker/data/agenda.ics
-   Dezelfde regels als de site (assets/themas.js, assets/regels.js): naam van de soort, commissie, samenvatting, ontdubbeling.
+   Dezelfde regels als de site (assets/tags.js, assets/regels.js): naam van de soort, commissie, samenvatting, ontdubbeling.
    Wordt gedraaid door de GitHub Action na fetch_tk.py, of lokaal:  node pipeline/maak_ics.js */
 const fs = require("fs");
 const path = require("path");
-const T = require("../assets/themas.js");
+const T = require("../assets/tags.js");
 const R = require("../assets/regels.js");
 
 const ROOT = path.join(__dirname, "..");

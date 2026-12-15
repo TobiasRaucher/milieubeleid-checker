@@ -1,9 +1,9 @@
-/* MilieuRadar: gedeelde bouwstenen van de pagina's: de toestand S, datums, getallen, iconen, statuslabels, themachips
-   en opzoeken van zaken. Gebruikt door app.js en de paginabestanden (tabel.js, agenda.js, zoekpagina.js, document.js, moties.js, wetgeving.js, documenten.js, kerndocumenten.js); laadt na themas.js. */
+/* MilieuRadar: gedeelde bouwstenen van de pagina's: de toestand S, datums, getallen, iconen, statuslabels, tagchips
+   en opzoeken van zaken. Gebruikt door app.js en de paginabestanden (tabel.js, agenda.js, zoekpagina.js, document.js, moties.js, wetgeving.js, documenten.js, kerndocumenten.js); laadt na tags.js. */
 (function () {
   "use strict";
-  const { dagNL, sortKey, achternaam, lijstHref, onthoud, korteTitel } = window.MRThemas;
-  // data, T (thema's), TH (thema's per item) en regels (MRRegels.maak) worden in init() van app.js gezet
+  const { dagNL, sortKey, achternaam, lijstHref, onderwerpHref, onthoud, korteTitel } = window.MRTags;
+  // data, T (tags en thema's), TH (tags per item) en regels (MRRegels.maak) worden in init() van app.js gezet
   const S = { data: null, T: null, TH: null, regels: null, zoekMax: 30, zoekKomendAlles: false };
   const $ = (sel, el = document) => el.querySelector(sel);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -132,12 +132,14 @@
   }
 
 
-  // gekozen (een lijst, ook leeg): de chips zijn knoppen die de Agenda op dat thema filteren, ingedrukt als ze gekozen zijn
-  function themaChips(ids, gekozen) {
+  // gekozen (een lijst, ook leeg): de chips zijn knoppen die de Agenda op dat onderwerp filteren, ingedrukt als ze gekozen zijn
+  // elders opent een chip de pagina van zijn thema met die tag gekozen
+  const tagChip = (id, extra = "") => `<a class="tchip" href="${esc(onderwerpHref(id))}"${extra}>${esc(S.T.naam(id))}</a>`;
+  function tagChips(ids, gekozen) {
     if (!ids || !ids.length) return "";
     return `<span class="tchips">${ids.map((id) => gekozen
-      ? `<button type="button" class="tchip" data-vthema="${esc(id)}" aria-pressed="${gekozen.includes(id)}" title="Filter de agenda op ${esc(S.T.naam(id))}">${esc(S.T.naam(id))}</button>`
-      : `<span class="tchip">${esc(S.T.naam(id))}</span>`).join("")}</span>`;
+      ? `<button type="button" class="tchip" data-vtag="${esc(id)}" aria-pressed="${gekozen.includes(id)}" title="Filter de agenda op ${esc(S.T.naam(id))}">${esc(S.T.naam(id))}</button>`
+      : tagChip(id)).join("")}</span>`;
   }
   const opAgenda = () => location.hash.slice(1).split(/[/?]/)[0] === "agenda";
 
@@ -198,5 +200,5 @@
     else navigator.clipboard.writeText(url).then(() => { b.textContent = "Link gekopieerd"; setTimeout(() => { b.textContent = "Kopieer link"; }, 2000); }).catch(() => {});
   });
 
-  window.MRKern = Object.assign(K, { deelKnoppen, S, minKort, $, esc, MAANDEN_KORT, MAANDEN, VANDAAG, NIEUW_VANAF, grensIndex, termijn, WEEKDAGEN, GRENS_LABEL, fmtDatum, fmtKort, fmtDag, dagKop, bronSpan, fmtTijdstip, nl, hoofd, klein, ico, sortKey, load, uitslagPill, uniek, soortTag, extLink, zaakVanNr, actVanNr, verslagVan, ppVanId, ppBij, minderBeweging, opsomming, telwoord, gaatOverHtml, per, dagKort, stemStatus, themaChips, opAgenda, statusPill, onthoud, laadTeksten, motiesEnAmendementen, eersteIndiener, naamFractie, indienerKort, APPRECIATIES, appreciatie, stukHref, wetsvoorstellenTK, wetNr, onderwerpZin, onderwerpKlein });
+  window.MRKern = Object.assign(K, { deelKnoppen, S, minKort, $, esc, MAANDEN_KORT, MAANDEN, VANDAAG, NIEUW_VANAF, grensIndex, termijn, WEEKDAGEN, GRENS_LABEL, fmtDatum, fmtKort, fmtDag, dagKop, bronSpan, fmtTijdstip, nl, hoofd, klein, ico, sortKey, load, uitslagPill, uniek, soortTag, extLink, zaakVanNr, actVanNr, verslagVan, ppVanId, ppBij, minderBeweging, opsomming, telwoord, gaatOverHtml, per, dagKort, stemStatus, tagChip, tagChips, opAgenda, statusPill, onthoud, laadTeksten, motiesEnAmendementen, eersteIndiener, naamFractie, indienerKort, APPRECIATIES, appreciatie, stukHref, wetsvoorstellenTK, wetNr, onderwerpZin, onderwerpKlein });
 })();

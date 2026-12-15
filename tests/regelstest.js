@@ -1,9 +1,9 @@
 #!/usr/bin/env node
-/* Test van assets/regels.js (fase van een wetsvoorstel, moties bij vergaderingen) en de gedeelde helpers in assets/themas.js.
+/* Test van assets/regels.js (fase van een wetsvoorstel, moties bij vergaderingen) en de gedeelde helpers in assets/tags.js.
    Draait met kale node: node tests/regelstest.js */
 "use strict";
 const fs = require("fs"), path = require("path");
-const T = require("../assets/themas.js"), R = require("../assets/regels.js");
+const T = require("../assets/tags.js"), R = require("../assets/regels.js");
 let fout = 0;
 const is = (a, b, wat) => { if (JSON.stringify(a) !== JSON.stringify(b)) { fout++; console.log(`FOUT ${wat}: ${JSON.stringify(a)} != ${JSON.stringify(b)}`); } };
 
@@ -97,7 +97,7 @@ is(bij({ ...motie, gestartOp: "2026-12-01" }, [debat]), null, "niets bekend");
   const zaken = [{ nummer: "M1", soort: "Motie", gestartOp: dag, dossiers: [], stemtelling: { datum: dag } },
     { nummer: "M2", soort: "Motie", gestartOp: dag, dossiers: [], ingediendBij: bijA }, { nummer: "M3", soort: "Motie", gestartOp: dag, dossiers: [], ingediendBij: bijA },
     { nummer: "M4", soort: "Motie", gestartOp: "2026-12-09", dossiers: [] }, { nummer: "W1", soort: "Wetgeving", gestartOp: dag, dossiers: [] }];
-  const nb = R.maak({ zaken, activiteiten: [], stukken: [{ id: "D1", soort: "Brief regering", datum: dag }] }, TH).netBinnen("2026-12-02");
+  const nb = R.maak({ zaken, activiteiten: [], stukken: [{ id: "D1", soort: "Brief regering", datum: dag }] }, { ...TH, alle: TH }).netBinnen("2026-12-02");
   is(nb.map((i) => [i.soort, i.param, i.n]), [["Wetgeving", "wetten", 1], ["Stemming", "moties", 1], ["Ingediend", "moties", 2], ["Stuk", "kamerbrieven", 1]], "netBinnen volgorde en groepen");
   is(nb[2].bij.act.Nummer, "A7", "netBinnen: ingediend bij");
 }
@@ -118,7 +118,7 @@ const data = { zaken: lees("data/tk/zaken.json"), activiteiten: lees("data/tk/ac
   const debatten = [{ id: "s1", activiteit: "A3", extraActiviteiten: ["A4"], datum: "2026-11-05" }];
   const bron = { url: "https://x", brondatum: "2026-11-01" };
   const agenda = [{ datum: "2026-11-05", titel: "Water", ...bron }, { datum: "2026-Q4", titel: "Consultatie", ...bron }];
-  const { vast, vaag } = R.maak({ activiteiten: acts, debatten, agenda, vandaag: "2026-12-01" }, TH).tijdlijn();
+  const { vast, vaag } = R.maak({ activiteiten: acts, debatten, agenda, vandaag: "2026-12-01" }, { ...TH, alle: TH }).tijdlijn();
   const per = Object.fromEntries(vast.map((i) => [i.a ? i.a.Nummer : i.titel, i]));
   is(per.A1.tijd, "tot 14:00", "inbreng tot");
   is("A2" in per, false, "zonder datum niet op de agenda");
@@ -134,7 +134,7 @@ const data = { zaken: lees("data/tk/zaken.json"), activiteiten: lees("data/tk/ac
     { ...d, Nummer: "P2", Soort: "Commissiedebat", Onderwerp: "Klimaat", Voortouwnaam: "vaste commissie voor Klimaat en Groene Groei", ministeries: ["Klimaat en Groene Groei", "Financiën"] },
     { ...d, Nummer: "P3", Soort: "Procedurevergadering", Onderwerp: "EU", Voortouwnaam: "vaste commissie voor Europese Zaken" },
   ];
-  const per = Object.fromEntries(R.maak({ activiteiten: acts, debatten: [], agenda: [], vandaag: "2026-12-10" }, TH).tijdlijn().vast.filter((i) => i.a).map((i) => [i.a.Nummer, i.ministerie]));
+  const per = Object.fromEntries(R.maak({ activiteiten: acts, debatten: [], agenda: [], vandaag: "2026-12-10" }, { ...TH, alle: TH }).tijdlijn().vast.filter((i) => i.a).map((i) => [i.a.Nummer, i.ministerie]));
   is([per.P1, per.P2, per.P3], [["Klimaat en Groene Groei"], ["Klimaat en Groene Groei", "Financiën"], []], "ministerie van de commissie");
 }
 
@@ -178,10 +178,10 @@ const data = { zaken: lees("data/tk/zaken.json"), activiteiten: lees("data/tk/ac
   const agenda = [{ datum: "2026-Q4", titel: "Consultatie", ...bron }, { datum: "2026-12-03", tijd: "15:00", titel: "Deadline", ...bron }];
   const debatten = [{ id: "los", datum: "2026-10-14", type: "Commissiedebat", titel: "Niet in onze data" }];
   const zaken = [{ nummer: "M1", soort: "Motie" }, { nummer: "M2", soort: "Amendement" }, { nummer: "M3", soort: "Motie", uitslag: "aangenomen" }];
-  const M = R.maak({ activiteiten: acts, agenda, debatten, zaken, vandaag: "2026-12-01", stemmingen: { M1: "2026-12-08", M2: "2026-12-08", M3: "2026-12-08" }, stemTijd: { M1: "15:00" } }, TH);
+  const M = R.maak({ activiteiten: acts, agenda, debatten, zaken, vandaag: "2026-12-01", stemmingen: { M1: "2026-12-08", M2: "2026-12-08", M3: "2026-12-08" }, stemTijd: { M1: "15:00" } }, { ...TH, alle: TH });
   const titels = (l) => l.map((i) => i.titel);
   is(titels(M.komend("2026-12-01")), ["Najaarsnota 2026 naar de Kamer (uiterlijk)", "Debat B4", "Debat B2", "Deadline", "Debat B3", "1 motie en 1 amendement", "Consultatie", "Debat B1"], "Komt eraan in Agenda-volgorde");
-  is(titels(M.komend("2026-12-01", "y")), ["1 amendement"], "Komt eraan per thema, ook de stemming");
+  is(titels(M.komend("2026-12-01", ["y"])), ["1 amendement"], "Komt eraan per thema, ook de stemming");
   const dag = M.tijdlijn().vast.filter((i) => i.datum === "2026-12-03");
   is(titels(dag), ["Debat B4", "Debat B2", "Deadline", "Debat B3"], "Agenda: zelfde volgorde op een dag");
   is([M.samenvattingVan(acts[4]), M.tijdlijn().vast.some((i) => i.id === "d-los")], [undefined, true], "samenvatting zonder nummer staat los");
@@ -229,7 +229,7 @@ const data = { zaken: lees("data/tk/zaken.json"), activiteiten: lees("data/tk/ac
     act("A3", "Plenair debat (debat)", "Toegevoegd tijdens de Regeling van werkzaamheden van 1 september 2026"),
     act("A4", "Plenair debat (debat)", "Regeling van werkzaamheden van 2 december 2026", { Datum: "2026-12-16T10:00:00+01:00" }),
     act("A5", "Commissiedebat", null)];
-  const av = R.maak({ zaken: [], activiteiten: acts, wetstukken: {}, stemmingen: {} }, { act: () => [] }).aangevraagd();
+  const av = R.maak({ zaken: [], activiteiten: acts, wetstukken: {}, stemmingen: {} }, { act: () => [], alle: { act: () => [] } }).aangevraagd();
   is(av.map((i) => [i.a.Nummer, i.aangevraagd, i.vervalt]), [["A1", "2026-12-08", "2027-03-02"], ["A2", "2026-10-01", ""], ["A3", "2026-09-01", "2026-11-24"]], "aangevraagd");
 }
 
@@ -301,7 +301,7 @@ const M = R.maak(data, {}), toegestaan = new Set([...R.WET_FASEN.slice(0, 3).map
 const wetten = data.zaken.filter((z) => /wetgeving/i.test(z.soort));
 for (const z of wetten) if (!toegestaan.has(M.wetStatus(z))) { fout++; console.log(`FOUT status ${z.nummer}: ${M.wetStatus(z)}`); }
 
-// onderwerpen (assets/themas.js, data/tags.json)
+// onderwerpen (assets/tags.js, data/tags.json)
 {
   const lees = (p) => JSON.parse(fs.readFileSync(path.join(__dirname, "..", p), "utf8"));
   const regels = lees("data/tags.json"), slugs = T.TAGS.map((t) => t.slug);
@@ -328,8 +328,8 @@ for (const z of wetten) if (!toegestaan.has(M.wetStatus(z))) { fout++; console.l
   is(E.voor("Motie over energie en het stroomnet", []), ["stroomnet"], "thema: niet apart als een van zijn tags past");
   is(E.voor("Brief over milieu en energie", []), ["klimaatbeleid"], "thema: zwakke term alleen als niets anders past");
   is(E.voor("Brief over het milieu", []), [], "thema: de naam van een thema is nooit een tag");
-  is(E.voorstel("Energieraad", []).themas, ["europa"], "thema: geen vangnettag naast een andere tag");
-  is(E.voorstel("Energieraad", []).breed, ["energie-klimaat", "sectoroverstijgend"], "thema: de brede term telt wel voor het thema");
+  is(E.voorstel("Energieraad", []).tags, ["europa"], "thema: geen vangnettag naast een andere tag");
+  is(E.voorstel("Energieraad", []).alle, ["europa", "energie-klimaat", "sectoroverstijgend"], "thema: de brede term telt wel voor het thema");
   is(E.voor("Blanco verslag", [], ["36945-J Jaarverslag en slotwet Deltafonds 2025"]), ["klimaatadaptatie"], "vangnet: fonds");
   is(E.voor("Motie over de kosten per regeling", [], ["37020-XIV Vaststelling van de begrotingsstaten van LVVN"]), ["begroting-en-belastingen"], "vangnet: begroting");
   is(E.voor("Motie over het stroomnet", [], ["37020-XIV Vaststelling van de begrotingsstaten van LVVN"]), ["stroomnet"], "vangnet: begroting telt niet naast een tag");

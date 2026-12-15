@@ -1,10 +1,10 @@
 /* MilieuRadar: de vaste indeling in tien thema's (THEMAS) met 38 onderwerpen (TAGS, elk bij precies één thema), de regels die
    een item zijn onderwerpen geven (data/tags.json, alleen regels, geen handmatige mapping) en één lijst van alle items
    die een onderwerp kunnen krijgen. Een thema heeft eigen, bredere termen plus alle items van zijn onderwerpen.
-   Werkt in de browser (window.MRThemas) en in Node (pipeline/themas_noscript.js, tests). */
+   Werkt in de browser (window.MRTags) en in Node (pipeline/themas_noscript.js, tests). */
 (function (root, factory) {
   if (typeof module === "object" && module.exports) module.exports = factory();
-  else root.MRThemas = factory();
+  else root.MRTags = factory();
 })(typeof self !== "undefined" ? self : this, function () {
   "use strict";
 
@@ -110,9 +110,9 @@
 
     // Een tag past als een trefwoord in de titel staat, in minstens twee overige teksten (agendapunten), of als een van de
     // dossiers ("21501-08 Milieuraad": nummer, toevoeging en titel) bij de dossierpatronen past; het dossier telt altijd mee.
-    // Daarna de thema's met hun eigen, bredere termen: die bepalen mee wat op de pagina van een thema staat (breed). Heeft het item
+    // Daarna de thema's met hun eigen, bredere termen: die bepalen mee wat op de pagina van een thema staat (alle). Heeft het item
     // geen enkele tag, dan krijgt het de vangnettag van zijn thema, en anders die van zijn begroting of fonds (Tobias, 15 dec 2026).
-    // Geeft { themas: slugs van de tags, grond: per tag de patronen die pasten, breed: slugs van de thema's (van de tags en van de brede termen) }.
+    // Geeft { tags, grond: per tag de patronen die pasten, alle: de tags en daarna de thema's (van de tags en van de brede termen) }.
     function voorstel(titel, overig, dossiers) {
       const t = norm(titel), rest = (overig || []).filter(Boolean).map(norm), dos = (dossiers || []).filter(Boolean).map(norm);
       const grond = {};
@@ -137,12 +137,15 @@
       if (!Object.keys(grond).length) for (const th of themas) if (th.vangnet && breed[th.slug]) grond[th.vangnet] = breed[th.slug];
       if (!Object.keys(grond).length) for (const th of lijst) { const g = inAlle(th.reVangnet, dos); if (g.length) grond[th.slug] = g; }
       const tags = sorteer(Object.keys(grond));
-      return { themas: tags, grond, breed: sorteer([...Object.keys(breed), ...tags.map((x) => PER_TAG.get(x).thema)]) };
+      return { tags, grond, alle: metThemas([...tags, ...Object.keys(breed)]) };
     }
-    const voor = (titel, overig, dossiers) => voorstel(titel, overig, dossiers).themas;
+    const voor = (titel, overig, dossiers) => voorstel(titel, overig, dossiers).tags;
     return { lijst: TAGS, voorstel, voor, naam: (s) => PER_TAG.get(s)?.label || s, bestaat: (s) => PER_TAG.has(s), thema: (s) => PER_TAG.get(s) };
   }
   const sorteer = (slugs) => [...new Set(slugs)].sort((a, b) => (PER_TAG.get(a)?.volgorde ?? 99) - (PER_TAG.get(b)?.volgorde ?? 99));
+
+  // tags en thema's, met bij elke tag ook zijn thema
+  const metThemas = (slugs) => sorteer([...slugs, ...slugs.map((s) => PER_TAG.get(s).thema)]);
 
   /* ---------- Alle items die een thema kunnen krijgen ----------
      Eén bron voor de site (Thema's) en de noscript-lijst, zodat de tellingen overal gelijk zijn.
@@ -377,31 +380,33 @@
 
   // Onderwerpen per item, voor de site, de zoekfunctie en de noscript-lijst: een handmatig `tags`-veld (kerndocumenten, rapporten)
   // of de regels (data/tags.json). Eén functie per soort item; bronItems() zegt per item welke (veld "vanThema").
-  function themasVoor(T, data) {
+  // TH.zaak(z) geeft de tags (wat een rij toont); TH.alle.zaak(z) geeft de tags en de thema's (waarop een pagina of filter selecteert).
+  function tagsVoor(T, data) {
     const ds = dossierTekst;
     const onderwerpen = (a) => ((a && a.agendapunten) || []).map((ap) => ap.onderwerp);
-    const geldig = (l) => sorteer(l.filter((s) => TAGS.some((t) => t.slug === s))); // een thema (sectoroverstijgend) is geen tag
     let actPerNr = null, stukPerZaak = null;
-    const TH = {
-      zaak: onthoud((z) => T.voor(korteTitel(z), [], ds(z)), (z) => z.nummer),
-      stuk: onthoud((x) => T.voor(stukTitel(x), [], ds(x)), (x) => x.id),
-      verzoek: (v) => T.voor(verzoekTitel(v), []),
-      agenda: (i) => T.voor(i.titel, []),
-      kerndoc: (d) => geldig(d.tags || []),
+    const V = {
+      zaak: onthoud((z) => T.voorstel(korteTitel(z), [], ds(z)), (z) => z.nummer),
+      stuk: onthoud((x) => T.voorstel(stukTitel(x), [], ds(x)), (x) => x.id),
+      verzoek: onthoud((v) => T.voorstel(verzoekTitel(v), []), (v) => v.id),
+      agenda: (i) => T.voorstel(i.titel, []),
+      // met de hand ingevuld; een thema (sectoroverstijgend) mag ook, maar is geen tag
+      kerndoc: (d) => { const l = (d.tags || []).filter((s) => PER_TAG.has(s)); return { tags: sorteer(l.filter((s) => PER_TAG.get(s).thema !== s)), alle: metThemas(l) }; },
       // een procedurevergadering heeft de onderwerpen van de brieven op haar agenda, niet van alle agendapunten bij elkaar
       act: onthoud((a) => {
-        if (a.Soort !== "Procedurevergadering") return T.voor(a.Onderwerp, onderwerpen(a));
+        if (a.Soort !== "Procedurevergadering") return T.voorstel(a.Onderwerp, onderwerpen(a));
         stukPerZaak ||= new Map((data.stukken || []).map((x) => [x.zaak, x]));
-        return sorteer((a.agendapunten || []).flatMap((ap) => (ap.zaken || []).map((n) => stukPerZaak.get(n)).filter(Boolean).flatMap(TH.stuk)));
+        const l = (a.agendapunten || []).flatMap((ap) => (ap.zaken || []).map((n) => stukPerZaak.get(n)).filter(Boolean).map(V.stuk));
+        return { tags: sorteer(l.flatMap((v) => v.tags)), alle: sorteer(l.flatMap((v) => v.alle)) };
       }, (a) => a.Nummer),
       // samenvatting van een debat (data/debatten.json)
-      debat: (d) => {
+      debat: onthoud((d) => {
         actPerNr ||= new Map((data.activiteiten || []).map((a) => [a.Nummer, a]));
-        return T.voor(d.titel, onderwerpen(actPerNr.get(d.activiteit)));
-      },
+        return T.voorstel(d.titel, onderwerpen(actPerNr.get(d.activiteit)));
+      }, (d) => d.id),
     };
-    TH.item = (x) => TH[x.vanThema](x.ref);
-    return TH;
+    const maakTH = (veld) => { const TH = Object.fromEntries(Object.entries(V).map(([k, f]) => [k, (x) => f(x)[veld]])); TH.item = (x) => TH[x.vanThema](x.ref); return TH; };
+    return { ...maakTH("tags"), alle: maakTH("alle") };
   }
 
   // soorten in de volgorde van de themapagina, met enkelvoud en meervoud voor de tellingen
@@ -428,14 +433,16 @@
   }
 
   // Eigen lijstpagina met die rij(en, gescheiden door een komma) opengeklapt; op een themapagina de tabel van dat thema
-  // (#themas/<slug>?type=<param>&open=<sleutel>; Debatten, met het schriftelijk overleg, heeft geen themapagina). Eén regel voor Net binnen, Komt eraan, Agenda en de zoekresultaten.
+  // (#onderwerpen/<slug>?type=<param>&open=<sleutel>; Debatten, met het schriftelijk overleg, heeft geen themapagina). Eén regel voor Net binnen, Komt eraan, Agenda en de zoekresultaten.
   const LIJST_PAGINA = { moties: "moties", amendementen: "amendementen", kamerbrieven: "brieven", kamervragen: "vragen", wetten: "wetgeving", debatten: "debatten" };
   const lijstHref = (param, sleutel, slug) => {
     const open = sleutel ? `open=${sleutel.split(",").map(encodeURIComponent).join(",")}` : "";
-    return slug && param !== "debatten" ? `#themas/${slug}?type=${param}${open ? "&" + open : ""}` : `#${LIJST_PAGINA[param]}${open ? "?" + open : ""}`;
+    return slug && param !== "debatten" ? `#onderwerpen/${slug}?type=${param}${open ? "&" + open : ""}` : `#${LIJST_PAGINA[param]}${open ? "?" + open : ""}`;
   };
   // een motie of amendement heeft een eigen pagina (sinds 2 dec 2026), ook vanaf een themapagina
   const motieHref = (z) => `#${z.soort === "Amendement" ? "amendementen" : "moties"}/${encodeURIComponent(z.nummer)}`;
+  // de pagina van een thema, of van het thema van een tag met die tag gekozen
+  const onderwerpHref = (s) => { const t = PER_TAG.get(s); return `#onderwerpen/${t.thema}${t.thema === s ? "" : `?onderwerp=${s}`}`; };
   // de pagina van een wetsvoorstel (#wetgeving/<Kamerstuknummer>)
   const wetHref = (z) => `#wetgeving/${encodeURIComponent(String(z.dossiers?.[0]?.nummer || ""))}`;
   // achternaam met tussenvoegsel, zoals in de tabellen: "J.P. (Jimmy) Dijk" -> "Dijk", "A. de Jong" -> "de Jong"
@@ -450,5 +457,5 @@
     return `https://www.tweedekamer.nl/zoeken?q=${encodeURIComponent(z.nummer)}`;
   }
 
-  return { THEMAS, TAGS, SOORTEN, maak, tkUrl, kerndocumenten, kerndocReeksen, metRapport, norm, agendaSleutel, bronItems, themasVoor, sortKey, onthoud, samenvattingPerActiviteit, eigenAgenda, begrotingsMomenten, lijstHref, motieHref, wetHref, achternaam, korteTitel, stukTitel, stukSoort, kamerstukLabel, verzoekTitel, typeNaam, AGENDA_TYPES, AGENDA_TYPE_GROEP, agendaType, kamerstuk, fractie, isDebat, dagNL };
+  return { THEMAS, TAGS, SOORTEN, maak, tkUrl, kerndocumenten, kerndocReeksen, metRapport, norm, agendaSleutel, bronItems, tagsVoor, sortKey, onthoud, samenvattingPerActiviteit, eigenAgenda, begrotingsMomenten, lijstHref, onderwerpHref, motieHref, wetHref, achternaam, korteTitel, stukTitel, stukSoort, kamerstukLabel, verzoekTitel, typeNaam, AGENDA_TYPES, AGENDA_TYPE_GROEP, agendaType, kamerstuk, fractie, isDebat, dagNL };
 });

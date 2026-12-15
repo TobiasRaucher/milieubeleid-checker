@@ -3,15 +3,15 @@
    De items komen uit MRRegels (S.regels.tijdlijn); filters zoals de tabellen (assets/tabel.js). Laadt na tabel.js. */
 (function () {
   "use strict";
-  const { S, $, esc, VANDAAG, MAANDEN_KORT, WEEKDAGEN, fmtDatum, fmtKort, dagKop, bronSpan, nl, hoofd, uitslagPill, soortTag, extLink, zaakVanNr, actVanNr, verslagVan, ppVanId, ppBij, minderBeweging, opsomming, telwoord, gaatOverHtml, stemStatus, themaChips, opAgenda, statusPill, onthoud, indienerKort, eersteIndiener, naamFractie, appreciatie, stukHref, dagKort } = window.MRKern;
+  const { S, $, esc, VANDAAG, MAANDEN_KORT, WEEKDAGEN, fmtDatum, fmtKort, dagKop, bronSpan, nl, hoofd, uitslagPill, soortTag, extLink, zaakVanNr, actVanNr, verslagVan, ppVanId, ppBij, minderBeweging, opsomming, telwoord, gaatOverHtml, stemStatus, tagChips, statusPill, onthoud, indienerKort, eersteIndiener, naamFractie, appreciatie, stukHref, dagKort } = window.MRKern;
   // tijd van een agendaregel: een bereik "10:00–14:00"; een inbrengtermijn ("tot 14:00" in de regels) leest als "uiterlijk 14:00"
   const tijdTekst = (i) => (i.tijd || "").startsWith("tot ") ? "uiterlijk " + i.tijd.slice(4) : (i.tijd || "") + (i.tijd && i.eind ? "–" + i.eind : "");
   const tijdHtml = (i) => (i.tijd || "").startsWith("tot ") ? `<span class="tl-pre">uiterlijk</span> ${esc(i.tijd.slice(4))}`
     : esc(i.tijd || "") + (i.tijd && i.eind ? `<span class="tl-eind">–${esc(i.eind)}</span>` : "");
-  const { dagNL, korteTitel, kamerstuk, tkUrl, motieHref, AGENDA_TYPES, AGENDA_TYPE_GROEP, agendaType } = window.MRThemas;
+  const { dagNL, korteTitel, kamerstuk, tkUrl, motieHref, AGENDA_TYPES, AGENDA_TYPE_GROEP, agendaType } = window.MRTags;
   const { plusDagen, recesOp, tijdNL, opK, commissieNaam, soortTekst, commissieWaarden, COMMISSIES_VAST } = window.MRRegels;
   const { docRegel } = window.MRDocument;
-  const { nlSort, opVolgorde, hashQuery, tabelStaat, tabelQuery, tabelPast, tabelGefilterd, werkbalk, tekenWerkbalk, bindWerkbalk, meldAantal } = window.MRTabel;
+  const { nlSort, onderwerpFilter, hashQuery, tabelStaat, tabelQuery, tabelPast, tabelGefilterd, werkbalk, tekenWerkbalk, bindWerkbalk, meldAantal } = window.MRTabel;
   // alleen de Agenda gebruikt deze
   let _stukId = null;
   const stukVanId = (id) => (_stukId ||= new Map((S.data.stukken || []).map((x) => [x.id, x]))).get(id);
@@ -43,9 +43,9 @@
   const KOMT_MAX = 15;
   // vandaag en de eindtijd (of het tijdstip van de stemmingen) is voorbij: geweest, ook als de Kamer hem nog op Gepland heeft staan (3 dec 2026)
   const nuVoorbij = (i, nu = new Date()) => i.datum === VANDAAG && (i.a ? new Date(i.a.Eindtijd || i.a.Datum) < nu : !!(i.stem && i.tijd && i.tijd < tijdNL(nu)));
-  const komendNu = (slug) => S.regels.komend(VANDAAG, slug).filter((i) => !nuVoorbij(i));
+  const komendNu = (keuze) => S.regels.komend(VANDAAG, keuze).filter((i) => !nuVoorbij(i));
   // met een kop per dag, zoals Net binnen; de regels tonen dan alleen nog de tijd
-  const komtEraan = (slug) => { let vorige = ""; return komendNu(slug).slice(0, KOMT_MAX).map((i) => (i.datum === vorige ? "" : `<li class="dagkop">${dagKop(vorige = i.datum)}</li>`) + agendaLi(i, slug)).join("") || `<li class="empty">Niets gepland</li>`; };
+  const komtEraan = (slug, keuze) => { let vorige = ""; return komendNu(keuze).slice(0, KOMT_MAX).map((i) => (i.datum === vorige ? "" : `<li class="dagkop">${dagKop(vorige = i.datum)}</li>`) + agendaLi(i, slug)).join("") || `<li class="empty">Niets gepland</li>`; };
   /* ---------- Debatten ---------- */
   const activiteitVan = (d) => actVanNr(d.activiteit);
 
@@ -66,10 +66,10 @@
     return `<li>${stem ? `<div class="stukstem">${stem}</div>` : ""}${open}${esc(st.soort || "Document")}${st.kamerstuk ? ` (${esc(st.kamerstuk)})` : ""}</a>${st.datum ? ` d.d. ${fmtDatum(st.datum)}` : ""}${wie}${onderwerp && !herhaalt ? `: ${esc(onderwerp)}` : ""}${alleMoties ? ` ·&nbsp;<a href="#moties?q=${encodeURIComponent(alleMoties)}" aria-label="Alle moties bij Kamerstuk ${esc(alleMoties)}">Alle&nbsp;moties</a>` : ""}</li>`;
   }
   /* ---------- Agenda ---------- */
-  // een Kameractiviteit of stemming opent op de Agenda (op een themapagina met dat themafilter); een eigen mijlpaal gaat naar zijn bron
+  // een Kameractiviteit of stemming opent op de Agenda (op een themapagina met dat filter); een eigen mijlpaal gaat naar zijn bron
   function agendaLi(i, slug) {
     const hier = i.a ? "a-" + i.a.Nummer : i.stem || i.vragenuur ? i.id : "";
-    const titel = hier ? `<a class="ltitel" href="#agenda/${esc(hier)}${slug ? `?thema=${esc(slug)}` : ""}">${esc(i.titel)}</a>`
+    const titel = hier ? `<a class="ltitel" href="#agenda/${esc(hier)}${slug ? `?onderwerp=${esc(slug)}` : ""}">${esc(i.titel)}</a>`
       : i.url ? `<a class="ltitel" href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.titel)}</a>` : `<span class="ltitel">${esc(i.titel)}</span>`;
     return `<li>${titel}<div class="regelmeta"><span class="datum">${fmtKort(i.datum)}</span>${i.tijd ? `<span>${esc(tijdTekst(i))}</span>` : ""}${i.stem ? soortTag(i.type) : agendaTypeTag(i.type, soortTekst(i))}${metSpans(i)}${i.eigen ? bronSpan(i) : ""}</div></li>`;
   }
@@ -86,14 +86,14 @@
   /* ---------- Agenda: tijdlijn van vergaderingen, met samenvattingen ---------- */
   // Eén pagina voor wat komt en wat is geweest: geplande en uitgevoerde Kameractiviteiten, samengevatte vergaderingen
   // en eigen mijlpalen (data/agenda.json). Standaard vanaf vandaag, bovenaan beginnend; Terugblik toont alleen wat is geweest, nieuwste eerst.
-  // Filters staan in de URL: #agenda?thema=adaptatie&type=Commissiedebat&terugblik=1.
+  // Filters staan in de URL: #agenda?onderwerp=stroomnet&type=Commissiedebat&terugblik=1.
   // #agenda/d-<samenvatting-id> en #agenda/a-<activiteitnummer> openen die dag, met de samenvatting uitgeklapt.
   function maandagVan(dag) { const d = new Date(dag + "T12:00:00"); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return dagNL(d); }
   function weekNr(dag) { const d = new Date(dag + "T12:00:00"); d.setDate(d.getDate() + 3 - ((d.getDay() + 6) % 7)); const j = new Date(d.getFullYear(), 0, 4); return 1 + Math.round(((d - j) / 864e5 - 3 + ((j.getDay() + 6) % 7)) / 7); }
   const tijdlijnItems = () => S.regels.tijdlijn();
   const geweest = (i) => i.datum < VANDAAG || (!i.gepland && !i.eigen) || nuVoorbij(i);
 
-  // filters van de werkbalk; thema's in de vaste volgorde uit THEMAS, de rest op aantal
+  // filters van de werkbalk; onderwerpen in de vaste volgorde uit TAGS, de rest op aantal
   const opAantal = (vs, tel) => [...vs].sort((a, b) => tel.get(b) - tel.get(a) || nlSort.compare(a, b));
   // brief aan de commissie (Groene11, H7.3): alleen deze commissies hebben hier een adres
   const COMMISSIE_MAIL = { "Landbouw, Visserij, Voedselzekerheid en Natuur": "cie.lvvn", "Infrastructuur en Waterstaat": "cie.iw", "Klimaat en Groene Groei": "cie.kgg", "Volkshuisvesting en Ruimtelijke Ordening": "cie.vro", "Economische Zaken": "cie.ez", Defensie: "cie.def" };
@@ -106,7 +106,7 @@
   const AGENDA_FILTERS = {
     type: { label: "Type", waarden: (i) => arr(agendaType(i.type)), orde: () => AGENDA_TYPES, tekst: (v) => esc(v), groep: AGENDA_TYPE_GROEP },
     commissie: { label: "Commissie", waarden: commissieWaarden, orde: (vs, tel) => [...COMMISSIES_VAST, ...opAantal([...vs].filter((v) => !COMMISSIES_VAST.includes(v)), tel)], tekst: (v) => esc(v) },
-    thema: { label: "Thema", waarden: (i) => arr(i.thema), orde: (vs) => opVolgorde(S.T.lijst.map((t) => t.slug))(vs), tekst: (v) => esc(S.T.naam(v)) },
+    onderwerp: onderwerpFilter((i) => i.tags, (i) => i.onderwerpen),
   };
   // dezelfde filterstand als de tabellen (assets/tabel.js), plus Terugblik
   const AGENDA_DEF = { filters: AGENDA_FILTERS, zoektekst: (i) => `${i.titel} ${i.commissie} ${i.type}` };
@@ -277,7 +277,7 @@
   // een vragenuur: de mondelinge vragen over milieu van die dinsdag, met indiener, ministerie en terugkijken op gehoord.de
   function vragenBlok(i) {
     const open = samOpen.has(i.id), n = i.vragen.length, wat = `${n} mondelinge ${n === 1 ? "vraag" : "vragen"}`;
-    const rij = (x) => { const gh = S.data.vragenuur[x.id], wie = indienerKort({ indieners: x.indieners || [] }); return `<li><a href="${esc(MRThemas.lijstHref("kamervragen", x.id))}">${esc(hoofd(x.onderwerp || x.titel))}</a><span class="small muted">${[wie, x.ministerie && `aan ${esc(x.ministerie)}`].filter(Boolean).join(" · ")}</span>${gh ? extLink(`https://gehoord.de/beraadslagingen/${gh}`, "Terugkijken op gehoord.de") : ""}</li>`; };
+    const rij = (x) => { const gh = S.data.vragenuur[x.id], wie = indienerKort({ indieners: x.indieners || [] }); return `<li><a href="${esc(MRTags.lijstHref("kamervragen", x.id))}">${esc(hoofd(x.onderwerp || x.titel))}</a><span class="small muted">${[wie, x.ministerie && `aan ${esc(x.ministerie)}`].filter(Boolean).join(" · ")}</span>${gh ? extLink(`https://gehoord.de/beraadslagingen/${gh}`, "Terugkijken op gehoord.de") : ""}</li>`; };
     return `<button type="button" class="toggle knop" aria-expanded="${open}" aria-controls="b-${esc(i.id)}"><span class="pijltje" aria-hidden="true"></span><span class="dicht">Toon ${wat}</span><span class="opn">Verberg ${wat}</span></button>
       <div class="body-wrap"><div class="body" id="b-${esc(i.id)}">
         <section><ul class="motielijst stemdag">${i.vragen.map(rij).join("")}</ul></section>
@@ -293,7 +293,7 @@
       const s = stukVanId(b.id);
       if (!s && !b.onderwerp) return "";
       // het register geeft geen zaaknummer, en kamerstukken/detail werkt alleen met zaak én document: zoeken op het documentnummer
-      const regel = s ? docRegel(s, MRThemas.stukTitel(s)) : extLink(`https://www.tweedekamer.nl/zoeken?q=${encodeURIComponent(b.id)}`, hoofd(b.onderwerp));
+      const regel = s ? docRegel(s, MRTags.stukTitel(s)) : extLink(`https://www.tweedekamer.nl/zoeken?q=${encodeURIComponent(b.id)}`, hoofd(b.onderwerp));
       return `<div class="small">${uitRegister ? "Stuk van" : "Nog niet verwerkt in het register; brief van"} ${fmtKort((s || b).datum)}: ${regel}</div>`;
     }).join("");
   }
@@ -342,8 +342,8 @@
     const start = S.data.config.startdatum || "2025-11-12";
     const terug = S.af.terug, aan = S.af.aan;
     // binnen het zichtbare bereik; daarover gaan ook de aantallen in de filtermenu's
-    // plenaire stemmingen als eigen regel per dag (ook in Geweest); de aantallen volgen het themafilter, zonder commissie
-    const stemRegels = S.regels.stemItems(VANDAAG, S.af.thema, { geweest: terug });
+    // plenaire stemmingen als eigen regel per dag (ook in Geweest); de aantallen volgen het filter Onderwerp, zonder commissie
+    const stemRegels = S.regels.stemItems(VANDAAG, S.af.onderwerp, { geweest: terug });
     const bereik = terug ? [...stemRegels, ...vast.filter(geweest)] : [...stemRegels, ...vast.filter((i) => i.datum >= VANDAAG)];
     const aanBereik = aan ? S.regels.aangevraagd() : [];
     const items = (aan ? aanBereik : bereik).filter((i) => afPast(i));
@@ -367,7 +367,7 @@
     if (!aan) for (const r of recessen.recessen) if (terug ? r.van < VANDAAG && r.tot >= start : r.tot >= VANDAAG) { const dag = terug ? r.van : r.van > VANDAAG ? r.van : VANDAAG; recesRij.set(dag, r); voeg(dag, null); for (let w = maandagVan(dag); w <= r.tot; w = plusDagen(w, 7)) if (!weken.has(w)) weken.set(w, new Map()); }
     const dezeWeek = maandagVan(VANDAAG);
     const volgorde = (a, b) => (terug ? b.localeCompare(a) : a.localeCompare(b));
-    // een regel: tijd (met Eerstvolgend), inhoud (meta met thema's, titel) en rechts de uitklapknop; de uitgeklapte inhoud over de volle breedte
+    // een regel: tijd (met Eerstvolgend), inhoud (meta met onderwerpen, titel) en rechts de uitklapknop; de uitgeklapte inhoud over de volle breedte
     const regel = (i) => {
       const voorbij = (!i.gepland && !i.eigen) || nuVoorbij(i, nu);
       const extern = i.url && !i.url.startsWith("#");
@@ -383,7 +383,7 @@
         <div class="tl-tijd">${tijdHtml(i)}${i === eerst ? `<span class="badge alarm">Eerstvolgend</span>` : ""}</div>
         <div class="tl-inhoud">
           <div class="tl-titel">${titel}</div>
-          <div class="tl-meta"><span class="tag">${esc(soortTekst(i))}</span>${metSpans(i)}${i.eigen ? bronSpan(i) : ""}${tweeminutenSpan(i.a)}${i.a?.Besloten && !i.inbreng ? `<span class="badge stil">Besloten</span>` : ""}${metSam && i.sam.niveau === "kort" ? `<span class="badge stil" title="Korte samenvatting: alleen de hoofdlijn">Kort</span>` : ""}${i.thema.length && !i.stem ? themaChips(i.thema, S.af.thema) : ""}</div>
+          <div class="tl-meta"><span class="tag">${esc(soortTekst(i))}</span>${metSpans(i)}${i.eigen ? bronSpan(i) : ""}${tweeminutenSpan(i.a)}${i.a?.Besloten && !i.inbreng ? `<span class="badge stil">Besloten</span>` : ""}${metSam && i.sam.niveau === "kort" ? `<span class="badge stil" title="Korte samenvatting: alleen de hoofdlijn">Kort</span>` : ""}${i.tags.length && !i.stem ? tagChips(i.tags, S.af.onderwerp) : ""}</div>
           ${i.sam && !metSam ? `<div class="tl-verwijs small"><a href="#agenda/d-${esc(i.sam.id)}">Samenvatting bij ${esc(i.sam.titel)}</a></div>` : ""}
         </div>
         ${live ? `<div class="tl-live"><a href="https://debatdirect.tweedekamer.nl/" target="_blank" rel="noopener">Live op Debat Direct</a></div>` : ""}
@@ -423,13 +423,13 @@
     if (aan) {
       // Aangevraagd: plenaire debatten die de Kamer heeft aangevraagd en nog niet heeft ingepland, nieuwste aanvraag eerst
       el.innerHTML = `<p class="small muted telregel tabeltel">${afGefilterd() ? `${nl(items.length)} van ${nl(aanBereik.length)}` : nl(items.length)} aangevraagde debatten zonder datum</p>
-        ${items.length ? `<ul class="list aanvragen">${items.map((i) => `<li><a class="ltitel" href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.titel)}</a><div class="regelmeta">${i.aangevraagd ? `<span class="datum">aangevraagd ${fmtKort(i.aangevraagd)}</span>` : ""}${soortTag(i.type)}${termijnSpan(i)}${tweeminutenSpan(i.a)}</div>${themaChips(i.thema, S.af.thema)}</li>`).join("")}</ul>`
+        ${items.length ? `<ul class="list aanvragen">${items.map((i) => `<li><a class="ltitel" href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.titel)}</a><div class="regelmeta">${i.aangevraagd ? `<span class="datum">aangevraagd ${fmtKort(i.aangevraagd)}</span>` : ""}${soortTag(i.type)}${termijnSpan(i)}${tweeminutenSpan(i.a)}</div>${tagChips(i.tags, S.af.onderwerp)}</li>`).join("")}</ul>`
           : `<p class="empty">${afGefilterd() ? `Niets met deze filters <button type="button" class="linkknop" data-wisalles>Filters wissen</button>` : "Geen aangevraagde debatten zonder datum"}</p>`}`;
     } else el.innerHTML = `
       ${afGefilterd() ? `<p class="small muted telregel">${nl(items.length)} ${items.length === 1 ? "item" : "items"} ${terug ? "sinds het begin van de Kamerperiode" : "vanaf vandaag"}${S.af.commissie.length === 1 && commissieRegel(S.af.commissie[0]) ? `<br>${commissieRegel(S.af.commissie[0])}` : ""}</p>` : ""}
       <div class="tijdlijn">${weekHtml || `<p class="empty">${afGefilterd() ? `Niets met deze filters <button type="button" class="linkknop" data-wisalles>Filters wissen</button>` : "Niets in deze periode"}</p>`}</div>
       ${terug ? `<p class="small muted">Begin van de Kamerperiode (${fmtKort(start)})</p><a class="knop naar-ander" href="${esc(afUrl(""))}" data-modus="">Naar komende vergaderingen</a>` : ""}
-      ${vaagHier.length ? `<h3 class="groepkop">Mijlpalen zonder vaste dag</h3><ul class="list">${vaagHier.map((i) => `<li>${i.url ? `<a class="ltitel" href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.titel)}</a>` : `<span class="ltitel">${esc(i.titel)}</span>`}<div class="regelmeta"><span class="datum">${fmtDatum(i.datum)}</span>${soortTag(i.type)}${bronSpan(i)}</div>${themaChips(i.thema, S.af.thema)}</li>`).join("")}</ul>` : ""}`;
+      ${vaagHier.length ? `<h3 class="groepkop">Mijlpalen zonder vaste dag</h3><ul class="list">${vaagHier.map((i) => `<li>${i.url ? `<a class="ltitel" href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.titel)}</a>` : `<span class="ltitel">${esc(i.titel)}</span>`}<div class="regelmeta"><span class="datum">${fmtDatum(i.datum)}</span>${soortTag(i.type)}${bronSpan(i)}</div>${tagChips(i.tags, S.af.onderwerp)}</li>`).join("")}</ul>` : ""}`;
     const wisAlles = el.querySelector("[data-wisalles]");
     if (wisAlles) wisAlles.addEventListener("click", afWis);
     document.querySelectorAll("#agendaknoppen [data-modus], #agendawrap [data-modus]").forEach((b) => b.addEventListener("click", (e) => {
@@ -443,18 +443,16 @@
   }
 
 
-  // themalabels: op de Agenda een filter aan of uit, elders naar de Agenda met dat filter
+  // tagchips: op de Agenda een filter aan of uit
   document.addEventListener("click", (e) => {
-    const b = e.target.closest("[data-vthema]");
+    const b = e.target.closest("[data-vtag]");
     if (!b) return;
     e.preventDefault(); e.stopPropagation();
-    const id = b.dataset.vthema;
-    if (opAgenda() && S.af) {
-      S.af.thema = S.af.thema.includes(id) ? S.af.thema.filter((x) => x !== id) : [...S.af.thema, id];
-      afToepassen();
-      const f = $(".werkbalk");
-      if (f && f.getBoundingClientRect().top < 0) f.scrollIntoView({ block: "start", behavior: minderBeweging() ? "auto" : "smooth" });
-    } else location.hash = `#agenda?thema=${encodeURIComponent(id)}`;
+    const id = b.dataset.vtag;
+    S.af.onderwerp = S.af.onderwerp.includes(id) ? S.af.onderwerp.filter((x) => x !== id) : [...S.af.onderwerp, id];
+    afToepassen();
+    const f = $(".werkbalk");
+    if (f && f.getBoundingClientRect().top < 0) f.scrollIntoView({ block: "start", behavior: minderBeweging() ? "auto" : "smooth" });
   }, true);
 
   window.MRAgenda = { agenda, komtEraan, komendNu, motieItems };

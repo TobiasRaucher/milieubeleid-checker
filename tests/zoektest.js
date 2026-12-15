@@ -3,7 +3,7 @@
    een verkeerd resultaat gaf; zo merken we het als een latere wijziging iets breekt. */
 const fs = require("fs"), path = require("path");
 const Z = require("../assets/zoek.js");
-const T = require("../assets/themas.js");
+const T = require("../assets/tags.js");
 const lees = (p) => JSON.parse(fs.readFileSync(path.join(__dirname, "..", p), "utf8"));
 const D = {
   debatten: lees("data/debatten.json").debatten, zaken: lees("data/tk/zaken.json"),
@@ -102,11 +102,11 @@ for (const [q, test] of SOORT_TESTS) {
   console.log(`${ok ? "ok  " : "FOUT"} ${"kernenergie".padEnd(28)} geen treffers alleen via tikfoutcorrectie`);
 }
 // namen en fracties in de zoekvraag worden een keuze "Alleen ..."; GroenLinks telt als PRO
-// een zoekresultaat heeft dezelfde onderwerpen als de site (MRThemas.themasVoor)
-const TH = T.themasVoor(D.T, D);
+// een zoekresultaat heeft dezelfde onderwerpen als de site (MRTags.tagsVoor)
+const TH = T.tagsVoor(D.T, D);
 const getagd = D.zaken.find((x) => TH.zaak(x).length);
 const extra = [
-  ["zoekresultaat heeft dezelfde onderwerpen als de site", () => { const r = z.zoek(getagd.nummer).resultaten.find((x) => x.doc.id === "zaak:" + getagd.nummer); return r && r.doc.themas.join() === TH.zaak(getagd).join(); }],
+  ["zoekresultaat heeft dezelfde onderwerpen als de site", () => { const r = z.zoek(getagd.nummer).resultaten.find((x) => x.doc.id === "zaak:" + getagd.nummer); return r && r.doc.tags.join() === TH.zaak(getagd).join(); }],
   ["Eerste Kamer-brief onder Kamerbrieven", () => { const x = D.stukken.find((s) => s.kamer); return z.zoek("kamerbrief " + x.id).resultaten.some((r) => r.doc.id === "stuk:" + x.id && r.doc.menu === "kamerbrieven"); }],
   ["pvv stikstof herkent PVV", () => z.zoek("pvv stikstof").wieOpties[0]?.k === "f:pvv"],
   ["groenlinks herkent PRO", () => z.zoek("groenlinks wind").wieOpties.some((w) => w.k === "f:pro")],

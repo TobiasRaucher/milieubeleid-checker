@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 def agenda_sleutel(datum, titel):
-    """Zelfde regel als MRThemas.agendaSleutel (assets/themas.js): kleine letters zonder accenten, de eerste 20 tekens."""
+    """Zelfde regel als MRTags.agendaSleutel (assets/tags.js): kleine letters zonder accenten, de eerste 20 tekens."""
     t = "".join(c for c in unicodedata.normalize("NFKD", titel or "") if not "\u0300" <= c <= "\u036f").lower()
     return f"{datum or ''}|{t[:20]}"
 NL = ZoneInfo("Europe/Amsterdam")
