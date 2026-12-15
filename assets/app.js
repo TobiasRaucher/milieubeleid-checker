@@ -296,7 +296,7 @@
       const staart = isVraag(x) ? `<span class="nw">${vragenstellerKort({ indieners: x.indieners || [] })}</span>`
         : dossier ? `<span class="mono">${esc(x.kamerstuk || dossier.nummer)}</span> ${esc(dossier.titel || "")}` : "";
       // Kamervragen "aan KGG", Kamerbrieven en antwoorden "van KGG" (Tobias, 11 dec 2026)
-      const richting = isVraag(x) ? "aan " : x.soort === "Brief regering" || /^Antwoord/.test(x.soort) ? "van " : "";
+      const richting = isVraag(x) ? "aan " : /^Antwoord/.test(x.soort) ? "antwoord van " : x.soort === "Brief regering" ? "van " : "";
       return feedLi(stukSoort(x), datum, feedMeta(x.ministerie ? richting + minKort(x.ministerie) : "ministerie onbekend"), x.onderwerp || x.titel, stukHref(x, slug), staart);
     },
     Wetgeving: ({ zaak: z, datum }) => feedLi("Wetsvoorstel", datum, feedMeta(wetVan(z)), z.titel || z.onderwerp, wetHref(z), `<span class="mono">${esc(kamerstukLabel(z.dossiers))}</span>`),
@@ -423,7 +423,8 @@
     const t = THEMAS.find((x) => x.slug === slug);
     if (!t) return `<h1>Onderwerp niet gevonden</h1><p class="themas-intro">Er is geen onderwerp "${esc(slug)}". <a href="#onderwerpen">Naar alle onderwerpen</a></p>`;
     const tags = S.T.lijst.filter((x) => x.thema === slug), q = hashQuery();
-    const gekozen = tags.filter((x) => (q.onderwerp || []).includes(x.slug)), keuze = gekozen.length ? gekozen.map((x) => x.slug) : [slug];
+    // een thema met één tag (Zee) heeft geen rij: thema en tag zijn dan hetzelfde
+    const gekozen = tags.length > 1 ? tags.filter((x) => (q.onderwerp || []).includes(x.slug)) : [], keuze = gekozen.length ? gekozen.map((x) => x.slug) : [slug];
     // welke onderdelen er zijn hangt af van het hele thema, zodat de schakelaar niet verandert bij een andere keuze
     const tabs = THEMA_TABS.filter((tb) => themaDef(tb.def(), slug, tb.param, [slug]).rijen().length);
     let gevraagd = (q.type || [])[0] || "";
@@ -434,7 +435,6 @@
         <a href="${href("")}"${actief ? "" : ' aria-current="page"'}>Overzicht</a>
         ${tabs.map((tb) => `<a href="${href(tb.param)}"${tb === actief ? ' aria-current="page"' : ""}>${esc(tb.label)}</a>`).join("")}
       </nav>`;
-    // een thema met één tag (Zee) heeft geen rij: thema en tag zijn dan hetzelfde
     const rij = tags.length > 1 ? `<div class="tchips themarij" role="group" aria-label="Kies onderwerpen">${tags.map((x) => `<button type="button" class="tchip" data-ktag="${esc(x.slug)}" aria-pressed="${gekozen.includes(x)}">${esc(x.label)}</button>`).join("")}</div>` : "";
     const kop = `${kruimel([["Onderwerpen", "#onderwerpen"]])}
       <h1>${esc(t.label)}</h1>

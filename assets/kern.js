@@ -91,7 +91,8 @@
 
 
   // De soort vooraan een regel (DESIGN.md, "Rows"): een link naar zijn lijstpagina als die bestaat, anders gewone tekst.
-  const SOORT_PAGINA = { Kamerbrief: "#brieven", Kamervragen: "#vragen", "Antwoord Kamervragen": "#vragen", "Feitelijke vragen": "#verzoeken?vorm=Feitelijke%20vragen", "Schriftelijk overleg": "#debatten?soort=Schriftelijk%20overleg", Commissieverzoek: "#verzoeken", Motie: "#moties", Amendement: "#amendementen", Wetsvoorstel: "#wetgeving", Stemmingen: "#moties" };
+  const SOORT_PAGINA = { Kamerbrief: "#brieven", Kamervraag: "#vragen", Commissievraag: "#verzoeken", "Schriftelijk overleg": "#debatten?soort=Schriftelijk%20overleg", Motie: "#moties", Amendement: "#amendementen", Wetsvoorstel: "#wetgeving", Stemmingen: "#moties",
+    Wet: "#wetgeving/wetten", Kabinetsplan: "#kerndocumenten/kabinet", Begroting: "#kerndocumenten/begroting", Rapport: "#kerndocumenten/rapporten", Rechtspraak: "#kerndocumenten/rechtspraak" };
   const soortTag = (soort, href = SOORT_PAGINA[soort]) => (href ? `<a class="tag" href="${esc(href)}">${esc(soort)}</a>` : `<span class="tag">${esc(soort)}</span>`);
 
   // opzoektabel op sleutel, onthouden op de lijst zelf: wordt de data opnieuw geladen, dan is het een andere lijst en bouwt hij opnieuw

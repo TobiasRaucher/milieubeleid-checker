@@ -17,7 +17,8 @@
   const vraagRijen = () => (_vragen && _vragen.bron === S.data.stukken ? _vragen : (_vragen = { bron: S.data.stukken, rijen: maakVraagRijen(S.data.stukken, S.data.verzoeken, VANDAAG) })).rijen;
   const tagsVraag = (r, TH) => (r.verzoek ? TH.verzoek(r.verzoek) : uniek([r.vraag, r.verslag, ...r.antwoorden].filter(Boolean).flatMap(TH.stuk)));
   const VRAAG_STATUS = { Beantwoord: "afgedaan", Open: "openstaand", "Uitstel gemeld": "openstaand", "Termijn verstreken": "openstaand", [GEEN_ANTWOORD]: "ingetrokken" };
-  const vraagSoort = (r) => (r.verzoek ? "Commissieverzoek" : r.verslag ? stukSoort(r.verslag) : "Kamervraag");
+  // de vorm binnen Commissievragen blijft zichtbaar: een commissieverzoek of feitelijke vragen
+  const vraagSoort = (r) => { const s = r.verslag && stukSoort(r.verslag); return r.verzoek ? "Commissieverzoek" : s === "Commissievraag" ? FV_SOORT : s || "Kamervraag"; };
   const vraagStatus = (r) => statusPunt(r.status, VRAAG_STATUS[r.status]);
   const commissieAfk = (v) => { const a = (S.data.activiteiten || []).find((x) => x.Voortouwnaam === v.commissie && x.Voortouwafkorting); return `Commissie ${a ? a.Voortouwafkorting : commissieKort(v)}`; };
   function vragenstellerKort(r) {

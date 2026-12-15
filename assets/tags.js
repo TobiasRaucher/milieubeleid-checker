@@ -163,8 +163,11 @@
   // Kamerstuk als tekst: "36169" of "21501-33"; meerdere: "36169, 21501-33"
   const kamerstuk = (d) => `${d.nummer}${d.toevoeging ? "-" + d.toevoeging : ""}`;
   const kamerstukLabel = (ds) => (ds || []).map(kamerstuk).join(", ");
-  // soort van een Kamerbrief of Kamervraag voor de lezer: "Kamerbrief", "Antwoord Kamervragen", "Kamerbrief, Eerste Kamer"
-  const STUK_SOORT = { "Brief regering": "Kamerbrief", "Schriftelijke vragen": "Kamervragen", "Mondelinge vragen": "Mondelinge vraag", "Antwoord schriftelijke vragen": "Antwoord Kamervragen", "Antwoord schriftelijke vragen (nader)": "Antwoord Kamervragen", "Verslag houdende een lijst van vragen en antwoorden": "Feitelijke vragen", "Verslag van een schriftelijk overleg": "Schriftelijk overleg" };
+  // Documentsoort voor de lezer, één lijst voor de hele site (Tobias, 15 dec 2026): Wet, Wetsvoorstel, Amendement, Motie, AMvB, Kabinetsplan, Begroting,
+  // Kamerbrief, Kamervraag, Commissievraag, Initiatiefnota, Rapport, Position paper, Rechtspraak, Petitie. Een vergadering toont haar eigen soort ("Commissiedebat").
+  const STUK_SOORT = { "Brief regering": "Kamerbrief", "Schriftelijke vragen": "Kamervraag", "Mondelinge vragen": "Kamervraag", "Antwoord schriftelijke vragen": "Kamervraag", "Antwoord schriftelijke vragen (nader)": "Kamervraag", "Verslag houdende een lijst van vragen en antwoorden": "Commissievraag", "Verslag van een schriftelijk overleg": "Schriftelijk overleg" };
+  const KERNDOC_SOORT = { kabinet: "Kabinetsplan", begroting: "Begroting", rapporten: "Rapport", wet: "Wet", rechtspraak: "Rechtspraak" };
+  const kerndocSoort = (d) => KERNDOC_SOORT[d.groep] || d.soort || "Kerndocument";
   const stukSoort = (x) => (x.kamer ? `${STUK_SOORT[x.soort]}, ${x.kamer}` : STUK_SOORT[x.soort] || x.soort);
   // GroenLinks-PvdA (en de oude losse namen) is voortgezet als PRO en telt daarom mee bij PRO; "Lid X" en "(…)" vallen weg
   const FRACTIE_ALIAS = { "groenlinks-pvda": "PRO", "gl-pvda": "PRO", groenlinks: "PRO", pvda: "PRO" };
@@ -457,5 +460,5 @@
     return `https://www.tweedekamer.nl/zoeken?q=${encodeURIComponent(z.nummer)}`;
   }
 
-  return { THEMAS, TAGS, SOORTEN, maak, tkUrl, kerndocumenten, kerndocReeksen, metRapport, norm, agendaSleutel, bronItems, tagsVoor, sortKey, onthoud, samenvattingPerActiviteit, eigenAgenda, begrotingsMomenten, lijstHref, onderwerpHref, motieHref, wetHref, achternaam, korteTitel, stukTitel, stukSoort, kamerstukLabel, verzoekTitel, typeNaam, AGENDA_TYPES, AGENDA_TYPE_GROEP, agendaType, kamerstuk, fractie, isDebat, dagNL };
+  return { THEMAS, TAGS, SOORTEN, maak, tkUrl, kerndocumenten, kerndocReeksen, metRapport, norm, agendaSleutel, bronItems, tagsVoor, sortKey, onthoud, samenvattingPerActiviteit, eigenAgenda, begrotingsMomenten, lijstHref, onderwerpHref, motieHref, wetHref, achternaam, korteTitel, stukTitel, stukSoort, kerndocSoort, kamerstukLabel, verzoekTitel, typeNaam, AGENDA_TYPES, AGENDA_TYPE_GROEP, agendaType, kamerstuk, fractie, isDebat, dagNL };
 });

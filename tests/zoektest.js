@@ -68,11 +68,12 @@ const TESTS = [
 // soortwoorden: alle resultaten moeten van die soort zijn
 const SOORT_TESTS = [
   ["motie stikstof", (d) => d.soort === "Motie"],
-  ["commissieverzoek schiphol", (d) => d.soort === "Commissieverzoek"],
+  ["commissieverzoek schiphol", (d) => d.soort === "Commissievraag" && d.verzoek],
   ["kamerbrief netcongestie", (d) => d.soort === "Kamerbrief" || d.soort === "Kamerbrief, Eerste Kamer"],
   ["commissiedebat water", (d) => /^Commissiedebat/.test(d.soort)],
   ["toezegging drinkwater", (d) => d.soort === "Toezegging"],
-  ["kamervragen wolf", (d) => d.soort === "Kamervragen" || d.soort === "Antwoord Kamervragen"],
+  ["kamervragen wolf", (d) => d.soort === "Kamervraag"],
+  ["antwoorden wolf", (d) => d.soort === "Kamervraag" && d.antwoord],
 ];
 let fout = 0;
 for (const [q, verwacht, n] of TESTS) {
@@ -105,7 +106,10 @@ for (const [q, test] of SOORT_TESTS) {
 // een zoekresultaat heeft dezelfde onderwerpen als de site (MRTags.tagsVoor)
 const TH = T.tagsVoor(D.T, D);
 const getagd = D.zaken.find((x) => TH.zaak(x).length);
+// documentsoorten: één lijst (tags.js); daarbuiten alleen vergaderingen, eigen mijlpalen en toezeggingen
+const SOORTEN = ["Wetsvoorstel", "Amendement", "Motie", "Kabinetsplan", "Begroting", "Kamerbrief", "Kamervraag", "Commissievraag", "Rapport", "Wet", "Rechtspraak", "Schriftelijk overleg"];
 const extra = [
+  ["documentsoorten volgens de lijst", () => z.docs.filter((d) => !["agenda", "debatten", "toezeggingen"].includes(d.cat)).every((d) => SOORTEN.includes(d.soort.replace(/, Eerste Kamer$/, "")))],
   ["zoekresultaat heeft dezelfde onderwerpen als de site", () => { const r = z.zoek(getagd.nummer).resultaten.find((x) => x.doc.id === "zaak:" + getagd.nummer); return r && r.doc.tags.join() === TH.zaak(getagd).join(); }],
   ["Eerste Kamer-brief onder Kamerbrieven", () => { const x = D.stukken.find((s) => s.kamer); return z.zoek("kamerbrief " + x.id).resultaten.some((r) => r.doc.id === "stuk:" + x.id && r.doc.menu === "kamerbrieven"); }],
   ["pvv stikstof herkent PVV", () => z.zoek("pvv stikstof").wieOpties[0]?.k === "f:pvv"],

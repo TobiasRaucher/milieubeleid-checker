@@ -173,7 +173,7 @@
     const rij = MRRegels.stukRij(D.stukken || []);
     for (const x of D.stukken || []) {
       add({
-        id: "stuk:" + x.id, cat: "stukken", menu: MRRegels.isBrief(x) ? "kamerbrieven" : "kamervragen", soort: MRTags.stukSoort(x), datum: x.datum, sectoren: x.sectoren || [],
+        id: "stuk:" + x.id, cat: "stukken", menu: MRRegels.isBrief(x) ? "kamerbrieven" : "kamervragen", soort: MRTags.stukSoort(x), antwoord: /^Antwoord/.test(x.soort), datum: x.datum, sectoren: x.sectoren || [],
         titel: x.onderwerp || x.titel, tekst: j([x.titel !== (x.onderwerp || x.titel) ? x.titel : "", x.kamerstuk, x.id, x.ministerie && "ministerie van " + x.ministerie, ...(x.bijlagen || []).map((b) => b.titel)]),
         dossier: dossierTekst(x.dossiers),
         personen: j([x.ondertekenaar, x.functie, ...(x.indieners || []).map((i) => `${i.naam} ${i.fractie || ""}`)]), ministerie: x.ministerie,
@@ -184,7 +184,7 @@
     // commissieverzoeken: een rij in de tabel Kamervragen
     for (const v of D.verzoeken || []) {
       add({
-        id: "verzoek:" + v.id, cat: "stukken", menu: "kamervragen", soort: "Commissieverzoek", datum: v.datum, sectoren: v.sectoren, titel: MRTags.verzoekTitel(v),
+        id: "verzoek:" + v.id, cat: "stukken", menu: "kamervragen", soort: "Commissievraag", verzoek: true, datum: v.datum, sectoren: v.sectoren, titel: MRTags.verzoekTitel(v),
         tekst: j([v.commissie, v.id, v.zaak, ...v.ministeries.map((m) => "ministerie van " + m)]), personen: j(v.gerichtAan), ministerie: v.ministeries[0],
         link: MRTags.lijstHref("kamervragen", v.id), extern: false, wie: wieVan(v.gerichtAan, []), zaak: v.zaak, tags: TH && TH.verzoek(v),
       });
@@ -218,8 +218,8 @@
     {
       for (const k of MRTags.kerndocumenten(D.kerndocumenten, D.begrotingen, D.rapporten, D.stukken)) {
         add({
-          id: "kerndoc:" + k.id, cat: "kerndocumenten", menu: "kerndocumenten", soort: k.soort || "Kerndocument", datum: k.datum, titel: k.titel,
-          tekst: j([k.afkorting, k.kenmerk, k.document, k.uitgever, k.documentSoort]), personen: "",
+          id: "kerndoc:" + k.id, cat: "kerndocumenten", menu: "kerndocumenten", soort: MRTags.kerndocSoort(k), datum: k.datum, titel: k.titel,
+          tekst: j([k.soort, k.afkorting, k.kenmerk, k.document, k.uitgever, k.documentSoort]), personen: "",
           link: k.url, extern: true, tags: TH && TH.kerndoc(k),
         });
       }
@@ -236,9 +236,10 @@
     [["motie", "moties"], "moties", (d) => d.soort === "Motie"],
     [["amendement", "amendementen"], "amendementen", (d) => d.soort === "Amendement"],
     [["kamerbrief", "kamerbrieven", "brief", "brieven"], "Kamerbrieven", (d) => d.menu === "kamerbrieven"],
-    [["kamervragen", "kamervraag", "vragen"], "Kamervragen en antwoorden", (d) => d.soort === "Kamervragen" || d.soort === "Mondelinge vraag" || d.soort === "Antwoord Kamervragen"],
-    [["commissieverzoek", "commissieverzoeken"], "commissieverzoeken", (d) => d.soort === "Commissieverzoek"],
-    [["antwoord", "antwoorden"], "antwoorden op Kamervragen", (d) => d.soort === "Antwoord Kamervragen"],
+    [["kamervragen", "kamervraag", "vragen"], "Kamervragen en antwoorden", (d) => d.soort === "Kamervraag"],
+    [["commissieverzoek", "commissieverzoeken"], "commissieverzoeken", (d) => d.verzoek],
+    [["commissievraag", "commissievragen"], "Commissievragen", (d) => d.soort === "Commissievraag"],
+    [["antwoord", "antwoorden"], "antwoorden op Kamervragen", (d) => d.antwoord],
     [["commissiedebat", "commissiedebatten"], "commissiedebatten", (d) => /^Commissiedebat/.test(d.soort)],
     [["tweeminutendebat", "tweeminutendebatten"], "tweeminutendebatten", (d) => /Tweeminutendebat/.test(d.soort)],
     [["briefing", "briefings"], "technische briefings", (d) => /briefing/i.test(d.soort)],
@@ -497,7 +498,7 @@
       return k ? esc(k.length > lengte ? k.slice(0, lengte).replace(/\s+\S*$/, "") + " …" : k) : "";
     }
 
-    return { zoek, markeer, fragment, suggesties, aantal: docs.length, wieInfo: (k) => wieMap.get(k) };
+    return { zoek, markeer, fragment, suggesties, docs, aantal: docs.length, wieInfo: (k) => wieMap.get(k) };
   }
 
   return { maak, stam, tokens, norm };
