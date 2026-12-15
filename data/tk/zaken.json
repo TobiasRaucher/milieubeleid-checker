@@ -86832,8 +86832,8 @@
   "ministerie": "Economische Zaken en Klimaat",
   "besluiten": [
    {
-    "soort": null,
-    "tekst": null,
+    "soort": "Aanmelden voor plenaire behandeling",
+    "tekst": "Aanmelden voor plenaire behandeling als hamerstuk.",
     "stemmingssoort": null,
     "datum": "2026-12-15",
     "stemmen": []
