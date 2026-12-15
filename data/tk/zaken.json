@@ -1,5 +1,55 @@
 [
  {
+  "id": "c7aabfc5-b9be-4a29-a10e-0e802a0ec0ff",
+  "nummer": "2026Z28567",
+  "soort": "Motie",
+  "titel": "Europese Raad",
+  "onderwerp": "Gewijzigde motie van het lid Jimmy Dijk over aansluiten bij de oproep van zes EU-landen om een overwinstbelasting voor energiebedrijven in te voeren (t.v.v. 21501-20-2483)",
+  "citeertitel": null,
+  "gestartOp": "2026-12-15",
+  "vergaderjaar": "2026-2027",
+  "afgedaan": false,
+  "kabinetsappreciatie": "Niet beschikbaar bij gewijzigde moties en/of amendementen",
+  "behandelstatus": null,
+  "dossiers": [],
+  "indieners": [
+   {
+    "naam": "J.P. (Jimmy) Dijk",
+    "fractie": "SP",
+    "relatie": "Indiener"
+   }
+  ],
+  "ministerie": null,
+  "besluiten": [
+   {
+    "soort": null,
+    "tekst": null,
+    "stemmingssoort": null,
+    "datum": "2026-12-15",
+    "stemmen": []
+   }
+  ],
+  "uitslag": "in behandeling",
+  "stemtelling": null,
+  "sectoren": [
+   "financien",
+   "klimaat-energie"
+  ],
+  "document": "2026D66336",
+  "docId": "13ccd9de-055d-4437-b4f4-1502a9da5483",
+  "bestand": "DOCX",
+  "volgnummer": null,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z28567&did=2026D66336",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z28567",
+  "ingediendBij": {
+   "Nummer": "2026A08121",
+   "Soort": "Plenair debat (overig)",
+   "Onderwerp": "Debat over de Europese top van 17 en 18 december 2026",
+   "Datum": "2026-12-10T11:05:00+01:00",
+   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A08121"
+  }
+ },
+ {
   "id": "aa0d125c-23b1-420d-af9c-16c2a536a439",
   "nummer": "2026Z28532",
   "soort": "Amendement",
@@ -85,6 +135,51 @@
   "volgnummer": 11,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z28527&did=2026D66227",
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z28527"
+ },
+ {
+  "id": "f575dfbb-e9e8-4687-84fd-9ebb2120115d",
+  "nummer": "2026Z28562",
+  "soort": "Motie",
+  "titel": "Vaststelling van de begrotingsstaat van het Mobiliteitsfonds voor het jaar 2027",
+  "onderwerp": "Gewijzigde motie van het lid Van der Plas over stijging van de vrachttarieven gelijktrekken met de indexatie onder de huidige Waddenveerconcessie (37020-A-31)",
+  "citeertitel": null,
+  "gestartOp": "2026-12-15",
+  "vergaderjaar": "2026-2027",
+  "afgedaan": false,
+  "kabinetsappreciatie": "Niet beschikbaar bij gewijzigde moties en/of amendementen",
+  "behandelstatus": null,
+  "dossiers": [],
+  "indieners": [
+   {
+    "naam": "C.A.M. van der Plas",
+    "fractie": "BBB",
+    "relatie": "Indiener"
+   }
+  ],
+  "ministerie": null,
+  "besluiten": [
+   {
+    "soort": null,
+    "tekst": null,
+    "stemmingssoort": null,
+    "datum": "2026-12-15",
+    "stemmen": []
+   }
+  ],
+  "uitslag": "in behandeling",
+  "stemtelling": null,
+  "sectoren": [
+   "water-adaptatie"
+  ],
+  "document": "2026D66327",
+  "docId": "775a72d3-cf42-4431-8d10-e4307b57950a",
+  "bestand": "DOCX",
+  "volgnummer": null,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z28562&did=2026D66327",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z28562",
+  "ingediendBij": {
+   "tekst": "Moties ingediend bij het notaoverleg over het MIRT"
+  }
  },
  {
   "id": "fc19a7fb-471e-4624-8455-dbc4950651f3",
@@ -1731,7 +1826,7 @@
   "citeertitel": null,
   "gestartOp": "2026-12-10",
   "vergaderjaar": "2026-2027",
-  "afgedaan": false,
+  "afgedaan": true,
   "kabinetsappreciatie": "Ontraden",
   "behandelstatus": null,
   "dossiers": [
@@ -1750,13 +1845,6 @@
   ],
   "ministerie": null,
   "besluiten": [
-   {
-    "soort": null,
-    "tekst": null,
-    "stemmingssoort": null,
-    "datum": "2026-12-15",
-    "stemmen": []
-   },
    {
     "soort": "Ingediend",
     "tekst": "Ingediend",
@@ -5825,7 +5913,7 @@
   "citeertitel": null,
   "gestartOp": "2026-12-07",
   "vergaderjaar": "2026-2027",
-  "afgedaan": false,
+  "afgedaan": true,
   "kabinetsappreciatie": "Verzocht motie aan te houden",
   "behandelstatus": null,
   "dossiers": [
@@ -5849,13 +5937,6 @@
     "tekst": "Aangehouden.",
     "stemmingssoort": null,
     "datum": "2026-12-07",
-    "stemmen": []
-   },
-   {
-    "soort": null,
-    "tekst": null,
-    "stemmingssoort": null,
-    "datum": "2026-12-15",
     "stemmen": []
    }
   ],

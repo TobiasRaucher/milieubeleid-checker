@@ -1040,7 +1040,7 @@
  {
   "id": "2026D64849",
   "docId": "2a945c4f-db2b-42a8-9359-9cddcdb50e12",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "soort": "Schriftelijke vragen",
   "datum": "2026-12-09",
   "titel": null,
@@ -2696,6 +2696,50 @@
     "naam": "A.S. van Oosterhout",
     "fractie": "PRO",
     "relatie": "Mede ondertekenaar"
+   }
+  ]
+ },
+ {
+  "id": "2026D62318",
+  "docId": "cb89c73d-d7bb-4f4a-9a2d-3a305bde438d",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-01",
+  "titel": "Kernenergie",
+  "onderwerp": "Appreciatie gewijzigde motie van het lid Van den Berg over een SMR- of AMR-projectafspraak sluiten met de regio (Kamerstuk 32645-198)",
+  "zaak": "2026Z26925",
+  "ministerie": "Economische Zaken en Klimaat",
+  "ondertekenaar": "J. de Bat",
+  "functie": "staatssecretaris van Economische Zaken en Klimaat",
+  "kamerstuk": "32645-199",
+  "dossiers": [
+   {
+    "nummer": 32645,
+    "toevoeging": null,
+    "titel": "Kernenergie"
+   }
+  ],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z26925&did=2026D62318",
+  "bijlagen": [
+   {
+    "id": "2026D62319",
+    "titel": "Beslisnota bij appreciatie gewijzigde motie van het lid Van den Berg over een SMR- of AMR-projectafspraak sluiten met de regio (t.v.v. 32645-180)",
+    "bestand": "PDF",
+    "docId": "2c476b7a-61ad-4754-876e-466531c52447",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D62319"
+   }
+  ],
+  "besluiten": [
+   {
+    "datum": "2026-12-08",
+    "activiteit": "2026A04786",
+    "commissie": "K&GG",
+    "teksten": [
+     "Betrokken bij de stemming over de motie op 1 december 2026."
+    ]
    }
   ]
  },
@@ -29680,7 +29724,7 @@
  {
   "id": "2026D37642",
   "docId": "de12d683-c9dc-407d-afe6-7af6d22aca42",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "soort": "Brief regering",
   "datum": "2026-07-30",
   "titel": "Landbouw- en Visserijraad",
