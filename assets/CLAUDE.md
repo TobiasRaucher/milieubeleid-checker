@@ -6,9 +6,9 @@ de stappen `wetStappen()`, waar een motie is ingediend `ingediendBij()` en de mo
 `komend()`, wetten en EU-recht in een titel `wetDelen()`, de rijen van Kamervragen `vraagRijen()` met hun termijn `vraagStand()` en
 de rij van een stuk `stukRij()`) staan in `regels.js` en worden getest met `node tests/regelstest.js`; gedeelde
 helpers (`korteTitel`, `kamerstuk`, `fractie`, `typeNaam`, `stukSoort`, `agendaSleutel`, `eigenAgenda`, `samenvattingPerActiviteit`,
-`sortKey`, `achternaam`, en de links naar een rij op de site: `lijstHref`, `motieHref`, `wetHref`) in `themas.js`. Een samenvatting hoort alleen
+`sortKey`, `achternaam`, en de links naar een rij op de site: `lijstHref`, `motieHref`, `wetHref`) in `tags.js`. Een samenvatting hoort alleen
 op activiteitnummer bij een vergadering; zonder nummer staat ze los op de Agenda. Bouwstenen die meer pagina's gebruiken (de toestand
-`S` met `S.T`, `S.TH` en `S.regels`, `esc`, datums, `uitslagPill`, `stemStatus`, `themaChips`, `zaakVanNr`, `stukHref`,
+`S` met `S.T`, `S.TH` en `S.regels`, `esc`, datums, `uitslagPill`, `stemStatus`, `tagChips`, `zaakVanNr`, `stukHref`,
 `laadTeksten`, indieners (`indienerKort`, `naamFractie`) en appreciatie van moties, `naar()`) staan in `kern.js` (`window.MRKern`). Het tabelpatroon en de werkbalk
 staan in `tabel.js`, de Agenda en Komt eraan in `agenda.js` (inbrengtermijnen staan in de tijdlijn op de dag van de deadline), de documentweergave en de tekst van moties in `document.js`,
 de zoekpagina in `zoekpagina.js`. Pagina's per familie (elk een IIFE die `window.MR…` zet; laadvolgorde in `index.html`, vóór `app.js`): `kerndocumenten.js` (`MRKerndocumenten`: `kdData`, `kdTabs`, `kerndocDef`, `kdDetail`, `kdGroep`, `kerndocumentenPagina`, `begrotingscyclus`), `moties.js` (`MRMoties`: Moties en Amendementen, `motieDef`, `motieDetail`, `motiePagina`, `vergaderRegels`; apart omdat de pagina van een wetsvoorstel `motieDetail` gebruikt), `wetgeving.js` (`MRWetgeving`: `WET_DEF`, `wettenDef`, `wetgeving`, `wetPagina`, `faseBlok`, `stemBlokken`, `stapHtml`, `wetStappen`, `wetTitel`) en `documenten.js` (`MRDocumenten`: Kamervragen, Commissievragen, Kamerbrieven, Debatten, Gesprekken, Position papers, AMvB's, Petities en Initiatiefnota's). Wat twee families gebruiken staat in `kern.js` (`wetsvoorstellenTK`, `wetNr`, `onderwerpZin`, `onderwerpKlein`) of `tabel.js` (`KOLOMMEN`, `kolomVan`, `kolomPagina`, `fractieFilter`). Ministeries van een Kameractiviteit komen uit de pipeline (`ministeries`).
@@ -16,7 +16,7 @@ Een pagina geeft html terug, of `{ html, bind }` als er na het tekenen nog iets 
 
 ## Kop en navigatie (sinds 17 nov 2026)
 
-- Tabs: Overzicht, Thema's, Agenda en Documenten (menu van vier kolommen met elk een kleine grijze kop en al zijn pagina's eronder, sinds 13 dec 2026; `KOLOMMEN` in tabel.js is de enige bron voor de menuregels en welke regel `aria-current` heeft; de menuregels worden daaruit getekend in `#docmenu`: Wetgevingsproces (Geldende wetten `#wetgeving/wetten`, Wetsvoorstellen `#wetgeving`, Amendementen, Moties, AMvB's `#amvbs`), Vanuit het kabinet (Kabinetsplannen, Begrotingen, Kamerbrieven), Vanuit de Kamer (Kamervragen, Commissievragen `#verzoeken`, Initiatiefnota's), Achtergrond en inbreng (Rapporten, Position papers, Rechtspraak, Petities `#petities`); elke pagina heeft de naam van zijn kolom als `h1` en de pagina's van die kolom als schakelaar op de titelrij (`kolomPagina()` in tabel.js; alle tabs van de kolom staan er altijd, ook lege (sinds 13 dec 2026), bij één pagina geen schakelaar; Debatten en Gesprekken hebben een gewone titel; `#feitelijk` gaat naar `#verzoeken?vorm=Feitelijke%20vragen` (Vorm is daar een filter: Commissieverzoek of Feitelijke vragen); Debatten en Gesprekken staan niet in het menu; het menu opent bij hover (na 100 ms), klik of pijl omlaag; elke routewissel sluit het), dan
+- Tabs: Overzicht, Agenda, Onderwerpen en Documenten (menu van vier kolommen met elk een kleine grijze kop en al zijn pagina's eronder, sinds 13 dec 2026; `KOLOMMEN` in tabel.js is de enige bron voor de menuregels en welke regel `aria-current` heeft; de menuregels worden daaruit getekend in `#docmenu`: Wetgevingsproces (Geldende wetten `#wetgeving/wetten`, Wetsvoorstellen `#wetgeving`, Amendementen, Moties, AMvB's `#amvbs`), Vanuit het kabinet (Kabinetsplannen, Begrotingen, Kamerbrieven), Vanuit de Kamer (Kamervragen, Commissievragen `#verzoeken`, Initiatiefnota's), Achtergrond en inbreng (Rapporten, Position papers, Rechtspraak, Petities `#petities`); elke pagina heeft de naam van zijn kolom als `h1` en de pagina's van die kolom als schakelaar op de titelrij (`kolomPagina()` in tabel.js; alle tabs van de kolom staan er altijd, ook lege (sinds 13 dec 2026), bij één pagina geen schakelaar; Debatten en Gesprekken hebben een gewone titel; `#feitelijk` gaat naar `#verzoeken?vorm=Feitelijke%20vragen` (Vorm is daar een filter: Commissieverzoek of Feitelijke vragen); Debatten en Gesprekken staan niet in het menu; het menu opent bij hover (na 100 ms), klik of pijl omlaag; elke routewissel sluit het), dan
   een zoekveld dat altijd zichtbaar is (`/` zet de cursor erin) en de stempel "Bijgewerkt". "Over" staat in de footer.
 - Op alle documentpagina's is Documenten actief en heeft de menuregel `aria-current` (`route()`, `kdGroep()`).
 - Kop en bediening zijn sinds 17 nov 2026 50% groter (`--h-klein` 48, tabelkop `--h-control` 56); tabeltekst weer 15/14 (zie DESIGN.md).
@@ -29,38 +29,30 @@ Een pagina geeft html terug, of `{ html, bind }` als er na het tekenen nog iets 
 | Oud | Nieuw |
 |---|---|
 | `#vergaderingen…`, `#debatten…` | `#agenda…` (filters blijven, zonder subpad met Terugblik) |
-| `#themas/<slug>?type=agenda`, `?type=vergaderingen` | `#agenda?thema=<slug>` (Vergaderingen met `terugblik=1`) |
+| `#onderwerpen/<slug>?type=agenda`, `?type=vergaderingen` | `#agenda?onderwerp=<slug>` (Vergaderingen met `terugblik=1`) |
 | `#toezeggingen`, `#fracties` | `#agenda?terugblik=1` |
 | `#wetgeving/w-<id>` (oude dossierpagina) | `#wetgeving`; `#wetgeving/<Kamerstuknummer>` is de pagina per wetsvoorstel |
 | `#stukken` | `#vragen` |
 | `#documenten/<groep>…` | `#kerndocumenten/<groep>…` |
 | `#kerndocumenten/ramingen`, `#kerndocumenten/advies` | `#kerndocumenten/rapporten` (sinds 20 nov 2026) |
 
-## Thema's
+## Onderwerpen
 
-- Tien vaste thema's (sinds 13 nov 2026): slug, label, volgorde en beschrijving in `THEMAS` in `themas.js`; alle pagina's
-  lezen die. Geen kleur of icoon per thema. Sectoroverstijgend is een inhoudelijk thema, geen restbak.
-- Toekenning, in deze volgorde:
-  1. `data/themas-mapping.json` (sleutels `zaak:<nummer>`, `stuk:<D-nummer>`, `debat:<activiteitnummer of samenvatting-id>`,
-     `agenda:<datum>-<titel>`, `kerndoc:<id>`; velden `themas` en `bron`);
-  2. het veld `themas` in een samenvatting;
-  3. de trefwoordregels in `data/themas.json`: titel telt altijd, agendapunten pas bij twee treffers, de titel van het
-     Kamerstukdossier alleen als de titel niets oplevert (begrotingen alleen als suggestie).
-  Geen terugval op sector: zonder treffer blijft een item "te beoordelen".
-- Wekelijkse review: `node pipeline/themas_review.js --nieuw` maakt `themas-review-nieuw.csv` (alleen items die nog niet in
-  de mapping staan); Tobias kijkt die na; `--import <csv>` zet de rijen in de mapping.
-- Alle items die een thema kunnen krijgen komen uit `MRThemas.bronItems` (wetten, moties, amendementen, Kamerbrieven,
-  Kamervragen, antwoorden, vergaderingen, agenda, kerndocumenten met de nieuwste editie per reeks).
-- Het thema van een item komt overal uit `MRThemas.themasVoor(T, data)` (`TH.zaak`, `TH.stuk`, `TH.act`, `TH.debat`, ...):
-  mapping, dan een handmatig `themas`-veld, dan de regels. De site, de zoekfunctie, de review-CSV en de noscript-lijst
-  gebruiken het allemaal, dus ze tellen hetzelfde. Een procedurevergadering krijgt de thema's van de brieven op haar agenda.
-- `#themas` (sinds 14 nov 2026): alleen de tien namen als 5 x 2 tegels (geen telling en geen "Nieuw": geprobeerd en weg, 23 nov 2026).
-- `#themas/<slug>`: onder de beschrijving een ingeklapt blok "Welke termen horen bij dit thema" met de trefwoorden uit
-  `data/themas.json` als leesbare termen (`themaTermen()`, `leesbareTermen()`). Daarna een schakelaar met Overzicht (Net binnen en Komt eraan voor dit thema; standaard), Wetten, Amendementen, Moties, Kamerbrieven, Kamervragen (met antwoorden) en Kerndocumenten. De
-  documentsoorten zijn dezelfde tabellen als op hun eigen pagina, zonder Themakolom (`themaDef()`).
-  Adres: `#themas/<slug>?type=<param>` plus filters.
-- Elke lijstpagina heeft een themafilter (in de kolomkop Thema; op Agenda in de werkbalk) (Agenda, Wetgeving, Moties, Amendementen, Kamervragen, Kamerbrieven,
-  Kerndocumenten).
+- Tien vaste thema's (`THEMAS`) met 38 tags eronder (`TAGS`), allebei in `tags.js`; op de site heet een tag "onderwerp" (sinds 15 dec 2026).
+  Alle pagina's lezen die lijsten. Geen kleur of icoon. Een themanaam is nooit zelf een tag: rijen tonen alleen tags.
+- Toekenning: alleen de regels in `data/tags.json` (`voorstel()`): trefwoord in de titel, agendapunten pas bij twee treffers, of een
+  Kamerstukdossier. Zonder tag telt de vangnettag van het thema of van een begrotingsdossier. Met de hand alleen in het veld `tags` van
+  kerndocumenten en rapporten. Wat niets oplevert, toont "Geen onderwerp" (`controle.py` meldt het percentage).
+- `MRTags.tagsVoor(T, data)` geeft `TH.zaak`, `TH.stuk`, `TH.act`, ... : de tags die een rij toont. `TH.alle.zaak` enz. geeft tags en thema's:
+  daarop kiezen de themapagina's, de filters en de noscript-lijst. Een procedurevergadering heeft de tags van de brieven op haar agenda.
+- Alle items komen uit `MRTags.bronItems`.
+- `#onderwerpen`: alleen de tien namen als 5 x 2 tegels (geen telling en geen "Nieuw": geprobeerd en weg, 23 nov 2026).
+- `#onderwerpen/<thema>?type=<param>&onderwerp=<tag>,<tag>` (`themaDetail()`): het blok met termen per tag (`themaTermen()`, `leesbareTermen()`), een rij
+  met de tags (`data-ktag`; niets gekozen is het hele thema; een thema met één tag heeft geen rij) en de schakelaar met Overzicht en de
+  documentsoorten: dezelfde tabellen als op hun eigen pagina, zonder kolom Onderwerp (`themaDef()`).
+- Elke lijstpagina heeft het filter Onderwerp (`tagKolom()`, `tagFilter()`; op Agenda `onderwerpFilter()`): de tags onder de naam van hun thema.
+  Een thema in het adres (`?onderwerp=energie-klimaat`) filtert het hele thema. Oude adressen (`#themas/...`, `?thema=`) gaan vanzelf over (`oudeRoute()`).
+- Documentsoorten: `stukSoort()` en `kerndocSoort()` in `tags.js` geven één naam per soort, voor Net binnen en zoeken.
 
 ## Tabelpatroon
 
@@ -86,7 +78,7 @@ Filters, zoekterm en volgorde staan in de URL. Regels: DESIGN.md, "Tables".
 - Kolommen: "Motie over..."/"Amendement over..." (titel met kleine beginletter, behalve afkortingen; een link naar de eigen pagina), Uitslag (met de stemverhouding
   als staart, `uitslagCel()`), Appreciatie kabinet, Indiener, Thema, Datum (met "gestemd" of "ingediend" eronder, `datumStaart` in de definitie). Geen kolom Kamerstuk (sinds 2 dec 2026).
 - Eigen pagina (`#moties/<zaak>`, `#amendementen/<zaak>`, `motiePagina()`, sinds 2 dec 2026): kop zoals bij een wetsvoorstel, dan `motieDetail(z, true)`.
-  `MRThemas.motieHref()` gaat daarheen (Net binnen, Agenda, zoeken). Een opengeklapte rij zet zijn sleutel in het adres (`?open=`, `tabel.js`).
+  `MRTags.motieHref()` gaat daarheen (Net binnen, Agenda, zoeken). Een opengeklapte rij zet zijn sleutel in het adres (`?open=`, `tabel.js`).
 - Filters in de werkbalk: Thema, Uitslag, Appreciatie kabinet en Indiener (meerdere keuzes). Thema zonder thema heet
   "Geen thema". Indiener telt alle indieners; GroenLinks-PvdA telt als PRO (`FRACTIE_ALIAS`).
 - Alleen Datum sorteert (pijltje rechts van het woord). Het zoekveld zoekt ook op Kamerstuknummer.
@@ -149,7 +141,7 @@ Rondetafelgesprekken, hoorzittingen, technische briefings en gesprekken (`GESPRE
   nooit Open of Termijn verstreken: er is geen termijn en de koppeling is niet volledig. In de details van een Kamerbrief: "Op verzoek van".
   Niet in Net binnen.
 - `#brieven`: Kamerbrieven. Geen introtekst boven de tabel. Ook de feitelijke vragen met antwoorden van een commissie (`isBrief()` in `regels.js`: alles wat geen vraag of antwoord is; Tobias, 7 dec 2026). Kolom en filter "Rapport?" (vinkje of streepje; tot 23 nov 2026 het label
-  "Met rapport") als een bijlage een rapport is (`MRThemas.metRapport()`: herkend door de pipeline en niet afgewezen
+  "Met rapport") als een bijlage een rapport is (`MRTags.metRapport()`: herkend door de pipeline en niet afgewezen
   in `data/rapporten.json`); in het bijlagenblok staan beslisnota's bovenaan en daarna rapporten, met het label "Rapport:" (15).
   Sinds 23 nov 2026 ook brieven en verslagen aan de Eerste Kamer (`kamer: "Eerste Kamer"` in `stukken.json`): kolom en
   filter Kamer, link naar officielebekendmakingen.nl; in Net binnen en zoeken "Kamerbrief, Eerste Kamer".
@@ -194,13 +186,13 @@ ontbreekt; voetnoten in een kaartje bij het cijfer; vanaf 3 tussenkoppen een inh
   van de titelcel; een detail met al een "Gaat over" krijgt hem niet dubbel) en in de uitgeklapte Agenda. Naast wetten en EU-recht ook kerndocumenten
   en rapporten (`MRRegels.docDelen()`): volledige titel zonder jaar (minstens 12 tekens) of een afkorting van één woord in hoofdletters (niet `WKR`),
   naar `#kerndocumenten/<groep>?open=<id>`; een link naar de rij zelf wordt weggelaten.
-- Links via het Kamerstuknummer (`MRThemas.tkUrl`); OpenTK alleen als tweede link in de details.
+- Links via het Kamerstuknummer (`MRTags.tkUrl`); OpenTK alleen als tweede link in de details.
 
 ## Agenda (`#agenda`)
 
 - Filters sinds 13 dec 2026: Type (twee groepen via `groep` in de filterdefinitie en `AGENDA_TYPE_GROEP`; Interpellatie telt als Spoeddebat), Commissie (`commissieWaarden()` in `regels.js`: "Plenair" plus de voortouwcommissie; vaste volgorde `COMMISSIES_VAST`; de enkelvoudige soortnaam is `soortTekst()`) en Thema. Het filter Ministerie is weg (het veld `ministerie` blijft op de items). Bij precies één gekozen commissie staat onder de telregel de volgende procedurevergadering en het mailadres (`COMMISSIE_MAIL`, Groene11 7.3), bij Plenair een verwijzing naar de plenaire agenda.
 
-- Het filter Type op Agenda heeft vijftien vaste opties (`AGENDA_TYPES`, ook bij aantal 0; Vragenuur komt uit de mondelinge vragen in `data.stukken`, per vraag een regel in `tijdlijn()`); `agendaType(type)` in `themas.js` zet een type om naar zijn optie ("" voor eigen mijlpalen); de tag toont het echte type.
+- Het filter Type op Agenda heeft vijftien vaste opties (`AGENDA_TYPES`, ook bij aantal 0; Vragenuur komt uit de mondelinge vragen in `data.stukken`, per vraag een regel in `tijdlijn()`); `agendaType(type)` in `tags.js` zet een type om naar zijn optie ("" voor eigen mijlpalen); de tag toont het echte type.
 - Eén tijdlijn per week en dag met geplande en gehouden Kameractiviteiten, samengevatte vergaderingen en eigen mijlpalen
   (`S.regels.tijdlijn()` in `regels.js`, `renderAgenda()` in `agenda.js`). Komt eraan neemt de geplande items daaruit
   (`S.regels.komend()`), in dezelfde volgorde (`k`, `volgordeKey()`: zonder tijd achteraan de dag, een inbrengtermijn of stemming bij
@@ -219,7 +211,7 @@ ontbreekt; voetnoten in een kaartje bij het cijfer; vanaf 3 tussenkoppen een inh
 - Termijnen (`termijn()`) staan sinds 24 nov 2026 alleen nog in "Volgende stap" (`faseBlok()`), niet op Agenda en in Komt eraan.
 - De titel van een regel die uitklapt is tekst en klapt uit; de link naar tweedekamer.nl staat in de inhoud.
 - Werkbalk: zoekveld (titel, commissie, type) en filters type, ministerie en thema (`AGENDA_FILTERS`; geen commissie sinds 18 nov 2026; meerdere
-  waarden; geen filter op samenvatting), in de URL (bv. `#agenda?thema=adaptatie&type=Commissiedebat&q=water&terugblik=1`).
+  waarden; geen filter op samenvatting), in de URL (bv. `#agenda?onderwerp=adaptatie&type=Commissiedebat&q=water&terugblik=1`).
   Een klik op een themalabel zet dat thema aan of uit.
 - Vergaderingen zonder samenvatting met agendapunten en/of moties klappen uit met één knop ("Toon agenda (n punten)",
   "Toon n moties", "Toon agenda en n moties"; `agendaBlok(a, id, ms)`/`agendapuntenBlok()`/`deelnemersBlok()`).
@@ -246,16 +238,16 @@ ontbreekt; voetnoten in een kaartje bij het cijfer; vanaf 3 tussenkoppen een inh
   De menuregels in `index.html` staan vast: een nieuwe groep in `data/kerndocumenten.json` moet daar ook bij.
 - Kolommen: Document, Soort, (op Begroting) Hoofdstuk, Uitgever, Thema, Kenmerk, Datum. Per reeks één rij
   (nieuwste editie); eerdere edities, links en "Bekijk het origineel" in de uitgeklapte rij (`kdDetail()`). Begrotingen en
-  jaarverslagen: een rij per hoofdstuk. Thema per hoofdstuk: `HOOFDSTUK_THEMA` in `themas.js`.
+  jaarverslagen: een rij per hoofdstuk. Thema per hoofdstuk: `HOOFDSTUK_TAGS` in `tags.js`.
 - Groepen met `"verborgen": true` (Europese Unie) staan nergens, ook niet op themapagina's of in zoeken
-  (`MRThemas.kerndocumenten()` laat ze weg).
+  (`MRTags.kerndocumenten()` laat ze weg).
 - Links openen de pagina op tweedekamer.nl, nooit `downloads/document`:
   - Kamerstukken: `kamerstukken/detail?id=<zaak>&did=<D-nummer>` (zonder `id` geeft de Kamer "Pagina niet gevonden");
   - bij een bijlage (KEN, adviezen): de brief waar ze bij hoort;
   - begroting en Belastingplan: de wetsvoorstelpagina.
   Zet `document`, `docId` en `bestand` erbij voor de documentweergave.
 - `data/kerndocumenten.json` (handmatig): titel, soort, uitgever, datum, url, officieel `kenmerk` (Kamerstuk, D-nummer,
-  ECLI, BWBR of CELEX), `reeks` (bundelt edities), `themas`. `MRThemas.kerndocumenten()` voegt het samen met
+  ECLI, BWBR of CELEX), `reeks` (bundelt edities), `themas`. `MRTags.kerndocumenten()` voegt het samen met
   `data/tk/begrotingen.json`.
 
 ## Overzicht (`#overzicht`)
@@ -278,7 +270,7 @@ ontbreekt; voetnoten in een kaartje bij het cijfer; vanaf 3 tussenkoppen een inh
   "Nog 23 nieuw sinds dinsdag 1 dec 2026: 12 moties, 6 Kamervragen" met het pijltje rechts; een klik zet `.alles` op de lijst en de lijst wordt langer (3 dec 2026).
 - Titels in Net binnen en Komt eraan linken naar de eigen site (`lijstHref()`, `agendaLi()`): een motie, brief of vraag naar
   haar lijstpagina met `?open=`, op een themapagina naar de tabel van dat thema; een Kameractiviteit naar `#agenda/a-<nummer>`
-  (op een themapagina met `?thema=`). Alleen een eigen mijlpaal zonder Kameractiviteit gaat naar zijn bron.
+  (op een themapagina met `?onderwerp=`). Alleen een eigen mijlpaal zonder Kameractiviteit gaat naar zijn bron.
 - Rode lijn (sinds 20 nov 2026): in Net binnen en in elke tabel met Datum aflopend staat boven het eerste item van vóór de
   vorige werkdag (op maandag: vrijdag) een eigen scheidingsregel (`li.grens` of `tr.grens`, geen `.row`) met een 2px `--alarm`-lijn over de
   hele breedte en de labels uit `GRENS_LABEL` (`NIEUW_VANAF`, `grensIndex()`); geen lijn als er niets nieuws is.

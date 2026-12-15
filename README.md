@@ -28,7 +28,7 @@ flowchart TD
     ACT --> FETCH
     FETCH --> TKDATA["data/tk/*.json"]
     TKDATA --> ICS["maak_ics.js: data/agenda.ics"]
-    TKDATA --> NOS["themas_noscript.js en versie.js:<br/>index.html"]
+    TKDATA --> NOS["noscript.js en versie.js:<br/>index.html"]
   end
   subgraph HAND["Na opdracht"]
     TOB["Tobias: werk de checker bij"] --> CL["Claude: leest en beoordeelt"]
@@ -36,14 +36,12 @@ flowchart TD
     CL --> DEB["debatten.json, gehoord.json"]
     CL --> RAP["rapporten.json, toezeggingen.json"]
     CL --> AG["agenda.json, kerndocumenten.json"]
-    CL --> REV["themas_review.js: CSV"]
-    REV --> NAK["Tobias kijkt de CSV na"]
-    NAK --> MAP["themas-mapping.json"]
+    CL --> TAG["tags.json, niet-relevant.json"]
     CFG["config.json: wat telt als milieubeleid"]
   end
   TKDATA -. "nieuwe debatten, brieven, bijlagen" .-> CL
   CFG -. "selectie" .-> FETCH
-  MAP -. "zonder thema: weg van de site" .-> FETCH
+  TAG -. "niet relevant: weg van de site" .-> FETCH
   MAIN["main: GitHub Pages"]
   TKDATA --> MAIN
   ICS --> MAIN
@@ -51,7 +49,7 @@ flowchart TD
   DEB --> MAIN
   RAP --> MAIN
   AG --> MAIN
-  MAP --> MAIN
+  TAG --> MAIN
   MAIN --> SITE["MilieuRadar in de browser"]
   CBS["CBS open data: uitstoot"] --> SITE
   TKDATA --> CTRL["controle.yml, elke werkdag:<br/>alarm en openstaand werk"]
@@ -60,7 +58,7 @@ flowchart TD
   classDef auto fill:#1f4d3a,stroke:#000,color:#fff
   classDef hand fill:#fff,stroke:#000,color:#000,stroke-dasharray:5 4
   class CRON,ACT,TK,OB,FETCH,TKDATA,ICS,NOS,MAIN,SITE,CBS,CTRL,ISS auto
-  class TOB,CL,GEH,DEB,RAP,AG,REV,NAK,MAP,CFG hand
+  class TOB,CL,GEH,DEB,RAP,AG,TAG,CFG hand
 ```
 
 ## Bijwerken

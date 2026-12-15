@@ -19,7 +19,7 @@ Geldt naast de root `CLAUDE.md`. Selectie aanpassen gebeurt in `config.json`, no
 - `financien` (sinds 24 nov 2026): milieu en energieprijzen bij Financiën (exportkrediet, TenneT, CSRD, CBAM, overwinsten,
   brandstofprijs en -accijns), de debatten Belastingplan, Fiscaliteit en Staatsdeelnemingen, en de wetten 36678, 36812 en 37022
   (`wetgeving.insluiten`, met al hun moties en amendementen, ook box 3). Zet amendementen op het Belastingplan zonder
-  milieu bij de themareview niet op leeg: dan haalt de relevantiepoort ze weg.
+  milieu niet in `data/niet-relevant.json`: dan haalt de relevantiepoort ze weg.
 - Sinds 15 dec 2026 erbij na vergelijking met de weekagenda van de G11 (MIRT, bereikbaarheid, slacht, Raad Algemene Zaken, BZK regeldruk,
   Defensie Industrie/Noordzee): trefwoorden bij `ruimte-mobiliteit`, `natuur-stikstof-landbouw` en `europa`, en de commissies BiZa (Binnenlandse Zaken; afkorting in de Kamerdata, niet BZK) en DEF bij
   `ruimte-mobiliteit`. Die commissies halen alleen activiteiten met een trefwoord binnen, maar ook petities (`petities()`) en procedurevergaderingen met een gevolgde zaak.
@@ -58,9 +58,9 @@ Geldt naast de root `CLAUDE.md`. Selectie aanpassen gebeurt in `config.json`, no
 
 ## Relevantiepoort
 
-Wat bij de themareview bewust geen thema kreeg (`themas: []` in `data/themas-mapping.json`) is geen milieubeleid.
+Wat in `data/niet-relevant.json` staat (met de hand beoordeeld) is geen milieubeleid.
 `fetch_tk.py` haalt het uit `zaken.json` en `stukken.json` (een vraag en haar antwoord samen); het aantal staat in
-`meta.json` onder `uitgesloten`. "Zonder thema" bij de review betekent dus: weg van de site.
+`meta.json` onder `uitgesloten`.
 
 ## Stukken (`data/tk/stukken.json`)
 
@@ -167,10 +167,9 @@ Elk met het hoofddocument (memorie van toelichting of jaarverslag) met `zaak`, `
 
 ## Overige scripts
 
-- `maak_ics.js`: `data/agenda.ics` met geplande en recente activiteiten plus mijlpalen met vaste datum, met de regels van de site (`themas.js`, `regels.js`); inbrengtermijnen
+- `maak_ics.js`: `data/agenda.ics` met geplande en recente activiteiten plus mijlpalen met vaste datum, met de regels van de site (`tags.js`, `regels.js`); inbrengtermijnen
   als hele dag. De abonneerknop is weg, de feed blijft voor bestaande abonnementen.
-- `themas_noscript.js`: thema's met tellingen in het `<noscript>`-blok van `index.html`.
-- `themas_review.js`: wekelijkse review (zie `assets/CLAUDE.md`, Thema's).
+- `noscript.js`: thema's en hun onderwerpen met tellingen in het `<noscript>`-blok van `index.html`; met `--zonder` alleen het aantal items zonder onderwerp.
 - `mijlpaalkandidaten.py`: zinnen in Kamerbrieven met een moment ("eerste kwartaal van 2027", "voor de zomer") en een stap
   (consultatie, wetsvoorstel, besluit, strategie); print kandidaten, wijzigt niets. Leest de brieven via `bron.py` (netwerk).
 - `verken.py` (eenmalig, 12 dec 2026): telt per documentsoort, zaaksoort en Staatsblad/Staatscourant-rubriek de laatste 12 maanden (totaal en binnen de selectie) en de position papers bij rondetafelgesprekken, in `data/tk/verkenning.json`. Draait in `update.yml` alleen zolang dat bestand ontbreekt; weg zodra de nieuwe documentsoorten gebouwd zijn.
