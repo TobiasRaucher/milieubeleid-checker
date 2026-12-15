@@ -1,6 +1,6 @@
 {
   "_uitleg": "Beoordeling van de rapportkandidaten (bijlagen bij Kamerbrieven met rapport: true in data/tk/stukken.json) door Claude, volgens agent_docs/rapporten.md. Sleutel: D-nummer van de bijlage. ja: op de pagina Rapporten, met uitgever (null = onbekend) en tags (de onderwerpen waar het rapport over gaat, door Claude bepaald op de inhoud). nee: geen label Met rapport en niet op de pagina, met de reden.",
-  "bijgewerkt": "2026-11-24T13:18:13Z",
+  "bijgewerkt": "2026-12-15T13:57:00Z",
   "beoordeeld": {
     "2026D58863": {"oordeel": "ja", "uitgever": null, "tags": ["stroomnet", "energieprijzen"]},
     "2026D59061": {"oordeel": "nee", "reden": "geen eindrapport of advies over landelijk beleid"},
@@ -140,7 +140,7 @@
     "2026D28930": {"oordeel": "ja", "uitgever": "CE Delft", "tags": ["afval"]},
     "2026D28753": {"oordeel": "ja", "uitgever": "CLM en Haskoning", "tags": ["gewasbescherming"]},
     "2026D28583": {"oordeel": "ja", "uitgever": "Rijkswaterstaat", "tags": ["afval"]},
-    "2026D26760": {"oordeel": "ja", "uitgever": "Universiteit Utrecht", "tags": ["sectoroverstijgend"]},
+    "2026D26760": {"oordeel": "ja", "uitgever": "Universiteit Utrecht", "tags": ["vergunningen", "europa"]},
     "2026D25983": {"oordeel": "nee", "reden": "geen eindrapport of advies over landelijk beleid"},
     "2026D25917": {"oordeel": "nee", "reden": "reactie of brief, geen rapport"},
     "2026D24206": {"oordeel": "nee", "reden": "peiling zonder beleidsadvies"},

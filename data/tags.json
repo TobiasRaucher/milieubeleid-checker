@@ -1,5 +1,5 @@
 {
-  "_uitleg": "Regels voor de 38 onderwerpen (tags). Een item krijgt een tag als een trefwoord in de titel staat, als een trefwoord in minstens twee agendapunten staat (alleen vergaderingen), of als een van zijn Kamerstukdossiers past bij een dossierpatroon. Alle regels zijn reguliere expressies op tekst in kleine letters zonder accenten; dossiers worden getoond als nummer plus titel, zoals \"21501-08 Milieuraad\". Onder 'themas' staan de bredere termen van de thema's: een item dat wel bij een thema past maar bij geen van zijn tags, valt alleen onder het thema. 'alleenZonderAndere' telt alleen als niets anders past; levert de tekst niets op, dan telt de titel van het dossier. Thema's met één tag (Lucht en gezondheid, Zee, Klimaatadaptatie) hebben geen eigen termen. Een fout herstel je door een regel te verbeteren.",
+  "_uitleg": "Regels voor de 38 onderwerpen (tags). Een item krijgt een tag als een trefwoord in de titel staat, als een trefwoord in minstens twee agendapunten staat (alleen vergaderingen), of als een van zijn Kamerstukdossiers past bij een dossierpatroon. Alle regels zijn reguliere expressies op tekst in kleine letters zonder accenten; dossiers worden getoond als nummer plus titel, zoals \"21501-08 Milieuraad\". Onder 'themas' staan de bredere termen van de thema's: ze bepalen mee wat op de pagina van het thema staat. Een item zonder enige tag krijgt de tag onder 'vangnet' van zijn thema; past ook dat niet, dan tellen de dossierpatronen onder 'vangnet' van de tags (begrotingen en fondsen). De naam van een thema is zelf nooit een tag. 'alleenZonderAndere' telt alleen als niets anders past; levert de tekst niets op, dan telt de titel van het dossier. Thema's met één tag (Lucht en gezondheid, Zee, Klimaatadaptatie) hebben geen eigen termen. Een fout herstel je door een regel te verbeteren.",
   "tags": {
     "klimaatbeleid": {
       "trefwoorden": [
@@ -17,6 +17,9 @@
       "dossiers": [
         "^32813\\b",
         "^31793\\b"
+      ],
+      "vangnet": [
+        "klimaatfonds"
       ]
     },
     "co2": {
@@ -64,7 +67,10 @@
         "tweerichtingscontract",
         "\\bcfd",
         "elektricit(?!eitsbelasting)",
-        "hyperscale"
+        "hyperscale",
+        "grid package",
+        "tijdsafhankelijke tarieven",
+        "tweewijzige contract"
       ],
       "dossiers": []
     },
@@ -140,7 +146,9 @@
         "staatstoezicht op de mijnen",
         "aardolie",
         "qatarenergy",
-        "winningsplan"
+        "winningsplan",
+        "\\boil\\b",
+        "methaanregel"
       ],
       "dossiers": [
         "^33529\\b",
@@ -187,7 +195,9 @@
         "bio-?lng",
         "red-? ?iii[- ]*(implementatie|vervoer)|implementatie red-? ?iii"
       ],
-      "dossiers": []
+      "dossiers": [
+        "^36947\\b"
+      ]
     },
     "energieprijzen": {
       "trefwoorden": [
@@ -210,7 +220,15 @@
         "\\bdat tanken\\b",
         "windfall",
         "energiecontract",
-        "elektriciteitsbelasting"
+        "elektriciteitsbelasting",
+        "btw op energie",
+        "energieplafond",
+        "brandstofaccijn",
+        "accijn.{0,20}brandstof",
+        "energietoeslag",
+        "energiecrisis",
+        "belastingen op energie",
+        "timmermanstaks"
       ],
       "dossiers": [
         "^36933\\b"
@@ -234,10 +252,13 @@
         "industriele emissies",
         "\\bikc\\b",
         "gratis emissierecht",
-        "\\bsabic"
+        "\\bsabic",
+        "coldenhove",
+        "raffinage"
       ],
       "dossiers": [
-        "^29826\\b"
+        "^29826\\b",
+        "^36864\\b"
       ]
     },
     "afval": {
@@ -322,7 +343,9 @@
         "groene obligatie",
         "fiscale vergroening",
         "\\beia en mia\\b",
-        "duurzameontwikkelingsdoel"
+        "duurzameontwikkelingsdoel",
+        "planetaire grenzen",
+        "duurzaamheidsverslag"
       ],
       "dossiers": []
     },
@@ -340,12 +363,16 @@
         "vliegtuig(?!meting)",
         "vliegtaks",
         "balanced approach",
-        "premiumvlucht"
+        "premiumvlucht",
+        "connect.?nl\\b",
+        "\\bvlucht(?!ig|eling)"
       ],
       "dossiers": [
         "^29665\\b",
         "^31936\\b",
-        "^36655\\b"
+        "^36655\\b",
+        "^36862\\b",
+        "^36815\\b"
       ]
     },
     "verkeer": {
@@ -386,9 +413,13 @@
         "zero- emissiezone",
         "lelylijn",
         "(begroting\\w*|jaarverslag\\w*) infrastructuur en waterstaat",
-        "wadden-?ve(er|ren)(?!iging)"
+        "wadden-?ve(er|ren)(?!iging)",
+        "milieuzone"
       ],
-      "dossiers": []
+      "dossiers": [],
+      "vangnet": [
+        "mobiliteitsfonds"
+      ]
     },
     "warmte-en-isolatie": {
       "trefwoorden": [
@@ -404,9 +435,14 @@
         "aardgasvrij",
         "van het gas af",
         "\\bsvve\\b",
-        "verenigingen van eigenaars"
+        "verenigingen van eigenaars",
+        "woningverduurzam",
+        "isole",
+        "emissiegebouw"
       ],
-      "dossiers": []
+      "dossiers": [
+        "^36387\\b"
+      ]
     },
     "ruimtelijke-ordening": {
       "trefwoorden": [
@@ -426,7 +462,8 @@
         "omgevingsplan",
         "ruimtegebruik",
         "\\bdso\\b",
-        "ontstenen"
+        "ontstenen",
+        "\\bmoerdijk"
       ],
       "dossiers": [
         "^33118\\b",
@@ -441,7 +478,8 @@
         "\\bkdw\\b",
         "\\bpas-?melder",
         "depositie",
-        "piekbelast"
+        "piekbelast",
+        "rekenkundige ondergrens"
       ],
       "dossiers": [
         "^35334\\b",
@@ -476,7 +514,9 @@
         "eco-?regeling|groene braak",
         "sierteelt",
         "\\bvee\\b",
-        "agrifood"
+        "agrifood",
+        "gve-norm",
+        "destructiebestel"
       ],
       "dossiers": [
         "^28973\\b",
@@ -533,7 +573,9 @@
         "migrerende soorten",
         "zeehond",
         "tropical forest",
-        "veluwe"
+        "veluwe",
+        "beheersubsid",
+        "geo-?engineering"
       ],
       "dossiers": [
         "^33576\\b"
@@ -548,7 +590,7 @@
         "grondwater",
         "oppervlaktewater",
         "lozing",
-        "waterschap",
+        "^(?!.*pensioen).*waterschap",
         "afvalwater",
         "zwemwater",
         "waterbeheer",
@@ -598,7 +640,10 @@
         "houtrook",
         "\\broet",
         "emissies? naar de lucht",
-        "uitstoot naar de lucht"
+        "uitstoot naar de lucht",
+        "vuurwerk",
+        "jaarwisseling",
+        "geo-?engineering"
       ],
       "dossiers": [
         "^28089\\b"
@@ -668,6 +713,9 @@
       "dossiers": [
         "^32698\\b",
         "^31710\\b"
+      ],
+      "vangnet": [
+        "deltafonds"
       ]
     },
     "vergunningen": {
@@ -675,7 +723,9 @@
         "vergunning",
         "milieueffect",
         "m\\.e\\.r",
-        "\\bmer-"
+        "\\bmer-",
+        "vergunba",
+        "aarhus"
       ],
       "dossiers": []
     },
@@ -688,7 +738,8 @@
         "\\bvth\\b",
         "milieuaanspr",
         "(?<!financieel )toezicht(?! accountant)",
-        "milieuhandhaving"
+        "milieuhandhaving",
+        "jaarplan ilt"
       ],
       "dossiers": [
         "^22343\\b",
@@ -703,7 +754,10 @@
         "\\bfiche",
         "omnibus",
         "raad voor vervoer",
-        "eu-pakket"
+        "eu-pakket",
+        "raad algemene zaken",
+        "milieuminister",
+        "aarhus"
       ],
       "dossiers": [
         "^21501\\b",
@@ -719,10 +773,15 @@
         "slotwet",
         "miljoenennota",
         "najaarsnota",
-        "(?<!half)jaarverslag(?! delfstoffen)"
+        "(?<!half)jaarverslag(?! delfstoffen)",
+        "\\bfiscaliteit",
+        "kosten van adviesraden"
       ],
       "dossiers": [
         "belastingplan"
+      ],
+      "vangnet": [
+        "^(?!.*(delta|klimaat|mobiliteits)fonds).*begrotingssta"
       ]
     },
     "caribisch-nederland": {
@@ -733,7 +792,9 @@
         "\\bsaba\\b",
         "\\bbes\\b"
       ],
-      "dossiers": []
+      "dossiers": [
+        "^36867\\b"
+      ]
     },
     "defensie": {
       "trefwoorden": [
@@ -871,7 +932,8 @@
       ],
       "alleenZonderAndere": [
         "\\bkgg\\b"
-      ]
+      ],
+      "vangnet": "klimaatbeleid"
     },
     "industrie-circulaire-economie": {
       "trefwoorden": [
@@ -884,7 +946,7 @@
         "\\bdow\\b",
         "zeeland refinery",
         "\\bstaal",
-        "circulai",
+        "circulai(?!re (bijzondere|bewaken))",
         "(?<!kern)(?<!radioactief )afval(?!lig|water)",
         "recycl",
         "(?<!diervoeder)(?<!ontbossingsvrije )grondstof",
@@ -935,13 +997,14 @@
         "\\bikc\\b",
         "gratis emissierecht",
         "huishoudapparaten"
-      ]
+      ],
+      "vangnet": "duurzame-economie"
     },
     "mobiliteit-infrastructuur": {
       "trefwoorden": [
         "mobiliteit",
         "verkeer",
-        "\\bauto(?!rit|nom|mat)",
+        "\\bauto(?!rit|no|mat)",
         "elektrisch rijden",
         "laadpa",
         "laadinfra",
@@ -1004,7 +1067,8 @@
         "maritiem",
         "knooppunt(?!en)",
         "bereikbaarheid(?! van pin)"
-      ]
+      ],
+      "vangnet": "verkeer"
     },
     "gebouwde-omgeving": {
       "trefwoorden": [
@@ -1042,7 +1106,8 @@
         "isolatie(maatregel|aanpak|programma|norm|subsidie)",
         "isolatieprogramma",
         "isolatie van (woningen|huizen|gebouwen)"
-      ]
+      ],
+      "vangnet": "ruimtelijke-ordening"
     },
     "landbouw-natuur-stikstof": {
       "trefwoorden": [
@@ -1076,7 +1141,7 @@
         "\\bbomen",
         "ontbossing",
         "houtkap",
-        "\\bwolf",
+        "\\bwolf(?!stone)",
         "\\bwolven",
         "\\bfauna",
         "\\bflora",
@@ -1085,7 +1150,7 @@
         "\\bbijen",
         "voedsel",
         "tuinbouw",
-        "landelijk gebied",
+        "^(?!.*pinauto).*landelijk gebied",
         "\\bnplg\\b",
         "veenweide",
         "wadden(?!ve(er|ren)(?!iging)|eilanden)",
@@ -1121,11 +1186,12 @@
       ],
       "alleenZonderAndere": [
         "\\blvvn\\b"
-      ]
+      ],
+      "vangnet": "landbouw"
     },
     "water-bodem": {
       "trefwoorden": [
-        "\\bwater(?!staat|stof|veiligheid|kering|overlast|schaarste|tekort)",
+        "\\bwater(?!schap|staat|stof|veiligheid|kering|overlast|schaarste|tekort)",
         "kaderrichtlijn water",
         "\\bkrw\\b",
         "drinkwater",
@@ -1138,10 +1204,10 @@
         "(?<!(europese|nederlandse|eigen|vaderlandse) )\\bbodem(?!as\\b|diergemeenschap|beroerend| kas)",
         "grondverzet",
         "verontreinigde grond",
-        "waterschap",
+        "^(?!.*pensioen).*waterschap",
         "\\brivier(?!verruiming|kreeft)",
         "\\bmaas\\b",
-        "\\brijn\\b",
+        "(?<!van )\\brijn\\b",
         "\\bijssel",
         "verzilting",
         "zoutindringing",
@@ -1150,7 +1216,8 @@
         "lozing",
         "zuivering",
         "nutsvoorziening"
-      ]
+      ],
+      "vangnet": "water"
     },
     "sectoroverstijgend": {
       "trefwoorden": [
@@ -1175,7 +1242,7 @@
         "digitaal stelsel omgevingswet"
       ],
       "alleenZonderAndere": [
-        "\\bmilieu",
+        "(?<!natuur & )\\bmilieu",
         "leefomgeving",
         "omgevingswet",
         "\\bpbl\\b",

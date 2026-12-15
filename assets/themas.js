@@ -73,7 +73,7 @@
     { slug: "defensie", label: "Defensie", thema: "sectoroverstijgend" },
     { slug: "regeldruk", label: "Regeldruk", thema: "sectoroverstijgend" },
   ].map((t) => Object.freeze(t)));
-  // tags en thema's op slug; een thema staat er ook in, voor items die bij een thema horen maar bij geen van zijn tags
+  // tags en thema's op slug; alleen tags komen op een item, een thema staat erin om zijn naam en pagina te vinden
   const PER_TAG = new Map([...TAGS.map((t, i) => [t.slug, { ...t, volgorde: i }]), ...THEMAS.map((t) => [t.slug, { ...t, thema: t.slug, volgorde: TAGS.length + t.volgorde }])]);
 
   // tekst in kleine letters zonder accenten; de regels in data/tags.json gaan daarvan uit
@@ -94,23 +94,25 @@
     agenda: (i) => "agenda:" + (i.datum || "zonder-datum") + "-" + norm(i.titel).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60),
   };
 
-  // regels: { tags: { slug: { trefwoorden: [regex], dossiers: [regex] } }, themas: { slug: { trefwoorden, alleenZonderAndere } } } (data/tags.json)
+  // regels: { tags: { slug: { trefwoorden: [regex], dossiers: [regex], vangnet: [regex] } }, themas: { slug: { trefwoorden, alleenZonderAndere, vangnet: tag } } } (data/tags.json)
   function maak(regels) {
     const R = (regels && regels.tags) || {};
     const lijst = TAGS.map((t) => ({
       ...t,
       re: ((R[t.slug] || {}).trefwoorden || []).map((x) => new RegExp(x)),
       reDossier: ((R[t.slug] || {}).dossiers || []).map((x) => new RegExp(x)),
+      reVangnet: ((R[t.slug] || {}).vangnet || []).map((x) => new RegExp(x)),
     }));
     const themas = Object.entries((regels && regels.themas) || {}).map(([slug, x]) => ({
-      slug, re: x.trefwoorden.map((y) => new RegExp(y)), reZwak: (x.alleenZonderAndere || []).map((y) => new RegExp(y)),
+      slug, re: x.trefwoorden.map((y) => new RegExp(y)), reZwak: (x.alleenZonderAndere || []).map((y) => new RegExp(y)), vangnet: x.vangnet,
     }));
     const treffers = (re, tekst) => re.filter((r) => r.test(tekst)).map((r) => r.source);
 
     // Een tag past als een trefwoord in de titel staat, in minstens twee overige teksten (agendapunten), of als een van de
     // dossiers ("21501-08 Milieuraad": nummer, toevoeging en titel) bij de dossierpatronen past; het dossier telt altijd mee.
-    // Daarna de thema's met hun eigen, bredere termen: een item dat bij een thema past maar bij geen van zijn tags, krijgt de slug van het thema.
-    // Geeft { themas: slugs van de tags en daarna van die thema's, grond: per slug de patronen die pasten }.
+    // Daarna de thema's met hun eigen, bredere termen: die bepalen mee wat op de pagina van een thema staat (breed). Heeft het item
+    // geen enkele tag, dan krijgt het de vangnettag van zijn thema, en anders die van zijn begroting of fonds (Tobias, 15 dec 2026).
+    // Geeft { themas: slugs van de tags, grond: per tag de patronen die pasten, breed: slugs van de thema's (van de tags en van de brede termen) }.
     function voorstel(titel, overig, dossiers) {
       const t = norm(titel), rest = (overig || []).filter(Boolean).map(norm), dos = (dossiers || []).filter(Boolean).map(norm);
       const grond = {};
@@ -127,14 +129,15 @@
       const leeg = () => !Object.keys(breed).length && !lijst.some((th) => inTekst(th.re).length);
       if (leeg()) for (const th of themas) { const g = treffers(th.reZwak, t); if (g.length) breed[th.slug] = g; }
       if (leeg()) {
-        const d = dos.filter((n) => !/begroting|^\S+ raad |europese raad|milieuraad|stikstof en pfas/.test(n));
+        const d = dos.filter((n) => !/begroting|^\S+ raad |europese raad|milieuraad|stikstof en pfas|grondstoffenvoorzieningszekerheid/.test(n));
         for (const th of themas) { const g = inAlle(th.re, d); if (g.length) breed[th.slug] = g; }
         // sectoroverstijgend telt in een dossiertitel alleen als er geen ander thema in staat
         if (Object.keys(breed).length > 1) delete breed.sectoroverstijgend;
       }
-      const metTag = new Set(Object.keys(grond).map((s) => PER_TAG.get(s).thema));
-      for (const [s, g] of Object.entries(breed)) if (!metTag.has(s)) grond[s] = g;
-      return { themas: sorteer(Object.keys(grond)), grond };
+      if (!Object.keys(grond).length) for (const th of themas) if (th.vangnet && breed[th.slug]) grond[th.vangnet] = breed[th.slug];
+      if (!Object.keys(grond).length) for (const th of lijst) { const g = inAlle(th.reVangnet, dos); if (g.length) grond[th.slug] = g; }
+      const tags = sorteer(Object.keys(grond));
+      return { themas: tags, grond, breed: sorteer([...Object.keys(breed), ...tags.map((x) => PER_TAG.get(x).thema)]) };
     }
     const voor = (titel, overig, dossiers) => voorstel(titel, overig, dossiers).themas;
     return { lijst: TAGS, voorstel, voor, naam: (s) => PER_TAG.get(s)?.label || s, bestaat: (s) => PER_TAG.has(s), thema: (s) => PER_TAG.get(s) };
@@ -377,7 +380,7 @@
   function themasVoor(T, data) {
     const ds = dossierTekst;
     const onderwerpen = (a) => ((a && a.agendapunten) || []).map((ap) => ap.onderwerp);
-    const geldig = (l) => sorteer(l.filter((s) => PER_TAG.has(s)));
+    const geldig = (l) => sorteer(l.filter((s) => TAGS.some((t) => t.slug === s))); // een thema (sectoroverstijgend) is geen tag
     let actPerNr = null, stukPerZaak = null;
     const TH = {
       zaak: onthoud((z) => T.voor(korteTitel(z), [], ds(z)), (z) => z.nummer),

@@ -310,7 +310,7 @@ for (const z of wetten) if (!toegestaan.has(M.wetStatus(z))) { fout++; console.l
   is(T.TAGS.filter((t) => T.THEMAS.filter((th) => th.slug === t.thema).length !== 1).map((t) => t.slug), [], "elk onderwerp hoort bij precies één thema");
   is(Object.keys(regels.tags), slugs, "tags.json heeft de slugs van TAGS, in dezelfde volgorde");
   let kapot = [];
-  for (const [s, r] of Object.entries(regels.tags)) for (const x of [...r.trefwoorden, ...r.dossiers]) { try { new RegExp(x); } catch (e) { kapot.push(`${s}: ${x}`); } }
+  for (const [s, r] of Object.entries(regels.tags)) for (const x of [...r.trefwoorden, ...r.dossiers, ...(r.vangnet || [])]) { try { new RegExp(x); } catch (e) { kapot.push(`${s}: ${x}`); } }
   is(kapot, [], "elke regel is een geldige reguliere expressie");
   for (const [bestand, lijst] of [["data/kerndocumenten.json", lees("data/kerndocumenten.json").documenten], ["data/rapporten.json", Object.values(lees("data/rapporten.json").beoordeeld || {})]]) {
     is((lijst || []).filter((d) => "themas" in d).length, 0, `${bestand}: geen veld themas meer`);
@@ -324,10 +324,17 @@ for (const z of wetten) if (!toegestaan.has(M.wetStatus(z))) { fout++; console.l
   is(E.voor("Verslag", [], ["21501-08 Milieuraad"]), ["europa"], "onderwerp: 21501-08 geeft europa");
   is(E.voor("Verslag", [], ["121501 Iets"]), [], "onderwerp: dossiernummer alleen aan het begin");
   is(E.voor("Vragen over een fietspad", []), ["verkeer"], "onderwerp: fiets");
-  is(E.voor("Motie over de energietransitie", []), ["energie-klimaat"], "thema: brede term zonder passende tag");
+  is(E.voor("Motie over de energietransitie", []), ["klimaatbeleid"], "thema: brede term zonder enige tag geeft de vangnettag");
   is(E.voor("Motie over energie en het stroomnet", []), ["stroomnet"], "thema: niet apart als een van zijn tags past");
-  is(E.voor("Brief over milieu en energie", []), ["energie-klimaat"], "thema: zwakke term alleen als niets anders past");
-  is(E.voor("Verslag", [], ["99999 Wijziging van de wet over energie"]), ["energie-klimaat"], "thema: dossiertitel als de tekst niets oplevert");
+  is(E.voor("Brief over milieu en energie", []), ["klimaatbeleid"], "thema: zwakke term alleen als niets anders past");
+  is(E.voor("Brief over het milieu", []), [], "thema: de naam van een thema is nooit een tag");
+  is(E.voorstel("Energieraad", []).themas, ["europa"], "thema: geen vangnettag naast een andere tag");
+  is(E.voorstel("Energieraad", []).breed, ["energie-klimaat", "sectoroverstijgend"], "thema: de brede term telt wel voor het thema");
+  is(E.voor("Blanco verslag", [], ["36945-J Jaarverslag en slotwet Deltafonds 2025"]), ["klimaatadaptatie"], "vangnet: fonds");
+  is(E.voor("Motie over de kosten per regeling", [], ["37020-XIV Vaststelling van de begrotingsstaten van LVVN"]), ["begroting-en-belastingen"], "vangnet: begroting");
+  is(E.voor("Motie over het stroomnet", [], ["37020-XIV Vaststelling van de begrotingsstaten van LVVN"]), ["stroomnet"], "vangnet: begroting telt niet naast een tag");
+  is(Object.values(regels.themas).map((t) => t.vangnet).filter((t) => t && !slugs.includes(t)), [], "vangnet: elke tag bestaat");
+  is(E.voor("Verslag", [], ["99999 Wijziging van de wet over energie"]), ["klimaatbeleid"], "thema: dossiertitel als de tekst niets oplevert");
   is(E.voor("Brief over de agenda", [], ["99999 Overleg"]), [], "onderwerp: geen treffer geeft []");
 }
 
