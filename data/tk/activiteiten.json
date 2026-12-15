@@ -3520,8 +3520,27 @@
   "Voortouwafkorting": "TK",
   "Besloten": false,
   "Noot": "Aangevraagd tijdens de <a href=\"https://parlisweb.tweedekamer.nl/parlis/activiteit.aspx?id=29e4b6cc-9e9a-42f2-8cb7-9c155a38eb77\">Regeling van werkzaamheden</a> van 10 november 2026<br />Verzoek inplanning vóór kerstreces bij de R<a href=\"https://parlisweb.tweedekamer.nl/Parlis/activiteit.aspx?id=c8335817-9e30-47d8-befb-3dce3a6f26ca\">egeling van werkzaamheden</a> van 24 november 2026 ",
-  "agendapunten": [],
-  "agendaGewijzigd": null,
+  "agendapunten": [
+   {
+    "volgorde": 1,
+    "onderwerp": "Energiearmoede offensief",
+    "noot": null,
+    "stukken": [
+     {
+      "kamerstuk": null,
+      "soort": "Brief regering",
+      "datum": "2026-12-15",
+      "onderwerp": "Energiearmoede offensief",
+      "ondertekenaar": "J.A. Vijlbrief",
+      "functie": "minister van Sociale Zaken en Werkgelegenheid",
+      "zaak": "2026Z28528",
+      "document": "2026D66235",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z28528&did=2026D66235"
+     }
+    ]
+   }
+  ],
+  "agendaGewijzigd": "2026-12-15",
   "bewindspersonen": [
    {
     "naam": "J.A. Vijlbrief",
@@ -3574,7 +3593,7 @@
     "functie": "Tweede Kamerlid"
    },
    {
-    "naam": "I. el Abassi",
+    "naam": "D.A. Ergin",
     "fractie": "DENK",
     "functie": "Tweede Kamerlid"
    },
@@ -3599,7 +3618,7 @@
     "functie": "Tweede Kamerlid"
    },
    {
-    "naam": "S.J. Neijenhuis",
+    "naam": "F.C.O. Klos",
     "fractie": "D66",
     "functie": "Tweede Kamerlid"
    },
