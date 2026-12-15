@@ -10,8 +10,9 @@ in de chat. Pas na een wijziging hier de beoordelingen aan die erdoor veranderen
    pagina's passen bij `rapporten.inhoud` (rapportnummer, "Eindrapport", RIVM, WUR, PBL, TNO, CE Delft enz.; minstens
    `minPaginas`, titel niet in `uitsluitenInhoud`). Die kandidaten krijgen meteen het label op Kamerbrieven.
 2. Claude beoordeelt nieuwe kandidaten bij "werk de checker bij" in `data/rapporten.json` (sleutel: D-nummer van de bijlage):
-   - `{"oordeel": "ja", "uitgever": "PBL", "themas": [...]}`: op de pagina Rapporten. `uitgever` is `null` als de titel en
-     de brief het niet zeggen; `themas` zijn die van de brief (mapping, anders de regels).
+   - `{"oordeel": "ja", "uitgever": "PBL", "tags": [...]}`: op de pagina Rapporten. `uitgever` is `null` als de titel en
+     de brief het niet zeggen; `tags` zijn de onderwerpen van de brief
+     (slugs uit `TAGS` in `assets/tags.js`, zoals de site ze op Kamerbrieven toont; nooit een thema).
    - `{"oordeel": "nee", "reden": "..."}`: geen label en niet op de pagina.
    Nieuwe kandidaten vinden: bijlagen met `rapport: true` waarvan het D-nummer niet in `beoordeeld` staat.
 3. Rapporten die niet via een Kamerbrief komen (PBL, CBS, WKR die zelf publiceren) staan met de hand in

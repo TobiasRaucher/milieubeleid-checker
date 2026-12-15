@@ -96,12 +96,11 @@ het GitHub-issue met label `controle` bij; bij een alarm wordt de run rood en st
 | `assets/documenten.js` | Kamervragen, Commissievragen, Kamerbrieven, Debatten, Gesprekken, Position papers, AMvB's, Petities, Initiatiefnota's (`window.MRDocumenten`) | |
 | `assets/dossiers.js` | Pagina's Dossiers en per Kamerstukdossier; `ONDERDELEN`, de tabellen in de schakelaar van een dossier en een thema (`window.MRDossiers`) | |
 | `assets/document.js` | Documentweergave: pdf en Word in een venster (`docKnop`, `docRegel`, `mlinks`); tekst van moties en amendementen (`tekstBlok`, `vulTeksten`) | |
-| `assets/tags.js` | `THEMAS`, thematoekenning (`tagsVoor`: één bron voor site, zoeken en review), `MRTags.bronItems`, `tkUrl`, `kerndocumenten()`; gedeelde helpers (`korteTitel`, `kamerstuk`, `kamerstukLabel`, `stukSoort`, `agendaSleutel`, `eigenAgenda`, `samenvattingPerActiviteit`, `onthoud`, `sortKey`, `achternaam`, `lijstHref`, `motieHref`, `fractie`, `isDebat`, `typeNaam`, `dagNL`) | |
+| `assets/tags.js` | `THEMAS`, thematoekenning (`tagsVoor`: één bron voor site en zoeken), `MRTags.bronItems`, `tkUrl`, `kerndocumenten()`; gedeelde helpers (`korteTitel`, `kamerstuk`, `kamerstukLabel`, `stukSoort`, `agendaSleutel`, `eigenAgenda`, `samenvattingPerActiviteit`, `onthoud`, `sortKey`, `achternaam`, `lijstHref`, `motieHref`, `fractie`, `isDebat`, `typeNaam`, `dagNL`) | |
 | `assets/zoek.js` | Zoekindex (MiniSearch); gebruikt `tags.js` en `regels.js` | |
 | `assets/milieu.js` | Grafiek "Wat Nederland uitstoot" | |
 | `assets/style.css` | Ontwerpknoppen (tokens) bovenaan | |
 | `assets/vendor/` | MiniSearch, pdf.js, docx-preview, JSZip (niet wijzigen) | |
-| `data/dossiers.json` | Wordt niet meer gelezen (zie Grenzen) | |
 
 ## Werk de checker bij
 
@@ -118,6 +117,8 @@ Bij "werk de checker bij" (of "werk MilieuRadar bij"):
    Draai `python3 pipeline/toezeggingbrieven.py <datum van bijgewerkt in data/toezeggingen.json>`, lees de kandidaten en zet alleen
    zekere koppelingen (de brief noemt de toezegging of het debat en levert precies wat is toegezegd) in `data/toezeggingen.json`;
    een aankondiging of gedeeltelijk antwoord telt niet.
+   Onderwerpen gaan vanzelf (`data/tags.json`); geen review per item. Gaat een item niet over milieubeleid: zet zijn sleutel in
+   `data/niet-relevant.json`. Mist een onderwerp vaak: pas een regel in `data/tags.json` aan en draai `node tests/regelstest.js`.
 4. Eigen mijlpalen (zie "Eigen mijlpalen"): werk de meldingen onder "Mijlpalen" in het issue af en draai
    `python3 pipeline/mijlpaalkandidaten.py <datum van bijgewerkt in data/agenda.json>`; zet alleen wat aan de regel voldoet in `data/agenda.json`.
    - Publiceert de Kamer nieuwe recesdata (tweedekamer.nl/debat_en_vergadering/recessen): zet ze in `data/recessen.json`.
@@ -201,7 +202,7 @@ die periode voorbij is (`eigenAgenda()` in `tags.js`). `controle.py` meldt items
   milieu.js) staan niet in de graaf. Zoek die met grep. Verbanden van app.js naar `esc()` in `noscript.js`
   zijn daardoor fout.
 - Zie je een wijziging niet op de site: eerst hard herladen (Cmd+Shift+R); controleer of `versie.js` is gedraaid.
-- `themas-review*.csv` en `graphify-out/` staan niet in git.
+- `graphify-out/` staat niet in git.
 
 ## Skills to use
 
@@ -220,7 +221,7 @@ Use these installed skills whenever the situation fits. You don't need to be ask
 - If `graphify-out/` doesn't exist and the task needs a wide understanding of the codebase, offer to run `/graphify .` first.
 - After big structural changes (new modules, moved files), offer to rebuild the graph.
 - In deze repo (`graphify-out/graph.json`; code in assets/*.js, pipeline/, tests/, de Action, plus CLAUDE.md, DESIGN.md,
-  README.md en index.html; niet `data/tk/`, `assets/vendor/`, `data/debatten.json`, `data/themas-mapping.json`, `data/dossiers.json`):
+  README.md en index.html; niet `data/tk/`, `assets/vendor/`, `data/debatten.json`):
   - Code: eerst `graphify query "<vraag>"`, dan alleen de aangewezen regels lezen. Verband: `graphify path "A" "B"`;
     één begrip: `graphify explain "ingediendBij"`.
   - Regels uit CLAUDE.md of DESIGN.md: `graphify query` geeft bestand en regel; lees dan alleen dat stuk met Read en offset.
