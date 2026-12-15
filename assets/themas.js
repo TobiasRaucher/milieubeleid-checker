@@ -123,11 +123,11 @@
       const breed = {};
       for (const th of themas) { const g = inTekst(th.re); if (g.length) breed[th.slug] = g; }
       // zwakke termen ("milieu") en de titel van het dossier tellen alleen als de tekst zelf niets oplevert; begrotingen en
-      // verzameldossiers van EU-raden zeggen te weinig over het onderwerp
+      // verzameldossiers (EU-raden, "stikstof en PFAS") zeggen te weinig over het onderwerp
       const leeg = () => !Object.keys(breed).length && !lijst.some((th) => inTekst(th.re).length);
       if (leeg()) for (const th of themas) { const g = treffers(th.reZwak, t); if (g.length) breed[th.slug] = g; }
       if (leeg()) {
-        const d = dos.filter((n) => !/begroting|^\S+ raad |europese raad|milieuraad/.test(n));
+        const d = dos.filter((n) => !/begroting|^\S+ raad |europese raad|milieuraad|stikstof en pfas/.test(n));
         for (const th of themas) { const g = inAlle(th.re, d); if (g.length) breed[th.slug] = g; }
         // sectoroverstijgend telt in een dossiertitel alleen als er geen ander thema in staat
         if (Object.keys(breed).length > 1) delete breed.sectoroverstijgend;
