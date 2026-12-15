@@ -1,0 +1,18 @@
+{
+  "_uitleg": "Recessen van de Tweede Kamer (van en tot met), van de pagina in bron; gebruikt op Agenda en voor de vervaldatum van aangehouden moties en aangevraagde debatten.",
+  "bijgewerkt": "2026-12-15T09:00:00Z",
+  "bron": "https://www.tweedekamer.nl/debat_en_vergadering/recessen",
+  "recessen": [
+    {"naam": "Zomerreces", "van": "2026-07-03", "tot": "2026-08-31"},
+    {"naam": "Herfstreces", "van": "2026-10-16", "tot": "2026-10-26"},
+    {"naam": "Kerstreces", "van": "2026-12-18", "tot": "2027-01-11"},
+    {"naam": "Voorjaarsreces", "van": "2027-02-19", "tot": "2027-03-01"},
+    {"naam": "Meireces", "van": "2027-04-23", "tot": "2027-05-10"},
+    {"naam": "Zomerreces", "van": "2027-07-09", "tot": "2027-09-06"},
+    {"naam": "Herfstreces", "van": "2027-10-15", "tot": "2027-10-25"},
+    {"naam": "Kerstreces", "van": "2027-12-24", "tot": "2028-01-17"},
+    {"naam": "Voorjaarsreces", "van": "2028-02-25", "tot": "2028-03-06"},
+    {"naam": "Meireces", "van": "2028-04-21", "tot": "2028-05-08"},
+    {"naam": "Zomerreces", "van": "2028-07-07", "tot": "2028-09-04"}
+  ]
+}

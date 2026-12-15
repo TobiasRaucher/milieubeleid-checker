@@ -23,6 +23,9 @@ is(fase(wet({}), { stemmingen: { W1: "2026-11-17" } }), 2, "stemming");
 is(fase(wet({ uitslag: "aangenomen" })), 3, "Eerste Kamer");
 is(fase(wet({ uitslag: "aangenomen" }), { wetstukken: { 36000: [{ kamer: "Staatsblad" }] } }), 4, "Staatsblad");
 is(fase(wet({ uitslag: "verworpen" })), 4, "verworpen");
+// de balk op de wetspagina: een stap meer dan WET_FASEN (index = wetFase + 1)
+is(R.WET_STAPPEN.map((s) => s.naam), ["Kabinet", "Schriftelijke ronde", "Debat", "Stemming Tweede Kamer", "Eerste Kamer", "Staatsblad"], "WET_STAPPEN");
+is(R.WET_STAPPEN.every((s) => s.uitleg && !s.uitleg.includes("\u2014")), true, "WET_STAPPEN uitleg");
 // de dag waarop elke fase begon: debat op de dag van het debat, stemming en Eerste Kamer op de stemdag, niets voor een latere fase
 {
   const z = wet({ gestartOp: "2026-09-01", uitslag: "aangenomen", besluiten: [{ soort: "Stemmen - aangenomen", datum: "2026-11-17" }, { soort: "Agenderen - stemmingen", datum: "2026-11-12" }] });
@@ -120,7 +123,7 @@ const data = { zaken: lees("data/tk/zaken.json"), activiteiten: lees("data/tk/ac
   is(per.A1.tijd, "tot 14:00", "inbreng tot");
   is("A2" in per, false, "zonder datum niet op de agenda");
   is([per.A3.id, per.A4.id, per.A4.tijd], ["d-s1", "a-A4", ""], "samenvatting bij hoofdactiviteit, 00:00 is geen tijd");
-  is([vast.length, vaag.map((i) => i.titel)], [3, ["Consultatie"]], "eigen mijlpaal één keer");
+  is([vast.filter((i) => !i.artikel).length, vaag.map((i) => i.titel)], [3, ["Consultatie"]], "eigen mijlpaal één keer");
 }
 // filter Ministerie: zonder bewindspersoon (procedurevergadering) geldt het ministerie van de commissie, alleen als dat een bekend ministerie is
 {
@@ -131,7 +134,7 @@ const data = { zaken: lees("data/tk/zaken.json"), activiteiten: lees("data/tk/ac
     { ...d, Nummer: "P2", Soort: "Commissiedebat", Onderwerp: "Klimaat", Voortouwnaam: "vaste commissie voor Klimaat en Groene Groei", ministeries: ["Klimaat en Groene Groei", "Financiën"] },
     { ...d, Nummer: "P3", Soort: "Procedurevergadering", Onderwerp: "EU", Voortouwnaam: "vaste commissie voor Europese Zaken" },
   ];
-  const per = Object.fromEntries(R.maak({ activiteiten: acts, debatten: [], agenda: [], vandaag: "2026-12-10" }, TH).tijdlijn().vast.map((i) => [i.a.Nummer, i.ministerie]));
+  const per = Object.fromEntries(R.maak({ activiteiten: acts, debatten: [], agenda: [], vandaag: "2026-12-10" }, TH).tijdlijn().vast.filter((i) => i.a).map((i) => [i.a.Nummer, i.ministerie]));
   is([per.P1, per.P2, per.P3], [["Klimaat en Groene Groei"], ["Klimaat en Groene Groei", "Financiën"], []], "ministerie van de commissie");
 }
 
@@ -140,7 +143,28 @@ const data = { zaken: lees("data/tk/zaken.json"), activiteiten: lees("data/tk/ac
   const bron = { url: "https://x", brondatum: "2026-11-01" };
   const agenda = [{ datum: "2026-Q3", titel: "Q3", ...bron }, { datum: "2026-11", titel: "Nov", ...bron }, { datum: "2026-12", titel: "Dec", ...bron },
     { datum: "2026-11-20", titel: "Vast", ...bron }, { datum: "2027-Q1", titel: "Zonder bron" }, { datum: "2027-Q1", titel: "Zonder brondatum", url: "https://x" }];
-  is(T.eigenAgenda({ agenda, vandaag: "2026-12-09" }).map((i) => i.titel), ["Dec", "Vast"], "mijlpaal: bron verplicht, voorbije periode weg");
+  is(T.eigenAgenda({ agenda, vandaag: "2026-12-09" }).filter((i) => !i.artikel).map((i) => i.titel), ["Dec", "Vast"], "mijlpaal: bron verplicht, voorbije periode weg");
+// begrotingscyclus: van Prinsjesdag tot Prinsjesdag, datums uit de stukken of uit de Comptabiliteitswet 2016
+{
+  const b = (soort, jaar, datum) => ({ soort, jaar, datum, document: "D" + soort + jaar });
+  const act = (Nummer, Datum, Onderwerp, Status = "Uitgevoerd") => ({ Nummer, Datum, Onderwerp, Status, Soort: "Plenair debat (wetgeving)" });
+  const begrotingen = [b("miljoenennota", 2027, "2026-09-15"), b("najaarsnota", 2026, "2026-11-27")];
+  const activiteiten = [act("A2", "2026-11-04T10:15:00+01:00", "Begroting Klimaat en Groene Groei (37 020-XXIII) (1e TK)"), act("A1", "2026-10-28T10:45:00+01:00", "Begroting Infrastructuur en Waterstaat (37020-XII) 1e TK"),
+    act("A3", "2026-10-29T19:00:00+01:00", "Begroting Infrastructuur en Waterstaat (37020-XII) voortzetting"), act("A4", "2026-11-12T10:00:00+01:00", "Begroting Defensie (37020-X)", "Geannuleerd"),
+    act("A5", "2026-03-10T10:00:00+01:00", "Begroting Infrastructuur en Waterstaat (36800-XII)")];
+  const m = T.begrotingsMomenten({ begrotingen, activiteiten }, "2026-12-13");
+  is([m.jaar, m.stappen.map((s) => s.naam)], [2026, ["Prinsjesdag", "Begrotingsbehandelingen", "Najaarsnota", "Verantwoordingsdag", "Voorjaarsnota"]], "begrotingscyclus: stappen");
+  is(m.stappen.map((s) => [s.datum, s.klaar, !!s.uiterlijk]), [["2026-09-15", true, false], ["2026-10-28", true, false], ["2026-11-27", true, false], ["2027-05-19", false, false], ["2027-06-01", false, true]], "begrotingscyclus: datums en klaar");
+  is([m.stappen[1].tot, m.stappen[1].debatten], ["2026-11-04", [{ naam: "Infrastructuur en Waterstaat", datum: "2026-10-28", nummer: "A1" }, { naam: "Klimaat en Groene Groei", datum: "2026-11-04", nummer: "A2" }]], "begrotingscyclus: behandelingen");
+  const mijl = T.eigenAgenda({ agenda: [], begrotingen, activiteiten, vandaag: "2026-12-13" }).filter((i) => i.artikel);
+  is(mijl.map((i) => [i.datum, i.titel, i.artikel]), [["2027-06-01", "Voorjaarsnota 2027 naar de Kamer (uiterlijk)", "art. 2.26 lid 3"]], "begrotingsmijlpaal: Voorjaarsnota");
+  // voor Prinsjesdag 2026: de cyclus van 2025; alles is voorbij, dus de mijlpaal is Prinsjesdag 2026 (derde dinsdag van september)
+  const v = T.begrotingsMomenten({ begrotingen: [], activiteiten: [] }, "2026-08-01");
+  is([v.jaar, v.stappen[0].datum, v.stappen[0].klaar], [2025, "2025-09-16", true], "begrotingscyclus: voor Prinsjesdag");
+  is(T.eigenAgenda({ agenda: [], begrotingen: [], activiteiten: [], vandaag: "2026-08-01" }).filter((i) => i.artikel).map((i) => [i.datum, i.titel]), [["2026-09-15", "Prinsjesdag 2026: Miljoenennota en begrotingen"]], "begrotingsmijlpaal: Prinsjesdag");
+  // een Voorjaarsnota die er al is geeft geen mijlpaal meer
+  is(T.eigenAgenda({ agenda: [], begrotingen: [b("voorjaarsnota", 2026, "2026-04-18")], vandaag: "2026-04-20" }).filter((i) => i.artikel).map((i) => i.titel), ["Prinsjesdag 2026: Miljoenennota en begrotingen"], "begrotingsmijlpaal: stuk er al");
+}
 }
 
 // Komt eraan en Agenda: dezelfde volgorde (k); een vage mijlpaal op haar plek, een eigen tijd telt, de eerstvolgende stemming erbij;
@@ -156,7 +180,7 @@ const data = { zaken: lees("data/tk/zaken.json"), activiteiten: lees("data/tk/ac
   const zaken = [{ nummer: "M1", soort: "Motie" }, { nummer: "M2", soort: "Amendement" }, { nummer: "M3", soort: "Motie", uitslag: "aangenomen" }];
   const M = R.maak({ activiteiten: acts, agenda, debatten, zaken, vandaag: "2026-12-01", stemmingen: { M1: "2026-12-08", M2: "2026-12-08", M3: "2026-12-08" }, stemTijd: { M1: "15:00" } }, TH);
   const titels = (l) => l.map((i) => i.titel);
-  is(titels(M.komend("2026-12-01")), ["Debat B4", "Debat B2", "Deadline", "Debat B3", "1 motie en 1 amendement", "Consultatie", "Debat B1"], "Komt eraan in Agenda-volgorde");
+  is(titels(M.komend("2026-12-01")), ["Najaarsnota 2026 naar de Kamer (uiterlijk)", "Debat B4", "Debat B2", "Deadline", "Debat B3", "1 motie en 1 amendement", "Consultatie", "Debat B1"], "Komt eraan in Agenda-volgorde");
   is(titels(M.komend("2026-12-01", "y")), ["1 amendement"], "Komt eraan per thema, ook de stemming");
   const dag = M.tijdlijn().vast.filter((i) => i.datum === "2026-12-03");
   is(titels(dag), ["Debat B4", "Debat B2", "Deadline", "Debat B3"], "Agenda: zelfde volgorde op een dag");
@@ -210,9 +234,70 @@ const data = { zaken: lees("data/tk/zaken.json"), activiteiten: lees("data/tk/ac
 }
 
 is(R.vervaltAangehouden({ uitslag: "aangehouden", besluiten: [{ soort: "Stemmen - aangehouden", datum: "2026-10-01" }, { soort: "Stemmen - aangehouden (al tijdens debat)", datum: "2026-12-09" }] }), "2027-03-03", "vervalt aangehouden motie");
+{
+  const rec = [{ naam: "Kerstreces", van: "2026-12-18", tot: "2027-01-11" }];
+  is(R.naReces("2026-12-24", rec), "2027-01-12", "naReces binnen");
+  is(R.naReces("2026-12-18", rec), "2027-01-12", "naReces eerste dag");
+  is(R.naReces("2027-01-11", rec), "2027-01-12", "naReces laatste dag");
+  is(R.naReces("2026-12-17", rec), "2026-12-17", "naReces ervoor");
+  is(R.naReces("2027-01-12", rec), "2027-01-12", "naReces erna");
+  is(R.recesOp("2026-12-25", rec)?.naam, "Kerstreces", "recesOp");
+  is(R.recesOp("2026-12-25"), null, "recesOp zonder recessen");
+  is(R.vervaltAangehouden({ uitslag: "aangehouden", besluiten: [{ soort: "Stemmen - aangehouden", datum: "2026-10-01" }] }, rec), "2027-01-12", "aangehouden vervalt na reces");
+}
 is(R.vervaltAangehouden({ uitslag: "aangenomen", besluiten: [] }), "", "niet aangehouden");
 
-const M = R.maak(data, {}), toegestaan = new Set([...R.WET_FASEN.slice(0, 3).map((f) => f.toLowerCase()), "Eerste Kamer", ...R.AFGEDAAN]);
+// kerndocumenten in een titel (docDelen): volledige titel zonder jaar, afkorting alleen in hoofdletters en niet WKR, editie van het genoemde jaar
+{
+  const docs = [{ id: "kev-2026", groep: "rapporten", titel: "Klimaat- en Energieverkenning 2026", afkorting: "KEV", eerder: [{ titel: "Klimaat- en Energieverkenning 2025" }] },
+    { id: "wkr-x", groep: "rapporten", titel: "Advies X", afkorting: "WKR" }, { id: "mn", groep: "begroting", titel: "Miljoenennota 2027", afkorting: "MN" }];
+  const dd = (t) => R.docDelen(t, docs).map(([i, n, a]) => [t.slice(i, n), a]);
+  is(dd("Brief over de KEV 2025 en de kev"), [["KEV 2025", "#kerndocumenten/rapporten?open=kev-2026"]], "docDelen afkorting en editie");
+  is(dd("Over de klimaat- en energieverkenning (KEV)").map((x) => x[0]), ["klimaat- en energieverkenning"], "docDelen titel, elk document één keer");
+  is(dd("De WKR en de Miljoenennota 2030").map((x) => x[0]), ["Miljoenennota"], "docDelen WKR en MN niet, jaar zonder editie niet mee");
+  is(dd("Gekev en KEVs"), [], "docDelen woordgrens");
+}
+
+// "Gaat over" (verwijzingen): wet, EU-recht (extern), kerndocument, elk adres één keer, zelf overgeslagen, op volgorde in de titel
+{
+  const reeksen = { wetten: [{ id: "wm", groep: "wet", titel: "Wet milieubeheer" }], docs: [{ id: "kev-2026", groep: "rapporten", titel: "Klimaat- en Energieverkenning 2026", afkorting: "KEV" }] };
+  const v = (t, zelf) => R.verwijzingen(t, reeksen, zelf).map((x) => [x.tekst, x.adres, x.extern]);
+  is(v("Wijziging van de Wet milieubeheer"), [["Wet milieubeheer", "#wetgeving/wetten?open=wm", false]], "verwijzingen wet");
+  is(v("Wijziging van de Wet milieubeheer en Verordening (EU) 2018/1999").map((x) => [x[0], x[2]]), [["Wet milieubeheer", false], ["Verordening (EU) 2018/1999", true]], "verwijzingen EU-recht extern, op volgorde");
+  is(v("Brief over de KEV 2026"), [["KEV 2026", "#kerndocumenten/rapporten?open=kev-2026", false]], "verwijzingen kerndocument");
+  is(v("Wijziging van de Wet milieubeheer en de Wet milieubeheer").length, 1, "verwijzingen: elk adres één keer");
+  is(v("Wijziging van de Wet milieubeheer", "#wetgeving/wetten?open=wm"), [], "verwijzingen: zelf overgeslagen");
+  is(v("Een titel zonder verwijzing"), [], "verwijzingen: niets");
+}
+
+// AMvB in voorhang: brieven uit config.json ("voorhang"), een per onderwerp en dag, het voorvoegsel "Voorhang " weg
+{
+  const config = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "pipeline/config.json"), "utf8"));
+  const brief = (id, onderwerp, datum, soort = "Brief regering") => ({ id, soort, onderwerp, datum });
+  const stukken = [brief("1", "Voorhang ontwerpbesluit Omgevingsregeling", "2026-11-20"), brief("2", "Voorhang ontwerpbesluit Omgevingsregeling", "2026-11-20"),
+    brief("3", "Voorhang ontwerpbesluit overslaan; kennisgeving overslaan", "2026-11-21"), brief("4", "Brief over het weer", "2026-11-22"), brief("5", "Voorhang AMvB", "2026-11-23", "Schriftelijke vragen")];
+  const rijen = R.maak({ stukken, config }).voorhang();
+  is(rijen.map((x) => [x.id, x.onderwerp, x.voorhang]), [["1", "Ontwerpbesluit Omgevingsregeling", true]], "voorhang: selectie, dubbele, uitsluiting, voorvoegsel");
+  is(R.maak({ stukken }).voorhang(), [], "voorhang: zonder config niets");
+  is(R.amvbFase({}, "2026-12-13"), "Vastgesteld", "amvbFase Staatsblad");
+  const x = { voorhang: true, datum: "2026-11-15" }; // 15 nov + 28 dagen = 13 dec
+  is([R.amvbFase(x, "2026-12-13"), R.amvbFase(x, "2026-12-14")], ["In voorhang", "Voorhang voorbij"], "amvbFase grens van 28 dagen");
+}
+
+// agenda-indeling: soort in het enkelvoud en de waarden van het filter Commissie
+{
+  const cd = { type: "Commissiedebat", a: { Voortouwnaam: "vaste commissie voor Klimaat en Groene Groei", Voortouwafkorting: "K&GG" } };
+  is(R.commissieWaarden({ type: "Plenair debat", a: { Voortouwafkorting: "TK" } }), ["Plenair"], "commissieWaarden plenair");
+  is(R.commissieWaarden(cd), ["Klimaat en Groene Groei"], "commissieWaarden commissiedebat");
+  is(R.commissieWaarden({ type: "Plenair debat (wetgeving)", a: { Voortouwnaam: "vaste commissie voor Infrastructuur en Waterstaat", Voortouwafkorting: "I&W" } }), ["Plenair", "Infrastructuur en Waterstaat"], "commissieWaarden wetsbehandeling");
+  is(R.soortTekst({ type: "Plenair debat" }), "Plenair debat", "soortTekst plenair debat");
+  is(R.soortTekst({ type: "Tweeminutendebat" }), "Tweeminutendebat", "soortTekst meervoud naar enkelvoud");
+  is(R.soortTekst({ type: "Plenair debat (wetgeving)" }), "Wetsbehandeling", "soortTekst wetsbehandeling");
+  is([R.soortTekst({ type: "Notaoverleg" }), R.soortTekst({ type: "Wetgevingsoverleg" })], ["Notaoverleg", "Wetgevingsoverleg"], "soortTekst NO/WGO houdt eigen naam");
+  is(R.soortTekst({ type: "Mijlpaal", eigen: true }), "Mijlpaal", "soortTekst eigen mijlpaal");
+}
+
+const M = R.maak(data, {}), toegestaan = new Set([...R.WET_FASEN.slice(0, 3).map((f) => f[0].toLowerCase() + f.slice(1)), "Eerste Kamer", ...R.AFGEDAAN]);
 const wetten = data.zaken.filter((z) => /wetgeving/i.test(z.soort));
 for (const z of wetten) if (!toegestaan.has(M.wetStatus(z))) { fout++; console.log(`FOUT status ${z.nummer}: ${M.wetStatus(z)}`); }
 

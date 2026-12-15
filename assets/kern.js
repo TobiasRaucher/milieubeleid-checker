@@ -1,8 +1,8 @@
 /* MilieuRadar: gedeelde bouwstenen van de pagina's: de toestand S, datums, getallen, iconen, statuslabels, themachips
-   en opzoeken van zaken. Gebruikt door app.js en de paginabestanden (tabel.js, agenda.js, zoekpagina.js, document.js); laadt na themas.js. */
+   en opzoeken van zaken. Gebruikt door app.js en de paginabestanden (tabel.js, agenda.js, zoekpagina.js, document.js, moties.js, wetgeving.js, documenten.js, kerndocumenten.js); laadt na themas.js. */
 (function () {
   "use strict";
-  const { dagNL, sortKey, achternaam, lijstHref, onthoud } = window.MRThemas;
+  const { dagNL, sortKey, achternaam, lijstHref, onthoud, korteTitel } = window.MRThemas;
   // data, T (thema's), TH (thema's per item) en regels (MRRegels.maak) worden in init() van app.js gezet
   const S = { data: null, T: null, TH: null, regels: null, zoekMax: 30, zoekKomendAlles: false };
   const $ = (sel, el = document) => el.querySelector(sel);
@@ -24,7 +24,7 @@
   }
   const WEEKDAGEN = ["Zondag", "Maandag", "Dinsdag", "Woensdag", "Donderdag", "Vrijdag", "Zaterdag"];
   // de lijn zelf: over de hele breedte, met links wat erboven staat en rechts wat eronder
-  const GRENS_LABEL = `<span>↑ Nieuw sinds ${WEEKDAGEN[new Date(NIEUW_VANAF + "T12:00:00").getDay()].toLowerCase()} ${fmtKort(NIEUW_VANAF)}</span><span>Eerder ↓</span>`;
+  const GRENS_LABEL = `<span>↑ Nieuw sinds ${fmtDag(NIEUW_VANAF).toLowerCase()}</span><span>Eerder ↓</span>`;
 
   function fmtDatum(d) {
     if (!d) return "datum onbekend";
@@ -45,9 +45,11 @@
   // kop per dag in Net binnen en Komt eraan (Tobias, 11 dec 2026, UI-plan batch 9): Vandaag, Gisteren, Morgen, anders "Woensdag 9 dec 2026"; een vage datum als "December 2026"
   const dagErbij = (n) => { const d = new Date(VANDAAG + "T12:00:00"); d.setDate(d.getDate() + n); return d.toLocaleDateString("sv-SE"); };
   const dagKop = (d) => !/^\d{4}-\d{2}-\d{2}$/.test(d || "") ? hoofd(fmtDatum(d)) : d === VANDAAG ? "Vandaag" : d === dagErbij(-1) ? "Gisteren" : d === dagErbij(1) ? "Morgen"
-    : `${WEEKDAGEN[new Date(d + "T12:00:00").getDay()]} ${fmtKort(d)}`;
+    : fmtDag(d);
+  // "Woensdag 9 dec", met jaartal alleen buiten het lopende jaar (Tobias, 13 dec 2026: jaar weg waar onnodig)
+  function fmtDag(d) { const t = fmtKort(d); return `${WEEKDAGEN[new Date(d + "T12:00:00").getDay()]} ${d.slice(0, 4) === VANDAAG.slice(0, 4) ? t.slice(0, -5) : t}`; }
   // bron van een eigen mijlpaal: "volgens Kamerbrief van 4 dec 2026", met de zin zelf bij aanwijzen (data/agenda.json)
-  const bronSpan = (i) => (i.brondatum ? `<span${i.citaat ? ` title="${esc(i.citaat)}"` : ""}>volgens ${esc(i.bron || "bron")} van ${fmtKort(i.brondatum)}</span>` : "");
+  const bronSpan = (i) => (i.brondatum || i.artikel ? `<span${i.citaat ? ` title="${esc(i.citaat)}"` : ""}>volgens ${esc(i.bron || "bron")}${i.artikel ? `, ${esc(i.artikel)}` : ` van ${fmtKort(i.brondatum)}`}</span>` : "");
   // "12 nov 2026 21:59" in Nederlandse tijd (zelfde datumformaat als de rest van de site)
   function fmtTijdstip(d) {
     const p = Object.fromEntries(new Intl.DateTimeFormat("nl-NL", { timeZone: "Europe/Amsterdam", hour: "2-digit", minute: "2-digit", day: "2-digit", month: "2-digit", year: "numeric", hour12: false })
@@ -89,13 +91,34 @@
 
 
   // De soort vooraan een regel (DESIGN.md, "Rows"): een link naar zijn lijstpagina als die bestaat, anders gewone tekst.
-  const SOORT_PAGINA = { Kamerbrief: "#brieven", Kamervragen: "#vragen", "Antwoord Kamervragen": "#vragen", "Feitelijke vragen": "#feitelijk", "Schriftelijk overleg": "#debatten?soort=Schriftelijk%20overleg", Commissieverzoek: "#verzoeken", Motie: "#moties", Amendement: "#amendementen", Wetsvoorstel: "#wetgeving", Stemmingen: "#moties" };
+  const SOORT_PAGINA = { Kamerbrief: "#brieven", Kamervragen: "#vragen", "Antwoord Kamervragen": "#vragen", "Feitelijke vragen": "#verzoeken?vorm=Feitelijke%20vragen", "Schriftelijk overleg": "#debatten?soort=Schriftelijk%20overleg", Commissieverzoek: "#verzoeken", Motie: "#moties", Amendement: "#amendementen", Wetsvoorstel: "#wetgeving", Stemmingen: "#moties" };
   const soortTag = (soort, href = SOORT_PAGINA[soort]) => (href ? `<a class="tag" href="${esc(href)}">${esc(soort)}</a>` : `<span class="tag">${esc(soort)}</span>`);
 
-  let _zaakNr = null;
-  const zaakVanNr = (n) => (_zaakNr ||= new Map((S.data.zaken || []).map((z) => [z.nummer, z]))).get(n);
-  let _actNr = null;
-  const actVanNr = (n) => (_actNr ||= new Map((S.data.activiteiten || []).map((a) => [a.Nummer, a]))).get(n);
+  // opzoektabel op sleutel, onthouden op de lijst zelf: wordt de data opnieuw geladen, dan is het een andere lijst en bouwt hij opnieuw
+  const _per = new WeakMap(), LEEG = new Map();
+  const per = (naam, lijst, sleutel) => {
+    if (!lijst) return LEEG;
+    let m = _per.get(lijst); if (!m) _per.set(lijst, m = {});
+    return m[naam] ||= new Map(lijst.map((x) => [sleutel(x), x]));
+  };
+  const zaakVanNr = (n) => per("zaak", S.data.zaken, (z) => z.nummer).get(n);
+  const actVanNr = (n) => per("act", S.data.activiteiten, (a) => a.Nummer).get(n);
+  const verslagVan = (a) => per("verslag", S.data.verslagen, (v) => v.activiteit).get(a.Nummer);
+  const ppVanId = (id) => id && per("pp", S.data.positionpapers, (x) => x.id).get(id);
+  // position papers bij een vergadering, ook die van een verplaatste of geannuleerde keer van hetzelfde gesprek (de Kamer zet "(VERPLAATST NAAR ...)" achter het onderwerp)
+  const kaalOnderwerp = (o) => (o || "").replace(/\s*\((VERPLAATST|GEANNULEERD|UITGESTELD)\b[^)]*\)\s*$/i, "").trim().toLowerCase();
+  const ppBij = (a) => (a.Nummer ? (S.data.positionpapers || []).filter((x) => {
+    if (x.activiteit === a.Nummer) return true;
+    const b = actVanNr(x.activiteit);
+    return !!b && b.Status !== "Gepland" && b.Status !== "Uitgevoerd" && b.Soort === a.Soort && b.Voortouwafkorting === a.Voortouwafkorting && kaalOnderwerp(b.Onderwerp) === kaalOnderwerp(a.Onderwerp);
+  }) : []);
+  const minderBeweging = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // "A, B en C"
+  const opsomming = (xs) => (xs.length > 1 ? `${xs.slice(0, -1).join(", ")} en ${xs[xs.length - 1]}` : xs.join(""));
+  // "1 motie", "4 moties"
+  const telwoord = (n, een, meer) => `${nl(n)} ${n === 1 ? een : meer}`;
+  // "Gaat over:" met de rijen van S.regels.verwijzingen (wetten, EU-recht, kerndocumenten in een titel); leeg als er geen zijn
+  const gaatOverHtml = (rijen) => (rijen.length ? `<div class="mstemming gaatover"><p class="mtelling">Gaat over:</p><ul class="mstappen">${rijen.map((r) => `<li>${r.extern ? extLink(r.adres, r.tekst) : `<a href="${esc(r.adres)}">${esc(r.tekst)}</a>`}</li>`).join("")}</ul></div>` : "");
   // "di 17 nov"
   const dagKort = (dag) => `${WEEKDAGEN[new Date(dag + "T12:00:00").getDay()].slice(0, 2).toLowerCase()} ${+dag.slice(8)} ${MAANDEN_KORT[+dag.slice(5, 7) - 1]}`;
   // ministeries voluit, ook in de grijze regel (Tobias, 11 dec 2026: geen afkortingen die niet iedereen kent)
@@ -155,5 +178,25 @@
   // de rij van een Kamerbrief, vraag of antwoord op de site (S.regels.rijVan)
   const stukHref = (x, slug) => lijstHref(...S.regels.rijVan(x), slug);
 
-  window.MRKern = Object.assign(K, { S, minKort, $, esc, MAANDEN_KORT, MAANDEN, VANDAAG, NIEUW_VANAF, grensIndex, termijn, WEEKDAGEN, GRENS_LABEL, fmtDatum, fmtKort, dagKop, bronSpan, fmtTijdstip, nl, hoofd, klein, ico, sortKey, load, uitslagPill, uniek, soortTag, extLink, zaakVanNr, actVanNr, dagKort, stemStatus, themaChips, opAgenda, statusPill, onthoud, laadTeksten, motiesEnAmendementen, eersteIndiener, naamFractie, indienerKort, APPRECIATIES, appreciatie, stukHref });
+  // wetsvoorstellen uit de open data van de Kamer (soort Wetgeving of Initiatiefwetgeving in de gevolgde Kamerstukdossiers) en hun Kamerstuknummer
+  const wetsvoorstellenTK = () => S.data.zaken.filter((z) => (z.soort === "Wetgeving" || z.soort === "Initiatiefwetgeving"));
+  const wetNr = (z) => String(z.dossiers[0]?.nummer || "");
+  // het onderwerp van een motie of amendement als zin (Net binnen, Wetgeving) of, op de kolomkop "Motie over...", met kleine beginletter
+  const onderwerpZin = (z) => hoofd(korteTitel(z).replace(/\s+/g, " "));
+  const onderwerpKlein = (z) => klein(korteTitel(z).replace(/\s+/g, " "));
+
+  // Kopieer link en Delen (alleen als de browser delen kent): href is het vaste adres van het stuk (#moties/<zaak>)
+  const deelKnoppen = (href) => {
+    const url = esc(location.origin + location.pathname + href);
+    return `<span class="deel"><button type="button" class="linkknop" data-deel="kopieer" data-url="${url}">Kopieer link</button>${navigator.share ? `<button type="button" class="linkknop" data-deel="deel" data-url="${url}">Delen</button>` : ""}</span>`;
+  };
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-deel]");
+    if (!b) return;
+    const url = b.dataset.url;
+    if (b.dataset.deel === "deel") navigator.share({ title: document.title, url }).catch(() => {}); // AbortError: gebruiker sloot het venster
+    else navigator.clipboard.writeText(url).then(() => { b.textContent = "Link gekopieerd"; setTimeout(() => { b.textContent = "Kopieer link"; }, 2000); }).catch(() => {});
+  });
+
+  window.MRKern = Object.assign(K, { deelKnoppen, S, minKort, $, esc, MAANDEN_KORT, MAANDEN, VANDAAG, NIEUW_VANAF, grensIndex, termijn, WEEKDAGEN, GRENS_LABEL, fmtDatum, fmtKort, fmtDag, dagKop, bronSpan, fmtTijdstip, nl, hoofd, klein, ico, sortKey, load, uitslagPill, uniek, soortTag, extLink, zaakVanNr, actVanNr, verslagVan, ppVanId, ppBij, minderBeweging, opsomming, telwoord, gaatOverHtml, per, dagKort, stemStatus, themaChips, opAgenda, statusPill, onthoud, laadTeksten, motiesEnAmendementen, eersteIndiener, naamFractie, indienerKort, APPRECIATIES, appreciatie, stukHref, wetsvoorstellenTK, wetNr, onderwerpZin, onderwerpKlein });
 })();

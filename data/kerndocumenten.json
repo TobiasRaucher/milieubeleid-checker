@@ -3,7 +3,7 @@
   "bijgewerkt": "2026-11-24T09:23:37Z",
   "groepen": [
     { "id": "kabinet", "kort": "Kabinetsplannen", "label": "Kabinetsplannen" },
-    { "id": "begroting", "kort": "Begrotingen", "label": "Begroting en financiën" },
+    { "id": "begroting", "kort": "Begrotingen", "label": "Begrotingen" },
     { "id": "rapporten", "kort": "Rapporten", "label": "Rapporten" },
     { "id": "wet", "label": "Wettelijk kader", "pagina": "wetgeving" },
     { "id": "rechtspraak", "kort": "Rechtspraak", "label": "Rechtspraak" },

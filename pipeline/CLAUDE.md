@@ -5,7 +5,7 @@ Geldt naast de root `CLAUDE.md`. Selectie aanpassen gebeurt in `config.json`, no
 ## Sectoren (`config.json`, `sectoren`)
 
 - Zeven sectoren: `klimaat-energie`, `water-adaptatie`, `natuur-stikstof-landbouw`, `circulair-vervuiling`, `ruimte-mobiliteit`, `financien`, `europa`.
-- `europa` (sinds 7 dec 2026): alleen activiteiten van de commissie EU met Eurocommissaris Hoekstra; EU-documenten komen later.
+- `europa` (sinds 7 dec 2026): alleen activiteiten van de commissie EU met Eurocommissaris Hoekstra en de Raad Algemene Zaken (deregulering, sinds 15 dec 2026); EU-documenten komen later.
   Sectoren bepalen wat de pipeline ophaalt; de site gebruikt thema's (zie `assets/CLAUDE.md`).
 - Per sector:
 
@@ -20,6 +20,11 @@ Geldt naast de root `CLAUDE.md`. Selectie aanpassen gebeurt in `config.json`, no
   brandstofprijs en -accijns), de debatten Belastingplan, Fiscaliteit en Staatsdeelnemingen, en de wetten 36678, 36812 en 37022
   (`wetgeving.insluiten`, met al hun moties en amendementen, ook box 3). Zet amendementen op het Belastingplan zonder
   milieu bij de themareview niet op leeg: dan haalt de relevantiepoort ze weg.
+- Sinds 15 dec 2026 erbij na vergelijking met de weekagenda van de G11 (MIRT, bereikbaarheid, slacht, Raad Algemene Zaken, BZK regeldruk,
+  Defensie Industrie/Noordzee): trefwoorden bij `ruimte-mobiliteit`, `natuur-stikstof-landbouw` en `europa`, en de commissies BZK en DEF bij
+  `ruimte-mobiliteit`. Die commissies halen alleen activiteiten met een trefwoord binnen, maar ook petities (`petities()`) en procedurevergaderingen met een gevolgde zaak.
+- Inbrengtermijnen bij wetsvoorstellen (sinds 15 dec 2026, `inbreng_bij_wetten()`, na stap 4): de Inbreng-activiteiten van elke commissie met een
+  agendapunt over een gevolgd wetsvoorstel komen er ook in (anders ontbreekt de inbreng bij een niet-gevolgde commissie, bv. BZK), met de sectoren van de wet.
 - Soorten activiteiten: `ACTIVITEIT_SOORTEN` in `fetch_tk.py`, inclusief inbrengtermijnen
   (Inbreng schriftelijk overleg, Inbreng verslag, Inbreng feitelijke vragen).
 - Een stuk bij een agendapunt (`_stuk()`) heeft `zaak` en `document` (sinds 2 dec 2026): de Agenda vindt er de motie of de brief op de site mee.
@@ -34,7 +39,7 @@ Geldt naast de root `CLAUDE.md`. Selectie aanpassen gebeurt in `config.json`, no
   van de site verdwijnt. Activiteiten van een sector waarvan die vraag mislukte, alle ontbrekende zaken als er tot en met de
   brede zoektocht iets mislukte (een zaak komt via te veel wegen binnen om dat per sector te weten), procedurevergaderingen, stukken, verzoeken, toezeggingen, begrotingen, Eerste Kamer-stukken en `debatten` bij
   wetsvoorstellen (`aanvullen()`, `vorige()`, `vorige_velden()`). Het aantal behouden items staat in `meta.json` onder
-  `vorigeData`; de volgende volledige run ruimt op wat echt weg is (ook wat net in `wetgeving.uitsluiten` kwam).
+  `vorigeData`; de volgende volledige run ruimt op wat echt weg is (ook wat net in `wetgeving.uitsluiten` kwam). Mislukt de inbreng bij wetsvoorstellen, dan ook de Inbreng-activiteiten van de vorige run.
 
 ## Wetsvoorstellen, moties en amendementen (sinds 13 nov 2026)
 
@@ -147,9 +152,23 @@ Elk met het hoofddocument (memorie van toelichting of jaarverslag) met `zaak`, `
 
 - Documenten van soort `Position paper` vanaf de startdatum (`position_papers()`), alleen als ze bij een gevolgde activiteit horen: `pp_koppel()` leest organisatie en datum uit de titel ("Position paper HTM t.b.v. rondetafelgesprek X d.d. 11 maart 2026") en kiest het rondetafelgesprek, de hoorzitting of briefing op die dag met de meeste woorden gemeen (één kandidaat telt altijd). Velden: `id`, `docId`, `bestand`, `datum`, `organisatie` en `persoon` (`pp_afzender()`: "J. Jansen (TNO)" is TNO met J. Jansen; voorletters zonder organisatie is alleen een persoon), `onderwerp`, `zaak`, `activiteit`, `link`.
 
+## Initiatiefnota's (`data/tk/initiatiefnotas.json`, sinds 12 dec 2026)
+
+- Zaken van soort `Initiatiefnota` vanaf de startdatum (`initiatiefnotas()`, stap 14), met dezelfde selectie als stukken: een sector via het dossier of een trefwoord in het onderwerp. Zonder treffers wordt het bestand niet geschreven (de site leest dan `[]`; het zijn er circa 14 per jaar, de meeste niet over milieu).
+- Velden: `id` (zaaknummer), `datum` (GestartOp), `onderwerp`, `indieners` (Indiener voor Medeindiener; `naam`, `fractie`), `kamerstuk`, `dossiers`, `sectoren`, `document` (`id`, `docId`, `bestand`, `datum`; het document van soort Initiatiefnota) of null, `activiteiten` (nummers van gevolgde activiteiten met een stuk bij dezelfde zaak op de agenda, oudste eerst), `link`.
+- Niet zeker (nog nooit met echte data gedraaid): de zaaksoort `Initiatiefnota`, de documentsoort en de relaties `Indiener` en `Medeindiener`. Test offline: `tests/pipelinetest.py`.
+
 ## Verslagen (`data/tk/verslagen.json`, sinds 12 dec 2026)
 
 - Documenten van soort `Verslag van een commissiedebat`, `... wetgevingsoverleg` en `... notaoverleg` (`verslagen()`), gekoppeld door `verslag_koppel()` aan de gevolgde activiteit van dezelfde soort op de dag uit "gehouden op ..."; zijn er twee, dan telt het onderwerp (minstens twee woorden gemeen). Een herdruk vervangt het eerdere verslag van dezelfde activiteit. Velden: `id`, `docId`, `bestand`, `datum` (publicatie), `gehouden`, `onderwerp`, `zaak`, `activiteit`, `link`.
+
+## AMvB's (`data/tk/amvbs.json`, stap 15, sinds 12 dec 2026)
+
+- `amvbs()`: Staatsblad via `sru()` (`w.publicatienaam==Staatsblad AND dt.date>=<startdatum>`), alleen titels die met "Besluit van" beginnen (geen wetten of koninklijke besluiten) en met een sectortrefwoord in de titel. Velden: `id` (bv. `stb-2026-401`), `datum`, `titel`, `onderwerp` en `besluit` (`amvb_delen()`: wat na "houdende" of "tot" komt, zonder KetenID; de eerste gewijzigde Besluit-naam), `sectoren`, `link`.
+
+## Petities (`data/tk/petities.json`, stap 16, sinds 12 dec 2026)
+
+- `petities()`: activiteiten van soort `Petitie` vanaf de startdatum, binnen als het onderwerp een sectortrefwoord heeft of de voortouwcommissie wordt gevolgd. `petitie_delen()` haalt titel en organisatie uit het onderwerp ("Petitie WISE inzake X", "Petitie 'X' door Y", "namens de Y"); zonder organisatie is die `null`. Velden: `id` (activiteitnummer), `datum`, `titel`, `organisatie`, `onderwerp`, `commissie`, `status`, `link`.
 
 ## Overige scripts
 
@@ -176,6 +195,7 @@ Elk met het hoofddocument (memorie van toelichting of jaarverslag) met `zaak`, `
   `voorstel` (true bij een geplande vergadering: dan is het een voorstel) en `zaken`, plus `besluitenlijst` (`docId`, PDF).
   Punten zonder besluit (brievenlijsten, overzichten) vallen weg.
 - K&GG (`procedurevergaderingen.allePunten` in `config.json`): alle punten. Bij de brede commissies (I&W, LVVN, VRO, FIN) alleen punten
-  over een zaak die de checker volgt (stuk, commissieverzoek, motie of wet); zonder zulke punten valt de vergadering weg.
+  over een zaak die de checker volgt (stuk, commissieverzoek, motie of wet); zonder zulke punten valt de vergadering weg,
+  behalve een komende (vandaag of later) van `procedurevergaderingen.komendAltijd` (LVVN, I&W, VRO; sinds 15 dec 2026: de agenda is vaak nog niet gepubliceerd).
 - Genomen besluiten (geen voorstellen) staan ook bij het stuk: `besluiten` in `stukken.json` (`datum`, `activiteit`, `commissie`, `teksten`).
 - Ze worden niet samengevat (root `CLAUDE.md`, stap 2).

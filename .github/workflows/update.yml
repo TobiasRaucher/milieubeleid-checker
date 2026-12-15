@@ -36,6 +36,12 @@ jobs:
         continue-on-error: true
         timeout-minutes: 30
         run: python3 pipeline/verken.py
+      # eenmalig (12 dec 2026): Staatsblad en Staatscourant opnieuw tellen met de verbeterde vraag; slaat over zodra er iets staat
+      - name: Verkenning bekendmakingen (eenmalig)
+        if: hashFiles('data/tk/verkenning.json') != ''
+        continue-on-error: true
+        timeout-minutes: 10
+        run: python3 pipeline/verken.py --bekendmakingen
       - name: Agendafeed maken
         run: node pipeline/maak_ics.js
       # index.html (thema-lijst en versies) pas maken op de nieuwste main: tijdens het ophalen (9 minuten) kan er iets zijn gepusht

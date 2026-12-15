@@ -138,6 +138,14 @@
   // naam van een soort vergadering voor de lezer (site, zoeken en agenda.ics)
   const TYPE_NORM = { "Plenair debat (tweeminutendebat)": "Tweeminutendebat", "Plenair debat (interpellatie)": "Interpellatie", "Plenair debat (debat)": "Plenair debat", "Plenair debat (dertigledendebat)": "Dertigledendebat", "Plenair debat (initiatiefwetgeving)": "Plenair debat (wetgeving)", "Inbreng verslag (wetsvoorstel)": "Inbreng verslag" };
   const typeNaam = (s) => TYPE_NORM[s] || s || "Overig";
+  // vaste opties van het filter Type op de Agenda (lijst van Tobias, 12 en 13 dec 2026): altijd alle vijftien, in deze volgorde
+  const AGENDA_TYPES = ["Plenaire debatten", "Tweeminutendebatten", "Dertigledendebatten", "Wetsbehandelingen", "Vragenuur", "Stemmingen", "Spoeddebat", "Procedurevergadering", "Commissiedebat", "Nota- en wetgevingsoverleg (NO/WGO)", "Schriftelijk overleg", "Inbreng feitelijke vragen", "Inbreng verslag", "Technische briefing", "Rondetafelgesprek"];
+  // twee groepen in het menu (Groene11 H2.1): de eerste zeven opties zijn plenair; "" (geen optie) hoort nergens bij
+  const AGENDA_TYPE_GROEP = (v) => { const n = AGENDA_TYPES.indexOf(v); return n < 0 ? "" : n < 7 ? "Plenair" : "Commissies"; };
+  const AGENDA_TYPE_REGEL = [[/vragenuur|mondelinge vragen/i, "Vragenuur"], [/^stemming/i, "Stemmingen"], [/spoeddebat/i, "Spoeddebat"]];
+  const AGENDA_TYPE_VAST = { "Plenair debat": "Plenaire debatten", Interpellatie: "Spoeddebat", Debat: "Plenaire debatten", Tweeminutendebat: "Tweeminutendebatten", Dertigledendebat: "Dertigledendebatten", "Plenair debat (wetgeving)": "Wetsbehandelingen", Procedurevergadering: "Procedurevergadering", Commissiedebat: "Commissiedebat", Notaoverleg: "Nota- en wetgevingsoverleg (NO/WGO)", Wetgevingsoverleg: "Nota- en wetgevingsoverleg (NO/WGO)", "Inbreng schriftelijk overleg": "Schriftelijk overleg", "Inbreng feitelijke vragen": "Inbreng feitelijke vragen", "Inbreng verslag": "Inbreng verslag", "Technische briefing": "Technische briefing", Rondetafelgesprek: "Rondetafelgesprek", Gesprek: "Rondetafelgesprek", Hoorzitting: "Rondetafelgesprek" };
+  // optie van het filter Type bij een genormaliseerd type (typeNaam); "" als geen optie past (eigen mijlpalen)
+  const agendaType = (type) => (AGENDA_TYPE_REGEL.find(([re]) => re.test(type || "")) || [])[1] || AGENDA_TYPE_VAST[type] || "";
 
   /* ---------- Kerndocumenten ----------
      De handmatige lijst (data/kerndocumenten.json) plus de begrotingsstukken die fetch_tk.py opzoekt (data/tk/begrotingen.json),
@@ -221,8 +229,60 @@
     const vandaag = data.vandaag || dagNL(new Date());
     const bekend = new Set([...(data.activiteiten || []).filter((a) => a.Datum && (a.Status === "Gepland" || a.Status === "Uitgevoerd")).map((a) => agendaSleutel(dagNL(a.Datum), a.Onderwerp)),
       ...(data.debatten || []).map((d) => agendaSleutel(d.datum, d.titel))]);
-    return (data.agenda || []).filter((i) => i.url && i.brondatum && !bekend.has(agendaSleutel(i.datum, i.titel))
+    const uit = (data.agenda || []).filter((i) => i.url && i.brondatum && !bekend.has(agendaSleutel(i.datum, i.titel))
       && (/^\d{4}-\d{2}-\d{2}$/.test(i.datum || "") || sortKey(i.datum) >= vandaag));
+    // plus het eerstvolgende wettelijke begrotingsmoment (Comptabiliteitswet 2016): bron is de wet, dus geen brondatum
+    const bm = begrotingsMijlpaal(data, vandaag);
+    return bm ? [...uit, bm] : uit;
+  }
+
+  /* ---------- Begrotingscyclus ----------
+     Van Prinsjesdag tot de volgende: Prinsjesdag, de begrotingsbehandelingen, Najaarsnota, Verantwoordingsdag en Voorjaarsnota.
+     Een datum komt uit de stukken in data/tk/begrotingen.json als die er is, anders uit de Comptabiliteitswet 2016 (derde dinsdag van
+     september, 1 december, derde woensdag van mei, 1 juni; "uiterlijk" bij de twee die een uiterste datum zijn).
+     vandaag: "JJJJ-MM-DD" (alleen de tests geven hem mee). */
+  const nteDag = (jaar, maand, weekdag, n) => { const d = new Date(Date.UTC(jaar, maand - 1, 1)); d.setUTCDate(1 + ((weekdag - d.getUTCDay() + 7) % 7) + 7 * (n - 1)); return d.toISOString().slice(0, 10); };
+  const CW = "https://wetten.overheid.nl/BWBR0039429/";
+  const CW_NOTA = { artikel: "art. 2.26 lid 3", url: CW + "#Hoofdstuk2_Paragraaf4_Artikel2.26", citaat: "Onze Minister van Financiën biedt uiterlijk op 1 juni en op 1 december van het begrotingsjaar de Voorjaarsnota respectievelijk de Najaarsnota aan de Staten-Generaal aan." };
+  function begrotingsMomenten(data, vandaag) {
+    const jaarVan = (d) => +d.slice(0, 4);
+    let Y = jaarVan(vandaag);
+    if (nteDag(Y, 9, 2, 3) > vandaag) Y--;
+    const begr = (soort, jaar) => (data.begrotingen || []).find((b) => b.soort === soort && b.jaar === jaar && b.datum && b.document) || null;
+    const stap = (naam, datum, extra = {}) => {
+      const bekend = !!(extra.doc || (extra.debatten || []).length);
+      return { naam, datum, ...extra, bekend, klaar: !!datum && (bekend || datum < vandaag) && datum <= vandaag };
+    };
+    const mn = begr("miljoenennota", Y + 1), na = begr("najaarsnota", Y), jv = begr("jaarverslag-rijk", Y), vj = begr("voorjaarsnota", Y + 1);
+    const van = nteDag(Y, 9, 2, 3), tot = nteDag(Y + 1, 9, 2, 3);
+    // begrotingsbehandelingen van deze cyclus: één groep per begroting (naam tot de eerste " ("), met de eerste dag en het nummer van die dag
+    const groepen = new Map();
+    for (const a of [...(data.activiteiten || [])].sort((x, y) => String(x.Datum).localeCompare(String(y.Datum)))) {
+      const d = dagNL(a.Datum);
+      if (a.Soort !== "Plenair debat (wetgeving)" || !/^Begroting /.test(a.Onderwerp || "") || !d || d < van || d >= tot || a.Status === "Geannuleerd" || a.Status === "Verplaatst") continue;
+      const naam = a.Onderwerp.split(" (")[0].replace(/^Begroting /, "");
+      if (!groepen.has(naam)) groepen.set(naam, { naam, datum: d, nummer: a.Nummer, laatste: d });
+      else groepen.get(naam).laatste = d;
+    }
+    const debatten = [...groepen.values()].map(({ naam, datum, nummer }) => ({ naam, datum, nummer })).sort((a, b) => a.datum.localeCompare(b.datum));
+    const alleDagen = [...groepen.values()].flatMap((g) => [g.datum, g.laatste]).sort();
+    return { jaar: Y, stappen: [
+      stap("Prinsjesdag", mn ? mn.datum : van, { doc: mn, wet: { bron: "Comptabiliteitswet 2016", artikel: "art. 2.23 lid 1", url: CW + "#Hoofdstuk2_Paragraaf4_Artikel2.23", citaat: "De voorstellen van wet tot vaststelling van de begrotingsstaten worden ingediend op de derde dinsdag van september van het jaar voorafgaande aan het begrotingsjaar." } }),
+      stap("Begrotingsbehandelingen", alleDagen[0] || "", { tot: alleDagen[alleDagen.length - 1] || "", debatten }),
+      stap("Najaarsnota", na ? na.datum : `${Y}-12-01`, { doc: na, uiterlijk: !na, wet: { bron: "Comptabiliteitswet 2016", ...CW_NOTA } }),
+      stap("Verantwoordingsdag", jv ? jv.datum : nteDag(Y + 1, 5, 3, 3), { doc: jv, wet: { bron: "Comptabiliteitswet 2016", artikel: "art. 2.37 lid 2", url: CW, citaat: "De jaarverslagen worden aangeboden op de derde woensdag van mei volgend op het jaar waarop de jaarverslagen betrekking hebben." } }),
+      stap("Voorjaarsnota", vj ? vj.datum : `${Y + 1}-06-01`, { doc: vj, uiterlijk: !vj, wet: { bron: "Comptabiliteitswet 2016", ...CW_NOTA } }),
+    ] };
+  }
+  // het eerstvolgende wettelijke begrotingsmoment dat nog geen stuk heeft (Verantwoordingsdag niet: dat is alleen een rapportage), als mijlpaal
+  function begrotingsMijlpaal(data, vandaag) {
+    const { jaar, stappen } = begrotingsMomenten(data, vandaag);
+    const kies = (l) => l.find((s) => s.wet && s.naam !== "Verantwoordingsdag" && s.datum >= vandaag && !s.doc);
+    const s = kies([stappen[0], stappen[2], stappen[4]]) || kies([begrotingsMomenten(data, nteDag(jaar + 1, 9, 2, 3)).stappen[0]]);
+    if (!s) return null;
+    const jr = s.datum.slice(0, 4);
+    return { datum: s.datum, type: "Mijlpaal", titel: s.naam === "Prinsjesdag" ? `Prinsjesdag ${jr}: Miljoenennota en begrotingen` : `${s.naam} ${jr} naar de Kamer${s.uiterlijk ? " (uiterlijk)" : ""}`,
+      bron: s.wet.bron, artikel: s.wet.artikel, url: s.wet.url, citaat: s.wet.citaat, sector: "" };
   }
 
   // commissieverzoek zonder aanhef: "Aan de minister van X - Verzoek om ..." -> "Verzoek om ..."
@@ -358,5 +418,5 @@
     return `https://www.tweedekamer.nl/zoeken?q=${encodeURIComponent(z.nummer)}`;
   }
 
-  return { THEMAS, SOORTEN, maak, tkUrl, kerndocumenten, kerndocReeksen, metRapport, norm, agendaSleutel, bronItems, themasVoor, sortKey, onthoud, samenvattingPerActiviteit, eigenAgenda, lijstHref, motieHref, wetHref, achternaam, korteTitel, stukTitel, stukSoort, kamerstukLabel, verzoekTitel, typeNaam, kamerstuk, fractie, isDebat, dagNL };
+  return { THEMAS, SOORTEN, maak, tkUrl, kerndocumenten, kerndocReeksen, metRapport, norm, agendaSleutel, bronItems, themasVoor, sortKey, onthoud, samenvattingPerActiviteit, eigenAgenda, begrotingsMomenten, lijstHref, motieHref, wetHref, achternaam, korteTitel, stukTitel, stukSoort, kamerstukLabel, verzoekTitel, typeNaam, AGENDA_TYPES, AGENDA_TYPE_GROEP, agendaType, kamerstuk, fractie, isDebat, dagNL };
 });

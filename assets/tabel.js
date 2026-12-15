@@ -3,8 +3,9 @@
    tabelPagina(def, ...) geeft { html, bind } voor de router in app.js. Filters en zoekterm staan in de URL. Laadt na kern.js en document.js. */
 (function () {
   "use strict";
-  const { S, $, esc, nl, hoofd, ico, uniek, fmtKort, fmtDatum, grensIndex, GRENS_LABEL, themaChips } = window.MRKern;
+  const { S, $, esc, nl, hoofd, ico, uniek, fmtKort, fmtDatum, grensIndex, GRENS_LABEL, themaChips, gaatOverHtml, deelKnoppen } = window.MRKern;
   const { vulTeksten } = window.MRDocument;
+  const { fractie } = window.MRThemas;
   const nlSort = new Intl.Collator("nl", { sensitivity: "base" });
   // vaste volgorde in een filtermenu; onbekende waarden achteraan
   const opVolgorde = (vast) => (vs) => [...vast.filter((v) => vs.has(v)), ...[...vs].filter((v) => !vast.includes(v)).sort(nlSort.compare)];
@@ -84,8 +85,8 @@
       const n = w.st[k].length;
       return `<details class="facet${open === k ? " al-open" : ""}" data-f="${k}"${open === k ? " open" : ""}>
         <summary>${esc(f.label)}${n ? ` <span class="facet-n">${n}</span>` : ""}</summary>
-        <div class="facet-menu" role="group" aria-label="${esc(f.label)}">${f.orde(new Set(tel.keys()), tel).map((v, i) =>
-          `<label${tel.get(v) ? "" : ' class="nul"'}><input type="checkbox" id="wf-${k}-${i}" data-f="${k}" value="${esc(v)}"${w.st[k].includes(v) ? " checked" : ""}><span>${f.tekst(v)}</span><span class="n">${nl(tel.get(v))}</span></label>`).join("") || `<div class="muted small">Geen waarden</div>`}</div></details>`;
+        <div class="facet-menu" role="group" aria-label="${esc(f.label)}">${f.orde(new Set(tel.keys()), tel).map((v, i, l) =>
+          `${f.groep && f.groep(v) && (!i || f.groep(l[i - 1]) !== f.groep(v)) ? `<p class="tab-groepkop">${esc(f.groep(v))}</p>` : ""}<label${tel.get(v) ? "" : ' class="nul"'}><input type="checkbox" id="wf-${k}-${i}" data-f="${k}" value="${esc(v)}"${w.st[k].includes(v) ? " checked" : ""}><span>${f.tekst(v)}</span><span class="n">${nl(tel.get(v) || 0)}</span></label>`).join("") || `<div class="muted small">Geen waarden</div>`}</div></details>`;
     };
     // werkbalk (Agenda): alle filters naast elkaar; tabel: elk filter in de kop van zijn kolom
     if (fe.id === "wfacetten") fe.innerHTML = Object.entries(w.filters).map(facet).join("");
@@ -138,17 +139,18 @@
   // de titelcel draagt de uitklapknop (rechts, altijd zichtbaar); het label noemt de rij, aria-expanded de stand
   function tabelCel(def, c, z) {
     if (c.datum) return `<td class="datum rechts">${def.datum(z) ? fmtKort(def.datum(z)) + (def.datumStaart ? `<span class="cel-staart">${esc(def.datumStaart(z))}</span>` : "") : leegCel("Geen datum")}</td>`;
-    const cel = c.cel(z);
+    const cel = c.cel ? c.cel(z) : rijTitel(c.tekst(z));
     const knop = c.titel ? ` <button type="button" class="uitklap" aria-expanded="false" aria-label="${esc(def.knopLabel)}: ${cel.replace(/<[^>]+>/g, "").replace(/"/g, "&quot;")}">${ico("chevron")}</button>` : "";
     return `<td class="${c.tdCls || ""}">${cel}${knop}</td>`;
   }
   // kop: de titel, op één rij met het zoekveld; links: een schakelaar op een eigen rij onder de titel (themapagina), of met opRij naast de titel (Wetgeving, 11 dec 2026); voet: een stille regel onder de tabel
-  function tabelPagina(def, kop, voet, zoekhint, links = "", opRij = false) {
+  function tabelPagina(def, kop, voet, zoekhint, links = "", opRij = false, boven = "") {
     const st = tabelStaat(def);
     const naast = links && opRij ? `<div class="kopnaast">${links}</div>` : "";
     // schakelaar op een eigen rij (themapagina): de schakelaar links en het zoekveld rechts op die rij (Tobias, 11 dec 2026)
     const onder = links && !opRij ? `<div class="kopschakelaar">${links}</div>` : "";
     return { html: `<div class="kopbalk"><div class="kop">${kop}</div>${naast}${onder}${werkbalk(zoekhint, st.q, "", false)}</div>
+      ${boven}
       <p class="small muted telregel tabeltel" id="wtel"></p>
       <div class="tablewrap"><table class="motietabel" data-tab="${def.tab}"><thead id="mkop">${tabelKoppen(def, st)}</thead><tbody id="mbody"></tbody></table></div>
       ${voet ? `<p class="small muted">${voet}</p>` : ""}`, bind: () => bindTabel(def, st) };
@@ -159,6 +161,25 @@
   const schakelaar = (label, opties, actief) => `<nav class="schakelaar" aria-label="${esc(label)}">
       ${opties.map(([k, l]) => `<a href="#${k}" data-tab="${k}" ${k === actief ? 'aria-current="page"' : ""}>${l}</a>`).join("")}
     </nav>`;
+
+  // vast adres van een rij: de eigen pagina (moties, wetsvoorstellen) of #<tab>/<sleutel>; op een themapagina nog steeds dat van de echte lijst
+  const itemHref = (def, z) => (def.pagina ? def.pagina(z) : `#${def.tab}/${encodeURIComponent(def.sleutel(z))}`);
+  // de details van een rij met "Gaat over" bovenaan (wetten, EU-recht, kerndocumenten in de titel), uit de platte titel van de rij (`tekst` van de titelkolom)
+  function rijDetail(def, z) {
+    const kol = def.kolommen.find((c) => c.titel), go = gaatOverHtml(S.regels.verwijzingen(hoofd(kol.tekst(z)), `#${def.tab}?open=${encodeURIComponent(def.sleutel(z))}`));
+    const html = def.detail(z);
+    return /^\s*<div class="mdetail">/.test(html) ? html.replace(/^(\s*<div class="mdetail">)/, (m) => m + go) : go + html;
+  }
+  // eigen pagina van een rij (#<tab>/<sleutel>) voor wie de site niet kent: titel, datum, thema's, wat het is, delen, de details
+  function itemPagina(def, titel, tab, id) {
+    const terug = kruimel([["Documenten"], [titel, "#" + tab]]), z = def.rijen().find((x) => String(def.sleutel(x)) === id);
+    if (!z) return `${terug}<h1>Niet gevonden</h1><p>Dit stuk staat niet tussen de ${esc(def.eenheid)} op deze site.</p>`;
+    const naam = hoofd(def.kolommen.find((c) => c.titel).tekst(z)), th = def.filters.thema ? def.filters.thema.waarden(z).filter(Boolean) : [];
+    return { html: `${terug}
+      <h1 class="wp-titel">${esc(naam)}</h1>
+      <p class="wp-meta">${def.datum(z) ? `<span>${fmtKort(def.datum(z))}</span>` : ""}${themaChips(th)}${deelKnoppen(itemHref(def, z))}</p>
+      <div class="mp-body">${rijDetail(def, z)}</div>`, bind: () => { document.title = `${naam} · milieuradar`; vulTeksten($("#view")); } };
+  }
 
   function bindTabel(def, st) {
     const alle = def.rijen();
@@ -195,8 +216,8 @@
       const eenheid = def.eenheid.replace(/^Vragen/, "vragen");
       $("#wtel").textContent = rows.length === alle.length ? `${nl(alle.length)} ${eenheid}` : `${nl(rows.length)} van ${nl(alle.length)} ${eenheid}`;
       schrijfAdres();
-      // de schakelaar op Wetgeving neemt de gedeelde filters mee naar de andere helft
-      document.querySelectorAll("#view .schakelaar a[data-tab]").forEach((a) => { a.href = `#${a.dataset.tab}${tabelQuery(def, st, def.gedeeld)}`; });
+      // de schakelaar van een kolom (KOLOMMEN) neemt de gedeelde filters mee naar de andere tab (standaard alleen thema)
+      document.querySelectorAll("#view .schakelaar a[data-tab]").forEach((a) => { a.href = `#${a.dataset.tab}${tabelQuery(def, st, def.gedeeld || ["thema"])}`; });
     };
     bindWerkbalk(w);
 
@@ -218,7 +239,8 @@
       if (open) { nxt.classList.add("weg"); setTimeout(() => nxt.remove(), 150); } // vervaagt eerst (--d-kort), zoals hij binnenkwam
       else {
         const d = document.createElement("tr"); d.className = "detail";
-        d.innerHTML = `<td colspan="${n}">${def.detail(rows[+tr.dataset.i])}</td>`;
+        const z = rows[+tr.dataset.i];
+        d.innerHTML = `<td colspan="${n}">${rijDetail(def, z)}${def.geenPagina ? "" : deelKnoppen(itemHref(def, z))}</td>`;
         tr.after(d);
         vulTeksten(d);
       }
@@ -253,6 +275,27 @@
     if (d && e.relatedTarget && !d.contains(e.relatedTarget)) d.open = false;
   });
 
+  // Het menu Documenten (13 dec 2026, Tobias; app.js tekent het): vier kolommen, elk met een kleine grijze kop en al zijn pagina's eronder; een pagina is een bestaande route.
+  // Dit is de enige bron voor de menuregels, de tabs van de schakelaar op de titelrij en welke regel aria-current heeft.
+  const KOLOMMEN = [
+    { naam: "Wetgevingsproces", paginas: [["wetgeving/wetten", "Geldende wetten"], ["wetgeving", "Wetsvoorstellen"], ["amendementen", "Amendementen"], ["moties", "Moties"], ["amvbs", "AMvB's"]] },
+    { naam: "Vanuit het kabinet", paginas: [["kerndocumenten/kabinet", "Kabinetsplannen"], ["kerndocumenten/begroting", "Begrotingen"], ["brieven", "Kamerbrieven"]] },
+    { naam: "Vanuit de Kamer", paginas: [["vragen", "Kamervragen"], ["verzoeken", "Commissievragen"], ["initiatiefnotas", "Initiatiefnota's"]] },
+    // Debatten en Gesprekken staan niet in het menu (Tobias, 12 dec 2026): #debatten en #gesprekken blijven bereikbaar tot ze in Agenda, Geweest opgaan
+    { naam: "Achtergrond en inbreng", paginas: [["kerndocumenten/rapporten", "Rapporten"], ["positionpapers", "Position papers"], ["kerndocumenten/rechtspraak", "Rechtspraak"], ["petities", "Petities"]] },
+  ];
+  const kolomVan = (sleutel) => KOLOMMEN.find((k) => k.paginas.some(([r]) => r === sleutel));
+  // Een pagina van een kolom (KOLOMMEN): de titel is de naam van de kolom, de schakelaar met zijn pagina's als tabs staat op de titelrij. Alle tabs van de kolom staan er altijd, ook als ze leeg zijn;
+  // heeft de kolom één pagina, dan geen schakelaar. Zonder kolom (Debatten, Gesprekken): gewone titel.
+  function kolomPagina(sleutel, def, titel, voet, hint, boven = "") {
+    const [pt, pid] = location.hash.slice(1).split("?")[0].split("/");
+    if (pid && pt === def.tab && !def.geenPagina) return itemPagina(def, titel, def.tab, decodeURIComponent(pid));
+    const kol = kolomVan(sleutel);
+    if (!kol) return tabelPagina(def, paginaKop(titel), voet, hint, "", false, boven);
+    return tabelPagina(def, paginaKop(kol.naam), voet, hint, kol.paginas.length > 1 ? schakelaar(kol.naam, kol.paginas, sleutel) : "", true, boven);
+  }
+  const fractieFilter = (label, indieners) => ({ label, waarden: (z) => uniek(indieners(z).map((i) => fractie(i.fractie)).filter(Boolean)), orde: opVolgorde([]), tekst: (v) => esc(v) });
+
   window.MRTabel = { nlSort, opVolgorde, leegCel, rijTitel, statusPunt, hashQuery, themaKolom, themaFilter, themaCel, tabelStaat, tabelQuery, tabelPast, tabelGefilterd,
-    werkbalk, tekenWerkbalk, bindWerkbalk, meldAantal, tabelPagina, paginaKop, kruimel, schakelaar };
+    werkbalk, tekenWerkbalk, bindWerkbalk, meldAantal, tabelPagina, paginaKop, kruimel, itemHref, schakelaar, KOLOMMEN, kolomVan, kolomPagina, fractieFilter };
 })();

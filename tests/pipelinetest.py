@@ -178,7 +178,7 @@ def mislukt(*a, **k):
 F = fetch_tk
 _bewaard = dict(vars(F)), F.teksten.bijwerken, bron.get
 F.odata = lambda *a, **k: []  # geen netwerk: stappen die hier niet vervangen zijn vinden niets (en mislukken niet)
-bron.get = lambda *a, **k: b'{"value": []}'
+bron.get = lambda url, **k: b'<r/>' if "sru" in url else b'{"value": []}'  # lege SRU (Staatsblad) of OData
 with tempfile.TemporaryDirectory() as d:
     F.OUT = Path(d)
     zaak = lambda i, sec: {"id": i, "nummer": i, "soort": "Motie", "sectoren": [sec], "gestartOp": "2026-12-01", "dossiers": [], "debatten": ["oud"]}
@@ -271,6 +271,89 @@ fetch_tk.odata = _odata_nep
 _vs = fetch_tk.verslagen("2025-01-01", [{"Nummer": "V1", "Soort": "Commissiedebat", "Datum": "2025-11-27T10:00:00", "Onderwerp": "Netcongestie en energie-infrastructuur"}])
 fetch_tk.odata = _oud
 gelijk([(v["id"], v["activiteit"], v["gehouden"]) for v in _vs], [("2025D2", "V1", "2025-11-27")], "verslag: herdruk vervangt")
+
+# initiatiefnota's: sector op onderwerp, indieners in volgorde, hoofddocument, notaoverleg via het stuk bij de zaak
+def _odata_in(naam, params, max_pages=None):
+    return [{"Id": "z1", "Nummer": "2026Z1", "Onderwerp": "Initiatiefnota over een eerlijke energietransitie", "GestartOp": "2026-05-04T00:00:00Z",
+             "ZaakActor": [{"ActorNaam": "B. Medeindiener", "ActorFractie": "VVD", "Relatie": "Medeindiener"}, {"ActorNaam": "K. Indiener", "ActorFractie": "PRO", "Relatie": "Indiener"}],
+             "Kamerstukdossier": [{"Nummer": 36999, "Toevoeging": None, "Titel": "x"}],
+             "Document": [{"Id": "d0", "DocumentNummer": "2026D0", "Soort": "Brief", "Datum": "2026-05-05T00:00:00Z", "ContentType": "application/pdf"},
+                          {"Id": "d1", "DocumentNummer": "2026D1", "Soort": "Initiatiefnota", "Datum": "2026-05-04T00:00:00Z", "ContentType": "application/pdf"}]},
+            {"Id": "z2", "Nummer": "2026Z2", "Onderwerp": "Initiatiefnota over het huisdierenbeleid", "GestartOp": "2026-05-06T00:00:00Z", "ZaakActor": [], "Kamerstukdossier": [], "Document": []}]
+
+
+fetch_tk.odata = _odata_in
+_ina = fetch_tk.initiatiefnotas("2026-01-01", [{"Nummer": "N1", "Datum": "2026-06-01T10:00:00", "agendapunten": [{"stukken": [{"zaak": "2026Z1"}]}]}])
+fetch_tk.odata = _oud
+gelijk([(i["id"], [x["naam"] for x in i["indieners"]], i["document"]["docId"], i["kamerstuk"], i["activiteiten"]) for i in _ina],
+       [("2026Z1", ["K. Indiener", "B. Medeindiener"], "d1", "36999", ["N1"])], "initiatiefnota's: selectie, indieners, document, notaoverleg")
+
+# AMvB's: alleen "Besluit van" met een trefwoord; onderwerp en gewijzigd besluit uit de titel
+gelijk([fetch_tk.amvb_delen(t) for t in [
+    "Besluit van 17 november 2026 tot wijziging van het Besluit energieprestatievergoeding huur in verband met de afschaffing van de salderingsregeling",
+    "Besluit van 7 juli 2026, houdende wijziging van het Besluit activiteiten leefomgeving en van het Besluit kwaliteit leefomgeving in verband met de bescherming van de wolf [KetenID WGK027882]",
+    "Besluit van 9 juli 2026, houdende wijziging van het Omgevingsbesluit in verband met de aanwijzing van projecten [KetenID WGK026824]",
+    "Besluit van 17 november 2026, houdende vaststelling van het tijdstip van inwerkingtreding van de Wet X"]],
+    [("wijziging van het Besluit energieprestatievergoeding huur in verband met de afschaffing van de salderingsregeling", "Besluit energieprestatievergoeding huur"),
+     ("wijziging van het Besluit activiteiten leefomgeving en van het Besluit kwaliteit leefomgeving in verband met de bescherming van de wolf", "Besluit activiteiten leefomgeving"),
+     ("wijziging van het Omgevingsbesluit in verband met de aanwijzing van projecten", "Omgevingsbesluit"),
+     ("vaststelling van het tijdstip van inwerkingtreding van de Wet X", None)], "AMvB: onderwerp en besluit")
+_sru = fetch_tk.sru
+fetch_tk.sru = lambda q: [{"id": "stb-1", "titel": "Besluit van 1 mei 2026 tot wijziging van het Besluit klimaat", "datum": "2026-05-02", "url": "u1"},
+                          {"id": "stb-2", "titel": "Wet van 1 mei 2026 tot wijziging van de Klimaatwet", "datum": "2026-05-02", "url": "u2"},
+                          {"id": "stb-3", "titel": "Besluit van 1 mei 2026 tot wijziging van het Besluit kinderopvang", "datum": "2026-05-02", "url": "u3"}]
+_am = fetch_tk.amvbs("2025-11-12", S)
+fetch_tk.sru = _sru
+gelijk([(a["id"], a["sectoren"], a["besluit"], a["link"]) for a in _am], [("stb-1", ["klimaat"], "Besluit klimaat", "u1")], "AMvB's: selectie")
+
+# petities: titel en organisatie uit het onderwerp
+gelijk([fetch_tk.petitie_delen(t) for t in [
+    "Petitie WISE inzake ETS-rechten van Amercentrale",
+    "Petitie \"Gelijk speelveld energie-intensieve industrie in Europa\" namens de Industriecoalitie",
+    "Petitie 'Bescherm onze gezondheid: stop PFAS nu!' door DeGoedeZaak met brede coalitie ",
+    "Petitie over informatie-integriteit klimaat door Betrouwbare Klimaatinfo",
+    "Petitie \u2018Ondersteun de transitie naar duurzame mobiliteit\u2019 door Grond voor Verandering",
+    "Petitie 'Manifest Netto Natuurwinst ' door een alliantie van grote Nederlandse bedrijven"]],
+    [("ETS-rechten van Amercentrale", "WISE"), ("Gelijk speelveld energie-intensieve industrie in Europa", "Industriecoalitie"),
+     ("Bescherm onze gezondheid: stop PFAS nu!", "DeGoedeZaak"), ("informatie-integriteit klimaat", "Betrouwbare Klimaatinfo"),
+     ("Ondersteun de transitie naar duurzame mobiliteit", "Grond voor Verandering"), ("Manifest Netto Natuurwinst", None)], "petitie_delen")
+fetch_tk.odata = lambda naam, params, max_pages=None: [
+    {"Nummer": "P1", "Onderwerp": "Petitie WISE inzake klimaat", "Datum": "2026-02-01T10:00:00Z", "Status": "Uitgevoerd", "Voortouwnaam": "Vaste commissie voor X", "Voortouwafkorting": "ZZ"},
+    {"Nummer": "P2", "Onderwerp": "Petitie over huisdieren", "Datum": "2026-02-02T10:00:00Z", "Status": "Uitgevoerd", "Voortouwnaam": "Vaste commissie voor Y", "Voortouwafkorting": "ZZ"}]
+_pe = fetch_tk.petities("2025-11-12")
+fetch_tk.odata = _oud
+gelijk([(x["id"], x["organisatie"], x["commissie"], x["link"].endswith("details?id=P1")) for x in _pe], [("P1", "WISE", "Vaste commissie voor X", True)], "petities: selectie")
+
+# datum_uit_tekst en kies_activiteit (gedeeld door pp_koppel en verslag_koppel)
+gelijk([fetch_tk.datum_uit_tekst(x) for x in ("d.d. 11 maart 2026", "gehouden op 5 December 2025, over X", "geen datum", None)], ["2026-03-11", "2025-12-05", None, None], "datum_uit_tekst")
+_ka = lambda n, o: {"Nummer": n, "Onderwerp": o}
+_k = [_ka("A", "Stikstof en landbouw"), _ka("B", "Klimaat en energie transitie"), _ka("C", "Klimaat en energie transitie")]
+gelijk(fetch_tk.kies_activiteit(_k, "klimaat energie")["Nummer"], "B", "kies_activiteit: eerste bij gelijke stand")
+gelijk(fetch_tk.kies_activiteit(_k, "klimaat"), None, "kies_activiteit: één woord gemeen is te weinig")
+gelijk(fetch_tk.kies_activiteit([_ka("A", "Water")], "water")["Nummer"], "A", "kies_activiteit: onderwerp van één woord")
+gelijk(fetch_tk.kies_activiteit(_k, "briefing klimaat energie", ("briefing",))["Nummer"], "B", "kies_activiteit: stopwoord")
+gelijk(fetch_tk.kies_activiteit([_ka("A", "Herdruk")], "herdruk")["Nummer"], "A", "kies_activiteit: zonder stopwoord telt het woord")
+gelijk(fetch_tk.kies_activiteit([_ka("A", "Herdruk")], "x", ("herdruk",), nul_ok=True, stop_ook_act=True)["Nummer"], "A", "kies_activiteit: nul gemeen met nul_ok")
+gelijk(fetch_tk.kies_activiteit([_ka("A", "Herdruk")], "x", ("herdruk",), stop_ook_act=True), None, "kies_activiteit: nul gemeen zonder nul_ok")
+gelijk(fetch_tk.per_dag_van([{"Soort": "Hoorzitting", "Datum": "2026-03-11T10:00:00Z", "Nummer": 1}, {"Soort": "Debat", "Datum": "2026-03-11T10:00:00Z"}, {"Soort": "Hoorzitting"}], ("Hoorzitting",)),
+       {"2026-03-11": [{"Soort": "Hoorzitting", "Datum": "2026-03-11T10:00:00Z", "Nummer": 1}]}, "per_dag_van")
+
+# inbreng bij gevolgde wetsvoorstellen van een andere commissie
+_ib = lambda soort, *nrs: {"Soort": soort, "Agendapunt": [{"Zaak": [{"Nummer": n} for n in nrs]}]}
+_wet = {"2026Z1": ["ruimte-mobiliteit"], "2026Z2": ["klimaat-energie"]}
+gelijk(fetch_tk.inbreng_sectoren(_ib("Inbreng verslag", "2026Z1"), _wet), ["ruimte-mobiliteit"], "inbreng: gevolgde wet")
+gelijk(fetch_tk.inbreng_sectoren(_ib("Inbreng verslag", "2026Z1", "2026Z2", "X"), _wet), ["klimaat-energie", "ruimte-mobiliteit"], "inbreng: twee wetten")
+gelijk(fetch_tk.inbreng_sectoren(_ib("Inbreng verslag", "X"), _wet), [], "inbreng: wet niet gevolgd")
+gelijk(fetch_tk.inbreng_sectoren(_ib("Commissiedebat", "2026Z1"), _wet), [], "inbreng: geen inbreng")
+gelijk(fetch_tk.inbreng_sectoren({"Soort": "Inbreng verslag"}, _wet), [], "inbreng: zonder agendapunten")
+
+# komende procedurevergaderingen van brede commissies
+_pv = lambda c, d: {"Voortouwafkorting": c, "Datum": d}
+_kc = {"komendAltijd": ["LVVN", "I&W"]}
+gelijk([fetch_tk.komende_pv(_pv("LVVN", "2027-01-13T09:00:00Z"), _kc, "2026-12-15"), fetch_tk.komende_pv(_pv("LVVN", "2026-12-15T09:00:00Z"), _kc, "2026-12-15"),
+        fetch_tk.komende_pv(_pv("LVVN", "2026-12-10T09:00:00Z"), _kc, "2026-12-15"), fetch_tk.komende_pv(_pv("FIN", "2027-01-13T09:00:00Z"), _kc, "2026-12-15"),
+        fetch_tk.komende_pv(_pv("LVVN", None), _kc, "2026-12-15"), fetch_tk.komende_pv(_pv("LVVN", "2027-01-13"), {}, "2026-12-15")],
+       [True, True, False, False, False, False], "komende_pv")
 
 print("\n".join(fouten) if fouten else "pipelinetest: goed")
 sys.exit(1 if fouten else 0)
