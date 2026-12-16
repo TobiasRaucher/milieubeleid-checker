@@ -1,14 +1,14 @@
 [
  {
-  "id": "2026D47511",
-  "docId": "82a12c1a-dee4-473a-bd19-a9ab402e876f",
+  "id": "2026D48839",
+  "docId": "2226fa04-aab7-4058-b4e3-c16660926230",
   "bestand": "DOCX",
-  "datum": "2026-11-27",
+  "datum": "2026-12-07",
   "gehouden": "2026-09-24",
-  "onderwerp": "Verslag van een commissiedebat, gehouden op 24 september 2026, over duurzaam vervoer",
-  "zaak": "2026Z26660",
-  "activiteit": "2026A01144",
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z26660&did=2026D47511"
+  "onderwerp": "Verslag van een commissiedebat, gehouden op 24 september 2026, over volkshuisvesting en fiscaliteit",
+  "zaak": "2026Z27673",
+  "activiteit": "2026A00657",
+  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z27673&did=2026D48839"
  },
  {
   "id": "2026D47402",
@@ -31,17 +31,6 @@
   "zaak": "2026Z10595",
   "activiteit": "2026A06379",
   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z10595&did=2026D60242"
- },
- {
-  "id": "2026D48096",
-  "docId": "89265f77-b727-46d0-8f1e-e23dc0f240c6",
-  "bestand": "DOCX",
-  "datum": "2026-11-23",
-  "gehouden": "2026-09-24",
-  "onderwerp": "Verslag van een commissiedebat, gehouden op 24 september 2026, over energie voor huishoudens",
-  "zaak": "2026Z25991",
-  "activiteit": "2026A00657",
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z25991&did=2026D48096"
  },
  {
   "id": "2026D43711",
@@ -132,17 +121,6 @@
   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z18292&did=2026D34978"
  },
  {
-  "id": "2026D34850",
-  "docId": "6edd0ff0-0f48-4525-bd8f-5df0386d4cb2",
-  "bestand": "PDF",
-  "datum": "2026-09-08",
-  "gehouden": "2026-06-23",
-  "onderwerp": "Verslag van een commissiedebat, gehouden op 23 juni 2026, over PGB",
-  "zaak": "2026Z18298",
-  "activiteit": "2026A03614",
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z18298&did=2026D34850"
- },
- {
   "id": "2026D34243",
   "docId": "caa48a24-2479-4894-b647-4385201c76de",
   "bestand": "PDF",
@@ -172,7 +150,7 @@
   "gehouden": "2026-06-11",
   "onderwerp": "Verslag van een commissiedebat, gehouden op 11 juni 2026, over Ruimtelijke Ordening",
   "zaak": "2026Z18010",
-  "activiteit": "2026A03018",
+  "activiteit": "2025A06429",
   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z18010&did=2026D31348"
  },
  {
@@ -286,17 +264,6 @@
   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z16388&did=2026D25010"
  },
  {
-  "id": "2026D26018",
-  "docId": "e79623f1-30ab-44de-b97c-ec5cd66a06da",
-  "bestand": "PDF",
-  "datum": "2026-07-17",
-  "gehouden": "2026-05-26",
-  "onderwerp": "Verslag van een commissiedebat, gehouden op 26 mei 2026, over Schiphol - tweede termijn",
-  "zaak": "2026Z16339",
-  "activiteit": "2026A04053",
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z16339&did=2026D26018"
- },
- {
   "id": "2026D25440",
   "docId": "157cce74-64e8-46ed-aba3-58b0ce3243ea",
   "bestand": "PDF",
@@ -308,37 +275,15 @@
   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z16300&did=2026D25440"
  },
  {
-  "id": "2026D25446",
-  "docId": "bbc24b9e-41bc-445f-9b9d-65bee0235b35",
-  "bestand": "PDF",
-  "datum": "2026-07-14",
-  "gehouden": "2026-05-19",
-  "onderwerp": "Verslag van een commissiedebat, gehouden op 19 mei 2026, over Schiphol",
-  "zaak": "2026Z16235",
-  "activiteit": "2026A02135",
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z16235&did=2026D25446"
- },
- {
-  "id": "2026D22951",
-  "docId": "386b21cf-6538-4f27-b5f5-ceff74b41c6c",
-  "bestand": "PDF",
-  "datum": "2026-07-14",
-  "gehouden": "2026-05-13",
-  "onderwerp": "Verslag van een commissiedebat, gehouden op 13 mei 2026, over Vreemdelingen- en asielbeleid",
-  "zaak": "2026Z16232",
-  "activiteit": "2026A03159",
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z16232&did=2026D22951"
- },
- {
-  "id": "2026D20763",
-  "docId": "6727bdaf-90cc-478f-80cf-b0a140c36637",
+  "id": "2026D20724",
+  "docId": "96d0e9ac-6d0b-434a-abb2-08d4ec0fc9e5",
   "bestand": "PDF",
   "datum": "2026-07-09",
   "gehouden": "2026-04-23",
-  "onderwerp": "Verslag van een commissiedebat, gehouden op 23 april 2026, over dieren in de veehouderij en NVWA",
-  "zaak": "2026Z16029",
+  "onderwerp": "Verslag van een commissiedebat, gehouden op 23 april 2026, over justitiële jeugd",
+  "zaak": "2026Z16035",
   "activiteit": "2026A01609",
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z16029&did=2026D20763"
+  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z16035&did=2026D20724"
  },
  {
   "id": "2026D20418",
@@ -361,17 +306,6 @@
   "zaak": "2026Z15624",
   "activiteit": "2025A07222",
   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z15624&did=2026D19301"
- },
- {
-  "id": "2026D20244",
-  "docId": "03a40d0b-ada9-4d46-bf8a-ebcb4b1ea288",
-  "bestand": "PDF",
-  "datum": "2026-07-02",
-  "gehouden": "2026-04-21",
-  "onderwerp": "Verslag van een commissiedebat, gehouden op 21 april 2026, over luchtvaart",
-  "zaak": "2026Z15637",
-  "activiteit": "2026A02581",
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z15637&did=2026D20244"
  },
  {
   "id": "2026D19238",
@@ -407,28 +341,6 @@
   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z14663&did=2026D17934"
  },
  {
-  "id": "2026D28728",
-  "docId": "d8a712db-7f84-4c2e-af85-89c0b6c5d6f7",
-  "bestand": "PDF",
-  "datum": "2026-06-10",
-  "gehouden": "2026-03-30",
-  "onderwerp": "Verslag van een notaoverleg, gehouden op 30 maart 2026, over Ontwerp-Nota Ruimte",
-  "zaak": "2025Z18001",
-  "activiteit": "2026A02026",
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025Z18001&did=2026D28728"
- },
- {
-  "id": "2026D17772",
-  "docId": "dc10f13f-3808-4d77-848d-3102c27abe0f",
-  "bestand": "PDF",
-  "datum": "2026-06-08",
-  "gehouden": "2026-04-08",
-  "onderwerp": "Verslag van een commissiedebat, gehouden op 8 april 2026, over Leefbaarheid en Veiligheid",
-  "zaak": "2026Z12322",
-  "activiteit": "2025A08036",
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z12322&did=2026D17772"
- },
- {
   "id": "2026D16483",
   "docId": "42e1222b-91a6-4c34-a553-c3f7da40a907",
   "bestand": "PDF",
@@ -460,17 +372,6 @@
   "zaak": "2026Z08295",
   "activiteit": "2026A01040",
   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z08295&did=2026D12051"
- },
- {
-  "id": "2026D17515",
-  "docId": "6e778a9a-7bf8-4c73-b76a-9a080de6b784",
-  "bestand": "PDF",
-  "datum": "2026-04-13",
-  "gehouden": "2026-03-09",
-  "onderwerp": "Verslag van een notaoverleg, gehouden op 9 maart 2026, over Ontwerp-Nota Ruimte",
-  "zaak": "2026Z07773",
-  "activiteit": "2025A08088",
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z07773&did=2026D17515"
  },
  {
   "id": "2026D12050",
@@ -539,17 +440,6 @@
   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z05709&did=2026D08722"
  },
  {
-  "id": "2026D11259",
-  "docId": "cce0c18a-013b-4058-8561-497711f0124c",
-  "bestand": "PDF",
-  "datum": "2026-03-12",
-  "gehouden": "2026-01-26",
-  "onderwerp": "Verslag van een notaoverleg, gehouden op 26 januari 2026, over meerjarenprogramma Infrastructuur, Ruimte en Transport (MIRT)",
-  "zaak": "2025Z16951",
-  "activiteit": "2025A06067",
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025Z16951&did=2026D11259"
- },
- {
   "id": "2026D05030",
   "docId": "bd3ee0db-c50c-46ad-9b7e-298c4082d5d6",
   "bestand": "PDF",
@@ -559,17 +449,6 @@
   "zaak": "2026Z04680",
   "activiteit": "2025A03944",
   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z04680&did=2026D05030"
- },
- {
-  "id": "2026D04809",
-  "docId": "39285368-f13e-43d0-a7d6-6bb181b18cf9",
-  "bestand": "PDF",
-  "datum": "2026-03-04",
-  "gehouden": "2026-01-29",
-  "onderwerp": "Verslag van een commissiedebat, gehouden op 29 januari 2026, over Maritiem",
-  "zaak": "2026Z04278",
-  "activiteit": "2025A05694",
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z04278&did=2026D04809"
  },
  {
   "id": "2026D03611",
@@ -583,6 +462,17 @@
   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z03815&did=2026D03611"
  },
  {
+  "id": "2026D01669",
+  "docId": "6552fdd2-68d5-4d24-bbbd-427975c1af88",
+  "bestand": "PDF",
+  "datum": "2026-02-19",
+  "gehouden": "2026-01-14",
+  "onderwerp": "Verslag van een commissiedebat, gehouden op 14 januari 2026, over verkiezingen",
+  "zaak": "2026Z03518",
+  "activiteit": "2025A07953",
+  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z03518&did=2026D01669"
+ },
+ {
   "id": "2026D01912",
   "docId": "9fd5c4d4-2489-4324-a972-bf1c74e1b480",
   "bestand": "PDF",
@@ -592,28 +482,6 @@
   "zaak": "2026Z03520",
   "activiteit": "2025A07385",
   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z03520&did=2026D01912"
- },
- {
-  "id": "2026D01617",
-  "docId": "e487564a-8cdf-4869-80f1-3873a03cf65c",
-  "bestand": "PDF",
-  "datum": "2026-02-18",
-  "gehouden": "2026-01-14",
-  "onderwerp": "Verslag van een commissiedebat, gehouden op 14 januari 2026, over duurzaam vervoer",
-  "zaak": "2026Z03450",
-  "activiteit": "2025A05693",
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z03450&did=2026D01617"
- },
- {
-  "id": "2026D01670",
-  "docId": "7b46e98a-b6b3-4ae7-8122-5b664c68be48",
-  "bestand": "PDF",
-  "datum": "2026-02-18",
-  "gehouden": "2026-01-14",
-  "onderwerp": "Verslag van een commissiedebat, gehouden op 14 januari 2026, over gasmarkt en leveringszekerheid",
-  "zaak": "2026Z03451",
-  "activiteit": "2025A07953",
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z03451&did=2026D01670"
  },
  {
   "id": "2026D07809",

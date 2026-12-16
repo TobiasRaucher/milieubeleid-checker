@@ -1,5 +1,47 @@
 [
  {
+  "id": "2026D66985",
+  "docId": "b19a1804-dcc9-41d1-a46f-2f4700f96b21",
+  "bestand": "DOCX",
+  "soort": "Schriftelijke vragen",
+  "datum": "2026-12-16",
+  "titel": null,
+  "onderwerp": "De kwetsbaarheid van Nederland bij een ernstige verstoring van de gasaanvoer.",
+  "zaak": "2026Z28793",
+  "ministerie": "Justitie en Veiligheid",
+  "ondertekenaar": "D.M. van Weel",
+  "functie": "minister van Justitie en Veiligheid",
+  "kamerstuk": null,
+  "dossiers": [],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/kamervragen/detail?id=2026Z28793&did=2026D66985",
+  "ministeries": [
+   "Justitie en Veiligheid",
+   "Klimaat en Groene Groei",
+   "Algemene Zaken",
+   "Defensie"
+  ],
+  "indieners": [
+   {
+    "naam": "B.J. Eerdmans",
+    "fractie": "JA21",
+    "relatie": "Eerste ondertekenaar"
+   },
+   {
+    "naam": "A. Nanninga",
+    "fractie": "JA21",
+    "relatie": "Mede ondertekenaar"
+   },
+   {
+    "naam": "D.J. van den Berg",
+    "fractie": "JA21",
+    "relatie": "Mede ondertekenaar"
+   }
+  ]
+ },
+ {
   "id": "2026D66977",
   "docId": "262b0ce0-c8b6-47f0-8691-8fd2a7193a9e",
   "bestand": "DOCX",
@@ -1405,6 +1447,16 @@
     "docId": "1ab646da-911e-4cc3-bb36-08356c3cbd3b",
     "link": "https://www.tweedekamer.nl/downloads/document?id=2026D64757"
    }
+  ],
+  "besluiten": [
+   {
+    "datum": "2026-12-16",
+    "activiteit": "2026A01351",
+    "commissie": "I&W",
+    "teksten": [
+     "Desgewenst betrokken bij de stemming over de motie-Mathijsen c.s. (Kamerstuk 21501-08, nr. 1069) op woensdag 9 december 2026."
+    ]
+   }
   ]
  },
  {
@@ -1589,6 +1641,16 @@
     "bestand": "PDF",
     "docId": "414086b0-1832-48d3-a9e6-d68fa6b96cf5",
     "link": "https://www.tweedekamer.nl/downloads/document?id=2026D64280"
+   }
+  ],
+  "besluiten": [
+   {
+    "datum": "2026-12-16",
+    "activiteit": "2026A01351",
+    "commissie": "I&W",
+    "teksten": [
+     "Betrokken bij het tweeminutendebat Milieuraad (alleen milieuonderwerpen) op donderdag 8 december 2026."
+    ]
    }
   ]
  },
@@ -1850,6 +1912,16 @@
     "bestand": "DOCX",
     "docId": "afca4d21-4650-4189-be88-fb5c2383d54a",
     "link": "https://www.tweedekamer.nl/downloads/document?id=2026D64284"
+   }
+  ],
+  "besluiten": [
+   {
+    "datum": "2026-12-16",
+    "activiteit": "2026A01351",
+    "commissie": "I&W",
+    "teksten": [
+     "Betrokken bij het tweeminutendebat Milieuraad (alleen milieuonderwerpen) op donderdag 8 december 2026."
+    ]
    }
   ]
  },
@@ -2228,7 +2300,17 @@
   "sectoren": [
    "water-adaptatie"
   ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z27520&did=2026D63750"
+  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z27520&did=2026D63750",
+  "besluiten": [
+   {
+    "datum": "2026-12-16",
+    "activiteit": "2026A01351",
+    "commissie": "I&W",
+    "teksten": [
+     "Desgewenst betrokken bij het plenaire debat over de Najaarsnota op woensdag 9 december 2026 en de stemmingen over de tweede suppletoire begrotingswetten op dinsdag 15 december 2026."
+    ]
+   }
+  ]
  },
  {
   "id": "2026D63711",
@@ -15853,7 +15935,7 @@
  {
   "id": "2026D49762",
   "docId": "2fd9124f-e208-4d36-aee8-bceb7c45579c",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "soort": "Verslag houdende een lijst van vragen en antwoorden",
   "datum": "2026-10-08",
   "titel": "Vaststelling van de begrotingsstaten van het Ministerie van Infrastructuur en Waterstaat (XII) voor het jaar 2027",
