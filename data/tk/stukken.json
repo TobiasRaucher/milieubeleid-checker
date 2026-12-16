@@ -840,6 +840,16 @@
     "docId": "046efce0-6f66-4f04-bc2d-586df183a652",
     "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65394"
    }
+  ],
+  "besluiten": [
+   {
+    "datum": "2026-12-16",
+    "activiteit": "2026A01351",
+    "commissie": "I&W",
+    "teksten": [
+     "Agenderen voor het commissiedebat Luchtvaart op woensdag 14 april 2027."
+    ]
+   }
   ]
  },
  {
@@ -1436,6 +1446,16 @@
     "docId": "eb8e67ee-61cd-4226-827c-e81737ef0709",
     "link": "https://www.tweedekamer.nl/downloads/document?id=2026D64600"
    }
+  ],
+  "besluiten": [
+   {
+    "datum": "2026-12-16",
+    "activiteit": "2026A01351",
+    "commissie": "I&W",
+    "teksten": [
+     "Agenderen voor het commissiedebat Leefomgeving op woensdag 10 maart 2027."
+    ]
+   }
   ]
  },
  {
@@ -1549,6 +1569,16 @@
     "docId": "92ef9f02-9563-44fb-9b28-52b855994f87",
     "link": "https://www.tweedekamer.nl/downloads/document?id=2026D64587"
    }
+  ],
+  "besluiten": [
+   {
+    "datum": "2026-12-16",
+    "activiteit": "2026A01351",
+    "commissie": "I&W",
+    "teksten": [
+     "Voor kennisgeving aangenomen."
+    ]
+   }
   ]
  },
  {
@@ -1604,6 +1634,16 @@
     "bestand": "PDF",
     "docId": "6f1d8a74-586d-4980-90f4-b96a598d20dd",
     "link": "https://www.tweedekamer.nl/downloads/document?id=2026D64602"
+   }
+  ],
+  "besluiten": [
+   {
+    "datum": "2026-12-16",
+    "activiteit": "2026A01351",
+    "commissie": "I&W",
+    "teksten": [
+     "Agenderen voor het commissiedebat Leefomgeving op woensdag 10 maart 2027."
+    ]
    }
   ]
  },
@@ -1667,6 +1707,16 @@
     "bestand": "PDF",
     "docId": "3de6b382-8598-40fe-abc0-8d9bfc7286cc",
     "link": "https://www.tweedekamer.nl/downloads/document?id=2026D64295"
+   }
+  ],
+  "besluiten": [
+   {
+    "datum": "2026-12-16",
+    "activiteit": "2026A01351",
+    "commissie": "I&W",
+    "teksten": [
+     "Voor kennisgeving aangenomen."
+    ]
    }
   ]
  },
@@ -2981,6 +3031,16 @@
     "docId": "dad7275b-559a-44d5-a239-4fb0fb523328",
     "link": "https://www.tweedekamer.nl/downloads/document?id=2026D62461"
    }
+  ],
+  "besluiten": [
+   {
+    "datum": "2026-12-16",
+    "activiteit": "2026A01351",
+    "commissie": "I&W",
+    "teksten": [
+     "Agenderen voor het commissiedebat Luchtvaart op woensdag 14 april 2027."
+    ]
+   }
   ]
  },
  {
@@ -2989,14 +3049,20 @@
   "bestand": "DOCX",
   "soort": "Brief regering",
   "datum": "2026-12-01",
-  "titel": null,
+  "titel": "Voorzienings- en leveringszekerheid energie",
   "onderwerp": "Eerste beeld nationale risico-evaluatie en stand van zaken ten aanzien van winningsplannen Norg en Grijpskerk",
   "zaak": "2026Z26984",
   "ministerie": "Klimaat en Groene Groei",
   "ondertekenaar": "S. van Veldhoven-van der Meer",
   "functie": "minister van Klimaat en Groene Groei",
-  "kamerstuk": null,
-  "dossiers": [],
+  "kamerstuk": "29023-759",
+  "dossiers": [
+   {
+    "nummer": 29023,
+    "toevoeging": null,
+    "titel": "Voorzienings- en leveringszekerheid energie"
+   }
+  ],
   "sectoren": [
    "klimaat-energie"
   ],
@@ -3056,7 +3122,7 @@
    {
     "id": "2026D62509",
     "titel": "Wetgevingsoverzicht november 2026",
-    "bestand": "DOCX",
+    "bestand": "PDF",
     "docId": "2415fb66-30af-4ce7-a196-daaebefe30a1",
     "link": "https://www.tweedekamer.nl/downloads/document?id=2026D62509"
    }
@@ -3258,6 +3324,16 @@
     "docId": "5f0f191e-5496-4d60-b6bc-d352ebbbf275",
     "link": "https://www.tweedekamer.nl/downloads/document?id=2026D62070"
    }
+  ],
+  "besluiten": [
+   {
+    "datum": "2026-12-16",
+    "activiteit": "2026A01351",
+    "commissie": "I&W",
+    "teksten": [
+     "Voor kennisgeving aangenomen."
+    ]
+   }
   ]
  },
  {
@@ -3291,6 +3367,16 @@
     "bestand": "PDF",
     "docId": "26e59716-76f3-43e0-9779-2aed31cf548e",
     "link": "https://www.tweedekamer.nl/downloads/document?id=2026D62023"
+   }
+  ],
+  "besluiten": [
+   {
+    "datum": "2026-12-16",
+    "activiteit": "2026A01351",
+    "commissie": "I&W",
+    "teksten": [
+     "Desgewenst betrokken bij de stemming over de motie-Boelsma-Hoekstra (Kamerstuk 37020-J, nr. 14) op dinsdag 1 december 2026."
+    ]
    }
   ]
  },
@@ -3394,6 +3480,16 @@
     "bestand": "PDF",
     "docId": "9cf647e9-c14b-4a0b-8331-160842ce942f",
     "link": "https://www.tweedekamer.nl/downloads/document?id=2026D62052"
+   }
+  ],
+  "besluiten": [
+   {
+    "datum": "2026-12-16",
+    "activiteit": "2026A01351",
+    "commissie": "I&W",
+    "teksten": [
+     "Desgewenst betrokken bij de stemming  op dinsdag 1 december 2026 over de moties ingediend bij het wetgevingsoverleg Water."
+    ]
    }
   ]
  },
@@ -12998,7 +13094,7 @@
  {
   "id": "2026D52310",
   "docId": "e9027b0a-f6f3-4bcf-8eed-818c49c09fb8",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "soort": "Brief regering",
   "datum": "2026-10-20",
   "titel": "Raad voor Vervoer, Telecommunicatie en Energie",

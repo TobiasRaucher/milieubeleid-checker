@@ -1,5 +1,92 @@
 [
  {
+  "id": "3b93b3c8-934e-4112-b097-110789a74b7f",
+  "nummer": "2026Z28779",
+  "soort": "Amendement",
+  "titel": "Wijziging van de Omgevingswet (spoedwet vervangen omgevingswaarden stikstofdepositie door omgevingswaarden stikstofemissie)",
+  "onderwerp": "Amendement van het lid Van der Plas over de rekenkundige ondergrens reeds betrekken bij handhavingsverzoeken",
+  "citeertitel": null,
+  "gestartOp": "2026-12-16",
+  "vergaderjaar": "2026-2027",
+  "afgedaan": false,
+  "kabinetsappreciatie": "Nog niet bekend",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 37052,
+    "toevoeging": null,
+    "titel": "Wijziging van de Omgevingswet (spoedwet vervangen omgevingswaarden stikstofdepositie door omgevingswaarden stikstofemissie)"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "C.A.M. van der Plas",
+    "fractie": "BBB",
+    "relatie": "Indiener"
+   }
+  ],
+  "ministerie": null,
+  "besluiten": [],
+  "uitslag": "in behandeling",
+  "stemtelling": null,
+  "sectoren": [
+   "natuur-stikstof-landbouw",
+   "ruimte-mobiliteit"
+  ],
+  "document": "2026D66870",
+  "docId": "f54ab0dd-f585-4181-b2b8-009925f5caea",
+  "bestand": "DOCX",
+  "volgnummer": 21,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z28779&did=2026D66870",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z28779"
+ },
+ {
+  "id": "7e0f8d9b-adf0-4da2-ad79-2288b7304507",
+  "nummer": "2026Z28784",
+  "soort": "Amendement",
+  "titel": "Wijziging van de Omgevingswet (spoedwet vervangen omgevingswaarden stikstofdepositie door omgevingswaarden stikstofemissie)",
+  "onderwerp": "Amendement van de leden Goudzwaard en Grinwis over een jaarlijkse evaluatie",
+  "citeertitel": null,
+  "gestartOp": "2026-12-16",
+  "vergaderjaar": "2026-2027",
+  "afgedaan": false,
+  "kabinetsappreciatie": "Nog niet bekend",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 37052,
+    "toevoeging": null,
+    "titel": "Wijziging van de Omgevingswet (spoedwet vervangen omgevingswaarden stikstofdepositie door omgevingswaarden stikstofemissie)"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "M. Goudzwaard",
+    "fractie": "JA21",
+    "relatie": "Indiener"
+   },
+   {
+    "naam": "P.A. Grinwis",
+    "fractie": "ChristenUnie",
+    "relatie": "Medeindiener"
+   }
+  ],
+  "ministerie": null,
+  "besluiten": [],
+  "uitslag": "in behandeling",
+  "stemtelling": null,
+  "sectoren": [
+   "natuur-stikstof-landbouw",
+   "ruimte-mobiliteit"
+  ],
+  "document": "2026D66877",
+  "docId": "b0f0df4a-8b38-42b9-8774-6b110fa26e6a",
+  "bestand": "DOCX",
+  "volgnummer": 22,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z28784&did=2026D66877",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z28784"
+ },
+ {
   "id": "caf64ca0-751d-4051-8537-c7eec8fc96f7",
   "nummer": "2026Z28506",
   "soort": "Motie",
@@ -10388,7 +10475,7 @@
   ],
   "document": "2026D62519",
   "docId": "ffef7b63-46c0-429a-a67d-495a22aed0c3",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "volgnummer": 58,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z26992&did=2026D62519",
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z26992"
@@ -10869,7 +10956,7 @@
   ],
   "document": "2026D61936",
   "docId": "34cd57d0-39db-495c-8670-95a1f0769350",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "volgnummer": 55,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z26744&did=2026D61936",
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z26744"
@@ -10914,7 +11001,7 @@
   ],
   "document": "2026D62200",
   "docId": "4d64ea50-e566-484f-a9b3-810503b69a86",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "volgnummer": 56,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z26854&did=2026D62200",
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z26854"
@@ -26486,7 +26573,7 @@
   ],
   "document": "2026D57218",
   "docId": "5e419cc2-1ec2-43bc-b7b4-b8734950a667",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "volgnummer": 52,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z24792&did=2026D57218",
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z24792"
@@ -42036,7 +42123,7 @@
   ],
   "document": "2026D55314",
   "docId": "36ce2e84-4f73-4db9-a501-91bbad63d058",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "volgnummer": 10,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z23957&did=2026D55314",
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z23957"
@@ -42196,7 +42283,7 @@
   ],
   "document": "2026D55296",
   "docId": "f7b87d8b-5615-4d33-8dbf-d7db45f9eb66",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "volgnummer": 9,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z23949&did=2026D55296",
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z23949"
@@ -43242,7 +43329,7 @@
    {
     "Nummer": "2026A09457",
     "Soort": "Plenair debat (wetgeving)",
-    "Datum": "2026-12-16T14:00:00+01:00",
+    "Datum": "2026-12-16T14:01:00+01:00",
     "Status": "Gepland",
     "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A09457"
    }
@@ -74225,6 +74312,13 @@
   ],
   "ministerie": null,
   "besluiten": [
+   {
+    "soort": null,
+    "tekst": null,
+    "stemmingssoort": null,
+    "datum": "2026-12-16",
+    "stemmen": []
+   },
    {
     "soort": "Stemmen - aangehouden (al tijdens debat)",
     "tekst": "Aangehouden (tijdens debat).",

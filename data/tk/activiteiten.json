@@ -3955,10 +3955,80 @@
   "ministeries": [],
   "voorzitter": null,
   "deelnemers": [],
-  "zaal": "Groen van Prinstererzaal",
+  "zaal": "Aletta Jacobszaal",
   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A06444",
   "sectoren": [
    "klimaat-energie"
+  ]
+ },
+ {
+  "Id": "e1cd7f3a-fb21-4b19-8ebf-6f3103220be3",
+  "Nummer": "2026A09494",
+  "Soort": "Notaoverleg",
+  "Onderwerp": "Nota Ruimte ",
+  "Datum": "2027-01-27T15:00:00+01:00",
+  "Aanvangstijd": "2027-01-27T15:00:00+01:00",
+  "Eindtijd": "2027-01-27T20:20:00+01:00",
+  "Locatie": null,
+  "Status": "Gepland",
+  "Voortouwnaam": "vaste commissie voor Volkshuisvesting en Ruimtelijke Ordening",
+  "Voortouwafkorting": "VRO",
+  "Besloten": false,
+  "Noot": "<strong>3e HERZIENE CONVOCATIE </strong><br />(i.v.m. wijzing datum en tijdstip*)<br /><br />Spreektijden per fractie 1ste en 2de termijn:<ul><li>D66: 8 en 4 minuten</li><li>VVD: 7 en 4 minuten</li><li>PRO: 7 en 4 minuten</li><li>PVV: 7 en 3 minuten</li><li>CDA: 7 en 3 minuten</li><li>JA21: 5 en 2 minuten</li><li>FVD: 5 en 2 minuten</li><li>Groep Markuszower: 5 en 2 minuten</li><li>DENK: 3 en 2 minuten</li><li>SGP: 3 en 2 minuten</li><li>PvdD: 3 en 2 minuten</li><li>CU: 3 en 2 minuten</li><li>SP: 3 en 2 minuten</li><li>BBB: 3 en 2 minuten</li><li>50PLUS: 3 en 2 minuten</li><li>Volt: 3 en 1 minuten</li><li>Lid Keijzer: 3 en 1 minuten</li></ul>",
+  "agendapunten": [
+   {
+    "volgorde": 1,
+    "onderwerp": "Nota Ruimte: Nederland wordt niet groter, wel ruimer",
+    "noot": null,
+    "stukken": [
+     {
+      "kamerstuk": "29435-326",
+      "soort": "Brief regering",
+      "datum": "2026-11-16",
+      "onderwerp": "Nota Ruimte: Nederland wordt niet groter, wel ruimer",
+      "ondertekenaar": "E. Boekholt-O’Sullivan",
+      "functie": "minister van Volkshuisvesting en Ruimtelijke Ordening",
+      "zaak": "2026Z25082",
+      "document": "2026D57925",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z25082&did=2026D57925"
+     }
+    ]
+   },
+   {
+    "volgorde": 2,
+    "onderwerp": "Beantwoording vragen commissie over Nota Ruimte: Nederland wordt niet groter, wel ruimer (Kamerstuk 29435-326)",
+    "noot": null,
+    "stukken": [
+     {
+      "kamerstuk": null,
+      "soort": "Lijst van vragen en antwoorden",
+      "datum": "2026-12-10",
+      "onderwerp": "Lijst van vragen en antwoorden over Nota Ruimte: Nederland wordt niet groter, wel ruimer (Kamerstuk 29435-326)",
+      "ondertekenaar": "L. Bromet",
+      "functie": "voorzitter van de vaste commissie voor Volkshuisvesting en Ruimtelijke Ordening",
+      "zaak": "2026Z28174",
+      "document": "2026D65224",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z28174&did=2026D65224"
+     }
+    ]
+   }
+  ],
+  "agendaGewijzigd": "2026-12-11",
+  "bewindspersonen": [
+   {
+    "naam": "E. Boekholt-O’Sullivan",
+    "functie": "minister van Volkshuisvesting en Ruimtelijke Ordening"
+   }
+  ],
+  "ministeries": [
+   "Volkshuisvesting en Ruimtelijke Ordening"
+  ],
+  "voorzitter": null,
+  "deelnemers": [],
+  "zaal": "Groen van Prinstererzaal",
+  "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A09494",
+  "sectoren": [
+   "ruimte-mobiliteit"
   ]
  },
  {
@@ -4410,7 +4480,7 @@
   "puntenTotaal": 8,
   "bewindspersonen": [],
   "voorzitter": null,
-  "agendaGewijzigd": "2026-12-15",
+  "agendaGewijzigd": "2026-12-16",
   "deelnemers": [],
   "zaal": null,
   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A06801",
@@ -6148,8 +6218,8 @@
   "Nummer": "2026A09457",
   "Soort": "Plenair debat (wetgeving)",
   "Onderwerp": "Wijziging van de Omgevingswet (spoedwet vervangen omgevingswaarden stikstofdepositie door omgevingswaarden stikstofemissie) (37052)",
-  "Datum": "2026-12-16T14:00:00+01:00",
-  "Aanvangstijd": "2026-12-16T14:00:00+01:00",
+  "Datum": "2026-12-16T14:01:00+01:00",
+  "Aanvangstijd": "2026-12-16T14:01:00+01:00",
   "Eindtijd": "2026-12-16T23:00:00+01:00",
   "Locatie": null,
   "Status": "Gepland",
@@ -6777,8 +6847,10 @@
     "zaken": [
      "2026Z27850"
     ],
-    "besluiten": [],
-    "voorstel": true,
+    "besluiten": [
+     "Voor kennisgeving aangenomen."
+    ],
+    "voorstel": false,
     "stukken": []
    },
    {
@@ -6788,8 +6860,10 @@
     "zaken": [
      "2026Z27740"
     ],
-    "besluiten": [],
-    "voorstel": true,
+    "besluiten": [
+     "Voor kennisgeving aangenomen."
+    ],
+    "voorstel": false,
     "stukken": []
    },
    {
@@ -6799,8 +6873,10 @@
     "zaken": [
      "2026Z26964"
     ],
-    "besluiten": [],
-    "voorstel": true,
+    "besluiten": [
+     "Agenderen voor het commissiedebat Luchtvaart op woensdag 14 april 2027."
+    ],
+    "voorstel": false,
     "stukken": []
    },
    {
@@ -6810,8 +6886,10 @@
     "zaken": [
      "2026Z28235"
     ],
-    "besluiten": [],
-    "voorstel": true,
+    "besluiten": [
+     "Agenderen voor het commissiedebat Luchtvaart op woensdag 14 april 2027."
+    ],
+    "voorstel": false,
     "stukken": []
    },
    {
@@ -6821,8 +6899,10 @@
     "zaken": [
      "2026Z27856"
     ],
-    "besluiten": [],
-    "voorstel": true,
+    "besluiten": [
+     "Agenderen voor het commissiedebat Leefomgeving op woensdag 10 maart 2027."
+    ],
+    "voorstel": false,
     "stukken": []
    },
    {
@@ -6832,8 +6912,10 @@
     "zaken": [
      "2026Z27855"
     ],
-    "besluiten": [],
-    "voorstel": true,
+    "besluiten": [
+     "Agenderen voor het commissiedebat Leefomgeving op woensdag 10 maart 2027."
+    ],
+    "voorstel": false,
     "stukken": []
    },
    {
@@ -6865,8 +6947,10 @@
     "zaken": [
      "2026Z26799"
     ],
-    "besluiten": [],
-    "voorstel": true,
+    "besluiten": [
+     "Voor kennisgeving aangenomen."
+    ],
+    "voorstel": false,
     "stukken": []
    },
    {
@@ -6887,8 +6971,10 @@
     "zaken": [
      "2026Z26778"
     ],
-    "besluiten": [],
-    "voorstel": true,
+    "besluiten": [
+     "Desgewenst betrokken bij de stemming over de motie-Boelsma-Hoekstra (Kamerstuk 37020-J, nr. 14) op dinsdag 1 december 2026."
+    ],
+    "voorstel": false,
     "stukken": []
    },
    {
@@ -6898,8 +6984,10 @@
     "zaken": [
      "2026Z26792"
     ],
-    "besluiten": [],
-    "voorstel": true,
+    "besluiten": [
+     "Desgewenst betrokken bij de stemming  op dinsdag 1 december 2026 over de moties ingediend bij het wetgevingsoverleg Water."
+    ],
+    "voorstel": false,
     "stukken": []
    },
    {
@@ -6996,15 +7084,17 @@
     "zaken": [
      "2026Z27185"
     ],
-    "besluiten": [],
-    "voorstel": true,
+    "besluiten": [
+     "Ter informatie."
+    ],
+    "voorstel": false,
     "stukken": []
    }
   ],
   "puntenTotaal": 63,
   "bewindspersonen": [],
   "voorzitter": null,
-  "agendaGewijzigd": "2026-12-15",
+  "agendaGewijzigd": "2026-12-16",
   "deelnemers": [],
   "zaal": null,
   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A01351",
@@ -7179,7 +7269,7 @@
     "stukken": []
    }
   ],
-  "puntenTotaal": 25,
+  "puntenTotaal": 26,
   "bewindspersonen": [],
   "voorzitter": null,
   "agendaGewijzigd": "2026-12-16",
@@ -10289,15 +10379,15 @@
     "noot": null,
     "stukken": [
      {
-      "kamerstuk": "37020-XXII-50",
-      "soort": "Verslag houdende een lijst van vragen en antwoorden",
-      "datum": "2026-11-19",
-      "onderwerp": "Verslag houdende een lijst van vragen en antwoorden ",
-      "ondertekenaar": "L. Bromet",
-      "functie": "voorzitter van de vaste commissie voor Volkshuisvesting en Ruimtelijke Ordening",
+      "kamerstuk": null,
+      "soort": "Brief regering",
+      "datum": "2026-12-02",
+      "onderwerp": "Schriftelijke antwoorden op vragen gesteld tijdens de eerste termijn van de begrotingsbehandeling van Volkshuisvesting en Ruimtelijke Ordening op 1 december 2026",
+      "ondertekenaar": "E. Boekholt-O’Sullivan",
+      "functie": "minister van Volkshuisvesting en Ruimtelijke Ordening",
       "zaak": "2026Z17055",
-      "document": "2026D58733",
-      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z17055&did=2026D58733"
+      "document": "2026D62758",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z17055&did=2026D62758"
      }
     ]
    },
@@ -12359,15 +12449,15 @@
     "noot": null,
     "stukken": [
      {
-      "kamerstuk": "37020-XXII-50",
-      "soort": "Verslag houdende een lijst van vragen en antwoorden",
-      "datum": "2026-11-19",
-      "onderwerp": "Verslag houdende een lijst van vragen en antwoorden ",
-      "ondertekenaar": "L. Bromet",
-      "functie": "voorzitter van de vaste commissie voor Volkshuisvesting en Ruimtelijke Ordening",
+      "kamerstuk": null,
+      "soort": "Brief regering",
+      "datum": "2026-12-02",
+      "onderwerp": "Schriftelijke antwoorden op vragen gesteld tijdens de eerste termijn van de begrotingsbehandeling van Volkshuisvesting en Ruimtelijke Ordening op 1 december 2026",
+      "ondertekenaar": "E. Boekholt-O’Sullivan",
+      "functie": "minister van Volkshuisvesting en Ruimtelijke Ordening",
       "zaak": "2026Z17055",
-      "document": "2026D58733",
-      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z17055&did=2026D58733"
+      "document": "2026D62758",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z17055&did=2026D62758"
      }
     ]
    },
@@ -27646,22 +27736,24 @@
     "noot": null,
     "stukken": [
      {
-      "kamerstuk": "37020-XXII-50",
-      "soort": "Verslag houdende een lijst van vragen en antwoorden",
-      "datum": "2026-11-19",
-      "onderwerp": "Verslag houdende een lijst van vragen en antwoorden ",
-      "ondertekenaar": "L. Bromet",
-      "functie": "voorzitter van de vaste commissie voor Volkshuisvesting en Ruimtelijke Ordening",
+      "kamerstuk": null,
+      "soort": "Brief regering",
+      "datum": "2026-12-02",
+      "onderwerp": "Schriftelijke antwoorden op vragen gesteld tijdens de eerste termijn van de begrotingsbehandeling van Volkshuisvesting en Ruimtelijke Ordening op 1 december 2026",
+      "ondertekenaar": "E. Boekholt-O’Sullivan",
+      "functie": "minister van Volkshuisvesting en Ruimtelijke Ordening",
       "zaak": "2026Z17055",
-      "document": "2026D58733",
-      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z17055&did=2026D58733"
+      "document": "2026D62758",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z17055&did=2026D62758"
      }
     ]
    }
   ],
   "agendaGewijzigd": "2026-09-16",
   "bewindspersonen": [],
-  "ministeries": [],
+  "ministeries": [
+   "Volkshuisvesting en Ruimtelijke Ordening"
+  ],
   "voorzitter": null,
   "deelnemers": [],
   "zaal": null,
@@ -112404,6 +112496,11 @@
     "naam": "S.M. Beckerman",
     "fractie": "SP",
     "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "T. ten Hove",
+    "fractie": "Groep Markuszower",
+    "functie": "Tweede Kamerlid"
    }
   ],
   "zaal": "Plenaire zaal",
@@ -112455,6 +112552,11 @@
    {
     "naam": "L. Bromet",
     "fractie": "PRO",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "T. ten Hove",
+    "fractie": "Groep Markuszower",
     "functie": "Tweede Kamerlid"
    }
   ],
@@ -112662,6 +112764,11 @@
    {
     "naam": "L.A.J.M. Dassen",
     "fractie": "Volt",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "T. ten Hove",
+    "fractie": "Groep Markuszower",
     "functie": "Tweede Kamerlid"
    }
   ],
@@ -113099,76 +113206,6 @@
   "deelnemers": [],
   "zaal": null,
   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A08339",
-  "sectoren": [
-   "ruimte-mobiliteit"
-  ]
- },
- {
-  "Id": "e1cd7f3a-fb21-4b19-8ebf-6f3103220be3",
-  "Nummer": "2026A09494",
-  "Soort": "Notaoverleg",
-  "Onderwerp": "Nota Ruimte ",
-  "Datum": null,
-  "Aanvangstijd": null,
-  "Eindtijd": null,
-  "Locatie": null,
-  "Status": "Gepland",
-  "Voortouwnaam": "vaste commissie voor Volkshuisvesting en Ruimtelijke Ordening",
-  "Voortouwafkorting": "VRO",
-  "Besloten": false,
-  "Noot": "<strong>2e HERZIENE CONVOCATIE </strong><br />(i.v.m. aangepaste tijdstip*)<br /><br />Spreektijden per fractie 1ste en 2de termijn:<ul><li>D66: 8 en 4 minuten</li><li>VVD: 7 en 4 minuten</li><li>PRO: 7 en 4 minuten</li><li>PVV: 7 en 3 minuten</li><li>CDA: 7 en 3 minuten</li><li>JA21: 5 en 2 minuten</li><li>FVD: 5 en 2 minuten</li><li>Groep Markuszower: 5 en 2 minuten</li><li>DENK: 3 en 2 minuten</li><li>SGP: 3 en 2 minuten</li><li>PvdD: 3 en 2 minuten</li><li>CU: 3 en 2 minuten</li><li>SP: 3 en 2 minuten</li><li>BBB: 3 en 2 minuten</li><li>50PLUS: 3 en 2 minuten</li><li>Volt: 3 en 1 minuten</li><li>Lid Keijzer: 3 en 1 minuten</li></ul>",
-  "agendapunten": [
-   {
-    "volgorde": 1,
-    "onderwerp": "Nota Ruimte: Nederland wordt niet groter, wel ruimer",
-    "noot": null,
-    "stukken": [
-     {
-      "kamerstuk": "29435-326",
-      "soort": "Brief regering",
-      "datum": "2026-11-16",
-      "onderwerp": "Nota Ruimte: Nederland wordt niet groter, wel ruimer",
-      "ondertekenaar": "E. Boekholt-O’Sullivan",
-      "functie": "minister van Volkshuisvesting en Ruimtelijke Ordening",
-      "zaak": "2026Z25082",
-      "document": "2026D57925",
-      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z25082&did=2026D57925"
-     }
-    ]
-   },
-   {
-    "volgorde": 2,
-    "onderwerp": "Beantwoording vragen commissie over Nota Ruimte: Nederland wordt niet groter, wel ruimer (Kamerstuk 29435-326)",
-    "noot": null,
-    "stukken": [
-     {
-      "kamerstuk": null,
-      "soort": "Lijst van vragen en antwoorden",
-      "datum": "2026-12-10",
-      "onderwerp": "Lijst van vragen en antwoorden over Nota Ruimte: Nederland wordt niet groter, wel ruimer (Kamerstuk 29435-326)",
-      "ondertekenaar": "L. Bromet",
-      "functie": "voorzitter van de vaste commissie voor Volkshuisvesting en Ruimtelijke Ordening",
-      "zaak": "2026Z28174",
-      "document": "2026D65224",
-      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z28174&did=2026D65224"
-     }
-    ]
-   }
-  ],
-  "agendaGewijzigd": "2026-12-11",
-  "bewindspersonen": [
-   {
-    "naam": "E. Boekholt-O’Sullivan",
-    "functie": "minister van Volkshuisvesting en Ruimtelijke Ordening"
-   }
-  ],
-  "ministeries": [
-   "Volkshuisvesting en Ruimtelijke Ordening"
-  ],
-  "voorzitter": null,
-  "deelnemers": [],
-  "zaal": null,
-  "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A09494",
   "sectoren": [
    "ruimte-mobiliteit"
   ]
