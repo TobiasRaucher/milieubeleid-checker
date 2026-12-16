@@ -1,5 +1,41 @@
 [
  {
+  "id": "2026D66950",
+  "docId": "5d0ff8ec-51a6-48db-89b6-9d1e40338348",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-16",
+  "titel": null,
+  "onderwerp": "Voorhang ontwerpbesluit tot wijziging van het Besluit kwaliteit leefomgeving, het Besluit activiteiten leefomgeving, het Besluit bouwwerken leefomgeving en het Omgevingsbesluit in verband met aanvullende regels voor externe veiligheid (Verzamelbesluit Omgevingswet IenW externe veiligheid)",
+  "zaak": "2026Z28816",
+  "ministerie": "Infrastructuur en Waterstaat",
+  "ondertekenaar": "A.W.H. Bertram",
+  "functie": "staatssecretaris van Infrastructuur en Waterstaat",
+  "kamerstuk": null,
+  "dossiers": [],
+  "sectoren": [
+   "circulair-vervuiling",
+   "ruimte-mobiliteit"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28816&did=2026D66950",
+  "bijlagen": [
+   {
+    "id": "2026D66952",
+    "titel": "Beslisnota bij Kamerbrief over voorhang ontwerpbesluit tot wijziging van het Besluit kwaliteit leefomgeving, het Besluit activiteiten leefomgeving, het Besluit bouwwerken leefomgeving en het Omgevingsbesluit in verband met aanvullende regels voor externe veiligheid (Verzamelbesluit Omgevingswet IenW externe veiligheid)",
+    "bestand": "PDF",
+    "docId": "06e8adab-f6b1-45d9-a3c9-c6f29f32bf9f",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D66952"
+   },
+   {
+    "id": "2026D66951",
+    "titel": "Ontwerpverzamelbesluit Omgevingswet IenW externe veiligheid",
+    "bestand": "DOCX",
+    "docId": "8debe862-8b25-4371-bd32-c105194a98e1",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D66951"
+   }
+  ]
+ },
+ {
   "id": "2026D66232",
   "docId": "01a5975c-ddd5-4695-84c7-1234fd940c13",
   "bestand": "DOCX",
@@ -2714,15 +2750,22 @@
   "bestand": "DOCX",
   "soort": "Brief regering",
   "datum": "2026-12-02",
-  "titel": null,
+  "titel": "Verpakkingsbeleid",
   "onderwerp": "Reactie op verzoek commissie over reactie Atelier Wolfstone m.b.t. gevolgen van PPWR voor pico -en nano ondernemers",
   "zaak": "2026Z27131",
   "ministerie": "Klimaat en Groene Groei",
   "ondertekenaar": "S. van Veldhoven-van der Meer",
   "functie": "minister van Klimaat en Groene Groei",
-  "kamerstuk": null,
-  "dossiers": [],
+  "kamerstuk": "28694-164",
+  "dossiers": [
+   {
+    "nummer": 28694,
+    "toevoeging": null,
+    "titel": "Verpakkingsbeleid"
+   }
+  ],
   "sectoren": [
+   "circulair-vervuiling",
    "klimaat-energie"
   ],
   "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z27131&did=2026D62943",
@@ -3204,6 +3247,72 @@
    "circulair-vervuiling"
   ],
   "link": "https://zoek.officielebekendmakingen.nl/kst-1283937.html"
+ },
+ {
+  "id": "2026D62189",
+  "docId": "8d1565a3-559e-4314-a0bd-52fa83d29ec3",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-11-30",
+  "titel": "Aanpak Wijken",
+  "onderwerp": "Voortzetten en versterken: voortgang Nationaal Programma Leefbaarheid en Veiligheid (NPLV) zomer 2025 – najaar 2026 ",
+  "zaak": "2026Z26849",
+  "ministerie": "Volkshuisvesting en Ruimtelijke Ordening",
+  "ondertekenaar": "E. Boekholt-O’Sullivan",
+  "functie": "minister van Volkshuisvesting en Ruimtelijke Ordening",
+  "kamerstuk": "30995-123",
+  "dossiers": [
+   {
+    "nummer": 30995,
+    "toevoeging": null,
+    "titel": "Aanpak Wijken"
+   }
+  ],
+  "sectoren": [
+   "ruimte-mobiliteit"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z26849&did=2026D62189",
+  "bijlagen": [
+   {
+    "id": "2026D62193",
+    "titel": "Beslisnota bij Kamerbrief over voortzetten en versterken: voortgang Nationaal Programma Leefbaarheid en Veiligheid (NPLV) zomer 2025 – najaar 2026",
+    "bestand": "PDF",
+    "docId": "d658311a-e5da-419d-8816-1e12e1d8f5a5",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D62193"
+   },
+   {
+    "id": "2026D62192",
+    "titel": "Onderzoek De woonomgeving en gezondheid in de eerste 1000 dagen",
+    "bestand": "PDF",
+    "docId": "5e201083-5793-407c-804e-92d38ff492e4",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D62192",
+    "rapport": true
+   },
+   {
+    "id": "2026D62190",
+    "titel": "Factsheet Voortzetten en versterken",
+    "bestand": "PDF",
+    "docId": "03160ce4-6d82-48f7-ae76-6288c1a7a739",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D62190"
+   },
+   {
+    "id": "2026D62191",
+    "titel": "Overzichtstabel gebiedseffectindicatoren",
+    "bestand": "PDF",
+    "docId": "36795420-b28e-4694-b0bb-7281affa86b4",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D62191"
+   }
+  ],
+  "besluiten": [
+   {
+    "datum": "2026-12-15",
+    "activiteit": "2026A02045",
+    "commissie": "VRO",
+    "teksten": [
+     "Agenderen voor het ongeplande commissiedebat Leefbaarheid en Veiligheid."
+    ]
+   }
+  ]
  },
  {
   "id": "2026D62144",
@@ -4542,6 +4651,15 @@
     "naam": "H.G. Jumelet",
     "fractie": "CDA",
     "relatie": "Eerste ondertekenaar"
+   }
+  ],
+  "uitstel": [
+   {
+    "id": "2026D66833",
+    "docId": "18d73fd0-c382-452d-b888-886ec613efff",
+    "bestand": "DOCX",
+    "datum": "2026-12-16",
+    "link": "https://www.tweedekamer.nl/kamerstukken/kamervragen/detail?id=2026Z26038&did=2026D66833"
    }
   ]
  },
@@ -19093,7 +19211,7 @@
  {
   "id": "2026D46929",
   "docId": "790edb7c-db4b-4221-a78d-adfc0fa25290",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "soort": "Brief regering",
   "datum": "2026-09-29",
   "titel": "Gewasbeschermingsbeleid",
@@ -54504,6 +54622,50 @@
   ]
  },
  {
+  "id": "2026D19567",
+  "docId": "8aaeea54-5209-4292-a599-eec585dec60a",
+  "bestand": "PDF",
+  "soort": "Brief regering",
+  "datum": "2026-04-22",
+  "titel": "Aanpak Wijken",
+  "onderwerp": "Toezegging gedaan tijdens het commissiedebat Leefbaarheid en Veiligheid op 8 april 2026, over de beschikbare middelen vanuit het ministerie van Onderwijs Cultuur en Wetenschap voor de subsidieregeling brugfunctionaris",
+  "zaak": "2026Z08751",
+  "ministerie": "Volkshuisvesting en Ruimtelijke Ordening",
+  "ondertekenaar": "E. Boekholt-O’Sullivan",
+  "functie": "minister van Volkshuisvesting en Ruimtelijke Ordening",
+  "kamerstuk": "30995-111",
+  "dossiers": [
+   {
+    "nummer": 30995,
+    "toevoeging": null,
+    "titel": "Aanpak Wijken"
+   }
+  ],
+  "sectoren": [
+   "ruimte-mobiliteit"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z08751&did=2026D19567",
+  "bijlagen": [
+   {
+    "id": "2026D19568",
+    "titel": "Beslisnota bij Kamerbrief Toezegging gedaan tijdens het commissiedebat Leefbaarheid en Veiligheid op 8 april 2026, over de beschikbare middelen vanuit het ministerie van Onderwijs Cultuur en Wetenschap voor de subsidieregeling brugfunctionaris",
+    "bestand": "PDF",
+    "docId": "8e3f94d8-7bfa-459c-b239-01090053855a",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D19568"
+   }
+  ],
+  "besluiten": [
+   {
+    "datum": "2026-05-12",
+    "activiteit": "2025A06806",
+    "commissie": "VRO",
+    "teksten": [
+     "Betrekken bij het nog te agenderen tweeminutendebat Leefbaarheid en Veiligheid (CD 8/4)."
+    ]
+   }
+  ]
+ },
+ {
   "id": "kst-34682-AE",
   "kamer": "Eerste Kamer",
   "soort": "Brief regering",
@@ -58393,6 +58555,58 @@
     "bestand": "PDF",
     "docId": "e2e0a885-d555-4dc2-a479-344da7af0523",
     "link": "https://www.tweedekamer.nl/downloads/document?id=2026D16111"
+   }
+  ]
+ },
+ {
+  "id": "2026D16028",
+  "docId": "cf384dd8-8565-4b22-9b45-43864b33e0d3",
+  "bestand": "PDF",
+  "soort": "Brief regering",
+  "datum": "2026-04-07",
+  "titel": "Aanpak Wijken",
+  "onderwerp": "Financiering Nationaal Programma Leefbaarheid en Veiligheid",
+  "zaak": "2026Z07104",
+  "ministerie": "Volkshuisvesting en Ruimtelijke Ordening",
+  "ondertekenaar": "E. Boekholt-O’Sullivan",
+  "functie": "minister van Volkshuisvesting en Ruimtelijke Ordening",
+  "kamerstuk": "30995-109",
+  "dossiers": [
+   {
+    "nummer": 30995,
+    "toevoeging": null,
+    "titel": "Aanpak Wijken"
+   }
+  ],
+  "sectoren": [
+   "ruimte-mobiliteit"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z07104&did=2026D16028",
+  "bijlagen": [
+   {
+    "id": "2026D16030",
+    "titel": "Beslisnota bij Kamerbrief Financiering Nationaal Programma Leefbaarheid en Veiligheid",
+    "bestand": "PDF",
+    "docId": "8c895c5e-9f19-49b4-98f0-7412035553f1",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D16030"
+   },
+   {
+    "id": "2026D16029",
+    "titel": "Rapport Totaalbeeld opgave NPLV",
+    "bestand": "PDF",
+    "docId": "e4c3e368-2f84-4ad7-b77a-6a625fdd36b8",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D16029",
+    "rapport": true
+   }
+  ],
+  "besluiten": [
+   {
+    "datum": "2026-04-21",
+    "activiteit": "2025A06805",
+    "commissie": "VRO",
+    "teksten": [
+     "Betrokken bij het commissiedebat Leefbaarheid en Veiligheid op 8 april jl. (er volgt nog een tweeminutendebat)."
+    ]
    }
   ]
  },
@@ -85411,6 +85625,59 @@
     "commissie": "LVVN",
     "teksten": [
      "Reeds betrokken bij het plenaire debat over het verbod op stroomstootapparatuur in de veehouderij op 2 december 2025.",
+     "Niet controversieel verklaren."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "2025D48894",
+  "docId": "56e6e31e-751e-4f3c-bcb6-cc5c2bc77bec",
+  "bestand": "PDF",
+  "soort": "Brief regering",
+  "datum": "2025-11-27",
+  "titel": "Aanpak Wijken",
+  "onderwerp": "Voortgangsrapportage NPLV 2024 tot en met de zomer 2025",
+  "zaak": "2025Z20756",
+  "ministerie": "Volkshuisvesting en Ruimtelijke Ordening",
+  "ondertekenaar": "M.C.G. Keijzer",
+  "functie": "minister van Volkshuisvesting en Ruimtelijke Ordening",
+  "kamerstuk": "30995-107",
+  "dossiers": [
+   {
+    "nummer": 30995,
+    "toevoeging": null,
+    "titel": "Aanpak Wijken"
+   }
+  ],
+  "sectoren": [
+   "ruimte-mobiliteit"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2025Z20756&did=2025D48894",
+  "bijlagen": [
+   {
+    "id": "2025D48896",
+    "titel": "Beslisnota bij Voortgangsrapportage NPLV 2024 tot en met de zomer 2025",
+    "bestand": "PDF",
+    "docId": "cab5bb11-07b0-4b32-b229-3999153a6e1f",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2025D48896"
+   },
+   {
+    "id": "2025D48895",
+    "titel": "Voortgangs­rapportage Nationaal Programma Leefbaarheid en Veiligheid 2024 tot en met zomer 2025",
+    "bestand": "PDF",
+    "docId": "c9b22cad-d723-43d9-a0fc-035ee5f90108",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2025D48895",
+    "rapport": true
+   }
+  ],
+  "besluiten": [
+   {
+    "datum": "2025-12-09",
+    "activiteit": "2025A03286",
+    "commissie": "VRO",
+    "teksten": [
+     "Agenderen voor het commissiedebat Leefbaarheid en Veiligheid. Dit commissiedebat zal worden gepland in maart/april 2026.",
      "Niet controversieel verklaren."
     ]
    }

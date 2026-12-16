@@ -49030,6 +49030,181 @@
   }
  },
  {
+  "id": "ece2c5e2-9b8b-48b9-af11-ffe709a93aea",
+  "nummer": "2026Z22470",
+  "soort": "Motie",
+  "titel": "Vaststelling van de begrotingsstaten van het Ministerie van Volksgezondheid, Welzijn en Sport (XVI) voor het jaar 2027",
+  "onderwerp": "Motie van de leden Vliegenthart en Poortman over een breed toegankelijke, wijkgerichte aanpak kraamzorg binnen Kansrijke Start in gemeenten met een NPLV-gebied ",
+  "citeertitel": null,
+  "gestartOp": "2026-10-15",
+  "vergaderjaar": "2026-2027",
+  "afgedaan": true,
+  "kabinetsappreciatie": "Oordeel Kamer",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 37020,
+    "toevoeging": "XVI",
+    "titel": "Vaststelling van de begrotingsstaten van het Ministerie van Volksgezondheid, Welzijn en Sport (XVI) voor het jaar 2027"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "A. Poortman",
+    "fractie": "CDA",
+    "relatie": "Medeindiener"
+   },
+   {
+    "naam": "L. Vliegenthart",
+    "fractie": "PRO",
+    "relatie": "Indiener"
+   }
+  ],
+  "ministerie": null,
+  "besluiten": [
+   {
+    "soort": "Stemmen - aangenomen",
+    "tekst": "Aangenomen.",
+    "stemmingssoort": "Met handopsteken",
+    "datum": "2026-10-27",
+    "stemmen": [
+     {
+      "fractie": "Groep Markuszower",
+      "naam": "Groep Markuszower",
+      "soort": "Voor",
+      "zetels": 7
+     },
+     {
+      "fractie": "BBB",
+      "naam": "BBB",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "ChristenUnie",
+      "naam": "ChristenUnie",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "SGP",
+      "naam": "SGP",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "CDA",
+      "naam": "CDA",
+      "soort": "Voor",
+      "zetels": 18
+     },
+     {
+      "fractie": "JA21",
+      "naam": "JA21",
+      "soort": "Voor",
+      "zetels": 9
+     },
+     {
+      "fractie": "FVD",
+      "naam": "FVD",
+      "soort": "Tegen",
+      "zetels": 7
+     },
+     {
+      "fractie": "50PLUS",
+      "naam": "50PLUS",
+      "soort": "Voor",
+      "zetels": 2
+     },
+     {
+      "fractie": "Volt",
+      "naam": "Volt",
+      "soort": "Voor",
+      "zetels": 1
+     },
+     {
+      "fractie": "PRO",
+      "naam": "PRO",
+      "soort": "Voor",
+      "zetels": 20
+     },
+     {
+      "fractie": "D66",
+      "naam": "D66",
+      "soort": "Voor",
+      "zetels": 26
+     },
+     {
+      "fractie": "PvdD",
+      "naam": "PvdD",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "PVV",
+      "naam": "PVV",
+      "soort": "Tegen",
+      "zetels": 19
+     },
+     {
+      "fractie": "SP",
+      "naam": "SP",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "DENK",
+      "naam": "DENK",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "Keijzer",
+      "naam": "Keijzer",
+      "soort": "Voor",
+      "zetels": 1
+     },
+     {
+      "fractie": "VVD",
+      "naam": "VVD",
+      "soort": "Voor",
+      "zetels": 22
+     }
+    ]
+   },
+   {
+    "soort": "Ingediend",
+    "tekst": "Ingediend",
+    "stemmingssoort": null,
+    "datum": "2026-10-15",
+    "stemmen": []
+   }
+  ],
+  "uitslag": "aangenomen",
+  "stemtelling": {
+   "voor": 124,
+   "tegen": 26,
+   "datum": "2026-10-27"
+  },
+  "sectoren": [
+   "ruimte-mobiliteit"
+  ],
+  "document": "2026D51691",
+  "docId": "a1871a46-afda-4642-9e65-c2acbd71400c",
+  "bestand": "PDF",
+  "volgnummer": 41,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z22470&did=2026D51691",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z22470",
+  "zoekterm": "NPLV",
+  "ingediendBij": {
+   "Nummer": "2026A07510",
+   "Soort": "Plenair debat (wetgeving)",
+   "Onderwerp": "Begroting Volksgezondheid, Welzijn en Sport (37020-XVI) voortzetting",
+   "Datum": "2026-10-15T10:30:00+02:00",
+   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A07510"
+  }
+ },
+ {
   "id": "9c627f6c-2c82-416c-b065-2c9516ebb5f0",
   "nummer": "2026Z22364",
   "soort": "Motie",
@@ -129637,6 +129812,669 @@
   }
  },
  {
+  "id": "f780ac8f-62d8-4db2-8618-1524693fab04",
+  "nummer": "2026Z11925",
+  "soort": "Motie",
+  "titel": "Aanpak Wijken",
+  "onderwerp": "Motie van het lid Nobel c.s. over bij herstructurering en nieuwbouw nadrukkelijk inzetten op de toevoeging van middenhuurwoningen in NPLV-gebieden ",
+  "citeertitel": null,
+  "gestartOp": "2026-06-03",
+  "vergaderjaar": "2025-2026",
+  "afgedaan": true,
+  "kabinetsappreciatie": "Overgenomen",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 30995,
+    "toevoeging": null,
+    "titel": "Aanpak Wijken"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "D.R.F. Clemminck",
+    "fractie": "JA21",
+    "relatie": "Medeindiener"
+   },
+   {
+    "naam": "J.N.J. Nobel",
+    "fractie": "VVD",
+    "relatie": "Indiener"
+   },
+   {
+    "naam": "H.S. Steen",
+    "fractie": "CDA",
+    "relatie": "Medeindiener"
+   }
+  ],
+  "ministerie": null,
+  "besluiten": [
+   {
+    "soort": "Overgenomen",
+    "tekst": "Overgenomen.",
+    "stemmingssoort": null,
+    "datum": "2026-06-09",
+    "stemmen": []
+   },
+   {
+    "soort": "Overgenomen",
+    "tekst": "Overgenomen.",
+    "stemmingssoort": null,
+    "datum": "2026-06-03",
+    "stemmen": []
+   }
+  ],
+  "uitslag": "in behandeling",
+  "stemtelling": null,
+  "sectoren": [
+   "ruimte-mobiliteit"
+  ],
+  "document": "2026D27156",
+  "docId": "71ebf0cd-20b1-480a-9463-4b6ab8002702",
+  "bestand": "PDF",
+  "volgnummer": 112,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z11925&did=2026D27156",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z11925",
+  "zoekterm": "NPLV",
+  "ingediendBij": {
+   "Nummer": "2026A03090",
+   "Soort": "Plenair debat (tweeminutendebat)",
+   "Onderwerp": "Tweeminutendebat Leefbaarheid en Veiligheid (CD 8/4)",
+   "Datum": "2026-06-03T20:30:00+02:00",
+   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A03090"
+  }
+ },
+ {
+  "id": "02d61af3-a854-4481-a681-b2d21ea6bf86",
+  "nummer": "2026Z11932",
+  "soort": "Motie",
+  "titel": "Aanpak Wijken",
+  "onderwerp": "Motie van het lid Clemminck over in kaart brengen in hoeverre M50-gemeenten vergelijkbare problematiek kennen als de huidige NPLV-gebieden ",
+  "citeertitel": null,
+  "gestartOp": "2026-06-03",
+  "vergaderjaar": "2025-2026",
+  "afgedaan": true,
+  "kabinetsappreciatie": "Oordeel Kamer",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 30995,
+    "toevoeging": null,
+    "titel": "Aanpak Wijken"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "D.R.F. Clemminck",
+    "fractie": "JA21",
+    "relatie": "Indiener"
+   }
+  ],
+  "ministerie": null,
+  "besluiten": [
+   {
+    "soort": "Stemmen - aangenomen",
+    "tekst": "Aangenomen.",
+    "stemmingssoort": "Met handopsteken",
+    "datum": "2026-06-09",
+    "stemmen": [
+     {
+      "fractie": "SP",
+      "naam": "SP",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "Keijzer",
+      "naam": "Keijzer",
+      "soort": "Voor",
+      "zetels": 1
+     },
+     {
+      "fractie": "BBB",
+      "naam": "BBB",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "PvdD",
+      "naam": "PvdD",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "Groep Markuszower",
+      "naam": "Groep Markuszower",
+      "soort": "Voor",
+      "zetels": 7
+     },
+     {
+      "fractie": "JA21",
+      "naam": "JA21",
+      "soort": "Voor",
+      "zetels": 9
+     },
+     {
+      "fractie": "SGP",
+      "naam": "SGP",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "D66",
+      "naam": "D66",
+      "soort": "Voor",
+      "zetels": 26
+     },
+     {
+      "fractie": "FVD",
+      "naam": "FVD",
+      "soort": "Tegen",
+      "zetels": 7
+     },
+     {
+      "fractie": "ChristenUnie",
+      "naam": "ChristenUnie",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "CDA",
+      "naam": "CDA",
+      "soort": "Tegen",
+      "zetels": 18
+     },
+     {
+      "fractie": "VVD",
+      "naam": "VVD",
+      "soort": "Tegen",
+      "zetels": 22
+     },
+     {
+      "fractie": "PVV",
+      "naam": "PVV",
+      "soort": "Voor",
+      "zetels": 19
+     },
+     {
+      "fractie": "GroenLinks-PvdA",
+      "naam": "GroenLinks-PvdA",
+      "soort": "Voor",
+      "zetels": 20
+     },
+     {
+      "fractie": "50PLUS",
+      "naam": "50PLUS",
+      "soort": "Voor",
+      "zetels": 2
+     },
+     {
+      "fractie": "DENK",
+      "naam": "DENK",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "Volt",
+      "naam": "Volt",
+      "soort": "Voor",
+      "zetels": 1
+     }
+    ]
+   },
+   {
+    "soort": "Ingediend",
+    "tekst": "Ingediend",
+    "stemmingssoort": null,
+    "datum": "2026-06-03",
+    "stemmen": []
+   }
+  ],
+  "uitslag": "aangenomen",
+  "stemtelling": {
+   "voor": 103,
+   "tegen": 47,
+   "datum": "2026-06-09"
+  },
+  "sectoren": [
+   "ruimte-mobiliteit"
+  ],
+  "document": "2026D27163",
+  "docId": "a726c763-0a16-4927-b9db-0b3c22dbcc7f",
+  "bestand": "PDF",
+  "volgnummer": 119,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z11932&did=2026D27163",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z11932",
+  "zoekterm": "NPLV",
+  "ingediendBij": {
+   "Nummer": "2026A03090",
+   "Soort": "Plenair debat (tweeminutendebat)",
+   "Onderwerp": "Tweeminutendebat Leefbaarheid en Veiligheid (CD 8/4)",
+   "Datum": "2026-06-03T20:30:00+02:00",
+   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A03090"
+  }
+ },
+ {
+  "id": "4622cefa-bf50-41c1-b9b6-d7da1ddf6242",
+  "nummer": "2026Z11930",
+  "soort": "Motie",
+  "titel": "Aanpak Wijken",
+  "onderwerp": "Motie van het lid Moorman c.s. over bezien hoe familiescholen opgenomen kunnen worden in het NPLV",
+  "citeertitel": null,
+  "gestartOp": "2026-06-03",
+  "vergaderjaar": "2025-2026",
+  "afgedaan": true,
+  "kabinetsappreciatie": "Oordeel Kamer",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 30995,
+    "toevoeging": null,
+    "titel": "Aanpak Wijken"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "P.A. Grinwis",
+    "fractie": "ChristenUnie",
+    "relatie": "Medeindiener"
+   },
+   {
+    "naam": "R.J. van Asten",
+    "fractie": "D66",
+    "relatie": "Medeindiener"
+   },
+   {
+    "naam": "M. Moorman",
+    "fractie": "GroenLinks-PvdA",
+    "relatie": "Indiener"
+   }
+  ],
+  "ministerie": null,
+  "besluiten": [
+   {
+    "soort": "Ingediend",
+    "tekst": "Ingediend",
+    "stemmingssoort": null,
+    "datum": "2026-06-03",
+    "stemmen": []
+   },
+   {
+    "soort": "Stemmen - aangenomen",
+    "tekst": "Aangenomen.",
+    "stemmingssoort": "Met handopsteken",
+    "datum": "2026-06-09",
+    "stemmen": [
+     {
+      "fractie": "SP",
+      "naam": "SP",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "PVV",
+      "naam": "PVV",
+      "soort": "Tegen",
+      "zetels": 19
+     },
+     {
+      "fractie": "CDA",
+      "naam": "CDA",
+      "soort": "Voor",
+      "zetels": 18
+     },
+     {
+      "fractie": "FVD",
+      "naam": "FVD",
+      "soort": "Tegen",
+      "zetels": 7
+     },
+     {
+      "fractie": "DENK",
+      "naam": "DENK",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "GroenLinks-PvdA",
+      "naam": "GroenLinks-PvdA",
+      "soort": "Voor",
+      "zetels": 20
+     },
+     {
+      "fractie": "JA21",
+      "naam": "JA21",
+      "soort": "Tegen",
+      "zetels": 9
+     },
+     {
+      "fractie": "SGP",
+      "naam": "SGP",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "VVD",
+      "naam": "VVD",
+      "soort": "Voor",
+      "zetels": 22
+     },
+     {
+      "fractie": "PvdD",
+      "naam": "PvdD",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "ChristenUnie",
+      "naam": "ChristenUnie",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "Volt",
+      "naam": "Volt",
+      "soort": "Voor",
+      "zetels": 1
+     },
+     {
+      "fractie": "D66",
+      "naam": "D66",
+      "soort": "Voor",
+      "zetels": 26
+     },
+     {
+      "fractie": "50PLUS",
+      "naam": "50PLUS",
+      "soort": "Voor",
+      "zetels": 2
+     },
+     {
+      "fractie": "Keijzer",
+      "naam": "Keijzer",
+      "soort": "Voor",
+      "zetels": 1
+     },
+     {
+      "fractie": "BBB",
+      "naam": "BBB",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "Groep Markuszower",
+      "naam": "Groep Markuszower",
+      "soort": "Tegen",
+      "zetels": 7
+     }
+    ]
+   }
+  ],
+  "uitslag": "aangenomen",
+  "stemtelling": {
+   "voor": 108,
+   "tegen": 42,
+   "datum": "2026-06-09"
+  },
+  "sectoren": [
+   "ruimte-mobiliteit"
+  ],
+  "document": "2026D27161",
+  "docId": "3d1de678-a5fd-49da-a97b-256cac292d2a",
+  "bestand": "PDF",
+  "volgnummer": 117,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z11930&did=2026D27161",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z11930",
+  "zoekterm": "NPLV",
+  "ingediendBij": {
+   "Nummer": "2026A03090",
+   "Soort": "Plenair debat (tweeminutendebat)",
+   "Onderwerp": "Tweeminutendebat Leefbaarheid en Veiligheid (CD 8/4)",
+   "Datum": "2026-06-03T20:30:00+02:00",
+   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A03090"
+  }
+ },
+ {
+  "id": "deb0b4db-6158-437a-8f61-db798b410089",
+  "nummer": "2026Z11927",
+  "soort": "Motie",
+  "titel": "Aanpak Wijken",
+  "onderwerp": "Motie van het lid Mooiman over één herkenbaar aanspreekpunt waar ook gebieden terechtkunnen die niet onder het NPLV vallen ",
+  "citeertitel": null,
+  "gestartOp": "2026-06-03",
+  "vergaderjaar": "2025-2026",
+  "afgedaan": true,
+  "kabinetsappreciatie": "Oordeel Kamer",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 30995,
+    "toevoeging": null,
+    "titel": "Aanpak Wijken"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "J. Mooiman",
+    "fractie": "PVV",
+    "relatie": "Indiener"
+   }
+  ],
+  "ministerie": null,
+  "besluiten": [
+   {
+    "soort": "Stemmen - aangenomen",
+    "tekst": "Aangenomen.",
+    "stemmingssoort": "Met handopsteken",
+    "datum": "2026-06-09",
+    "stemmen": [
+     {
+      "fractie": "GroenLinks-PvdA",
+      "naam": "GroenLinks-PvdA",
+      "soort": "Voor",
+      "zetels": 20
+     },
+     {
+      "fractie": "Keijzer",
+      "naam": "Keijzer",
+      "soort": "Voor",
+      "zetels": 1
+     },
+     {
+      "fractie": "SP",
+      "naam": "SP",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "Volt",
+      "naam": "Volt",
+      "soort": "Voor",
+      "zetels": 1
+     },
+     {
+      "fractie": "VVD",
+      "naam": "VVD",
+      "soort": "Voor",
+      "zetels": 22
+     },
+     {
+      "fractie": "DENK",
+      "naam": "DENK",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "PVV",
+      "naam": "PVV",
+      "soort": "Voor",
+      "zetels": 19
+     },
+     {
+      "fractie": "BBB",
+      "naam": "BBB",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "PvdD",
+      "naam": "PvdD",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "50PLUS",
+      "naam": "50PLUS",
+      "soort": "Voor",
+      "zetels": 2
+     },
+     {
+      "fractie": "FVD",
+      "naam": "FVD",
+      "soort": "Voor",
+      "zetels": 7
+     },
+     {
+      "fractie": "ChristenUnie",
+      "naam": "ChristenUnie",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "SGP",
+      "naam": "SGP",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "CDA",
+      "naam": "CDA",
+      "soort": "Voor",
+      "zetels": 18
+     },
+     {
+      "fractie": "D66",
+      "naam": "D66",
+      "soort": "Voor",
+      "zetels": 26
+     },
+     {
+      "fractie": "JA21",
+      "naam": "JA21",
+      "soort": "Voor",
+      "zetels": 9
+     },
+     {
+      "fractie": "Groep Markuszower",
+      "naam": "Groep Markuszower",
+      "soort": "Voor",
+      "zetels": 7
+     }
+    ]
+   },
+   {
+    "soort": "Ingediend",
+    "tekst": "Ingediend",
+    "stemmingssoort": null,
+    "datum": "2026-06-03",
+    "stemmen": []
+   }
+  ],
+  "uitslag": "aangenomen",
+  "stemtelling": {
+   "voor": 150,
+   "tegen": 0,
+   "datum": "2026-06-09"
+  },
+  "sectoren": [
+   "ruimte-mobiliteit"
+  ],
+  "document": "2026D27158",
+  "docId": "36b8e820-3f3b-4c9a-94ee-5c4c6e54aa65",
+  "bestand": "PDF",
+  "volgnummer": 114,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z11927&did=2026D27158",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z11927",
+  "zoekterm": "NPLV",
+  "ingediendBij": {
+   "Nummer": "2026A03090",
+   "Soort": "Plenair debat (tweeminutendebat)",
+   "Onderwerp": "Tweeminutendebat Leefbaarheid en Veiligheid (CD 8/4)",
+   "Datum": "2026-06-03T20:30:00+02:00",
+   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A03090"
+  }
+ },
+ {
+  "id": "6de936aa-8dad-41cd-aace-efadc945650d",
+  "nummer": "2026Z11933",
+  "soort": "Motie",
+  "titel": "Aanpak Wijken",
+  "onderwerp": "Motie van het lid Clemminck over significant meer middelen vrijmaken binnen het NPLV voor de aanpak van criminaliteit en culturele integratie ",
+  "citeertitel": null,
+  "gestartOp": "2026-06-03",
+  "vergaderjaar": "2025-2026",
+  "afgedaan": true,
+  "kabinetsappreciatie": "Verzocht motie aan te houden",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 30995,
+    "toevoeging": null,
+    "titel": "Aanpak Wijken"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "D.R.F. Clemminck",
+    "fractie": "JA21",
+    "relatie": "Indiener"
+   }
+  ],
+  "ministerie": null,
+  "besluiten": [
+   {
+    "soort": "Stemmen - aangehouden",
+    "tekst": "Aangehouden.",
+    "stemmingssoort": null,
+    "datum": "2026-06-03",
+    "stemmen": []
+   },
+   {
+    "soort": "Termijn - vervallen in verband met verstrijken termijn",
+    "tekst": "Vervallen in verband met verstrijken termijn.",
+    "stemmingssoort": null,
+    "datum": "2026-09-02",
+    "stemmen": []
+   },
+   {
+    "soort": "Stemmen - aangehouden (al tijdens debat)",
+    "tekst": "Aangehouden (tijdens debat).",
+    "stemmingssoort": null,
+    "datum": "2026-06-09",
+    "stemmen": []
+   }
+  ],
+  "uitslag": "vervallen",
+  "stemtelling": null,
+  "sectoren": [
+   "ruimte-mobiliteit"
+  ],
+  "document": "2026D27164",
+  "docId": "c3b570a3-5e55-4b62-835f-aa69855a33fb",
+  "bestand": "PDF",
+  "volgnummer": 120,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z11933&did=2026D27164",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z11933",
+  "zoekterm": "NPLV",
+  "ingediendBij": {
+   "Nummer": "2026A03090",
+   "Soort": "Plenair debat (tweeminutendebat)",
+   "Onderwerp": "Tweeminutendebat Leefbaarheid en Veiligheid (CD 8/4)",
+   "Datum": "2026-06-03T20:30:00+02:00",
+   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A03090"
+  }
+ },
+ {
   "id": "35699eab-aa12-42df-a0ed-12cfc02d7a5f",
   "nummer": "2026Z11950",
   "soort": "Motie",
@@ -132849,6 +133687,175 @@
   }
  },
  {
+  "id": "eaeddba5-be39-4425-a890-8e4fec019fa9",
+  "nummer": "2026Z11928",
+  "soort": "Motie",
+  "titel": "Aanpak Wijken",
+  "onderwerp": "Motie van het lid Mooiman over onderzoeken in hoeverre aangescherpte veiligheidsnormen de realisatie van woningbouwprojecten hinderen ",
+  "citeertitel": null,
+  "gestartOp": "2026-06-03",
+  "vergaderjaar": "2025-2026",
+  "afgedaan": true,
+  "kabinetsappreciatie": "Oordeel Kamer",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 30995,
+    "toevoeging": null,
+    "titel": "Aanpak Wijken"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "J. Mooiman",
+    "fractie": "PVV",
+    "relatie": "Indiener"
+   }
+  ],
+  "ministerie": null,
+  "besluiten": [
+   {
+    "soort": "Ingediend",
+    "tekst": "Ingediend",
+    "stemmingssoort": null,
+    "datum": "2026-06-03",
+    "stemmen": []
+   },
+   {
+    "soort": "Stemmen - aangenomen",
+    "tekst": "Aangenomen.",
+    "stemmingssoort": "Met handopsteken",
+    "datum": "2026-06-09",
+    "stemmen": [
+     {
+      "fractie": "Volt",
+      "naam": "Volt",
+      "soort": "Voor",
+      "zetels": 1
+     },
+     {
+      "fractie": "JA21",
+      "naam": "JA21",
+      "soort": "Voor",
+      "zetels": 9
+     },
+     {
+      "fractie": "FVD",
+      "naam": "FVD",
+      "soort": "Voor",
+      "zetels": 7
+     },
+     {
+      "fractie": "SGP",
+      "naam": "SGP",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "Keijzer",
+      "naam": "Keijzer",
+      "soort": "Voor",
+      "zetels": 1
+     },
+     {
+      "fractie": "BBB",
+      "naam": "BBB",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "SP",
+      "naam": "SP",
+      "soort": "Tegen",
+      "zetels": 3
+     },
+     {
+      "fractie": "GroenLinks-PvdA",
+      "naam": "GroenLinks-PvdA",
+      "soort": "Tegen",
+      "zetels": 20
+     },
+     {
+      "fractie": "PvdD",
+      "naam": "PvdD",
+      "soort": "Tegen",
+      "zetels": 3
+     },
+     {
+      "fractie": "50PLUS",
+      "naam": "50PLUS",
+      "soort": "Voor",
+      "zetels": 2
+     },
+     {
+      "fractie": "D66",
+      "naam": "D66",
+      "soort": "Voor",
+      "zetels": 26
+     },
+     {
+      "fractie": "VVD",
+      "naam": "VVD",
+      "soort": "Voor",
+      "zetels": 22
+     },
+     {
+      "fractie": "DENK",
+      "naam": "DENK",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "CDA",
+      "naam": "CDA",
+      "soort": "Voor",
+      "zetels": 18
+     },
+     {
+      "fractie": "ChristenUnie",
+      "naam": "ChristenUnie",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "PVV",
+      "naam": "PVV",
+      "soort": "Voor",
+      "zetels": 19
+     },
+     {
+      "fractie": "Groep Markuszower",
+      "naam": "Groep Markuszower",
+      "soort": "Voor",
+      "zetels": 7
+     }
+    ]
+   }
+  ],
+  "uitslag": "aangenomen",
+  "stemtelling": {
+   "voor": 124,
+   "tegen": 26,
+   "datum": "2026-06-09"
+  },
+  "sectoren": [
+   "ruimte-mobiliteit"
+  ],
+  "document": "2026D27159",
+  "docId": "263cafe4-5a98-44e7-bc44-3e733c571409",
+  "bestand": "PDF",
+  "volgnummer": 115,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z11928&did=2026D27159",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z11928",
+  "ingediendBij": {
+   "Nummer": "2026A03090",
+   "Soort": "Plenair debat (tweeminutendebat)",
+   "Onderwerp": "Tweeminutendebat Leefbaarheid en Veiligheid (CD 8/4)",
+   "Datum": "2026-06-03T20:30:00+02:00",
+   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A03090"
+  }
+ },
+ {
   "id": "7e335470-49a4-476b-8370-908e200650b9",
   "nummer": "2026Z11971",
   "soort": "Motie",
@@ -133953,6 +134960,175 @@
   }
  },
  {
+  "id": "af8be176-e381-44ba-a6dc-a0d4c9945cf6",
+  "nummer": "2026Z11929",
+  "soort": "Motie",
+  "titel": "Aanpak Wijken",
+  "onderwerp": "Motie van het lid Mooiman over een betere informatiepositie teneinde de veiligheid bij organisaties met de status Veilige Publieke Taak beter te waarborgen ",
+  "citeertitel": null,
+  "gestartOp": "2026-06-03",
+  "vergaderjaar": "2025-2026",
+  "afgedaan": true,
+  "kabinetsappreciatie": "Ontijdig",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 30995,
+    "toevoeging": null,
+    "titel": "Aanpak Wijken"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "J. Mooiman",
+    "fractie": "PVV",
+    "relatie": "Indiener"
+   }
+  ],
+  "ministerie": null,
+  "besluiten": [
+   {
+    "soort": "Ingediend",
+    "tekst": "Ingediend",
+    "stemmingssoort": null,
+    "datum": "2026-06-03",
+    "stemmen": []
+   },
+   {
+    "soort": "Stemmen - aangenomen",
+    "tekst": "Aangenomen.",
+    "stemmingssoort": "Met handopsteken",
+    "datum": "2026-06-09",
+    "stemmen": [
+     {
+      "fractie": "Volt",
+      "naam": "Volt",
+      "soort": "Voor",
+      "zetels": 1
+     },
+     {
+      "fractie": "D66",
+      "naam": "D66",
+      "soort": "Tegen",
+      "zetels": 26
+     },
+     {
+      "fractie": "DENK",
+      "naam": "DENK",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "SP",
+      "naam": "SP",
+      "soort": "Tegen",
+      "zetels": 3
+     },
+     {
+      "fractie": "SGP",
+      "naam": "SGP",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "50PLUS",
+      "naam": "50PLUS",
+      "soort": "Voor",
+      "zetels": 2
+     },
+     {
+      "fractie": "BBB",
+      "naam": "BBB",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "ChristenUnie",
+      "naam": "ChristenUnie",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "CDA",
+      "naam": "CDA",
+      "soort": "Tegen",
+      "zetels": 18
+     },
+     {
+      "fractie": "Keijzer",
+      "naam": "Keijzer",
+      "soort": "Voor",
+      "zetels": 1
+     },
+     {
+      "fractie": "JA21",
+      "naam": "JA21",
+      "soort": "Voor",
+      "zetels": 9
+     },
+     {
+      "fractie": "FVD",
+      "naam": "FVD",
+      "soort": "Voor",
+      "zetels": 7
+     },
+     {
+      "fractie": "PvdD",
+      "naam": "PvdD",
+      "soort": "Tegen",
+      "zetels": 3
+     },
+     {
+      "fractie": "GroenLinks-PvdA",
+      "naam": "GroenLinks-PvdA",
+      "soort": "Voor",
+      "zetels": 20
+     },
+     {
+      "fractie": "VVD",
+      "naam": "VVD",
+      "soort": "Voor",
+      "zetels": 22
+     },
+     {
+      "fractie": "Groep Markuszower",
+      "naam": "Groep Markuszower",
+      "soort": "Voor",
+      "zetels": 7
+     },
+     {
+      "fractie": "PVV",
+      "naam": "PVV",
+      "soort": "Voor",
+      "zetels": 19
+     }
+    ]
+   }
+  ],
+  "uitslag": "aangenomen",
+  "stemtelling": {
+   "voor": 100,
+   "tegen": 50,
+   "datum": "2026-06-09"
+  },
+  "sectoren": [
+   "ruimte-mobiliteit"
+  ],
+  "document": "2026D27160",
+  "docId": "9dc56856-3576-40ba-922f-3340056a4762",
+  "bestand": "PDF",
+  "volgnummer": 116,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z11929&did=2026D27160",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z11929",
+  "ingediendBij": {
+   "Nummer": "2026A03090",
+   "Soort": "Plenair debat (tweeminutendebat)",
+   "Onderwerp": "Tweeminutendebat Leefbaarheid en Veiligheid (CD 8/4)",
+   "Datum": "2026-06-03T20:30:00+02:00",
+   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A03090"
+  }
+ },
+ {
   "id": "e76d34c7-c267-4205-96f7-a2eeccad11f4",
   "nummer": "2026Z11959",
   "soort": "Motie",
@@ -134522,6 +135698,204 @@
   }
  },
  {
+  "id": "d80d80b7-1f06-4ea4-b846-b1a85e5ce70b",
+  "nummer": "2026Z11931",
+  "soort": "Motie",
+  "titel": "Aanpak Wijken",
+  "onderwerp": "Motie van het lid Grinwis c.s. over de continuïteit van het onderwijsprogramma School en Omgeving borgen",
+  "citeertitel": null,
+  "gestartOp": "2026-06-03",
+  "vergaderjaar": "2025-2026",
+  "afgedaan": true,
+  "kabinetsappreciatie": "Verzocht motie aan te houden",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 30995,
+    "toevoeging": null,
+    "titel": "Aanpak Wijken"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "R.J. van Asten",
+    "fractie": "D66",
+    "relatie": "Medeindiener"
+   },
+   {
+    "naam": "D.R.F. Clemminck",
+    "fractie": "JA21",
+    "relatie": "Medeindiener"
+   },
+   {
+    "naam": "M. Moorman",
+    "fractie": "GroenLinks-PvdA",
+    "relatie": "Medeindiener"
+   },
+   {
+    "naam": "P.A. Grinwis",
+    "fractie": "ChristenUnie",
+    "relatie": "Indiener"
+   }
+  ],
+  "ministerie": null,
+  "besluiten": [
+   {
+    "soort": "Stemmen - aangehouden",
+    "tekst": "Aangehouden.",
+    "stemmingssoort": null,
+    "datum": "2026-06-03",
+    "stemmen": []
+   },
+   {
+    "soort": "Stemmen - aangenomen",
+    "tekst": "Aangenomen.",
+    "stemmingssoort": "Met handopsteken",
+    "datum": "2026-07-02",
+    "stemmen": [
+     {
+      "fractie": "Keijzer",
+      "naam": "Keijzer",
+      "soort": "Voor",
+      "zetels": 1
+     },
+     {
+      "fractie": "CDA",
+      "naam": "CDA",
+      "soort": "Tegen",
+      "zetels": 18
+     },
+     {
+      "fractie": "Volt",
+      "naam": "Volt",
+      "soort": "Voor",
+      "zetels": 1
+     },
+     {
+      "fractie": "Groep Markuszower",
+      "naam": "Groep Markuszower",
+      "soort": "Voor",
+      "zetels": 7
+     },
+     {
+      "fractie": "JA21",
+      "naam": "JA21",
+      "soort": "Voor",
+      "zetels": 9
+     },
+     {
+      "fractie": "D66",
+      "naam": "D66",
+      "soort": "Voor",
+      "zetels": 26
+     },
+     {
+      "fractie": "SGP",
+      "naam": "SGP",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "VVD",
+      "naam": "VVD",
+      "soort": "Tegen",
+      "zetels": 22
+     },
+     {
+      "fractie": "BBB",
+      "naam": "BBB",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "50PLUS",
+      "naam": "50PLUS",
+      "soort": "Voor",
+      "zetels": 2
+     },
+     {
+      "fractie": "PRO",
+      "naam": "PRO",
+      "soort": "Voor",
+      "zetels": 20
+     },
+     {
+      "fractie": "PvdD",
+      "naam": "PvdD",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "SP",
+      "naam": "SP",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "ChristenUnie",
+      "naam": "ChristenUnie",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "PVV",
+      "naam": "PVV",
+      "soort": "Tegen",
+      "zetels": 19
+     },
+     {
+      "fractie": "DENK",
+      "naam": "DENK",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "FVD",
+      "naam": "FVD",
+      "soort": "Tegen",
+      "zetels": 7
+     }
+    ]
+   },
+   {
+    "soort": "Stemmen - aangehouden",
+    "tekst": "Aangehouden.",
+    "stemmingssoort": null,
+    "datum": "2026-06-30",
+    "stemmen": []
+   },
+   {
+    "soort": "Stemmen - aangehouden (al tijdens debat)",
+    "tekst": "Aangehouden (tijdens debat).",
+    "stemmingssoort": null,
+    "datum": "2026-06-09",
+    "stemmen": []
+   }
+  ],
+  "uitslag": "aangenomen",
+  "stemtelling": {
+   "voor": 84,
+   "tegen": 66,
+   "datum": "2026-07-02"
+  },
+  "sectoren": [
+   "ruimte-mobiliteit"
+  ],
+  "document": "2026D27162",
+  "docId": "3f51fc13-a6f8-4c24-82e8-85a88ad9633a",
+  "bestand": "PDF",
+  "volgnummer": 118,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z11931&did=2026D27162",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z11931",
+  "ingediendBij": {
+   "Nummer": "2026A03090",
+   "Soort": "Plenair debat (tweeminutendebat)",
+   "Onderwerp": "Tweeminutendebat Leefbaarheid en Veiligheid (CD 8/4)",
+   "Datum": "2026-06-03T20:30:00+02:00",
+   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A03090"
+  }
+ },
+ {
   "id": "39c77a1a-4531-4113-8b6d-bf6a08a2a939",
   "nummer": "2026Z11963",
   "soort": "Motie",
@@ -135040,6 +136414,175 @@
    "Onderwerp": "Tweeminutendebat Hernieuwbare energie (CD 15/4)",
    "Datum": "2026-06-03T21:50:00+02:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A03355"
+  }
+ },
+ {
+  "id": "daae2fc2-5947-44d8-8e10-d3c37ac00614",
+  "nummer": "2026Z11926",
+  "soort": "Motie",
+  "titel": "Aanpak Wijken",
+  "onderwerp": "Motie van het lid Mooiman over onderzoeken hoe verspilling en kosten voor particulieren en vve's als gevolg van gewijzigd veiligheidsbeleid tot een minimum kunnen worden beperkt",
+  "citeertitel": null,
+  "gestartOp": "2026-06-03",
+  "vergaderjaar": "2025-2026",
+  "afgedaan": true,
+  "kabinetsappreciatie": "Ontijdig",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 30995,
+    "toevoeging": null,
+    "titel": "Aanpak Wijken"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "J. Mooiman",
+    "fractie": "PVV",
+    "relatie": "Indiener"
+   }
+  ],
+  "ministerie": null,
+  "besluiten": [
+   {
+    "soort": "Ingediend",
+    "tekst": "Ingediend",
+    "stemmingssoort": null,
+    "datum": "2026-06-03",
+    "stemmen": []
+   },
+   {
+    "soort": "Stemmen - aangenomen",
+    "tekst": "Aangenomen.",
+    "stemmingssoort": "Met handopsteken",
+    "datum": "2026-06-09",
+    "stemmen": [
+     {
+      "fractie": "GroenLinks-PvdA",
+      "naam": "GroenLinks-PvdA",
+      "soort": "Voor",
+      "zetels": 20
+     },
+     {
+      "fractie": "FVD",
+      "naam": "FVD",
+      "soort": "Voor",
+      "zetels": 7
+     },
+     {
+      "fractie": "BBB",
+      "naam": "BBB",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "SP",
+      "naam": "SP",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "SGP",
+      "naam": "SGP",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "ChristenUnie",
+      "naam": "ChristenUnie",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "D66",
+      "naam": "D66",
+      "soort": "Tegen",
+      "zetels": 26
+     },
+     {
+      "fractie": "PVV",
+      "naam": "PVV",
+      "soort": "Voor",
+      "zetels": 19
+     },
+     {
+      "fractie": "PvdD",
+      "naam": "PvdD",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "50PLUS",
+      "naam": "50PLUS",
+      "soort": "Voor",
+      "zetels": 2
+     },
+     {
+      "fractie": "Keijzer",
+      "naam": "Keijzer",
+      "soort": "Voor",
+      "zetels": 1
+     },
+     {
+      "fractie": "JA21",
+      "naam": "JA21",
+      "soort": "Voor",
+      "zetels": 9
+     },
+     {
+      "fractie": "DENK",
+      "naam": "DENK",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "CDA",
+      "naam": "CDA",
+      "soort": "Tegen",
+      "zetels": 18
+     },
+     {
+      "fractie": "Volt",
+      "naam": "Volt",
+      "soort": "Voor",
+      "zetels": 1
+     },
+     {
+      "fractie": "VVD",
+      "naam": "VVD",
+      "soort": "Tegen",
+      "zetels": 22
+     },
+     {
+      "fractie": "Groep Markuszower",
+      "naam": "Groep Markuszower",
+      "soort": "Voor",
+      "zetels": 7
+     }
+    ]
+   }
+  ],
+  "uitslag": "aangenomen",
+  "stemtelling": {
+   "voor": 84,
+   "tegen": 66,
+   "datum": "2026-06-09"
+  },
+  "sectoren": [
+   "ruimte-mobiliteit"
+  ],
+  "document": "2026D27157",
+  "docId": "86db4726-0255-4663-8e32-a88688efb5da",
+  "bestand": "PDF",
+  "volgnummer": 113,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z11926&did=2026D27157",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z11926",
+  "ingediendBij": {
+   "Nummer": "2026A03090",
+   "Soort": "Plenair debat (tweeminutendebat)",
+   "Onderwerp": "Tweeminutendebat Leefbaarheid en Veiligheid (CD 8/4)",
+   "Datum": "2026-06-03T20:30:00+02:00",
+   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A03090"
   }
  },
  {
@@ -215161,6 +216704,68 @@
    "Datum": "2026-01-14T15:40:00+01:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2025A06126"
   }
+ },
+ {
+  "id": "c3ee60a0-cdf4-41df-998d-9f4e67687f90",
+  "nummer": "2026Z00414",
+  "soort": "Motie",
+  "titel": "Aanpak Wijken",
+  "onderwerp": "Motie van de leden Moorman en Grinwis over bij de begrotingsbehandeling 2027 inzicht geven in de meerjarige financiering van het NPLV ",
+  "citeertitel": null,
+  "gestartOp": "2026-01-13",
+  "vergaderjaar": "2025-2026",
+  "afgedaan": true,
+  "kabinetsappreciatie": "Geen (expliciete) appreciatie",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 30995,
+    "toevoeging": null,
+    "titel": "Aanpak Wijken"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "P.A. Grinwis",
+    "fractie": "ChristenUnie",
+    "relatie": "Medeindiener"
+   },
+   {
+    "naam": "M. Moorman",
+    "fractie": "GroenLinks-PvdA",
+    "relatie": "Indiener"
+   }
+  ],
+  "ministerie": null,
+  "besluiten": [
+   {
+    "soort": "Stemmen - ingetrokken (al tijdens debat)",
+    "tekst": "Eerder ingetrokken (tijdens debat).",
+    "stemmingssoort": null,
+    "datum": "2026-01-20",
+    "stemmen": []
+   },
+   {
+    "soort": "Stemmen - ingetrokken",
+    "tekst": "Ingetrokken.",
+    "stemmingssoort": null,
+    "datum": "2026-01-13",
+    "stemmen": []
+   }
+  ],
+  "uitslag": "ingetrokken",
+  "stemtelling": null,
+  "sectoren": [
+   "ruimte-mobiliteit"
+  ],
+  "document": "2026D01001",
+  "docId": "a352b790-4a0e-4b2b-9b10-06edd52c7765",
+  "bestand": "PDF",
+  "volgnummer": 108,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z00414&did=2026D01001",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z00414",
+  "zoekterm": "NPLV",
+  "ingediendBij": null
  },
  {
   "id": "84e5296b-65d1-4ad1-9476-2dc1cc0c268b",
