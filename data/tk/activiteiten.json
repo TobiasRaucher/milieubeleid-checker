@@ -7016,8 +7016,11 @@
     "zaken": [
      "2026Z26677"
     ],
-    "besluiten": [],
-    "voorstel": true,
+    "besluiten": [
+     "De commissie besluit om een technische briefing te organiseren.",
+     "Agenderen voor het ongeplande commissiedebat Klimaatbeleid gebouwde omgeving."
+    ],
+    "voorstel": false,
     "stukken": []
    },
    {
@@ -7053,8 +7056,10 @@
     "zaken": [
      "2026Z27197"
     ],
-    "besluiten": [],
-    "voorstel": true,
+    "besluiten": [
+     "Betrokken bij inbreng verslag van het wetsvoorstel Wijziging van de Woningwet en de Wet op het overleg huurders verhuurder in verband met het kunnen toelaten van instellingen tot het stelsel van woningcorporaties op Bonaire, Sint Eustatius en Saba (Woningwet BES) op 8 december 2026."
+    ],
+    "voorstel": false,
     "stukken": []
    },
    {
@@ -7064,8 +7069,10 @@
     "zaken": [
      "2026Z27806"
     ],
-    "besluiten": [],
-    "voorstel": true,
+    "besluiten": [
+     "Betrokken bij de stemming over de begroting Volkshuisvesting en Ruimtelijke Ordening 2027 op 10 december 2026."
+    ],
+    "voorstel": false,
     "stukken": []
    },
    {
@@ -7076,8 +7083,11 @@
      "2026Z28078",
      "2026Z27835"
     ],
-    "besluiten": [],
-    "voorstel": true,
+    "besluiten": [
+     "Betrokken bij de stemming over het amendement (Kamerstuk 37020-XXII-51) op 10 december 2026.",
+     "Ter informatie."
+    ],
+    "voorstel": false,
     "stukken": []
    },
    {
@@ -7087,14 +7097,16 @@
     "zaken": [
      "2026Z28174"
     ],
-    "besluiten": [],
-    "voorstel": true,
+    "besluiten": [
+     "Reeds geagendeerd voor het notaoverleg Nota Ruimte op 16 december 2026."
+    ],
+    "voorstel": false,
     "stukken": []
    },
    {
     "volgorde": 24,
     "onderwerp": "Overzicht geplande activiteiten (ter informatie)",
-    "noot": "di 15-12-2026 16.30 - 17.00 Procedurevergadering Volkshuisvesting en Ruimtelijke Ordening\nwoe 16-12-2026 16.00 - 21.00 Notaoverleg Nota Ruimte\ndo 14-01-2027 11.00 - 11.30 Procedurevergadering Volkshuisvesting en Ruimtelijke Ordening\nma 25-01-2027 14.00 - 18.00 Notaoverleg over de initiatiefnota van het lid Kröger inzake een isolatie-offensief (36729)\ndo 28-01-2027 16.00 - 16.30 Procedurevergadering Volkshuisvesting en Ruimtelijke Ordening (ander tijdstip ivm ambassadeursconferentie)\nwoe 10-02-2027 14.30 - 17.30 Commissiedebat Rijksvastgoed en renovatie Binnenhof (4m spreektijd)\ndo 11-02-2027 11.00 - 11.30 Procedurevergadering Volkshuisvesting en Ruimtelijke Ordening\ndo 11-02-2027 11.30 - 12.00 Strategische procedurevergadering Volkshuisvesting en Ruimtelijke Ordening\nma 22-02-2027 t/m woe 24-02-2027 Werkbezoek München en Straatsburg",
+    "noot": "do 14-01-2027 11.00 - 11.30 Procedurevergadering Volkshuisvesting en Ruimtelijke Ordening\nma 25-01-2027 14.00 - 18.00 Notaoverleg over de initiatiefnota van het lid Kröger inzake een isolatie-offensief (36729)\ndo 28-01-2027 16.00 - 16.30 Procedurevergadering Volkshuisvesting en Ruimtelijke Ordening (ander tijdstip ivm ambassadeursconferentie)\nwoe 10-02-2027 14.30 - 17.30 Commissiedebat Rijksvastgoed en renovatie Binnenhof (4m spreektijd)\ndo 11-02-2027 11.00 - 11.30 Procedurevergadering Volkshuisvesting en Ruimtelijke Ordening\ndo 11-02-2027 11.30 - 12.00 Strategische procedurevergadering Volkshuisvesting en Ruimtelijke Ordening\nma 22-02-2027 t/m woe 24-02-2027 Werkbezoek München en Straatsburg",
     "zaken": [],
     "besluiten": [],
     "voorstel": true,
@@ -7103,7 +7115,7 @@
    {
     "volgorde": 25,
     "onderwerp": "Overzicht ongeplande activiteiten (ter informatie)",
-    "noot": "Commissiedebat Woningbouwopgave (15 brieven)\nCommissiedebat Leefbaarheid en Veiligheid (2 brieven)\nCommissiedebat Klimaatbeleid gebouwde omgeving (1 brief)\nCommissiedebat Grondbeleid (1 brief)\nNotaoverleg Initiatiefnota van het lid Steen over de woningzoekende op 1",
+    "noot": "Commissiedebat Woningbouwopgave (15 brieven)\nCommissiedebat Leefbaarheid en Veiligheid (2 brieven)\nCommissiedebat Klimaatbeleid gebouwde omgeving (1 brief)\nCommissiedebat Grondbeleid (1 brief)\nNotaoverleg Initiatiefnota van het lid Steen over de woningzoekende op 1\nNotaoverleg Nota Ruimte",
     "zaken": [],
     "besluiten": [],
     "voorstel": true,
@@ -7112,7 +7124,7 @@
    {
     "volgorde": 26,
     "onderwerp": "Overzicht geplande activiteiten met commissie VRO als volgcommissie (ter informatie)",
-    "noot": "do 07-01-2027 12.00 - 12.00 Inbreng feitelijke vragen Voortgang aanpak fysieke leefomgeving Bonaire, Sint Eustatius en Saba (KR)\ndo 21-01-2027 14.00 - 16.15 Rondetafelgesprek EU-pakket Klimaatweerbaarheid (IenW)",
+    "noot": "do 07-01-2027 12.00 - 12.00 Inbreng feitelijke vragen Voortgang aanpak fysieke leefomgeving Bonaire, Sint Eustatius en Saba (KR)\ndo 21-01-2027 14.00 - 16.15 Rondetafelgesprek EU-pakket Klimaatweerbaarheid (IenW)\nma 08-02-2027 15.00 - 20.00 Notaoverleg Klimaatadaptatie (IenW, minister VRO neemt deel)",
     "zaken": [],
     "besluiten": [],
     "voorstel": true,
@@ -7131,7 +7143,7 @@
   "puntenTotaal": 25,
   "bewindspersonen": [],
   "voorzitter": null,
-  "agendaGewijzigd": "2026-12-11",
+  "agendaGewijzigd": "2026-12-16",
   "deelnemers": [],
   "zaal": null,
   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A02045",

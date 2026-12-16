@@ -984,6 +984,17 @@
     "docId": "a23ec6a1-fd69-41c2-9982-72fe82e78e36",
     "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65036"
    }
+  ],
+  "besluiten": [
+   {
+    "datum": "2026-12-15",
+    "activiteit": "2026A02045",
+    "commissie": "VRO",
+    "teksten": [
+     "Betrokken bij de stemming over het amendement (Kamerstuk 37020-XXII-51) op 10 december 2026.",
+     "Ter informatie."
+    ]
+   }
   ]
  },
  {
@@ -1386,6 +1397,16 @@
     "bestand": "PDF",
     "docId": "a1612d82-701c-4e37-a7c5-a623ddb1be0c",
     "link": "https://www.tweedekamer.nl/downloads/document?id=2026D64458"
+   }
+  ],
+  "besluiten": [
+   {
+    "datum": "2026-12-15",
+    "activiteit": "2026A02045",
+    "commissie": "VRO",
+    "teksten": [
+     "Betrokken bij de stemming over de begroting Volkshuisvesting en Ruimtelijke Ordening 2027 op 10 december 2026."
+    ]
    }
   ]
  },
@@ -3661,6 +3682,17 @@
     "bestand": "PDF",
     "docId": "9a2c9238-9c4c-4013-9dd8-f126aad1a631",
     "link": "https://www.tweedekamer.nl/downloads/document?id=2026D61756"
+   }
+  ],
+  "besluiten": [
+   {
+    "datum": "2026-12-15",
+    "activiteit": "2026A02045",
+    "commissie": "VRO",
+    "teksten": [
+     "De commissie besluit om een technische briefing te organiseren.",
+     "Agenderen voor het ongeplande commissiedebat Klimaatbeleid gebouwde omgeving."
+    ]
    }
   ]
  },
@@ -14301,7 +14333,7 @@
  {
   "id": "2026D50737",
   "docId": "98a30aca-9d80-4ba5-a7a4-6f4aac7e2948",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "soort": "Brief regering",
   "datum": "2026-10-13",
   "titel": "Raad voor Vervoer, Telecommunicatie en Energie",
