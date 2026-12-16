@@ -21,7 +21,7 @@
   async function init() {
     // shortcut: alle data in één keer (17 nov 2026: ~8 MB, ~0,8 MB met gzip, zaken.json parsen ~30 ms); per pagina laden pas
     // als de data flink groeit of de eerste weergave merkbaar traag wordt (audit .impeccable/audit/, P2 "All data loads up front")
-    const [config, debatten, agenda, zaken, activiteiten, meta, stukken, synoniemen, tagregels, toezeggingenData, stemmingen, kerndocumenten, begrotingen, wetstukken, rapporten, verzoeken, gehoord, toezeggingBrieven, positionpapers, verslagen, initiatiefnotas, amvbs, petities, recessen] = await Promise.all([
+    const [config, debatten, agenda, zaken, activiteiten, meta, stukken, synoniemen, tagregels, toezeggingenData, stemmingen, kerndocumenten, begrotingen, wetstukken, rapporten, verzoeken, gehoord, toezeggingBrieven, positionpapers, verslagen, initiatiefnotas, amvbs, petities, recessen, plenair] = await Promise.all([
       load("pipeline/config.json", { sectoren: {} }),
       load("data/debatten.json", { debatten: [] }),
       load("data/agenda.json", { items: [] }),
@@ -46,8 +46,9 @@
       load("data/tk/amvbs.json", []),
       load("data/tk/petities.json", []),
       load("data/recessen.json", { recessen: [] }),
+      load("data/tk/plenair.json", []),
     ]);
-    S.data = { config, debatten: debatten.debatten, agenda: agenda.items, zaken, activiteiten, meta, stukken, synoniemen, tagregels, toezeggingen: toezeggingenData, ...window.MRRegels.stemTabellen(stemmingen), kerndocumenten, begrotingen, wetstukken, rapporten, verzoeken, gehoord: gehoord.debatten, vragenuur: gehoord.vragenuur || {}, toezeggingBrieven: toezeggingBrieven.brieven, positionpapers, verslagen, initiatiefnotas, amvbs, petities, recessen };
+    S.data = { config, debatten: debatten.debatten, agenda: agenda.items, zaken, activiteiten, meta, stukken, synoniemen, tagregels, toezeggingen: toezeggingenData, ...window.MRRegels.stemTabellen(stemmingen), kerndocumenten, begrotingen, wetstukken, rapporten, verzoeken, gehoord: gehoord.debatten, vragenuur: gehoord.vragenuur || {}, toezeggingBrieven: toezeggingBrieven.brieven, positionpapers, verslagen, initiatiefnotas, amvbs, petities, recessen, plenair };
     if (!zaken.length && !activiteiten.length && !debatten.debatten.length) {
       $("#stamp").textContent = "";
       $("#view").innerHTML = `<div class="card empty laadfout"><h2>De gegevens konden niet worden geladen</h2><p>Controleer je verbinding en probeer het opnieuw.</p><button type="button" class="knop" onclick="location.reload()">Opnieuw proberen</button></div>`;
@@ -334,8 +335,9 @@
       </div>`;
   // onder Komt eraan: aangevraagde plenaire debatten zonder datum, naar de weergave Aangevraagd van de Agenda (Tobias, 12 dec 2026)
   const aanvraagLink = (keuze = []) => {
-    const n = S.regels.aangevraagd().filter((i) => !keuze.length || i.onderwerpen.some((x) => keuze.includes(x))).length;
-    return n ? `<a class="knop licht" href="#agenda?${keuze.length ? `onderwerp=${keuze.join(",")}&` : ""}aangevraagd=1">${nl(n)} ${n === 1 ? "debat" : "debatten"} aangevraagd, nog zonder datum</a>` : "";
+    const th = [...new Set(keuze.map((x) => S.T.thema(x)?.thema || x))]; // de Agenda filtert op thema
+    const n = S.regels.aangevraagd().filter((i) => !th.length || i.onderwerpen.some((x) => th.includes(x))).length;
+    return n ? `<a class="knop licht" href="#agenda?${th.length ? `onderwerp=${th.join(",")}&` : ""}aangevraagd=1">${nl(n)} ${n === 1 ? "debat" : "debatten"} aangevraagd, nog zonder datum</a>` : "";
   };
   function passKomtEraan() {
     for (const rij of document.querySelectorAll(".ov-onder")) {
@@ -447,7 +449,7 @@
     return `${kop}
       <div class="werkbalk themaschak">${schak}</div>
       ${ovOnder(slug, "th", `${tabLink("kamervragen", "Alle vragen en antwoorden")}${tabLink("kamerbrieven", "Alle Kamerbrieven")}${tabLink("moties", "Alle moties")}${tabLink("wetten", "Alle wetten")}`,
-        `<a class="knop licht" href="#agenda?onderwerp=${keuze.join(",")}">Agenda voor ${gekozen.length ? "deze keuze" : "dit thema"}</a>`, keuze)}`;
+        `<a class="knop licht" href="#agenda?onderwerp=${esc(slug)}">Agenda voor dit thema</a>`, keuze)}`;
   }
   // een tag aan of uit op de themapagina: het adres verandert, onderdeel, zoekterm en andere filters blijven staan
   document.addEventListener("click", (e) => {

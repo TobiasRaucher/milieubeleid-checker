@@ -138,8 +138,10 @@
   const tagChip = (id, extra = "") => `<a class="tchip" href="${esc(onderwerpHref(id))}"${extra}>${esc(S.T.naam(id))}</a>`;
   function tagChips(ids, gekozen) {
     if (!ids || !ids.length) return "";
+    // op de Agenda filtert een chip op het thema van zijn tag
+    const thema = (id) => S.T.thema(id)?.thema || id;
     return `<span class="tchips">${ids.map((id) => gekozen
-      ? `<button type="button" class="tchip" data-vtag="${esc(id)}" aria-pressed="${gekozen.includes(id)}" title="Filter de agenda op ${esc(S.T.naam(id))}">${esc(S.T.naam(id))}</button>`
+      ? `<button type="button" class="tchip" data-vtag="${esc(thema(id))}" aria-pressed="${gekozen.includes(thema(id))}" title="Filter de agenda op ${esc(S.T.naam(thema(id)))}">${esc(S.T.naam(id))}</button>`
       : tagChip(id)).join("")}</span>`;
   }
   const opAgenda = () => location.hash.slice(1).split(/[/?]/)[0] === "agenda";

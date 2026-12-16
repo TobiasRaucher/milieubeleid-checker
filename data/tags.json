@@ -463,7 +463,9 @@
         "ruimtegebruik",
         "\\bdso\\b",
         "ontstenen",
-        "\\bmoerdijk"
+        "\\bmoerdijk",
+        "\\bnplv\\b",
+        "leefbaarheid en veiligheid"
       ],
       "dossiers": [
         "^33118\\b",

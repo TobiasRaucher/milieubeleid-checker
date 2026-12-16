@@ -60,7 +60,8 @@ Een pagina geeft html terug, of `{ html, bind }` als er na het tekenen nog iets 
 - `#onderwerpen/<thema>?type=<param>&onderwerp=<tag>,<tag>` (`themaDetail()`): het blok met termen per tag (`themaTermen()`, `leesbareTermen()`), een rij
   met de tags (`data-ktag`; niets gekozen is het hele thema; een thema met één tag heeft geen rij) en de schakelaar met Overzicht en de
   documentsoorten: dezelfde tabellen als op hun eigen pagina, zonder kolom Onderwerp (`themaDef()`).
-- Elke lijstpagina heeft het filter Onderwerp (`tagKolom()`, `tagFilter()`; op Agenda `onderwerpFilter()`): de tags onder de naam van hun thema.
+- Elke lijstpagina heeft het filter Onderwerp (`tagKolom()`, `tagFilter()`): de tags onder de naam van hun thema. Op Agenda alleen de tien thema's
+  (15 dec 2026; `leesAF()` zet een tag in het adres om naar zijn thema).
   Een thema in het adres (`?onderwerp=energie-klimaat`) filtert het hele thema. Oude adressen (`#themas/...`, `?thema=`) gaan vanzelf over (`oudeRoute()`).
 - Documentsoorten: `stukSoort()` en `kerndocSoort()` in `tags.js` geven één naam per soort, voor Net binnen en zoeken.
 
@@ -93,8 +94,8 @@ Filters, zoekterm en volgorde staan in de URL. Regels: DESIGN.md, "Tables".
   "Geen onderwerp". Indiener telt alle indieners; GroenLinks-PvdA telt als PRO (`FRACTIE_ALIAS`).
 - Alleen Datum sorteert (pijltje rechts van het woord). Het zoekveld zoekt ook op Kamerstuknummer.
 - "Bekijk op tweedekamer.nl" in de details (`tkUrl`, via het D-nummer; zonder D-nummer een zoeklink op het zaaknummer).
-- Uitgeklapte rij (`motieDetail()`): indiendatum en indieners; de tekst; de stemming (`stemmingBlok()`: balk en per fractie op alfabet met zetels, uit
-  `besluiten[].stemmen`, een verdeelde fractie als "Verdeeld: …"); "Hoort bij" (`hoortBij()`: wetsvoorstel op de site, "Ingediend bij" met link naar `#agenda/a-<nummer>` (bij een
+- Uitgeklapte rij (`motieDetail()`): indiendatum en indieners; de tekst; de stemming (`stemmingBlok()`: balk met voor groen en tegen rood, voor links en tegen rechts met zetels, fracties op alfabet, uit
+  `besluiten[].stemmen`; een fractie die voor én tegen stemde staat in beide met "(verdeeld)"; bij een hoofdelijke stemming telt elke regel als één zetel); "Hoort bij" (`hoortBij()`: wetsvoorstel op de site, "Ingediend bij" met link naar `#agenda/a-<nummer>` (bij een
   tweeminutendebat ook het commissiedebat); "Gestemd"/"Stemming gepland" met link naar de plenaire Stemmingen
   (`vergaderRegels()`), alle moties bij het Kamerstuk); links naar tweedekamer.nl en OpenTK; zaak- en documentnummer als stempel onderaan.
 - Zonder uitslag heet het "Nog niet gestemd" (`uitslagPill()`, grijze stip; tot 2 dec 2026 "In behandeling").
@@ -218,11 +219,14 @@ ontbreekt; voetnoten in een kaartje bij het cijfer; vanaf 3 tussenkoppen een inh
   breed en overal 16px tussen lijn en tekst; binnen een dag op tijd, een inbrengtermijn bij gelijke tijd eerst.
 - Plenaire stemmingen per dag als regel (`S.regels.stemItems()`, ook voor Komt eraan; met `{ geweest: true }` de stemdagen van Geweest, met de uitslag per motie), type Stemmingen; uitklapbaar
   met alle moties per dossier (`stemBlok()`, `#agenda/s-<datum>`).
+- Dinsdag (sinds 15 dec 2026): vragenuur, stemmingen en regeling van werkzaamheden zijn één regel `p-<datum>` uit `data/tk/plenair.json` (`tijdlijn()`, `plenairBlok()`,
+  lijsten via `stemLijst()` en `vragenLijst()`); `stemItems()` slaat die dagen over, `#agenda/s-<datum>` en `#agenda/v-<datum>` openen `p-<datum>`. Elke komende dinsdag
+  buiten een reces die nog niet is gepubliceerd krijgt een plaatshouder (`plaatshouder: true`), niet in Komt eraan. Het filter Type leest `i.types`.
 - Termijnen (`termijn()`) staan sinds 24 nov 2026 alleen nog in "Volgende stap" (`faseBlok()`), niet op Agenda en in Komt eraan.
 - De titel van een regel die uitklapt is tekst en klapt uit; de link naar tweedekamer.nl staat in de inhoud.
 - Werkbalk: zoekveld (titel, commissie, type) en filters Type, Commissie en Onderwerp (`AGENDA_FILTERS`; meerdere
   waarden; geen filter op samenvatting), in de URL (bv. `#agenda?onderwerp=adaptatie&type=Commissiedebat&q=water&terugblik=1`).
-  Een klik op een onderwerplabel zet dat onderwerp aan of uit.
+  Een klik op een onderwerplabel zet het thema ervan aan of uit.
 - Vergaderingen zonder samenvatting met agendapunten en/of moties klappen uit met één knop ("Toon agenda (n punten)",
   "Toon n moties", "Toon agenda en n moties"; `agendaBlok(a, id, ms)`/`agendapuntenBlok()`/`deelnemersBlok()`).
   Toezeggingen uit het register staan tussen agendapunten en moties (25 nov 2026); is er niets anders, dan heet de knop "Toon n toezeggingen".
@@ -232,8 +236,9 @@ ontbreekt; voetnoten in een kaartje bij het cijfer; vanaf 3 tussenkoppen een inh
   Kamerstuknummer; moties en amendementen met uitslag of stemmingsdatum; per Kamerstukdossier een link naar `#moties?q=<nummer>`.
 - Procedurevergaderingen (sinds 27 nov 2026, `procedurevergaderingen()` in de pipeline): type "Procedurevergadering", alleen op Agenda (niet in
   Komt eraan). Uitgeklapt per agendapunt het besluit ("Voorstel" bij een geplande vergadering; `besluitPunt()`), met een link naar de brief
-  op de site (`stukVanZaak()`), en onderaan de besluitenlijst in de documentweergave. Onderwerpen: die van de brieven op de agenda, niet van de
-  agendapunten. Bij een Kamerbrief staat het besluit in de details als "Besluit commissie" (veld `besluiten` in `stukken.json`).
+  op de site (`stukVanZaak()`; anders `ap.link`, tweedekamer.nl), en onderaan de besluitenlijst in de documentweergave. Onderwerpen: die van de brieven op de agenda, niet van de
+  agendapunten. In de overzichten ter informatie linkt een regel naar de activiteit of het dossier (`overzichtLink()` in `regels.js`:
+  alleen bij precies één treffer op titel, met datum ook op dag en tijd). Bij een Kamerbrief staat het besluit in de details als "Besluit commissie" (veld `besluiten` in `stukken.json`).
 - Zaal (`zaal`, vaak leeg; plenair = "Plenaire zaal"), label Besloten, en bij openbare vergaderingen van vandaag "Live op Debat Direct".
 - Samenvattingen klappen uit ("Toon samenvatting", of een klik op de regel); bij meer activiteiten staat ze bij de hoofdactiviteit en verwijzen de
   andere ernaar. Samenvatting in twee kolommen: inhoud links, agendapunten en deelnemers rechts.

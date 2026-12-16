@@ -61,7 +61,7 @@
       <p class="peil">Zaak ${esc(z.nummer)}${z.document ? ` · document ${esc(z.document)}` : ""}</p>
     </div>`;
   }
-  // stemverhouding in zetels met een balk (voor inkt, tegen lijn), dan per fractie op alfabet (gelijk gewicht) wat ze stemde
+  // stemverhouding in zetels met een balk (voor groen, tegen rood), dan twee kolommen: voor links, tegen rechts, fracties op alfabet (gelijk gewicht)
   function stemmingBlok(z) {
     const b = [...z.besluiten].reverse().find((x) => x.stemmen.length), t = z.stemtelling;
     if (!b || !t) return S.regels.stemStand(z, VANDAAG).dag ? "" : `<p class="muted">Nog niet gestemd</p>`;
@@ -70,16 +70,22 @@
     for (const st of b.stemmen) {
       if (!per.has(st.fractie)) per.set(st.fractie, {});
       const f = per.get(st.fractie);
-      f[st.soort] = (f[st.soort] || 0) + (st.zetels || 1);
+      // fractiestemming: één regel met de zetels; hoofdelijk (naam is een Kamerlid): elke regel is één zetel, de zetels in de data zijn die van de hele fractie
+      f[st.soort] = (f[st.soort] || 0) + (st.naam === st.fractie ? st.zetels || 1 : 1);
     }
-    const niet = [...per.values()].reduce((n, f) => n + (f["Niet deelgenomen"] || 0), 0);
-    const woord = (f) => { const ks = Object.keys(f); return ks.length === 1 ? ks[0] : `Verdeeld: ${ks.map((k) => `${nl(f[k])} ${k.toLowerCase()}`).join(", ")}`; };
-    const zetels = (f) => Object.values(f).reduce((a, x) => a + x, 0);
+    const fracties = [...per].sort((a, c) => nlSort.compare(a[0], c[0]));
+    // verdeeld: leden van één fractie stemden voor én tegen; een afwezig lid maakt een fractie niet verdeeld
+    const kolom = (soort, kop) => {
+      const rijen = fracties.filter(([, f]) => f[soort]).map(([naam, f]) =>
+        `<li><span class="fnaam">${esc(naam)}${f.Voor && f.Tegen ? ` <span class="muted">(verdeeld)</span>` : ""}</span> <span class="muted">${nl(f[soort])}</span></li>`);
+      return `<div><h4 class="mtelling">${kop}</h4>${rijen.length ? `<ul class="fstemmen" aria-label="Fracties die ${kop.toLowerCase()} stemden">${rijen.join("")}</ul>` : `<p class="muted">Geen fracties</p>`}</div>`;
+    };
+    const niet = fracties.filter(([, f]) => f["Niet deelgenomen"]).map(([naam, f]) => `${esc(naam)} (${nl(f["Niet deelgenomen"])})`);
     return `<div class="mstemming">
-      <div class="stembalk-kop"><span>Voor ${nl(t.voor)}</span>${niet ? `<span class="muted">${nl(niet)} niet deelgenomen</span>` : ""}<span>Tegen ${nl(t.tegen)}</span></div>
+      <div class="stembalk-kop"><span>Voor ${nl(t.voor)}</span><span>Tegen ${nl(t.tegen)}</span></div>
       <div class="stembalk" style="--voor: ${+t.voor}; --tegen: ${+t.tegen}" aria-hidden="true"><span class="voor"></span><span class="tegen"></span></div>
-      <ul class="fstemmen" aria-label="Stemming per fractie">${[...per].sort((a, c) => nlSort.compare(a[0], c[0])).map(([naam, f]) =>
-        `<li><span class="fnaam">${esc(naam)} <span class="muted">${nl(zetels(f))}</span></span><span>${esc(woord(f))}</span></li>`).join("")}</ul>
+      <div class="fkolommen">${kolom("Voor", "Voor")}${kolom("Tegen", "Tegen")}</div>
+      ${niet.length ? `<p class="muted">Niet deelgenomen: ${niet.join(", ")}</p>` : ""}
     </div>`;
   }
   // waar de motie bij hoort, altijd in deze volgorde: het wetsvoorstel op de site, de vergadering, de stemming, de andere moties bij het Kamerstuk

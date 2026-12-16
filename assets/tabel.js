@@ -304,6 +304,6 @@
   }
   const fractieFilter = (label, indieners) => ({ label, waarden: (z) => uniek(indieners(z).map((i) => fractie(i.fractie)).filter(Boolean)), orde: opVolgorde([]), tekst: (v) => esc(v) });
 
-  window.MRTabel = { nlSort, opVolgorde, leegCel, rijTitel, statusPunt, hashQuery, tagKolom, tagFilter, onderwerpFilter, tagCel, tabelStaat, tabelQuery, tabelPast, tabelGefilterd,
+  window.MRTabel = { nlSort, opVolgorde, leegCel, rijTitel, statusPunt, hashQuery, tagKolom, tagFilter, tagCel, tabelStaat, tabelQuery, tabelPast, tabelGefilterd,
     werkbalk, tekenWerkbalk, bindWerkbalk, meldAantal, tabelPagina, paginaKop, kruimel, itemHref, schakelaar, KOLOMMEN, kolomVan, kolomPagina, fractieFilter };
 })();

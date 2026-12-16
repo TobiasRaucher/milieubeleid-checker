@@ -287,5 +287,61 @@ gelijk([fetch_tk.komende_pv(_pv("LVVN", "2027-01-13T09:00:00Z"), _kc, "2026-12-1
         fetch_tk.komende_pv(_pv("LVVN", None), _kc, "2026-12-15"), fetch_tk.komende_pv(_pv("LVVN", "2027-01-13"), {}, "2026-12-15")],
        [True, True, False, False, False, False], "komende_pv")
 
+# algemene punten van een procedurevergadering: blijven altijd, ook met een zaak, maar houden een vergadering niet vast
+AP = fetch_tk.algemeen_punt
+_rx = fetch_tk.regex(fetch_tk.CONFIG["procedurevergaderingen"]["algemenePunten"])
+_zv = [{"Soort": "Verzoek bij commissie-regeling van werkzaamheden"}]
+gelijk([AP({"Onderwerp": "Overig", "Zaak": _zv}, _rx), AP({"Onderwerp": "Commissie-regeling van werkzaamheden"}, _rx),
+        AP({"Onderwerp": "Verzoeken voor de regeling van werkzaamheden"}, _rx),
+        AP({"Onderwerp": "Nota van wijziging inzake Wijziging van de begrotingsstaten van Defensie"}, _rx),
+        AP({"Onderwerp": "Reactie op het verzoek van het lid X, gedaan tijdens de regeling van werkzaamheden"}, _rx)],
+       [True, True, True, True, False], "algemeen_punt")
+_ap = lambda v, o, *zaken: {"Volgorde": v, "Onderwerp": o, "Zaak": [dict(z) for z in zaken], "Besluit": []}
+_zk = lambda n, soort="Brief", docs=(): {"Nummer": n, "Soort": soort, "Document": list(docs)}
+_pva = lambda nr, *punten: {"Id": nr, "Nummer": nr, "Soort": "Procedurevergadering", "Voortouwafkorting": "BiZa", "Datum": "2026-12-01T10:00:00Z", "Status": "Uitgevoerd", "Agendapunt": list(punten)}
+_alg = _ap(1, "Commissie-regeling van werkzaamheden", {**_zk("Z1", "Verzoek bij commissie-regeling van werkzaamheden"), "Document": [{"DocumentNummer": "2026D1", "Soort": "Brief", "Datum": "2026-12-01"}]})
+_oud_odata = fetch_tk.odata
+fetch_tk.odata = lambda naam, params, max_pages=None: [_pva("A1", _alg, _ap(2, "Begrotingsstaten Defensie", _zk("Z2"))),
+                                                       _pva("A2", _alg, _ap(2, "Begrotingsstaten Defensie", _zk("Z2")), _ap(3, "Verzoek over zaak Z3", _zk("Z3")))]
+_pv = fetch_tk.procedurevergaderingen({"BiZa": ["ruimte-mobiliteit"]}, "2026-09-01", {"Z3"}, S)
+fetch_tk.odata = _oud_odata
+gelijk([(a["Nummer"], [p["volgorde"] for p in a["agendapunten"]]) for a in _pv], [("A2", [1, 2, 3])], "procedurevergadering: alleen algemene punten valt weg, met een gevolgde zaak blijft alles")
+gelijk(_pv[0]["agendapunten"][0]["link"], "https://www.tweedekamer.nl/kamerstukken/detail?id=Z1&did=2026D1", "punt met link")
+gelijk(_pv[0]["agendapunten"][1]["link"], None, "punt zonder documenten: geen link")
+gelijk(all(p["stukken"] == [] for p in _pv[0]["agendapunten"]), True, "punten vullen stukken niet")
+
+# kies_doc: de brief gaat voor; anders het nieuwste stuk dat geen bijlage is; anders None
+_d = lambda n, soort, datum: {"DocumentNummer": n, "Soort": soort, "Datum": datum}
+gelijk([(fetch_tk.kies_doc(x) or {}).get("DocumentNummer") for x in (
+    [_d("a", "Bijlage", "2026-12-03"), _d("b", "Brief regering", "2026-12-01"), _d("c", "Brief commissie", "2026-12-02")],
+    [_d("a", "Bijlage", "2026-12-03"), _d("b", "Motie", "2026-12-01"), _d("c", "Nota", "2026-12-02")],
+    [_d("a", "Bijlage", "2026-12-03")], [])], ["b", "c", "a", None], "kies_doc")
+
+# dinsdagen in de plenaire zaal: alleen dinsdag, aantallen per onderdeel, video van Debat Direct
+_zs = lambda *n: [{"Nummer": x, "Soort": "Motie" if x[0] == "M" else "Amendement" if x[0] == "A" else "Overig"} for x in n]
+_pa = lambda nr, soort, datum, eind, *punten: {"Nummer": nr, "Soort": soort, "Datum": datum, "Eindtijd": eind, "Status": "Gepland",
+                                               "Agendapunt": [{"Volgorde": i + 1, "Onderwerp": f"punt {i + 1}", "Noot": None, "Zaak": z} for i, z in enumerate(punten)]}
+_dd = lambda naam, soort, start, slug: {"name": naam, "debateType": soort, "startsAt": start, "slug": slug, "debateDate": "2026-12-15", "categoryIds": ["overig"], "locationId": "plenaire-zaal"}
+_deb = [_dd("Regeling van werkzaamheden (stemmingen)", "Regeling van werkzaamheden", "2026-12-15T15:03:33+0100", "regeling-15-03"),
+        _dd("Regeling van werkzaamheden", "Regeling van werkzaamheden", "2026-12-15T15:51:11+0100", "regeling-15-51"),
+        _dd("Vragenuur", "Vragenuur", "2026-12-15T14:00:13+0100", "vragenuur-14-01"),
+        {**_dd("Vragenuur", "Vragenuur", "2026-12-15T14:00:13+0100", "ander"), "locationId": "andere-zaal"}]
+gelijk([fetch_tk.kies_video(_deb, "Regeling van werkzaamheden", "15:30"), fetch_tk.kies_video(_deb, "Vragenuur", ""), fetch_tk.kies_video(_deb, "Stemmingen", "15:00")],
+       ["https://debatdirect.tweedekamer.nl/2026-12-15/overig/plenaire-zaal/regeling-15-51", "https://debatdirect.tweedekamer.nl/2026-12-15/overig/plenaire-zaal/vragenuur-14-01", None], "kies_video")
+fetch_tk.odata = lambda naam, params, max_pages=None: [
+    _pa("V1", "Vragenuur", "2026-12-15T14:00:00+01:00", "2026-12-15T15:00:00+01:00", _zs("Z1", "Z2", "Z3")),
+    _pa("S1", "Stemmingen", "2026-12-15T15:00:00+01:00", "2026-12-15T15:30:00+01:00", _zs("M1", "M2"), _zs("M1", "A1", "Z9")),
+    _pa("R1", "Regeling van werkzaamheden", "2026-12-15T15:30:00+01:00", "2026-12-15T16:00:00+01:00", _zs("Z5"), []),
+    _pa("R2", "Regeling van werkzaamheden", "2026-12-16T00:00:00+01:00", "2026-12-16T23:59:00+01:00", [])]  # woensdag
+_dd_oud = fetch_tk.debatdirect
+fetch_tk.debatdirect = lambda dag: _deb
+_dg = fetch_tk.plenaire_dinsdagen("2026-09-01", [])
+fetch_tk.debatdirect = _dd_oud
+fetch_tk.odata = _oud_odata
+gelijk([(d["datum"], [(x["soort"], x["tijd"], x["eind"], x["aantal"], bool(x["video"])) for x in d["delen"]]) for d in _dg],
+       [("2026-12-15", [("Vragenuur", "14:00", "15:00", 3, True), ("Stemmingen", "15:00", "15:30", 3, False), ("Regeling van werkzaamheden", "15:30", "16:00", 2, True)])],
+       "plenaire dinsdagen: alleen dinsdag, aantallen en video")
+gelijk([len(x["punten"]) for x in _dg[0]["delen"]], [0, 0, 2], "plenaire dinsdagen: punten alleen bij de regeling")
+
 print("\n".join(fouten) if fouten else "pipelinetest: goed")
 sys.exit(1 if fouten else 0)

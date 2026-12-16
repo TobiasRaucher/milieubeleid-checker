@@ -645,7 +645,8 @@
         "Nota Ruimte",
         "Omgevingswet",
         "geluidhinder",
-        "duurzame luchtvaart"
+        "duurzame luchtvaart",
+        "NPLV"
       ],
       "stukDossiers": [
         34682,
@@ -667,9 +668,11 @@
         "\\bwalstroom",
         "\\bvrachtwagenheffing",
         "\\bluchtvaart", "\\bvliegbelasting|\\bvliegtaks",
-        "\\bConnect.?NL\\b"
+        "\\bConnect.?NL\\b",
+        "\\bNPLV\\b|\\bleefbaarheid en veiligheid"
       ],
       "activiteitTrefwoorden": [
+        "\\bleefbaarheid en veiligheid",
         "\\bNota Ruimte",
         "\\bruimtelijke",
         "\\bOmgevingswet",
@@ -692,7 +695,8 @@
         "Luchtvaart",
         "luchtvaart",
         "Nota Ruimte",
-        "Omgevingswet"
+        "Omgevingswet",
+        "Leefbaarheid en Veiligheid"
       ]
     },
     "financien": {
@@ -808,10 +812,18 @@
     "nietOpCommissie": ["BiZa", "DEF"]
   },
   "procedurevergaderingen": {
-    "_uitleg": "Procedurevergaderingen van de commissies van de sectoren, met het besluit per agendapunt (sinds 27 nov 2026). Bij de commissies in allePunten alle punten met een besluit; bij de andere (brede) commissies alleen punten over een zaak die de checker volgt. Een komende vergadering (vandaag of later) van de commissies in komendAltijd blijft ook zonder zulke punten staan, omdat de agenda dan vaak nog niet is gepubliceerd (sinds 15 dec 2026). Commissies in uitsluiten nooit (EU: overzichten van BNC-fiches zijn EU-documenten, die komen later; Tobias, 7 dec 2026).",
+    "_uitleg": "Procedurevergaderingen van de commissies van de sectoren, met het besluit per agendapunt (sinds 27 nov 2026). Bij de commissies in allePunten alle punten met een besluit; bij de andere (brede) commissies alleen punten over een zaak die de checker volgt. Een komende vergadering (vandaag of later) van de commissies in komendAltijd blijft ook zonder zulke punten staan, omdat de agenda dan vaak nog niet is gepubliceerd (sinds 15 dec 2026). Algemene punten (algemenePunten: regeling van werkzaamheden, begrotingsstukken van de commissie zelf; ook met een zaak, bv. het verzoek bij de regeling) blijven altijd staan, maar houden een vergadering niet vast (sinds 15 dec 2026). Commissies in uitsluiten nooit (EU: overzichten van BNC-fiches zijn EU-documenten, die komen later; Tobias, 7 dec 2026).",
     "uitsluiten": ["EU"],
     "allePunten": ["K&GG"],
-    "komendAltijd": ["LVVN", "I&W", "VRO"]
+    "komendAltijd": ["LVVN", "I&W", "VRO"],
+    "algemenePunten": [
+      "^((overzicht\\s+)?verzoek(en)?\\s+(bij|voor)\\s+(de\\s+)?)?commissie-?\\s?regeling van werkzaamheden",
+      "^verzoeken voor de regeling van werkzaamheden",
+      "begrotingssta(at|ten)",
+      "^schriftelijke antwoorden op vragen gesteld tijdens .*begroting",
+      "suppletoire begroting",
+      "slotwet"
+    ]
   },
   "voorhang": {
     "_uitleg": "Welke Kamerbrieven (soort Brief regering) een ontwerp-AMvB in voorhang melden (pagina AMvB's, assets/regels.js voorhang()). Elk woord is een reguliere uitdrukking, hoofdletterongevoelig, gezocht in onderwerp en titel; een brief telt als de titel een woord uit woorden heeft en geen woord uit niet.",

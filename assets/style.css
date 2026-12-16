@@ -329,7 +329,6 @@ button.tchip[aria-pressed="true"] { background: var(--accent); border-color: var
 .knop:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .linkknop { position: relative; background: none; border: 0; color: var(--muted); font: inherit; font-size: var(--t-13); text-decoration: underline; text-decoration-color: var(--line-sterk); text-underline-offset: 3px; cursor: pointer; padding: 4px; line-height: 18px; transition: transform var(--d-kort) var(--ease); }
 .linkknop:hover { color: var(--accent); text-decoration-color: currentColor; }
-.linkknop.inklap { margin: 8px 0 0 -4px; }
 .uitvoet { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 24px; margin-top: 8px; font-size: var(--t-13); }
 
 /* velden en keuzelijsten: één stijl voor alle filters */
@@ -564,14 +563,15 @@ tr.detail.weg { animation: uitgang var(--d-kort) var(--ease) both; pointer-event
 .mstemmen { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 32px; }
 .mstemmen .k { color: var(--ink); font-weight: 500; }
 /* lijstje in een uitgeklapte rij: laatste stappen (Wetgeving), antwoorden (Kamervragen), Kamerstuk (Kamerbrieven) */
-/* stemming: de verhouding in zetels als balk (voor inkt, tegen lijn; geen rood, geen partijkleur), dan per fractie op alfabet */
+/* stemming: de verhouding in zetels als balk (voor groen, tegen rood; Tobias, 15 dec 2026), dan twee kolommen: voor links, tegen rechts */
 .stembalk-kop { display: flex; justify-content: space-between; gap: 16px; max-width: 480px; color: var(--ink); font-weight: 500; font-variant-numeric: tabular-nums; }
-.stembalk-kop .muted { font-weight: 400; }
 .stembalk { display: flex; gap: 2px; max-width: 480px; height: 4px; }
-.stembalk .voor { flex: var(--voor) 1 0; background: var(--ink); }
-.stembalk .tegen { flex: var(--tegen) 1 0; background: var(--line-sterk); }
-.fstemmen { list-style: none; margin: 8px 0 0; padding: 0; columns: 2; column-gap: 32px; max-width: 640px; }
-.fstemmen li { display: flex; justify-content: space-between; gap: 16px; padding: 4px 0; border-bottom: 1px solid var(--line); break-inside: avoid; }
+.stembalk .voor { flex: var(--voor) 1 0; background: var(--good); }
+.stembalk .tegen { flex: var(--tegen) 1 0; background: var(--bad); }
+.fkolommen { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; max-width: 640px; margin-top: 8px; }
+.fkolommen h4 { margin: 0 0 4px; font-size: inherit; line-height: inherit; }
+.fstemmen { list-style: none; margin: 0; padding: 0; }
+.fstemmen li { display: flex; justify-content: space-between; gap: 16px; padding: 4px 0; border-bottom: 1px solid var(--line); }
 .fstemmen .fnaam { color: var(--ink); }
 .mp-body { margin-top: 24px; }
 .mstappen { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }

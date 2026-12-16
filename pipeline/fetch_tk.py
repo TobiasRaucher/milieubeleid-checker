@@ -269,7 +269,8 @@ def activiteiten(commissies, start, plenaire_termen):
 
 PV_EXPAND = (
     "Agendapunt($filter=Verwijderd eq false;$select=Volgorde,Onderwerp,GewijzigdOp,Noot;"
-    "$expand=Besluit($filter=Verwijderd eq false;$select=BesluitTekst,Status),Zaak($select=Nummer)),"
+    "$expand=Besluit($filter=Verwijderd eq false;$select=BesluitTekst,Status),"
+    "Zaak($select=Nummer,Soort;$expand=Document($filter=Verwijderd eq false;$select=DocumentNummer,Soort,Datum))),"
     "Document($filter=Verwijderd eq false and Soort eq 'Besluitenlijst procedurevergadering';$select=Id,DocumentNummer,ContentType)"
 )
 
@@ -280,6 +281,23 @@ def komende_pv(a, cfg, vandaag):
     return a.get("Voortouwafkorting") in cfg.get("komendAltijd", []) and (a.get("Datum") or "")[:10] >= vandaag
 
 
+def algemeen_punt(ap, rx):
+    """Een algemeen punt van een commissie (regeling van werkzaamheden, begrotingsstukken van de commissie zelf): blijft altijd staan, ook
+    als de Kamer er een zaak aan hangt (bij de regeling een zaak van soort 'Verzoek bij commissie-regeling van werkzaamheden'). `rx`: algemenePunten uit config.json."""
+    return any(z.get("Soort") == "Verzoek bij commissie-regeling van werkzaamheden" for z in ap.get("Zaak") or []) \
+        or bool(rx and rx.search(ap.get("Onderwerp") or ""))
+
+
+def punt_link(ap):
+    """Link naar tweedekamer.nl van het eerste document van de eerste zaak met documenten; anders None. Geen `stukken`: dat veld
+    zou moties aan een procedurevergadering hangen (`ingediendBij()`, `kamerstukkenVan()`)."""
+    for z in ap.get("Zaak") or []:
+        d = kies_doc(z.get("Document") or [])
+        if d:
+            return f"https://www.tweedekamer.nl/kamerstukken/detail?id={z.get('Nummer')}&did={d.get('DocumentNummer')}"
+    return None
+
+
 def procedurevergaderingen(com_sectoren, start, relevant, sect):
     """Procedurevergaderingen van de gevolgde commissies met het besluit per agendapunt (Tobias, 27 nov 2026).
     Een besluit met Status 'Voorstel' (geplande vergadering) heet op de site 'Voorstel'. Bij een brede commissie (alle behalve
@@ -287,6 +305,7 @@ def procedurevergaderingen(com_sectoren, start, relevant, sect):
     sector in het onderwerp, plus de algemene punten zonder zaak (regeling van werkzaamheden, stand van zaken wetgeving;
     Tobias, 11 dec 2026); een vergadering zonder punten over een zaak valt weg, behalve een komende van `komendAltijd` (config). `puntenTotaal`: alle punten van de agenda."""
     cfg = CONFIG.get("procedurevergaderingen") or {}
+    rx_alg = regex(cfg.get("algemenePunten", []))
     voortouw = " or ".join(f"Voortouwafkorting eq '{c}'" for c in com_sectoren)
     rec = odata("Activiteit", {
         "$filter": f"Verwijderd eq false and Soort eq 'Procedurevergadering' and ({voortouw}) and Datum ge {start}T00:00:00Z",
@@ -297,7 +316,7 @@ def procedurevergaderingen(com_sectoren, start, relevant, sect):
         if act_status(a) in ("Geannuleerd", "Verplaatst"):
             continue
         alles = a.get("Voortouwafkorting") in cfg.get("allePunten", [])
-        punten = []
+        punten, raak = [], False
         for ap in sorted(a.get("Agendapunt") or [], key=lambda x: x.get("Volgorde") or 0):
             zaken = [z["Nummer"] for z in ap.get("Zaak") or [] if z.get("Nummer")]
             teksten = []
@@ -305,13 +324,15 @@ def procedurevergaderingen(com_sectoren, start, relevant, sect):
                 t = (b.get("BesluitTekst") or "").strip()
                 if t and t not in teksten:
                     teksten.append(t)
-            # algemene punten (zonder zaak) blijven staan; een punt over een zaak alleen als de zaak gevolgd wordt of het onderwerp past
-            if zaken and not (alles or any(z in relevant for z in zaken) or sect.op_trefwoord(sect.schoon(ap.get("Onderwerp") or ""))):
+            # algemene punten (zonder zaak, of volgens `algemenePunten`) blijven staan; een punt over een zaak alleen als de zaak gevolgd wordt of het onderwerp past
+            inhoud = bool(zaken) and (alles or any(z in relevant for z in zaken) or bool(sect.op_trefwoord(sect.schoon(ap.get("Onderwerp") or ""))))
+            if zaken and not (inhoud or algemeen_punt(ap, rx_alg)):
                 continue
+            raak = raak or inhoud  # alleen een punt over iets wat we volgen houdt de vergadering vast, geen algemeen punt
             voorstel = all(b.get("Status") == "Voorstel" for b in ap.get("Besluit") or [])
             punten.append({"volgorde": ap.get("Volgorde"), "onderwerp": ap.get("Onderwerp"), "noot": noot_tekst(ap.get("Noot")), "zaken": zaken,
-                           "besluiten": teksten, "voorstel": voorstel, "stukken": []})
-        if not any(p["zaken"] for p in punten) and not alles and not komende_pv(a, cfg, vandaag):
+                           "besluiten": teksten, "voorstel": voorstel, "stukken": [], "link": punt_link(ap)})
+        if not raak and not alles and not komende_pv(a, cfg, vandaag):
             continue
         out = {k: a.get(k) for k in ["Id", "Nummer", "Soort", "Onderwerp", "Datum", "Aanvangstijd", "Eindtijd", "Locatie", "Status",
                                      "Voortouwnaam", "Voortouwafkorting", "Besloten", "Noot"]}
@@ -444,20 +465,23 @@ def noot_tekst(html):
     return "\n".join(r for r in regels if r) or None
 
 
+def kies_doc(documenten):
+    """Het document van een zaak dat telt: de brief zelf (zoals op tweedekamer.nl); anders het nieuwste stuk dat geen bijlage is; zonder documenten None."""
+    brieven = [d for d in documenten if (d.get("Soort") or "").lower().startswith("brief")]
+    if brieven:
+        return brieven[0]
+    rest = sorted([d for d in documenten if d.get("Soort") != "Bijlage"] or documenten, key=lambda d: d.get("Datum") or "", reverse=True)
+    return rest[0] if rest else None
+
+
 def normaliseer_activiteit(a):
     agendapunten = []
     for ap in sorted(a.get("Agendapunt") or [], key=lambda x: x.get("Volgorde") or 0):
         stukken = []
         for z in ap.get("Zaak") or []:
-            alle = z.get("Document") or []
-            # voorkeur: de brief zelf (zoals op tweedekamer.nl); anders het nieuwste stuk dat geen bijlage is
-            brieven = [d for d in alle if (d.get("Soort") or "").lower().startswith("brief")]
-            if brieven:
-                docs = brieven[:1]
-            else:
-                rest = sorted([d for d in alle if d.get("Soort") != "Bijlage"] or alle, key=lambda d: d.get("Datum") or "", reverse=True)
-                docs = rest[:1]
-            stukken += [_stuk(d, z) for d in docs]
+            d = kies_doc(z.get("Document") or [])
+            if d:
+                stukken.append(_stuk(d, z))
         agendapunten.append({"volgorde": ap.get("Volgorde"), "onderwerp": ap.get("Onderwerp"), "noot": noot_tekst(ap.get("Noot")), "stukken": stukken})
     actoren = sorted(a.get("ActiviteitActor") or [], key=lambda x: x.get("Volgorde") or 0)
     bewinds = [{"naam": x["ActorNaam"], "functie": x.get("Functie")} for x in actoren if "bewindspersoon" in (x.get("Relatie") or "").lower()]
@@ -1406,6 +1430,74 @@ def alleen_gevolgd(stem_data, zaken):
     return {n: d for n, d in stem_data.items() if n in gevolgd} if stem_data else stem_data
 
 
+PLENAIRE_DELEN = ("Vragenuur", "Stemmingen", "Regeling van werkzaamheden")
+
+
+def kies_video(debatten, soort, tijd):
+    """Adres op Debat Direct van het plenaire onderdeel `soort`: zaal en soort kloppen en de naam is niet de aankondiging voor de
+    stemmingen ("Regeling van werkzaamheden (stemmingen)"); bij meer treffers die met de begintijd het dichtst bij `tijd` ("HH:MM", of leeg)."""
+    min_ = lambda t: int(t[:2]) * 60 + int(t[3:5])
+    kand = [d for d in debatten if d.get("locationId") == "plenaire-zaal" and d.get("debateType") == soort
+            and "(stemmingen)" not in (d.get("name") or "").lower()]
+    if not kand:
+        return None
+    d = min(kand, key=lambda d: abs(min_(d["startsAt"][11:16]) - min_(tijd)) if tijd else 0)
+    return f"https://debatdirect.tweedekamer.nl/{d['debateDate']}/{d['categoryIds'][0]}/{d['locationId']}/{d['slug']}"
+
+
+def debatdirect(dag):
+    """De debatten van een dag volgens Debat Direct ([] als de dag er niet is of het ophalen mislukt: de run gaat door).
+    Alleen de pipeline kan dit lezen: de bron stuurt geen CORS-header."""
+    try:
+        data = bron.get(f"https://cdn.debatdirect.tweedekamer.nl/api/agenda/{dag}", accept="application/json", timeout=20, pogingen=2, geen=(403, 404))
+        return json.loads(data).get("debates") or [] if data else []
+    except Exception as e:
+        log(f"    Debat Direct {dag}: {e}")
+        return []
+
+
+def plenaire_dinsdagen(start, oud):
+    """Elke dinsdag in de plenaire zaal: vragenuur, stemmingen en regeling van werkzaamheden (Tobias, 15 dec 2026), nieuwste dag eerst.
+    Per onderdeel `aantal` (zaken, moties en amendementen, of punten), bij de regeling de `punten`, en `video` op Debat Direct.
+    Debat Direct alleen voor dagen vanaf gisteren en voor oudere dagen zonder video in `oud` (data van de vorige run); anders komt de video uit `oud`."""
+    rec = odata("Activiteit", {
+        "$filter": "Verwijderd eq false and (" + " or ".join(f"Soort eq '{x}'" for x in PLENAIRE_DELEN)
+                   + f") and (Status eq 'Gepland' or Status eq 'Uitgevoerd') and Datum ge {start}T00:00:00Z",
+        "$select": "Nummer,Soort,Datum,Eindtijd,Status",
+        "$expand": "Agendapunt($filter=Verwijderd eq false;$select=Volgorde,Onderwerp,Noot;$expand=Zaak($select=Nummer,Soort))",
+        "$orderby": "Datum"})
+    gisteren = (datetime.now(ZoneInfo("Europe/Amsterdam")).date() - timedelta(days=1)).isoformat()
+    vorig = {d["datum"]: {x["nummer"]: x.get("video") for x in d["delen"]} for d in oud or []}
+    dagen = {}
+    for a in rec:
+        dag = (a.get("Datum") or "")[:10]
+        if dag and date.fromisoformat(dag).weekday() == 1:  # dinsdag
+            dagen.setdefault(dag, []).append(a)
+    uit = []
+    for dag in sorted(dagen, reverse=True):
+        eerder = vorig.get(dag, {})
+        debatten = debatdirect(dag) if dag >= gisteren or not any(eerder.values()) else []
+        delen = []
+        for a in sorted(dagen[dag], key=lambda a: a["Datum"]):
+            punten = sorted(a.get("Agendapunt") or [], key=lambda x: x.get("Volgorde") or 0)
+            zaken = [z for p in punten for z in p.get("Zaak") or []]
+            if a["Soort"] == "Stemmingen":
+                aantal = len({z["Nummer"] for z in zaken if z.get("Soort") in ("Motie", "Amendement")})
+            elif a["Soort"] == "Vragenuur":
+                aantal = len({z["Nummer"] for z in zaken})
+            else:
+                aantal = len(punten)
+            tijd = a["Datum"][11:16]  # Nederlandse tijd; 00:00 en 23:59 zijn geen tijden
+            eind = (a.get("Eindtijd") or "")[11:16]
+            tijd, eind = ("" if t in ("00:00", "23:59") else t for t in (tijd, eind))
+            delen.append({"soort": a["Soort"], "nummer": a["Nummer"], "tijd": tijd, "eind": eind, "status": a["Status"], "aantal": aantal,
+                          "punten": [{"volgorde": p.get("Volgorde"), "onderwerp": p.get("Onderwerp"), "noot": noot_tekst(p.get("Noot")),
+                                      "zaken": [z["Nummer"] for z in p.get("Zaak") or []]} for p in punten] if a["Soort"] == PLENAIRE_DELEN[2] else [],
+                          "video": kies_video(debatten, a["Soort"], tijd) or eerder.get(a["Nummer"])})
+        uit.append({"datum": dag, "delen": delen})
+    return uit
+
+
 def alleen_begrotingen():
     lijst = begrotingsstukken()
     schrijf("begrotingen.json", lijst, leeg=True)
@@ -1567,6 +1659,12 @@ def main():
     n["aantalAmvbs"] = schrijf("amvbs.json", stap("AMvB's", amvbs, start, sect, anders=[]))
     # 16. petitie-aanbiedingen (data/tk/petities.json)
     n["aantalPetities"] = schrijf("petities.json", stap("petities", petities, start, anders=[]))
+    # 17. de dinsdagen in de plenaire zaal (data/tk/plenair.json); oud: de video's van de vorige run
+    try:
+        oud_plenair = json.loads((OUT / "plenair.json").read_text(encoding="utf-8"))
+    except (FileNotFoundError, json.JSONDecodeError):
+        oud_plenair = []
+    schrijf("plenair.json", stap("plenair", plenaire_dinsdagen, start, oud_plenair, anders=[]))
     # aantallen: wat nu in de bestanden staat; een mislukte stap laat de vorige data staan en staat in fouten
     schrijf("meta.json", {
         "bijgewerkt": datetime.now(timezone.utc).isoformat(timespec="seconds"),

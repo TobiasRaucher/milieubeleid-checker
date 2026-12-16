@@ -161,6 +161,13 @@ Elk met het hoofddocument (memorie van toelichting of jaarverslag) met `zaak`, `
 
 - `amvbs()`: Staatsblad via `sru()` (`w.publicatienaam==Staatsblad AND dt.date>=<startdatum>`), alleen titels die met "Besluit van" beginnen (geen wetten of koninklijke besluiten) en met een sectortrefwoord in de titel. Velden: `id` (bv. `stb-2026-401`), `datum`, `titel`, `onderwerp` en `besluit` (`amvb_delen()`: wat na "houdende" of "tot" komt, zonder KetenID; de eerste gewijzigde Besluit-naam), `sectoren`, `link`.
 
+## Dinsdagen in de plenaire zaal (`data/tk/plenair.json`, stap 17, sinds 15 dec 2026)
+
+- `plenaire_dinsdagen()`: per dinsdag vragenuur, stemmingen en regeling van werkzaamheden met tijd, aantal en (regeling) punten. Soms twee rondes stemmingen op een dag.
+- `video` is het exacte adres op Debat Direct (`debatdirect()`, `kies_video()`); een adres met alleen de datum geeft daar "Debat niet gevonden". De bron heeft geen
+  CORS-header, dus alleen de pipeline kan hem lezen. Lukt dat niet, dan gaat de run door en blijft de vorige video staan.
+- NPLV (Nationaal Programma Leefbaarheid en Veiligheid) hoort bij `ruimte-mobiliteit` (Tobias, 15 dec 2026).
+
 ## Petities (`data/tk/petities.json`, stap 16, sinds 12 dec 2026)
 
 - `petities()`: activiteiten van soort `Petitie` vanaf de startdatum, binnen als het onderwerp een sectortrefwoord heeft of de voortouwcommissie wordt gevolgd. `petitie_delen()` haalt titel en organisatie uit het onderwerp ("Petitie WISE inzake X", "Petitie 'X' door Y", "namens de Y"); zonder organisatie is die `null`. Velden: `id` (activiteitnummer), `datum`, `titel`, `organisatie`, `onderwerp`, `commissie`, `status`, `link`.
@@ -187,7 +194,9 @@ Elk met het hoofddocument (memorie van toelichting of jaarverslag) met `zaak`, `
 
 - Procedurevergaderingen van alle commissies van de sectoren, in `activiteiten.json` met per agendapunt `besluiten` (teksten),
   `voorstel` (true bij een geplande vergadering: dan is het een voorstel) en `zaken`, plus `besluitenlijst` (`docId`, PDF).
-  Punten zonder besluit (brievenlijsten, overzichten) vallen weg.
+  `link`: tweedekamer.nl-adres van het eerste stuk, voor een punt waarvan de brief niet op de site staat. Niet in `stukken`: daar hangt `ingediendBij()` moties aan.
+- Algemene punten blijven altijd staan (sinds 15 dec 2026, Tobias; `algemeen_punt()`): punten zonder zaak, de commissie-regeling van werkzaamheden (aan de
+  soort van de zaak) en wat past bij `procedurevergaderingen.algemenePunten` in `config.json` (begrotingsstukken van de commissie). Ze houden een vergadering zonder gevolgde zaak niet vast.
 - K&GG (`procedurevergaderingen.allePunten` in `config.json`): alle punten. Bij de brede commissies (I&W, LVVN, VRO, FIN) alleen punten
   over een zaak die de checker volgt (stuk, commissieverzoek, motie of wet); zonder zulke punten valt de vergadering weg,
   behalve een komende (vandaag of later) van `procedurevergaderingen.komendAltijd` (LVVN, I&W, VRO; sinds 15 dec 2026: de agenda is vaak nog niet gepubliceerd).
