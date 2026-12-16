@@ -3540,7 +3540,7 @@
     "noot": null,
     "stukken": [
      {
-      "kamerstuk": null,
+      "kamerstuk": "28694-164",
       "soort": "Brief regering",
       "datum": "2026-12-02",
       "onderwerp": "Reactie op verzoek commissie over reactie Atelier Wolfstone m.b.t. gevolgen van PPWR voor pico -en nano ondernemers",
@@ -6599,8 +6599,11 @@
      "2026Z26942",
      "2024Z09210"
     ],
-    "besluiten": [],
-    "voorstel": true,
+    "besluiten": [
+     "Reeds aangemeld voor plenaire behandeling.",
+     "Betrekken bij de verdere behandeling van het wetsvoorstel."
+    ],
+    "voorstel": false,
     "stukken": [],
     "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z26942&did=2026D62349"
    },
@@ -6612,8 +6615,11 @@
      "2026Z27769",
      "2026Z23895"
     ],
-    "besluiten": [],
-    "voorstel": true,
+    "besluiten": [
+     "Betrekken bij de verdere behandeling van het wetsvoorstel.",
+     "Reeds aangemeld voor plenaire behandeling."
+    ],
+    "voorstel": false,
     "stukken": [],
     "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z27769&did=2026D64368"
    },
@@ -6636,8 +6642,10 @@
     "zaken": [
      "2026Z27674"
     ],
-    "besluiten": [],
-    "voorstel": true,
+    "besluiten": [
+     "Agenderen voor het commissiedebat Stikstof en mestbeleid op 10 maart 2027."
+    ],
+    "voorstel": false,
     "stukken": [],
     "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z27674&did=2026D64142"
    },
@@ -6660,8 +6668,10 @@
     "zaken": [
      "2026Z25997"
     ],
-    "besluiten": [],
-    "voorstel": true,
+    "besluiten": [
+     "Voor kennisgeving aangenomen."
+    ],
+    "voorstel": false,
     "stukken": [],
     "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z25997&did=2026D60256"
    },
@@ -6684,8 +6694,10 @@
     "zaken": [
      "2026Z26845"
     ],
-    "besluiten": [],
-    "voorstel": true,
+    "besluiten": [
+     "Voor kennisgeving aangenomen."
+    ],
+    "voorstel": false,
     "stukken": [],
     "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z26845&did=2026D62181"
    },
@@ -6696,8 +6708,10 @@
     "zaken": [
      "2026Z27857"
     ],
-    "besluiten": [],
-    "voorstel": true,
+    "besluiten": [
+     "Agenderen voor het commissiedebat Natuur op 10 juni 2027."
+    ],
+    "voorstel": false,
     "stukken": [],
     "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z27857&did=2026D64603"
    },
@@ -6720,8 +6734,10 @@
     "zaken": [
      "2026Z26653"
     ],
-    "besluiten": [],
-    "voorstel": true,
+    "besluiten": [
+     "Inbrengdatum voor het schriftelijk overleg vaststellen op 11 januari 2027 om 12.00 uur."
+    ],
+    "voorstel": false,
     "stukken": [],
     "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z26653&did=2026D61675"
    },
@@ -6732,8 +6748,10 @@
     "zaken": [
      "2026Z27104"
     ],
-    "besluiten": [],
-    "voorstel": true,
+    "besluiten": [
+     "Desgewenst betrokken bij het commissiedebat Natuur op 9 december 2026."
+    ],
+    "voorstel": false,
     "stukken": [],
     "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z27104&did=2026D62868"
    },
@@ -6744,8 +6762,10 @@
     "zaken": [
      "2026Z27203"
     ],
-    "besluiten": [],
-    "voorstel": true,
+    "besluiten": [
+     "Reeds geagendeerd voor het schriftelijk overleg Landbouw- en Visserijraad (december) op 7 december 2026."
+    ],
+    "voorstel": false,
     "stukken": [],
     "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z27203&did=2026D63102"
    },
@@ -6756,8 +6776,10 @@
     "zaken": [
      "2026Z27277"
     ],
-    "besluiten": [],
-    "voorstel": true,
+    "besluiten": [
+     "Reeds geagendeerd voor het schriftelijk overleg Landbouw- en Visserijraad (december) op 7 december 2026."
+    ],
+    "voorstel": false,
     "stukken": [],
     "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z27277&did=2026D63242"
    },
@@ -6768,8 +6790,10 @@
     "zaken": [
      "2026Z27280"
     ],
-    "besluiten": [],
-    "voorstel": true,
+    "besluiten": [
+     "Reeds geagendeerd voor het commissiedebat 9 december 2026."
+    ],
+    "voorstel": false,
     "stukken": [],
     "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z27280&did=2026D63259"
    },
@@ -6780,8 +6804,10 @@
     "zaken": [
      "2026Z27282"
     ],
-    "besluiten": [],
-    "voorstel": true,
+    "besluiten": [
+     "Reeds geagendeerd voor het commissiedebat 9 december 2026"
+    ],
+    "voorstel": false,
     "stukken": [],
     "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z27282&did=2026D63265"
    },
@@ -6792,8 +6818,10 @@
     "zaken": [
      "2026Z27283"
     ],
-    "besluiten": [],
-    "voorstel": true,
+    "besluiten": [
+     "Reeds geagendeerd voor het commissiedebat 9 december 2026"
+    ],
+    "voorstel": false,
     "stukken": [],
     "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z27283&did=2026D63268"
    },
@@ -6804,8 +6832,10 @@
     "zaken": [
      "2026Z27514"
     ],
-    "besluiten": [],
-    "voorstel": true,
+    "besluiten": [
+     "Betrokken bij het commissiedebat Natuur op 9 december 2026."
+    ],
+    "voorstel": false,
     "stukken": [],
     "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z27514&did=2026D63739"
    },
@@ -6816,8 +6846,10 @@
     "zaken": [
      "2026Z27998"
     ],
-    "besluiten": [],
-    "voorstel": true,
+    "besluiten": [
+     "Reeds geagendeerd voor het tweeminutendebat Landbouw- en Visserijraad (december) op 10 december 2026."
+    ],
+    "voorstel": false,
     "stukken": [],
     "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z27998&did=2026D64876"
    },
@@ -6830,12 +6862,22 @@
     "voorstel": true,
     "stukken": [],
     "link": null
+   },
+   {
+    "volgorde": 38,
+    "onderwerp": "Opnieuw inplannen werkbezoek De Borkeld",
+    "noot": "Besluit: Voor het werkbezoek naar het Natura 2000-gebied De Borkeld zal een nieuwe datum worden gezocht en deelname worden geïnventariseerd.",
+    "zaken": [],
+    "besluiten": [],
+    "voorstel": true,
+    "stukken": [],
+    "link": null
    }
   ],
-  "puntenTotaal": 36,
+  "puntenTotaal": 37,
   "bewindspersonen": [],
   "voorzitter": null,
-  "agendaGewijzigd": "2026-12-15",
+  "agendaGewijzigd": "2026-12-16",
   "deelnemers": [],
   "zaal": null,
   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A04232",

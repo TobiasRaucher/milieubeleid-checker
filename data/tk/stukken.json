@@ -1,5 +1,40 @@
 [
  {
+  "id": "2026D66977",
+  "docId": "262b0ce0-c8b6-47f0-8691-8fd2a7193a9e",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-16",
+  "titel": null,
+  "onderwerp": "Toekenning aanvraag Sociaal Klimaatfonds",
+  "zaak": "2026Z28823",
+  "ministerie": "Volkshuisvesting en Ruimtelijke Ordening",
+  "ondertekenaar": "E. Boekholt-O’Sullivan",
+  "functie": "minister van Volkshuisvesting en Ruimtelijke Ordening",
+  "kamerstuk": null,
+  "dossiers": [],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28823&did=2026D66977",
+  "bijlagen": [
+   {
+    "id": "2026D66979",
+    "titel": "Beslisnota bij Kamerbrief over toekenning aanvraag Sociaal Klimaatfonds",
+    "bestand": "PDF",
+    "docId": "72080120-0d38-4859-a597-f20d97b7ab49",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D66979"
+   },
+   {
+    "id": "2026D66978",
+    "titel": "Sociaal klimaatplan (artikel 6 lid 7)",
+    "bestand": "PDF",
+    "docId": "9a8e4924-89b6-40fb-b38c-d6636c900191",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D66978"
+   }
+  ]
+ },
+ {
   "id": "2026D66950",
   "docId": "5d0ff8ec-51a6-48db-89b6-9d1e40338348",
   "bestand": "DOCX",
@@ -1216,6 +1251,16 @@
     "docId": "41f98494-8534-403c-a3d3-dd787f987287",
     "link": "https://www.tweedekamer.nl/downloads/document?id=2026D64877"
    }
+  ],
+  "besluiten": [
+   {
+    "datum": "2026-12-16",
+    "activiteit": "2026A04232",
+    "commissie": "LVVN",
+    "teksten": [
+     "Reeds geagendeerd voor het tweeminutendebat Landbouw- en Visserijraad (december) op 10 december 2026."
+    ]
+   }
   ]
  },
  {
@@ -1415,6 +1460,16 @@
     "bestand": "PDF",
     "docId": "22be18f3-c03c-4ff0-ae9a-27767f422b62",
     "link": "https://www.tweedekamer.nl/downloads/document?id=2026D64604"
+   }
+  ],
+  "besluiten": [
+   {
+    "datum": "2026-12-16",
+    "activiteit": "2026A04232",
+    "commissie": "LVVN",
+    "teksten": [
+     "Agenderen voor het commissiedebat Natuur op 10 juni 2027."
+    ]
    }
   ]
  },
@@ -2090,6 +2145,16 @@
     "link": "https://www.tweedekamer.nl/downloads/document?id=2026D64143",
     "rapport": true
    }
+  ],
+  "besluiten": [
+   {
+    "datum": "2026-12-16",
+    "activiteit": "2026A04232",
+    "commissie": "LVVN",
+    "teksten": [
+     "Agenderen voor het commissiedebat Stikstof en mestbeleid op 10 maart 2027."
+    ]
+   }
   ]
  },
  {
@@ -2313,6 +2378,16 @@
     "docId": "bb337fa1-4545-4f13-a419-7be665345e76",
     "link": "https://www.tweedekamer.nl/downloads/document?id=2026D63740"
    }
+  ],
+  "besluiten": [
+   {
+    "datum": "2026-12-16",
+    "activiteit": "2026A04232",
+    "commissie": "LVVN",
+    "teksten": [
+     "Betrokken bij het commissiedebat Natuur op 9 december 2026."
+    ]
+   }
   ]
  },
  {
@@ -2472,6 +2547,16 @@
     "docId": "24a06012-cf1c-4a05-a056-53a3d80a8e6c",
     "link": "https://www.tweedekamer.nl/downloads/document?id=2026D63260"
    }
+  ],
+  "besluiten": [
+   {
+    "datum": "2026-12-16",
+    "activiteit": "2026A04232",
+    "commissie": "LVVN",
+    "teksten": [
+     "Reeds geagendeerd voor het commissiedebat 9 december 2026."
+    ]
+   }
   ]
  },
  {
@@ -2506,6 +2591,16 @@
     "docId": "c2f6a942-571c-4d04-bb82-db2d6acdf470",
     "link": "https://www.tweedekamer.nl/downloads/document?id=2026D63103"
    }
+  ],
+  "besluiten": [
+   {
+    "datum": "2026-12-16",
+    "activiteit": "2026A04232",
+    "commissie": "LVVN",
+    "teksten": [
+     "Reeds geagendeerd voor het schriftelijk overleg Landbouw- en Visserijraad (december) op 7 december 2026."
+    ]
+   }
   ]
  },
  {
@@ -2533,6 +2628,16 @@
     "bestand": "PDF",
     "docId": "7a3bb9ca-31a4-4ee5-8ace-6aac758cd3bb",
     "link": "https://www.tweedekamer.nl/downloads/document?id=2026D63266"
+   }
+  ],
+  "besluiten": [
+   {
+    "datum": "2026-12-16",
+    "activiteit": "2026A04232",
+    "commissie": "LVVN",
+    "teksten": [
+     "Reeds geagendeerd voor het commissiedebat 9 december 2026"
+    ]
    }
   ]
  },
@@ -2569,6 +2674,16 @@
     "docId": "892500b0-bb7c-4bfe-8315-010ccd4ffc62",
     "link": "https://www.tweedekamer.nl/downloads/document?id=2026D63269"
    }
+  ],
+  "besluiten": [
+   {
+    "datum": "2026-12-16",
+    "activiteit": "2026A04232",
+    "commissie": "LVVN",
+    "teksten": [
+     "Reeds geagendeerd voor het commissiedebat 9 december 2026"
+    ]
+   }
   ]
  },
  {
@@ -2596,6 +2711,16 @@
     "bestand": "PDF",
     "docId": "5e3f1002-bcc3-46e3-a462-736388e5b6fa",
     "link": "https://www.tweedekamer.nl/downloads/document?id=2026D63243"
+   }
+  ],
+  "besluiten": [
+   {
+    "datum": "2026-12-16",
+    "activiteit": "2026A04232",
+    "commissie": "LVVN",
+    "teksten": [
+     "Reeds geagendeerd voor het schriftelijk overleg Landbouw- en Visserijraad (december) op 7 december 2026."
+    ]
    }
   ]
  },
@@ -3521,6 +3646,16 @@
     "docId": "831af970-ae6c-4683-9d9c-0e7a40a97084",
     "link": "https://www.tweedekamer.nl/downloads/document?id=2026D62182"
    }
+  ],
+  "besluiten": [
+   {
+    "datum": "2026-12-16",
+    "activiteit": "2026A04232",
+    "commissie": "LVVN",
+    "teksten": [
+     "Voor kennisgeving aangenomen."
+    ]
+   }
   ]
  },
  {
@@ -3974,6 +4109,16 @@
     "bestand": "DOCX",
     "docId": "a301f51b-a65c-45fc-8f18-53ce5c6eece9",
     "link": "https://www.tweedekamer.nl/downloads/document?id=2026D61676"
+   }
+  ],
+  "besluiten": [
+   {
+    "datum": "2026-12-16",
+    "activiteit": "2026A04232",
+    "commissie": "LVVN",
+    "teksten": [
+     "Inbrengdatum voor het schriftelijk overleg vaststellen op 11 januari 2027 om 12.00 uur."
+    ]
    }
   ]
  },
@@ -5315,6 +5460,14 @@
     "commissie": "LVVN",
     "teksten": [
      "Inbrengdatum voor het schriftelijk overleg over drie brieven van de minister van LVVN vaststellen op vrijdag 11 december 2026 om 12.00 uur."
+    ]
+   },
+   {
+    "datum": "2026-12-16",
+    "activiteit": "2026A04232",
+    "commissie": "LVVN",
+    "teksten": [
+     "Voor kennisgeving aangenomen."
     ]
    }
   ]
