@@ -1545,9 +1545,27 @@
     "onderwerp": "Agenda wordt nader ingevuld",
     "noot": null,
     "stukken": []
+   },
+   {
+    "volgorde": 2,
+    "onderwerp": "Verzamelbrief omgevingsveiligheid 2026",
+    "noot": null,
+    "stukken": [
+     {
+      "kamerstuk": null,
+      "soort": "Brief regering",
+      "datum": "2026-12-08",
+      "onderwerp": "Verzamelbrief omgevingsveiligheid 2026",
+      "ondertekenaar": "A.W.H. Bertram",
+      "functie": "staatssecretaris van Infrastructuur en Waterstaat",
+      "zaak": "2026Z27859",
+      "document": "2026D64608",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z27859&did=2026D64608"
+     }
+    ]
    }
   ],
-  "agendaGewijzigd": "2026-10-15",
+  "agendaGewijzigd": "2026-12-16",
   "bewindspersonen": [
    {
     "naam": "A.W.H. Bertram",
@@ -1951,9 +1969,45 @@
       "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z25140&did=2026D58097"
      }
     ]
+   },
+   {
+    "volgorde": 6,
+    "onderwerp": "Veertiende voortgangsbrief Programma Omgeving Luchthaven Schiphol",
+    "noot": null,
+    "stukken": [
+     {
+      "kamerstuk": null,
+      "soort": "Brief regering",
+      "datum": "2026-12-10",
+      "onderwerp": "Veertiende voortgangsbrief Programma Omgeving Luchthaven Schiphol",
+      "ondertekenaar": "V.P.G. Karremans",
+      "functie": "minister van Infrastructuur en Waterstaat",
+      "zaak": "2026Z28235",
+      "document": "2026D65391",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z28235&did=2026D65391"
+     }
+    ]
+   },
+   {
+    "volgorde": 7,
+    "onderwerp": "Actieagenda publiek belang internationale verbondenheid: Connect NL",
+    "noot": null,
+    "stukken": [
+     {
+      "kamerstuk": "31936-1340",
+      "soort": "Brief regering",
+      "datum": "2026-12-01",
+      "onderwerp": "Actieagenda publiek belang internationale verbondenheid: Connect NL",
+      "ondertekenaar": "V.P.G. Karremans",
+      "functie": "minister van Infrastructuur en Waterstaat",
+      "zaak": "2026Z26964",
+      "document": "2026D62460",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z26964&did=2026D62460"
+     }
+    ]
    }
   ],
-  "agendaGewijzigd": "2026-12-02",
+  "agendaGewijzigd": "2026-12-16",
   "bewindspersonen": [
    {
     "naam": "V.P.G. Karremans",
@@ -2512,9 +2566,63 @@
     "onderwerp": "Agenda wordt nader ingevuld",
     "noot": null,
     "stukken": []
+   },
+   {
+    "volgorde": 2,
+    "onderwerp": "Implementatie Richtlijn Industriële Emissies (Rie)",
+    "noot": null,
+    "stukken": [
+     {
+      "kamerstuk": null,
+      "soort": "Brief commissie aan bewindspersoon",
+      "datum": "2026-12-16",
+      "onderwerp": "Aan de staatssecretaris van Infrastructuur en Waterstaat - Verzoek om een ATR-toets uit te laten voeren op de AMvB ter implementatie van de herziene Rie",
+      "ondertekenaar": "M. Schukkink",
+      "functie": "griffier",
+      "zaak": "2026Z28324",
+      "document": "2026D66983",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z28324&did=2026D66983"
+     }
+    ]
+   },
+   {
+    "volgorde": 3,
+    "onderwerp": "Toezegging stand van zaken milieuvergunningen Defensie",
+    "noot": null,
+    "stukken": [
+     {
+      "kamerstuk": null,
+      "soort": "Brief regering",
+      "datum": "2026-12-08",
+      "onderwerp": "Toezegging stand van zaken milieuvergunningen Defensie",
+      "ondertekenaar": "A.W.H. Bertram",
+      "functie": "staatssecretaris van Infrastructuur en Waterstaat",
+      "zaak": "2026Z27855",
+      "document": "2026D64599",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z27855&did=2026D64599"
+     }
+    ]
+   },
+   {
+    "volgorde": 4,
+    "onderwerp": "Koers “gezonde bodems”: Naar een gezonde bodem in Nederland",
+    "noot": null,
+    "stukken": [
+     {
+      "kamerstuk": null,
+      "soort": "Brief regering",
+      "datum": "2026-12-08",
+      "onderwerp": "Koers “gezonde bodems”: Naar een gezonde bodem in Nederland",
+      "ondertekenaar": "A.W.H. Bertram",
+      "functie": "staatssecretaris van Infrastructuur en Waterstaat",
+      "zaak": "2026Z27856",
+      "document": "2026D64601",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z27856&did=2026D64601"
+     }
+    ]
    }
   ],
-  "agendaGewijzigd": "2026-10-15",
+  "agendaGewijzigd": "2026-12-16",
   "bewindspersonen": [
    {
     "naam": "A.W.H. Bertram",
@@ -2653,9 +2761,45 @@
       "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z22339&did=2026D51374"
      }
     ]
+   },
+   {
+    "volgorde": 3,
+    "onderwerp": "Voortgangsbrief Toezeggingen maritieme sector 2026",
+    "noot": null,
+    "stukken": [
+     {
+      "kamerstuk": null,
+      "soort": "Brief regering",
+      "datum": "2026-12-11",
+      "onderwerp": "Voortgangsbrief Toezeggingen maritieme sector 2026",
+      "ondertekenaar": "V.P.G. Karremans",
+      "functie": "minister van Infrastructuur en Waterstaat",
+      "zaak": "2026Z28355",
+      "document": "2026D65722",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z28355&did=2026D65722"
+     }
+    ]
+   },
+   {
+    "volgorde": 4,
+    "onderwerp": "Reactie op verzoek commissie over lobbyfiche provincie Fryslân ",
+    "noot": null,
+    "stukken": [
+     {
+      "kamerstuk": null,
+      "soort": "Brief regering",
+      "datum": "2026-12-03",
+      "onderwerp": "Reactie op verzoek commissie over lobbyfiche provincie Fryslân ",
+      "ondertekenaar": "V.P.G. Karremans",
+      "functie": "minister van Infrastructuur en Waterstaat",
+      "zaak": "2026Z27309",
+      "document": "2026D63334",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z27309&did=2026D63334"
+     }
+    ]
    }
   ],
-  "agendaGewijzigd": "2026-11-05",
+  "agendaGewijzigd": "2026-12-16",
   "bewindspersonen": [
    {
     "naam": "V.P.G. Karremans",
@@ -3279,9 +3423,45 @@
       "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z22975&did=2026D52885"
      }
     ]
+   },
+   {
+    "volgorde": 2,
+    "onderwerp": "Vlootvernieuwing Rijksrederij",
+    "noot": null,
+    "stukken": [
+     {
+      "kamerstuk": null,
+      "soort": "Brief regering",
+      "datum": "2026-12-04",
+      "onderwerp": "Vlootvernieuwing Rijksrederij",
+      "ondertekenaar": "V.P.G. Karremans",
+      "functie": "minister van Infrastructuur en Waterstaat",
+      "zaak": "2026Z27489",
+      "document": "2026D63670",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z27489&did=2026D63670"
+     }
+    ]
+   },
+   {
+    "volgorde": 3,
+    "onderwerp": "Kabinetsreactie op rapport Versnellingsnetwerk Weerbaarheid Fysieke Leefomgeving inzake PNT-weerbaarheid",
+    "noot": null,
+    "stukken": [
+     {
+      "kamerstuk": null,
+      "soort": "Brief regering",
+      "datum": "2026-12-04",
+      "onderwerp": "Kabinetsreactie op rapport Versnellingsnetwerk Weerbaarheid Fysieke Leefomgeving inzake PNT-weerbaarheid",
+      "ondertekenaar": "V.P.G. Karremans",
+      "functie": "minister van Infrastructuur en Waterstaat",
+      "zaak": "2026Z27521",
+      "document": "2026D63751",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z27521&did=2026D63751"
+     }
+    ]
    }
   ],
-  "agendaGewijzigd": "2026-11-17",
+  "agendaGewijzigd": "2026-12-16",
   "bewindspersonen": [
    {
     "naam": "V.P.G. Karremans",
@@ -4198,9 +4378,45 @@
       "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z22192&did=2026D51120"
      }
     ]
+   },
+   {
+    "volgorde": 3,
+    "onderwerp": "RED-III: Verlenging brandstoftransitieverplichting en maatregelen vertraagde Belgische implementatie",
+    "noot": null,
+    "stukken": [
+     {
+      "kamerstuk": null,
+      "soort": "Brief regering",
+      "datum": "2026-12-11",
+      "onderwerp": "RED-III: Verlenging brandstoftransitieverplichting en maatregelen vertraagde Belgische implementatie",
+      "ondertekenaar": "A.W.H. Bertram",
+      "functie": "staatssecretaris van Infrastructuur en Waterstaat",
+      "zaak": "2026Z28327",
+      "document": "2026D65655",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z28327&did=2026D65655"
+     }
+    ]
+   },
+   {
+    "volgorde": 4,
+    "onderwerp": "Voortgang strategische aanpak batterijen 2026",
+    "noot": null,
+    "stukken": [
+     {
+      "kamerstuk": null,
+      "soort": "Brief regering",
+      "datum": "2026-12-10",
+      "onderwerp": "Voortgang strategische aanpak batterijen 2026",
+      "ondertekenaar": "A.W.H. Bertram",
+      "functie": "staatssecretaris van Infrastructuur en Waterstaat",
+      "zaak": "2026Z28228",
+      "document": "2026D65369",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z28228&did=2026D65369"
+     }
+    ]
    }
   ],
-  "agendaGewijzigd": "2026-11-17",
+  "agendaGewijzigd": "2026-12-16",
   "bewindspersonen": [
    {
     "naam": "A.W.H. Bertram",
@@ -4562,7 +4778,7 @@
     "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z28863&did=2026D67152"
    }
   ],
-  "puntenTotaal": 19,
+  "puntenTotaal": 20,
   "bewindspersonen": [],
   "voorzitter": null,
   "agendaGewijzigd": "2026-12-16",
@@ -4676,9 +4892,21 @@
     "voorstel": true,
     "stukken": [],
     "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z28615&did=2026D66433"
+   },
+   {
+    "volgorde": 11,
+    "onderwerp": "Voorhang ontwerpbesluit tot wijziging van het Besluit kwaliteit leefomgeving, het Besluit activiteiten leefomgeving, het Besluit bouwwerken leefomgeving en het Omgevingsbesluit in verband met aanvullende regels voor externe veiligheid (Verzamelbesluit Omgevingswet IenW externe veiligheid)",
+    "noot": null,
+    "zaken": [
+     "2026Z28816"
+    ],
+    "besluiten": [],
+    "voorstel": true,
+    "stukken": [],
+    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z28816&did=2026D66950"
    }
   ],
-  "puntenTotaal": 9,
+  "puntenTotaal": 12,
   "bewindspersonen": [],
   "voorzitter": null,
   "agendaGewijzigd": "2026-12-16",
@@ -6753,7 +6981,7 @@
    {
     "volgorde": 1,
     "onderwerp": "Overzicht  verzoeken bij  commissieregeling van werkzaamheden commissie LVVN 16-12-2026",
-    "noot": null,
+    "noot": "Geen verzoeken.",
     "zaken": [],
     "besluiten": [],
     "voorstel": true,
@@ -6904,8 +7132,10 @@
     "zaken": [
      "2026Z26991"
     ],
-    "besluiten": [],
-    "voorstel": true,
+    "besluiten": [
+     "Voor kennisgeving aangenomen."
+    ],
+    "voorstel": false,
     "stukken": [],
     "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z26991&did=2026D62512"
    },
@@ -6972,8 +7202,10 @@
     "zaken": [
      "2026Z27624"
     ],
-    "besluiten": [],
-    "voorstel": true,
+    "besluiten": [
+     "De commissie LVVN wenst een commissiedebat te voeren over de brief voor het voorjaarsreces van 2027. Het commissiedebat zal twee uur duren met een spreektijd in eerste termijn van drie minuten."
+    ],
+    "voorstel": false,
     "stukken": [],
     "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z27624&did=2026D64031"
    },
@@ -7105,8 +7337,8 @@
    },
    {
     "volgorde": 37,
-    "onderwerp": "Planning technische briefing Convenant onbedwelmd slachten volgens religieuze riten",
-    "noot": "Besluit: De commissie heeft besloten om, nadat daarvoor een geschikte datum gevonden is, een nieuwe uitnodiging aan alle convenantspartijen te sturen om deel te nemen aan een technische briefing over het Convenant onbedwelmd slachten volgens rituele riten..",
+    "onderwerp": "Opnieuw inplannen werkbezoek De Borkeld",
+    "noot": "Besluit: Voor het werkbezoek naar het Natura 2000-gebied De Borkeld zal een nieuwe datum worden gezocht en deelname worden geïnventariseerd.",
     "zaken": [],
     "besluiten": [],
     "voorstel": true,
@@ -7115,8 +7347,8 @@
    },
    {
     "volgorde": 38,
-    "onderwerp": "Opnieuw inplannen werkbezoek De Borkeld",
-    "noot": "Besluit: Voor het werkbezoek naar het Natura 2000-gebied De Borkeld zal een nieuwe datum worden gezocht en deelname worden geïnventariseerd.",
+    "onderwerp": "Planning technische briefing Convenant onbedwelmd slachten volgens religieuze riten",
+    "noot": "Besluit: De commissie heeft besloten om, nadat daarvoor een geschikte datum gevonden is, een nieuwe uitnodiging aan alle convenantspartijen te sturen om deel te nemen aan een technische briefing over het Convenant onbedwelmd slachten volgens rituele riten..",
     "zaken": [],
     "besluiten": [],
     "voorstel": true,
@@ -8860,7 +9092,7 @@
     "noot": null,
     "stukken": [
      {
-      "kamerstuk": null,
+      "kamerstuk": "33576-585",
       "soort": "Brief regering",
       "datum": "2026-12-03",
       "onderwerp": "Twaalfde Voortgangsrapportage Natuur",
@@ -8878,7 +9110,7 @@
     "noot": null,
     "stukken": [
      {
-      "kamerstuk": null,
+      "kamerstuk": "33576-584",
       "soort": "Brief regering",
       "datum": "2026-12-03",
       "onderwerp": "Planning definitief Natuurplan",
@@ -10145,7 +10377,7 @@
     "noot": null,
     "stukken": [
      {
-      "kamerstuk": null,
+      "kamerstuk": "21501-32-1872",
       "soort": "Brief regering",
       "datum": "2026-12-03",
       "onderwerp": "Verslag Landbouw- en Visserijraad 23 november 2026",
@@ -10685,9 +10917,45 @@
       "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z27713&did=2026D64218"
      }
     ]
+   },
+   {
+    "volgorde": 19,
+    "onderwerp": "Reactie op verzoek commissie over reactie Stichting Cralingheroort t.b.v. behandeling begroting Infrastructuur en Waterstaat 2027",
+    "noot": null,
+    "stukken": [
+     {
+      "kamerstuk": null,
+      "soort": "Brief regering",
+      "datum": "2026-12-07",
+      "onderwerp": "Reactie op verzoek commissie over reactie Stichting Cralingheroort t.b.v. behandeling begroting Infrastructuur en Waterstaat 2027",
+      "ondertekenaar": "V.P.G. Karremans",
+      "functie": "minister van Infrastructuur en Waterstaat",
+      "zaak": "2026Z27531",
+      "document": "2026D63773",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z27531&did=2026D63773"
+     }
+    ]
+   },
+   {
+    "volgorde": 20,
+    "onderwerp": "Uitvoering van de motie van het lid Van der Plas over maatregelen zodat het zware verkeer eerder kan terugkeren op de Houtribbruggen (Kamerstuk 37020-XII-54)",
+    "noot": null,
+    "stukken": [
+     {
+      "kamerstuk": "37020-A-39",
+      "soort": "Brief regering",
+      "datum": "2026-12-03",
+      "onderwerp": "Uitvoering van de motie van het lid Van der Plas over maatregelen zodat het zware verkeer eerder kan terugkeren op de Houtribbruggen (Kamerstuk 37020-XII-54)",
+      "ondertekenaar": "V.P.G. Karremans",
+      "functie": "minister van Infrastructuur en Waterstaat",
+      "zaak": "2026Z27195",
+      "document": "2026D63079",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z27195&did=2026D63079"
+     }
+    ]
    }
   ],
-  "agendaGewijzigd": "2026-12-07",
+  "agendaGewijzigd": "2026-12-16",
   "bewindspersonen": [
    {
     "naam": "V.P.G. Karremans",

@@ -1230,7 +1230,7 @@
  {
   "id": "2026D64865",
   "docId": "d5c846c6-a208-48c6-9f22-47629cbb9303",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "soort": "Schriftelijke vragen",
   "datum": "2026-12-09",
   "titel": null,
@@ -1393,7 +1393,7 @@
  {
   "id": "2026D64863",
   "docId": "88dbf21c-38e6-4b2b-99ca-b0229f22d5c6",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "soort": "Schriftelijke vragen",
   "datum": "2026-12-09",
   "titel": null,
@@ -2085,6 +2085,16 @@
     "docId": "fb5ee39f-7bef-4e15-9cf6-9911b100e3d0",
     "link": "https://www.tweedekamer.nl/downloads/document?id=2026D64032"
    }
+  ],
+  "besluiten": [
+   {
+    "datum": "2026-12-16",
+    "activiteit": "2026A04232",
+    "commissie": "LVVN",
+    "teksten": [
+     "De commissie LVVN wenst een commissiedebat te voeren over de brief voor het voorjaarsreces van 2027. Het commissiedebat zal twee uur duren met een spreektijd in eerste termijn van drie minuten."
+    ]
+   }
   ]
  },
  {
@@ -2719,14 +2729,20 @@
   "bestand": "DOCX",
   "soort": "Brief regering",
   "datum": "2026-12-03",
-  "titel": null,
+  "titel": "Natuurbeleid",
   "onderwerp": "Planning definitief Natuurplan",
   "zaak": "2026Z27282",
   "ministerie": "Landbouw, Visserij, Voedselzekerheid en Natuur",
   "ondertekenaar": "J. van Essen",
   "functie": "minister van Landbouw, Visserij, Voedselzekerheid en Natuur",
-  "kamerstuk": null,
-  "dossiers": [],
+  "kamerstuk": "33576-584",
+  "dossiers": [
+   {
+    "nummer": 33576,
+    "toevoeging": null,
+    "titel": "Natuurbeleid"
+   }
+  ],
   "sectoren": [
    "natuur-stikstof-landbouw"
   ],
@@ -2757,14 +2773,20 @@
   "bestand": "DOCX",
   "soort": "Brief regering",
   "datum": "2026-12-03",
-  "titel": null,
+  "titel": "Natuurbeleid",
   "onderwerp": "Twaalfde Voortgangsrapportage Natuur",
   "zaak": "2026Z27283",
   "ministerie": "Landbouw, Visserij, Voedselzekerheid en Natuur",
   "ondertekenaar": "J. van Essen",
   "functie": "minister van Landbouw, Visserij, Voedselzekerheid en Natuur",
-  "kamerstuk": null,
-  "dossiers": [],
+  "kamerstuk": "33576-585",
+  "dossiers": [
+   {
+    "nummer": 33576,
+    "toevoeging": null,
+    "titel": "Natuurbeleid"
+   }
+  ],
   "sectoren": [
    "natuur-stikstof-landbouw"
   ],
@@ -2802,14 +2824,20 @@
   "bestand": "DOCX",
   "soort": "Brief regering",
   "datum": "2026-12-03",
-  "titel": null,
+  "titel": "Landbouw- en Visserijraad",
   "onderwerp": "Verslag Landbouw- en Visserijraad 23 november 2026",
   "zaak": "2026Z27277",
   "ministerie": "Landbouw, Visserij, Voedselzekerheid en Natuur",
   "ondertekenaar": "J. van Essen",
   "functie": "minister van Landbouw, Visserij, Voedselzekerheid en Natuur",
-  "kamerstuk": null,
-  "dossiers": [],
+  "kamerstuk": "21501-32-1872",
+  "dossiers": [
+   {
+    "nummer": 21501,
+    "toevoeging": "32",
+    "titel": "Landbouw- en Visserijraad"
+   }
+  ],
   "sectoren": [
    "natuur-stikstof-landbouw"
   ],
@@ -3455,6 +3483,16 @@
     "docId": "9e383809-2d55-4715-96ab-1ec502906834",
     "link": "https://www.tweedekamer.nl/downloads/document?id=2026D62579",
     "rapport": true
+   }
+  ],
+  "besluiten": [
+   {
+    "datum": "2026-12-16",
+    "activiteit": "2026A04232",
+    "commissie": "LVVN",
+    "teksten": [
+     "Voor kennisgeving aangenomen."
+    ]
    }
   ]
  },
