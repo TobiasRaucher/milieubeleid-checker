@@ -83,6 +83,47 @@
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z28779"
  },
  {
+  "id": "3560363a-20e6-430d-bc59-18665b2b892d",
+  "nummer": "2026Z28891",
+  "soort": "Amendement",
+  "titel": "Wijziging van de Omgevingswet (spoedwet vervangen omgevingswaarden stikstofdepositie door omgevingswaarden stikstofemissie)",
+  "onderwerp": "Amendement van het lid Van der Plas ter vervanging van nr. 18 over een drempelwaarde van 21 mol per hectare per jaar",
+  "citeertitel": null,
+  "gestartOp": "2026-12-16",
+  "vergaderjaar": "2026-2027",
+  "afgedaan": false,
+  "kabinetsappreciatie": "Niet beschikbaar bij gewijzigde moties en/of amendementen",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 37052,
+    "toevoeging": null,
+    "titel": "Wijziging van de Omgevingswet (spoedwet vervangen omgevingswaarden stikstofdepositie door omgevingswaarden stikstofemissie)"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "C.A.M. van der Plas",
+    "fractie": "BBB",
+    "relatie": "Indiener"
+   }
+  ],
+  "ministerie": null,
+  "besluiten": [],
+  "uitslag": "in behandeling",
+  "stemtelling": null,
+  "sectoren": [
+   "natuur-stikstof-landbouw",
+   "ruimte-mobiliteit"
+  ],
+  "document": "2026D67265",
+  "docId": "fcda89b4-9775-4db0-be12-106484fed845",
+  "bestand": "DOCX",
+  "volgnummer": 24,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z28891&did=2026D67265",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z28891"
+ },
+ {
   "id": "7e0f8d9b-adf0-4da2-ad79-2288b7304507",
   "nummer": "2026Z28784",
   "soort": "Amendement",
@@ -334,7 +375,7 @@
   "citeertitel": null,
   "gestartOp": "2026-12-15",
   "vergaderjaar": "2026-2027",
-  "afgedaan": false,
+  "afgedaan": true,
   "kabinetsappreciatie": "Nog niet bekend",
   "behandelstatus": null,
   "dossiers": [
@@ -353,7 +394,7 @@
   ],
   "ministerie": null,
   "besluiten": [],
-  "uitslag": "in behandeling",
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "natuur-stikstof-landbouw",
