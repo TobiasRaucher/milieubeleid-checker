@@ -113,6 +113,34 @@
   ]
  },
  {
+  "id": "2026D67152",
+  "docId": "16516225-919d-4501-808d-b9845870bc59",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-16",
+  "titel": null,
+  "onderwerp": "Afronding Aanbesteding Uitvoerder Exportkredietverzekeringen (EKV)",
+  "zaak": "2026Z28863",
+  "ministerie": "Financiën",
+  "ondertekenaar": "E. Eerenberg",
+  "functie": "staatssecretaris van Financiën",
+  "kamerstuk": null,
+  "dossiers": [],
+  "sectoren": [
+   "financien"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28863&did=2026D67152",
+  "bijlagen": [
+   {
+    "id": "2026D67153",
+    "titel": "Beslisnota bij Kamerbrief over afronding Aanbesteding Uitvoerder Exportkredietverzekeringen (EKV)",
+    "bestand": "PDF",
+    "docId": "e33e9bf1-06d3-4835-88bd-2ef2d54d4970",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D67153"
+   }
+  ]
+ },
+ {
   "id": "2026D66232",
   "docId": "01a5975c-ddd5-4695-84c7-1234fd940c13",
   "bestand": "DOCX",
@@ -4003,6 +4031,17 @@
     "link": "https://www.tweedekamer.nl/downloads/document?id=2026D61608",
     "rapport": true
    }
+  ],
+  "besluiten": [
+   {
+    "datum": "2026-12-16",
+    "activiteit": "2026A04232",
+    "commissie": "LVVN",
+    "teksten": [
+     "Agenderen voor het commissiedebat Stikstof en mestbeleid op 10 maart 2027.",
+     "Agenderen voor het commissiedebat Klimaat en voedsel op 11 februari 2027."
+    ]
+   }
   ]
  },
  {
@@ -4150,6 +4189,16 @@
     "bestand": "PDF",
     "docId": "28489961-cc54-4049-9c11-f012dc3a7c1f",
     "link": "https://www.tweedekamer.nl/downloads/document?id=2026D61634"
+   }
+  ],
+  "besluiten": [
+   {
+    "datum": "2026-12-16",
+    "activiteit": "2026A04232",
+    "commissie": "LVVN",
+    "teksten": [
+     "Voor kennisgeving aangenomen."
+    ]
    }
   ]
  },
@@ -5056,7 +5105,7 @@
  {
   "id": "2026D60397",
   "docId": "14667279-3d00-4fd8-9ca4-cad78c54b678",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "soort": "Antwoord schriftelijke vragen",
   "datum": "2026-11-24",
   "titel": null,
@@ -7721,6 +7770,31 @@
    "financien"
   ],
   "link": "https://zoek.officielebekendmakingen.nl/kst-1281888.html"
+ },
+ {
+  "id": "kst-1286217",
+  "kamer": "Eerste Kamer",
+  "soort": "Brief regering",
+  "ekSoort": "Brief",
+  "datum": "2026-11-16",
+  "titel": null,
+  "onderwerp": "Brief van de minister van VRO ter aanbieding van de Nota Ruimte, Nationale Omgevingsvisie: Nederland wordt niet groter, wel ruimer",
+  "zaak": null,
+  "ministerie": "Volkshuisvesting en Ruimtelijke Ordening",
+  "ondertekenaar": null,
+  "functie": null,
+  "kamerstuk": "34682-AH",
+  "dossiers": [
+   {
+    "nummer": "34682",
+    "toevoeging": null,
+    "titel": "Nationale Omgevingsvisie"
+   }
+  ],
+  "sectoren": [
+   "ruimte-mobiliteit"
+  ],
+  "link": "https://zoek.officielebekendmakingen.nl/kst-1286217.html"
  },
  {
   "id": "kst-1285237",
@@ -12410,7 +12484,7 @@
  {
   "id": "2026D53262",
   "docId": "5b4f293a-eb75-47af-bc62-f459bc499ff7",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "soort": "Brief regering",
   "datum": "2026-10-27",
   "titel": "Luchtvaartbeleid",
@@ -26771,7 +26845,7 @@
  {
   "id": "2026D40851",
   "docId": "bf4a9797-9235-4842-8908-57648a3bd950",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "soort": "Antwoord schriftelijke vragen",
   "datum": "2026-09-03",
   "titel": null,

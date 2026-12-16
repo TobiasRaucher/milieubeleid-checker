@@ -4495,6 +4495,86 @@
   ]
  },
  {
+  "Id": "953cd0da-da22-47c0-b7a1-46ecbc997bf4",
+  "Nummer": "2026A07994",
+  "Soort": "Procedurevergadering",
+  "Onderwerp": "Procedurevergadering Financiën",
+  "Datum": "2027-01-21T10:00:00+01:00",
+  "Aanvangstijd": "2027-01-21T10:00:00+01:00",
+  "Eindtijd": "2027-01-21T11:00:00+01:00",
+  "Locatie": null,
+  "Status": "Gepland",
+  "Voortouwnaam": "vaste commissie voor Financiën",
+  "Voortouwafkorting": "FIN",
+  "Besloten": false,
+  "Noot": null,
+  "agendapunten": [
+   {
+    "volgorde": 1,
+    "onderwerp": "Verzoeken voor de regeling van werkzaamheden",
+    "noot": "Verzoeken voor de commissie-regeling van werkzaamheden kunnen tot uiterlijk 16.00 uur op de werkdag voor de dag van de procedurevergadering worden aangemeld bij de griffier.\nVooralsnog geen verzoeken ontvangen.",
+    "zaken": [],
+    "besluiten": [],
+    "voorstel": true,
+    "stukken": [],
+    "link": null
+   },
+   {
+    "volgorde": 2,
+    "onderwerp": "De besluitenlijst van de procedurevergadering van 10 december 2026 vaststellen.",
+    "noot": null,
+    "zaken": [],
+    "besluiten": [],
+    "voorstel": true,
+    "stukken": [],
+    "link": null
+   },
+   {
+    "volgorde": 3,
+    "onderwerp": "Brievenlijst particulieren",
+    "noot": null,
+    "zaken": [],
+    "besluiten": [],
+    "voorstel": true,
+    "stukken": [],
+    "link": null
+   },
+   {
+    "volgorde": 4,
+    "onderwerp": "Brievenlijst organisaties",
+    "noot": null,
+    "zaken": [],
+    "besluiten": [],
+    "voorstel": true,
+    "stukken": [],
+    "link": null
+   },
+   {
+    "volgorde": 17,
+    "onderwerp": "Afronding Aanbesteding Uitvoerder Exportkredietverzekeringen (EKV)",
+    "noot": null,
+    "zaken": [
+     "2026Z28863"
+    ],
+    "besluiten": [],
+    "voorstel": true,
+    "stukken": [],
+    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z28863&did=2026D67152"
+   }
+  ],
+  "puntenTotaal": 19,
+  "bewindspersonen": [],
+  "voorzitter": null,
+  "agendaGewijzigd": "2026-12-16",
+  "deelnemers": [],
+  "zaal": null,
+  "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A07994",
+  "sectoren": [
+   "financien"
+  ],
+  "besluitenlijst": null
+ },
+ {
   "Id": "64a79da8-7e94-4bfe-a5be-0fcd52764f9f",
   "Nummer": "2026A09215",
   "Soort": "Commissiedebat",
@@ -4598,7 +4678,7 @@
     "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z28615&did=2026D66433"
    }
   ],
-  "puntenTotaal": 8,
+  "puntenTotaal": 9,
   "bewindspersonen": [],
   "voorzitter": null,
   "agendaGewijzigd": "2026-12-16",
@@ -6683,7 +6763,7 @@
    {
     "volgorde": 2,
     "onderwerp": "Activiteitenoverzicht",
-    "noot": "Plenaire Debatten:\n- Debat over het Voorstel van wet van het lid Ouwehand (PvdD) tot wijziging van de Wet dieren en de Wet op de economische delicten in verband met het uitfaseren van de bio-industrie en het waarborgen van een dierwaardige veehouderij (voortzetting)\n- Debat over de Wijziging van de Omgevingswet (spoedwet vervangen omgevingswaarden stikstofdepositie door omgevingswaarden stikstofemissie) (Kamerstuk 37052)\n- Debat over droogte in Nederland en de voorbereiding daarop voor de toekomst (I&W, LVVN, VRO)\n- Debat over Parkinson (VWS, LVVN)\n- Dertigledendebat over het aanwijzen van afschotgebieden en wolfvrije zones\n- Dertigledendebat over het bericht dat de Europese Commissie koerst op het openbreken van EU-natuurregelgeving\n- Dertigledendebat over het bericht dat de stikstofdepositie op natuur ook volgens nieuw onderzoek fors overschat wordt\n- Tweeminutendebat Nederlandse Voedsel- en Warenautoriteit (NVWA) (Kamerstuk 33835, nr. 262) (SO 04/09)\n- Tweeminutendebat Wijziging van het Besluit algemene leefomgeving inzake gedragscodes (SO 14/09)\n- Tweeminutendebat Voedselzekerheid (CD 23/09)\n- Tweeminutendebat Gewasbeschermingsmiddelen (CD 8/10)\n- Tweeminutendebat Verdienvermogen en grondbeleid (CD 14/10)\n- Tweeminutendebat Dieren buiten de veehouderij en dierproeven (CD 15/10)\n- Tweeminutendebat Tuinbouw en biotechnologie (CD 5/11)\n- Tweeminutendebat EU-strategie voor de veehouderij (SO 6/11)\n- Tweeminutendebat Zoönosen en dierziekten (CD 19/11)\n- Tweeminutendebat Natuur (CD 9/12)\nGeplande commissieactiviteiten\n- wo 16-12-2026 13.00 - 14.00: Ambtelijk vertrouwelijk gesprek over de 'Aanvullende reactie in de inbreukprocedure inzake de bescherming van de grutto onder de Vogelrichtlijn'\nKerstreces vrijdag 18 december 2026 tot en met maandag 11 januari 2027\n- (ovb) week 1 van 2027 : Werkbezoek ihkv EU-rapporteurschap dierenwelzijn\n- do 14 t/m za 16-01-2027: Werkbezoek Internationale Grüne Woche (Berlijn)\n- ma 18-01-2027 10.00 - 16.30: Notaoverleg AMvB Dierwaardige veehouderij\n- wo 20-01-2027 14.00 - 17.00: Commissiedebat Landbouw- en Visserijraad (januari)\n- do 28-01-2027 13.00 - 16.00: Rondetafelgesprek over het Initiatiefwetsvoorstel Ouwehand in verband met het beperken van het lijden van dieren bij de slacht\n- do 04-02-2027 13.00 - 17.00: Commissiedebat Wolf\n- ma 08-02-2027 12.00 - 12.00: Inbreng wetgevingsverslag Voorstel van wet van het lid Ouwehand tot wijziging van de Wet dieren en de Wet op de economische delicten in verband met het beperken van het lijden van dieren bij de slacht (Kamerstuk 36769)\n- do 11-02-2027 14.00 - 18.00: Commissiedebat Klimaat en voedsel\n- wo 17-02-2027 15.00 - 18.00: Commissiedebat Landbouw- en Visserijraad (februari)\nVoorjaarsreces: vrijdag 19 februari tot en met maandag 1 maart 2027\n- wo 10-03-2027 15.00 - 20.00: Commissiedebat Stikstof en mestbeleid\n- ma 15-03-2027 12.00 - 12.00: Inbreng schriftelijk overleg Landbouw- en Visserijraad (maart)\nProvinciale Statenverkiezingen​: woensdag 17 maart 2027\n- wo 24-03-2027 10.00 - 13.00: Commissiedebat Dieren buiten de veehouderij en dierproeven\n- (ovb) vr 09-04-2027: Werkbezoek Wolf\n- do 15-04-2027 10.00 - 15.00: Commissiedebat Gewasbeschermingsmiddelen\n- wo 21-04-2027 10.00 - 13.00: Commissiedebat Landbouw- en Visserijraad (april)\nMeireces 2027: vrijdag 23 april tot en met maandag 10 mei 2027\n- do 13-05-2027 10.00 - 15.00: Commissiedebat NVWA\n- wo 19-05-2027 15.00 - 18.00: Commissiedebat Landbouw- en Visserijraad (mei)\n- do 27-05-2027 12.00 - 16.00: Commissiedebat Zoönosen en dierziekten\n- ma 31-05-2027 12.00 - 12.00: Inbreng schriftelijk overleg Landbouw- en Visserijraad (informeel)\n- do 03-06-2027 14.00 - 18.00: Commissiedebat Tuinbouw en biotechnologie\n- do 10-06-2027 10.00 - 15.00: Commissiedebat Natuur\n- wo 16-06-2027 10.00 - 13.00: Commissiedebat Landbouw- en Visserijraad (juni)\n- do 17-06-2027 10.00 - 13.00: Commissiedebat Visserij\n- do 24-06-2027 14.00 - 18.00: Commissiedebat EU-LVVN\n- do 01-07-2027 10.00 - 15.00: Commissiedebat Dieren in de veehouderij\nZomerreces 2027: vrijdag 9 juli tot en met maandag 6 september 2027\nOngeplande commissieactiviteiten\n- Technische briefing over het onderzoeksrapport 'Beoordeling van de effecten van financiële en fiscale rijksmiddelen op biodiversiteit' (WUR/Naturalis)\n- Technische briefing over het onderzoeksrapport 'Gangbare melkveehouders over de omschakeling naar biologische melkveehouderij' (WUR)\n- Technische briefing Convenant onbedwelmd slachten volgens religieuze riten\n- Rondetafelgesprek Uitvoering Verordening Nieuwe Genomische Technieken\n- Notaoverleg Initiatiefnota van de leden Van der Plas en Eppink “Snel weg uit de stikstofcrisis”",
+    "noot": "Besluit: De commissie heeft besloten het Ambtelijk vertrouwelijk gesprek over de 'Aanvullende reactie in de inbreukprocedure inzake de bescherming van de grutto onder de Vogelrichtlijn' van 16 december 2026 uit te stellen tot begin 2027.\nBesluit: De commissie heeft besloten de naam van het commissiedebat Wolf te wijzigen in het commissiedebat Natuur: staatssecretaris LVVN.\nPlenaire Debatten:\n- Debat over het Voorstel van wet van het lid Ouwehand (PvdD) tot wijziging van de Wet dieren en de Wet op de economische delicten in verband met het uitfaseren van de bio-industrie en het waarborgen van een dierwaardige veehouderij (voortzetting)\n- Debat over de Wijziging van de Omgevingswet (spoedwet vervangen omgevingswaarden stikstofdepositie door omgevingswaarden stikstofemissie) (Kamerstuk 37052)\n- Debat over droogte in Nederland en de voorbereiding daarop voor de toekomst (I&W, LVVN, VRO)\n- Debat over Parkinson (VWS, LVVN)\n- Dertigledendebat over het aanwijzen van afschotgebieden en wolfvrije zones\n- Dertigledendebat over het bericht dat de Europese Commissie koerst op het openbreken van EU-natuurregelgeving\n- Dertigledendebat over het bericht dat de stikstofdepositie op natuur ook volgens nieuw onderzoek fors overschat wordt\n- Tweeminutendebat Nederlandse Voedsel- en Warenautoriteit (NVWA) (Kamerstuk 33835, nr. 262) (SO 04/09)\n- Tweeminutendebat Wijziging van het Besluit algemene leefomgeving inzake gedragscodes (SO 14/09)\n- Tweeminutendebat Voedselzekerheid (CD 23/09)\n- Tweeminutendebat Gewasbeschermingsmiddelen (CD 8/10)\n- Tweeminutendebat Verdienvermogen en grondbeleid (CD 14/10)\n- Tweeminutendebat Dieren buiten de veehouderij en dierproeven (CD 15/10)\n- Tweeminutendebat Tuinbouw en biotechnologie (CD 5/11)\n- Tweeminutendebat EU-strategie voor de veehouderij (SO 6/11)\n- Tweeminutendebat Zoönosen en dierziekten (CD 19/11)\n- Tweeminutendebat Natuur (CD 9/12)\nGeplande commissieactiviteiten\nKerstreces vrijdag 18 december 2026 tot en met maandag 11 januari 2027\n- (ovb) week 1 van 2027 : Werkbezoek ihkv EU-rapporteurschap dierenwelzijn\n- do 14 t/m za 16-01-2027: Werkbezoek Internationale Grüne Woche (Berlijn)\n- ma 18-01-2027 10.00 - 16.30: Notaoverleg AMvB Dierwaardige veehouderij\n- wo 20-01-2027 14.00 - 17.00: Commissiedebat Landbouw- en Visserijraad (januari)\n- do 28-01-2027 13.00 - 16.00: Rondetafelgesprek over het Initiatiefwetsvoorstel Ouwehand in verband met het beperken van het lijden van dieren bij de slacht\n- do 04-02-2027 13.00 - 17.00: Commissiedebat Wolf\n- ma 08-02-2027 12.00 - 12.00: Inbreng wetgevingsverslag Voorstel van wet van het lid Ouwehand tot wijziging van de Wet dieren en de Wet op de economische delicten in verband met het beperken van het lijden van dieren bij de slacht (Kamerstuk 36769)\n- do 11-02-2027 14.00 - 18.00: Commissiedebat Klimaat en voedsel\n- wo 17-02-2027 15.00 - 18.00: Commissiedebat Landbouw- en Visserijraad (februari)\nVoorjaarsreces: vrijdag 19 februari tot en met maandag 1 maart 2027\n- wo 10-03-2027 15.00 - 20.00: Commissiedebat Stikstof en mestbeleid\n- ma 15-03-2027 12.00 - 12.00: Inbreng schriftelijk overleg Landbouw- en Visserijraad (maart)\nProvinciale Statenverkiezingen​: woensdag 17 maart 2027\n- wo 24-03-2027 10.00 - 13.00: Commissiedebat Dieren buiten de veehouderij en dierproeven\n- (ovb) vr 09-04-2027: Werkbezoek Wolf\n- do 15-04-2027 10.00 - 15.00: Commissiedebat Gewasbeschermingsmiddelen\n- wo 21-04-2027 10.00 - 13.00: Commissiedebat Landbouw- en Visserijraad (april)\nMeireces 2027: vrijdag 23 april tot en met maandag 10 mei 2027\n- do 13-05-2027 10.00 - 15.00: Commissiedebat NVWA\n- wo 19-05-2027 15.00 - 18.00: Commissiedebat Landbouw- en Visserijraad (mei)\n- do 27-05-2027 12.00 - 16.00: Commissiedebat Zoönosen en dierziekten\n- ma 31-05-2027 12.00 - 12.00: Inbreng schriftelijk overleg Landbouw- en Visserijraad (informeel)\n- do 03-06-2027 14.00 - 18.00: Commissiedebat Tuinbouw en biotechnologie\n- do 10-06-2027 10.00 - 15.00: Commissiedebat Natuur\n- wo 16-06-2027 10.00 - 13.00: Commissiedebat Landbouw- en Visserijraad (juni)\n- do 17-06-2027 10.00 - 13.00: Commissiedebat Visserij\n- do 24-06-2027 14.00 - 18.00: Commissiedebat EU-LVVN\n- do 01-07-2027 10.00 - 15.00: Commissiedebat Dieren in de veehouderij\nZomerreces 2027: vrijdag 9 juli tot en met maandag 6 september 2027\nOngeplande commissieactiviteiten\n- Technische briefing over het onderzoeksrapport 'Beoordeling van de effecten van financiële en fiscale rijksmiddelen op biodiversiteit' (WUR/Naturalis)\n- Technische briefing over het onderzoeksrapport 'Gangbare melkveehouders over de omschakeling naar biologische melkveehouderij' (WUR)\n- Technische briefing Convenant onbedwelmd slachten volgens religieuze riten\n- Ambtelijk vertrouwelijk gesprek over de 'Aanvullende reactie in de inbreukprocedure inzake de bescherming van de grutto onder de Vogelrichtlijn'\n- Rondetafelgesprek Uitvoering Verordening Nieuwe Genomische Technieken\n- Notaoverleg Initiatiefnota van de leden Van der Plas en Eppink “Snel weg uit de stikstofcrisis”",
     "zaken": [],
     "besluiten": [],
     "voorstel": true,
@@ -6748,8 +6828,11 @@
      "2026Z24394",
      "2026Z27589"
     ],
-    "besluiten": [],
-    "voorstel": true,
+    "besluiten": [
+     "Reeds betrokken bij de behandeling van het plenaire debat over de Najaarsnota op 9 december 2026.",
+     "Reeds betrokken bij het plenaire debat over de Najaarsnota op 9 december 2026."
+    ],
+    "voorstel": false,
     "stukken": [],
     "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z24394&did=2026D62391"
    },
@@ -6792,8 +6875,11 @@
     "zaken": [
      "2026Z26630"
     ],
-    "besluiten": [],
-    "voorstel": true,
+    "besluiten": [
+     "Agenderen voor het commissiedebat Stikstof en mestbeleid op 10 maart 2027.",
+     "Agenderen voor het commissiedebat Klimaat en voedsel op 11 februari 2027."
+    ],
+    "voorstel": false,
     "stukken": [],
     "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z26630&did=2026D61607"
    },
@@ -6844,8 +6930,10 @@
     "zaken": [
      "2026Z26638"
     ],
-    "besluiten": [],
-    "voorstel": true,
+    "besluiten": [
+     "Voor kennisgeving aangenomen."
+    ],
+    "voorstel": false,
     "stukken": [],
     "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z26638&did=2026D61633"
    },
@@ -7018,7 +7106,7 @@
    {
     "volgorde": 37,
     "onderwerp": "Planning technische briefing Convenant onbedwelmd slachten volgens religieuze riten",
-    "noot": "Voorstel: Ter bespreking.",
+    "noot": "Besluit: De commissie heeft besloten om, nadat daarvoor een geschikte datum gevonden is, een nieuwe uitnodiging aan alle convenantspartijen te sturen om deel te nemen aan een technische briefing over het Convenant onbedwelmd slachten volgens rituele riten..",
     "zaken": [],
     "besluiten": [],
     "voorstel": true,
@@ -7352,7 +7440,7 @@
    {
     "volgorde": 59,
     "onderwerp": "Ongeplande commissieactiviteiten",
-    "noot": "Voorstel: Ter informatie.\nNoot: Dit betreft activiteiten waartoe de commissie reeds heeft besloten, maar waarvoor nog geen datum is gepland.\nCommissiedebatten/notaoverleggen/wetgevingsoverleggen\n- Notaoverleg Klimaatadaptatie (0 brieven, voorjaar 2027)\n- Commissiedebat Verduurzaming luchtvaart (9 brieven, uitgesteld tot kort na kerstreces)\n- Commissiedebatten Milieu- en Transportraden eerste helft 2027 (worden op korte termijn ingepland)\nOverige commissieactiviteiten\n- Technische briefing door het RIVM en de GGD over geurhinder van de veehouderij\n- Technische briefing Alternatieve openbaarvervoersstructuren (februari/maart 2027)\n- Rondetafelgesprek Alternatieve openbaarvervoersstructuren (februari/maart 2027; vbg Schutz en De Hoop)\n- Rondetafelgesprek Geurhinder in de veehouderij (na ontvangst ontwerpbesluit tot wijziging van het Besluit kwaliteit leefomgeving; vbg: Kostić en Bikkers)\n- Gesprek met eurocommissaris Tzitzikostas\n- Werkbezoek Onderhoudsopgave infrastructuur (voorjaar 2027; vbg Boelsma-Hoekstra en Van der Plas)\nIndien u ter voorbereiding op een gepland of ongepland commissiedebat extra informatie wenst, kunt u dat bij dit agendapunt aangeven.\nDe staf kan bijvoorbeeld een technische briefing van een externe partij of een stafbriefing organiseren of een stafnotitie opstellen.\nN.b. Een technische briefing zal georganiseerd worden als de commissie hiermee instemt én indien minimaal vier leden zich aanmelden. Aanmelding is niet vrijblijvend; leden die onverhoopt verhinderd zijn dienen voor vervanging te zorgen.",
+    "noot": "Besluit: Ter informatie.\nNoot: Dit betreft activiteiten waartoe de commissie reeds heeft besloten, maar waarvoor nog geen datum is gepland.\nCommissiedebatten/notaoverleggen/wetgevingsoverleggen\n- Commissiedebat Verduurzaming luchtvaart (9 brieven, uitgesteld tot kort na kerstreces)\n- Commissiedebatten Milieu- en Transportraden eerste helft 2027 (worden op korte termijn ingepland)\nOverige commissieactiviteiten\n- Technische briefing door het RIVM en de GGD over geurhinder van de veehouderij\n- Technische briefing Alternatieve openbaarvervoersstructuren (februari/maart 2027)\n- Rondetafelgesprek Alternatieve openbaarvervoersstructuren (februari/maart 2027; vbg Schutz en De Hoop)\n- Rondetafelgesprek Geurhinder in de veehouderij (na ontvangst ontwerpbesluit tot wijziging van het Besluit kwaliteit leefomgeving; vbg: Kostić en Bikkers)\n- Gesprek met eurocommissaris Tzitzikostas\n- Werkbezoek Onderhoudsopgave infrastructuur (voorjaar 2027; vbg Boelsma-Hoekstra en Van der Plas)\nIndien u ter voorbereiding op een gepland of ongepland commissiedebat extra informatie wenst, kunt u dat bij dit agendapunt aangeven.\nDe staf kan bijvoorbeeld een technische briefing van een externe partij of een stafbriefing organiseren of een stafnotitie opstellen.\nN.b. Een technische briefing zal georganiseerd worden als de commissie hiermee instemt én indien minimaal vier leden zich aanmelden. Aanmelding is niet vrijblijvend; leden die onverhoopt verhinderd zijn dienen voor vervanging te zorgen.",
     "zaken": [],
     "besluiten": [],
     "voorstel": true,
