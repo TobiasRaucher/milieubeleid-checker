@@ -170,6 +170,47 @@
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z28784"
  },
  {
+  "id": "cc8798b2-3c9d-4b65-ae30-6b4b5d93d212",
+  "nummer": "2026Z28893",
+  "soort": "Amendement",
+  "titel": "Wijziging van de Omgevingswet (spoedwet vervangen omgevingswaarden stikstofdepositie door omgevingswaarden stikstofemissie)",
+  "onderwerp": "Nader gewijzigd amendement van het lid Flach ter vervanging van nr. 19 over geen concrete emissiedoelen op wetsniveau",
+  "citeertitel": null,
+  "gestartOp": "2026-12-16",
+  "vergaderjaar": "2026-2027",
+  "afgedaan": false,
+  "kabinetsappreciatie": "Niet beschikbaar bij gewijzigde moties en/of amendementen",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 37052,
+    "toevoeging": null,
+    "titel": "Wijziging van de Omgevingswet (spoedwet vervangen omgevingswaarden stikstofdepositie door omgevingswaarden stikstofemissie)"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "A.J. Flach",
+    "fractie": "SGP",
+    "relatie": "Indiener"
+   }
+  ],
+  "ministerie": null,
+  "besluiten": [],
+  "uitslag": "in behandeling",
+  "stemtelling": null,
+  "sectoren": [
+   "natuur-stikstof-landbouw",
+   "ruimte-mobiliteit"
+  ],
+  "document": "2026D67267",
+  "docId": "f39f9493-979e-4c53-8eda-e17a4293ee40",
+  "bestand": "DOCX",
+  "volgnummer": 26,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z28893&did=2026D67267",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z28893"
+ },
+ {
   "id": "d067044a-8f4a-4f47-a86a-9b3a7f016f13",
   "nummer": "2026Z28892",
   "soort": "Amendement",
@@ -214,6 +255,98 @@
   "volgnummer": 25,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z28892&did=2026D67266",
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z28892"
+ },
+ {
+  "id": "aa1d4738-4062-4730-9c9f-aeefd86bf00d",
+  "nummer": "2026Z28895",
+  "soort": "Amendement",
+  "titel": "Wijziging van de Omgevingswet (spoedwet vervangen omgevingswaarden stikstofdepositie door omgevingswaarden stikstofemissie)",
+  "onderwerp": "Amendement van de leden Van der Plas en Grinwis ter vervanging van nr. 17 over een rekenkundige ondergrens van ten minste 1 mol per hectare per jaar",
+  "citeertitel": null,
+  "gestartOp": "2026-12-16",
+  "vergaderjaar": "2026-2027",
+  "afgedaan": false,
+  "kabinetsappreciatie": "Niet beschikbaar bij gewijzigde moties en/of amendementen",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 37052,
+    "toevoeging": null,
+    "titel": "Wijziging van de Omgevingswet (spoedwet vervangen omgevingswaarden stikstofdepositie door omgevingswaarden stikstofemissie)"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "C.A.M. van der Plas",
+    "fractie": "BBB",
+    "relatie": "Indiener"
+   },
+   {
+    "naam": "P.A. Grinwis",
+    "fractie": "ChristenUnie",
+    "relatie": "Medeindiener"
+   }
+  ],
+  "ministerie": null,
+  "besluiten": [],
+  "uitslag": "in behandeling",
+  "stemtelling": null,
+  "sectoren": [
+   "natuur-stikstof-landbouw",
+   "ruimte-mobiliteit"
+  ],
+  "document": "2026D67269",
+  "docId": "38ef05dd-2490-4605-a838-fa6813721732",
+  "bestand": "DOCX",
+  "volgnummer": 28,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z28895&did=2026D67269",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z28895"
+ },
+ {
+  "id": "2b6cff00-bb55-44e6-9b8c-c6ef4cbd0635",
+  "nummer": "2026Z28894",
+  "soort": "Amendement",
+  "titel": "Wijziging van de Omgevingswet (spoedwet vervangen omgevingswaarden stikstofdepositie door omgevingswaarden stikstofemissie)",
+  "onderwerp": "Amendement van de leden Grinwis en Struijs ter vervanging van nr. 6 over een evaluatie na drie en vervolgens steeds na vijf jaar",
+  "citeertitel": null,
+  "gestartOp": "2026-12-16",
+  "vergaderjaar": "2026-2027",
+  "afgedaan": false,
+  "kabinetsappreciatie": "Niet beschikbaar bij gewijzigde moties en/of amendementen",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 37052,
+    "toevoeging": null,
+    "titel": "Wijziging van de Omgevingswet (spoedwet vervangen omgevingswaarden stikstofdepositie door omgevingswaarden stikstofemissie)"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "J.A. Struijs",
+    "fractie": "50PLUS",
+    "relatie": "Medeindiener"
+   },
+   {
+    "naam": "P.A. Grinwis",
+    "fractie": "ChristenUnie",
+    "relatie": "Indiener"
+   }
+  ],
+  "ministerie": null,
+  "besluiten": [],
+  "uitslag": "in behandeling",
+  "stemtelling": null,
+  "sectoren": [
+   "natuur-stikstof-landbouw",
+   "ruimte-mobiliteit"
+  ],
+  "document": "2026D67268",
+  "docId": "676842a7-d2fb-4e38-b7ea-bb1ef8266e6a",
+  "bestand": "DOCX",
+  "volgnummer": 27,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z28894&did=2026D67268",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z28894"
  },
  {
   "id": "1be09e20-161f-4a16-925e-d12b24d116c8",
@@ -707,7 +840,7 @@
   "citeertitel": null,
   "gestartOp": "2026-12-15",
   "vergaderjaar": "2026-2027",
-  "afgedaan": false,
+  "afgedaan": true,
   "kabinetsappreciatie": "Nog niet bekend",
   "behandelstatus": null,
   "dossiers": [
@@ -726,7 +859,7 @@
   ],
   "ministerie": null,
   "besluiten": [],
-  "uitslag": "in behandeling",
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "natuur-stikstof-landbouw",
@@ -835,7 +968,7 @@
   "citeertitel": null,
   "gestartOp": "2026-12-15",
   "vergaderjaar": "2026-2027",
-  "afgedaan": false,
+  "afgedaan": true,
   "kabinetsappreciatie": "Niet beschikbaar bij gewijzigde moties en/of amendementen",
   "behandelstatus": null,
   "dossiers": [
@@ -854,7 +987,7 @@
   ],
   "ministerie": null,
   "besluiten": [],
-  "uitslag": "in behandeling",
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "natuur-stikstof-landbouw",
@@ -1295,7 +1428,7 @@
   "citeertitel": null,
   "gestartOp": "2026-12-14",
   "vergaderjaar": "2026-2027",
-  "afgedaan": false,
+  "afgedaan": true,
   "kabinetsappreciatie": "Nog niet bekend",
   "behandelstatus": null,
   "dossiers": [
@@ -1319,7 +1452,7 @@
   ],
   "ministerie": null,
   "besluiten": [],
-  "uitslag": "in behandeling",
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "natuur-stikstof-landbouw",
