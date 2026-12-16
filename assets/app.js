@@ -59,7 +59,7 @@
     S.regels = window.MRRegels.maak(S.data, S.TH);
     // meest recente moment waarop data of samenvattingen zijn bijgewerkt
     const stempels = [meta.bijgewerkt, debatten.bijgewerkt, agenda.bijgewerkt, kerndocumenten.bijgewerkt, rapporten.bijgewerkt, gehoord.bijgewerkt, toezeggingBrieven.bijgewerkt, recessen.bijgewerkt].filter(Boolean).map((t) => new Date(t)).filter((d) => !isNaN(d));
-    $("#stamp").textContent = stempels.length ? `Bijgewerkt ${fmtTijdstip(new Date(Math.max(...stempels)))}` : "Bijgewerkt onbekend";
+    $("#stamp").textContent = stempels.length ? `Bijgewerkt\n${fmtTijdstip(new Date(Math.max(...stempels)))}` : "Bijgewerkt\nonbekend";
     bindZoekveld();
     window.addEventListener("hashchange", route);
     route();
@@ -262,18 +262,17 @@
     return `<li><a class="ltitel" href="${esc(href)}">${esc(zonderVoorletters(titel))}</a><div class="regelmeta"><span class="datum">${fmtKort(datum)}</span>${soortTag(soort)}${meta}</div>${staart ? `<div class="regel-staart">${staart}</div>` : ""}</li>`;
   }
   // een regel die uitklapt: de titel is de knop (pijltje rechts, zoals de uitklapknop in tabellen); body-wrap is de accordeon van de Agenda
-  function klapLi(soort, datum, meta, titel, body) {
-    return `<li class="klap"><button type="button" class="ltitel klapknop" aria-expanded="false">${esc(titel)}${ico("chevron")}</button><div class="regelmeta"><span class="datum">${fmtKort(datum)}</span>${soortTag(soort)}${meta}</div><div class="body-wrap"><div class="body">${body}</div></div></li>`;
+  function klapLi(datum, meta, titel, body) {
+    return `<li class="klap"><button type="button" class="ltitel klapknop" aria-expanded="false">${esc(titel)}${ico("chevron")}</button><div class="regelmeta"><span class="datum">${fmtKort(datum)}</span>${meta}</div><div class="body-wrap"><div class="body">${body}</div></div></li>`;
   }
   document.addEventListener("click", (e) => {
     const k = e.target.closest(".klapknop");
     if (k) k.setAttribute("aria-expanded", String(k.closest("li.klap, ul.list").classList.toggle(k.matches(".nogknop") ? "alles" : "open")));
   });
   const feedMeta = (html) => (html ? `<span>${html}</span>` : "");
-  // de eerstvolgende stemming van een groep moties of amendementen, als die nog moet komen: "stemming di 16 dec"
+  // de eerstvolgende stemming van een groep moties of amendementen, als die nog moet komen (JJJJ-MM-DD)
   const stemmingOp = (zaken) => {
-    const dag = zaken.map((z) => S.regels.stemStand(z, VANDAAG)).filter((st) => st.gepland && st.dag).map((st) => st.dag).sort()[0];
-    return dag ? `stemming ${esc(dagKort(dag))}` : "";
+    return zaken.map((z) => S.regels.stemStand(z, VANDAAG)).filter((st) => st.gepland && st.dag).map((st) => st.dag).sort()[0] || "";
   };
   // wie een wetsvoorstel indiende: "van KGG" (ministerie uit de pipeline, anders via de ondertekenaar van Kamerbrieven), of "initiatief van GL-PvdA"
   const ministerieVan = onthoud(() => new Map((S.data.stukken || []).filter((x) => x.ondertekenaar && x.ministerie && !isVraag(x)).map((x) => [x.ondertekenaar, x.ministerie])), () => "");
@@ -292,14 +291,16 @@
         `<span class="nw">${indienerKort(z)}</span>${t.voor + t.tegen ? ` <span class="nw">· Voor ${t.voor} / Tegen ${t.tegen}</span>` : ""}${bij ? `<div>Ingediend bij ${esc(bij)}</div>` : ""}`);
     },
     // klapt uit tot de moties of amendementen zelf (Tobias, 2 dec 2026); onderaan de link naar precies die rijen in de tabel
+    // zonder soort (staat in de titel) en zonder stemdag per motie als die al in de kop staat (Tobias, 16 dec 2026);
     // met de eerstvolgende stemming zolang die nog moet komen (Tobias, 11 dec 2026)
-    Ingediend: ({ zaken, bij, datum, param, n }, slug) => klapLi(zaken[0].soort, datum, feedMeta(esc(ingediendNaam(bij))) + feedMeta(stemmingOp(zaken)), `${aantal(param, n)} ingediend`,
-      `<ul class="motielijst">${motieItems(zaken, slug)}</ul><p class="regel-staart"><a href="${esc(lijstHref(param, zaken.map((z) => z.nummer).join(","), slug))}">Bekijk ${n === 1 ? "de" : `alle ${nl(n)}`} in de tabel</a></p>`),
-    // Kamervragen: aan welk ministerie, en als staart wie ze stelde (achternaam en fractie, zoals in de tabel)
+    Ingediend: ({ zaken, bij, datum, param, n }, slug) => klapLi(datum, feedMeta(esc(ingediendNaam(bij))) + feedMeta(stemmingOp(zaken) && `stemming ${esc(dagKort(stemmingOp(zaken)))}`), `${aantal(param, n)} ingediend`,
+      `<ul class="motielijst">${motieItems(zaken, slug, stemmingOp(zaken))}</ul><p class="regel-staart"><a href="${esc(lijstHref(param, zaken.map((z) => z.nummer).join(","), slug))}">Bekijk ${n === 1 ? "de" : `alle ${nl(n)}`} in de tabel</a></p>`),
+    // brieven en antwoorden: welke bewindspersoon (Tobias, 16 dec 2026). Kamervragen: aan welk ministerie, en als staart wie ze stelde (achternaam en fractie, zoals in de tabel)
     Stuk: ({ stuk: x, datum }, slug) => {
       const dossier = (x.dossiers || [])[0];
       const staart = isVraag(x) ? `<span class="nw">${vragenstellerKort({ indieners: x.indieners || [] })}</span>`
-        : dossier ? `<span class="mono">${esc(x.kamerstuk || dossier.nummer)}</span> ${esc(dossier.titel || "")}` : "";
+        : [x.ondertekenaar && `<span class="nw">${esc((x.functie || "").split(" ")[0])} ${esc(MRTags.achternaam(x.ondertekenaar))}</span>`,
+          dossier && `<span class="mono">${esc(x.kamerstuk || dossier.nummer)}</span> ${esc(dossier.titel || "")}`].filter(Boolean).join(" · ");
       // Kamervragen "aan KGG", Kamerbrieven en antwoorden "van KGG" (Tobias, 11 dec 2026)
       const richting = isVraag(x) ? "aan " : /^Antwoord/.test(x.soort) ? "antwoord van " : x.soort === "Brief regering" ? "van " : "";
       return feedLi(stukSoort(x), datum, feedMeta(x.ministerie ? richting + minKort(x.ministerie) : "ministerie onbekend"), x.onderwerp || x.titel, stukHref(x, slug), staart);

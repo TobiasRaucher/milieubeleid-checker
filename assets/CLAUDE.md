@@ -279,7 +279,8 @@ ontbreekt; voetnoten in een kaartje bij het cijfer; vanaf 3 tussenkoppen een inh
 - Ingediende moties en amendementen zonder stemming (sinds 20 nov 2026): één regel per vergadering (of dag) en soort,
   "19 moties ingediend". Sinds 2 dec 2026 klapt de regel uit (`klapLi()`, `.klapknop`; één luisteraar op `document`) tot de moties zelf
   (`MRAgenda.motieItems()`, links naar hun opengeklapte rij) en een link naar precies die rijen, opengeklapt in de tabel
-  (`?open=<nr>,<nr>`, sinds 24 nov 2026; op een themapagina de tabel van dat thema).
+  (`?open=<nr>,<nr>`, sinds 24 nov 2026; op een themapagina de tabel van dat thema). Geen soortlabel (staat in de titel) en geen stemdag per motie
+  als die al in de kop staat (Tobias, 16 dec 2026). Onder een brief of antwoord staat de bewindspersoon ("minister Vijlbrief").
 - Meer nieuw dan de tien regels (sinds 2 dec 2026): `netBinnenHtml()` telt de items na de eerste tien die nog
   nieuw zijn (vanaf `NIEUW_VANAF`) per lijstpagina (`param`, `n`). `netBinnenHtml()` tekent die regels verborgen (`li[data-extra]`) met als laatste regel `li.nognieuw`: een knop rechts
   "Nog 23 nieuw sinds dinsdag 1 dec 2026: 12 moties, 6 Kamervragen" met het pijltje rechts; een klik zet `.alles` op de lijst en de lijst wordt langer (3 dec 2026).

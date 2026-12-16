@@ -75,7 +75,7 @@
   }
   // een motie of amendement opent op Moties of Amendementen (slug: op de tabel van dat thema) als opengeklapte rij; ook in Net binnen
   // titel, indiener en daaronder de stemming of uitslag (Tobias, 9 dec 2026)
-  const motieItems = (ms, slug) => ms.map((z) => `<li><a href="${esc(motieHref(z, slug))}">${esc(hoofd(korteTitel(z)))}</a><span class="small muted">${indienersTekst(z)}</span>${stemStatus(z.nummer, z.uitslag) || uitslagPill(z.uitslag)}</li>`).join("");
+  const motieItems = (ms, slug, kopDag) => ms.map((z) => `<li><a href="${esc(motieHref(z, slug))}">${esc(hoofd(korteTitel(z)))}</a><span class="small muted">${indienersTekst(z)}</span>${kopDag && S.regels.stemStand(z, VANDAAG).dag === kopDag ? "" : stemStatus(z.nummer, z.uitslag) || uitslagPill(z.uitslag)}</li>`).join("");
   function motieLijst(ms) {
     if (!ms.length) return "";
     const aangenomen = ms.filter((z) => z.uitslag === "aangenomen").length;
