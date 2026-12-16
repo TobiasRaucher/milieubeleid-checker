@@ -132,8 +132,54 @@
   "citeertitel": null,
   "gestartOp": "2026-12-16",
   "vergaderjaar": "2026-2027",
-  "afgedaan": false,
+  "afgedaan": true,
   "kabinetsappreciatie": "Nog niet bekend",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 37052,
+    "toevoeging": null,
+    "titel": "Wijziging van de Omgevingswet (spoedwet vervangen omgevingswaarden stikstofdepositie door omgevingswaarden stikstofemissie)"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "M. Goudzwaard",
+    "fractie": "JA21",
+    "relatie": "Indiener"
+   },
+   {
+    "naam": "P.A. Grinwis",
+    "fractie": "ChristenUnie",
+    "relatie": "Medeindiener"
+   }
+  ],
+  "ministerie": null,
+  "besluiten": [],
+  "uitslag": "vervangen",
+  "stemtelling": null,
+  "sectoren": [
+   "natuur-stikstof-landbouw",
+   "ruimte-mobiliteit"
+  ],
+  "document": "2026D66877",
+  "docId": "b0f0df4a-8b38-42b9-8774-6b110fa26e6a",
+  "bestand": "DOCX",
+  "volgnummer": 22,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z28784&did=2026D66877",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z28784"
+ },
+ {
+  "id": "d067044a-8f4a-4f47-a86a-9b3a7f016f13",
+  "nummer": "2026Z28892",
+  "soort": "Amendement",
+  "titel": "Wijziging van de Omgevingswet (spoedwet vervangen omgevingswaarden stikstofdepositie door omgevingswaarden stikstofemissie)",
+  "onderwerp": "Gewijzigd amendement van de leden Goudzwaard en Grinwis ter vervanging van nr. 22 over een jaarlijkse evaluatie",
+  "citeertitel": null,
+  "gestartOp": "2026-12-16",
+  "vergaderjaar": "2026-2027",
+  "afgedaan": false,
+  "kabinetsappreciatie": "Niet beschikbaar bij gewijzigde moties en/of amendementen",
   "behandelstatus": null,
   "dossiers": [
    {
@@ -162,12 +208,12 @@
    "natuur-stikstof-landbouw",
    "ruimte-mobiliteit"
   ],
-  "document": "2026D66877",
-  "docId": "b0f0df4a-8b38-42b9-8774-6b110fa26e6a",
+  "document": "2026D67266",
+  "docId": "29f177ed-4862-4878-95ca-487e9d6f18dc",
   "bestand": "DOCX",
-  "volgnummer": 22,
-  "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z28784&did=2026D66877",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z28784"
+  "volgnummer": 25,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z28892&did=2026D67266",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z28892"
  },
  {
   "id": "1be09e20-161f-4a16-925e-d12b24d116c8",
