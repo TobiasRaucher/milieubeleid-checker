@@ -6741,6 +6741,130 @@
   "besluitenlijst": null
  },
  {
+  "Id": "35e6388d-d2dd-4119-80d2-9a9d02dc6246",
+  "Nummer": "2026A09593",
+  "Soort": "Plenair debat (wetgeving)",
+  "Onderwerp": "Wijziging van de Omgevingswet (spoedwet vervangen omgevingswaarden stikstofdepositie door omgevingswaarden stikstofemissie) (37052) (antwoord 1e termijn en rest)",
+  "Datum": "2026-12-17T10:16:00+01:00",
+  "Aanvangstijd": "2026-12-17T10:16:00+01:00",
+  "Eindtijd": "2026-12-17T14:00:00+01:00",
+  "Locatie": null,
+  "Status": "Gepland",
+  "Voortouwnaam": "TK",
+  "Voortouwafkorting": "TK",
+  "Besloten": false,
+  "Noot": "Toegevoegd tijdens de <a href=\"https://parlisweb.tweedekamer.nl/Parlis/activiteit.aspx?id=a572f897-0a47-4312-97d7-bbadac569f6b\">Regeling van werkzaamheden</a> van 10 december 2026",
+  "agendapunten": [
+   {
+    "volgorde": 1,
+    "onderwerp": "Wijziging van de Omgevingswet (spoedwet vervangen omgevingswaarden stikstofdepositie door omgevingswaarden stikstofemissie)",
+    "noot": null,
+    "stukken": [
+     {
+      "kamerstuk": "37052-5",
+      "soort": "Verslag (initiatief)wetsvoorstel (nader)",
+      "datum": "2026-11-27",
+      "onderwerp": "Verslag ",
+      "ondertekenaar": "H.S. Steen",
+      "functie": "voorzitter van de vaste commissie voor Landbouw, Visserij, Voedselzekerheid en Natuur",
+      "zaak": "2026Z23895",
+      "document": "2026D61505",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z23895&did=2026D61505"
+     }
+    ]
+   }
+  ],
+  "agendaGewijzigd": "2026-12-10",
+  "bewindspersonen": [
+   {
+    "naam": "J. van Essen",
+    "functie": "minister van Landbouw, Visserij, Voedselzekerheid en Natuur"
+   }
+  ],
+  "ministeries": [
+   "Landbouw, Visserij, Voedselzekerheid en Natuur"
+  ],
+  "voorzitter": null,
+  "deelnemers": [
+   {
+    "naam": "L. Bromet",
+    "fractie": "PRO",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "C.A.M. van der Plas",
+    "fractie": "BBB",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "P.A. Grinwis",
+    "fractie": "ChristenUnie",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "E. Ouwehand",
+    "fractie": "PvdD",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "L.G. de Vos",
+    "fractie": "FVD",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "A. Podt",
+    "fractie": "D66",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "S.M. Beckerman",
+    "fractie": "SP",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "T. ten Hove",
+    "fractie": "Groep Markuszower",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "R. den Hollander",
+    "fractie": "VVD",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "C.A. (Chris) Jansen",
+    "fractie": "PVV",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "M. Goudzwaard",
+    "fractie": "JA21",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "A.J. Flach",
+    "fractie": "SGP",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "J.C. Koorevaar",
+    "fractie": "CDA",
+    "functie": "Tweede Kamerlid"
+   },
+   {
+    "naam": "M.C.G. Keijzer",
+    "fractie": "Keijzer",
+    "functie": "Tweede Kamerlid"
+   }
+  ],
+  "zaal": "Plenaire zaal",
+  "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A09593",
+  "sectoren": [
+   "natuur-stikstof-landbouw",
+   "ruimte-mobiliteit"
+  ]
+ },
+ {
   "Id": "bfaae93f-efbf-4ad2-ac23-faac9e0690f4",
   "Nummer": "2026A07540",
   "Soort": "Notaoverleg",
@@ -6767,10 +6891,10 @@
   ]
  },
  {
-  "Id": "35e6388d-d2dd-4119-80d2-9a9d02dc6246",
+  "Id": "aaa337c1-a7f4-4816-9898-a917c97cbddc",
   "Nummer": "2026A09457",
   "Soort": "Plenair debat (wetgeving)",
-  "Onderwerp": "Wijziging van de Omgevingswet (spoedwet vervangen omgevingswaarden stikstofdepositie door omgevingswaarden stikstofemissie) (37052)",
+  "Onderwerp": "Wijziging van de Omgevingswet (spoedwet vervangen omgevingswaarden stikstofdepositie door omgevingswaarden stikstofemissie) (37052) (1e TK)",
   "Datum": "2026-12-16T14:01:00+01:00",
   "Aanvangstijd": "2026-12-16T14:01:00+01:00",
   "Eindtijd": "2026-12-16T23:00:00+01:00",
@@ -6800,7 +6924,7 @@
     ]
    }
   ],
-  "agendaGewijzigd": "2026-12-10",
+  "agendaGewijzigd": "2026-12-16",
   "bewindspersonen": [
    {
     "naam": "J. van Essen",

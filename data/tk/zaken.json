@@ -43580,6 +43580,13 @@
     "stemmen": []
    },
    {
+    "soort": null,
+    "tekst": null,
+    "stemmingssoort": null,
+    "datum": "2026-12-16",
+    "stemmen": []
+   },
+   {
     "soort": "In handen van commissie stellen (algemeen)",
     "tekst": "In handen gesteld van de vaste commissie voor Landbouw, Visserij, Voedselzekerheid en Natuur",
     "stemmingssoort": null,
@@ -43590,7 +43597,7 @@
     "soort": null,
     "tekst": null,
     "stemmingssoort": null,
-    "datum": "2026-12-16",
+    "datum": "2026-12-17",
     "stemmen": []
    },
    {
@@ -43635,6 +43642,13 @@
     "Datum": "2026-12-16T14:01:00+01:00",
     "Status": "Gepland",
     "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A09457"
+   },
+   {
+    "Nummer": "2026A09593",
+    "Soort": "Plenair debat (wetgeving)",
+    "Datum": "2026-12-17T10:16:00+01:00",
+    "Status": "Gepland",
+    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A09593"
    }
   ]
  },
