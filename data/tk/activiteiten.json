@@ -4773,7 +4773,7 @@
    {
     "volgorde": 10,
     "onderwerp": "Overzicht van geplande commissieactiviteiten",
-    "noot": "- wo 13-01-2027 10.00 - 14.00 Commissiedebat Verduurzaming industrie (debatwijzer)\n- do 14-01-2027 11.30 - 12.15 Ontvangst Nepalese delegatie (besloten)\n- di 19-01-2027 17.00 - 17.30 Procedurevergadering\n- wo 20-01-2027 10.00 - 14.00 Commissiedebat Kernenergie\n- wo 27-01-2027 10.00 - 14.00 Commissiedebat Duurzame energiedragers (debatwijzer)\n- wo 27-01-2027 15.00 - 16.00 Technische briefing Rapport 'Circulair versterkt' door de WKR\n- do 28-01-2027 10.00 - 11.30 Strategische procedurevergadering\n- ma 01-02-2027 09.00 - 19.00 Werkbezoek aan EU-instellingen in Brussel\n- di 02-02-2027 17.00 - 17.30 Procedurevergadering\n- wo 03-02-2027 10.00 - 14.00 Commissiedebat Circulaire economie (debatwijzer)\n- wo 10-02-2027 10.00 - 14.00 Commissiedebat Mijnbouw\n- wo 17-02-2027 10.00 - 10.45 Procedurevergadering\n- wo 10-03-2027 13.00 - 16.00 Commissiedebat Energieraad (formeel)\n- wo 24-03-2027 10.00 - 10.45 Procedurevergadering\n- wo 07-04-2027 10.00 - 10.45 Procedurevergadering\n- wo 21-04-2027 10.00 - 10.45 Procedurevergadering\n- wo 12-05-2027 10.00 - 13.00 Commissiedebat Energieraad (informeel)\n- wo 19-05-2027 10.00 - 10.45 Procedurevergadering\n- di 01-06-2027 10.00 - 10.45 Procedurevergadering\n- wo 02-06-2027 10.00 - 13.00 Commissiedebat Energieraad (formeel)\n- wo 16-06-2027 10.00 - 10.45 Procedurevergadering\n- wo 30-06-2027 10.00 - 10.45 Procedurevergadering",
+    "noot": "- di 19-01-2027 17.00 - 17.30 Procedurevergadering\n- wo 20-01-2027 10.00 - 14.00 Commissiedebat Kernenergie\n- wo 27-01-2027 10.00 - 14.00 Commissiedebat Duurzame energiedragers (debatwijzer)\n- wo 27-01-2027 15.00 - 16.00 Technische briefing Rapport 'Circulair versterkt' door de WKR\n- do 28-01-2027 10.00 - 11.30 Strategische procedurevergadering\n- ma 01-02-2027 09.00 - 19.00 Werkbezoek aan EU-instellingen in Brussel\n- di 02-02-2027 17.00 - 17.30 Procedurevergadering\n- wo 03-02-2027 10.00 - 14.00 Commissiedebat Circulaire economie (debatwijzer)\n- wo 10-02-2027 10.00 - 14.00 Commissiedebat Mijnbouw\n- wo 17-02-2027 10.00 - 10.45 Procedurevergadering\n- wo 10-03-2027 13.00 - 16.00 Commissiedebat Energieraad (formeel)\n- wo 24-03-2027 10.00 - 10.45 Procedurevergadering\n- wo 07-04-2027 10.00 - 10.45 Procedurevergadering\n- wo 21-04-2027 10.00 - 10.45 Procedurevergadering\n- wo 12-05-2027 10.00 - 13.00 Commissiedebat Energieraad (informeel)\n- wo 19-05-2027 10.00 - 10.45 Procedurevergadering\n- di 01-06-2027 10.00 - 10.45 Procedurevergadering\n- wo 02-06-2027 10.00 - 13.00 Commissiedebat Energieraad (formeel)\n- wo 16-06-2027 10.00 - 10.45 Procedurevergadering\n- wo 30-06-2027 10.00 - 10.45 Procedurevergadering",
     "zaken": [],
     "besluiten": [],
     "voorstel": true,
@@ -4825,7 +4825,7 @@
   "puntenTotaal": 13,
   "bewindspersonen": [],
   "voorzitter": null,
-  "agendaGewijzigd": "2026-12-15",
+  "agendaGewijzigd": "2026-12-16",
   "deelnemers": [],
   "zaal": null,
   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A07977",
@@ -7027,8 +7027,10 @@
     "zaken": [
      "2026Z27485"
     ],
-    "besluiten": [],
-    "voorstel": true,
+    "besluiten": [
+     "Agenderen voor het ongeplande commissiedebat Klimaatbeleid gebouwde omgeving."
+    ],
+    "voorstel": false,
     "stukken": []
    },
    {
@@ -7038,8 +7040,10 @@
     "zaken": [
      "2026Z27308"
     ],
-    "besluiten": [],
-    "voorstel": true,
+    "besluiten": [
+     "Agenderen voor het ongeplande commissiedebat Ruimtelijke Ordening."
+    ],
+    "voorstel": false,
     "stukken": []
    },
    {

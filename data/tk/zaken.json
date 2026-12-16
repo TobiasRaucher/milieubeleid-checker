@@ -1,5 +1,54 @@
 [
  {
+  "id": "caf64ca0-751d-4051-8537-c7eec8fc96f7",
+  "nummer": "2026Z28506",
+  "soort": "Motie",
+  "titel": "Vaststelling van de begrotingsstaten van Klimaat en Groene Groei (XXIII) voor het jaar 2027",
+  "onderwerp": "Gewijzigde motie van het lid Van Oosterhout over het definitief uitsluiten van Groningen als locatie voor grote nieuwe kerncentrales (t.v.v. 37020-XXIII-13)",
+  "citeertitel": null,
+  "gestartOp": "2026-12-15",
+  "vergaderjaar": "2026-2027",
+  "afgedaan": true,
+  "kabinetsappreciatie": "Niet beschikbaar bij gewijzigde moties en/of amendementen",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 37020,
+    "toevoeging": "XXIII",
+    "titel": "Vaststelling van de begrotingsstaten van Klimaat en Groene Groei (XXIII) voor het jaar 2027"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "A.S. van Oosterhout",
+    "fractie": "PRO",
+    "relatie": "Indiener"
+   }
+  ],
+  "ministerie": null,
+  "besluiten": [
+   {
+    "soort": "Stemmen - aangenomen",
+    "tekst": "Aangenomen.",
+    "stemmingssoort": "Met handopsteken",
+    "datum": "2026-12-15",
+    "stemmen": []
+   }
+  ],
+  "uitslag": "aangenomen",
+  "stemtelling": null,
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "document": "2026D66161",
+  "docId": "d229bb47-265e-4b87-b928-22c115349cc9",
+  "bestand": "DOCX",
+  "volgnummer": 67,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z28506&did=2026D66161",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z28506",
+  "ingediendBij": null
+ },
+ {
   "id": "8329a4b6-c75d-426f-bd20-058db3f5f834",
   "nummer": "2026Z28633",
   "soort": "Amendement",
@@ -93,7 +142,13 @@
   "afgedaan": true,
   "kabinetsappreciatie": "Niet beschikbaar bij gewijzigde moties en/of amendementen",
   "behandelstatus": null,
-  "dossiers": [],
+  "dossiers": [
+   {
+    "nummer": 21501,
+    "toevoeging": "20",
+    "titel": "Europese Raad"
+   }
+  ],
   "indieners": [
    {
     "naam": "J.P. (Jimmy) Dijk",
@@ -120,7 +175,7 @@
   "document": "2026D66336",
   "docId": "13ccd9de-055d-4437-b4f4-1502a9da5483",
   "bestand": "DOCX",
-  "volgnummer": null,
+  "volgnummer": 2485,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z28567&did=2026D66336",
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z28567",
   "ingediendBij": {
@@ -353,7 +408,13 @@
   "afgedaan": true,
   "kabinetsappreciatie": "Oordeel Kamer",
   "behandelstatus": null,
-  "dossiers": [],
+  "dossiers": [
+   {
+    "nummer": 37020,
+    "toevoeging": "A",
+    "titel": "Vaststelling van de begrotingsstaat van het Mobiliteitsfonds voor het jaar 2027"
+   }
+  ],
   "indieners": [
    {
     "naam": "C.A.M. van der Plas",
@@ -379,7 +440,7 @@
   "document": "2026D66327",
   "docId": "775a72d3-cf42-4431-8d10-e4307b57950a",
   "bestand": "DOCX",
-  "volgnummer": null,
+  "volgnummer": 38,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z28562&did=2026D66327",
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z28562",
   "ingediendBij": {
@@ -646,49 +707,6 @@
   "volgnummer": 7,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z28382&did=2026D65806",
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z28382"
- },
- {
-  "id": "caf64ca0-751d-4051-8537-c7eec8fc96f7",
-  "nummer": "2026Z28506",
-  "soort": "Motie",
-  "titel": "Vaststelling van de begrotingsstaten van Klimaat en Groene Groei (XXIII) voor het jaar 2027",
-  "onderwerp": "Gewijzigde motie van het lid Van Oosterhout over het definitief uitsluiten van Groningen als locatie voor grote nieuwe kerncentrales (t.v.v. 37020-XXIII-13)",
-  "citeertitel": null,
-  "gestartOp": "2026-12-14",
-  "vergaderjaar": "2026-2027",
-  "afgedaan": true,
-  "kabinetsappreciatie": "Niet beschikbaar bij gewijzigde moties en/of amendementen",
-  "behandelstatus": null,
-  "dossiers": [],
-  "indieners": [
-   {
-    "naam": "A.S. van Oosterhout",
-    "fractie": "PRO",
-    "relatie": "Indiener"
-   }
-  ],
-  "ministerie": null,
-  "besluiten": [
-   {
-    "soort": "Stemmen - aangenomen",
-    "tekst": "Aangenomen.",
-    "stemmingssoort": "Met handopsteken",
-    "datum": "2026-12-15",
-    "stemmen": []
-   }
-  ],
-  "uitslag": "aangenomen",
-  "stemtelling": null,
-  "sectoren": [
-   "klimaat-energie"
-  ],
-  "document": "2026D66161",
-  "docId": "d229bb47-265e-4b87-b928-22c115349cc9",
-  "bestand": "DOCX",
-  "volgnummer": null,
-  "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z28506&did=2026D66161",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z28506",
-  "ingediendBij": null
  },
  {
   "id": "d93f411c-07f8-456f-b54d-e606d636edbf",
