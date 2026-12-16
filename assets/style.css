@@ -566,8 +566,7 @@ tr.detail.weg { animation: uitgang var(--d-kort) var(--ease) both; pointer-event
 .mstemmen .k { color: var(--ink); font-weight: 500; }
 /* lijstje in een uitgeklapte rij: laatste stappen (Wetgeving), antwoorden (Kamervragen), Kamerstuk (Kamerbrieven) */
 /* stemming: de verhouding in zetels als balk (voor groen, tegen rood; Tobias, 15 dec 2026), dan twee kolommen: voor links, tegen rechts */
-.stembalk-kop { display: flex; justify-content: space-between; gap: 16px; max-width: 480px; color: var(--ink); font-weight: 500; font-variant-numeric: tabular-nums; }
-.stembalk { display: flex; gap: 2px; max-width: 480px; height: 4px; }
+.stembalk { display: flex; gap: 2px; max-width: 640px; height: 4px; }
 .stembalk .voor { flex: var(--voor) 1 0; background: var(--good); }
 .stembalk .tegen { flex: var(--tegen) 1 0; background: var(--bad); }
 .fkolommen { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; max-width: 640px; margin-top: 8px; }

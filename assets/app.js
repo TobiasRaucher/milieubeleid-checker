@@ -8,7 +8,7 @@
   // regels over wetsvoorstellen, moties en vergaderingen (assets/regels.js); de functies met data worden in init() gezet
   const { zonderVoorletters, isVraag } = window.MRRegels;
   const { zoeken, bindZoekveld, zoekVraag } = window.MRZoekpagina;
-  const { agenda, komtEraan, komendNu, motieItems } = window.MRAgenda;
+  const { agenda, komtEraan, komendNu, motieItems, NIET_GESTEMD } = window.MRAgenda;
   // pagina's per familie (assets/moties.js, wetgeving.js, documenten.js, kerndocumenten.js) en de gedeelde tabelhelpers (assets/tabel.js)
   const { FV_SOORT, SO_SOORT, VRAAG_PAGINAS, amvbsPagina, debattenPagina, gesprekkenPagina, initiatiefnotasPagina, petitiesPagina, positionpapersPagina, vraagPaginaVoor, vragenBrieven, vragenstellerKort } = window.MRDocumenten;
   const { wetgeving } = window.MRWetgeving;
@@ -270,9 +270,10 @@
     if (k) k.setAttribute("aria-expanded", String(k.closest("li.klap, ul.list").classList.toggle(k.matches(".nogknop") ? "alles" : "open")));
   });
   const feedMeta = (html) => (html ? `<span>${html}</span>` : "");
-  // de eerstvolgende stemming van een groep moties of amendementen, als die nog moet komen (JJJJ-MM-DD)
+  // de eerstvolgende stemming van een groep moties of amendementen, als die nog moet komen (JJJJ-MM-DD); anders NIET_GESTEMD zolang er nog een zonder uitslag is
   const stemmingOp = (zaken) => {
-    return zaken.map((z) => S.regels.stemStand(z, VANDAAG)).filter((st) => st.gepland && st.dag).map((st) => st.dag).sort()[0] || "";
+    const standen = zaken.map((z) => S.regels.stemStand(z, VANDAAG));
+    return standen.filter((st) => st.gepland && st.dag).map((st) => st.dag).sort()[0] || (standen.some((st) => !st.uitslag && !st.dag) ? NIET_GESTEMD : "");
   };
   // wie een wetsvoorstel indiende: "van KGG" (ministerie uit de pipeline, anders via de ondertekenaar van Kamerbrieven), of "initiatief van GL-PvdA"
   const ministerieVan = onthoud(() => new Map((S.data.stukken || []).filter((x) => x.ondertekenaar && x.ministerie && !isVraag(x)).map((x) => [x.ondertekenaar, x.ministerie])), () => "");
@@ -284,17 +285,24 @@
     const m = z.ministerie || (z.indieners || []).map((i) => ministerieVan().get(i.naam)).find(Boolean);
     return m ? `van ${minKort(m)}` : "Ingediend";
   };
+  const standTekst = (st) => (!st || st === NIET_GESTEMD ? st : `stemming ${esc(dagKort(st))}`);
+  const motieBlok = (zaken, param, slug, kop, telling) => `<ul class="motielijst">${motieItems(zaken, slug, kop, telling)}</ul><p class="regel-staart"><a href="${esc(lijstHref(param, zaken.map((z) => z.nummer).join(","), slug))}">Bekijk ${zaken.length === 1 ? "de" : `alle ${nl(zaken.length)}`} in de tabel</a></p>`;
   const NET_HTML = {
-    Stemming: ({ zaak: z, datum }, slug) => {
-      const t = z.stemtelling, bij = ingediendNaam(S.regels.ingediendBij(z));
+    // meer moties uit dezelfde vergadering: één regel die uitklapt, zoals bij Ingediend (Tobias, 16 dec 2026)
+    Stemming: ({ zaken, bij: samen, datum, param, n }, slug) => {
+      if (n > 1) {
+        const per = new Map();
+        for (const z of zaken) per.set(z.uitslag, (per.get(z.uitslag) || 0) + 1);
+        return klapLi(datum, feedMeta(esc(ingediendNaam(samen))), `Gestemd over ${aantal(param, n)}: ${[...per].sort((a, b) => b[1] - a[1]).map(([u, k]) => `${nl(k)} ${u}`).join(", ")}`, motieBlok(zaken, param, slug, "", true));
+      }
+      const z = zaken[0], t = z.stemtelling, bij = ingediendNaam(S.regels.ingediendBij(z));
       return feedLi(z.soort, datum, feedMeta(uitslagPill(z.uitslag)), onderwerpZin(z), motieHref(z, slug),
         `<span class="nw">${indienerKort(z)}</span>${t.voor + t.tegen ? ` <span class="nw">· Voor ${t.voor} / Tegen ${t.tegen}</span>` : ""}${bij ? `<div>Ingediend bij ${esc(bij)}</div>` : ""}`);
     },
     // klapt uit tot de moties of amendementen zelf (Tobias, 2 dec 2026); onderaan de link naar precies die rijen in de tabel
-    // zonder soort (staat in de titel) en zonder stemdag per motie als die al in de kop staat (Tobias, 16 dec 2026);
+    // zonder soort (staat in de titel) en zonder stemdag of "nog niet gestemd" per motie als dat al in de kop staat (Tobias, 16 dec 2026);
     // met de eerstvolgende stemming zolang die nog moet komen (Tobias, 11 dec 2026)
-    Ingediend: ({ zaken, bij, datum, param, n }, slug) => klapLi(datum, feedMeta(esc(ingediendNaam(bij))) + feedMeta(stemmingOp(zaken) && `stemming ${esc(dagKort(stemmingOp(zaken)))}`), `${aantal(param, n)} ingediend`,
-      `<ul class="motielijst">${motieItems(zaken, slug, stemmingOp(zaken))}</ul><p class="regel-staart"><a href="${esc(lijstHref(param, zaken.map((z) => z.nummer).join(","), slug))}">Bekijk ${n === 1 ? "de" : `alle ${nl(n)}`} in de tabel</a></p>`),
+    Ingediend: ({ zaken, bij, datum, param, n }, slug) => klapLi(datum, feedMeta(esc(ingediendNaam(bij))) + feedMeta(standTekst(stemmingOp(zaken))), `${aantal(param, n)} ingediend`, motieBlok(zaken, param, slug, stemmingOp(zaken))),
     // brieven en antwoorden: welke bewindspersoon (Tobias, 16 dec 2026). Kamervragen: aan welk ministerie, en als staart wie ze stelde (achternaam en fractie, zoals in de tabel)
     Stuk: ({ stuk: x, datum }, slug) => {
       const dossier = (x.dossiers || [])[0];

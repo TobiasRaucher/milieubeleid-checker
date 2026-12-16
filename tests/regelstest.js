@@ -100,6 +100,9 @@ is(bij({ ...motie, gestartOp: "2026-12-01" }, [debat]), null, "niets bekend");
   const nb = R.maak({ zaken, activiteiten: [], stukken: [{ id: "D1", soort: "Brief regering", datum: dag }] }, { ...TH, alle: TH }).netBinnen("2026-12-02");
   is(nb.map((i) => [i.soort, i.param, i.n]), [["Wetgeving", "wetten", 1], ["Stemming", "moties", 1], ["Ingediend", "moties", 2], ["Stuk", "kamerbrieven", 1]], "netBinnen volgorde en groepen");
   is(nb[2].bij.act.Nummer, "A7", "netBinnen: ingediend bij");
+  const gestemd = (n, datum, x) => ({ nummer: n, soort: "Motie", gestartOp: dag, dossiers: [], stemtelling: { datum }, ...x });
+  const ns = R.maak({ zaken: [gestemd("S1", dag, { ingediendBij: bijA }), gestemd("S2", dag, { ingediendBij: bijA }), gestemd("S3", "2026-12-02", { ingediendBij: bijA }), gestemd("S4", dag), gestemd("S5", dag)], activiteiten: [], stukken: [] }, { ...TH, alle: TH }).netBinnen("2026-12-02");
+  is(ns.map((i) => i.zaken.map((z) => z.nummer)), [["S3"], ["S1", "S2"], ["S4"], ["S5"]], "netBinnen: stemmingen per dag en vergadering samen, zonder vergadering apart");
 }
 
 // echte data: elke status bestaat

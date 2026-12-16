@@ -75,16 +75,15 @@
     }
     const fracties = [...per].sort((a, c) => nlSort.compare(a[0], c[0]));
     // verdeeld: leden van één fractie stemden voor én tegen; een afwezig lid maakt een fractie niet verdeeld
-    const kolom = (soort, kop) => {
+    const kolom = (soort, n) => {
       const rijen = fracties.filter(([, f]) => f[soort]).map(([naam, f]) =>
         `<li><span class="fnaam">${esc(naam)}${f.Voor && f.Tegen ? ` <span class="muted">(verdeeld)</span>` : ""}</span> <span class="muted">${nl(f[soort])}</span></li>`);
-      return `<div><h4 class="mtelling">${kop}</h4>${rijen.length ? `<ul class="fstemmen" aria-label="Fracties die ${kop.toLowerCase()} stemden">${rijen.join("")}</ul>` : `<p class="muted">Geen fracties</p>`}</div>`;
+      return `<div><h4 class="mtelling">${soort} ${nl(n)}</h4>${rijen.length ? `<ul class="fstemmen" aria-label="Fracties die ${soort.toLowerCase()} stemden">${rijen.join("")}</ul>` : `<p class="muted">Geen fracties</p>`}</div>`;
     };
     const niet = fracties.filter(([, f]) => f["Niet deelgenomen"]).map(([naam, f]) => `${esc(naam)} (${nl(f["Niet deelgenomen"])})`);
     return `<div class="mstemming">
-      <div class="stembalk-kop"><span>Voor ${nl(t.voor)}</span><span>Tegen ${nl(t.tegen)}</span></div>
       <div class="stembalk" style="--voor: ${+t.voor}; --tegen: ${+t.tegen}" aria-hidden="true"><span class="voor"></span><span class="tegen"></span></div>
-      <div class="fkolommen">${kolom("Voor", "Voor")}${kolom("Tegen", "Tegen")}</div>
+      <div class="fkolommen">${kolom("Voor", t.voor)}${kolom("Tegen", t.tegen)}</div>
       ${niet.length ? `<p class="muted">Niet deelgenomen: ${niet.join(", ")}</p>` : ""}
     </div>`;
   }

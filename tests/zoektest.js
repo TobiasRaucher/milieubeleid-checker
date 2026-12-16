@@ -63,7 +63,7 @@ const TESTS = [
   ["ekv", "exportkrediet", 3],
   ["csrd", "duurzaamheidsrapportering", 5],
   // thema's
-  ["adaptatie", "water", 12], // 12 sinds de commissieverzoeken (24 nov 2026): twee verzoeken over adaptatie staan terecht hoger
+  ["adaptatie", "water", 16], // ruimer sinds 24 nov en 16 dec 2026: nieuwe stukken over adaptatie zelf staan terecht hoger
 ];
 // soortwoorden: alle resultaten moeten van die soort zijn
 const SOORT_TESTS = [

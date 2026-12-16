@@ -429,14 +429,20 @@
     function netBinnen(vandaag, keuze = []) {
       const isDag = (d) => isDatum(d) && d <= vandaag, past = (th) => !keuze.length || th.some((x) => keuze.includes(x));
       const lijst = (z) => (z.soort === "Amendement" ? "amendementen" : "moties");
-      const items = [], ingediend = new Map();
+      const items = [], ingediend = new Map(), gestemd = new Map();
       for (const z of zaken) {
         if (z.soort === "Wetgeving" || z.soort === "Initiatiefwetgeving") {
           if (isDag(z.gestartOp) && past(TH.alle.zaak(z))) items.push({ soort: "Wetgeving", datum: z.gestartOp, param: "wetten", n: 1, zaak: z });
           continue;
         }
         if ((z.soort !== "Motie" && z.soort !== "Amendement") || !past(TH.alle.zaak(z))) continue;
-        if (z.stemtelling) { if (isDag(z.stemtelling.datum)) items.push({ soort: "Stemming", datum: z.stemtelling.datum, param: lijst(z), n: 1, zaak: z }); continue; }
+        if (z.stemtelling) { // per stemdag, vergadering en soort één item; zonder bekende vergadering elk apart
+          if (!isDag(z.stemtelling.datum)) continue;
+          const bij = ingediendBij(z), k = `${z.stemtelling.datum}|${bij?.act?.Nummer || bij?.tekst || z.nummer}|${z.soort}`;
+          if (!gestemd.has(k)) { const g = { soort: "Stemming", datum: z.stemtelling.datum, param: lijst(z), n: 0, zaken: [], bij }; gestemd.set(k, g); items.push(g); }
+          const g = gestemd.get(k); g.zaken.push(z); g.n++;
+          continue;
+        }
         if (!isDag(z.gestartOp)) continue;
         const bij = ingediendBij(z), k = `${bij?.act?.Nummer || bij?.tekst || z.gestartOp}|${z.soort}`;
         if (!ingediend.has(k)) { const g = { soort: "Ingediend", datum: z.gestartOp, param: lijst(z), n: 0, zaken: [], bij }; ingediend.set(k, g); items.push(g); }
