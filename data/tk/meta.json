@@ -1,13 +1,13 @@
 {
- "bijgewerkt": "2026-12-16T13:28:47+00:00",
- "status": "gedeeltelijk",
- "aantalZaken": 1654,
- "aantalActiviteiten": 735,
+ "bijgewerkt": "2026-12-16T14:17:47+00:00",
+ "status": "ok",
+ "aantalZaken": 1720,
+ "aantalActiviteiten": 830,
  "aantalStukken": 2119,
  "aantalVerzoeken": 136,
- "aantalToezeggingen": 298,
+ "aantalToezeggingen": 455,
  "aantalPositionPapers": 146,
- "aantalVerslagen": 54,
+ "aantalVerslagen": 66,
  "aantalInitiatiefnotas": 0,
  "aantalAmvbs": 66,
  "aantalPetities": 105,
@@ -17,11 +17,9 @@
   "verzoeken": 0
  },
  "teksten": {
-  "ob": 1407,
-  "pdf": 111
+  "ob": 1471,
+  "pdf": 112
  },
- "fouten": [
-  "activiteiten ruimte-mobiliteit: Mislukt na 4 pogingen: https://gegevensmagazijn.tweedekamer.nl/OData/v4/2.0/Activiteit?$filter=Verwijderd%20eq%20false%20and%20startswith(Soort,'Inbreng')%20and%20Voortouwafkorting%20eq%20'BiZa'%20and%20(Datum%20ge%202025-11-12T00:00:00Z%20or%20(Status%20eq%20'Gepland'%20and%20Datum%20eq%20null))&$select=Id,Nummer,Soort,Onderwerp,Datum,Aanvangstijd,Eindtijd,Locatie,Status,Voortouwnaam,Voortouwafkorting,Besloten,Noot,Kamer&$expand=Agendapunt($filter%3DVerwijderd%20eq%20false%3B$select%3DVolgorde,Onderwerp,GewijzigdOp,Noot%3B$expand%3DZaak($select%3DNummer,Soort,Onderwerp%3B$expand%3DDocument($filter%3DVerwijderd%20eq%20false%3B$select%3DDocumentNummer,Soort,Datum,Onderwerp,Volgnummer%3B$expand%3DKamerstukdossier($select%3DNummer,Toevoeging),DocumentActor($select%3DActorNaam,Functie,Relatie)))),ActiviteitActor($filter%3DVerwijderd%20eq%20false%3B$select%3DActorNaam,ActorFractie,Functie,Relatie,Volgorde),Reservering($expand%3DZaal($select%3DNaam))&$orderby=Datum%20desc"
- ],
+ "fouten": [],
  "bron": "Tweede Kamer open data (gegevensmagazijn.tweedekamer.nl); Eerste Kamer en Staatsblad via officielebekendmakingen.nl"
 }

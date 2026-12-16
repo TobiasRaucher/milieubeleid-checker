@@ -17622,5 +17622,37 @@
    "bestand": "DOCX",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z25988&did=2026D60250"
   }
+ ],
+ "37101": [
+  {
+   "volgnummer": 1,
+   "soort": "Geleidende brief",
+   "titel": "Geleidende brief",
+   "datum": "2026-12-16",
+   "document": "2026D67072",
+   "docId": "4896cac7-e17e-40a3-ac2e-7ec2c3665413",
+   "bestand": "DOCX",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z28839&did=2026D67072"
+  },
+  {
+   "volgnummer": 2,
+   "soort": "Voorstel van wet (initiatiefvoorstel)",
+   "titel": "Voorstel van wet",
+   "datum": "2026-12-16",
+   "document": "2026D67075",
+   "docId": "b91fd9ad-6873-4023-b4b6-b63a10fa698f",
+   "bestand": "DOCX",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z28839&did=2026D67075"
+  },
+  {
+   "volgnummer": 3,
+   "soort": "Memorie van toelichting (initiatiefvoorstel)",
+   "titel": "Memorie van toelichting",
+   "datum": "2026-12-16",
+   "document": "2026D67076",
+   "docId": "96e2850a-9439-4926-9ed6-2937d972a038",
+   "bestand": "DOCX",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z28839&did=2026D67076"
+  }
  ]
 }
