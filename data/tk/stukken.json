@@ -1,5 +1,41 @@
 [
  {
+  "id": "2026D67271",
+  "docId": "102188f8-5f61-465c-9915-e71f26d7778b",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-17",
+  "titel": null,
+  "onderwerp": "Aanpak stalbranden veehouderij najaar 2026",
+  "zaak": "2026Z28897",
+  "ministerie": "Landbouw, Visserij, Voedselzekerheid en Natuur",
+  "ondertekenaar": "S.P.A. Erkens",
+  "functie": "staatssecretaris van Landbouw, Visserij, Voedselzekerheid en Natuur",
+  "kamerstuk": null,
+  "dossiers": [],
+  "sectoren": [
+   "natuur-stikstof-landbouw"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28897&did=2026D67271",
+  "bijlagen": [
+   {
+    "id": "2026D67273",
+    "titel": "Beslisnota bij Kamerbrief over aanpak stalbranden veehouderij najaar 2026",
+    "bestand": "PDF",
+    "docId": "d81e8409-ecf5-4279-a6de-45d17ce5af1e",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D67273"
+   },
+   {
+    "id": "2026D67272",
+    "titel": "Eindrapport - Proefkeuringen brandveiligheid elektra",
+    "bestand": "PDF",
+    "docId": "ca44a710-8e11-4e96-a71c-267d39584fae",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D67272",
+    "rapport": true
+   }
+  ]
+ },
+ {
   "id": "2026D66985",
   "docId": "b19a1804-dcc9-41d1-a46f-2f4700f96b21",
   "bestand": "DOCX",

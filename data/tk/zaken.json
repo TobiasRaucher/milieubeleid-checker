@@ -89543,6 +89543,13 @@
     "stemmen": []
    },
    {
+    "soort": null,
+    "tekst": null,
+    "stemmingssoort": null,
+    "datum": null,
+    "stemmen": []
+   },
+   {
     "soort": "Inbreng - verslag wetsvoorstel",
     "tekst": "Inbrengdatum voor het verslag vaststellen op 24 september 2026 om 14.00 uur.",
     "stemmingssoort": null,
