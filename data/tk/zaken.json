@@ -370,7 +370,7 @@
   "citeertitel": null,
   "gestartOp": "2026-12-17",
   "vergaderjaar": "2026-2027",
-  "afgedaan": false,
+  "afgedaan": true,
   "kabinetsappreciatie": "Nog niet bekend",
   "behandelstatus": null,
   "dossiers": [
@@ -394,13 +394,6 @@
   ],
   "ministerie": null,
   "besluiten": [
-   {
-    "soort": null,
-    "tekst": null,
-    "stemmingssoort": null,
-    "datum": "2026-12-17",
-    "stemmen": []
-   },
    {
     "soort": null,
     "tekst": null,
