@@ -7,7 +7,7 @@
   "datum": "2026-12-17",
   "titel": null,
   "onderwerp": "Antwoord op vragen van het lid Zalinyan over ‘gerommel en gesjoemel’ met inleverpunten voor statiegeld",
-  "zaak": null,
+  "zaak": "2026Z28145",
   "ministerie": "Klimaat en Groene Groei",
   "ondertekenaar": "S. van Veldhoven-van der Meer",
   "functie": "minister van Klimaat en Groene Groei",
@@ -17,7 +17,7 @@
    "circulair-vervuiling",
    "klimaat-energie"
   ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?did=2026D67319",
+  "link": "https://www.tweedekamer.nl/kamerstukken/kamervragen/detail?id=2026Z28145&did=2026D67319",
   "bijlagen": [
    {
     "id": "2026D67320",
@@ -25,6 +25,34 @@
     "bestand": "PDF",
     "docId": "4f8a7737-10e9-47d2-bd34-64d472b7ca8d",
     "link": "https://www.tweedekamer.nl/downloads/document?id=2026D67320"
+   }
+  ]
+ },
+ {
+  "id": "2026D67695",
+  "docId": "1c7767ff-11bd-4c48-8d94-5a71fc18ed17",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-17",
+  "titel": null,
+  "onderwerp": "SCE-resultaten 2026, openstelling 2027 en toekomst",
+  "zaak": "2026Z29040",
+  "ministerie": "Klimaat en Groene Groei",
+  "ondertekenaar": "S. van Veldhoven-van der Meer",
+  "functie": "minister van Klimaat en Groene Groei",
+  "kamerstuk": null,
+  "dossiers": [],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z29040&did=2026D67695",
+  "bijlagen": [
+   {
+    "id": "2026D67696",
+    "titel": "Beslisnota bij Kamerbrief over SCE-resultaten 2026, openstelling 2027 en toekomst",
+    "bestand": "PDF",
+    "docId": "a7c6c245-841c-417c-b2db-c2a4845b879e",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D67696"
    }
   ]
  },
@@ -225,6 +253,62 @@
     "docId": "ca44a710-8e11-4e96-a71c-267d39584fae",
     "link": "https://www.tweedekamer.nl/downloads/document?id=2026D67272",
     "rapport": true
+   }
+  ]
+ },
+ {
+  "id": "2026D67674",
+  "docId": "9002b340-a9aa-4c75-ba5a-ebb4f93d59df",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-17",
+  "titel": null,
+  "onderwerp": "Reactie op een burgerbrief van Citizens Rescue Organization Bonaire over jaarplan Kustwacht Caribisch Gebied 2026 en SAR-capaciteit op Bonaire",
+  "zaak": "2026Z29034",
+  "ministerie": "Defensie",
+  "ondertekenaar": "D. Yeşilgöz-Zegerius",
+  "functie": "minister van Defensie",
+  "kamerstuk": null,
+  "dossiers": [],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z29034&did=2026D67674",
+  "bijlagen": [
+   {
+    "id": "2026D67675",
+    "titel": "Beslisnota bij Kamerbrief over reactie op een burgerbrief van Citizens Rescue Organization Bonaire over jaarplan Kustwacht Caribisch Gebied 2026 en SAR-capaciteit op Bonaire",
+    "bestand": "PDF",
+    "docId": "89ca728f-8adc-4b16-9cee-f78fa2326e5b",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D67675"
+   }
+  ]
+ },
+ {
+  "id": "2026D67690",
+  "docId": "95a56982-fe5a-44a9-8dff-f446dd101e57",
+  "bestand": "DOCX",
+  "soort": "Antwoord schriftelijke vragen",
+  "datum": "2026-12-17",
+  "titel": null,
+  "onderwerp": "Antwoord op vragen van het lid Kops over noodaggregaten om het stroomnet overeind te houden",
+  "zaak": "2026Z25143",
+  "ministerie": "Economische Zaken en Klimaat",
+  "ondertekenaar": "J. de Bat",
+  "functie": "staatssecretaris van Economische Zaken en Klimaat",
+  "kamerstuk": null,
+  "dossiers": [],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/kamervragen/detail?id=2026Z25143&did=2026D67690",
+  "bijlagen": [
+   {
+    "id": "2026D67691",
+    "titel": "Beslisnota bij antwoord op vragen van het lid Kops over noodaggregaten om het stroomnet overeind te houden",
+    "bestand": "PDF",
+    "docId": "c615ab3c-e2ae-4b27-b5fe-e1c21df8bf38",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D67691"
    }
   ]
  },
@@ -619,14 +703,20 @@
   "bestand": "DOCX",
   "soort": "Brief regering",
   "datum": "2026-12-15",
-  "titel": null,
+  "titel": "Voorzienings- en leveringszekerheid energie",
   "onderwerp": "Energiearmoede offensief",
   "zaak": "2026Z28528",
   "ministerie": "Sociale Zaken en Werkgelegenheid",
   "ondertekenaar": "J.A. Vijlbrief",
   "functie": "minister van Sociale Zaken en Werkgelegenheid",
-  "kamerstuk": null,
-  "dossiers": [],
+  "kamerstuk": "29023-761",
+  "dossiers": [
+   {
+    "nummer": 29023,
+    "toevoeging": null,
+    "titel": "Voorzienings- en leveringszekerheid energie"
+   }
+  ],
   "sectoren": [
    "klimaat-energie"
   ],
@@ -1322,6 +1412,16 @@
     "bestand": "PDF",
     "docId": "2c87adf6-2f57-4124-9f70-dc13627cb2b4",
     "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65187"
+   }
+  ],
+  "besluiten": [
+   {
+    "datum": "2026-12-17",
+    "activiteit": "2026A04473",
+    "commissie": "DEF",
+    "teksten": [
+     "Inbrengdatum voor het stellen van vragen t.b.v. een schriftelijk overleg vaststellen op 20 januari 2027 om 12.00 uur."
+    ]
    }
   ]
  },
@@ -2764,6 +2864,51 @@
   ]
  },
  {
+  "id": "2026D63555",
+  "docId": "28371d8c-f196-4263-a0e3-4b5cfa5f187d",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-04",
+  "titel": "Deltaprogramma",
+  "onderwerp": "Ruimte voor de Rivier 2.0 – aanwijzing globale locaties voor binnendijkse reserveringen",
+  "zaak": "2026Z27445",
+  "ministerie": "Infrastructuur en Waterstaat",
+  "ondertekenaar": "V.P.G. Karremans",
+  "functie": "minister van Infrastructuur en Waterstaat",
+  "kamerstuk": "31710-92",
+  "dossiers": [
+   {
+    "nummer": 31710,
+    "toevoeging": null,
+    "titel": "Deltaprogramma"
+   }
+  ],
+  "sectoren": [
+   "water-adaptatie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z27445&did=2026D63555",
+  "bijlagen": [
+   {
+    "id": "2026D63556",
+    "titel": "Beslisnota bij Kamerbrief over Ruimte voor de Rivier 2.0 – aanwijzing globale locaties voor binnendijkse reserveringen",
+    "bestand": "PDF",
+    "docId": "49cd42b5-06a8-45f2-9299-283385caeced",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D63556"
+   }
+  ],
+  "besluiten": [
+   {
+    "datum": "2026-12-16",
+    "activiteit": "2026A01351",
+    "commissie": "I&W",
+    "teksten": [
+     "Agenderen voor het notaoverleg Klimaatadaptatie op maandag 8 februari 2027.",
+     "Inbrengdatum voor het stellen van feitelijke vragen vastgesteld op woensdag 13 januari 2027."
+    ]
+   }
+  ]
+ },
+ {
   "id": "2026D63725",
   "docId": "37c1740e-cc91-4801-a4d2-53bf7ed53363",
   "bestand": "DOCX",
@@ -3254,14 +3399,20 @@
   "bestand": "DOCX",
   "soort": "Brief regering",
   "datum": "2026-12-03",
-  "titel": null,
+  "titel": "Waterbeleid",
   "onderwerp": "Publicatie CRa ‘Water en Bodem als basis’",
   "zaak": "2026Z27308",
   "ministerie": "Infrastructuur en Waterstaat",
   "ondertekenaar": "V.P.G. Karremans",
   "functie": "minister van Infrastructuur en Waterstaat",
-  "kamerstuk": null,
-  "dossiers": [],
+  "kamerstuk": "27625-765",
+  "dossiers": [
+   {
+    "nummer": 27625,
+    "toevoeging": null,
+    "titel": "Waterbeleid"
+   }
+  ],
   "sectoren": [
    "water-adaptatie",
    "circulair-vervuiling"
@@ -5017,6 +5168,15 @@
     "naam": "A. Kops",
     "fractie": "PVV",
     "relatie": "Eerste ondertekenaar"
+   }
+  ],
+  "uitstel": [
+   {
+    "id": "2026D67450",
+    "docId": "6229bb34-4812-49a1-9a8a-f9c9f475513c",
+    "bestand": "DOCX",
+    "datum": "2026-12-17",
+    "link": "https://www.tweedekamer.nl/kamerstukken/kamervragen/detail?id=2026Z26221&did=2026D67450"
    }
   ]
  },
@@ -15523,7 +15683,7 @@
  {
   "id": "2026D51026",
   "docId": "e9f2258a-b919-487d-bb1c-f1ba8f49fa97",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "soort": "Verslag van een schriftelijk overleg",
   "datum": "2026-10-13",
   "titel": "Luchtvaartbeleid",
