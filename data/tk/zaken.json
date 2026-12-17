@@ -1157,8 +1157,8 @@
   "ministerie": null,
   "besluiten": [
    {
-    "soort": null,
-    "tekst": null,
+    "soort": "Stemmen - ingetrokken (al tijdens debat)",
+    "tekst": "Eerder ingetrokken (tijdens debat).",
     "stemmingssoort": null,
     "datum": "2026-12-17",
     "stemmen": []
@@ -1171,7 +1171,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "ingetrokken",
   "stemtelling": null,
   "sectoren": [
    "klimaat-energie"
