@@ -670,6 +670,31 @@
   ]
  },
  {
+  "id": "kst-1286402",
+  "kamer": "Eerste Kamer",
+  "soort": "Brief regering",
+  "ekSoort": "Verslag",
+  "datum": "2026-12-15",
+  "titel": null,
+  "onderwerp": "Blanco verslag",
+  "zaak": null,
+  "ministerie": null,
+  "ondertekenaar": null,
+  "functie": null,
+  "kamerstuk": "37005-A",
+  "dossiers": [
+   {
+    "nummer": "37005",
+    "toevoeging": null,
+    "titel": "Regels over de uitvoering van nucleaire waarborgverdragen in de openbare lichamen Bonaire, Sint Eustatius en Saba (Uitvoeringswet nucleaire waarborgverdragen BES)"
+   }
+  ],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": "https://zoek.officielebekendmakingen.nl/kst-1286402.html"
+ },
+ {
   "id": "2026D66196",
   "docId": "7fb5ea8d-cce6-4a2c-96a6-5907c87e5ae1",
   "bestand": "DOCX",
@@ -15908,7 +15933,7 @@
  {
   "id": "2026D50244",
   "docId": "cce72da1-e623-4c19-ab57-83a4db117f6d",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "soort": "Verslag van een schriftelijk overleg",
   "datum": "2026-10-09",
   "titel": "Wijziging Omgevingswet en enige andere wetten (Wet uitvoering verordening ontbossingsvrije grondstoffen en producten) ",

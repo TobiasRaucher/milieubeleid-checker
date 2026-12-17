@@ -3,7 +3,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "pipeline"))
-import fetch_tk as F
+import stukken as F
 
 WEL = [
     "Verzoek reactie op Commentaar Greenpeace Nederland t.b.v. technische briefing Rechtelijke uitspraak in de Bonaire-klimaatzaak d.d. 13 mei 2026",

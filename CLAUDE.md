@@ -66,10 +66,11 @@ het GitHub-issue met label `controle` bij; bij een alarm wordt de run rood en st
 
 | Pad | Wat | Wie schrijft |
 |---|---|---|
-| `pipeline/fetch_tk.py` | Haalt activiteiten, zaken, stukken, stemmingen, toezeggingen, begrotingen op | script |
+| `pipeline/fetch_tk.py` | Haalt activiteiten, zaken, stemmingen en toezeggingen op en schrijft alle bestanden in `data/tk/` | script |
+| `pipeline/stukken.py` | Kamerbrieven, Kamervragen, bijlagen en rapporten, uitstel, commissieverzoeken, begrotingsstukken; draait in `fetch_tk.py` | |
 | `pipeline/documenten.py` | Position papers, verslagen, initiatiefnota's, AMvB's, petities en plenaire dinsdagen; draait in `fetch_tk.py` (`bewaar()`: een mislukte stap laat het bestand staan) | |
 | `pipeline/eerstekamer.py` | Eerste Kamer-stukken en Staatsblad via officielebekendmakingen.nl (SRU); draait in `fetch_tk.py` | |
-| `pipeline/selectie.py` | `CONFIG` (config.json) en de sectoren daaruit (`Sectoren`: dossier, trefwoord, `schoon()`); zonder netwerk | |
+| `pipeline/selectie.py` | `CONFIG` (config.json), de sectoren daaruit (`Sectoren`: dossier, trefwoord, `schoon()`) en `ministerie_uit_functie()`; zonder netwerk | |
 | `pipeline/teksten.py` | Teksten van moties en amendementen (draait in `fetch_tk.py`) | script |
 | `pipeline/bron.py` | Ophalen bij de bronnen (OData, SRU, documenten) met één beleid voor opnieuw proberen; tekst uit pdf en Word; `tk_link`, `bestandssoort`, `noot_tekst` | |
 | `pipeline/kamerstuk.py` | Kamerstuknummers (`label`, `sleutels`, `is_wet`) | |

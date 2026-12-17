@@ -7,52 +7,32 @@ en schrijft compacte JSON-bestanden naar data/tk/.
 - Wordt gedraaid door de GitHub Action (.github/workflows/update.yml),
   of lokaal:  python3 pipeline/fetch_tk.py
 
-Wat er wordt opgehaald (per actieve sector in pipeline/config.json):
-  * zaken (wetsvoorstellen, moties, amendementen) uit de opgegeven kamerstukdossiers
-    (brede dossiers met "breed": true alleen moties en amendementen met een trefwoord)
-  * zaken waarvan het onderwerp een zoekterm bevat
-  * wetsvoorstellen vanaf wetgeving.startdatum (2019) die over milieubeleid gaan (zie "wetgeving" in config.json)
-  * alle moties en amendementen vanaf de startdatum met een trefwoord van een sector in het onderwerp,
-    of bij een gevolgd wetsvoorstel, of ingediend tijdens een gevolgde vergadering
-  * daarna gaan items die met de hand als niet relevant zijn beoordeeld eruit (data/niet-relevant.json)
-  * activiteiten (debatten, rondetafelgesprekken, briefings) van de opgegeven commissies
-    (bij sectoren met activiteitTrefwoorden alleen activiteiten waarvan het onderwerp een
-    trefwoord bevat)
-  * stukken van ministeries (Kamerbrieven, antwoorden op Kamervragen) die volgens
-    stukDossiers/trefwoorden bij een sector horen; zie "stukken" in config.json
-  * uitstelberichten bij Kamervragen (veld "uitstel" bij de vraag) en commissieverzoeken (zie "verzoeken" in config.json)
-  * toezeggingen uit het toezeggingenregister van de Kamer die bij een gevolgde activiteit horen
-    (plus alle toezeggingen van de ministeries in toezeggingen.altijdMinisteries)
+Wat er wordt opgehaald en waarom: pipeline/CLAUDE.md. In het kort, per actieve sector in pipeline/config.json:
+  * zaken (wetsvoorstellen, moties, amendementen) uit vaste dossiers, op zoekterm, op trefwoord, bij een gevolgd
+    wetsvoorstel of een gevolgde vergadering; daarna gaat eruit wat in data/niet-relevant.json staat
+  * activiteiten van de gevolgde commissies, procedurevergaderingen, stemmingen en toezeggingen
+  * stukken van ministeries en begrotingsstukken (pipeline/stukken.py), Eerste Kamer (eerstekamer.py),
+    andere documentsoorten (documenten.py), teksten van moties en amendementen (teksten.py)
 
-  * begrotingsstukken voor de tab Kerndocumenten (data/tk/begrotingen.json; zie "kerndocumenten" in config.json)
-
-Alleen de begrotingsstukken bijwerken:
-  python3 pipeline/fetch_tk.py --begrotingen
-
-Alleen de tekst van moties en amendementen bijwerken (data/tk/teksten.json, op basis van zaken.json):
-  python3 pipeline/fetch_tk.py --teksten
-Alleen rapporten herkennen aan de inhoud van de bijlagen (op basis van stukken.json):
-  python3 pipeline/fetch_tk.py --rapporten
-
-Alleen de toezeggingen bijwerken (op basis van de bestaande activiteiten.json):
-  python3 pipeline/fetch_tk.py --toezeggingen
+Eén stap opnieuw: python3 pipeline/fetch_tk.py --begrotingen | --teksten | --rapporten | --toezeggingen
 
 Documentatie API: https://opendata.tweedekamer.nl
 """
 import json
 import re
 import sys
-from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
 import bron
 import kamerstuk
+import stukken
 import teksten
 from eerstekamer import eerste_kamer
-from selectie import CONFIG, Sectoren, regex
+from selectie import CONFIG, Sectoren, ministerie_uit_functie, regex
 from bron import bestandssoort, log, noot_tekst, odata, tk_link
+from stukken import vraag_of_antwoord
 from documenten import amvbs, initiatiefnotas, petities, plenaire_dinsdagen, position_papers, verslagen
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -186,7 +166,7 @@ def normaliseer_zaak(z, sector):
         # het ministerie van de bewindspersoon die indiende (wetsvoorstel "van KGG" in Net binnen); None bij Kamerleden
         "ministerie": next((m for m in (ministerie_uit_functie(a.get("Functie")) for a in (z.get("ZaakActor") or [])
                                          if (a.get("Relatie") or "").lower() == "indiener") if m), None),
-        "besluiten": [{k: v for k, v in b.items()} for b in besluiten],
+        "besluiten": besluiten,
         "uitslag": uitslag(besluiten),
         "stemtelling": telling,
         "sectoren": [sector],
@@ -500,290 +480,6 @@ def normaliseer_activiteit(a):
     return out
 
 
-STUK_EXPAND = ("DocumentActor($select=ActorNaam,ActorFractie,Functie,Relatie),"
-               "Kamerstukdossier($select=Nummer,Toevoeging,Titel),"
-               "Zaak($select=Nummer,Soort;$expand=ZaakActor($select=ActorNaam,Functie,Relatie)),"
-               "BijlageDocument($select=Id,DocumentNummer,Onderwerp,Titel,ContentType,Verwijderd)")
-
-RAPPORT = CONFIG.get("rapporten") or {}
-RAPPORT_RE = re.compile(RAPPORT.get("titel") or r"(?!)", re.I)
-RAPPORT_INHOUD_RE = re.compile(RAPPORT.get("inhoud") or r"(?!)", re.I)
-RAPPORT_INHOUD_NIET = [re.compile(p, re.I) for p in RAPPORT.get("uitsluitenInhoud") or []]
-RAPPORT_NIET = [re.compile(p, re.I) for p in RAPPORT.get("uitsluiten") or []]
-
-
-def is_rapport(titel):
-    """Kandidaat voor de pagina Rapporten (config.json, rapporten); Claude beoordeelt ze in data/rapporten.json."""
-    return bool(RAPPORT_RE.search(titel)) and not any(p.search(titel) for p in RAPPORT_NIET)
-
-
-def bijlagen(d):
-    """Bijlagen bij een Kamerbrief of antwoord (beslisnota, rapporten, analyses), met een downloadlink."""
-    uit = []
-    for b in d.get("BijlageDocument") or []:
-        if b.get("Verwijderd") or not b.get("DocumentNummer"):
-            continue
-        uit.append({"id": b["DocumentNummer"],
-                    "titel": re.sub(r"\s+", " ", (b.get("Onderwerp") or b.get("Titel") or "Bijlage")).strip(),
-                    "bestand": bestandssoort(b.get("ContentType")),
-                    "docId": b.get("Id"),
-                    "link": f"https://www.tweedekamer.nl/downloads/document?id={b['DocumentNummer']}"})
-        if is_rapport(uit[-1]["titel"]):
-            uit[-1]["rapport"] = True
-    return sorted(uit, key=bijlage_volgorde)
-
-
-def bijlage_volgorde(b):
-    """Beslisnota's eerst (ook in bijlagenBlok() in app.js), dan rapporten."""
-    return ("beslisnota" not in b["titel"].lower(), not b.get("rapport"), b["titel"].lower())
-
-
-def is_rapport_inhoud(tekst):
-    return bool(RAPPORT_INHOUD_RE.search(re.sub(r"\s+", " ", tekst)[:3500]))
-
-
-def lees_rapport(b):
-    """Is deze pdf volgens de eerste vier pagina's een rapport? None: niet op te halen, volgende run opnieuw."""
-    data = bron.ophalen(bron.RESOURCE.format(b["docId"]))
-    if not data:
-        return None
-    try:
-        paginas = bron.pdf_paginas(data)
-        return len(paginas) >= RAPPORT["minPaginas"] and is_rapport_inhoud("\n".join(p[:1500] for p in paginas[:4]))
-    except Exception:  # kapotte of beveiligde pdf: niet elke run opnieuw proberen
-        return False
-
-
-def rapporten_uit_inhoud(stuk_lijst):
-    """Zet rapport: true bij pdf-bijlagen die volgens de inhoud een rapport zijn. Elke pdf wordt één keer gelezen
-    (data/tk/rapportcheck.json); na een wijziging van het patroon in config.json opnieuw."""
-    import pypdf  # noqa: F401  zonder pypdf: hier stoppen, zodat er niets ten onrechte als gelezen telt
-    pad, regel = OUT / "rapportcheck.json", [RAPPORT["inhoud"], RAPPORT["minPaginas"]]
-    cache = json.loads(pad.read_text(encoding="utf-8")) if pad.exists() else {}
-    gelezen = cache["gelezen"] if cache.get("regel") == regel else {}
-    kandidaten = [b for s in stuk_lijst for b in s.get("bijlagen") or []
-                  if b.get("bestand") == "PDF" and b.get("docId") and not is_rapport(b["titel"])
-                  and not any(p.search(b["titel"]) for p in RAPPORT_NIET + RAPPORT_INHOUD_NIET)]
-    nieuw = list({b["id"]: b for b in kandidaten if b["id"] not in gelezen}.values())
-    with ThreadPoolExecutor(8) as ex:
-        uitkomst = ex.map(lees_rapport, nieuw)
-        gelezen.update({b["id"]: u for b, u in zip(nieuw, uitkomst) if u is not None})
-    for b in kandidaten:
-        if gelezen.get(b["id"]):
-            b["rapport"] = True
-    for s in stuk_lijst:
-        if s.get("bijlagen"):
-            s["bijlagen"].sort(key=bijlage_volgorde)
-    houd = {b["id"] for b in kandidaten}
-    gelezen = {k: v for k, v in sorted(gelezen.items()) if k in houd}
-    pad.write_text(json.dumps({"regel": regel, "gelezen": gelezen}, ensure_ascii=False, indent=1), encoding="utf-8")
-    log(f"== {sum(gelezen.values())} rapporten herkend aan de inhoud, {len(nieuw)} pdf's gelezen")
-
-
-def ministerie_uit_functie(functie):
-    """"minister van Klimaat en Groene Groei" -> "Klimaat en Groene Groei"; de minister-president -> Algemene Zaken;
-    geen bewindspersoon (Tweede Kamerlid, griffier, commissievoorzitter) -> None."""
-    f = (functie or "").strip()
-    if re.match(r"minister-president", f, re.I):
-        return "Algemene Zaken"
-    m = re.match(r"(?:minister|staatssecretaris)(?: van staat)? (van|voor) (.+)$", f, re.I)
-    if not m:
-        return None
-    naam = re.sub(r"^(de|het) ", "", m[2], flags=re.I)
-    # "minister voor X" is een portefeuille binnen een ministerie (config.json, "portefeuilles"); onbekend: de portefeuille zelf
-    return (CONFIG.get("portefeuilles") or {}).get(naam, naam) if m[1].lower() == "voor" else naam
-
-
-def stukken(start):
-    cfg = CONFIG.get("stukken") or {}
-    soort = " or ".join(f"Soort eq '{s}'" for s in cfg.get("soorten", ["Brief regering"]))
-    params = {"$filter": f"Verwijderd eq false and ({soort}) and Datum ge {start}T00:00:00Z",
-              "$select": "Id,Soort,DocumentNummer,Titel,Onderwerp,Datum,Volgnummer,ContentType",
-              "$expand": STUK_EXPAND, "$orderby": "Datum desc"}
-    ruw = odata("Document", params, max_pages=200)
-    # brede dossiers (stukken.bredeDossiers, bv. 21501-33, Raad VTE: ook telecom) tellen alleen samen met een trefwoord
-    sect = Sectoren(CONFIG, stukken=True)
-    uit = regex(cfg.get("uitsluiten", []))
-    kandidaten = [x for x in (stuk_uit_document(d, sect, uit, cfg.get("altijdMinisteries", {})) for d in ruw) if x]
-    return [x for x in koppel_vraag_antwoord(kandidaten) if x["sectoren"]]
-
-
-VRAAG_SOORTEN = ("Schriftelijke vragen", "Mondelinge vragen")
-
-
-def vraag_of_antwoord(soort):
-    return soort in VRAAG_SOORTEN or (soort or "").startswith("Antwoord")
-
-
-def stuk_uit_document(d, sect, uit, altijd):
-    """Een Kamerbrief of Kamervraag uit een OData-Document, of None (uitgesloten, of een brief die niet van een bewindspersoon is)."""
-    onderwerp = d.get("Onderwerp") or ""
-    if uit and uit.search(onderwerp):
-        return None
-    soort = d.get("Soort")
-    vraag = soort in VRAAG_SOORTEN
-    actoren = d.get("DocumentActor") or []
-    eerste = next((a for a in actoren if (a.get("Relatie") or "").lower().startswith("eerste")), None)
-    zaak_obj = next(iter(d.get("Zaak") or []), {}) or {}
-    zaak = zaak_obj.get("Nummer")
-    indieners, ministeries = [], []
-    if vraag:
-        # Kamervragen: gesteld door Kamerleden, gericht aan bewindspersonen (uit de zaak)
-        for a in sorted(actoren, key=lambda a: 0 if (a.get("Relatie") or "").lower().startswith("eerste") else 1):
-            if a.get("ActorNaam"):
-                indieners.append({"naam": a.get("ActorNaam"), "fractie": a.get("ActorFractie"), "relatie": a.get("Relatie")})
-        gericht = [a for a in zaak_obj.get("ZaakActor") or [] if (a.get("Relatie") or "") == "Gericht aan"]
-        ministeries = [m for m in dict.fromkeys(ministerie_uit_functie(a.get("Functie")) for a in gericht) if m]
-        ministerie = ministeries[0] if ministeries else None
-        functie = (gericht[0].get("Functie") if gericht else None) or ""
-        ondertekenaar = gericht[0].get("ActorNaam") if gericht else None
-    else:
-        if (soort or "").startswith("Verslag"):
-            # feitelijke vragen en schriftelijk overleg: de commissie ondertekent, de bewindspersoon die de zaak indiende antwoordt;
-            # bij een schriftelijk overleg kan de bewindspersoon ook als "Gericht aan" bij de zaak staan
-            bij_zaak = zaak_obj.get("ZaakActor") or []
-            eerste = next((a for a in bij_zaak if a.get("Relatie") == "Indiener"), None) \
-                or next((a for a in bij_zaak if re.match(r"(minister|staatssecretaris)", a.get("Functie") or "", re.I)), None)
-        functie = (eerste or {}).get("Functie") or ""
-        if not re.match(r"(minister|staatssecretaris)", functie, re.I):
-            return None  # bv. een commissievoorzitter
-        ministerie = ministerie_uit_functie(functie)
-        ondertekenaar = (eerste or {}).get("ActorNaam")
-    dossiers = [{"nummer": k.get("Nummer"), "toevoeging": k.get("Toevoeging"), "titel": k.get("Titel")} for k in d.get("Kamerstukdossier") or []]
-    tekst = sect.schoon(f"{d.get('Titel') or ''} {onderwerp}")
-    sectoren = sect.met_ministeries(sect.voor(kamerstuk.sleutels(dossiers), tekst), ministeries or [ministerie], altijd)
-    ks = dossiers[0] if dossiers else None
-    if (soort or "").startswith("Verslag houdende"):
-        # het onderwerp is meestal alleen "Verslag houdende een lijst van vragen en antwoorden" (of "37060-J Verslag ... inzake X"): zeg waarover
-        over = ks["titel"] if ks and ks.get("titel") else re.sub(r"^.*?\binzake\s+", "", onderwerp, count=1, flags=re.I) if re.search(r"\binzake\b", onderwerp, re.I) else None
-        if over:
-            onderwerp = "Vragen en antwoorden over " + over[:1].lower() + over[1:].strip()
-    elif soort == "Verslag van een schriftelijk overleg":
-        # "Verslag van een schriftelijk overleg over de geannoteerde agenda ...": het soortlabel zegt al wat het is
-        kaal = re.sub(r"^.*?Verslag van een schriftelijk overleg\s+(over|inzake|met)\s+", "", onderwerp, count=1, flags=re.I).strip()
-        onderwerp = kaal[:1].upper() + kaal[1:] if kaal else onderwerp
-    ks_nr = kamerstuk.label(ks, d["Volgnummer"]) if ks and d.get("Volgnummer") not in (None, -1) else None
-    pad = {"Brief regering": "brieven_regering/"}.get(soort, "kamervragen/" if vraag_of_antwoord(soort) else "")
-    item = {
-        "id": d.get("DocumentNummer"),
-        "docId": d.get("Id"),
-        "bestand": bestandssoort(d.get("ContentType")),
-        "soort": soort,
-        "datum": (d.get("Datum") or "")[:10] or None,
-        "titel": d.get("Titel"),
-        "onderwerp": onderwerp,
-        "zaak": zaak,
-        "ministerie": ministerie,
-        "ondertekenaar": ondertekenaar,
-        "functie": functie or None,
-        "kamerstuk": ks_nr,
-        "dossiers": dossiers,
-        "sectoren": sectoren,
-        "link": (f"https://www.tweedekamer.nl/kamerstukken/{pad}detail?id={zaak}&did={d.get('DocumentNummer')}" if zaak
-                 else f"https://www.tweedekamer.nl/kamerstukken/detail?did={d.get('DocumentNummer')}"),
-    }
-    if vraag:
-        item["ministeries"] = ministeries
-        item["indieners"] = indieners
-    bl = bijlagen(d)
-    if bl:
-        item["bijlagen"] = bl
-    return item
-
-
-def koppel_vraag_antwoord(kandidaten):
-    """Vraag en antwoord horen bij dezelfde zaak: valt een van beide in een sector, dan komt het paar er samen in."""
-    per_zaak = {}
-    for x in kandidaten:
-        if x["zaak"] and vraag_of_antwoord(x["soort"]):
-            per_zaak.setdefault(x["zaak"], []).append(x)
-    for groep in per_zaak.values():
-        samen = list(dict.fromkeys(c for x in groep for c in x["sectoren"]))
-        for x in groep:
-            x["sectoren"] = samen
-    return kandidaten
-
-
-def oude_uitstellen():
-    """Uitstelberichten uit de vorige run: {zaak: [bericht]}."""
-    try:
-        oud = json.loads((OUT / "stukken.json").read_text(encoding="utf-8"))
-    except FileNotFoundError:
-        return {}
-    return {x["zaak"]: x["uitstel"] for x in oud if x.get("uitstel")}
-
-
-def uitstellen(start):
-    """Mededelingen over uitstel van het antwoord op Kamervragen: {zaak: [bericht]}, oudste eerst."""
-    rec = odata("Document", {"$filter": f"Verwijderd eq false and Soort eq 'Mededeling (uitstel antwoord)' and Datum ge {start}T00:00:00Z",
-                             "$select": "Id,DocumentNummer,Datum,ContentType", "$expand": "Zaak($select=Nummer)", "$orderby": "Datum"}, max_pages=200)
-    uit = {}
-    for d in rec:
-        for z in d.get("Zaak") or []:
-            uit.setdefault(z["Nummer"], []).append({
-                "id": d["DocumentNummer"], "docId": d["Id"], "bestand": bestandssoort(d.get("ContentType")), "datum": (d.get("Datum") or "")[:10],
-                "link": f"https://www.tweedekamer.nl/kamerstukken/kamervragen/detail?id={z['Nummer']}&did={d['DocumentNummer']}"})
-    return uit
-
-
-def is_verzoek(onderwerp):
-    """Inhoudelijk verzoek van een commissie, geen procedurele brief (config.json, verzoeken)."""
-    cfg = CONFIG["verzoeken"]
-    uit = regex(cfg["uitsluiten"])
-    return bool(regex(cfg["insluiten"]).search(onderwerp)) and not (uit and uit.search(onderwerp))
-
-
-def verzoek_antwoorden(zaken_, datum):
-    """Kamerbrieven die de Kamer aan het verzoek koppelt: zelfde dag of later, geen uitstelbericht."""
-    per = {}
-    for z in zaken_:
-        for g in (z.get("GerelateerdNaar") or []) + (z.get("GerelateerdVanuit") or []):
-            gd = (g.get("GestartOp") or "")[:10]
-            if not g.get("Verwijderd") and g.get("Soort") == "Brief regering" and gd >= datum and not re.match(r"uitstel\b", g.get("Onderwerp") or "", re.I):
-                # zonder documentnummer geeft de Kamer "Pagina niet gevonden"
-                did = next((x["DocumentNummer"] for x in g.get("Document") or [] if x.get("Soort") == "Brief regering"), None)
-                per[g["Nummer"]] = {"zaak": g["Nummer"], "datum": gd, "onderwerp": g.get("Onderwerp"),
-                                    "link": (f"https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id={g['Nummer']}&did={did}" if did
-                                             else f"https://www.tweedekamer.nl/zoeken?q={g['Nummer']}")}
-    return sorted(per.values(), key=lambda x: x["datum"])
-
-
-def commissieverzoeken(start, sect):
-    """Brieven waarin een Kamercommissie een bewindspersoon om een reactie of informatie vraagt."""
-    soort = " or ".join(f"Soort eq '{x}'" for x in CONFIG["verzoeken"]["soorten"])
-    rel = "$select=Nummer,Soort,Onderwerp,GestartOp,Verwijderd;$expand=Document($filter=Verwijderd eq false;$select=DocumentNummer,Soort)"
-    rec = odata("Document", {"$filter": f"Verwijderd eq false and ({soort}) and Datum ge {start}T00:00:00Z",
-                             "$select": "Id,DocumentNummer,Onderwerp,Datum,ContentType", "$orderby": "Datum",
-                             "$expand": f"Zaak($select=Nummer,Soort;$expand=ZaakActor($select=ActorNaam,Functie,Relatie),GerelateerdNaar({rel}),GerelateerdVanuit({rel}))"},
-                max_pages=200)
-    altijd = (CONFIG.get("stukken") or {}).get("altijdMinisteries", {})
-    uit, gezien = [], set()
-    for d in rec:
-        onderwerp = re.sub(r"\s+", " ", d.get("Onderwerp") or "").strip()
-        eigen = [z for z in d.get("Zaak") or [] if z.get("Soort") == "Brief commissie"]
-        if not eigen or not is_verzoek(onderwerp):
-            continue
-        actoren = [a for z in eigen for a in z.get("ZaakActor") or []]
-        gericht = [a for a in actoren if a.get("Relatie") == "Gericht aan"]
-        ministeries = [m for m in dict.fromkeys(ministerie_uit_functie(a.get("Functie")) for a in gericht) if m]
-        sectoren = sect.met_ministeries(sect.op_trefwoord(sect.schoon(onderwerp)), ministeries, altijd)
-        # een tweede brief bij dezelfde zaak is dezelfde rij
-        zaak = eigen[0]["Nummer"]
-        if not gericht or not sectoren or zaak in gezien:
-            continue
-        gezien.add(zaak)
-        datum = (d.get("Datum") or "")[:10]
-        uit.append({
-            "id": d["DocumentNummer"], "docId": d["Id"], "bestand": bestandssoort(d.get("ContentType")), "datum": datum,
-            "onderwerp": onderwerp, "zaak": zaak,
-            "commissie": next((a["ActorNaam"] for a in actoren if a.get("Relatie") == "Voortouwcommissie"), None),
-            "gerichtAan": list(dict.fromkeys(a["ActorNaam"] for a in gericht if a.get("ActorNaam"))), "ministeries": ministeries, "sectoren": sectoren,
-            "link": f"https://www.tweedekamer.nl/kamerstukken/detail?id={zaak}&did={d['DocumentNummer']}",
-            "antwoorden": verzoek_antwoorden(eigen, datum),
-        })
-    return uit[::-1]
-
-
 def toezeggingen(start, act_nummers):
     """Officiële toezeggingen (toezeggingenregister Tweede Kamer) bij gevolgde activiteiten."""
     cfg = CONFIG.get("toezeggingen", {})
@@ -808,11 +504,6 @@ def toezeggingen(start, act_nummers):
                         for b in t.get("KamerbriefNakoming") or [] if not b.get("Verwijderd") and b.get("DocumentNummer")],
         })
     return uit
-
-
-def _act_past(a, rx):
-    # alleen het onderwerp: agendapunten van brede debatten maken de selectie te ruim
-    return bool(rx.search(a.get("Onderwerp") or ""))
 
 
 LICHT_SELECT = "Id,Nummer,Soort,Titel,Citeertitel,Onderwerp,GestartOp"
@@ -921,100 +612,25 @@ def relevantiepoort(alle_zaken, stuk_lijst, verzoek_lijst, weg):
     return zaken_uit, stukken_uit, verzoeken_uit, telling
 
 
-def _dossiers(filter_expr, top=60):
-    return odata("Kamerstukdossier", {
-        "$filter": f"Verwijderd eq false and {filter_expr}", "$select": "Nummer,Toevoeging,Titel",
-        "$orderby": "Nummer desc", "$top": str(top)}, max_pages=1)
-
-
-def _hoofdnaam(titel):
-    """'Vaststelling van de begrotingsstaten van het Ministerie van Klimaat en Groene Groei (XXIII) voor het jaar 2027'
-    -> 'Klimaat en Groene Groei'; ook fondsen ('het Klimaat- en Energiefonds')."""
-    m = re.search(r"(?:begrotingsstaa?t(?:en)?|slotwet(?: van)?) (?:van )?(?:het |de )?(?:Ministerie van )?(.+?)(?: en het [A-Z][\w-]*fonds)?(?: \(| voor het jaar| \d{4}|$)", titel or "")
-    naam = (m.group(1) if m else titel or "").strip()
-    return naam[:1].upper() + naam[1:]
-
-
-def begrotingsstukken():
-    """Miljoenennota, begrotingen per hoofdstuk (twee jaren), Belastingplan, Voorjaars- en Najaarsnota en de jaarverslagen,
-    met per Kamerstukdossier het hoofddocument (memorie van toelichting, nota of jaarverslag)."""
-    hoofdstukken = CONFIG.get("kerndocumenten", {}).get("hoofdstukken", [])
-    jaar = date.today().year
-    gekozen = []  # (soort, jaar, dossier)
-    # begrotingen: de twee nieuwste begrotingsjaren die er al zijn
-    jaren = [j for j in (jaar + 1, jaar, jaar - 1) if _dossiers(f"startswith(Titel,'Vaststelling van de begrotingssta') and contains(Titel,'voor het jaar {j}')", 1)][:2]
-    for j in jaren:
-        rec = _dossiers(f"startswith(Titel,'Vaststelling van de begrotingssta') and contains(Titel,'voor het jaar {j}')")
-        for d in rec:
-            if d.get("Toevoeging") in hoofdstukken:
-                gekozen.append(("begroting", j, d))
-        if rec:  # Miljoenennota: zelfde nummer, zonder toevoeging
-            gekozen += [("miljoenennota", j, d) for d in _dossiers(f"Nummer eq {rec[0]['Nummer']} and Toevoeging eq null", 1)]
-    for soort, prefix in (("belastingplan", "contains(Titel,'(Belastingplan 20')"), ("voorjaarsnota", "startswith(Titel,'Voorjaarsnota')"),
-                          ("najaarsnota", "startswith(Titel,'Najaarsnota')")):
-        for d in _dossiers(prefix, 2):
-            m = re.search(r"(20\d\d)", d.get("Titel") or "")
-            gekozen.append((soort, int(m.group(1)) if m else None, d))
-    for d in _dossiers("startswith(Titel,'Financieel Jaarverslag van het Rijk') or startswith(Titel,'Financieel jaarverslag van het Rijk')", 1):
-        m = re.search(r"(20\d\d)", d.get("Titel") or "")
-        j = int(m.group(1)) if m else None
-        gekozen.append(("jaarverslag-rijk", j, d))
-        for h in _dossiers(f"Nummer eq {d['Nummer']} and Toevoeging ne null"):
-            if h.get("Toevoeging") in hoofdstukken:
-                gekozen.append(("jaarverslag", j, h))
-
-    # hoofddocumenten: één query per Kamerstuknummer (alle toevoegingen samen)
-    docs = {}
-    for n in sorted({d["Nummer"] for _, _, d in gekozen}):
-        for doc in odata("Document", {
-                "$filter": f"Verwijderd eq false and Kamerstukdossier/any(k: k/Nummer eq {n}) and Volgnummer le 3",
-                "$select": "Id,DocumentNummer,Soort,Onderwerp,Datum,Volgnummer,ContentType",
-                "$expand": "Kamerstukdossier($select=Nummer,Toevoeging),Zaak($select=Nummer)"}, max_pages=3):
-            for k in doc.get("Kamerstukdossier") or []:
-                docs.setdefault((k.get("Nummer"), k.get("Toevoeging")), []).append(doc)
-
-    def hoofddoc(lijst):
-        for s in ("Memorie van toelichting", "Jaarverslag"):
-            for d in sorted(lijst, key=lambda x: x.get("Volgnummer") or 9):
-                if d.get("Soort") == s and not re.match(r"Bijlage", d.get("Onderwerp") or ""):
-                    return d
-        return next((d for d in sorted(lijst, key=lambda x: x.get("Volgnummer") or 9) if d.get("Soort") not in ("Koninklijke boodschap", "Voorstel van wet")), None)
-
-    uit = []
-    for soort, j, d in gekozen:
-        lijst = docs.get((d["Nummer"], d.get("Toevoeging")), [])
-        hd = hoofddoc(lijst)
-        if not hd:
-            continue  # dossier bestaat, maar het stuk is nog niet verschenen
-        rk = next((x for x in lijst if x.get("Soort") == "Brief Algemene Rekenkamer"), None)
-        uit.append({
-            "soort": soort, "jaar": j, "hoofdstuk": d.get("Toevoeging"),
-            "naam": _hoofdnaam(d.get("Titel")) if soort in ("begroting", "jaarverslag") else None,
-            "nummer": d["Nummer"], "titel": (d.get("Titel") or "").strip(),
-            "document": hd["DocumentNummer"], "documentSoort": hd.get("Soort"), "datum": (hd.get("Datum") or "")[:10] or None,
-            # zaak, docId en bestand: voor de pagina op tweedekamer.nl (kamerstukken/detail?id=<zaak>&did=<D>) en de documentweergave
-            "zaak": next((z.get("Nummer") for z in hd.get("Zaak") or [] if z.get("Nummer")), None),
-            "docId": hd.get("Id"), "bestand": bestandssoort(hd.get("ContentType")),
-            "rekenkamer": rk["DocumentNummer"] if rk else None,
-        })
-    return uit
-
-
 _VERVANGT = re.compile(r"ter vervanging van (?:\w+ )?nr\.? ?(\d+)", re.I)
 
 
 def markeer_vervangen(zaken_lijst):
-    """Een amendement 'ter vervanging van nr. 13' maakt nr. 13 in hetzelfde Kamerstuk overbodig: daar komt geen stemming
-    meer over, dus uitslag 'vervangen' in plaats van 'in behandeling'. Geeft het aantal terug."""
-    per_nr = {(d["nummer"], z.get("volgnummer")): z for z in zaken_lijst if z["soort"] == "Amendement" for d in z["dossiers"]}
+    """Een amendement 'ter vervanging van nr. 13' vervangt nr. 13 in hetzelfde Kamerstuk, met toevoeging (alle begrotingen zijn 37020).
+    Het nieuwe krijgt `vervangt` (zaaknummer van het oude; de enige plek met deze regel, de site leest het veld); het oude zonder
+    uitslag krijgt 'vervangen': daar komt geen stemming meer over. Geeft het aantal vervangen amendementen terug."""
+    am = [z for z in zaken_lijst if z["soort"] == "Amendement"]
+    per_nr = {(kamerstuk.label(d), z.get("volgnummer")): z for z in am for d in z["dossiers"]}
     n = 0
-    for z in zaken_lijst:
-        m = z["soort"] == "Amendement" and _VERVANGT.search(z.get("onderwerp") or "")
-        for d in z["dossiers"] if m else []:
-            oud = per_nr.get((d["nummer"], int(m.group(1))))
-            if oud and oud is not z and oud["uitslag"] == "in behandeling":
-                oud["uitslag"] = "vervangen"
-                n += 1
+    for z in am:
+        m = _VERVANGT.search(z.get("onderwerp") or "")
+        oud = m and next((o for d in z["dossiers"] if (o := per_nr.get((kamerstuk.label(d), int(m[1])))) and o is not z), None)
+        if not oud:
+            continue
+        z["vervangt"] = oud["nummer"]
+        if oud["uitslag"] == "in behandeling":
+            oud["uitslag"] = "vervangen"
+            n += 1
     return n
 
 
@@ -1172,13 +788,6 @@ def schrijf(naam, data, leeg=False, **opties):
     return len(vorige(naam))
 
 
-def voeg_uitstel_toe(stuk_lijst, uitstel):
-    """Uitstelberichten ({zaak: [...]}) bij de Kamervragen waar ze bij horen."""
-    for x in stuk_lijst:
-        if x["soort"] == "Schriftelijke vragen" and uitstel.get(x["zaak"]):
-            x["uitstel"] = uitstel[x["zaak"]]
-
-
 def alleen_gevolgd(stem_data, zaken):
     """Stemmingsdatums alleen van de moties, amendementen en wetsvoorstellen die de checker volgt."""
     gevolgd = {z["nummer"] for z in zaken}
@@ -1186,7 +795,7 @@ def alleen_gevolgd(stem_data, zaken):
 
 
 def alleen_begrotingen():
-    lijst = begrotingsstukken()
+    lijst = stukken.begrotingsstukken()
     schrijf("begrotingen.json", lijst, leeg=True)
     log(f"Klaar: {len(lijst)} begrotingsstukken")
 
@@ -1229,7 +838,7 @@ def zaken_van_sector(code, s, sect, start, alle_zaken, alle_act):
         rec = activiteiten(s["commissies"], start, s.get("plenaireZoektermen", []))
         rx = regex(s.get("activiteitTrefwoorden", []))
         if rx:
-            rec = [a for a in rec if _act_past(a, rx)]
+            rec = [a for a in rec if rx.search(a.get("Onderwerp") or "")]  # alleen het onderwerp: agendapunten van brede debatten maken het te ruim
         for a in rec:
             a["sectoren"] = [code]
             met_sector(alle_act, a, code, sleutel="Id")
@@ -1244,14 +853,11 @@ def zaken_van_sector(code, s, sect, start, alle_zaken, alle_act):
         log(f"  zoekterm '{term}'")
         stap(f"zoekterm {term}", zoekterm, term)
     # mislukt er iets, dan blijven de items van deze sector uit de vorige run staan (17 dec 2026: anders verdwenen ze een uur van de site)
+    herstel = lambda naam, alle, sleutel: [met_sector(alle, x, code, sleutel) for x in vorige(naam) if code in (x.get("sectoren") or [])]
     if len(FOUTEN) > fouten_voor:
-        for z in vorige("zaken.json"):
-            if code in (z.get("sectoren") or []):
-                met_sector(alle_zaken, z, code)
+        herstel("zaken.json", alle_zaken, "id")
     if stap(f"activiteiten {code}", acts, anders=False) is False:  # 3. activiteiten
-        for a in vorige("activiteiten.json"):
-            if code in (a.get("sectoren") or []):
-                met_sector(alle_act, a, code, sleutel="Id")
+        herstel("activiteiten.json", alle_act, "Id")
 
 
 def main():
@@ -1275,17 +881,17 @@ def main():
     stap("inbreng bij wetsvoorstellen", inbreng_bij_wetten, alle_zaken, alle_act, start)
 
     # 5. stukken van ministeries; uitstelberichten bij Kamervragen (mislukt dat, dan die van de vorige run)
-    stuk_lijst = stap("stukken", stukken, start, anders=[])
+    stuk_lijst = stap("stukken", stukken.stukken, start, anders=[])
     log(f"== {len(stuk_lijst)} stukken (brieven, vragen, antwoorden)")
-    uitstel = stap("uitstel Kamervragen", uitstellen, start)
+    uitstel = stap("uitstel Kamervragen", stukken.uitstellen, start)
     if uitstel is None:
-        uitstel = oude_uitstellen()
-    voeg_uitstel_toe(stuk_lijst, uitstel)
+        uitstel = {x["zaak"]: x["uitstel"] for x in vorige("stukken.json") if x.get("uitstel")}
+    stukken.voeg_uitstel_toe(stuk_lijst, uitstel)
     # 5b. commissieverzoeken (in de tabel Kamervragen); 6. toezeggingen; 6b. stemmingsdatum; 6c. begrotingsstukken
-    verzoek_lijst = stap("commissieverzoeken", commissieverzoeken, start, sect, anders=[])
+    verzoek_lijst = stap("commissieverzoeken", stukken.commissieverzoeken, start, sect, anders=[])
     tz_lijst = stap("toezeggingen", toezeggingen, start, {a.get("Nummer") for a in alle_act.values()}, anders=[])
     stem_data = stap("stemmingen", stemmingen, start)
-    begr = stap("begrotingen", begrotingsstukken, anders=[])
+    begr = stap("begrotingen", stukken.begrotingsstukken, anders=[])
     log(f"== {len(verzoek_lijst)} commissieverzoeken, {len(tz_lijst)} toezeggingen, "
         f"stemmingsdatum voor {len(stem_data or {})} zaken, {len(begr)} begrotingsstukken")
 
@@ -1327,7 +933,7 @@ def main():
     ek_stukken, ek_wet = stap("Eerste Kamer", eerste_kamer, start, wet_nrs, aangenomen, sect, CONFIG, anders=([], {}))
     if stuk_lijst:  # zonder Kamerbrieven blijft stukken.json van de vorige run staan, met de Eerste Kamer-stukken van toen
         stuk_lijst = sorted(stuk_lijst + ek_stukken, key=lambda x: x["datum"] or "", reverse=True)
-        stap("rapporten", rapporten_uit_inhoud, stuk_lijst)
+        stap("rapporten", stukken.rapporten_uit_inhoud, stuk_lijst, OUT / "rapportcheck.json")
     log(f"== Eerste Kamer: {len(ek_stukken)} stukken, {len(ek_wet)} wetsvoorstellen met Eerste Kamer-stukken")
     n["aantalStukken"] = schrijf("stukken.json", stuk_lijst)
     n["aantalVerzoeken"] = schrijf("verzoeken.json", verzoek_lijst)
@@ -1383,7 +989,7 @@ def alleen_toezeggingen():
 
 def alleen_rapporten():
     lijst = json.loads((OUT / "stukken.json").read_text(encoding="utf-8"))
-    rapporten_uit_inhoud(lijst)
+    stukken.rapporten_uit_inhoud(lijst, OUT / "rapportcheck.json")
     schrijf("stukken.json", lijst, leeg=True)
 
 

@@ -161,16 +161,14 @@
 
   /* ---------- moties en amendementen in een regel (tabellen, Net binnen, Agenda) ---------- */
   const motiesEnAmendementen = () => S.data.zaken.filter((z) => (z.soort === "Motie" || z.soort === "Amendement"));
-  // gewijzigde amendementen (Tobias, 17 dec 2026): "ter vervanging van nr. 12" in hetzelfde Kamerstuk; de pipeline zet het oude op uitslag "vervangen".
+  // gewijzigde amendementen (Tobias, 17 dec 2026): de pipeline zet `vervangt` bij het nieuwe en uitslag "vervangen" bij het oude (markeer_vervangen()).
   // Lijsten tonen alleen de nieuwste versie; die noemt de eerdere versies, een vervangen versie noemt de nieuwste.
   let _versies = null;
   const versies = () => _versies ||= (() => {
-    const sl = (d, nr) => `${d.nummer}-${d.toevoeging || ""}-${nr}`, am = S.data.zaken.filter((z) => z.soort === "Amendement");
-    const opNr = new Map(am.filter((z) => z.volgnummer).flatMap((z) => z.dossiers.map((d) => [sl(d, z.volgnummer), z])));
     const door = new Map();
-    for (const z of am) {
-      const m = /ter vervanging van (?:\w+ )?nr\.? ?(\d+)/i.exec(z.onderwerp || ""), oud = m && z.dossiers.map((d) => opNr.get(sl(d, +m[1]))).find(Boolean);
-      if (oud && oud !== z && oud.uitslag === "vervangen") door.set(oud.nummer, z);
+    for (const z of S.data.zaken) {
+      const oud = z.vervangt && zaakVanNr(z.vervangt);
+      if (oud && oud.uitslag === "vervangen") door.set(oud.nummer, z);
     }
     const nieuwste = (z) => { let n = z; for (let i = 0; i < 20 && door.has(n.nummer); i++) n = door.get(n.nummer); return n; };
     const eerder = new Map();

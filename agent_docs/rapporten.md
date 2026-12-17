@@ -5,7 +5,7 @@ in de chat. Pas na een wijziging hier de beoordelingen aan die erdoor veranderen
 
 ## Hoe het werkt
 
-1. `fetch_tk.py` zet `rapport: true` bij bijlagen van Kamerbrieven waarvan de titel past bij `rapporten.titel` in
+1. `stukken.py` (in `fetch_tk.py`) zet `rapport: true` bij bijlagen van Kamerbrieven waarvan de titel past bij `rapporten.titel` in
    `pipeline/config.json` en niet bij `rapporten.uitsluiten`. Sinds 24 nov 2026 ook bij pdf's waarvan de eerste vier
    pagina's passen bij `rapporten.inhoud` (rapportnummer, "Eindrapport", RIVM, WUR, PBL, TNO, CE Delft enz.; minstens
    `minPaginas`, titel niet in `uitsluitenInhoud`). Die kandidaten krijgen meteen het label op Kamerbrieven.

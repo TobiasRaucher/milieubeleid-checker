@@ -19,7 +19,7 @@
   const { ONDERDELEN, dossiersPagina } = window.MRDossiers;
   // S.TH en S.regels worden pas in init() gezet: definities die bij het laden worden gemaakt (WET_DEF in wetgeving.js, BRIEF_DEF in documenten.js) lezen ze daarom in een pijlfunctie
   async function init() {
-    // shortcut: alle data in één keer (17 nov 2026: ~8 MB, ~0,8 MB met gzip, zaken.json parsen ~30 ms); per pagina laden pas
+    // shortcut: alle data in één keer (17 dec 2026: ~14 MB, ~1,9 MB met gzip, alles parsen ~40 ms); per pagina laden pas
     // als de data flink groeit of de eerste weergave merkbaar traag wordt (audit .impeccable/audit/, P2 "All data loads up front")
     const [config, debatten, agenda, zaken, activiteiten, meta, stukken, synoniemen, tagregels, toezeggingenData, stemmingen, kerndocumenten, begrotingen, wetstukken, rapporten, verzoeken, gehoord, toezeggingBrieven, positionpapers, verslagen, initiatiefnotas, amvbs, petities, recessen, plenair] = await Promise.all([
       load("pipeline/config.json", { sectoren: {} }),

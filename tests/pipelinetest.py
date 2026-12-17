@@ -12,6 +12,9 @@ import bron  # noqa: E402
 import documenten  # noqa: E402
 import fetch_tk  # noqa: E402
 import kamerstuk  # noqa: E402
+import selectie  # noqa: E402
+import stukken  # noqa: E402
+import teksten  # noqa: E402
 
 fouten = []
 
@@ -66,27 +69,27 @@ gelijk(alle, {"a": {"id": "a", "sectoren": ["klimaat", "water"]}}, "met_sector")
 # Kamerbrieven en -vragen
 doc = lambda soort, functie, onderwerp="Brief over klimaat": {"Soort": soort, "Onderwerp": onderwerp, "DocumentNummer": "D1", "Volgnummer": 3,
     "DocumentActor": [{"Relatie": "Eerste ondertekenaar", "Functie": functie, "ActorNaam": "X"}], "Kamerstukdossier": [{"Nummer": 36169}], "Zaak": [{"Nummer": "Z1"}]}
-gelijk(fetch_tk.stuk_uit_document(doc("Brief regering", "voorzitter van de commissie"), St, None, {}), None, "brief van een commissievoorzitter")
-b = fetch_tk.stuk_uit_document(doc("Brief regering", "minister van Klimaat en Groene Groei"), St, None, {})
+gelijk(stukken.stuk_uit_document(doc("Brief regering", "voorzitter van de commissie"), St, None, {}), None, "brief van een commissievoorzitter")
+b = stukken.stuk_uit_document(doc("Brief regering", "minister van Klimaat en Groene Groei"), St, None, {})
 gelijk((b["ministerie"], b["sectoren"], b["kamerstuk"]), ("Klimaat en Groene Groei", ["klimaat"], "36169-3"), "brief van een minister")
 fv = doc("Verslag houdende een lijst van vragen en antwoorden", "voorzitter van de vaste commissie")
 fv["Kamerstukdossier"] = [{"Nummer": 37020, "Titel": "Vaststelling van de begrotingsstaten"}]
 fv["Zaak"] = fv_zaak = [{"Nummer": "Z2", "ZaakActor": [{"Relatie": "Indiener", "Functie": "minister van Klimaat en Groene Groei", "ActorNaam": "Y"}]}]
-fv = fetch_tk.stuk_uit_document(fv, St, None, {})
+fv = stukken.stuk_uit_document(fv, St, None, {})
 gelijk(fv["onderwerp"], "Vragen en antwoorden over vaststelling van de begrotingsstaten", "feitelijke vragen: onderwerp uit het dossier")
 zd = doc("Verslag houdende een lijst van vragen en antwoorden", "voorzitter", "37060-J Verslag houdende een lijst van vragen en antwoorden inzake Wijziging van het Deltafonds ")
 zd["Kamerstukdossier"] = []; zd["Zaak"] = fv_zaak
-gelijk(fetch_tk.stuk_uit_document(zd, St, None, {"Klimaat en Groene Groei": "klimaat"})["onderwerp"], "Vragen en antwoorden over wijziging van het Deltafonds", "feitelijke vragen zonder dossier")
+gelijk(stukken.stuk_uit_document(zd, St, None, {"Klimaat en Groene Groei": "klimaat"})["onderwerp"], "Vragen en antwoorden over wijziging van het Deltafonds", "feitelijke vragen zonder dossier")
 gelijk((fv["ministerie"], fv["ondertekenaar"], fv["link"]), ("Klimaat en Groene Groei", "Y", "https://www.tweedekamer.nl/kamerstukken/detail?id=Z2&did=D1"), "feitelijke vragen: ministerie van de indiener")
 so = doc("Verslag van een schriftelijk overleg", "voorzitter", "Verslag van een schriftelijk overleg over de geannoteerde agenda Milieuraad")
 so["Zaak"] = [{"Nummer": "Z3", "ZaakActor": [{"Relatie": "Gericht aan", "Functie": "minister van Klimaat en Groene Groei", "ActorNaam": "Z"}]}]
-so = fetch_tk.stuk_uit_document(so, St, None, {})
+so = stukken.stuk_uit_document(so, St, None, {})
 gelijk((so["onderwerp"], so["ministerie"], so["ondertekenaar"]), ("De geannoteerde agenda Milieuraad", "Klimaat en Groene Groei", "Z"), "schriftelijk overleg: onderwerp en ministerie")
 mv = doc("Mondelinge vragen", "voorzitter")
 mv["Zaak"] = [{"Nummer": "Z1", "ZaakActor": [{"Relatie": "Gericht aan", "Functie": "minister van Klimaat en Groene Groei", "ActorNaam": "Z"}]}]
-mv = fetch_tk.stuk_uit_document(mv, St, None, {})
-gelijk((mv["soort"], mv["ministerie"], fetch_tk.vraag_of_antwoord("Mondelinge vragen")), ("Mondelinge vragen", "Klimaat en Groene Groei", True), "mondelinge vraag is een vraag")
-paar = fetch_tk.koppel_vraag_antwoord([{"zaak": "Z", "soort": "Schriftelijke vragen", "sectoren": []}, {"zaak": "Z", "soort": "Antwoord schriftelijke vragen", "sectoren": ["water"]}])
+mv = stukken.stuk_uit_document(mv, St, None, {})
+gelijk((mv["soort"], mv["ministerie"], stukken.vraag_of_antwoord("Mondelinge vragen")), ("Mondelinge vragen", "Klimaat en Groene Groei", True), "mondelinge vraag is een vraag")
+paar = stukken.koppel_vraag_antwoord([{"zaak": "Z", "soort": "Schriftelijke vragen", "sectoren": []}, {"zaak": "Z", "soort": "Antwoord schriftelijke vragen", "sectoren": ["water"]}])
 gelijk([x["sectoren"] for x in paar], [["water"], ["water"]], "vraag en antwoord samen")
 
 # opnieuw proberen: 500 nog eens, 404 bij ophalen() geeft None
@@ -125,14 +128,14 @@ gelijk((bron.odata("Zaak", {"$filter": "f"}, max_pages=2), bron.AFGEKAPT), ([1, 
 bron.AFGEKAPT.clear()
 
 # ministerie uit een functie (ook de filter Ministerie op Agenda)
-M = fetch_tk.ministerie_uit_functie
+M = selectie.ministerie_uit_functie
 gelijk([M("minister van Klimaat en Groene Groei"), M("minister-president"), M("Tweede Kamerlid"), M(None),
         M("voorzitter van de vaste commissie voor Financiën"), M("minister voor de Volkshuisvesting"), M("minister voor Natuur en Stikstof"), M("minister van Volkshuisvesting en Ruimtelijke Ordening")],
        ["Klimaat en Groene Groei", "Algemene Zaken", None, None, None, "Volkshuisvesting", "Landbouw, Natuur en Voedselkwaliteit", "Volkshuisvesting en Ruimtelijke Ordening"], "ministerie_uit_functie")
 
 # samenvoegen in main(): uitstel bij Kamervragen, stemmingen alleen van gevolgde zaken
 vr = [{"soort": "Schriftelijke vragen", "zaak": "Z1"}, {"soort": "Brief regering", "zaak": "Z1"}]
-fetch_tk.voeg_uitstel_toe(vr, {"Z1": [{"datum": "2026-11-01"}]})
+stukken.voeg_uitstel_toe(vr, {"Z1": [{"datum": "2026-11-01"}]})
 gelijk(["uitstel" in x for x in vr], [True, False], "uitstel alleen bij de vraag")
 gelijk(fetch_tk.alleen_gevolgd({"Z1": "2026-12-01", "Z2": "2026-12-02"}, [{"nummer": "Z1"}]), {"Z1": "2026-12-01"}, "stemmingen van gevolgde zaken")
 gelijk(fetch_tk.alleen_gevolgd(None, []), None, "stemmingen mislukt")
@@ -368,6 +371,31 @@ gelijk([(d["datum"], [(x["soort"], x["tijd"], x["eind"], x["aantal"], bool(x["vi
        [("2026-12-15", [("Vragenuur", "14:00", "15:00", 3, True), ("Stemmingen", "15:00", "15:30", 3, False), ("Regeling van werkzaamheden", "15:30", "16:00", 2, True)])],
        "plenaire dinsdagen: alleen dinsdag, aantallen en video")
 gelijk([len(x["punten"]) for x in _dg[0]["delen"]], [0, 0, 2], "plenaire dinsdagen: punten alleen bij de regeling")
+
+# gewijzigde amendementen: nr. 13 in hetzelfde Kamerstuk met toevoeging (alle begrotingen zijn 36800 of 37020)
+_am = lambda nr, toev, vnr, ond="", uitslag="in behandeling": {"nummer": nr, "soort": "Amendement", "volgnummer": vnr, "onderwerp": ond,
+                                                              "uitslag": uitslag, "dossiers": [{"nummer": 36800, "toevoeging": toev}]}
+_ams = [_am("XII-13", "XII", 13, uitslag="aangenomen"), _am("XXIII-13", "XXIII", 13), _am("XXIII-20", "XXIII", 20, "Gewijzigd amendement ter vervanging van nr. 13"),
+        _am("XXIII-21", "XXIII", 21, "ter vervanging van nr. 99")]
+gelijk(fetch_tk.markeer_vervangen(_ams), 1, "markeer_vervangen: aantal")
+gelijk([(z["nummer"], z["uitslag"], z.get("vervangt")) for z in _ams],
+       [("XII-13", "aangenomen", None), ("XXIII-13", "vervangen", None), ("XXIII-20", "in behandeling", "XXIII-13"), ("XXIII-21", "in behandeling", None)],
+       "markeer_vervangen: toevoeging telt, ander hoofdstuk niet")
+
+# tekst van moties en amendementen: officiële XML, en uit pdf-regels alleen met herkenbare opbouw
+_xml = b"""<?xml version="1.0"?><kamerstuk><stuk><stuknr>Nr. 5</stuknr><titel>MOTIE</titel><al>De Kamer,</al><al>gehoord de beraadslaging,</al>
+<al>verzoekt de regering het plan uit te voeren,</al><al>en gaat over tot de orde van de dag.</al><al-groep><al>Jansen</al><al>De Vries</al></al-groep></stuk></kamerstuk>"""
+gelijk(teksten.uit_xml(_xml), [["p", "De Kamer,"], ["p", "gehoord de beraadslaging,"], ["p", "verzoekt de regering het plan uit te voeren,"],
+                              ["p", "en gaat over tot de orde van de dag."]], "uit_xml: motie zonder namen")
+gelijk(teksten.uit_xml(b"<kapot"), None, "uit_xml: kapotte xml")
+_motie = ["Tweede Kamer", "De Kamer,", "Gehoord de beraadslaging,", "Verzoekt de regering iets te doen,", "en gaat over tot de orde van de dag.", "Jansen"]
+gelijk(teksten._blokken(_motie), [["p", "De Kamer,"], ["p", "gehoord de beraadslaging,"], ["p", "verzoekt de regering iets te doen,"],
+                                  ["p", "en gaat over tot de orde van de dag."]], "_blokken: motie, kleine letters, namen weg")
+gelijk(teksten._blokken(["De Kamer,", "gehoord de beraadslaging,"]), None, "_blokken: motie zonder dictum telt niet")
+gelijk(teksten._blokken(["De ondergetekende stelt voor:", "I", "In artikel 1 vervalt a.", "Toelichting", "Dit regelt b.", "Jansen"]),
+       [["p", "De ondergetekende stelt voor:"], ["kop", "I"], ["p", "In artikel 1 vervalt a."], ["kop", "Toelichting"], ["p", "Dit regelt b."]],
+       "_blokken: amendement met toelichting")
+gelijk(teksten._blokken(["Scan zonder opbouw"]), None, "_blokken: geen begin")
 
 print("\n".join(fouten) if fouten else "pipelinetest: goed")
 sys.exit(1 if fouten else 0)

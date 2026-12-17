@@ -62,7 +62,7 @@ Wat in `data/niet-relevant.json` staat (met de hand beoordeeld) is geen milieube
 `fetch_tk.py` haalt het uit `zaken.json` en `stukken.json` (een vraag en haar antwoord samen); het aantal staat in
 `meta.json` onder `uitgesloten`.
 
-## Stukken (`data/tk/stukken.json`)
+## Stukken (`data/tk/stukken.json`, `stukken.py`)
 
 - Kamerbrieven, Kamervragen (soort `Schriftelijke vragen`, met `indieners` en de ministeries waaraan ze gericht zijn) en
   antwoorden die bij een sector horen (KGG altijd).
@@ -114,7 +114,9 @@ Het toezeggingenregister van de Kamer, alleen bij gevolgde activiteiten plus de 
   14 dagen (zonder koppeling 90 dagen) worden opnieuw gevraagd, omdat de Kamer de koppeling soms later legt. `ingediendBij()` in `regels.js` gaat hierop
   vóór de datumregel; met alleen `{tekst}` gebruikt de site de datumregel niet (die ziet alle begrotingen als dossier 37020).
 - Uitslag `vervangen` (`markeer_vervangen()`): een amendement zonder uitslag waarvoor een later amendement "ter vervanging van
-  nr. X" in hetzelfde Kamerstuk is ingediend. Daar wordt niet meer over gestemd.
+  nr. X" in hetzelfde Kamerstuk (met toevoeging: alle begrotingen zijn 37020) is ingediend. Daar wordt niet meer over gestemd.
+  Het nieuwe amendement krijgt `vervangt` (zaaknummer van het oude, sinds 17 dec 2026); de site leest alleen dat veld (`versies()` in kern.js,
+  `koppeling()` in regels.js) en kent de regel zelf niet.
 
 ## Kamerstukken per wetsvoorstel (`data/tk/wetstukken.json`, sinds 19 nov 2026)
 

@@ -60,7 +60,7 @@ is(koppel([debat], { ...motie, soort: "Amendement", gestartOp: "2026-11-01" }), 
   const kgg = { ...debat, Nummer: "K", Datum: "2026-11-25T10:00:00+01:00", Onderwerp: "Begroting KGG", agendapunten: [{ stukken: [{ kamerstuk: "37020-XXIII-12" }] }] };
   is([koppel([vro], am), koppel([vro, kgg], am), koppel([{ ...vro, Onderwerp: "Begrotingen (37020)" }], am)], [null, "K", "V"], "begroting: toevoeging telt");
   // een gewijzigd amendement na het debat hoort bij het debat van het amendement dat het vervangt
-  const org = { ...am, volgnummer: 12 }, gew = { ...am, nummer: "AM2", gestartOp: "2026-12-02", onderwerp: "Gewijzigd amendement ter vervanging van nr. 12" };
+  const org = { ...am, volgnummer: 12 }, gew = { ...am, nummer: "AM2", gestartOp: "2026-12-02", onderwerp: "Gewijzigd amendement ter vervanging van nr. 12", vervangt: "AM1" };
   is(R.maak({ zaken: [org, gew], activiteiten: [kgg], stemmingen: {} }).ingediendBij(gew)?.act?.Nummer, "K", "gewijzigd amendement: debat van het origineel");
 }
 // een gewijzigde motie zonder eigen vergadering: die van de motie die ze vervangt (ook als die alleen bij de Kamer staat)

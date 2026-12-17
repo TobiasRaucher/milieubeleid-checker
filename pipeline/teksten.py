@@ -17,21 +17,17 @@ met soort "p" (alinea), "kop" (tussenkop, bv. Toelichting) of "wijz" (een wijzig
 """
 import json
 import re
-import sys
 import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import bron
 import kamerstuk
+from bron import log
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data" / "tk" / "teksten.json"
 OB_XML = "https://zoek.officielebekendmakingen.nl/{}.xml"
-
-
-def log(*a):
-    print(*a, file=sys.stderr, flush=True)
 
 
 def _schoon(t):

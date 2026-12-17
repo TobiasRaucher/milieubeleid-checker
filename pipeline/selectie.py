@@ -63,3 +63,17 @@ class Sectoren:
             if any(m in (x or "") for x in ministeries) and c in self.rx and c not in sectoren:
                 sectoren.append(c)
         return sectoren
+
+
+def ministerie_uit_functie(functie):
+    """"minister van Klimaat en Groene Groei" -> "Klimaat en Groene Groei"; de minister-president -> Algemene Zaken;
+    geen bewindspersoon (Tweede Kamerlid, griffier, commissievoorzitter) -> None."""
+    f = (functie or "").strip()
+    if re.match(r"minister-president", f, re.I):
+        return "Algemene Zaken"
+    m = re.match(r"(?:minister|staatssecretaris)(?: van staat)? (van|voor) (.+)$", f, re.I)
+    if not m:
+        return None
+    naam = re.sub(r"^(de|het) ", "", m[2], flags=re.I)
+    # "minister voor X" is een portefeuille binnen een ministerie (config.json, "portefeuilles"); onbekend: de portefeuille zelf
+    return (CONFIG.get("portefeuilles") or {}).get(naam, naam) if m[1].lower() == "voor" else naam

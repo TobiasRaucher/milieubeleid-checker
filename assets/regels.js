@@ -367,12 +367,9 @@
         // de motielijst van een vergadering: alleen moties (een amendement staat bij zijn wetsvoorstel)
         if (z.soort === "Motie") { if (!perAct.has(hit[0].Nummer)) perAct.set(hit[0].Nummer, []); perAct.get(hit[0].Nummer).push(z); }
       }
-      // een gewijzigd amendement "ter vervanging van nr. 52" zonder eigen vergadering hoort bij die van nr. 52 (zelfde dossier)
-      const opVolgnr = new Map(zaken.filter((z) => z.volgnummer).flatMap((z) => z.dossiers.map((d) => [`${d.nummer}-${d.toevoeging || ""}-${z.volgnummer}`, z])));
+      // een gewijzigd amendement zonder eigen vergadering hoort bij die van het amendement dat het vervangt (`vervangt` uit de pipeline)
       for (const z of zaken) {
-        const m = z.soort === "Amendement" && !actVanZaak.has(z.nummer) && /ter vervanging van nr\. (\d+)/.exec(z.onderwerp || "");
-        const d = m && z.dossiers[0], org = d && opVolgnr.get(`${d.nummer}-${d.toevoeging || ""}-${m[1]}`);
-        if (org && actVanZaak.has(org.nummer)) actVanZaak.set(z.nummer, actVanZaak.get(org.nummer));
+        if (z.vervangt && !actVanZaak.has(z.nummer) && actVanZaak.has(z.vervangt)) actVanZaak.set(z.nummer, actVanZaak.get(z.vervangt));
       }
       // tweeminutendebat -> commissiedebat
       const tmdNaarCd = new Map(), cdNaarTmd = new Map();

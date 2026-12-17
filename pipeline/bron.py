@@ -2,7 +2,7 @@
 
 Eén beleid voor opnieuw proberen, zodat een mislukte run van de Action op één plek te begrijpen is:
   get()      voor vragen die moeten lukken (OData, SRU): een fout in de vraag (HTTP 400/404) meteen, de rest nog eens
-             na 3, 6 en 9 seconden, daarna RuntimeError.
+             na 5, 10 en 20 seconden, daarna RuntimeError (het gegevensmagazijn gaf op 17 dec 2026 soms langer dan 18 seconden HTTP 500).
   ophalen()  voor losse documenten: None als het niet lukt; de volgende run probeert het opnieuw.
   odata()    OData-vraag met paginering (@odata.nextLink) en eventueel een eenvoudigere vraag als terugval.
 """
@@ -44,7 +44,7 @@ def get(url, *, accept=None, timeout=60, pogingen=4, geen=()):
         except Exception as e:  # netwerkfout
             log(f"  netwerkfout {e}, opnieuw proberen ({poging + 1})")
         if poging < pogingen - 1:
-            time.sleep(3 * (poging + 1))
+            time.sleep(5 * 2 ** poging)
     raise RuntimeError(f"Mislukt na {pogingen} pogingen: {url}")
 
 
