@@ -10,7 +10,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:2026A09005@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20271222T103000Z
 DTEND:20271222T113000Z
 SUMMARY:Procedurevergadering: Procedurevergadering Landbouw\, Visserij\, Vo
@@ -24,7 +24,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2026A09002@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20271208T103000Z
 DTEND:20271208T113000Z
 SUMMARY:Procedurevergadering: Procedurevergadering Landbouw\, Visserij\, Vo
@@ -37,8 +37,22 @@ URL:https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
+UID:2026A09263@milieuradar
+DTSTAMP:20261217T132416Z
+DTSTART:20271201T090000Z
+DTEND:20271201T140000Z
+SUMMARY:Commissiedebat: Natuur
+DESCRIPTION:Landbouw\, Visserij\, Voedselzekerheid en Natuur\nTweede Kamer:
+  https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/de
+ tails?id=2026A09263\nAgendapunten:\n- AGENDA VOLGT
+LOCATION:Thorbeckezaal
+URL:https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/
+ details?id=2026A09263
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
 UID:2026A09000@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20271124T103000Z
 DTEND:20271124T113000Z
 SUMMARY:Procedurevergadering: Procedurevergadering Landbouw\, Visserij\, Vo
@@ -52,7 +66,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2026A08999@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20271110T103000Z
 DTEND:20271110T113000Z
 SUMMARY:Procedurevergadering: Procedurevergadering Landbouw\, Visserij\, Vo
@@ -65,8 +79,22 @@ URL:https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
+UID:2026A09257@milieuradar
+DTSTAMP:20261217T132416Z
+DTSTART:20271104T090000Z
+DTEND:20271104T140000Z
+SUMMARY:Commissiedebat: Gewasbeschermingsmiddelen
+DESCRIPTION:Landbouw\, Visserij\, Voedselzekerheid en Natuur\nTweede Kamer:
+  https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/de
+ tails?id=2026A09257\nAgendapunten:\n- AGENDA VOLGT
+LOCATION:Thorbeckezaal
+URL:https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/
+ details?id=2026A09257
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
 UID:2026A08998@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20271027T093000Z
 DTEND:20271027T103000Z
 SUMMARY:Procedurevergadering: Procedurevergadering Landbouw\, Visserij\, Vo
@@ -80,7 +108,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2026A08997@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20271006T093000Z
 DTEND:20271006T103000Z
 SUMMARY:Procedurevergadering: Procedurevergadering Landbouw\, Visserij\, Vo
@@ -93,8 +121,22 @@ URL:https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
+UID:2026A09249@milieuradar
+DTSTAMP:20261217T132416Z
+DTSTART:20270930T080000Z
+DTEND:20270930T130000Z
+SUMMARY:Commissiedebat: Stikstof en mestbeleid
+DESCRIPTION:Landbouw\, Visserij\, Voedselzekerheid en Natuur\nTweede Kamer:
+  https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/de
+ tails?id=2026A09249\nAgendapunten:\n- AGENDA VOLGT
+LOCATION:Thorbeckezaal
+URL:https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/
+ details?id=2026A09249
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
 UID:2026A08996@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20270915T093000Z
 DTEND:20270915T103000Z
 SUMMARY:Procedurevergadering: Procedurevergadering Landbouw\, Visserij\, Vo
@@ -108,7 +150,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2026A08897@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20270708T090000Z
 DTEND:20270708T093000Z
 SUMMARY:Procedurevergadering: Procedurevergadering Volkshuisvesting en Ruim
@@ -122,7 +164,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2026A08995@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20270707T093000Z
 DTEND:20270707T103000Z
 SUMMARY:Procedurevergadering: Procedurevergadering Landbouw\, Visserij\, Vo
@@ -135,8 +177,30 @@ URL:https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
+UID:2026A05650@milieuradar
+DTSTAMP:20261217T132416Z
+DTSTART:20270701T080000Z
+DTEND:20270701T130000Z
+SUMMARY:Commissiedebat: Dieren in de veehouderij
+DESCRIPTION:Landbouw\, Visserij\, Voedselzekerheid en Natuur\nTweede Kamer:
+  https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/de
+ tails?id=2026A05650\nAgendapunten:\n- Reactie op verzoek commissie op bran
+ dbrief Wakker Dier over transport en slacht van hoogdrachtige melkkoeien\n
+ - Reactie op verzoek commissie op de brandbrief van Wakker Dier over borst
+ beenbreuken in leghennen\n- Verzamelbrief dierenwelzijn\n- Werkprogramma R
+ aad voor Dierenaangelegenheden 2027\n- Reactie op verzoek commissie over c
+ entrale registratie van stalongelukken\n- Reactie op verzoek commissie ove
+ r betere bescherming van dieren op warme dagen\n- Reactie op verzoek commi
+ ssie over oversterfte onder landbouwdieren tijdens hitteperiodes\n- Dieren
+ welzijn in de vleesketen moet beter
+LOCATION:Thorbeckezaal
+URL:https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/
+ details?id=2026A05650
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
 UID:2026A07694@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20270630T103000Z
 DTEND:20270630T153000Z
 SUMMARY:Commissiedebat: Meerjarenprogramma Infrastructuur\, Ruimte en Trans
@@ -151,7 +215,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2026A06812@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20270630T090000Z
 DTEND:20270630T100000Z
 SUMMARY:Procedurevergadering: Procedurevergadering Infrastructuur en Waters
@@ -164,7 +228,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2026A07990@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20270630T080000Z
 DTEND:20270630T084500Z
 SUMMARY:Procedurevergadering: Procedurevergadering commissie Klimaat en Gro
@@ -176,8 +240,22 @@ URL:https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
+UID:2026A07695@milieuradar
+DTSTAMP:20261217T132416Z
+DTSTART:20270624T110000Z
+DTEND:20270624T140000Z
+SUMMARY:Wetgevingsoverleg: Jaarverslagen Infrastructuur en Waterstaat
+DESCRIPTION:Infrastructuur en Waterstaat\nTweede Kamer: https://www.tweedek
+ amer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A07695\
+ nAgendapunten:\n- Agenda wordt nader ingevuld
+LOCATION:Suze Groenewegzaal
+URL:https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/
+ details?id=2026A07695
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
 UID:2026A06989@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20270624T090000Z
 DTEND:20270624T093000Z
 SUMMARY:Procedurevergadering: Procedurevergadering Volkshuisvesting en Ruim
@@ -191,7 +269,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2026A08994@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20270623T093000Z
 DTEND:20270623T103000Z
 SUMMARY:Procedurevergadering: Procedurevergadering Landbouw\, Visserij\, Vo
@@ -204,8 +282,46 @@ URL:https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
+UID:2026A06897@milieuradar
+DTSTAMP:20261217T132416Z
+DTSTART:20270617T080000Z
+DTEND:20270617T110000Z
+SUMMARY:Commissiedebat: Visserij
+DESCRIPTION:Landbouw\, Visserij\, Voedselzekerheid en Natuur\nTweede Kamer:
+  https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/de
+ tails?id=2026A06897\nAgendapunten:\n- Openstelling subsidieregeling 'Steun
+  voor gestegen bedrijfskosten visserij'\n- Openstelling energie-efficiënt
+ ieregeling voor de visserij- en schelpdiersector\n- Heropenstelling subsid
+ ieregeling ‘Steun voor hogere bedrijfskosten visserij” \n- Diverse vis
+ serijonderwerpen\n- Heropenstelling van de subsidieregeling 'Vernieuwingen
+  in de keten van visserij en aquacultuur'\n- Openstelling subsidieregeling
+  'Innovatie in de visserij'\n- Reactie op burgerbrief over bescherming van
+  de paling
+LOCATION:Troelstrazaal
+URL:https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/
+ details?id=2026A06897
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2026A07692@milieuradar
+DTSTAMP:20261217T132416Z
+DTSTART:20270616T110000Z
+DTEND:20270616T150000Z
+SUMMARY:Commissiedebat: Water
+DESCRIPTION:Infrastructuur en Waterstaat\nTweede Kamer: https://www.tweedek
+ amer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A07692\
+ nAgendapunten:\n- Agenda wordt nader ingevuld\n- Reactie op de brief van W
+ NF-NL namens gezamenlijke natuurorganisaties over de gevolgen herprioriter
+ ing natuurherstel\, waterkwaliteit en waterveiligheid\n- Beleidsreactie op
+  het rapport 'De prijs van watervervuiling' van Natuur & Milieu
+LOCATION:Groen van Prinstererzaal
+URL:https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/
+ details?id=2026A07692
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
 UID:2026A06810@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20270616T090000Z
 DTEND:20270616T100000Z
 SUMMARY:Procedurevergadering: Procedurevergadering Infrastructuur en Waters
@@ -217,8 +333,23 @@ URL:https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
+UID:2026A09376@milieuradar
+DTSTAMP:20261217T132416Z
+DTSTART:20270616T080000Z
+DTEND:20270616T110000Z
+SUMMARY:Commissiedebat: Landbouw- en Visserijraad  (juni)
+DESCRIPTION:Landbouw\, Visserij\, Voedselzekerheid en Natuur\nTweede Kamer:
+  https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/de
+ tails?id=2026A09376\nAgendapunten:\n- Geannoteerde agenda Landbouw- en Vis
+ serijraad (juni)
+LOCATION:Thorbeckezaal
+URL:https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/
+ details?id=2026A09376
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
 UID:2026A07989@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20270616T080000Z
 DTEND:20270616T084500Z
 SUMMARY:Procedurevergadering: Procedurevergadering commissie Klimaat en Gro
@@ -231,7 +362,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2026A07326@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20270610T120000Z
 DTEND:20270610T140000Z
 SUMMARY:Commissiedebat: Raad Algemene Zaken 15 juni 2027
@@ -245,7 +376,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2026A06987@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20270610T090000Z
 DTEND:20270610T093000Z
 SUMMARY:Procedurevergadering: Procedurevergadering Volkshuisvesting en Ruim
@@ -258,8 +389,22 @@ URL:https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
+UID:2026A09244@milieuradar
+DTSTAMP:20261217T132416Z
+DTSTART:20270610T080000Z
+DTEND:20270610T130000Z
+SUMMARY:Commissiedebat: Natuur
+DESCRIPTION:Landbouw\, Visserij\, Voedselzekerheid en Natuur\nTweede Kamer:
+  https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/de
+ tails?id=2026A09244\nAgendapunten:\n- AGENDA VOLGT
+LOCATION:Thorbeckezaal
+URL:https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/
+ details?id=2026A09244
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
 UID:2026A08993@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20270609T093000Z
 DTEND:20270609T103000Z
 SUMMARY:Procedurevergadering: Procedurevergadering Landbouw\, Visserij\, Vo
@@ -273,7 +418,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2026A09599@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20270602T120000Z
 DTEND:20270602T150000Z
 SUMMARY:Commissiedebat: Milieuraad op 15 juni 2027
@@ -287,7 +432,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2026A06809@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20270602T090000Z
 DTEND:20270602T100000Z
 SUMMARY:Procedurevergadering: Procedurevergadering Infrastructuur en Waters
@@ -299,22 +444,8 @@ URL:https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
-UID:2026A09052@milieuradar
-DTSTAMP:20261217T124537Z
-DTSTART:20270602T080000Z
-DTEND:20270602T110000Z
-SUMMARY:Commissiedebat: Energieraad (formeel)
-DESCRIPTION:Klimaat en Groene Groei\nTweede Kamer: https://www.tweedekamer.
- nl/debat_en_vergadering/commissievergaderingen/details?id=2026A09052\nAgen
- dapunten:\n- Nog te ontvangen geannoteerde agenda
-LOCATION:Thorbeckezaal
-URL:https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/
- details?id=2026A09052
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
 UID:2026A07988@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20270601T150000Z
 DTEND:20270601T153000Z
 SUMMARY:Procedurevergadering: Procedurevergadering commissie Klimaat en Gro
@@ -327,7 +458,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2026A06985@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20270527T090000Z
 DTEND:20270527T093000Z
 SUMMARY:Procedurevergadering: Procedurevergadering Volkshuisvesting en Ruim
@@ -341,7 +472,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2026A08992@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20270526T093000Z
 DTEND:20270526T103000Z
 SUMMARY:Procedurevergadering: Procedurevergadering Landbouw\, Visserij\, Vo
@@ -355,7 +486,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2026A08813@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART;VALUE=DATE:20270521
 SUMMARY:Inbreng schriftelijk overleg: Raad Algemene Zaken (Cohesie) d.d. 28
   mei 2027
@@ -366,8 +497,23 @@ URL:https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
+UID:2026A09234@milieuradar
+DTSTAMP:20261217T132416Z
+DTSTART:20270519T130000Z
+DTEND:20270519T160000Z
+SUMMARY:Commissiedebat: Landbouw- en Visserijraad (mei)
+DESCRIPTION:Landbouw\, Visserij\, Voedselzekerheid en Natuur\nTweede Kamer:
+  https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/de
+ tails?id=2026A09234\nAgendapunten:\n- Geannoteerde agenda Landbouw- en Vis
+ serijraad (mei)
+LOCATION:Thorbeckezaal
+URL:https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/
+ details?id=2026A09234
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
 UID:2026A06808@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20270519T090000Z
 DTEND:20270519T100000Z
 SUMMARY:Procedurevergadering: Procedurevergadering Infrastructuur en Waters
@@ -380,7 +526,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2026A07324@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20270519T080000Z
 DTEND:20270519T100000Z
 SUMMARY:Commissiedebat: Raad Algemene Zaken 25 mei 2027
@@ -394,7 +540,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2026A07987@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20270519T080000Z
 DTEND:20270519T084500Z
 SUMMARY:Procedurevergadering: Procedurevergadering commissie Klimaat en Gro
@@ -407,7 +553,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2026A06983@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20270513T090000Z
 DTEND:20270513T093000Z
 SUMMARY:Procedurevergadering: Procedurevergadering Volkshuisvesting en Ruim
@@ -421,7 +567,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2026A07688@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20270512T110000Z
 DTEND:20270512T150000Z
 SUMMARY:Commissiedebat: Externe veiligheid
@@ -436,7 +582,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2026A08991@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20270512T093000Z
 DTEND:20270512T103000Z
 SUMMARY:Procedurevergadering: Procedurevergadering Landbouw\, Visserij\, Vo
@@ -449,22 +595,8 @@ URL:https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
-UID:2026A09050@milieuradar
-DTSTAMP:20261217T124537Z
-DTSTART:20270512T080000Z
-DTEND:20270512T110000Z
-SUMMARY:Commissiedebat: Energieraad (informeel) 
-DESCRIPTION:Klimaat en Groene Groei\nTweede Kamer: https://www.tweedekamer.
- nl/debat_en_vergadering/commissievergaderingen/details?id=2026A09050\nAgen
- dapunten:\n- Nog te ontvangen geannoteerde agenda
-LOCATION:Thorbeckezaal
-URL:https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/
- details?id=2026A09050
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
 UID:2026A06807@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20270421T090000Z
 DTEND:20270421T100000Z
 SUMMARY:Procedurevergadering: Procedurevergadering Infrastructuur en Waters
@@ -476,8 +608,23 @@ URL:https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
+UID:2026A09232@milieuradar
+DTSTAMP:20261217T132416Z
+DTSTART:20270421T080000Z
+DTEND:20270421T110000Z
+SUMMARY:Commissiedebat: Landbouw- en Visserijraad (april)
+DESCRIPTION:Landbouw\, Visserij\, Voedselzekerheid en Natuur\nTweede Kamer:
+  https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/de
+ tails?id=2026A09232\nAgendapunten:\n- Geannoteerde agenda Landbouw- en Vis
+ serijraad (april)
+LOCATION:Troelstrazaal
+URL:https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/
+ details?id=2026A09232
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
 UID:2026A07985@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20270421T080000Z
 DTEND:20270421T084500Z
 SUMMARY:Procedurevergadering: Procedurevergadering commissie Klimaat en Gro
@@ -490,7 +637,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2026A06981@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20270415T090000Z
 DTEND:20270415T093000Z
 SUMMARY:Procedurevergadering: Procedurevergadering Volkshuisvesting en Ruim
@@ -503,8 +650,23 @@ URL:https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
+UID:2026A08543@milieuradar
+DTSTAMP:20261217T132416Z
+DTSTART:20270415T080000Z
+DTEND:20270415T130000Z
+SUMMARY:Commissiedebat: Gewasbeschermingsmiddelen
+DESCRIPTION:Landbouw\, Visserij\, Voedselzekerheid en Natuur\nTweede Kamer:
+  https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/de
+ tails?id=2026A08543\nAgendapunten:\n- Voortgangsrapportage SPARK project 2
+ 026-2
+LOCATION:Groen van Prinstererzaal
+URL:https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/
+ details?id=2026A08543
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
 UID:2026A07685@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20270414T110000Z
 DTEND:20270414T150000Z
 SUMMARY:Commissiedebat: Luchtvaart
@@ -525,7 +687,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2026A08990@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20270414T093000Z
 DTEND:20270414T103000Z
 SUMMARY:Procedurevergadering: Procedurevergadering Landbouw\, Visserij\, Vo
@@ -539,7 +701,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2026A06806@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20270407T090000Z
 DTEND:20270407T100000Z
 SUMMARY:Procedurevergadering: Procedurevergadering Infrastructuur en Waters
@@ -552,7 +714,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2026A07984@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20270407T080000Z
 DTEND:20270407T084500Z
 SUMMARY:Procedurevergadering: Procedurevergadering commissie Klimaat en Gro
@@ -565,7 +727,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2026A06978@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20270401T090000Z
 DTEND:20270401T093000Z
 SUMMARY:Procedurevergadering: Procedurevergadering Volkshuisvesting en Ruim
@@ -579,7 +741,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2026A07322@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20270401T083000Z
 DTEND:20270401T103000Z
 SUMMARY:Commissiedebat: Raad Algemene Zaken 20 april 2027
@@ -593,7 +755,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2026A08989@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20270331T093000Z
 DTEND:20270331T103000Z
 SUMMARY:Procedurevergadering: Procedurevergadering Landbouw\, Visserij\, Vo
@@ -607,7 +769,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2026A07949@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20270324T120000Z
 DTEND:20270324T150000Z
 SUMMARY:Commissiedebat: Strategische keuzes bereikbaarheid
@@ -621,7 +783,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2026A06805@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20270324T100000Z
 DTEND:20270324T110000Z
 SUMMARY:Procedurevergadering: Procedurevergadering Infrastructuur en Waters
@@ -634,7 +796,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2026A07982@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20270324T090000Z
 DTEND:20270324T094500Z
 SUMMARY:Procedurevergadering: Procedurevergadering commissie Klimaat en Gro
@@ -647,7 +809,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2026A06976@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20270318T100000Z
 DTEND:20270318T103000Z
 SUMMARY:Procedurevergadering: Procedurevergadering Volkshuisvesting en Ruim
@@ -661,7 +823,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2026A07328@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20270311T130000Z
 DTEND:20270311T150000Z
 SUMMARY:Commissiedebat: Raad Algemene Zaken 16 maart 2027
@@ -674,22 +836,27 @@ URL:https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
-UID:2026A09048@milieuradar
-DTSTAMP:20261217T124537Z
-DTSTART:20270310T120000Z
-DTEND:20270310T150000Z
-SUMMARY:Commissiedebat: Energieraad (formeel) 
-DESCRIPTION:Klimaat en Groene Groei\nTweede Kamer: https://www.tweedekamer.
- nl/debat_en_vergadering/commissievergaderingen/details?id=2026A09048\nAgen
- dapunten:\n- Nog te ontvangen geannoteerde agenda
-LOCATION:Suze Groenewegzaal
+UID:2026A09097@milieuradar
+DTSTAMP:20261217T132416Z
+DTSTART:20270310T140000Z
+DTEND:20270310T190000Z
+SUMMARY:Commissiedebat: Stikstof en mestbeleid
+DESCRIPTION:Landbouw\, Visserij\, Voedselzekerheid en Natuur\nTweede Kamer:
+  https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/de
+ tails?id=2026A09097\nAgendapunten:\n- Voortgang diverse onderwerpen mestbe
+ leid\n- Voor- en nadelen systemen ammoniaknormen en antwoord op vragen van
+  het lid Bromet over ammoniaknormen\n- Publicatie derde kwartaalrapportage
+  2026 CBS-monitor fosfaat- en stikstofexcretie\n- Publicatie CBS Monitor f
+ osfaat- en stikstofexcretie in dierlijke mest tweede kwartaal 2026\n- Dive
+ rse onderwerpen mestbeleid\n- Rapportage Nederlands mestbeleid 2025
+LOCATION:Groen van Prinstererzaal
 URL:https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/
- details?id=2026A09048
+ details?id=2026A09097
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2026A07684@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20270310T120000Z
 DTEND:20270310T160000Z
 SUMMARY:Commissiedebat: Leefomgeving
@@ -706,7 +873,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2026A06804@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20270310T100000Z
 DTEND:20270310T110000Z
 SUMMARY:Procedurevergadering: Procedurevergadering Infrastructuur en Waters
@@ -719,7 +886,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2026A07981@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20270310T090000Z
 DTEND:20270310T094500Z
 SUMMARY:Procedurevergadering: Procedurevergadering commissie Klimaat en Gro
@@ -732,7 +899,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2026A09597@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20270309T153000Z
 DTEND:20270309T183000Z
 SUMMARY:Commissiedebat: Milieuraad op 12 maart 2027
@@ -746,7 +913,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2026A06974@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20270304T100000Z
 DTEND:20270304T103000Z
 SUMMARY:Procedurevergadering: Procedurevergadering Volkshuisvesting en Ruim
@@ -759,8 +926,24 @@ URL:https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
+UID:2026A07947@milieuradar
+DTSTAMP:20261217T132416Z
+DTSTART:20270303T120000Z
+DTEND:20270303T150000Z
+SUMMARY:Commissiedebat: Wadden
+DESCRIPTION:Infrastructuur en Waterstaat\nTweede Kamer: https://www.tweedek
+ amer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A07947\
+ nAgendapunten:\n- Agenda wordt nader ingevuld\n- Vervoerplannen Waddenvere
+ n 2027\n- Voortgangsbrief Toezeggingen maritieme sector 2026\n- Reactie op
+  verzoek commissie over lobbyfiche provincie Fryslân 
+LOCATION:Thorbeckezaal
+URL:https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/
+ details?id=2026A07947
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
 UID:2026A08988@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20270303T103000Z
 DTEND:20270303T113000Z
 SUMMARY:Procedurevergadering: Procedurevergadering Landbouw\, Visserij\, Vo
@@ -774,7 +957,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2026A07675@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20270218T140000Z
 DTEND:20270218T160000Z
 SUMMARY:Commissiedebat: Raad Algemene Zaken 23 februari 2027
@@ -788,7 +971,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2026A09531@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20270218T130000Z
 DTEND:20270218T170000Z
 SUMMARY:Commissiedebat: Slagvaardige overheid en regeldruk 
@@ -801,7 +984,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2026A04824@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20270217T150000Z
 DTEND:20270217T190000Z
 SUMMARY:Commissiedebat: Leefbaarheid en Veiligheid
@@ -816,8 +999,23 @@ URL:https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
+UID:2026A09364@milieuradar
+DTSTAMP:20261217T132416Z
+DTSTART:20270217T140000Z
+DTEND:20270217T170000Z
+SUMMARY:Commissiedebat: Landbouw- en Visserijraad (februari)
+DESCRIPTION:Landbouw\, Visserij\, Voedselzekerheid en Natuur\nTweede Kamer:
+  https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/de
+ tails?id=2026A09364\nAgendapunten:\n- Geannoteerde agenda Landbouw- en Vis
+ serijraad (februari)
+LOCATION:Troelstrazaal
+URL:https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/
+ details?id=2026A09364
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
 UID:2026A09133@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20270217T113000Z
 DTEND:20270217T123000Z
 SUMMARY:Technische briefing: Militaire dreigingen op de Noordzee
@@ -831,7 +1029,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2026A06803@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20270217T100000Z
 DTEND:20270217T103000Z
 SUMMARY:Procedurevergadering: Procedurevergadering Infrastructuur en Waters
@@ -844,7 +1042,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2026A07979@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20270217T090000Z
 DTEND:20270217T094500Z
 SUMMARY:Procedurevergadering: Procedurevergadering commissie Klimaat en Gro
@@ -857,7 +1055,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2026A09332@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20270215T090000Z
 DTEND:20270215T143000Z
 SUMMARY:Notaoverleg: Nationaal Programma Defensie Industrie en Innovatie
@@ -873,7 +1071,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2026A06972@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20270211T100000Z
 DTEND:20270211T103000Z
 SUMMARY:Procedurevergadering: Procedurevergadering Volkshuisvesting en Ruim
@@ -887,7 +1085,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2026A08987@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20270210T103000Z
 DTEND:20270210T113000Z
 SUMMARY:Procedurevergadering: Procedurevergadering Landbouw\, Visserij\, Vo
@@ -900,30 +1098,8 @@ URL:https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
-UID:2026A09407@milieuradar
-DTSTAMP:20261217T124537Z
-DTSTART:20270210T090000Z
-DTEND:20270210T130000Z
-SUMMARY:Commissiedebat: Mijnbouw 
-DESCRIPTION:Klimaat en Groene Groei\nTweede Kamer: https://www.tweedekamer.
- nl/debat_en_vergadering/commissievergaderingen/details?id=2026A09407\nAgen
- dapunten:\n- Beantwoording vragen gesteld tijdens het commissiedebat Mijnb
- ouw van 3 juni 2026\, over het ontwerpbesluit Havenmond\, de zoutwinning d
- oor Frisia onder de Waddenzee\n- Schadeafhandeling Geelbroek\n- Jaarversla
- g Delfstoffen en Aardwarmte\n- Vervolg ruimtelijke samenhang windparken en
-  mijnbouwactiviteiten op zee\n- Subsidiebeschikking HyStock ondergrondse w
- aterstofopslag\n- Schadeafhandeling Geelbroek\n- Voortgang afhandeling mij
- nbouwschade Limburg\n- Verbetering automatische detectie van aardbevingen 
- door het KNMI\n- Voortgangsrapportage sectorakkoord gaswinning in de energ
- ietransitie\n- Advies seismisch risicobeheersing gezamenlijke adviseurs
-LOCATION:Troelstrazaal
-URL:https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/
- details?id=2026A09407
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
 UID:2026A07678@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20270210T090000Z
 DTEND:20270210T120000Z
 SUMMARY:Commissiedebat: Maritiem
@@ -938,8 +1114,42 @@ URL:https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
+UID:2026A09049@milieuradar
+DTSTAMP:20261217T132416Z
+DTSTART:20270208T140000Z
+DTEND:20270208T190000Z
+SUMMARY:Notaoverleg: Klimaatadaptatie
+DESCRIPTION:Infrastructuur en Waterstaat\nTweede Kamer: https://www.tweedek
+ amer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A09049\
+ nAgendapunten:\n- Nationale Klimaatadaptatiestrategie (NAS) \n- EU-klimaat
+ adaptatiepakket\n- Antwoorden op feitelijke vragen over de brief Ruimte vo
+ or de Rivier 2.0 - aanwijzing globale locaties voor binnendijkse reserveri
+ ngen\n- Reactie op verzoek commissie over een reactie op het Tussenrapport
+  EU-rapporteur Klimaatadaptatie
+LOCATION:Thorbeckezaal
+URL:https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/
+ details?id=2026A09049
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2026A08166@milieuradar
+DTSTAMP:20261217T132416Z
+DTSTART;VALUE=DATE:20270208
+SUMMARY:Inbreng verslag: Voorstel van wet van het lid Ouwehand tot wijzigin
+ g van de Wet dieren en de Wet op de economische delicten in verband met he
+ t beperken van het lijden van dieren bij de slacht (Kamerstuk 36769)
+DESCRIPTION:Landbouw\, Visserij\, Voedselzekerheid en Natuur\nTweede Kamer:
+  https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/de
+ tails?id=2026A08166\nAgendapunten:\n- Voorstel van wet van het lid Ouwehan
+ d tot wijziging van de Wet dieren en de Wet op de economische delicten in 
+ verband met het beperken van het lijden van dieren bij de slacht
+URL:https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/
+ details?id=2026A08166
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
 UID:2026A09456@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART;VALUE=DATE:20270208
 SUMMARY:Plenair debat (wetgeving): Wijziging van de Wet milieubeheer ten be
  hoeve van de implementatie van de Verordening (EU) 2024/3012 van het Europ
@@ -963,8 +1173,22 @@ URL:https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
+UID:2026A09096@milieuradar
+DTSTAMP:20261217T132416Z
+DTSTART:20270204T120000Z
+DTEND:20270204T160000Z
+SUMMARY:Commissiedebat: Wolf
+DESCRIPTION:Landbouw\, Visserij\, Voedselzekerheid en Natuur\nTweede Kamer:
+  https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/de
+ tails?id=2026A09096\nAgendapunten:\n- Voortgang Wolvenbeleid
+LOCATION:Thorbeckezaal
+URL:https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/
+ details?id=2026A09096
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
 UID:2026A06802@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20270203T100000Z
 DTEND:20270203T110000Z
 SUMMARY:Procedurevergadering: Procedurevergadering Infrastructuur en Waters
@@ -976,29 +1200,8 @@ URL:https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
-UID:2026A05152@milieuradar
-DTSTAMP:20261217T124537Z
-DTSTART:20270203T090000Z
-DTEND:20270203T130000Z
-SUMMARY:Commissiedebat: Circulaire economie
-DESCRIPTION:Klimaat en Groene Groei\nTweede Kamer: https://www.tweedekamer.
- nl/debat_en_vergadering/commissievergaderingen/details?id=2026A05152\nAgen
- dapunten:\n- Kabinetsreactie rapport ‘Levensduurverlenging loont’\n- K
- abinetsreactie rapport ‘Levensduurverlenging loont’\n- Innameplicht vo
- or verkooppunten statiegeldverpakkingen\n- Eerste wijziging Circulair Mate
- rialenplan\n- Circulaire hefboom\n- Opvolging verkenning (on)mogelijkheden
-  van meer landelijke standaardisering van afvalinzameling\n- Reactie op ve
- rzoek commissie over reactie Atelier Wolfstone m.b.t. gevolgen van PPWR vo
- or pico -en nano ondernemers\n- Voortgang periodieke rapportage Circulaire
-  Economie en toezegging budgetten en instrumenten
-LOCATION:Thorbeckezaal
-URL:https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/
- details?id=2026A05152
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
 UID:2026A07978@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20270202T160000Z
 DTEND:20270202T163000Z
 SUMMARY:Procedurevergadering: Procedurevergadering commissie Klimaat en Gro
@@ -1011,7 +1214,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2026A08962@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20270201T120000Z
 DTEND:20270201T160000Z
 SUMMARY:Wetgevingsoverleg: Wet implementatie richtlijn duurzaamheidsrapport
@@ -1026,7 +1229,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2026A06967@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20270128T150000Z
 DTEND:20270128T153000Z
 SUMMARY:Procedurevergadering: Procedurevergadering Volkshuisvesting en Ruim
@@ -1040,7 +1243,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2026A06411@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20270128T133000Z
 DTEND:20270128T163000Z
 SUMMARY:Commissiedebat: Staatsdeelnemingen
@@ -1056,24 +1259,27 @@ URL:https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
-UID:2026A06444@milieuradar
-DTSTAMP:20261217T124537Z
-DTSTART:20270127T140000Z
-DTEND:20270127T150000Z
-SUMMARY:Technische briefing: Rapport 'Circulair versterkt' door de Wetensch
- appelijke Klimaatraad
-DESCRIPTION:Klimaat en Groene Groei\nTweede Kamer: https://www.tweedekamer.
- nl/debat_en_vergadering/commissievergaderingen/details?id=2026A06444\nAgen
- dapunten:\n- Aanbod WKR voor technische briefing over rapport 'Circulair v
- ersterkt'\n- De technische briefing wordt verzorgd door:
-LOCATION:Aletta Jacobszaal
+UID:2026A08455@milieuradar
+DTSTAMP:20261217T132416Z
+DTSTART:20270128T120000Z
+DTEND:20270128T150000Z
+SUMMARY:Rondetafelgesprek: Rondetafelgesprek over het initiatiefwetsvoorste
+ l Ouwehand in verband met het beperken van het lijden van dieren bij de sl
+ acht
+DESCRIPTION:Landbouw\, Visserij\, Voedselzekerheid en Natuur\nTweede Kamer:
+  https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/de
+ tails?id=2026A08455\nAgendapunten:\n- Programma\n- Van de genodigden ontva
+ ngen position papers\n- Voorstel van wet van het lid Ouwehand tot wijzigin
+ g van de Wet dieren en de Wet op de economische delicten in verband met he
+ t beperken van het lijden van dieren bij de slacht
+LOCATION:Klompézaal
 URL:https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/
- details?id=2026A06444
+ details?id=2026A08455
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2026A09494@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20270127T140000Z
 DTEND:20270127T193000Z
 SUMMARY:Notaoverleg: Nota Ruimte 
@@ -1089,7 +1295,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2026A07631@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20270127T130000Z
 DTEND:20270127T160000Z
 SUMMARY:Commissiedebat: Duurzaam vervoer
@@ -1106,7 +1312,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2026A08985@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20270127T103000Z
 DTEND:20270127T113000Z
 SUMMARY:Procedurevergadering: Procedurevergadering Landbouw\, Visserij\, Vo
@@ -1119,24 +1325,8 @@ URL:https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
-UID:2026A05151@milieuradar
-DTSTAMP:20261217T124537Z
-DTSTART:20270127T090000Z
-DTEND:20270127T130000Z
-SUMMARY:Commissiedebat: Duurzame energiedragers 
-DESCRIPTION:Klimaat en Groene Groei\nTweede Kamer: https://www.tweedekamer.
- nl/debat_en_vergadering/commissievergaderingen/details?id=2026A05151\nAgen
- dapunten:\n- Voortgang waterstofbeleid\n- Voortgang kabinetsvisie watersto
- fdragers\n- Beleidsagenda Energieopslag 2026\n- Amortisatie waterstoftrans
- portnetwerk
-LOCATION:Thorbeckezaal
-URL:https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/
- details?id=2026A05151
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
 UID:2026A08812@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART;VALUE=DATE:20270125
 SUMMARY:Inbreng schriftelijk overleg: Informele Raad Algemene Zaken (Cohesi
  e) d.d. 2-3 februari 2027
@@ -1150,7 +1340,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2026A06533@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20270125T090000Z
 DTEND:20270125T130000Z
 SUMMARY:Notaoverleg: Notaoverleg over de initiatiefnota van het lid Kröger
@@ -1165,8 +1355,21 @@ URL:https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
+UID:2026A07731@milieuradar
+DTSTAMP:20261217T132416Z
+DTSTART:20270121T130000Z
+DTEND:20270121T151500Z
+SUMMARY:Rondetafelgesprek: EU-pakket Klimaatweerbaarheid
+DESCRIPTION:Infrastructuur en Waterstaat\nTweede Kamer: https://www.tweedek
+ amer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A07731
+LOCATION:Troelstrazaal
+URL:https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/
+ details?id=2026A07731
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
 UID:2026A07994@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20270121T090000Z
 DTEND:20270121T100000Z
 SUMMARY:Procedurevergadering: Procedurevergadering Financiën
@@ -1181,8 +1384,23 @@ URL:https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
+UID:2026A09215@milieuradar
+DTSTAMP:20261217T132416Z
+DTSTART:20270120T130000Z
+DTEND:20270120T160000Z
+SUMMARY:Commissiedebat: Landbouw- en Visserijraad (januari)
+DESCRIPTION:Landbouw\, Visserij\, Voedselzekerheid en Natuur\nTweede Kamer:
+  https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/de
+ tails?id=2026A09215\nAgendapunten:\n- Geannoteerde agenda Landbouw- en Vis
+ serijraad (januari)
+LOCATION:Groen van Prinstererzaal
+URL:https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/
+ details?id=2026A09215
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
 UID:2026A06801@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20270120T100000Z
 DTEND:20270120T110000Z
 SUMMARY:Procedurevergadering: Procedurevergadering Infrastructuur en Waters
@@ -1203,25 +1421,8 @@ URL:https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
-UID:2026A07906@milieuradar
-DTSTAMP:20261217T124537Z
-DTSTART:20270120T090000Z
-DTEND:20270120T130000Z
-SUMMARY:Commissiedebat: Kernenergie 
-DESCRIPTION:Klimaat en Groene Groei\nTweede Kamer: https://www.tweedekamer.
- nl/debat_en_vergadering/commissievergaderingen/details?id=2026A07906\nAgen
- dapunten:\n- Voortgang uitvoering van de motie van het lid Van den Berg ov
- er de Energy & Health Campus (EHC) in Petten aan laten sluiten bij ontwikk
- elingen in het Nederlandse nucleaire onderzoek (Kamerstuk 33626-48)\n- Vol
- gende stap locatiekeuze kernenergie
-LOCATION:Thorbeckezaal
-URL:https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/
- details?id=2026A07906
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
 UID:2025A02423@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20270120T090000Z
 DTEND:20270120T110000Z
 SUMMARY:Commissiedebat: Exportkredietverzekeringen
@@ -1244,7 +1445,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2026A07977@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20270119T160000Z
 DTEND:20270119T163000Z
 SUMMARY:Procedurevergadering: Procedurevergadering commissie Klimaat en Gro
@@ -1257,20 +1458,39 @@ DESCRIPTION:Klimaat en Groene Groei\nTweede Kamer: https://www.tweedekamer.
  limaatzaak Greenpeace Bonaire\n- Energietransitie Bonaire\n- Reactie op ve
  rzoek commissie inzake Commentaar Greenpeace Nederland t.b.v. technische b
  riefing Rechtelijke uitspraak in de  Bonaire-klimaatzaak d.d. 13 mei 2026\
- n- Klimaatzaak Bonaire\n- Wetgevingsoverleg Wet toepassing tweerichtingsco
- ntracten ter verrekening van verschillen voor klimaat en energie\n- Overzi
- cht aangemelde wetsvoorstellen\n- Overzicht van (dertigleden)debatten\n- O
- verzicht van geplande commissieactiviteiten\n- Overzicht van nog te planne
- n commissieactiviteiten \n- Appreciatie amendementen ingediend bij de Ontw
- erpbegroting 2027 van Klimaat en Groene Groei XXIII\n- Volgende stap locat
- iekeuze kernenergie
+ n- Klimaatzaak Bonaire\n- Afvalpreventieprogramma 2026 - 2032\n- Vertrouwe
+ lijke Kamerbrief windenergie op zee\n- Appreciatie van de gewijzigde motie
+  van de leden Van Oosterhout en Kathmann over extra afspraken en eisen vas
+ tleggen in de nationale geïntegreerde aanpak datacenters (t.v.v. 29023-73
+ 9)\n- Voortgang schadeafhandeling Geelbroek\n- Verslag van een schriftelij
+ k overleg over de appreciatie van het voorstel van de Europese Commissie t
+ ot wijziging Methaanverordening\, zoals opgenomen in het verslag van de En
+ ergieraad d.d. 29 oktober 2026 (Kamerstuk 21501-33-1272)\n- Wetgevingsover
+ leg Wet toepassing tweerichtingscontracten ter verrekening van verschillen
+  voor klimaat en energie\n- Overzicht aangemelde wetsvoorstellen
 URL:https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/
  details?id=2026A07977
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
+UID:2026A07067@milieuradar
+DTSTAMP:20261217T132416Z
+DTSTART:20270118T090000Z
+DTEND:20270118T153000Z
+SUMMARY:Notaoverleg: AMvB Dierwaardige veehouderij
+DESCRIPTION:Landbouw\, Visserij\, Voedselzekerheid en Natuur\nTweede Kamer:
+  https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/de
+ tails?id=2026A07067\nAgendapunten:\n- Spreektijdverdeling (1e en 2e termij
+ n):\n- Voorhang ontwerp-AMvB dierwaardige veehouderij\n- Dierenwelzijn in 
+ de vleesketen moet beter
+LOCATION:Thorbeckezaal
+URL:https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/
+ details?id=2026A07067
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
 UID:2026A07671@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20270114T130000Z
 DTEND:20270114T150000Z
 SUMMARY:Commissiedebat: Raad Algemene Zaken 26 januari 2027
@@ -1284,7 +1504,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2026A07156@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20270114T120000Z
 DTEND:20270114T124500Z
 SUMMARY:Procedurevergadering: Procedurevergadering Binnenlandse Zaken
@@ -1300,23 +1520,8 @@ URL:https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
-UID:2026A09405@milieuradar
-DTSTAMP:20261217T124537Z
-DTSTART:20270114T103000Z
-DTEND:20270114T111500Z
-SUMMARY:Gesprek: Nepalese delegatie
-DESCRIPTION:Klimaat en Groene Groei\nTweede Kamer: https://www.tweedekamer.
- nl/debat_en_vergadering/commissievergaderingen/details?id=2026A09405\nAgen
- dapunten:\n- Verzoek Government of Nepal\, namens delegatie uit Nepal\, om
-  gesprek d.d. 12-15 januari 2026
-LOCATION:Suze Groenewegzaal
-URL:https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/
- details?id=2026A09405
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
 UID:2026A06964@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20270114T100000Z
 DTEND:20270114T103000Z
 SUMMARY:Procedurevergadering: Procedurevergadering Volkshuisvesting en Ruim
@@ -1334,7 +1539,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2026A08984@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20270113T103000Z
 DTEND:20270113T113000Z
 SUMMARY:Procedurevergadering: Procedurevergadering  Landbouw\, Visserij\, V
@@ -1348,33 +1553,8 @@ URL:https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
-UID:2026A09409@milieuradar
-DTSTAMP:20261217T124537Z
-DTSTART:20270113T090000Z
-DTEND:20270113T130000Z
-SUMMARY:Commissiedebat: Verduurzaming Industrie 
-DESCRIPTION:Klimaat en Groene Groei\nTweede Kamer: https://www.tweedekamer.
- nl/debat_en_vergadering/commissievergaderingen/details?id=2026A09409\nAgen
- dapunten:\n- Recente ontwikkelingen Tata Steel\n- Stand van zaken bioswap\
- n- Uitkomsten Bestuurlijk Overleg Powerport regio Moerdijk \n- Reactie op 
- een burgerbrief over maatwerkafspraak met Tata Steel\n- Clusterplan Chemel
- ot\n- Voortgang maatwerkafspraak Tata Steel\n- Integrale aanpak industrie\
- n- Elektriciteitskosten industrie\n- Bestuurlijke opdracht Powerport regio
-  Moerdijk\n- Rijksinzet haven- en industriecluster Moerdijk\n- Ontwikkelin
- gen Carbon Capture and Storage (CCS)\n- Onderbouwing stikstofmaatregelen i
- ndustrie (3.1. CW)\n- Nationale ruimtelijk-economische strategie voor de e
- nergie-intensieve haven- en industrieclusters\n- Uitvoering ETS2 opt-in gl
- astuinbouw\n- Ontwerpbesluit tot wijziging van het Besluit activiteiten le
- efomgeving en het Besluit bouwwerken leefomgeving in verband met de actual
- isatie van de plicht ter verduurzaming van het energiegebruik
-LOCATION:Thorbeckezaal
-URL:https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/
- details?id=2026A09409
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
 UID:2026A09424@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20270112T143000Z
 DTEND:20270112T153000Z
 SUMMARY:Gesprek: Eurocommissaris Hoekstra
@@ -1387,8 +1567,21 @@ URL:https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
+UID:2026A09146@milieuradar
+DTSTAMP:20261217T132416Z
+DTSTART;VALUE=DATE:20270111
+SUMMARY:Inbreng schriftelijk overleg: Visie 2040 Visserij en Aquacultuur
+DESCRIPTION:Landbouw\, Visserij\, Voedselzekerheid en Natuur\nTweede Kamer:
+  https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/de
+ tails?id=2026A09146\nAgendapunten:\n- Fiche: Mededeling Visie 2040 Visseri
+ j en Aquacultuur
+URL:https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/
+ details?id=2026A09146
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
 UID:2026A06382@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART;VALUE=DATE:20270111
 SUMMARY:Plenair debat (wetgeving): Wijziging van de Wet milieubeheer en de 
  Wet op de economische delicten in verband met een jaarverplichting voor he
@@ -1420,22 +1613,27 @@ URL:https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
-UID:2026A08334@milieuradar
-DTSTAMP:20261217T124537Z
-DTSTART:20261217T140000Z
-DTEND:20261217T181500Z
-SUMMARY:Plenair debat: Debat over energiearmoede
+UID:2026A09084@milieuradar
+DTSTAMP:20261217T132416Z
+DTSTART;VALUE=DATE:20270111
+SUMMARY:Plenair debat (wetgeving): Voorstel van wet van het lid Ouwehand to
+ t wijziging van de Wet dieren en de Wet op de economische delicten in verb
+ and met het waarborgen van de beloofde omslag naar een dierwaardige veehou
+ derij (De nieuwe dierenwet) (36562) voortzetting
 DESCRIPTION:Plenaire vergadering\nTweede Kamer: https://www.tweedekamer.nl/
- debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A083
- 34\nAgendapunten:\n- Energiearmoede offensief
+ debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A090
+ 84\nAgendapunten:\n- Voorstel van wet van het lid Ouwehand tot wijziging v
+ an de Wet dieren en de Wet op de economische delicten in verband met het u
+ itfaseren van de bio-industrie en het waarborgen van een dierwaardige veeh
+ ouderij
 LOCATION:Plenaire zaal
 URL:https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/
- details/activiteit?id=2026A08334
+ details/activiteit?id=2026A09084
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2026A09105@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART;VALUE=DATE:20261217
 SUMMARY:Inbreng verslag: Wijziging van de Omgevingswet en enkele andere wet
  ten in verband met het aanbrengen van verbeteringen in het stelsel van de 
@@ -1451,7 +1649,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2026A09107@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART;VALUE=DATE:20261217
 SUMMARY:Inbreng verslag: Wijziging van de Omgevingswet en andere wetten (en
  ergieprojecten) (37079)
@@ -1463,28 +1661,8 @@ URL:https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
-UID:2026A09392@milieuradar
-DTSTAMP:20261217T124537Z
-DTSTART;VALUE=DATE:20261217
-SUMMARY:Inbreng schriftelijk overleg: Ontwerpbesluit tot wijziging van het 
- Besluit energie-audit en enkele andere besluiten in verband met de impleme
- ntatie van richtlijn nr. (EU) 2023/1791 van het Europees Parlement en de R
- aad van 13 september 2023 betreffende energie-efficiëntie en tot wijzigin
- g van Verordening (EU) 2023/955 (herschikking) (Pb EU 2023\, L 231)
-DESCRIPTION:Klimaat en Groene Groei\nTweede Kamer: https://www.tweedekamer.
- nl/debat_en_vergadering/commissievergaderingen/details?id=2026A09392\nAgen
- dapunten:\n- Ontwerpbesluit tot wijziging van het Besluit energie-audit en
-  enkele andere besluiten in verband met de implementatie van richtlijn nr.
-  (EU) 2023/1791 van het Europees Parlement en de Raad van 13 september 202
- 3 betreffende energie-efficiëntie en tot wijziging van Verordening (EU) 2
- 023/955 (herschikking) (Pb EU 2023\, L 231)
-URL:https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/
- details?id=2026A09392
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
 UID:2026A04473@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20261217T094500Z
 DTEND:20261217T101500Z
 SUMMARY:Procedurevergadering: Procedurevergadering Defensie
@@ -1511,7 +1689,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2026A09593@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20261217T091600Z
 DTEND:20261217T140000Z
 SUMMARY:Plenair debat (wetgeving): Wijziging van de Omgevingswet (spoedwet 
@@ -1529,7 +1707,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2026A09457@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20261216T130100Z
 DTEND:20261216T005900Z
 SUMMARY:Plenair debat (wetgeving): Wijziging van de Omgevingswet (spoedwet 
@@ -1546,7 +1724,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2026A09158@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART;VALUE=DATE:20261216
 SUMMARY:Inbreng feitelijke vragen:  Nationaal Programma Defensie Industrie 
  en Innovatie
@@ -1559,7 +1737,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2026A04232@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20261216T101500Z
 DTEND:20261216T111500Z
 SUMMARY:Procedurevergadering: Procedurevergadering Landbouw\, Visserij\, Vo
@@ -1594,7 +1772,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2026A01351@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20261216T091500Z
 DTEND:20261216T101500Z
 SUMMARY:Procedurevergadering: Procedurevergadering Infrastructuur en Waters
@@ -1624,7 +1802,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2026A02045@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20261215T153000Z
 DTEND:20261215T160000Z
 SUMMARY:Procedurevergadering: Procedurevergadering Volkshuisvesting en Ruim
@@ -1661,22 +1839,8 @@ URL:https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
-UID:2026A08735@milieuradar
-DTSTAMP:20261217T124537Z
-DTSTART;VALUE=DATE:20261210
-SUMMARY:Inbreng schriftelijk overleg: Reactie van het kabinet op het advies
-  van het IGH inzake klimaatverandering
-DESCRIPTION:Klimaat en Groene Groei\nTweede Kamer: https://www.tweedekamer.
- nl/debat_en_vergadering/commissievergaderingen/details?id=2026A08735\nAgen
- dapunten:\n- Reactie van het kabinet op het advies van het IGH inzake klim
- aatverandering
-URL:https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/
- details?id=2026A08735
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
 UID:2026A09046@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART;VALUE=DATE:20261210
 SUMMARY:Inbreng schriftelijk overleg: Externe veiligheid
 DESCRIPTION:Infrastructuur en Waterstaat\nTweede Kamer: https://www.tweedek
@@ -1695,24 +1859,25 @@ URL:https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
-UID:2026A08839@milieuradar
-DTSTAMP:20261217T124537Z
-DTSTART:20261210T101500Z
-DTEND:20261210T110000Z
-SUMMARY:Technische briefing: Expertgroep Gezondheid IJmond over haar derde 
- advies
-DESCRIPTION:Klimaat en Groene Groei\nTweede Kamer: https://www.tweedekamer.
- nl/debat_en_vergadering/commissievergaderingen/details?id=2026A08839\nAgen
- dapunten:\n- Derde advies van de Expertgroep Gezondheid IJmond\n- De techn
- ische briefing wordt verzorgd door:
-LOCATION:Wttewaall van Stoetwegenzaal
-URL:https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/
- details?id=2026A08839
+UID:2026A09349@milieuradar
+DTSTAMP:20261217T132416Z
+DTSTART:20261210T091500Z
+DTEND:20261210T094000Z
+SUMMARY:Tweeminutendebat: Tweeminutendebat Landbouw- en Visserijraad d.d. 1
+ 4 en 15 december 2026 (21501-32-1863)
+DESCRIPTION:Plenaire vergadering\nTweede Kamer: https://www.tweedekamer.nl/
+ debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A093
+ 49\nAgendapunten:\n- Antwoorden op vragen commissie over o.a. de geannotee
+ rde agenda Landbouw- en Visserijraad 14 en 15 december 2026 (Kamerstuk 215
+ 01-32-1862)\n- Moties ingediend tijdens het debat
+LOCATION:Plenaire zaal
+URL:https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/
+ details/activiteit?id=2026A09349
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2026A01514@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20261210T090000Z
 DTEND:20261210T100000Z
 SUMMARY:Procedurevergadering: Procedurevergadering Financiën
@@ -1733,23 +1898,38 @@ URL:https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
-UID:2026A07634@milieuradar
-DTSTAMP:20261217T124537Z
-DTSTART:20261209T120000Z
-DTEND:20261209T141500Z
-SUMMARY:Rondetafelgesprek: Een verbod op fossiele reclame
-DESCRIPTION:Klimaat en Groene Groei\nTweede Kamer: https://www.tweedekamer.
- nl/debat_en_vergadering/commissievergaderingen/details?id=2026A07634\nAgen
- dapunten:\n- Programma:\n- Position paper blok 1:\n- Position papers blok 
- 2:
-LOCATION:Klompézaal
+UID:2026A04354@milieuradar
+DTSTAMP:20261217T132416Z
+DTSTART:20261209T130000Z
+DTEND:20261209T170000Z
+SUMMARY:Commissiedebat: Natuur
+DESCRIPTION:Landbouw\, Visserij\, Voedselzekerheid en Natuur\nTweede Kamer:
+  https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/de
+ tails?id=2026A04354\nAgendapunten:\n- Aanpak uitheemse rivierkreeften\n- R
+ eactie op verzoek commissie over de brief van Platform Engbertsdijksvenen 
+ inzake de  motie gewijzigde motie van het lid Van der Plas over onderzoeke
+ n of de ontwikkeling van actief hoogveen in de Engbertsdijksvenen ecologis
+ ch en hydrologisch daadwerkelijk haalbaar is (Kamerstuk 29659-167)\n- Reac
+ tie op de recent gepubliceerde faunaschadecijfers door BIJ12\n- Afsprakenk
+ ader Aanvalsplan Grutto\n- De inzet van het Koninkrijk der Nederlanden voo
+ r het VN-Biodiversiteitsverdrag\n- Appreciatie twee aangehouden moties (Ka
+ merstuk 33576-531 en Kamerstuk 33576-532) en reactie op verzoek commissie 
+ over de wolf\n- Actieplan schapensector ‘Kracht van de Kudde’\n- Monit
+ or stikstofdepositie in Natura 2000-gebieden 2026\n- Afschrift van Reactie
+  op de brief ‘Nederland moet leveren voor natuur: gezamenlijke aanbeveli
+ ngen voor CBD COP17’\n- Verklaring van Esbjerg\n- Toelichting Habitatric
+ htlijnrapportage zeehonden en bruinvis\n- Verzamelbrief Natuur november 20
+ 26\n- Uitwerking agrarisch natuurbeheer\n- Reactie op verzoek commissie ov
+ er verzoek om aandacht voor de voorgenomen sluiting van bezoekerscentra St
+ aatsbosbeheer\n- Geborgd natuurherstel en beheer
+LOCATION:Troelstrazaal
 URL:https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/
- details?id=2026A07634
+ details?id=2026A04354
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2026A09195@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20261209T091500Z
 DTEND:20261209T094000Z
 SUMMARY:Tweeminutendebat: Tweeminutendebat Energieraad (formeel) d.d. 10 de
@@ -1764,27 +1944,8 @@ URL:https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
-UID:2026A04755@milieuradar
-DTSTAMP:20261217T124537Z
-DTSTART:20261208T170000Z
-DTEND:20261208T200000Z
-SUMMARY:Commissiedebat: Energieraad (formeel) d.d. 10 december 2026 en klim
- aatonderwerpen Milieuraad (formeel) d.d. 11 december 2026”
-DESCRIPTION:Klimaat en Groene Groei\nTweede Kamer: https://www.tweedekamer.
- nl/debat_en_vergadering/commissievergaderingen/details?id=2026A04755\nAgen
- dapunten:\n- Geannoteerde agenda voor de formele Energieraad van 10 decemb
- er 2026\n- Verslag Energieraad (informeel)\, 28 en 29 september 2026\n- Ve
- rslag Energieraad 29 oktober 2026 (Luxemburg)\n- Geannoteerde Agenda Milie
- uraad 11 december 2026 (klimaatonderwerpen)\n- Verslag Milieuraad 12 oktob
- er 2026 te Luxemburg (klimaatonderwerpen)
-LOCATION:Groen van Prinstererzaal
-URL:https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/
- details?id=2026A04755
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
 UID:2026A04786@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20261208T160000Z
 DTEND:20261208T163000Z
 SUMMARY:Procedurevergadering: Procedurevergadering commissie Klimaat en Gro
@@ -1824,7 +1985,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2026A09193@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20261208T151500Z
 DTEND:20261208T153500Z
 SUMMARY:Tweeminutendebat: Tweeminutendebat Milieuraad d.d. 11 december 2026
@@ -1843,7 +2004,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2026A07537@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART;VALUE=DATE:20261207
 SUMMARY:Inbreng schriftelijk overleg: Raad Algemene Zaken d.d. 15 december 
  2026
@@ -1856,8 +2017,23 @@ URL:https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
+UID:2026A09055@milieuradar
+DTSTAMP:20261217T132416Z
+DTSTART;VALUE=DATE:20261207
+SUMMARY:Inbreng schriftelijk overleg: Landbouw- en Visserijraad (december)
+DESCRIPTION:Landbouw\, Visserij\, Voedselzekerheid en Natuur\nTweede Kamer:
+  https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/de
+ tails?id=2026A09055\nAgendapunten:\n- Geannoteerde agenda Landbouw- en Vis
+ serijraad (december)\n- Kwartaalrapportage lopende EU-wetgevingsvoorstelle
+ n derde kwartaal 2026\n- Voortgang Gemeenschappelijk Landbouwbeleid 2026\n
+ - Verslag Landbouw- en Visserijraad 23 november 2026
+URL:https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/
+ details?id=2026A09055
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
 UID:2026A02983@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20261207T090000Z
 DTEND:20261207T180000Z
 SUMMARY:Notaoverleg: Meerjarenprogramma Infrastructuur\, Ruimte en Transpor
@@ -1889,7 +2065,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2026A08390@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART;VALUE=DATE:20261203
 SUMMARY:Inbreng verslag: Wijziging van de Wet milieubeheer en de Uitvoering
  swet digitaledienstenverordening in verband met de implementatie van Richt
@@ -1907,7 +2083,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2026A00237@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20261203T103000Z
 DTEND:20261203T113000Z
 SUMMARY:Procedurevergadering: Procedurevergadering Binnenlandse Zaken
@@ -1943,7 +2119,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2026A08908@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20261203T091600Z
 DTEND:20261203T143000Z
 SUMMARY:Plenair debat (wetgeving): Begroting Volkshuisvesting en Ruimtelijk
@@ -1967,25 +2143,28 @@ URL:https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
-UID:2026A07640@milieuradar
-DTSTAMP:20261217T124537Z
-DTSTART:20261203T090000Z
-DTEND:20261203T130000Z
-SUMMARY:Commissiedebat: Leveringszekerheid
-DESCRIPTION:Klimaat en Groene Groei\nTweede Kamer: https://www.tweedekamer.
- nl/debat_en_vergadering/commissievergaderingen/details?id=2026A07640\nAgen
- dapunten:\n- Voorzieningszekerheid van elektriciteit\n- Update gaslevering
- szekerheid en rapport PWC\n- Actueel beeld gasleveringszekerheid en voorui
- tblik op de winter van 2026-2027\n- Gasleveringszekerheid 2027/2028\n- Voo
- rtgang marktbreed capaciteitsmechanisme \n- Strategisch gasbeleid
-LOCATION:Thorbeckezaal
-URL:https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/
- details?id=2026A07640
+UID:2026A07452@milieuradar
+DTSTAMP:20261217T132416Z
+DTSTART:20261202T173000Z
+DTEND:20261202T202200Z
+SUMMARY:Plenair debat (wetgeving): Voorstel van wet van het lid Ouwehand to
+ t wijziging van de Wet dieren en de Wet op de economische delicten in verb
+ and met het waarborgen van de beloofde omslag naar een dierwaardige veehou
+ derij (De nieuwe dierenwet) (36562) 1TK
+DESCRIPTION:Plenaire vergadering\nTweede Kamer: https://www.tweedekamer.nl/
+ debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A074
+ 52\nAgendapunten:\n- Voorstel van wet van het lid Ouwehand tot wijziging v
+ an de Wet dieren en de Wet op de economische delicten in verband met het u
+ itfaseren van de bio-industrie en het waarborgen van een dierwaardige veeh
+ ouderij
+LOCATION:Plenaire zaal
+URL:https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/
+ details/activiteit?id=2026A07452
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2026A04231@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20261202T101500Z
 DTEND:20261202T111500Z
 SUMMARY:Procedurevergadering: Procedurevergadering Landbouw\, Visserij\, Vo
@@ -2012,7 +2191,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2026A01350@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20261202T091500Z
 DTEND:20261202T100000Z
 SUMMARY:Procedurevergadering: Procedurevergadering Infrastructuur en Waters
@@ -2042,7 +2221,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2026A07735@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20261201T160000Z
 DTEND:20261201T200000Z
 SUMMARY:Commissiedebat: Slagvaardige overheid en regeldruk 
@@ -2073,7 +2252,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2026A05404@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20261201T154500Z
 DTEND:20261201T221400Z
 SUMMARY:Plenair debat (wetgeving): Begroting Volkshuisvesting en Ruimtelijk
@@ -2095,7 +2274,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2026A08860@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART;VALUE=DATE:20261201
 SUMMARY:Inbreng schriftelijk overleg: Milieuraad op 11 december 2026 (allee
  n milieuonderwerpen)
@@ -2108,24 +2287,57 @@ URL:https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
-UID:2026A08525@milieuradar
-DTSTAMP:20261217T124537Z
+UID:2026A08292@milieuradar
+DTSTAMP:20261217T132416Z
 DTSTART;VALUE=DATE:20261201
-SUMMARY:Inbreng feitelijke vragen: Wijziging van begrotingsstaten van het M
- inisterie van Klimaat en Groene Groei (XXIII) voor het jaar 2026 (wijzigin
- g samenhangende met Najaarsnota)
-DESCRIPTION:Klimaat en Groene Groei\nTweede Kamer: https://www.tweedekamer.
- nl/debat_en_vergadering/commissievergaderingen/details?id=2026A08525\nAgen
- dapunten:\n- Wijziging van de begrotingsstaten van het Ministerie van Klim
- aat en Groene Groei (XXIII) voor het jaar 2026 (wijziging samenhangende me
- t de Najaarsnota)
+SUMMARY:Inbreng feitelijke vragen: Wijziging van de begrotingsstaat van het
+  Deltafonds (J) voor het jaar 2026 (wijziging samenhangende met Najaarsnot
+ a)
+DESCRIPTION:Infrastructuur en Waterstaat\nTweede Kamer: https://www.tweedek
+ amer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A08292\
+ nAgendapunten:\n- Wijziging van de begrotingsstaat van het Deltafonds voor
+  het jaar 2026 (wijziging samenhangende met de Najaarsnota)
 URL:https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/
- details?id=2026A08525
+ details?id=2026A08292
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2026A08290@milieuradar
+DTSTAMP:20261217T132416Z
+DTSTART;VALUE=DATE:20261201
+SUMMARY:Inbreng feitelijke vragen: Wijziging van de begrotingsstaten van he
+ t Ministerie van Infrastructuur en Waterstaat (XII) voor het jaar 2026 (wi
+ jziging samenhangende met Najaarsnota)
+DESCRIPTION:Infrastructuur en Waterstaat\nTweede Kamer: https://www.tweedek
+ amer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A08290\
+ nAgendapunten:\n- Wijziging van de begrotingsstaten van het Ministerie van
+  Infrastructuur en Waterstaat (XII) voor het jaar 2026 (wijziging samenhan
+ gende met de Najaarsnota)
+URL:https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/
+ details?id=2026A08290
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2026A08608@milieuradar
+DTSTAMP:20261217T132416Z
+DTSTART;VALUE=DATE:20261201
+SUMMARY:Inbreng feitelijke vragen: Wijziging van de begrotingsstaten van he
+ t Ministerie van Landbouw\, Visserij\, Voedselzekerheid en Natuur (XIV) en
+  het Diergezondheidsfonds (F) voor het jaar 2026 (wijziging samenhangende 
+ met de Najaarsnota).
+DESCRIPTION:Landbouw\, Visserij\, Voedselzekerheid en Natuur\nTweede Kamer:
+  https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/de
+ tails?id=2026A08608\nAgendapunten:\n- Wijziging van de begrotingsstaten va
+ n het Ministerie van Landbouw\, Visserij\, Voedselzekerheid en Natuur (XIV
+ ) en het Diergezondheidsfonds (F) voor het jaar 2026 (wijziging samenhange
+ nde met de Najaarsnota)
+URL:https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/
+ details?id=2026A08608
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2026A08817@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART;VALUE=DATE:20261201
 SUMMARY:Inbreng feitelijke vragen: Wijziging van de begrotingsstaten van he
  t Ministerie van Volkshuisvesting en Ruimtelijke Ordening (XXII) voor het 
@@ -2143,7 +2355,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2026A08505@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART;VALUE=DATE:20261127
 SUMMARY:Inbreng feitelijke vragen: Nota Ruimte: Nederland wordt niet groter
  \, wel ruimer
@@ -2156,8 +2368,41 @@ URL:https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
+UID:2026A08637@milieuradar
+DTSTAMP:20261217T132416Z
+DTSTART:20261126T143000Z
+DTEND:20261126T213100Z
+SUMMARY:Plenair debat (wetgeving): Begroting Landbouw\, Visserij\, Voedselz
+ ekerheid en Natuur (voortzetting)
+DESCRIPTION:Plenaire vergadering\nTweede Kamer: https://www.tweedekamer.nl/
+ debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A086
+ 37\nAgendapunten:\n- Vaststelling van de begrotingsstaten van het Minister
+ ie van Landbouw\, Visserij\, Voedselzekerheid en Natuur (XIV) en het Dierg
+ ezondheidsfonds (F) voor het jaar 2027\n- Beleidsbrief Landbouw\, Visserij
+ \, Voedselzekerheid en Natuur (LVVN)\n- Veegbrief openstaande moties en to
+ ezeggingen op het gebied van Landbouw\, Visserij\, Voedselzekerheid en Nat
+ uur (LVVN)\n- Evaluatierapport WOT-Voedselveiligheid Beleid\n- Publicatie 
+ evaluaties Coronasteun en Integraal Aanpakken\n- Reactie op verzoek commis
+ sie over voortgang opvolging aanbevelingen agentschapsdoorlichting NVWA\n-
+  Opvolging in beeld: Periodieke rapportages ministerie van Landbouw\, Viss
+ erij\, Voedselzekerheid en Natuur vanaf 2024\n- Periodieke Rapportage Land
+ - en tuinbouwbeleid 2019-2024\n- Reactie op verzoek commissie over een pla
+ nningsbrief inzake voorgenomen wet- en regelgeving\n- Prioriteiten Taskfor
+ ce Landbouw\, Natuur en Stikstof\n- Kabinetsreactie op de reflectie van he
+ t PBL en de Landsadvocaat over de samenhangende aanpak voor landbouw\, nat
+ uur en stikstof\n- Vormgeving verkenning interimmers\n- Uitvoering motie S
+ toffer c.s. en Lahlah c.s.\n- Reflectie van PBL op ‘Weer ruimte voor boe
+ r\, natuur en bouw: maatregelpakket voor Landbouw\, Natuur en Stikstof’\
+ n- Reactie op verzoek commissie over de brief van de Stichting Stikstof Cl
+ aim (SSC) over bedrijfsgerichte doelsturing en KPI’s
+LOCATION:Plenaire zaal
+URL:https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/
+ details/activiteit?id=2026A08637
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
 UID:2026A06447@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20261126T123000Z
 DTEND:20261126T163000Z
 SUMMARY:Commissiedebat: Ruimtelijke Ordening 
@@ -2182,22 +2427,8 @@ URL:https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
-UID:2026A08520@milieuradar
-DTSTAMP:20261217T124537Z
-DTSTART;VALUE=DATE:20261126
-SUMMARY:Inbreng schriftelijk overleg: Appreciatie Commissievoorstel tot wij
- ziging Methaanverordening
-DESCRIPTION:Klimaat en Groene Groei\nTweede Kamer: https://www.tweedekamer.
- nl/debat_en_vergadering/commissievergaderingen/details?id=2026A08520\nAgen
- dapunten:\n- Appreciatie Commissievoorstel tot wijziging Methaanverordenin
- g 
-URL:https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/
- details?id=2026A08520
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
 UID:2026A08380@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20261126T090000Z
 DTEND:20261126T094500Z
 SUMMARY:Procedurevergadering: Procedurevergadering Financiën
@@ -2220,27 +2451,41 @@ URL:https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
-UID:2026A04028@milieuradar
-DTSTAMP:20261217T124537Z
-DTSTART:20261125T090000Z
-DTEND:20261125T130000Z
-SUMMARY:Commissiedebat: Netcongestie en elektriciteitsnet
-DESCRIPTION:Klimaat en Groene Groei\nSamenvatting: https://tobiasraucher.gi
- thub.io/milieubeleid-checker/#agenda/d-362202\nTweede Kamer: https://www.t
- weedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A
- 04028\nAgendapunten:\n- Stukken crisisaanpak netcongestie in de FGU-regio 
- (Flevopolder\, Gelderland en Utrecht)\n- Aanpak netcongestie\n- Crisiswetg
- eving netcongestie\n- Eerder aanvragen woningbouw\n- Voortgang aanpak netc
- ongestie\n- Voortgang aanpak netcongestie FGU-regio\n- Beleidsagenda Energ
- ieopslag 2026
-LOCATION:Thorbeckezaal
-URL:https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/
- details?id=2026A04028
+UID:2026A05409@milieuradar
+DTSTAMP:20261217T132416Z
+DTSTART:20261125T134500Z
+DTEND:20261124T230100Z
+SUMMARY:Plenair debat (wetgeving): Begroting Landbouw\, Visserij\, Voedselz
+ ekerheid en Natuur (1e TK)
+DESCRIPTION:Plenaire vergadering\nTweede Kamer: https://www.tweedekamer.nl/
+ debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A054
+ 09\nAgendapunten:\n- Vaststelling van de begrotingsstaten van het Minister
+ ie van Landbouw\, Visserij\, Voedselzekerheid en Natuur (XIV) en het Dierg
+ ezondheidsfonds (F) voor het jaar 2027\n- Beleidsbrief Landbouw\, Visserij
+ \, Voedselzekerheid en Natuur (LVVN)\n- Veegbrief openstaande moties en to
+ ezeggingen op het gebied van Landbouw\, Visserij\, Voedselzekerheid en Nat
+ uur (LVVN)\n- Evaluatierapport WOT-Voedselveiligheid Beleid\n- Publicatie 
+ evaluaties Coronasteun en Integraal Aanpakken\n- Reactie op verzoek commis
+ sie over voortgang opvolging aanbevelingen agentschapsdoorlichting NVWA\n-
+  Opvolging in beeld: Periodieke rapportages ministerie van Landbouw\, Viss
+ erij\, Voedselzekerheid en Natuur vanaf 2024\n- Periodieke Rapportage Land
+ - en tuinbouwbeleid 2019-2024\n- Reactie op verzoek commissie over een pla
+ nningsbrief inzake voorgenomen wet- en regelgeving\n- Prioriteiten Taskfor
+ ce Landbouw\, Natuur en Stikstof\n- Kabinetsreactie op de reflectie van he
+ t PBL en de Landsadvocaat over de samenhangende aanpak voor landbouw\, nat
+ uur en stikstof\n- Vormgeving verkenning interimmers\n- Uitvoering motie S
+ toffer c.s. en Lahlah c.s.\n- Reflectie van PBL op ‘Weer ruimte voor boe
+ r\, natuur en bouw: maatregelpakket voor Landbouw\, Natuur en Stikstof’\
+ n- Reactie op verzoek commissie over de brief van de Stichting Stikstof Cl
+ aim (SSC) over bedrijfsgerichte doelsturing en KPI’s
+LOCATION:Plenaire zaal
+URL:https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/
+ details/activiteit?id=2026A05409
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2026A08540@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART;VALUE=DATE:20261125
 SUMMARY:Inbreng verslag: Wijziging van de Omgevingswet (spoedwet vervangen 
  omgevingswaarden stikstofdepositie door omgevingswaarden stikstofemissie) 
@@ -2256,7 +2501,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2026A04785@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20261124T160000Z
 DTEND:20261124T163000Z
 SUMMARY:Procedurevergadering: Procedurevergadering commissie Klimaat en Gro
@@ -2281,8 +2526,73 @@ URL:https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
+UID:2026A08674@milieuradar
+DTSTAMP:20261217T132416Z
+DTSTART:20261124T153000Z
+DTEND:20261124T183000Z
+SUMMARY:Wetgevingsoverleg: Water (vervolg wetgevingsoverleg 23 november\; v
+ oortzetting eerste termijn regering + tweede termijn)
+DESCRIPTION:Infrastructuur en Waterstaat\nTweede Kamer: https://www.tweedek
+ amer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A08674\
+ nAgendapunten:\n- Vaststelling van de begrotingsstaat van het Deltafonds v
+ oor het jaar 2027\n- 37020-J Verslag houdende een lijst van vragen en antw
+ oorden over vaststelling van de begrotingsstaat van het Deltafonds voor he
+ t jaar 2027 \n- Verzamelbrief Water\n- Fiche: Mededeling OceanEye: EU-init
+ iatief voor oceaanobservatie\n- Nederlandse reactie op de openbare consult
+ atie van de Europese Commissie over de herziening van de richtlijn Maritie
+ me Ruimtelijke Planning/ de EU Oceaanwet\n- Kabinetsreactie op het WKR-adv
+ ies ‘Meeveranderen met het klimaat’ en het WRR-advies ‘Mens en klima
+ at. De kracht van sociale infrastructuur bij adaptatie’\n- Kabinetsreact
+ ie op Deltaprogramma 2027\n- Beantwoording vragen commissie over de kabine
+ tsreactie op Deltaprogramma 2027 (Kamerstuk 37020-J-4)\n- Beleidsreactie o
+ p technisch rapport ILT over risico’s van TFA voor onze drinkwaterkwalit
+ eit\n- Noordzeeoverleg Voortgangsrapportage 11\n- Reactie op het verzoek v
+ an het lid Vellinga-Beemsterboer over het bericht "Natuurvriendelijk ontma
+ ntelen als uitzondering op de regel"\n- 30e Voortgangsrapportage Tweede Ho
+ ogwaterbeschermingsprogramma\n- Actualisatie van het Landelijk Crisisplan 
+ Hoogwater en Overstroming (LCP-HO)\n- Prioritering en perspectief Mobilite
+ its- en Deltafonds \n- Aanvaarding BBNJ-overeenkomst met goedkeuring door 
+ de Staten-Generaal achteraf
+LOCATION:Groen van Prinstererzaal
+URL:https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/
+ details?id=2026A08674
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2026A02981@milieuradar
+DTSTAMP:20261217T132416Z
+DTSTART:20261123T090000Z
+DTEND:20261123T140000Z
+SUMMARY:Wetgevingsoverleg: Water
+DESCRIPTION:Infrastructuur en Waterstaat\nTweede Kamer: https://www.tweedek
+ amer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A02981\
+ nAgendapunten:\n- Vaststelling van de begrotingsstaat van het Deltafonds v
+ oor het jaar 2027\n- 37020-J Verslag houdende een lijst van vragen en antw
+ oorden over vaststelling van de begrotingsstaat van het Deltafonds voor he
+ t jaar 2027 \n- Verzamelbrief Water\n- Fiche: Mededeling OceanEye: EU-init
+ iatief voor oceaanobservatie\n- Nederlandse reactie op de openbare consult
+ atie van de Europese Commissie over de herziening van de richtlijn Maritie
+ me Ruimtelijke Planning/ de EU Oceaanwet\n- Kabinetsreactie op het WKR-adv
+ ies ‘Meeveranderen met het klimaat’ en het WRR-advies ‘Mens en klima
+ at. De kracht van sociale infrastructuur bij adaptatie’\n- Kabinetsreact
+ ie op Deltaprogramma 2027\n- Beantwoording vragen commissie over de kabine
+ tsreactie op Deltaprogramma 2027 (Kamerstuk 37020-J-4)\n- Beleidsreactie o
+ p technisch rapport ILT over risico’s van TFA voor onze drinkwaterkwalit
+ eit\n- Noordzeeoverleg Voortgangsrapportage 11\n- Reactie op het verzoek v
+ an het lid Vellinga-Beemsterboer over het bericht "Natuurvriendelijk ontma
+ ntelen als uitzondering op de regel"\n- 30e Voortgangsrapportage Tweede Ho
+ ogwaterbeschermingsprogramma\n- Actualisatie van het Landelijk Crisisplan 
+ Hoogwater en Overstroming (LCP-HO)\n- Prioritering en perspectief Mobilite
+ its- en Deltafonds \n- Aanvaarding BBNJ-overeenkomst met goedkeuring door 
+ de Staten-Generaal achteraf
+LOCATION:Groen van Prinstererzaal
+URL:https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/
+ details?id=2026A02981
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
 UID:2026A00235@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20261119T103000Z
 DTEND:20261119T113000Z
 SUMMARY:Procedurevergadering: Procedurevergadering Binnenlandse Zaken
@@ -2302,8 +2612,24 @@ URL:https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
+UID:2026A08492@milieuradar
+DTSTAMP:20261217T132416Z
+DTSTART:20261119T091500Z
+DTEND:20261119T094000Z
+SUMMARY:Tweeminutendebat: Tweeminutendebat Landbouw- en Visserijraad d.d. 2
+ 3 en 24 november 2026 (2026Z25482)
+DESCRIPTION:Plenaire vergadering\nTweede Kamer: https://www.tweedekamer.nl/
+ debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A084
+ 92\nAgendapunten:\n- Geannoteerde agenda Landbouw- en Visserijraad 23 en 2
+ 4 november 2026\n- Moties ingediend tijdens het debat:
+LOCATION:Plenaire zaal
+URL:https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/
+ details/activiteit?id=2026A08492
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
 UID:2026A08389@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20261119T090000Z
 DTEND:20261119T120000Z
 SUMMARY:Commissiedebat: Vergunningverlening\, toezicht en handhaving (VTH-s
@@ -2319,8 +2645,24 @@ URL:https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
+UID:2026A08323@milieuradar
+DTSTAMP:20261217T132416Z
+DTSTART:20261118T120000Z
+DTEND:20261118T130000Z
+SUMMARY:Technische briefing: Wijziging van de Omgevingswet (spoedwet vervan
+ gen omgevingswaarden stikstofdepositie door omgevingswaarden stikstofemiss
+ ie)
+DESCRIPTION:Landbouw\, Visserij\, Voedselzekerheid en Natuur\nTweede Kamer:
+  https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/de
+ tails?id=2026A08323
+LOCATION:Klompézaal
+URL:https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/
+ details?id=2026A08323
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
 UID:2026A04230@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20261118T101500Z
 DTEND:20261118T111500Z
 SUMMARY:Procedurevergadering: Procedurevergadering Landbouw\, Visserij\, Vo
@@ -2357,7 +2699,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2026A01349@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20261118T091500Z
 DTEND:20261118T101500Z
 SUMMARY:Procedurevergadering: Procedurevergadering Infrastructuur en Waters
@@ -2387,7 +2729,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2026A02040@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20261117T153000Z
 DTEND:20261117T160000Z
 SUMMARY:Procedurevergadering: Procedurevergadering Volkshuisvesting en Ruim
@@ -2415,22 +2757,21 @@ URL:https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
-UID:2026A06131@milieuradar
-DTSTAMP:20261217T124537Z
-DTSTART:20261117T151500Z
-DTEND:20261117T160000Z
-SUMMARY:Tweeminutendebat: Tweeminutendebat Kernenergie (CD 2/7)
-DESCRIPTION:Plenaire vergadering\nTweede Kamer: https://www.tweedekamer.nl/
- debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A061
- 31\nAgendapunten:\n- Moties ingediend tijdens het debat
-LOCATION:Plenaire zaal
-URL:https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/
- details/activiteit?id=2026A06131
+UID:2026A08432@milieuradar
+DTSTAMP:20261217T132416Z
+DTSTART;VALUE=DATE:20261117
+SUMMARY:Inbreng schriftelijk overleg: AMvB Dierwaardige veehouderij
+DESCRIPTION:Landbouw\, Visserij\, Voedselzekerheid en Natuur\nTweede Kamer:
+  https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/de
+ tails?id=2026A08432\nAgendapunten:\n- Voorhang ontwerp-AMvB dierwaardige v
+ eehouderij
+URL:https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/
+ details?id=2026A08432
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2026A05322@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART;VALUE=DATE:20261116
 SUMMARY:Inbreng schriftelijk overleg: Raad Algemene Zaken (Cohesie) d.d. 23
   november 2026
@@ -2443,26 +2784,43 @@ URL:https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
-UID:2026A06162@milieuradar
-DTSTAMP:20261217T124537Z
-DTSTART:20261112T201500Z
-DTEND:20261112T224200Z
-SUMMARY:Plenair debat: Debat over het advies van het Nationaal Burgerberaad
-  Klimaat
-DESCRIPTION:Plenaire vergadering\nTweede Kamer: https://www.tweedekamer.nl/
- debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A061
- 62\nAgendapunten:\n- Adviesrapport Nationaal Burgerberaad Klimaat\n- Kabin
- etsreactie op het advies van het Nationaal Burgerberaad Klimaat\n- Onafhan
- kelijke evaluatie Nationaal Burgerberaad Klimaat\n- Moties ingediend tijde
- ns het debat
-LOCATION:Plenaire zaal
-URL:https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/
- details/activiteit?id=2026A06162
+UID:2026A08126@milieuradar
+DTSTAMP:20261217T132416Z
+DTSTART;VALUE=DATE:20261116
+SUMMARY:Inbreng schriftelijk overleg: Landbouw- en Visserijraad (november)
+DESCRIPTION:Landbouw\, Visserij\, Voedselzekerheid en Natuur\nTweede Kamer:
+  https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/de
+ tails?id=2026A08126\nAgendapunten:\n- Geannoteerde agenda Landbouw- en Vis
+ serijraad (november)\n- Fiche: Mededeling EU-strategie AgRI 2040 en Food 2
+ 040\n- Concept regelgeving verbreden mogelijkheden wegvangen uitheemse riv
+ ierkreeft\n- Verslag Landbouw- en Visserijraad 26 oktober 2026\n- SCoPAFF-
+ vergadering gewasbeschermingsmiddelen november 2026\n- Fiche: Amendering E
+ MFAF-verordening
+URL:https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/
+ details?id=2026A08126
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2026A06484@milieuradar
+DTSTAMP:20261217T132416Z
+DTSTART:20261116T093000Z
+DTEND:20261116T170000Z
+SUMMARY:Wetgevingsoverleg: Fonds voor stikstof\, landbouw en natuur
+DESCRIPTION:Landbouw\, Visserij\, Voedselzekerheid en Natuur\nTweede Kamer:
+  https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/de
+ tails?id=2026A06484\nAgendapunten:\n- Indicatieve spreektijdverdeling\n- V
+ aststelling van de begrotingsstaten van het Ministerie van Landbouw\, Viss
+ erij\, Voedselzekerheid en Natuur (XIV) en het Diergezondheidsfonds (F) vo
+ or het jaar 2027\n- Verlenging subsidiemodule Hoogwaardige mestverwerking\
+ n- Moties ingediend tijdens het debat
+LOCATION:Thorbeckezaal
+URL:https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/
+ details?id=2026A06484
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2026A08376@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20261112T091600Z
 DTEND:20261112T170000Z
 SUMMARY:Plenair debat (wetgeving): Pakket Belastingplan 2027 (3e termijn)
@@ -2480,23 +2838,8 @@ URL:https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
-UID:2026A08066@milieuradar
-DTSTAMP:20261217T124537Z
-DTSTART:20261111T150000Z
-DTEND:20261111T160000Z
-SUMMARY:Technische briefing: Strategisch gasbeleid
-DESCRIPTION:Klimaat en Groene Groei\nSamenvatting: https://tobiasraucher.gi
- thub.io/milieubeleid-checker/#agenda/d-332744\nTweede Kamer: https://www.t
- weedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A
- 08066\nAgendapunten:\n- Strategisch gasbeleid
-LOCATION:Wttewaall van Stoetwegenzaal
-URL:https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/
- details?id=2026A08066
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
 UID:2026A08143@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART;VALUE=DATE:20261111
 SUMMARY:Inbreng schriftelijk overleg: Raad Algemene Zaken 19 november 2026 
  en Rechtsstatelijke ontwikkelingen in de Europese Unie 
@@ -2514,8 +2857,25 @@ URL:https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
+UID:2026A07414@milieuradar
+DTSTAMP:20261217T132416Z
+DTSTART:20261111T101500Z
+DTEND:20261111T111500Z
+SUMMARY:Technische briefing: Onderzoeksrapport over natuurbeheer in veengeb
+ ieden door de Algemene Rekenkamer
+DESCRIPTION:Landbouw\, Visserij\, Voedselzekerheid en Natuur\nTweede Kamer:
+  https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/de
+ tails?id=2026A07414\nAgendapunten:\n- Aanbod Algemene Rekenkamer voor brie
+ fing over onderzoeksrapport m.b.t. natuurbeheer in veengebieden d.d. 29 ok
+ tober 2026
+LOCATION:Aletta Jacobszaal
+URL:https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/
+ details?id=2026A07414
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
 UID:2026A07998@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20261110T174500Z
 DTEND:20261110T213700Z
 SUMMARY:Plenair debat (wetgeving): Aansluitend: Pakket Belastingplan 2027 (
@@ -2537,7 +2897,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2026A04784@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20261110T160000Z
 DTEND:20261110T163000Z
 SUMMARY:Procedurevergadering: Procedurevergadering commissie Klimaat en Gro
@@ -2566,29 +2926,8 @@ URL:https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
-UID:2026A07995@milieuradar
-DTSTAMP:20261217T124537Z
-DTSTART:20261105T150000Z
-DTEND:20261105T211800Z
-SUMMARY:Plenair debat (wetgeving): Begroting Klimaat en Groene Groei (37 02
- 0-XXIII) (voortzetting)
-DESCRIPTION:Plenaire vergadering\nSamenvatting: https://tobiasraucher.githu
- b.io/milieubeleid-checker/#agenda/d-322999\nTweede Kamer: https://www.twee
- dekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?
- id=2026A07995\nAgendapunten:\n- Vaststelling van de begrotingsstaten van K
- limaat en Groene Groei (XXIII) voor het jaar 2027\n- Vaststelling van de b
- egrotingsstaat van het Klimaat- en Energiefonds voor het jaar 2027\n- Schr
- iftelijke antwoorden op vragen gesteld tijdens de eerste termijn van de be
- grotingsbehandeling van Klimaat en Groene Groei (XXIII) op 4 november 2026
- \n- Moties ingediend tijdens het debat
-LOCATION:Plenaire zaal
-URL:https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/
- details/activiteit?id=2026A07995
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
 UID:2026A00233@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20261105T083000Z
 DTEND:20261105T090000Z
 SUMMARY:Procedurevergadering: Procedurevergadering Binnenlandse Zaken
@@ -2620,7 +2959,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2026A06617@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20261104T143000Z
 DTEND:20261103T233800Z
 SUMMARY:Plenair debat (wetgeving): Pakket Belastingplan 2027 (1e TK)
@@ -2643,8 +2982,37 @@ URL:https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
+UID:2026A07012@milieuradar
+DTSTAMP:20261217T132416Z
+DTSTART:20261104T130000Z
+DTEND:20261104T160000Z
+SUMMARY:Rondetafelgesprek: AMvB Dierwaardige veehouderij
+DESCRIPTION:Landbouw\, Visserij\, Voedselzekerheid en Natuur\nTweede Kamer:
+  https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/de
+ tails?id=2026A07012\nAgendapunten:\n- Programma\n- Voorhang ontwerp-AMvB d
+ ierwaardige veehouderij\n- van genodigden ontvangen papers
+LOCATION:Troelstrazaal
+URL:https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/
+ details?id=2026A07012
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2026A06891@milieuradar
+DTSTAMP:20261217T132416Z
+DTSTART:20261104T103000Z
+DTEND:20261104T113000Z
+SUMMARY:Gesprek: Deltacommissaris
+DESCRIPTION:Infrastructuur en Waterstaat\nTweede Kamer: https://www.tweedek
+ amer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A06891\
+ nAgendapunten:\n- Kabinetsreactie op Deltaprogramma 2027
+LOCATION:Wttewaall van Stoetwegenzaal
+URL:https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/
+ details?id=2026A06891
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
 UID:2026A04229@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20261104T101500Z
 DTEND:20261104T111500Z
 SUMMARY:Procedurevergadering: Procedurevergadering Landbouw\, Visserij\, Vo
@@ -2675,26 +3043,8 @@ URL:https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
-UID:2026A05417@milieuradar
-DTSTAMP:20261217T124537Z
-DTSTART:20261104T091500Z
-DTEND:20261104T143000Z
-SUMMARY:Plenair debat (wetgeving): Begroting Klimaat en Groene Groei (37 02
- 0-XXIII) (1e TK)
-DESCRIPTION:Plenaire vergadering\nSamenvatting: https://tobiasraucher.githu
- b.io/milieubeleid-checker/#agenda/d-317767\nTweede Kamer: https://www.twee
- dekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?
- id=2026A05417\nAgendapunten:\n- Vaststelling van de begrotingsstaten van K
- limaat en Groene Groei (XXIII) voor het jaar 2027\n- Vaststelling van de b
- egrotingsstaat van het Klimaat- en Energiefonds voor het jaar 2027
-LOCATION:Plenaire zaal
-URL:https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/
- details/activiteit?id=2026A05417
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
 UID:2026A01348@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20261104T091500Z
 DTEND:20261104T101500Z
 SUMMARY:Procedurevergadering: Procedurevergadering Infrastructuur en Waters
@@ -2723,7 +3073,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2026A07852@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20261103T164500Z
 DTEND:20261103T171500Z
 SUMMARY:Procedurevergadering: EXTRA PROCEDUREVERGADERING over het Belasting
@@ -2737,8 +3087,24 @@ URL:https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
+UID:2026A04337@milieuradar
+DTSTAMP:20261217T132416Z
+DTSTART:20261103T160000Z
+DTEND:20261103T170000Z
+SUMMARY:Technische briefing: Klimaat- en Energieverkenning in relatie tot d
+ e landbouw
+DESCRIPTION:Landbouw\, Visserij\, Voedselzekerheid en Natuur\nSamenvatting:
+  https://tobiasraucher.github.io/milieubeleid-checker/#agenda/d-312911\nTw
+ eede Kamer: https://www.tweedekamer.nl/debat_en_vergadering/commissieverga
+ deringen/details?id=2026A04337
+LOCATION:Aletta Jacobszaal
+URL:https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/
+ details?id=2026A04337
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
 UID:2026A03042@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20261103T153000Z
 DTEND:20261103T163000Z
 SUMMARY:Technische briefing: Update wetenschappelijk factsheet Toekomst ver
@@ -2754,7 +3120,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2026A02038@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20261103T153000Z
 DTEND:20261103T160000Z
 SUMMARY:Procedurevergadering: Procedurevergadering Volkshuisvesting en Ruim
@@ -2776,26 +3142,73 @@ URL:https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
-UID:2026A07431@milieuradar
-DTSTAMP:20261217T124537Z
+UID:2026A07734@milieuradar
+DTSTAMP:20261217T132416Z
+DTSTART:20261029T180000Z
+DTEND:20261029T223800Z
+SUMMARY:Plenair debat (wetgeving): Begroting Infrastructuur en Waterstaat (
+ 37020-XII) voortzetting
+DESCRIPTION:Plenaire vergadering\nTweede Kamer: https://www.tweedekamer.nl/
+ debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A077
+ 34\nAgendapunten:\n- Vaststelling van de begrotingsstaten van het Minister
+ ie van Infrastructuur en Waterstaat (XII) voor het jaar 2027\n- Vaststelli
+ ng van de begrotingsstaat van het Mobiliteitsfonds voor het jaar 2027\n- B
+ eleidsbrief Infrastructuur en Waterstaat: Nederland bereikbaar\, schoon\, 
+ veilig en economisch sterk houden\n- Opvolging in beeld: Periodieke rappor
+ tages van het Ministerie van Infrastructuur en Waterstaat vanaf 2024\n- Vo
+ ortgang toezeggingen gedaan tijdens het debat over de maatregelen tegen de
+  hoge energie- en brandstofprijzen\, naar aanleiding van de situatie in he
+ t Midden-Oosten\n- Antwoord op vragen commissie over Resultaten van het ve
+ rvolgonderzoek naar luchtvaartemissies (Kamerstuk 31936-1290)\n- Jaarplan 
+ ILT 2027\n- Prioritering en perspectief Mobiliteits- en Deltafonds\n- Kabi
+ netsreactie advies Lelylijngezant\n- Staat van de Infrastructuur Rijkswate
+ rstaat en ProRail 2025\n- Toezegging gedaan tijdens het debat over Luchtha
+ venverkeerbesluit (LVB) Schiphol op 29 september 2026 over de benodigde ca
+ paciteit van de ILT voor het LVB Schiphol\n- Ingetrokken amendement\n- Rea
+ ctie op verzoek commissie over voorrang dierenambulances\n- Analyse concur
+ rentiepositie van Groningen Airport Eelde en Maastricht Aachen Airport en 
+ mogelijke beleidsopties\n- Schriftelijke antwoorden op vragen gesteld tijd
+ ens de eerste termijn van de begrotingsbehandeling van Infrastructuur en W
+ aterstaat (XII) op 28 oktobr 2026
+LOCATION:Plenaire zaal
+URL:https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/
+ details/activiteit?id=2026A07734
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2026A07122@milieuradar
+DTSTAMP:20261217T132416Z
 DTSTART:20261029T143000Z
 DTEND:20261029T153000Z
-SUMMARY:Technische briefing: Beschouwing over het concept van de Klimaat- e
- n Energienota 2026 door de Afdeling advisering van de Raad van State
-DESCRIPTION:Klimaat en Groene Groei\nTweede Kamer: https://www.tweedekamer.
- nl/debat_en_vergadering/commissievergaderingen/details?id=2026A07431\nAgen
- dapunten:\n- Beschouwing over het concept van de Klimaat- en Energienota 2
- 026 (bijlage 2026D43483 bij de Prinsjesdagbrief Klimaat en Energie)\n- Aan
- bod RvS voor technische briefing over klimaatbeschouwing Klimaatnota 2026\
- n- De technische briefing wordt verzorgd door:
-LOCATION:Wttewaall van Stoetwegenzaal
+SUMMARY:Technische briefing: 'Leidende principes dierwaardige veehouderij' 
+  door Raad voor Dierenaangelegenheden (RDA)
+DESCRIPTION:Landbouw\, Visserij\, Voedselzekerheid en Natuur\nTweede Kamer:
+  https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/de
+ tails?id=2026A07122\nAgendapunten:\n- Rapport Raad voor Dieraangelegenhede
+ n (RDA) over een Dierwaardige Veehouderij
+LOCATION:Klompézaal
 URL:https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/
- details?id=2026A07431
+ details?id=2026A07122
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2026A04274@milieuradar
+DTSTAMP:20261217T132416Z
+DTSTART:20261029T120000Z
+DTEND:20261029T130000Z
+SUMMARY:Technische briefing: Stafbriefing (besloten) over Dashboard klimaat
+DESCRIPTION:Landbouw\, Visserij\, Voedselzekerheid en Natuur\nTweede Kamer:
+  https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/de
+ tails?id=2026A04274\nAgendapunten:\n- Stafbriefing (besloten) over Dashboa
+ rd klimaat
+LOCATION:Suze Groenewegzaal
+URL:https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/
+ details?id=2026A04274
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2026A04469@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20261029T094500Z
 DTEND:20261029T101500Z
 SUMMARY:Procedurevergadering: Procedurevergadering Defensie
@@ -2816,8 +3229,23 @@ URL:https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
+UID:2026A04332@milieuradar
+DTSTAMP:20261217T132416Z
+DTSTART:20261029T090000Z
+DTEND:20261029T110000Z
+SUMMARY:Rondetafelgesprek: Biologische Landbouw
+DESCRIPTION:Landbouw\, Visserij\, Voedselzekerheid en Natuur\nTweede Kamer:
+  https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/de
+ tails?id=2026A04332\nAgendapunten:\n- Rondetafelgesprek biologische Landbo
+ uw\n- Van de genodigden ontvangen papers:
+LOCATION:Troelstrazaal
+URL:https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/
+ details?id=2026A04332
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
 UID:2026A01511@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20261029T090000Z
 DTEND:20261029T094500Z
 SUMMARY:Procedurevergadering: Procedurevergadering Financiën
@@ -2846,38 +3274,53 @@ URL:https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
-UID:2026A07432@milieuradar
-DTSTAMP:20261217T124537Z
-DTSTART:20261028T131500Z
-DTEND:20261028T144500Z
-SUMMARY:Rondetafelgesprek: Zon op dak: van potentie naar realisatie 
-DESCRIPTION:Klimaat en Groene Groei\nSamenvatting: https://tobiasraucher.gi
- thub.io/milieubeleid-checker/#agenda/d-303744\nTweede Kamer: https://www.t
- weedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A
- 07432\nAgendapunten:\n- Programma:\n- Position papers blok 1:\n- Position 
- papers blok 2:
-LOCATION:Groen van Prinstererzaal
+UID:2026A06125@milieuradar
+DTSTAMP:20261217T132416Z
+DTSTART:20261028T101500Z
+DTEND:20261028T111500Z
+SUMMARY:Technische briefing: Uitvoeringswet Natuurherstelverordening
+DESCRIPTION:Landbouw\, Visserij\, Voedselzekerheid en Natuur\nTweede Kamer:
+  https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/de
+ tails?id=2026A06125
+LOCATION:Troelstrazaal
 URL:https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/
- details?id=2026A07432
+ details?id=2026A06125
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
-UID:2026A06391@milieuradar
-DTSTAMP:20261217T124537Z
-DTSTART:20261028T120000Z
-DTEND:20261028T130000Z
-SUMMARY:Technische briefing: Inzet onderhandelingen VN-klimaatconferentie (
- COP31)
-DESCRIPTION:Klimaat en Groene Groei\nTweede Kamer: https://www.tweedekamer.
- nl/debat_en_vergadering/commissievergaderingen/details?id=2026A06391
-LOCATION:Suze Groenewegzaal
-URL:https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/
- details?id=2026A06391
+UID:2026A05415@milieuradar
+DTSTAMP:20261217T132416Z
+DTSTART:20261028T094500Z
+DTEND:20261028T151500Z
+SUMMARY:Plenair debat (wetgeving): Begroting Infrastructuur en Waterstaat (
+ 37020-XII) 1e TK
+DESCRIPTION:Plenaire vergadering\nTweede Kamer: https://www.tweedekamer.nl/
+ debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A054
+ 15\nAgendapunten:\n- Vaststelling van de begrotingsstaten van het Minister
+ ie van Infrastructuur en Waterstaat (XII) voor het jaar 2027\n- Vaststelli
+ ng van de begrotingsstaat van het Mobiliteitsfonds voor het jaar 2027\n- B
+ eleidsbrief Infrastructuur en Waterstaat: Nederland bereikbaar\, schoon\, 
+ veilig en economisch sterk houden\n- Opvolging in beeld: Periodieke rappor
+ tages van het Ministerie van Infrastructuur en Waterstaat vanaf 2024\n- Vo
+ ortgang toezeggingen gedaan tijdens het debat over de maatregelen tegen de
+  hoge energie- en brandstofprijzen\, naar aanleiding van de situatie in he
+ t Midden-Oosten\n- Antwoord op vragen commissie over Resultaten van het ve
+ rvolgonderzoek naar luchtvaartemissies (Kamerstuk 31936-1290)\n- Jaarplan 
+ ILT 2027\n- Prioritering en perspectief Mobiliteits- en Deltafonds\n- Kabi
+ netsreactie advies Lelylijngezant\n- Staat van de Infrastructuur Rijkswate
+ rstaat en ProRail 2025\n- Toezegging gedaan tijdens het debat over Luchtha
+ venverkeerbesluit (LVB) Schiphol op 29 september 2026 over de benodigde ca
+ paciteit van de ILT voor het LVB Schiphol\n- Analyse concurrentiepositie v
+ an Groningen Airport Eelde en Maastricht Aachen Airport en mogelijke belei
+ dsopties\n- Reactie op verzoek commissie over voorrang dierenambulances
+LOCATION:Plenaire zaal
+URL:https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/
+ details/activiteit?id=2026A05415
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2026A07455@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20261028T091500Z
 DTEND:20261028T094500Z
 SUMMARY:Tweeminutendebat: Tweeminutendebat Luchtvaart (CD 7/10)
@@ -2896,7 +3339,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2026A04783@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20261027T160000Z
 DTEND:20261027T163000Z
 SUMMARY:Procedurevergadering: Procedurevergadering commissie Klimaat en Gro
@@ -2923,7 +3366,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2026A07563@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART:20261026T100000Z
 DTEND:20261026T220000Z
 SUMMARY:Wetgevingsoverleg: Pakket Belastingplan 2027 (eerste termijn Regeri
@@ -2940,29 +3383,25 @@ URL:https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
-UID:2026A05143@milieuradar
-DTSTAMP:20261217T124537Z
-DTSTART:20261026T090000Z
-DTEND:20261026T143000Z
-SUMMARY:Notaoverleg: Energiesysteem
-DESCRIPTION:Klimaat en Groene Groei\nSamenvatting: https://tobiasraucher.gi
- thub.io/milieubeleid-checker/#agenda/d-297835\nTweede Kamer: https://www.t
- weedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A
- 05143\nAgendapunten:\n- Nationaal Plan Energiesysteem Actualisatie 2026 (b
- ijlagen 2026D43490 en 2026D43491 bij de Prinsjesdagbrief Klimaat en Energi
- e)\n- Lijst van vragen en antwoorden over het Nationaal Plan Energiesystee
- m Actualisatie 2026 (bijlage bij Prinsjesdagbrief Klimaat en Energie) (Kam
- erstuk 32813\, nr. 1576)\n- Voortgang directie Realisatie Energietransitie
- \n- Kabinetsreactie Autonoom en Veilig\n- Aannames en werkwijze Nationaal 
- Plan Energiesysteem\n- Moties ingediend tijdens het debat
-LOCATION:Troelstrazaal
+UID:2026A04872@milieuradar
+DTSTAMP:20261217T132416Z
+DTSTART;VALUE=DATE:20261019
+SUMMARY:Inbreng schriftelijk overleg: Landbouw- en Visserijraad (oktober)
+DESCRIPTION:Landbouw\, Visserij\, Voedselzekerheid en Natuur\nTweede Kamer:
+  https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/de
+ tails?id=2026A04872\nAgendapunten:\n- Geannoteerde agenda Landbouw- en Vis
+ serijraad 26 en 27 oktober 2026 en reactie op toezegging over vangstadviez
+ en\n- Omnibus veiligheid van voedsel en diervoeder - COREPER 30 september 
+ 2026\n- Verslag Landbouw- en Visserijraad 28-29 september 2026 en Rapport 
+ van Wageningen Social and Economic Research: Onderbouwing berekeningswijze
+  steunmaatregel brandstofkosten visserij en aquacultuur
 URL:https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/
- details?id=2026A05143
+ details?id=2026A04872
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-07-28-termijn-vonnis-klimaatzaak-bonaire-reductiedoelen@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART;VALUE=DATE:20270728
 DTEND;VALUE=DATE:20270729
 SUMMARY:Deadline: Termijn vonnis Klimaatzaak Bonaire: reductiedoelen in de 
@@ -2977,7 +3416,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-06-01-voorjaarsnota-2027-naar-de-kamer-uiterlijk-@milieuradar
-DTSTAMP:20261217T124537Z
+DTSTAMP:20261217T132416Z
 DTSTART;VALUE=DATE:20270601
 DTEND;VALUE=DATE:20270602
 SUMMARY:Mijlpaal: Voorjaarsnota 2027 naar de Kamer (uiterlijk)
