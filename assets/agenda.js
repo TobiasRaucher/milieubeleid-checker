@@ -514,5 +514,5 @@
     if (f && f.getBoundingClientRect().top < 0) f.scrollIntoView({ block: "start", behavior: minderBeweging() ? "auto" : "smooth" });
   }, true);
 
-  window.MRAgenda = { agenda, komtEraan, komendNu, motieItems, NIET_GESTEMD };
+  window.MRAgenda = { agenda, komtEraan, motieItems, NIET_GESTEMD };
 })();

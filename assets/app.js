@@ -8,7 +8,7 @@
   // regels over wetsvoorstellen, moties en vergaderingen (assets/regels.js); de functies met data worden in init() gezet
   const { zonderVoorletters, isVraag } = window.MRRegels;
   const { zoeken, bindZoekveld, zoekVraag } = window.MRZoekpagina;
-  const { agenda, komtEraan, komendNu, motieItems, NIET_GESTEMD } = window.MRAgenda;
+  const { agenda, komtEraan, motieItems, NIET_GESTEMD } = window.MRAgenda;
   // pagina's per familie (assets/moties.js, wetgeving.js, documenten.js, kerndocumenten.js) en de gedeelde tabelhelpers (assets/tabel.js)
   const { FV_SOORT, SO_SOORT, VRAAG_PAGINAS, amvbsPagina, debattenPagina, gesprekkenPagina, initiatiefnotasPagina, petitiesPagina, positionpapersPagina, vraagPaginaVoor, vragenBrieven, vragenstellerKort } = window.MRDocumenten;
   const { wetgeving } = window.MRWetgeving;
@@ -338,16 +338,10 @@
         <section aria-labelledby="${id}-binnen"><div class="card"><div class="kaartkop"><h2 id="${id}-binnen">Net binnen</h2></div><ul class="list dagen">
           ${netBinnenHtml(slug, keuze)}
         </ul><div class="kaartvoet">${voetBinnen}</div></div></section>
-        <section aria-labelledby="${id}-komt"><div class="card"><div class="kaartkop"><h2 id="${id}-komt">Komt eraan</h2></div><ul class="list dagen" data-totaal="${komendNu(keuze).length}">
+        <section aria-labelledby="${id}-komt"><div class="card"><div class="kaartkop"><h2 id="${id}-komt">Komt eraan</h2></div><ul class="list dagen">
           ${komtEraan(slug, keuze)}
-        </ul><div class="kaartvoet">${voetKomt}${aanvraagLink(keuze)}</div></div></section>
+        </ul><div class="kaartvoet">${voetKomt}</div></div></section>
       </div>`;
-  // onder Komt eraan: aangevraagde plenaire debatten zonder datum, naar de weergave Aangevraagd van de Agenda (Tobias, 12 dec 2026)
-  const aanvraagLink = (keuze = []) => {
-    const th = [...new Set(keuze.map((x) => S.T.thema(x)?.thema || x))]; // de Agenda filtert op thema
-    const n = S.regels.aangevraagd().filter((i) => !th.length || i.onderwerpen.some((x) => th.includes(x))).length;
-    return n ? `<a class="knop licht" href="#agenda?${th.length ? `onderwerp=${th.join(",")}&` : ""}aangevraagd=1">${nl(n)} ${n === 1 ? "debat" : "debatten"} aangevraagd, nog zonder datum</a>` : "";
-  };
   function passKomtEraan() {
     for (const rij of document.querySelectorAll(".ov-onder")) {
       const [b, k] = rij.querySelectorAll(":scope > section > .card > .list");
@@ -355,9 +349,6 @@
       const onder = b.lastElementChild.getBoundingClientRect().bottom;
       while (k.children.length > 1 && k.lastElementChild.getBoundingClientRect().bottom > onder + 8) k.lastElementChild.remove();
       while (k.children.length > 1 && k.lastElementChild.matches(".dagkop")) k.lastElementChild.remove(); // geen dagkop zonder regels eronder
-      // de voetknop zegt hoeveel er niet in de kaart past (3 dec 2026)
-      const knop = k.closest(".card").querySelector(".kaartvoet a"), rest = Number(k.dataset.totaal) - k.querySelectorAll(":scope > li:not(.empty, .dagkop)").length;
-      if (knop) { knop.dataset.label ??= knop.textContent; knop.textContent = rest > 0 ? `${knop.dataset.label} (${nl(rest)} meer)` : knop.dataset.label; }
     }
   }
   const OV_INTRO = `<header class="ov-intro"><h1 class="ov-lead">Volg het Nederlandse milieubeleid in de Tweede Kamer.</h1>
@@ -368,7 +359,7 @@
   function overzicht() {
     return { html: `
       <div class="ov-top">${OV_INTRO}${window.MRMilieu ? MI_MINI : ""}</div>
-      ${ovOnder("", "ov", `<a class="knop licht" href="#wetgeving">Het hele wetgevingsproces</a><a class="knop licht" href="#brieven">Alles vanuit het kabinet</a><a class="knop licht" href="#vragen">Alles vanuit de Kamer</a><a class="knop licht" href="#kerndocumenten/rapporten">Alle achtergrond en inbreng</a>`,
+      ${ovOnder("", "ov", `<span class="muted">Alle documenten:</span><a class="knop licht" href="#wetgeving">Wetgevingsproces</a><a class="knop licht" href="#brieven">Vanuit het kabinet</a><a class="knop licht" href="#vragen">Vanuit de Kamer</a><a class="knop licht" href="#kerndocumenten/rapporten">Achtergrond en inbreng</a>`,
         `<a class="knop licht" href="#agenda">Volledige agenda</a>`)}`, bind: () => window.MRMilieu && MRMilieu.vul() };
   }
   // de volledige grafiek, zoals hij tot 11 dec 2026 onderaan Overzicht stond
