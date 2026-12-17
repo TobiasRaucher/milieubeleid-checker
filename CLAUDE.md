@@ -67,10 +67,11 @@ het GitHub-issue met label `controle` bij; bij een alarm wordt de run rood en st
 | Pad | Wat | Wie schrijft |
 |---|---|---|
 | `pipeline/fetch_tk.py` | Haalt activiteiten, zaken, stukken, stemmingen, toezeggingen, begrotingen op | script |
+| `pipeline/documenten.py` | Position papers, verslagen, initiatiefnota's, AMvB's, petities en plenaire dinsdagen; draait in `fetch_tk.py` (`bewaar()`: een mislukte stap laat het bestand staan) | |
 | `pipeline/eerstekamer.py` | Eerste Kamer-stukken en Staatsblad via officielebekendmakingen.nl (SRU); draait in `fetch_tk.py` | |
-| `pipeline/selectie.py` | Sectoren uit `config.json` (`Sectoren`: dossier, trefwoord, `schoon()`); zonder netwerk | |
+| `pipeline/selectie.py` | `CONFIG` (config.json) en de sectoren daaruit (`Sectoren`: dossier, trefwoord, `schoon()`); zonder netwerk | |
 | `pipeline/teksten.py` | Teksten van moties en amendementen (draait in `fetch_tk.py`) | script |
-| `pipeline/bron.py` | Ophalen bij de bronnen (OData, SRU, documenten) met één beleid voor opnieuw proberen; tekst uit pdf en Word | |
+| `pipeline/bron.py` | Ophalen bij de bronnen (OData, SRU, documenten) met één beleid voor opnieuw proberen; tekst uit pdf en Word; `tk_link`, `bestandssoort`, `noot_tekst` | |
 | `pipeline/kamerstuk.py` | Kamerstuknummers (`label`, `sleutels`, `is_wet`) | |
 | `pipeline/config.json` | Sectoren, trefwoorden, dossiers, in- en uitsluitingen | Claude/Tobias |
 | `data/tk/*.json` | `activiteiten`, `zaken`, `stukken`, `stemmingen`, `teksten`, `toezeggingen`, `begrotingen`, `wetstukken`, `verzoeken`, `rapportcheck`, `positionpapers`, `verslagen`, `initiatiefnotas`, `amvbs`, `petities`, `plenair` (de dinsdagen: vragenuur, stemmingen, regeling van werkzaamheden, met video op Debat Direct), `meta` | alleen script |

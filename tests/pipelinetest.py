@@ -2,12 +2,14 @@
 """Test van de bouwstenen van de pipeline zonder netwerk: Kamerstuknummers, sectoren, uitslag, stemming, selectie van
   wetsvoorstellen en stukken, en opnieuw proberen.
   python3 tests/pipelinetest.py"""
+import json
 import sys
 import urllib.error
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "pipeline"))
 import bron  # noqa: E402
+import documenten  # noqa: E402
 import fetch_tk  # noqa: E402
 import kamerstuk  # noqa: E402
 
@@ -117,6 +119,10 @@ gelijk(bron.ophalen("https://x"), None, "404 geeft None")
 pogingen.clear()
 bron.urllib.request.urlopen = nep([400, 200])
 gelijk(bron.odata("Zaak", {"$expand": "zwaar"}, terugval={}), [1], "terugval na 400")
+# meer pagina's dan max_pages: wat er is komt terug, en de vraag staat in AFGEKAPT (fetch_tk.py zet die in meta.fouten)
+bron.urllib.request.urlopen = lambda req, timeout=None: Antwoord(b'{"value": [1], "@odata.nextLink": "https://x/volgende"}')
+gelijk((bron.odata("Zaak", {"$filter": "f"}, max_pages=2), bron.AFGEKAPT), ([1, 1], [("Zaak f", 2)]), "afgekapt na max_pages")
+bron.AFGEKAPT.clear()
 
 # ministerie uit een functie (ook de filter Ministerie op Agenda)
 M = fetch_tk.ministerie_uit_functie
@@ -165,17 +171,37 @@ import tempfile  # noqa: E402
 with tempfile.TemporaryDirectory() as d:
     fetch_tk.OUT = Path(d)
     gelijk([fetch_tk.schrijf("x.json", [1, 2]), fetch_tk.schrijf("x.json", []), fetch_tk.schrijf("y.json", [])], [2, 2, 0], "schrijf telt het bestand")
+    gelijk(fetch_tk.bewaar("x.json", "kapot", lambda: 1 / 0), 2, "bewaar: mislukte stap laat het bestand staan")
+    fetch_tk.FOUTEN.clear()
+    # een mislukte sector houdt zijn zaken en activiteiten van de vorige run; die van andere sectoren komen niet terug
+    (Path(d) / "zaken.json").write_text('[{"id": "z1", "sectoren": ["klimaat"]}, {"id": "z2", "sectoren": ["water"]}]', encoding="utf-8")
+    (Path(d) / "activiteiten.json").write_text('[{"Id": "a1", "sectoren": ["klimaat"]}]', encoding="utf-8")
+    _zk_oud, _act_oud = fetch_tk.zaken, fetch_tk.activiteiten
+    fetch_tk.zaken = fetch_tk.activiteiten = lambda *a: 1 / 0
+    _az, _aa = {}, {}
+    fetch_tk.zaken_van_sector("klimaat", {"naam": "Klimaat", "kamerstukdossiers": [], "zoektermen": ["x"], "commissies": []}, S, "2026-01-01", _az, _aa)
+    fetch_tk.zaken, fetch_tk.activiteiten = _zk_oud, _act_oud
+    gelijk((sorted(_az), sorted(_aa), len(fetch_tk.FOUTEN)), (["z1"], ["a1"], 2), "mislukte sector: vorige data blijft")
+    fetch_tk.FOUTEN.clear()
+    # teksten: een run met fouten gooit de teksten van ontbrekende zaken niet weg; een goede run wel
+    T = fetch_tk.teksten
+    T.OUT = Path(d) / "teksten.json"
+    T.OUT.write_text('{"M1": {"bron": "ob"}}', encoding="utf-8")
+    T.bijwerken([], True)
+    gelijk(json.loads(T.OUT.read_text(encoding="utf-8")), {"M1": {"bron": "ob"}}, "teksten: bewaard bij fouten")
+    T.bijwerken([])
+    gelijk(json.loads(T.OUT.read_text(encoding="utf-8")), {}, "teksten: opgeschoond zonder fouten")
 
-# position papers: organisatie en gesprek uit de titel, op dag en woorden (fetch_tk.pp_koppel)
+# position papers: organisatie en gesprek uit de titel, op dag en woorden (documenten.pp_koppel)
 _pd = {"2026-03-04": [{"Nummer": "A1", "Soort": "Rondetafelgesprek", "Onderwerp": "Verduurzaming gebouwde omgeving"}, {"Nummer": "A2", "Soort": "Gesprek", "Onderwerp": "Kennismaking Rathenau"}],
        "2026-03-11": [{"Nummer": "A3", "Soort": "Technische briefing", "Onderwerp": "Maatwerkafspraak Tata Steel (openbaar deel)"}]}
-gelijk([(o, a and a["Nummer"]) for o, a in (fetch_tk.pp_koppel(t, _pd) for t in [
+gelijk([(o, a and a["Nummer"]) for o, a in (documenten.pp_koppel(t, _pd) for t in [
     "Position paper G40-stedennetwerk t.b.v. rondetafelgesprek Verduurzaming gebouwde omgeving d.d. 4 maart 2026",
     "Position paper HTM t.b.v. rondetafelgesprek Veilig reizen in het openbaar vervoer d.d. 11 maart 2026",
     "Position paper Aedes t.b.v. rondetafelgesprek Wonen d.d. 4 maart 2026"])],
     [("G40-stedennetwerk", "A1"), ("HTM", None), ("Aedes", None)], "position papers koppelen")
 
-gelijk([fetch_tk.pp_afzender(x) for x in ["FNV Spoor", "L. de Kroon", "J. Kloosterman (TNO)", "prof. dr. A. Bakker, Universiteit Utrecht", "G40-stedennetwerk"]],
+gelijk([documenten.pp_afzender(x) for x in ["FNV Spoor", "L. de Kroon", "J. Kloosterman (TNO)", "prof. dr. A. Bakker, Universiteit Utrecht", "G40-stedennetwerk"]],
        [("FNV Spoor", None), (None, "L. de Kroon"), ("TNO", "J. Kloosterman"), ("Universiteit Utrecht", "A. Bakker"), ("G40-stedennetwerk", None)], "afzender position paper")
 
 # verslagen: dag en activiteit uit de titel; twee debatten op een dag, herdruk
@@ -183,7 +209,7 @@ _vd = {"2025-11-27": [{"Nummer": "V1", "Soort": "Commissiedebat", "Onderwerp": "
                       {"Nummer": "V2", "Soort": "Commissiedebat", "Onderwerp": "Kernenergie en waterstof"},
                       {"Nummer": "V3", "Soort": "Wetgevingsoverleg", "Onderwerp": "Begrotingsonderzoek"}],
        "2026-01-15": [{"Nummer": "V4", "Soort": "Wetgevingsoverleg", "Onderwerp": "Begrotingsonderzoek Infrastructuur en Waterstaat"}]}
-gelijk([(dag, a and a["Nummer"]) for dag, a in (fetch_tk.verslag_koppel(t, _vd) for t in [
+gelijk([(dag, a and a["Nummer"]) for dag, a in (documenten.verslag_koppel(t, _vd) for t in [
     "Verslag van een commissiedebat, gehouden op 27 november 2025, over Netcongestie en energie-infrastructuur (herdruk)",
     "Verslag van een commissiedebat, gehouden op 27 november 2025, over Kernenergie en waterstof",
     "Verslag van een commissiedebat, gehouden op 27 november 2025, over Iets heel anders",
@@ -198,10 +224,10 @@ def _odata_nep(naam, params, max_pages=None):
             {"Id": "i1", "DocumentNummer": "2025D1", "Onderwerp": "Verslag van een commissiedebat, gehouden op 27 november 2025, over Netcongestie en energie-infrastructuur", "Datum": "2025-12-20T00:00:00Z", "ContentType": "application/pdf", "Zaak": [{"Nummer": "Z1"}]}]
 
 
-_oud = fetch_tk.odata
-fetch_tk.odata = _odata_nep
-_vs = fetch_tk.verslagen("2025-01-01", [{"Nummer": "V1", "Soort": "Commissiedebat", "Datum": "2025-11-27T10:00:00", "Onderwerp": "Netcongestie en energie-infrastructuur"}])
-fetch_tk.odata = _oud
+_oud = documenten.odata
+documenten.odata = _odata_nep
+_vs = documenten.verslagen("2025-01-01", [{"Nummer": "V1", "Soort": "Commissiedebat", "Datum": "2025-11-27T10:00:00", "Onderwerp": "Netcongestie en energie-infrastructuur"}])
+documenten.odata = _oud
 gelijk([(v["id"], v["activiteit"], v["gehouden"]) for v in _vs], [("2025D2", "V1", "2025-11-27")], "verslag: herdruk vervangt")
 
 # initiatiefnota's: sector op onderwerp, indieners in volgorde, hoofddocument, notaoverleg via het stuk bij de zaak
@@ -214,14 +240,14 @@ def _odata_in(naam, params, max_pages=None):
             {"Id": "z2", "Nummer": "2026Z2", "Onderwerp": "Initiatiefnota over het huisdierenbeleid", "GestartOp": "2026-05-06T00:00:00Z", "ZaakActor": [], "Kamerstukdossier": [], "Document": []}]
 
 
-fetch_tk.odata = _odata_in
-_ina = fetch_tk.initiatiefnotas("2026-01-01", [{"Nummer": "N1", "Datum": "2026-06-01T10:00:00", "agendapunten": [{"stukken": [{"zaak": "2026Z1"}]}]}])
-fetch_tk.odata = _oud
+documenten.odata = _odata_in
+_ina = documenten.initiatiefnotas("2026-01-01", [{"Nummer": "N1", "Datum": "2026-06-01T10:00:00", "agendapunten": [{"stukken": [{"zaak": "2026Z1"}]}]}])
+documenten.odata = _oud
 gelijk([(i["id"], [x["naam"] for x in i["indieners"]], i["document"]["docId"], i["kamerstuk"], i["activiteiten"]) for i in _ina],
        [("2026Z1", ["K. Indiener", "B. Medeindiener"], "d1", "36999", ["N1"])], "initiatiefnota's: selectie, indieners, document, notaoverleg")
 
 # AMvB's: alleen "Besluit van" met een trefwoord; onderwerp en gewijzigd besluit uit de titel
-gelijk([fetch_tk.amvb_delen(t) for t in [
+gelijk([documenten.amvb_delen(t) for t in [
     "Besluit van 17 november 2026 tot wijziging van het Besluit energieprestatievergoeding huur in verband met de afschaffing van de salderingsregeling",
     "Besluit van 7 juli 2026, houdende wijziging van het Besluit activiteiten leefomgeving en van het Besluit kwaliteit leefomgeving in verband met de bescherming van de wolf [KetenID WGK027882]",
     "Besluit van 9 juli 2026, houdende wijziging van het Omgevingsbesluit in verband met de aanwijzing van projecten [KetenID WGK026824]",
@@ -230,16 +256,16 @@ gelijk([fetch_tk.amvb_delen(t) for t in [
      ("wijziging van het Besluit activiteiten leefomgeving en van het Besluit kwaliteit leefomgeving in verband met de bescherming van de wolf", "Besluit activiteiten leefomgeving"),
      ("wijziging van het Omgevingsbesluit in verband met de aanwijzing van projecten", "Omgevingsbesluit"),
      ("vaststelling van het tijdstip van inwerkingtreding van de Wet X", None)], "AMvB: onderwerp en besluit")
-_sru = fetch_tk.sru
-fetch_tk.sru = lambda q: [{"id": "stb-1", "titel": "Besluit van 1 mei 2026 tot wijziging van het Besluit klimaat", "datum": "2026-05-02", "url": "u1"},
+_sru = documenten.sru
+documenten.sru = lambda q: [{"id": "stb-1", "titel": "Besluit van 1 mei 2026 tot wijziging van het Besluit klimaat", "datum": "2026-05-02", "url": "u1"},
                           {"id": "stb-2", "titel": "Wet van 1 mei 2026 tot wijziging van de Klimaatwet", "datum": "2026-05-02", "url": "u2"},
                           {"id": "stb-3", "titel": "Besluit van 1 mei 2026 tot wijziging van het Besluit kinderopvang", "datum": "2026-05-02", "url": "u3"}]
-_am = fetch_tk.amvbs("2025-11-12", S)
-fetch_tk.sru = _sru
+_am = documenten.amvbs("2025-11-12", S)
+documenten.sru = _sru
 gelijk([(a["id"], a["sectoren"], a["besluit"], a["link"]) for a in _am], [("stb-1", ["klimaat"], "Besluit klimaat", "u1")], "AMvB's: selectie")
 
 # petities: titel en organisatie uit het onderwerp
-gelijk([fetch_tk.petitie_delen(t) for t in [
+gelijk([documenten.petitie_delen(t) for t in [
     "Petitie WISE inzake ETS-rechten van Amercentrale",
     "Petitie \"Gelijk speelveld energie-intensieve industrie in Europa\" namens de Industriecoalitie",
     "Petitie 'Bescherm onze gezondheid: stop PFAS nu!' door DeGoedeZaak met brede coalitie ",
@@ -249,25 +275,25 @@ gelijk([fetch_tk.petitie_delen(t) for t in [
     [("ETS-rechten van Amercentrale", "WISE"), ("Gelijk speelveld energie-intensieve industrie in Europa", "Industriecoalitie"),
      ("Bescherm onze gezondheid: stop PFAS nu!", "DeGoedeZaak"), ("informatie-integriteit klimaat", "Betrouwbare Klimaatinfo"),
      ("Ondersteun de transitie naar duurzame mobiliteit", "Grond voor Verandering"), ("Manifest Netto Natuurwinst", None)], "petitie_delen")
-fetch_tk.odata = lambda naam, params, max_pages=None: [
+documenten.odata = lambda naam, params, max_pages=None: [
     {"Nummer": "P1", "Onderwerp": "Petitie WISE inzake klimaat", "Datum": "2026-02-01T10:00:00Z", "Status": "Uitgevoerd", "Voortouwnaam": "Vaste commissie voor X", "Voortouwafkorting": "ZZ"},
     {"Nummer": "P2", "Onderwerp": "Petitie over huisdieren", "Datum": "2026-02-02T10:00:00Z", "Status": "Uitgevoerd", "Voortouwnaam": "Vaste commissie voor Y", "Voortouwafkorting": "ZZ"}]
-_pe = fetch_tk.petities("2025-11-12")
-fetch_tk.odata = _oud
+_pe = documenten.petities("2025-11-12")
+documenten.odata = _oud
 gelijk([(x["id"], x["organisatie"], x["commissie"], x["link"].endswith("details?id=P1")) for x in _pe], [("P1", "WISE", "Vaste commissie voor X", True)], "petities: selectie")
 
 # datum_uit_tekst en kies_activiteit (gedeeld door pp_koppel en verslag_koppel)
-gelijk([fetch_tk.datum_uit_tekst(x) for x in ("d.d. 11 maart 2026", "gehouden op 5 December 2025, over X", "geen datum", None)], ["2026-03-11", "2025-12-05", None, None], "datum_uit_tekst")
+gelijk([documenten.datum_uit_tekst(x) for x in ("d.d. 11 maart 2026", "gehouden op 5 December 2025, over X", "geen datum", None)], ["2026-03-11", "2025-12-05", None, None], "datum_uit_tekst")
 _ka = lambda n, o: {"Nummer": n, "Onderwerp": o}
 _k = [_ka("A", "Stikstof en landbouw"), _ka("B", "Klimaat en energie transitie"), _ka("C", "Klimaat en energie transitie")]
-gelijk(fetch_tk.kies_activiteit(_k, "klimaat energie")["Nummer"], "B", "kies_activiteit: eerste bij gelijke stand")
-gelijk(fetch_tk.kies_activiteit(_k, "klimaat"), None, "kies_activiteit: één woord gemeen is te weinig")
-gelijk(fetch_tk.kies_activiteit([_ka("A", "Water")], "water")["Nummer"], "A", "kies_activiteit: onderwerp van één woord")
-gelijk(fetch_tk.kies_activiteit(_k, "briefing klimaat energie", ("briefing",))["Nummer"], "B", "kies_activiteit: stopwoord")
-gelijk(fetch_tk.kies_activiteit([_ka("A", "Herdruk")], "herdruk")["Nummer"], "A", "kies_activiteit: zonder stopwoord telt het woord")
-gelijk(fetch_tk.kies_activiteit([_ka("A", "Herdruk")], "x", ("herdruk",), nul_ok=True, stop_ook_act=True)["Nummer"], "A", "kies_activiteit: nul gemeen met nul_ok")
-gelijk(fetch_tk.kies_activiteit([_ka("A", "Herdruk")], "x", ("herdruk",), stop_ook_act=True), None, "kies_activiteit: nul gemeen zonder nul_ok")
-gelijk(fetch_tk.per_dag_van([{"Soort": "Hoorzitting", "Datum": "2026-03-11T10:00:00Z", "Nummer": 1}, {"Soort": "Debat", "Datum": "2026-03-11T10:00:00Z"}, {"Soort": "Hoorzitting"}], ("Hoorzitting",)),
+gelijk(documenten.kies_activiteit(_k, "klimaat energie")["Nummer"], "B", "kies_activiteit: eerste bij gelijke stand")
+gelijk(documenten.kies_activiteit(_k, "klimaat"), None, "kies_activiteit: één woord gemeen is te weinig")
+gelijk(documenten.kies_activiteit([_ka("A", "Water")], "water")["Nummer"], "A", "kies_activiteit: onderwerp van één woord")
+gelijk(documenten.kies_activiteit(_k, "briefing klimaat energie", ("briefing",))["Nummer"], "B", "kies_activiteit: stopwoord")
+gelijk(documenten.kies_activiteit([_ka("A", "Herdruk")], "herdruk")["Nummer"], "A", "kies_activiteit: zonder stopwoord telt het woord")
+gelijk(documenten.kies_activiteit([_ka("A", "Herdruk")], "x", ("herdruk",), nul_ok=True, stop_ook_act=True)["Nummer"], "A", "kies_activiteit: nul gemeen met nul_ok")
+gelijk(documenten.kies_activiteit([_ka("A", "Herdruk")], "x", ("herdruk",), stop_ook_act=True), None, "kies_activiteit: nul gemeen zonder nul_ok")
+gelijk(documenten.per_dag_van([{"Soort": "Hoorzitting", "Datum": "2026-03-11T10:00:00Z", "Nummer": 1}, {"Soort": "Debat", "Datum": "2026-03-11T10:00:00Z"}, {"Soort": "Hoorzitting"}], ("Hoorzitting",)),
        {"2026-03-11": [{"Soort": "Hoorzitting", "Datum": "2026-03-11T10:00:00Z", "Nummer": 1}]}, "per_dag_van")
 
 # inbreng bij gevolgde wetsvoorstellen van een andere commissie
@@ -326,18 +352,18 @@ _deb = [_dd("Regeling van werkzaamheden (stemmingen)", "Regeling van werkzaamhed
         _dd("Regeling van werkzaamheden", "Regeling van werkzaamheden", "2026-12-15T15:51:11+0100", "regeling-15-51"),
         _dd("Vragenuur", "Vragenuur", "2026-12-15T14:00:13+0100", "vragenuur-14-01"),
         {**_dd("Vragenuur", "Vragenuur", "2026-12-15T14:00:13+0100", "ander"), "locationId": "andere-zaal"}]
-gelijk([fetch_tk.kies_video(_deb, "Regeling van werkzaamheden", "15:30"), fetch_tk.kies_video(_deb, "Vragenuur", ""), fetch_tk.kies_video(_deb, "Stemmingen", "15:00")],
+gelijk([documenten.kies_video(_deb, "Regeling van werkzaamheden", "15:30"), documenten.kies_video(_deb, "Vragenuur", ""), documenten.kies_video(_deb, "Stemmingen", "15:00")],
        ["https://debatdirect.tweedekamer.nl/2026-12-15/overig/plenaire-zaal/regeling-15-51", "https://debatdirect.tweedekamer.nl/2026-12-15/overig/plenaire-zaal/vragenuur-14-01", None], "kies_video")
-fetch_tk.odata = lambda naam, params, max_pages=None: [
+documenten.odata = lambda naam, params, max_pages=None: [
     _pa("V1", "Vragenuur", "2026-12-15T14:00:00+01:00", "2026-12-15T15:00:00+01:00", _zs("Z1", "Z2", "Z3")),
     _pa("S1", "Stemmingen", "2026-12-15T15:00:00+01:00", "2026-12-15T15:30:00+01:00", _zs("M1", "M2"), _zs("M1", "A1", "Z9")),
     _pa("R1", "Regeling van werkzaamheden", "2026-12-15T15:30:00+01:00", "2026-12-15T16:00:00+01:00", _zs("Z5"), []),
     _pa("R2", "Regeling van werkzaamheden", "2026-12-16T00:00:00+01:00", "2026-12-16T23:59:00+01:00", [])]  # woensdag
-_dd_oud = fetch_tk.debatdirect
-fetch_tk.debatdirect = lambda dag: _deb
-_dg = fetch_tk.plenaire_dinsdagen("2026-09-01", [])
-fetch_tk.debatdirect = _dd_oud
-fetch_tk.odata = _oud_odata
+_dd_oud = documenten.debatdirect
+documenten.debatdirect = lambda dag: _deb
+_dg = documenten.plenaire_dinsdagen("2026-09-01", [])
+documenten.debatdirect = _dd_oud
+documenten.odata = _oud_odata
 gelijk([(d["datum"], [(x["soort"], x["tijd"], x["eind"], x["aantal"], bool(x["video"])) for x in d["delen"]]) for d in _dg],
        [("2026-12-15", [("Vragenuur", "14:00", "15:00", 3, True), ("Stemmingen", "15:00", "15:30", 3, False), ("Regeling van werkzaamheden", "15:30", "16:00", 2, True)])],
        "plenaire dinsdagen: alleen dinsdag, aantallen en video")

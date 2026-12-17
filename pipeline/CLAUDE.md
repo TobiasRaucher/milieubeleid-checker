@@ -179,7 +179,7 @@ Elk met het hoofddocument (memorie van toelichting of jaarverslag) met `zaak`, `
 - `noscript.js`: thema's en hun onderwerpen met tellingen in het `<noscript>`-blok van `index.html`; met `--zonder` alleen het aantal items zonder onderwerp.
 - `mijlpaalkandidaten.py`: zinnen in Kamerbrieven met een moment ("eerste kwartaal van 2027", "voor de zomer") en een stap
   (consultatie, wetsvoorstel, besluit, strategie); print kandidaten, wijzigt niets. Leest de brieven via `bron.py` (netwerk).
-- `verken.py` (eenmalig, 12 dec 2026): telt per documentsoort, zaaksoort en Staatsblad/Staatscourant-rubriek de laatste 12 maanden (totaal en binnen de selectie) en de position papers bij rondetafelgesprekken, in `data/tk/verkenning.json`. Draait in `update.yml` alleen zolang dat bestand ontbreekt; weg zodra de nieuwe documentsoorten gebouwd zijn.
+- `verken.py` (eenmalig, 12 dec 2026) telde documentsoorten, zaaksoorten en Staatsblad/Staatscourant-rubrieken in `data/tk/verkenning.json`. Beide zijn weg sinds 17 dec 2026 (de nieuwe documentsoorten zijn gebouwd); terughalen met `git show 970bda2:pipeline/verken.py`.
 - `controle.py`: de controle in `controle.yml`; schrijft alleen het issue, niets in `data/`. Grenzen staan bovenin het script.
 - `versie.js`: zet `?v=<hash van de inhoud>` bij elk bestand uit `assets/` in `index.html`.
 

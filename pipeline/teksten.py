@@ -195,13 +195,14 @@ def ophalen(z, oud):
     return oud
 
 
-def bijwerken(zaken_lijst, max_nieuw=None):
+def bijwerken(zaken_lijst, met_fouten=False, max_nieuw=None):
     try:
         bestaand = json.loads(OUT.read_text(encoding="utf-8"))
     except (FileNotFoundError, json.JSONDecodeError):
         bestaand = {}
     doel = [z for z in zaken_lijst if z.get("soort") in ("Motie", "Amendement")]
-    uit, werk = {}, []
+    # een run met fouten mist zaken: dan blijven hun teksten staan, anders moeten ze de volgende run opnieuw worden opgehaald
+    uit, werk = (dict(bestaand) if met_fouten else {}), []
     for z in doel:
         oud = bestaand.get(z["nummer"])
         if oud and oud.get("bron") == "ob" and oud.get("document") == z.get("document"):
