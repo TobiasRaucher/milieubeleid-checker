@@ -505,7 +505,7 @@
   "citeertitel": null,
   "gestartOp": "2026-12-17",
   "vergaderjaar": "2026-2027",
-  "afgedaan": false,
+  "afgedaan": true,
   "kabinetsappreciatie": "Nog niet bekend",
   "behandelstatus": null,
   "dossiers": [
@@ -524,13 +524,6 @@
   ],
   "ministerie": null,
   "besluiten": [
-   {
-    "soort": null,
-    "tekst": null,
-    "stemmingssoort": null,
-    "datum": "2026-12-17",
-    "stemmen": []
-   },
    {
     "soort": null,
     "tekst": null,
@@ -1124,6 +1117,61 @@
   "vervangt": "2026Z28893"
  },
  {
+  "id": "8b646bee-85c6-4d5d-b60f-f58948275a82",
+  "nummer": "2026Z29074",
+  "soort": "Amendement",
+  "titel": "Wijziging van de Omgevingswet (spoedwet vervangen omgevingswaarden stikstofdepositie door omgevingswaarden stikstofemissie)",
+  "onderwerp": "Nader gewijzigd amendement van de leden Goudzwaard en Grinwis ter vervanging van nr. 25 over een jaarlijkse rapportage",
+  "citeertitel": null,
+  "gestartOp": "2026-12-17",
+  "vergaderjaar": "2026-2027",
+  "afgedaan": false,
+  "kabinetsappreciatie": "Niet beschikbaar bij gewijzigde moties en/of amendementen",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 37052,
+    "toevoeging": null,
+    "titel": "Wijziging van de Omgevingswet (spoedwet vervangen omgevingswaarden stikstofdepositie door omgevingswaarden stikstofemissie)"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "M. Goudzwaard",
+    "fractie": "JA21",
+    "relatie": "Indiener"
+   },
+   {
+    "naam": "P.A. Grinwis",
+    "fractie": "ChristenUnie",
+    "relatie": "Medeindiener"
+   }
+  ],
+  "ministerie": null,
+  "besluiten": [
+   {
+    "soort": null,
+    "tekst": null,
+    "stemmingssoort": null,
+    "datum": "2026-12-17",
+    "stemmen": []
+   }
+  ],
+  "uitslag": "in behandeling",
+  "stemtelling": null,
+  "sectoren": [
+   "natuur-stikstof-landbouw",
+   "ruimte-mobiliteit"
+  ],
+  "document": "2026D67829",
+  "docId": "75975366-d3af-411c-93eb-a8c4d265acbc",
+  "bestand": "DOCX",
+  "volgnummer": 47,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z29074&did=2026D67829",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z29074",
+  "vervangt": "2026Z28892"
+ },
+ {
   "id": "64d3fef2-48d2-46a7-9e81-fb8b199c361c",
   "nummer": "2026Z28998",
   "soort": "Motie",
@@ -1442,7 +1490,7 @@
   "citeertitel": null,
   "gestartOp": "2026-12-16",
   "vergaderjaar": "2026-2027",
-  "afgedaan": false,
+  "afgedaan": true,
   "kabinetsappreciatie": "Niet beschikbaar bij gewijzigde moties en/of amendementen",
   "behandelstatus": null,
   "dossiers": [
@@ -1465,16 +1513,8 @@
    }
   ],
   "ministerie": null,
-  "besluiten": [
-   {
-    "soort": null,
-    "tekst": null,
-    "stemmingssoort": null,
-    "datum": "2026-12-17",
-    "stemmen": []
-   }
-  ],
-  "uitslag": "in behandeling",
+  "besluiten": [],
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "natuur-stikstof-landbouw",
