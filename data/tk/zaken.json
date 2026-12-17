@@ -42,7 +42,8 @@
   "bestand": "DOCX",
   "volgnummer": 29,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z28896&did=2026D67270",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z28896"
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z28896",
+  "zoekterm": "stikstof"
  },
  {
   "id": "efa2ac6b-50c4-4984-a055-ddc4e45d92ce",
@@ -1335,7 +1336,7 @@
   "citeertitel": null,
   "gestartOp": "2026-12-14",
   "vergaderjaar": "2026-2027",
-  "afgedaan": false,
+  "afgedaan": true,
   "kabinetsappreciatie": "Nog niet bekend",
   "behandelstatus": null,
   "dossiers": [
