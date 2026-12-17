@@ -1,5 +1,5 @@
 {
-  "_uitleg": "Regels voor de 38 onderwerpen (tags). Een item krijgt een tag als een trefwoord in de titel staat, als een trefwoord in minstens twee agendapunten staat (alleen vergaderingen), of als een van zijn Kamerstukdossiers past bij een dossierpatroon. Alle regels zijn reguliere expressies op tekst in kleine letters zonder accenten; dossiers worden getoond als nummer plus titel, zoals \"21501-08 Milieuraad\". Onder 'themas' staan de bredere termen van de thema's: ze bepalen mee wat op de pagina van het thema staat. Een item zonder enige tag krijgt de tag onder 'vangnet' van zijn thema; past ook dat niet, dan tellen de dossierpatronen onder 'vangnet' van de tags (begrotingen en fondsen). De naam van een thema is zelf nooit een tag. 'alleenZonderAndere' telt alleen als niets anders past; levert de tekst niets op, dan telt de titel van het dossier. Thema's met één tag (Lucht en gezondheid, Zee, Klimaatadaptatie) hebben geen eigen termen. Een fout herstel je door een regel te verbeteren.",
+  "_uitleg": "Regels voor de 38 onderwerpen (tags). Een item krijgt een tag als een trefwoord in de titel staat, als een trefwoord in minstens twee agendapunten staat (alleen vergaderingen), of als een van zijn Kamerstukdossiers past bij een dossierpatroon. Alle regels zijn reguliere expressies op tekst in kleine letters zonder accenten; dossiers worden getoond als nummer plus titel, zoals \"21501-08 Milieuraad\". Onder 'themas' staan de bredere termen van de thema's: ze bepalen mee wat op de pagina van het thema staat. Een item zonder enige tag krijgt de tag onder 'vangnet' van zijn thema; past ook dat niet, dan tellen de dossierpatronen onder 'vangnet' van de tags (begrotingen en fondsen). De naam van een thema is zelf nooit een tag. 'alleenZonderAndere' telt alleen als niets anders past; levert de tekst niets op, dan telt de titel van het dossier. Thema's met één tag (Lucht en gezondheid, Zee, Klimaatadaptatie) hebben geen eigen termen. Een fout herstel je door een regel te verbeteren. Onder 'commissies' staat per commissie (afkorting van het voortouw) het thema van een vergadering die verder geen onderwerp krijgt; dat thema komt zonder tag.",
   "tags": {
     "klimaatbeleid": {
       "trefwoorden": [
@@ -1260,5 +1260,12 @@
         "ruimtegebruik"
       ]
     }
+  },
+  "commissies": {
+    "K&GG": "energie-klimaat",
+    "I&W": "mobiliteit-infrastructuur",
+    "VRO": "gebouwde-omgeving",
+    "LVVN": "landbouw-natuur-stikstof",
+    "FIN": "sectoroverstijgend"
   }
 }

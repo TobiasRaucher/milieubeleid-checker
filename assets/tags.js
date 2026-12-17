@@ -140,7 +140,9 @@
       return { tags, grond, alle: metThemas([...tags, ...Object.keys(breed)]) };
     }
     const voor = (titel, overig, dossiers) => voorstel(titel, overig, dossiers).tags;
-    return { lijst: TAGS, voorstel, voor, naam: (s) => PER_TAG.get(s)?.label || s, bestaat: (s) => PER_TAG.has(s), thema: (s) => PER_TAG.get(s) };
+    // thema van een vergadering zonder onderwerp, naar de commissie met het voortouw (Tobias, 17 dec 2026; data/tags.json, "commissies")
+    const commissie = (afk) => ((regels && regels.commissies) || {})[afk];
+    return { lijst: TAGS, voorstel, voor, commissie, naam: (s) => PER_TAG.get(s)?.label || s, bestaat: (s) => PER_TAG.has(s), thema: (s) => PER_TAG.get(s) };
   }
   const sorteer = (slugs) => [...new Set(slugs)].sort((a, b) => (PER_TAG.get(a)?.volgorde ?? 99) - (PER_TAG.get(b)?.volgorde ?? 99));
 
@@ -427,10 +429,16 @@
       kerndoc: (d) => { const l = (d.tags || []).filter((s) => PER_TAG.has(s)); return { tags: sorteer(l.filter((s) => PER_TAG.get(s).thema !== s)), alle: metThemas(l) }; },
       // een procedurevergadering heeft de onderwerpen van de brieven op haar agenda, niet van alle agendapunten bij elkaar
       act: onthoud((a) => {
-        if (a.Soort !== "Procedurevergadering") return T.voorstel(a.Onderwerp, onderwerpen(a));
-        stukPerZaak ||= new Map((data.stukken || []).map((x) => [x.zaak, x]));
-        const l = (a.agendapunten || []).flatMap((ap) => (ap.zaken || []).map((n) => stukPerZaak.get(n)).filter(Boolean).map(V.stuk));
-        return { tags: sorteer(l.flatMap((v) => v.tags)), alle: sorteer(l.flatMap((v) => v.alle)) };
+        let r;
+        if (a.Soort !== "Procedurevergadering") r = T.voorstel(a.Onderwerp, onderwerpen(a));
+        else {
+          stukPerZaak ||= new Map((data.stukken || []).map((x) => [x.zaak, x]));
+          const l = (a.agendapunten || []).flatMap((ap) => (ap.zaken || []).map((n) => stukPerZaak.get(n)).filter(Boolean).map(V.stuk));
+          r = { tags: sorteer(l.flatMap((v) => v.tags)), alle: sorteer(l.flatMap((v) => v.alle)) };
+        }
+        // geen onderwerp (een procedurevergadering zonder brieven, een gesprek): het thema van de commissie, zonder tag
+        const th = !r.alle.length && T.commissie && T.commissie(a.Voortouwafkorting);
+        return th ? { tags: [], alle: [th] } : r;
       }, (a) => a.Nummer),
       // samenvatting van een debat (data/debatten.json)
       debat: onthoud((d) => {
