@@ -3205,6 +3205,50 @@
   ]
  },
  {
+  "id": "2026D63334",
+  "docId": "93b4758a-7eb0-4290-a765-be95614dc436",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-03",
+  "titel": "Waddenzeebeleid",
+  "onderwerp": "Reactie op verzoek commissie over lobbyfiche provincie Fryslân ",
+  "zaak": "2026Z27309",
+  "ministerie": "Infrastructuur en Waterstaat",
+  "ondertekenaar": "V.P.G. Karremans",
+  "functie": "minister van Infrastructuur en Waterstaat",
+  "kamerstuk": "29684-313",
+  "dossiers": [
+   {
+    "nummer": 29684,
+    "toevoeging": null,
+    "titel": "Waddenzeebeleid"
+   }
+  ],
+  "sectoren": [
+   "water-adaptatie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z27309&did=2026D63334",
+  "bijlagen": [
+   {
+    "id": "2026D63335",
+    "titel": "Beslisnota bij Kamerbrief over reactie op verzoek commissie over lobbyfiche provincie Fryslân",
+    "bestand": "PDF",
+    "docId": "98567208-3aa2-47a1-af94-3fecbc7d51e8",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D63335"
+   }
+  ],
+  "besluiten": [
+   {
+    "datum": "2026-12-16",
+    "activiteit": "2026A01351",
+    "commissie": "I&W",
+    "teksten": [
+     "Agenderen voor het commissiedebat Wadden op woensdag 3 maart 2027."
+    ]
+   }
+  ]
+ },
+ {
   "id": "2026D63331",
   "docId": "efac0dab-751e-4833-bd6f-fa7a4d5f2510",
   "bestand": "DOCX",

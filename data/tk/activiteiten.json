@@ -1018,6 +1018,33 @@
   "besluitenlijst": null
  },
  {
+  "Id": "2c439975-03c6-473f-9c13-4a9046056e77",
+  "Nummer": "2026A07989",
+  "Soort": "Procedurevergadering",
+  "Onderwerp": "Procedurevergadering commissie Klimaat en Groene Groei",
+  "Datum": "2027-06-16T10:00:00+02:00",
+  "Aanvangstijd": "2027-06-16T10:00:00+02:00",
+  "Eindtijd": "2027-06-16T10:45:00+02:00",
+  "Locatie": null,
+  "Status": "Gepland",
+  "Voortouwnaam": "vaste commissie voor Klimaat en Groene Groei",
+  "Voortouwafkorting": "K&GG",
+  "Besloten": false,
+  "Noot": null,
+  "agendapunten": [],
+  "puntenTotaal": 0,
+  "bewindspersonen": [],
+  "voorzitter": null,
+  "agendaGewijzigd": null,
+  "deelnemers": [],
+  "zaal": null,
+  "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A07989",
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "besluitenlijst": null
+ },
+ {
   "Id": "c52e9f81-5c3e-4e33-94b7-1edeaaf5c49c",
   "Nummer": "2026A09376",
   "Soort": "Commissiedebat",
@@ -1060,33 +1087,6 @@
   "sectoren": [
    "natuur-stikstof-landbouw"
   ]
- },
- {
-  "Id": "2c439975-03c6-473f-9c13-4a9046056e77",
-  "Nummer": "2026A07989",
-  "Soort": "Procedurevergadering",
-  "Onderwerp": "Procedurevergadering commissie Klimaat en Groene Groei",
-  "Datum": "2027-06-16T10:00:00+02:00",
-  "Aanvangstijd": "2027-06-16T10:00:00+02:00",
-  "Eindtijd": "2027-06-16T10:45:00+02:00",
-  "Locatie": null,
-  "Status": "Gepland",
-  "Voortouwnaam": "vaste commissie voor Klimaat en Groene Groei",
-  "Voortouwafkorting": "K&GG",
-  "Besloten": false,
-  "Noot": null,
-  "agendapunten": [],
-  "puntenTotaal": 0,
-  "bewindspersonen": [],
-  "voorzitter": null,
-  "agendaGewijzigd": null,
-  "deelnemers": [],
-  "zaal": null,
-  "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A07989",
-  "sectoren": [
-   "klimaat-energie"
-  ],
-  "besluitenlijst": null
  },
  {
   "Id": "c96b136d-4c0c-4f68-8862-c0713472fcbb",
@@ -1512,6 +1512,33 @@
   "besluitenlijst": null
  },
  {
+  "Id": "9ccfe127-741b-4f25-ad03-c650e1c731c0",
+  "Nummer": "2026A07987",
+  "Soort": "Procedurevergadering",
+  "Onderwerp": "Procedurevergadering commissie Klimaat en Groene Groei",
+  "Datum": "2027-05-19T10:00:00+02:00",
+  "Aanvangstijd": "2027-05-19T10:00:00+02:00",
+  "Eindtijd": "2027-05-19T10:45:00+02:00",
+  "Locatie": null,
+  "Status": "Gepland",
+  "Voortouwnaam": "vaste commissie voor Klimaat en Groene Groei",
+  "Voortouwafkorting": "K&GG",
+  "Besloten": false,
+  "Noot": null,
+  "agendapunten": [],
+  "puntenTotaal": 0,
+  "bewindspersonen": [],
+  "voorzitter": null,
+  "agendaGewijzigd": null,
+  "deelnemers": [],
+  "zaal": null,
+  "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A07987",
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "besluitenlijst": null
+ },
+ {
   "Id": "9f8781fd-8ca8-495b-98db-61c447f3e2e8",
   "Nummer": "2026A07324",
   "Soort": "Commissiedebat",
@@ -1546,33 +1573,6 @@
   "sectoren": [
    "europa"
   ]
- },
- {
-  "Id": "9ccfe127-741b-4f25-ad03-c650e1c731c0",
-  "Nummer": "2026A07987",
-  "Soort": "Procedurevergadering",
-  "Onderwerp": "Procedurevergadering commissie Klimaat en Groene Groei",
-  "Datum": "2027-05-19T10:00:00+02:00",
-  "Aanvangstijd": "2027-05-19T10:00:00+02:00",
-  "Eindtijd": "2027-05-19T10:45:00+02:00",
-  "Locatie": null,
-  "Status": "Gepland",
-  "Voortouwnaam": "vaste commissie voor Klimaat en Groene Groei",
-  "Voortouwafkorting": "K&GG",
-  "Besloten": false,
-  "Noot": null,
-  "agendapunten": [],
-  "puntenTotaal": 0,
-  "bewindspersonen": [],
-  "voorzitter": null,
-  "agendaGewijzigd": null,
-  "deelnemers": [],
-  "zaal": null,
-  "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A07987",
-  "sectoren": [
-   "klimaat-energie"
-  ],
-  "besluitenlijst": null
  },
  {
   "Id": "47d9a598-c12f-4fc3-97be-b9d90bb2c192",
@@ -1756,6 +1756,33 @@
   "besluitenlijst": null
  },
  {
+  "Id": "dc219928-b3a4-40be-a6f4-91fcca646566",
+  "Nummer": "2026A07985",
+  "Soort": "Procedurevergadering",
+  "Onderwerp": "Procedurevergadering commissie Klimaat en Groene Groei",
+  "Datum": "2027-04-21T10:00:00+02:00",
+  "Aanvangstijd": "2027-04-21T10:00:00+02:00",
+  "Eindtijd": "2027-04-21T10:45:00+02:00",
+  "Locatie": null,
+  "Status": "Gepland",
+  "Voortouwnaam": "vaste commissie voor Klimaat en Groene Groei",
+  "Voortouwafkorting": "K&GG",
+  "Besloten": false,
+  "Noot": null,
+  "agendapunten": [],
+  "puntenTotaal": 0,
+  "bewindspersonen": [],
+  "voorzitter": null,
+  "agendaGewijzigd": null,
+  "deelnemers": [],
+  "zaal": null,
+  "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A07985",
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "besluitenlijst": null
+ },
+ {
   "Id": "bbb8d022-a338-47bc-a80d-d0f56b912607",
   "Nummer": "2026A09232",
   "Soort": "Commissiedebat",
@@ -1798,33 +1825,6 @@
   "sectoren": [
    "natuur-stikstof-landbouw"
   ]
- },
- {
-  "Id": "dc219928-b3a4-40be-a6f4-91fcca646566",
-  "Nummer": "2026A07985",
-  "Soort": "Procedurevergadering",
-  "Onderwerp": "Procedurevergadering commissie Klimaat en Groene Groei",
-  "Datum": "2027-04-21T10:00:00+02:00",
-  "Aanvangstijd": "2027-04-21T10:00:00+02:00",
-  "Eindtijd": "2027-04-21T10:45:00+02:00",
-  "Locatie": null,
-  "Status": "Gepland",
-  "Voortouwnaam": "vaste commissie voor Klimaat en Groene Groei",
-  "Voortouwafkorting": "K&GG",
-  "Besloten": false,
-  "Noot": null,
-  "agendapunten": [],
-  "puntenTotaal": 0,
-  "bewindspersonen": [],
-  "voorzitter": null,
-  "agendaGewijzigd": null,
-  "deelnemers": [],
-  "zaal": null,
-  "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A07985",
-  "sectoren": [
-   "klimaat-energie"
-  ],
-  "besluitenlijst": null
  },
  {
   "Id": "2d86bfbe-8a59-4120-829a-710ece3f8b08",
@@ -4937,7 +4937,7 @@
   "Onderwerp": "Leefbaarheid en Veiligheid",
   "Datum": "2027-01-20T15:30:00+01:00",
   "Aanvangstijd": "2027-01-20T15:30:00+01:00",
-  "Eindtijd": "2027-01-20T20:00:00+01:00",
+  "Eindtijd": "2027-01-20T19:00:00+01:00",
   "Locatie": null,
   "Status": "Gepland",
   "Voortouwnaam": "vaste commissie voor Volkshuisvesting en Ruimtelijke Ordening",
@@ -7303,7 +7303,7 @@
       "kamerstuk": "37052-44",
       "soort": "Motie",
       "datum": "2026-12-17",
-      "onderwerp": "Motie van de leden Goudzwaard en Grinwis",
+      "onderwerp": "Motie van de leden Goudzwaard en Grinwis over inzicht in investeringskosten en financieringsmogelijkheden voor agrarische ondernemers ",
       "ondertekenaar": "M. Goudzwaard",
       "functie": "Tweede Kamerlid",
       "zaak": "2026Z28999",
@@ -7314,7 +7314,7 @@
       "kamerstuk": "37052-43",
       "soort": "Motie",
       "datum": "2026-12-17",
-      "onderwerp": "Motie van het lid Goudzwaard c.s.",
+      "onderwerp": "Motie van het lid Goudzwaard c.s. over mogelijkheden voor de legalisatie van PAS-melders ",
       "ondertekenaar": "M. Goudzwaard",
       "functie": "Tweede Kamerlid",
       "zaak": "2026Z28998",
@@ -8194,6 +8194,20 @@
     "voorstel": false,
     "stukken": [],
     "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z28235&did=2026D65391"
+   },
+   {
+    "volgorde": 26,
+    "onderwerp": "Reactie op verzoek commissie over lobbyfiche provincie Fryslân ",
+    "noot": null,
+    "zaken": [
+     "2026Z27309"
+    ],
+    "besluiten": [
+     "Agenderen voor het commissiedebat Wadden op woensdag 3 maart 2027."
+    ],
+    "voorstel": false,
+    "stukken": [],
+    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z27309&did=2026D63334"
    },
    {
     "volgorde": 27,
@@ -10296,53 +10310,6 @@
   ]
  },
  {
-  "Id": "d5a45ccf-bb5f-4f4f-a69c-b62280fdc03a",
-  "Nummer": "2026A04782",
-  "Soort": "Commissiedebat",
-  "Onderwerp": "Landbouw- en Visserijraad (december) - OMGEZET in een schriftelijk overleg met inbrengtermijn maandag 7 december 2026 om 12.00 uur",
-  "Datum": "2026-12-08T17:00:00+01:00",
-  "Aanvangstijd": "2026-12-08T17:00:00+01:00",
-  "Eindtijd": "2026-12-08T21:00:00+01:00",
-  "Locatie": null,
-  "Status": "Geannuleerd",
-  "Voortouwnaam": "vaste commissie voor Landbouw, Visserij, Voedselzekerheid en Natuur",
-  "Voortouwafkorting": "LVVN",
-  "Besloten": false,
-  "Noot": "Het commissiedebat is OMGEZET in een schriftelijk overleg op 7 december 2026.",
-  "agendapunten": [
-   {
-    "volgorde": 1,
-    "onderwerp": "Geannoteerde agenda van de Landbouw- en Visserijraad 14-15 december",
-    "noot": null,
-    "stukken": []
-   }
-  ],
-  "agendaGewijzigd": "2026-06-10",
-  "bewindspersonen": [
-   {
-    "naam": "J. van Essen",
-    "functie": "minister van Landbouw, Visserij, Voedselzekerheid en Natuur"
-   },
-   {
-    "naam": "S.P.A. Erkens",
-    "functie": "staatssecretaris van Landbouw, Visserij, Voedselzekerheid en Natuur"
-   }
-  ],
-  "ministeries": [
-   "Landbouw, Visserij, Voedselzekerheid en Natuur"
-  ],
-  "voorzitter": {
-   "naam": "H.S. Steen",
-   "fractie": "CDA"
-  },
-  "deelnemers": [],
-  "zaal": null,
-  "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A04782",
-  "sectoren": [
-   "natuur-stikstof-landbouw"
-  ]
- },
- {
   "Id": "5b118c84-ba01-4aa9-892d-35294fd68d49",
   "Nummer": "2026A04786",
   "Soort": "Procedurevergadering",
@@ -10769,6 +10736,53 @@
    "titel": "Procedurevergadering commissie Klimaat en Groene Groei",
    "link": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A04786"
   }
+ },
+ {
+  "Id": "d5a45ccf-bb5f-4f4f-a69c-b62280fdc03a",
+  "Nummer": "2026A04782",
+  "Soort": "Commissiedebat",
+  "Onderwerp": "Landbouw- en Visserijraad (december) - OMGEZET in een schriftelijk overleg met inbrengtermijn maandag 7 december 2026 om 12.00 uur",
+  "Datum": "2026-12-08T17:00:00+01:00",
+  "Aanvangstijd": "2026-12-08T17:00:00+01:00",
+  "Eindtijd": "2026-12-08T21:00:00+01:00",
+  "Locatie": null,
+  "Status": "Geannuleerd",
+  "Voortouwnaam": "vaste commissie voor Landbouw, Visserij, Voedselzekerheid en Natuur",
+  "Voortouwafkorting": "LVVN",
+  "Besloten": false,
+  "Noot": "Het commissiedebat is OMGEZET in een schriftelijk overleg op 7 december 2026.",
+  "agendapunten": [
+   {
+    "volgorde": 1,
+    "onderwerp": "Geannoteerde agenda van de Landbouw- en Visserijraad 14-15 december",
+    "noot": null,
+    "stukken": []
+   }
+  ],
+  "agendaGewijzigd": "2026-06-10",
+  "bewindspersonen": [
+   {
+    "naam": "J. van Essen",
+    "functie": "minister van Landbouw, Visserij, Voedselzekerheid en Natuur"
+   },
+   {
+    "naam": "S.P.A. Erkens",
+    "functie": "staatssecretaris van Landbouw, Visserij, Voedselzekerheid en Natuur"
+   }
+  ],
+  "ministeries": [
+   "Landbouw, Visserij, Voedselzekerheid en Natuur"
+  ],
+  "voorzitter": {
+   "naam": "H.S. Steen",
+   "fractie": "CDA"
+  },
+  "deelnemers": [],
+  "zaal": null,
+  "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A04782",
+  "sectoren": [
+   "natuur-stikstof-landbouw"
+  ]
  },
  {
   "Id": "3fdb3676-dbdb-4fc5-ad70-fca5d64f5452",
@@ -22908,32 +22922,6 @@
   ]
  },
  {
-  "Id": "6602cbe4-0270-4c36-941a-6f27bb06e422",
-  "Nummer": "2026A04505",
-  "Soort": "Commissiedebat",
-  "Onderwerp": "Raad Algemene Zaken 19 november 2026 en Rechtsstatelijke ontwikkelingen in de Europese Unie - omgezet in schriftelijk overleg 11 november 2026",
-  "Datum": "2026-11-10T17:00:00+01:00",
-  "Aanvangstijd": "2026-11-10T17:00:00+01:00",
-  "Eindtijd": "2026-11-10T20:00:00+01:00",
-  "Locatie": null,
-  "Status": "Verplaatst",
-  "Voortouwnaam": "vaste commissie voor Europese Zaken",
-  "Voortouwafkorting": "EU",
-  "Besloten": false,
-  "Noot": "Herziene convocatie (agendapunten toegevoegd).<br />Indicatie spreektijd eerste termijn: 4 minuten per fractie.",
-  "agendapunten": [],
-  "agendaGewijzigd": null,
-  "bewindspersonen": [],
-  "ministeries": [],
-  "voorzitter": null,
-  "deelnemers": [],
-  "zaal": null,
-  "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A04505",
-  "sectoren": [
-   "europa"
-  ]
- },
- {
   "Id": "96420df3-999a-4991-bf6f-44c03bffa454",
   "Nummer": "2026A04784",
   "Soort": "Procedurevergadering",
@@ -23351,6 +23339,32 @@
    "titel": "Procedurevergadering commissie Klimaat en Groene Groei",
    "link": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A04784"
   }
+ },
+ {
+  "Id": "6602cbe4-0270-4c36-941a-6f27bb06e422",
+  "Nummer": "2026A04505",
+  "Soort": "Commissiedebat",
+  "Onderwerp": "Raad Algemene Zaken 19 november 2026 en Rechtsstatelijke ontwikkelingen in de Europese Unie - omgezet in schriftelijk overleg 11 november 2026",
+  "Datum": "2026-11-10T17:00:00+01:00",
+  "Aanvangstijd": "2026-11-10T17:00:00+01:00",
+  "Eindtijd": "2026-11-10T20:00:00+01:00",
+  "Locatie": null,
+  "Status": "Verplaatst",
+  "Voortouwnaam": "vaste commissie voor Europese Zaken",
+  "Voortouwafkorting": "EU",
+  "Besloten": false,
+  "Noot": "Herziene convocatie (agendapunten toegevoegd).<br />Indicatie spreektijd eerste termijn: 4 minuten per fractie.",
+  "agendapunten": [],
+  "agendaGewijzigd": null,
+  "bewindspersonen": [],
+  "ministeries": [],
+  "voorzitter": null,
+  "deelnemers": [],
+  "zaal": null,
+  "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A04505",
+  "sectoren": [
+   "europa"
+  ]
  },
  {
   "Id": "a62b6de8-eae7-4612-9f31-3ea542882db7",
@@ -41139,7 +41153,7 @@
     ],
     "voorstel": false,
     "stukken": [],
-    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z17062&did=2026D46311"
+    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z17062&did=2026D67666"
    },
    {
     "volgorde": 10,
@@ -42101,102 +42115,6 @@
   }
  },
  {
-  "Id": "2e0716ae-c05a-4a4b-9c79-e979e7fbafd6",
-  "Nummer": "2026A04771",
-  "Soort": "Commissiedebat",
-  "Onderwerp": "Landbouw- en Visserijraad (september) - OMGEZET in een schriftelijk overleg met inbreng ma 21 september",
-  "Datum": "2026-09-22T17:00:00+02:00",
-  "Aanvangstijd": "2026-09-22T17:00:00+02:00",
-  "Eindtijd": "2026-09-22T21:00:00+02:00",
-  "Locatie": null,
-  "Status": "Geannuleerd",
-  "Voortouwnaam": "vaste commissie voor Landbouw, Visserij, Voedselzekerheid en Natuur",
-  "Voortouwafkorting": "LVVN",
-  "Besloten": false,
-  "Noot": "SPREEKTIJD EERSTE TERMIJN 4  MINUTEN<br /><br />Indien u naar aanleiding van dit commissiedebat een tweeminutendebat inclusief stemmingen wenst te voeren voorafgaand aan de Landbouw- en Visserijraad dan kan dit debat inclusief stemmingen uiterlijk plaatsvinden op donderdag 24 september 2026.",
-  "agendapunten": [
-   {
-    "volgorde": 1,
-    "onderwerp": "Geannoteerde agenda van Landbouw- en Visserijraad 28-29 september",
-    "noot": null,
-    "stukken": [
-     {
-      "kamerstuk": "21501-32-1834",
-      "soort": "Brief regering",
-      "datum": "2026-09-14",
-      "onderwerp": "Geannoteerde agenda Landbouw- en Visserijraad 28 en 29 september 2026",
-      "ondertekenaar": "J. van Essen",
-      "functie": "minister van Landbouw, Visserij, Voedselzekerheid en Natuur",
-      "zaak": "2026Z18748",
-      "document": "2026D43066",
-      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z18748&did=2026D43066"
-     }
-    ]
-   },
-   {
-    "volgorde": 2,
-    "onderwerp": "Fiche: Mededeling Routekaart voor de uitfasering van dierproeven voor chemische veiligheidsbeoordelingen",
-    "noot": null,
-    "stukken": [
-     {
-      "kamerstuk": "22112-4405",
-      "soort": "Brief regering",
-      "datum": "2026-07-10",
-      "onderwerp": "Fiche: Mededeling Routekaart voor de uitfasering van dierproeven voor chemische veiligheidsbeoordelingen",
-      "ondertekenaar": "T.B.W. Berendsen",
-      "functie": "minister van Buitenlandse Zaken",
-      "zaak": "2026Z16090",
-      "document": "2026D36409",
-      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z16090&did=2026D36409"
-     }
-    ]
-   },
-   {
-    "volgorde": 3,
-    "onderwerp": "Fiche: Actieplan voor het EU-eiwitsysteem",
-    "noot": null,
-    "stukken": [
-     {
-      "kamerstuk": "22112-4441",
-      "soort": "Brief regering",
-      "datum": "2026-09-11",
-      "onderwerp": "Fiche: Actieplan voor het EU-eiwitsysteem",
-      "ondertekenaar": "T.B.W. Berendsen",
-      "functie": "minister van Buitenlandse Zaken",
-      "zaak": "2026Z18711",
-      "document": "2026D42964",
-      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z18711&did=2026D42964"
-     }
-    ]
-   }
-  ],
-  "agendaGewijzigd": "2026-09-15",
-  "bewindspersonen": [
-   {
-    "naam": "J. van Essen",
-    "functie": "minister van Landbouw, Visserij, Voedselzekerheid en Natuur"
-   },
-   {
-    "naam": "S.P.A. Erkens",
-    "functie": "staatssecretaris van Landbouw, Visserij, Voedselzekerheid en Natuur"
-   }
-  ],
-  "ministeries": [
-   "Buitenlandse Zaken",
-   "Landbouw, Visserij, Voedselzekerheid en Natuur"
-  ],
-  "voorzitter": {
-   "naam": "H.S. Steen",
-   "fractie": "CDA"
-  },
-  "deelnemers": [],
-  "zaal": null,
-  "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A04771",
-  "sectoren": [
-   "natuur-stikstof-landbouw"
-  ]
- },
- {
   "Id": "8beda2ad-e400-4fb5-aeac-e3e1bae58491",
   "Nummer": "2026A04780",
   "Soort": "Procedurevergadering",
@@ -42594,6 +42512,102 @@
    "titel": "Procedurevergadering commissie Klimaat en Groene Groei",
    "link": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A04780"
   }
+ },
+ {
+  "Id": "2e0716ae-c05a-4a4b-9c79-e979e7fbafd6",
+  "Nummer": "2026A04771",
+  "Soort": "Commissiedebat",
+  "Onderwerp": "Landbouw- en Visserijraad (september) - OMGEZET in een schriftelijk overleg met inbreng ma 21 september",
+  "Datum": "2026-09-22T17:00:00+02:00",
+  "Aanvangstijd": "2026-09-22T17:00:00+02:00",
+  "Eindtijd": "2026-09-22T21:00:00+02:00",
+  "Locatie": null,
+  "Status": "Geannuleerd",
+  "Voortouwnaam": "vaste commissie voor Landbouw, Visserij, Voedselzekerheid en Natuur",
+  "Voortouwafkorting": "LVVN",
+  "Besloten": false,
+  "Noot": "SPREEKTIJD EERSTE TERMIJN 4  MINUTEN<br /><br />Indien u naar aanleiding van dit commissiedebat een tweeminutendebat inclusief stemmingen wenst te voeren voorafgaand aan de Landbouw- en Visserijraad dan kan dit debat inclusief stemmingen uiterlijk plaatsvinden op donderdag 24 september 2026.",
+  "agendapunten": [
+   {
+    "volgorde": 1,
+    "onderwerp": "Geannoteerde agenda van Landbouw- en Visserijraad 28-29 september",
+    "noot": null,
+    "stukken": [
+     {
+      "kamerstuk": "21501-32-1834",
+      "soort": "Brief regering",
+      "datum": "2026-09-14",
+      "onderwerp": "Geannoteerde agenda Landbouw- en Visserijraad 28 en 29 september 2026",
+      "ondertekenaar": "J. van Essen",
+      "functie": "minister van Landbouw, Visserij, Voedselzekerheid en Natuur",
+      "zaak": "2026Z18748",
+      "document": "2026D43066",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z18748&did=2026D43066"
+     }
+    ]
+   },
+   {
+    "volgorde": 2,
+    "onderwerp": "Fiche: Mededeling Routekaart voor de uitfasering van dierproeven voor chemische veiligheidsbeoordelingen",
+    "noot": null,
+    "stukken": [
+     {
+      "kamerstuk": "22112-4405",
+      "soort": "Brief regering",
+      "datum": "2026-07-10",
+      "onderwerp": "Fiche: Mededeling Routekaart voor de uitfasering van dierproeven voor chemische veiligheidsbeoordelingen",
+      "ondertekenaar": "T.B.W. Berendsen",
+      "functie": "minister van Buitenlandse Zaken",
+      "zaak": "2026Z16090",
+      "document": "2026D36409",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z16090&did=2026D36409"
+     }
+    ]
+   },
+   {
+    "volgorde": 3,
+    "onderwerp": "Fiche: Actieplan voor het EU-eiwitsysteem",
+    "noot": null,
+    "stukken": [
+     {
+      "kamerstuk": "22112-4441",
+      "soort": "Brief regering",
+      "datum": "2026-09-11",
+      "onderwerp": "Fiche: Actieplan voor het EU-eiwitsysteem",
+      "ondertekenaar": "T.B.W. Berendsen",
+      "functie": "minister van Buitenlandse Zaken",
+      "zaak": "2026Z18711",
+      "document": "2026D42964",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z18711&did=2026D42964"
+     }
+    ]
+   }
+  ],
+  "agendaGewijzigd": "2026-09-15",
+  "bewindspersonen": [
+   {
+    "naam": "J. van Essen",
+    "functie": "minister van Landbouw, Visserij, Voedselzekerheid en Natuur"
+   },
+   {
+    "naam": "S.P.A. Erkens",
+    "functie": "staatssecretaris van Landbouw, Visserij, Voedselzekerheid en Natuur"
+   }
+  ],
+  "ministeries": [
+   "Buitenlandse Zaken",
+   "Landbouw, Visserij, Voedselzekerheid en Natuur"
+  ],
+  "voorzitter": {
+   "naam": "H.S. Steen",
+   "fractie": "CDA"
+  },
+  "deelnemers": [],
+  "zaal": null,
+  "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A04771",
+  "sectoren": [
+   "natuur-stikstof-landbouw"
+  ]
  },
  {
   "Id": "95e739b6-8fc8-4438-af43-be5a8f9a828a",
@@ -60494,6 +60508,485 @@
   ]
  },
  {
+  "Id": "293e6a86-7861-48f5-b684-487554381546",
+  "Nummer": "2025A06614",
+  "Soort": "Procedurevergadering",
+  "Onderwerp": "Procedurevergadering Klimaat en Groene Groei",
+  "Datum": "2026-06-16T17:00:00+02:00",
+  "Aanvangstijd": "2026-06-16T17:00:00+02:00",
+  "Eindtijd": "2026-06-16T17:30:00+02:00",
+  "Locatie": null,
+  "Status": "Uitgevoerd",
+  "Voortouwnaam": "vaste commissie voor Klimaat en Groene Groei",
+  "Voortouwafkorting": "K&GG",
+  "Besloten": false,
+  "Noot": null,
+  "agendapunten": [
+   {
+    "volgorde": 1,
+    "onderwerp": "Overzicht verzoeken commissie-regeling van werkzaamheden",
+    "noot": null,
+    "zaken": [
+     "2026Z13327",
+     "2026Z13326",
+     "2026Z13330"
+    ],
+    "besluiten": [
+     "De op het overzicht vermelde verzoeken bij de commissie-RvW die hieronder als apart agendapunt staan vermeld, zijn door een meerderheid van de commissie gesteund.",
+     "Technische briefing organiseren.",
+     "Met de wijzigingen wordt ingestemd."
+    ],
+    "voorstel": false,
+    "stukken": [],
+    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z13326&did=2026D30162"
+   },
+   {
+    "volgorde": 2,
+    "onderwerp": "Brievenlijst particulieren",
+    "noot": null,
+    "zaken": [],
+    "besluiten": [],
+    "voorstel": true,
+    "stukken": [],
+    "link": null
+   },
+   {
+    "volgorde": 3,
+    "onderwerp": "Brievenlijst organisaties",
+    "noot": null,
+    "zaken": [
+     "2026Z12720",
+     "2026Z12674",
+     "2026Z12734",
+     "2026Z12724"
+    ],
+    "besluiten": [
+     "Reeds geagendeerd bij het rondetafelgesprek Wet jaarverplichting hernieuwbare brandstoffen van niet-biologische oorsprong in de industrie op 17 juni 2026.",
+     "Reeds geagendeerd bij het rondetafelgesprek Wet jaarverplichting hernieuwbare brandstoffen van niet-biologische oorsprong in de industrie op  17 juni 2026."
+    ],
+    "voorstel": false,
+    "stukken": [],
+    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z12720&did=2026D28831"
+   },
+   {
+    "volgorde": 4,
+    "onderwerp": "Aanbieding rapport 'Klimaat en Samenleving 2026' van SCP en aanbod technische briefing",
+    "noot": null,
+    "zaken": [],
+    "besluiten": [],
+    "voorstel": true,
+    "stukken": [],
+    "link": null
+   },
+   {
+    "volgorde": 5,
+    "onderwerp": "Aanbod van de Wetenschappelijke Klimaatraad en de Gezondheidsraad voor technische briefing over advies 'Klimaatverandering en gezondheid: richtingen voor beleid'",
+    "noot": null,
+    "zaken": [],
+    "besluiten": [],
+    "voorstel": true,
+    "stukken": [],
+    "link": null
+   },
+   {
+    "volgorde": 6,
+    "onderwerp": "Ontwerpbesluit Besluit collectieve warmte",
+    "noot": null,
+    "zaken": [
+     "2026Z11407"
+    ],
+    "besluiten": [
+     "Agenderen voor het commissiedebat Energie voor huishoudens op 24 september 2026.",
+     "Technische briefing organiseren nog voor het zomerreces.",
+     "Inbrengdatum voor het stellen van vragen t.b.v. een schriftelijk overleg vastgesteld op 26 juni 2026 te 12.00 uur."
+    ],
+    "voorstel": false,
+    "stukken": [],
+    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z11407&did=2026D25934"
+   },
+   {
+    "volgorde": 7,
+    "onderwerp": "Slotwet Ministerie van Klimaat en Groene Groei 2025",
+    "noot": null,
+    "zaken": [
+     "2026Z08457",
+     "2026Z12510"
+    ],
+    "besluiten": [
+     "Aanmelden voor plenaire behandeling.",
+     "Betrekken bij de verdere behandeling van het het wetsvoorstel."
+    ],
+    "voorstel": false,
+    "stukken": [],
+    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z08457&did=2026D46303"
+   },
+   {
+    "volgorde": 8,
+    "onderwerp": "Kabinetsreactie op het advies van het Nationaal Burgerberaad Klimaat",
+    "noot": null,
+    "zaken": [
+     "2026Z11403"
+    ],
+    "besluiten": [
+     "De voorbereidingsgroep Nationaal Burgerberaad Klimaat zal met een voorstel komen voor behandeling van de kabinetsreactie op het advies van het Nationaal Burgerberaad Klimaat."
+    ],
+    "voorstel": false,
+    "stukken": [],
+    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z11403&did=2026D25916"
+   },
+   {
+    "volgorde": 9,
+    "onderwerp": "Uitstel toezending kabinetsreactie op het advies \"aan de slag met gedrag\" van de Wetenschappelijke Klimaatraad",
+    "noot": null,
+    "zaken": [
+     "2026Z11532"
+    ],
+    "besluiten": [
+     "Voor kennisgeving aangenomen."
+    ],
+    "voorstel": false,
+    "stukken": [],
+    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z11532&did=2026D26307"
+   },
+   {
+    "volgorde": 10,
+    "onderwerp": "Uitkomsten conferentie Santa Marta over de transitie weg van fossiele brandstoffen",
+    "noot": null,
+    "zaken": [
+     "2026Z11602"
+    ],
+    "besluiten": [
+     "Agenderen voor het te zijner tijd te voeren commissiedebat Voortgang klimaatbeleid."
+    ],
+    "voorstel": false,
+    "stukken": [],
+    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z11602&did=2026D26476"
+   },
+   {
+    "volgorde": 11,
+    "onderwerp": "Beantwoording vragen commissie over het Jaarverslag Ministerie van Klimaat en Groene Groei 2025 (Kamerstuk 36945-XXIII-1)",
+    "noot": null,
+    "zaken": [
+     "2026Z12512"
+    ],
+    "besluiten": [
+     "Voor kennisgeving aangenomen."
+    ],
+    "voorstel": false,
+    "stukken": [],
+    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z12512&did=2026D28433"
+   },
+   {
+    "volgorde": 12,
+    "onderwerp": "Beantwoording vragen commisie over het rapport Resultaten verantwoordingsonderzoek 2025 bij het Ministerie van Klimaat en Groene Groei (Kamerstuk 36945-XXIII-2)",
+    "noot": null,
+    "zaken": [
+     "2026Z12511"
+    ],
+    "besluiten": [
+     "Voor kennisgeving aangenomen."
+    ],
+    "voorstel": false,
+    "stukken": [],
+    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z12511&did=2026D28432"
+   },
+   {
+    "volgorde": 13,
+    "onderwerp": "Beantwoording vragen commissie over het Jaarverslag Klimaatfonds 2025 (Kamerstuk 36945-M-1)",
+    "noot": null,
+    "zaken": [
+     "2026Z12509"
+    ],
+    "besluiten": [
+     "Voor kennisgeving aangenomen."
+    ],
+    "voorstel": false,
+    "stukken": [],
+    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z12509&did=2026D28429"
+   },
+   {
+    "volgorde": 14,
+    "onderwerp": "Onderzoeken op het gebied van wegwerpbekers en -bakjes die plastic bevatten",
+    "noot": null,
+    "zaken": [
+     "2026Z12592"
+    ],
+    "besluiten": [
+     "Agenderen voor het commissiedebat Circulaire economie op 1 juli 2026."
+    ],
+    "voorstel": false,
+    "stukken": [],
+    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z12592&did=2026D28580"
+   },
+   {
+    "volgorde": 15,
+    "onderwerp": "Onderzoeken sigarettenfilters, vapes en andere wegwerpplastics",
+    "noot": null,
+    "zaken": [
+     "2026Z12785"
+    ],
+    "besluiten": [
+     "Agenderen voor het commissiedebat Circulaire economie op 1 juli 2026."
+    ],
+    "voorstel": false,
+    "stukken": [],
+    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z12785&did=2026D28929"
+   },
+   {
+    "volgorde": 16,
+    "onderwerp": "Jaarverslag 2025 Staatstoezicht op de Mijnen",
+    "noot": null,
+    "zaken": [
+     "2026Z11430"
+    ],
+    "besluiten": [
+     "Voor kennisgeving aangenomen."
+    ],
+    "voorstel": false,
+    "stukken": [],
+    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z11430&did=2026D26028"
+   },
+   {
+    "volgorde": 17,
+    "onderwerp": "Besluitvormingsproces Moerdijk",
+    "noot": null,
+    "zaken": [
+     "2026Z11428"
+    ],
+    "besluiten": [
+     "Inbrengdatum voor het stellen van feitelijke vragen vastgesteld op 18 juni te 12.00 uur.",
+     "Betrekken bij het plenaire debat over de toekomst van het dorp Moerdijk."
+    ],
+    "voorstel": false,
+    "stukken": [],
+    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z11428&did=2026D26023"
+   },
+   {
+    "volgorde": 18,
+    "onderwerp": "Beantwoording vragen gesteld tijdens het commissiedebat Mijnbouw van 3 juni 2026, over het ontwerpbesluit Havenmond, de zoutwinning door Frisia onder de Waddenzee",
+    "noot": null,
+    "zaken": [
+     "2026Z12209"
+    ],
+    "besluiten": [
+     "Agenderen voor het te zijner tijd te voeren commissiedebat Mijnbouw."
+    ],
+    "voorstel": false,
+    "stukken": [],
+    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z12209&did=2026D27706"
+   },
+   {
+    "volgorde": 19,
+    "onderwerp": "Eindverslag EU-rapporteur Clean Industrial Deal",
+    "noot": null,
+    "zaken": [
+     "2026Z12567"
+    ],
+    "besluiten": [
+     "Ter informatie."
+    ],
+    "voorstel": false,
+    "stukken": [],
+    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z12567&did=2026D28531"
+   },
+   {
+    "volgorde": 24,
+    "onderwerp": "Voorstel planning commissiedebatten commissie K&GG tot aan het kerstreces 2026",
+    "noot": null,
+    "zaken": [
+     "2026Z12463"
+    ],
+    "besluiten": [
+     "Met het voorstel wordt ingestemd, met dien verstande dat in januari 2027 een commissiedebat Circulaire economie wordt  ingepland."
+    ],
+    "voorstel": false,
+    "stukken": [],
+    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z12463&did=2026D28312"
+   },
+   {
+    "volgorde": 25,
+    "onderwerp": "Beantwoording vragen commissie, gesteld aan de Algemene Rekenkamer, over het rapport Resultaten verantwoordingsonderzoek 2025 bij het Ministerie van Klimaat en Groene Groei (Kamerstuk 36945-XXIII-2)",
+    "noot": null,
+    "zaken": [
+     "2026Z12461"
+    ],
+    "besluiten": [
+     "Voor kennisgeving aangenomen."
+    ],
+    "voorstel": false,
+    "stukken": [],
+    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z12461&did=2026D28310"
+   },
+   {
+    "volgorde": 26,
+    "onderwerp": "Verslag over de burgersignalenrapportages 2025",
+    "noot": null,
+    "zaken": [
+     "2026Z10609"
+    ],
+    "besluiten": [
+     "Ter informatie."
+    ],
+    "voorstel": false,
+    "stukken": [],
+    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z10609&did=2026D23962"
+   },
+   {
+    "volgorde": 27,
+    "onderwerp": "Voorstel data procedurevergadering in de periode september t/m december 2006",
+    "noot": "Zomerreces van 3 juli t/m 31 augustus 2026\n- Dinsdag 8 september van 17.00 tot 17.30 uur\n- Dinsdag 22 september van 17.00 tot 17.30 uur\n- Dinsdag 6 oktober van 17.00 tot 17.30 uur\nHerfstreces van 16 t/m 26 oktober 2026\n- Dinsdag 27 oktober van 17.00 tot 17.30 uur\n- Dinsdag 10 november van 17.00 tot 17.30 uur\n- Dinsdag 24 november van 17.00 tot 17.30 uur\n- Dinsdag 8 december van 17.00 tot 17.30 uur\nKerstreces van 18 december 2026 t/m 11 januari 2027",
+    "zaken": [],
+    "besluiten": [],
+    "voorstel": true,
+    "stukken": [],
+    "link": null
+   },
+   {
+    "volgorde": 28,
+    "onderwerp": "Overzicht van plenaire aangemelde wetsvoorstellen",
+    "noot": "- Voorstel van wet van het lid Teunissen houdende wijziging van de Klimaatwet om te bewerkstelligen dat Nederland zo spoedig mogelijk een zo groot mogelijke bijdrage gaat leveren aan het voorkomen van een verdere opwarming van de Aarde (Klimaatwet 1.5) (35953)\n- Wijziging van de Omgevingswet, Algemene wet bestuursrecht en de Wet windenergie op zee ter implementatie van onderdelen van de met Richtlijn 2023/2413 gewijzigde richtlijn hernieuwbare energie (REDIII, vergunnen) (36872)\n- Wijziging van de Wet uitvoering EU-handelingen energie-efficiëntie en enkele andere wetten in verband met de implementatie van richtlijn nr. (EU) 2023/1791 van het Europees Parlement en de Raad van 13 september 2023 betreffende energie-efficiëntie en tot wijziging van Verordening (EU) 2023/955 (herschikking) (Pb EU 2023, L 231) (36868)",
+    "zaken": [],
+    "besluiten": [],
+    "voorstel": true,
+    "stukken": [],
+    "link": null
+   },
+   {
+    "volgorde": 29,
+    "onderwerp": "Overzicht (dertigleden(debatten",
+    "noot": "- Debat over de gerechtelijke uitspraak inzake de klimaatzaak Bonaire (Van Oosterhout)\n- Debat over de vraag of Nederland is voorbereid op een langdurige verstoring van de energieaanvoer (Van den Berg)\n- Dertigledendebat over de Europese CO2-heffing (Kops)\n- Dertigledendebat over de dreigingsanalyse van de Britse inlichtingendiensten over de directe gevolgen voor de nationale veiligheid van het instorten van cruciale ecosystemen (Dassen)\n- Dertigledendebat over de brief van de Europese Commissie waarin het kabinet wordt gemaand tot maatregelen om het verbruik van energie en brandstof te beperken (Kops)\n- Dertigledendebat over de uitkomsten van de eerste internationale conferentie over het uitfaseren van fossiele brandstoffen in Santa Marta (Van Oosterhout)",
+    "zaken": [],
+    "besluiten": [],
+    "voorstel": true,
+    "stukken": [],
+    "link": null
+   },
+   {
+    "volgorde": 30,
+    "onderwerp": "Overzicht geplande commissieactiviteiten",
+    "noot": "- di 16-06-2026 17.00 - 17.30 Procedurevergadering\n- wo 17-06-2026 13.00 - 14.00 Technische briefing Wet jaarverplichting hernieuwbare brandstoffen van niet-biologische oorsprong in de industrie\n- wo 17-06-2026 14.15 - 15.45 Rondetafelgesprek Wet jaarverplichting hernieuwbare brandstoffen van niet-biologische oorsprong in de industrie\n- wo 17-06-2026 16.00 - 17.00 Ontvangst Vietnamese parlementaire delegatie\n- do 18-06-2026 13.30 - 16.30 Commissiedebat Energieraad\n- wo 24-06-2026 10.00 - 11.00 Technische briefing Wet bijmengverplichting groen gas\n- wo 24-06-2026 11.15 - 13.30 Rondetafelgesprek Wet Bijmengverplichting groen gas\n- wo 25-06-2026 10.00 - 12.15 Rondetafelgesprek Verbod op fossiele reclames\n- di 30-06-2026 13.15 - 13.30 Petitie Manifest 'Herbruikbare Verpakkingen in aanloop' door Mission Reuse\n- di 30-06-2026 13.30 - 13.45 Petitie 'Toegankelijke reparatie van elektronica voor iedereen' Namens Natuur & Milieu\n- di 30-06-2026 17.00 - 17.30 Procedurevergadering\n- wo 01-07-2026 16.00 - 20.00 Circulaire economie (debatwijzer)\n- do 02-07-2026 10.00 - 14.00 Kernenergie (debatwijzer)\n- wo 02-09-2026 10.00 - 11.00 Technische briefing door de ACM over het onderzoek naar de prijzen van vier leveranciers van stadswarmte en mogelijke overwinsten\n- vr 04-09-2026 11.00 - 15.00 Werkbezoek Potentiële locaties nieuwe kerncentrales in Zeeland\n- wo 09-09-2026 10.00 - 11.00 Technische briefing ACM over de uitwerking van een invoedingstarief voor grote elektriciteitsproducenten\n- vr 11-09-2026 09.30 - 14.15 Werkbezoek Praktijkdag energietransitie en energie-infrastructuur\n- di 22-09-2026 18.00 - 21.00 Commissiedebat Energieraad (informeel)\n- do 24-09-2026 10.00 - 14.00 Commissiedebat Collectieve warmte (debatwijzer)\n- wo 14-10-2026 15.00 - 18.00 Commissiedabat Energieraad (formeel)\n- di 08-12-2026 18.00 - 21.00 Commissiedabat Energieraad (formeel)",
+    "zaken": [],
+    "besluiten": [],
+    "voorstel": true,
+    "stukken": [],
+    "link": null
+   },
+   {
+    "volgorde": 31,
+    "onderwerp": "Overzicht van nog te plannen commissieactiviteiten",
+    "noot": "- Commissiedebat Voortgang klimaatbeleid (na het zomerreces)\n- Commissiedebat Energiesysteem (na het zomerreces)\n- Commissiedebat Waterstof, groen gas en andere energiedragers\n- Rondetafelgesprek over de versnelde verzwakking van de Atlantische doorstroming (AMOC)\n- Technische briefing door de Europese Commissie over ETS2\n- Kennismakingsgesprek Mijnraad",
+    "zaken": [],
+    "besluiten": [],
+    "voorstel": true,
+    "stukken": [],
+    "link": null
+   },
+   {
+    "volgorde": 32,
+    "onderwerp": "Reactie op de gewijzigde motie van het lid Vermeer over een systeem van vroeg aanvragen van netcapaciteit voor woningbouwprojecten en landelijke normen voor netbewuste nieuwbouw (t.v.v. 29023-658)",
+    "noot": null,
+    "zaken": [
+     "2026Z11647"
+    ],
+    "besluiten": [
+     "Betrokken bij de stemming over de motie op 2 juni 2026."
+    ],
+    "voorstel": false,
+    "stukken": [],
+    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z11647&did=2026D26571"
+   },
+   {
+    "volgorde": 33,
+    "onderwerp": "Wijziging van de Kernenergiewet ten behoeve van bedrijfsduurverlenging van kerncentrale Borssele",
+    "noot": null,
+    "zaken": [
+     "2025Z19456",
+     "2026Z12183"
+    ],
+    "besluiten": [
+     "Reeds plenair behandeld.",
+     "Betrokken bij de verdere behandeling van het wetsvoorstel."
+    ],
+    "voorstel": false,
+    "stukken": [],
+    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025Z19456&did=2026D46191"
+   },
+   {
+    "volgorde": 34,
+    "onderwerp": "Aanpak afhandeling van schade aardbeving Geelbroek",
+    "noot": null,
+    "zaken": [
+     "2026Z11711"
+    ],
+    "besluiten": [
+     "Desgewenst betrokken bij het commissiedebat Mijnbouw op 3 juni 2026."
+    ],
+    "voorstel": false,
+    "stukken": [],
+    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z11711&did=2026D26708"
+   },
+   {
+    "volgorde": 35,
+    "onderwerp": "Schriftelijke appreciaties gewijzigde moties n.a.v. Tweeminutendebatten Waterstof, groen gas en andere energiedragers, Energieraad, Betaalbare energierekening voor huishoudens en Hernieuwbare energie ",
+    "noot": null,
+    "zaken": [
+     "2026Z12436"
+    ],
+    "besluiten": [
+     "Betrokken bij de stemmingen over de moties."
+    ],
+    "voorstel": false,
+    "stukken": [],
+    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z12436&did=2026D28261"
+   },
+   {
+    "volgorde": 37,
+    "onderwerp": "Verzoek om een wetgevingsoverleg over het wetsvoorstel Bijmengverplichting groen gas in september te houden.",
+    "noot": null,
+    "zaken": [
+     "2026Z13282"
+    ],
+    "besluiten": [
+     "Besloten wordt het wetsvoorstel Bijmengverplichting groen gas in een wetgevingsoverleg in september af te handelen (geen plenaire afronding)."
+    ],
+    "voorstel": false,
+    "stukken": [],
+    "link": null
+   },
+   {
+    "volgorde": 38,
+    "onderwerp": "Verzoek van het lid Kroger om de minister te verzoeken de Kamer te informeren over de uitkomsten van de VN-Klimaatonderhandelingen 2026 in Bonn, Duitsland  ",
+    "noot": null,
+    "zaken": [
+     "2026Z13283"
+    ],
+    "besluiten": [
+     "De minister zal worden verzocht de Kamer te informeren over de uitkomsten van de VN-Klimaatonderhandelingen 2026 in Bonn, Duitsland."
+    ],
+    "voorstel": false,
+    "stukken": [],
+    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z13283&did=2026D30301"
+   }
+  ],
+  "puntenTotaal": 33,
+  "bewindspersonen": [],
+  "voorzitter": null,
+  "agendaGewijzigd": "2026-06-17",
+  "deelnemers": [],
+  "zaal": null,
+  "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2025A06614",
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "besluitenlijst": {
+   "docId": "8edd3381-c6a0-4a9d-a64d-1229529dd068",
+   "id": "2026D30277",
+   "bestand": "PDF",
+   "titel": "Procedurevergadering Klimaat en Groene Groei",
+   "link": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2025A06614"
+  }
+ },
+ {
   "Id": "24b3c927-02e4-44aa-afa7-bd36a15be443",
   "Nummer": "2025A07582",
   "Soort": "Commissiedebat",
@@ -61070,485 +61563,6 @@
   "sectoren": [
    "natuur-stikstof-landbouw"
   ]
- },
- {
-  "Id": "293e6a86-7861-48f5-b684-487554381546",
-  "Nummer": "2025A06614",
-  "Soort": "Procedurevergadering",
-  "Onderwerp": "Procedurevergadering Klimaat en Groene Groei",
-  "Datum": "2026-06-16T17:00:00+02:00",
-  "Aanvangstijd": "2026-06-16T17:00:00+02:00",
-  "Eindtijd": "2026-06-16T17:30:00+02:00",
-  "Locatie": null,
-  "Status": "Uitgevoerd",
-  "Voortouwnaam": "vaste commissie voor Klimaat en Groene Groei",
-  "Voortouwafkorting": "K&GG",
-  "Besloten": false,
-  "Noot": null,
-  "agendapunten": [
-   {
-    "volgorde": 1,
-    "onderwerp": "Overzicht verzoeken commissie-regeling van werkzaamheden",
-    "noot": null,
-    "zaken": [
-     "2026Z13327",
-     "2026Z13326",
-     "2026Z13330"
-    ],
-    "besluiten": [
-     "De op het overzicht vermelde verzoeken bij de commissie-RvW die hieronder als apart agendapunt staan vermeld, zijn door een meerderheid van de commissie gesteund.",
-     "Technische briefing organiseren.",
-     "Met de wijzigingen wordt ingestemd."
-    ],
-    "voorstel": false,
-    "stukken": [],
-    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z13326&did=2026D30162"
-   },
-   {
-    "volgorde": 2,
-    "onderwerp": "Brievenlijst particulieren",
-    "noot": null,
-    "zaken": [],
-    "besluiten": [],
-    "voorstel": true,
-    "stukken": [],
-    "link": null
-   },
-   {
-    "volgorde": 3,
-    "onderwerp": "Brievenlijst organisaties",
-    "noot": null,
-    "zaken": [
-     "2026Z12720",
-     "2026Z12674",
-     "2026Z12734",
-     "2026Z12724"
-    ],
-    "besluiten": [
-     "Reeds geagendeerd bij het rondetafelgesprek Wet jaarverplichting hernieuwbare brandstoffen van niet-biologische oorsprong in de industrie op 17 juni 2026.",
-     "Reeds geagendeerd bij het rondetafelgesprek Wet jaarverplichting hernieuwbare brandstoffen van niet-biologische oorsprong in de industrie op  17 juni 2026."
-    ],
-    "voorstel": false,
-    "stukken": [],
-    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z12720&did=2026D28831"
-   },
-   {
-    "volgorde": 4,
-    "onderwerp": "Aanbieding rapport 'Klimaat en Samenleving 2026' van SCP en aanbod technische briefing",
-    "noot": null,
-    "zaken": [],
-    "besluiten": [],
-    "voorstel": true,
-    "stukken": [],
-    "link": null
-   },
-   {
-    "volgorde": 5,
-    "onderwerp": "Aanbod van de Wetenschappelijke Klimaatraad en de Gezondheidsraad voor technische briefing over advies 'Klimaatverandering en gezondheid: richtingen voor beleid'",
-    "noot": null,
-    "zaken": [],
-    "besluiten": [],
-    "voorstel": true,
-    "stukken": [],
-    "link": null
-   },
-   {
-    "volgorde": 6,
-    "onderwerp": "Ontwerpbesluit Besluit collectieve warmte",
-    "noot": null,
-    "zaken": [
-     "2026Z11407"
-    ],
-    "besluiten": [
-     "Agenderen voor het commissiedebat Energie voor huishoudens op 24 september 2026.",
-     "Technische briefing organiseren nog voor het zomerreces.",
-     "Inbrengdatum voor het stellen van vragen t.b.v. een schriftelijk overleg vastgesteld op 26 juni 2026 te 12.00 uur."
-    ],
-    "voorstel": false,
-    "stukken": [],
-    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z11407&did=2026D25934"
-   },
-   {
-    "volgorde": 7,
-    "onderwerp": "Slotwet Ministerie van Klimaat en Groene Groei 2025",
-    "noot": null,
-    "zaken": [
-     "2026Z08457",
-     "2026Z12510"
-    ],
-    "besluiten": [
-     "Aanmelden voor plenaire behandeling.",
-     "Betrekken bij de verdere behandeling van het het wetsvoorstel."
-    ],
-    "voorstel": false,
-    "stukken": [],
-    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z08457&did=2026D46303"
-   },
-   {
-    "volgorde": 8,
-    "onderwerp": "Kabinetsreactie op het advies van het Nationaal Burgerberaad Klimaat",
-    "noot": null,
-    "zaken": [
-     "2026Z11403"
-    ],
-    "besluiten": [
-     "De voorbereidingsgroep Nationaal Burgerberaad Klimaat zal met een voorstel komen voor behandeling van de kabinetsreactie op het advies van het Nationaal Burgerberaad Klimaat."
-    ],
-    "voorstel": false,
-    "stukken": [],
-    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z11403&did=2026D25916"
-   },
-   {
-    "volgorde": 9,
-    "onderwerp": "Uitstel toezending kabinetsreactie op het advies \"aan de slag met gedrag\" van de Wetenschappelijke Klimaatraad",
-    "noot": null,
-    "zaken": [
-     "2026Z11532"
-    ],
-    "besluiten": [
-     "Voor kennisgeving aangenomen."
-    ],
-    "voorstel": false,
-    "stukken": [],
-    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z11532&did=2026D26307"
-   },
-   {
-    "volgorde": 10,
-    "onderwerp": "Uitkomsten conferentie Santa Marta over de transitie weg van fossiele brandstoffen",
-    "noot": null,
-    "zaken": [
-     "2026Z11602"
-    ],
-    "besluiten": [
-     "Agenderen voor het te zijner tijd te voeren commissiedebat Voortgang klimaatbeleid."
-    ],
-    "voorstel": false,
-    "stukken": [],
-    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z11602&did=2026D26476"
-   },
-   {
-    "volgorde": 11,
-    "onderwerp": "Beantwoording vragen commissie over het Jaarverslag Ministerie van Klimaat en Groene Groei 2025 (Kamerstuk 36945-XXIII-1)",
-    "noot": null,
-    "zaken": [
-     "2026Z12512"
-    ],
-    "besluiten": [
-     "Voor kennisgeving aangenomen."
-    ],
-    "voorstel": false,
-    "stukken": [],
-    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z12512&did=2026D28433"
-   },
-   {
-    "volgorde": 12,
-    "onderwerp": "Beantwoording vragen commisie over het rapport Resultaten verantwoordingsonderzoek 2025 bij het Ministerie van Klimaat en Groene Groei (Kamerstuk 36945-XXIII-2)",
-    "noot": null,
-    "zaken": [
-     "2026Z12511"
-    ],
-    "besluiten": [
-     "Voor kennisgeving aangenomen."
-    ],
-    "voorstel": false,
-    "stukken": [],
-    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z12511&did=2026D28432"
-   },
-   {
-    "volgorde": 13,
-    "onderwerp": "Beantwoording vragen commissie over het Jaarverslag Klimaatfonds 2025 (Kamerstuk 36945-M-1)",
-    "noot": null,
-    "zaken": [
-     "2026Z12509"
-    ],
-    "besluiten": [
-     "Voor kennisgeving aangenomen."
-    ],
-    "voorstel": false,
-    "stukken": [],
-    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z12509&did=2026D28429"
-   },
-   {
-    "volgorde": 14,
-    "onderwerp": "Onderzoeken op het gebied van wegwerpbekers en -bakjes die plastic bevatten",
-    "noot": null,
-    "zaken": [
-     "2026Z12592"
-    ],
-    "besluiten": [
-     "Agenderen voor het commissiedebat Circulaire economie op 1 juli 2026."
-    ],
-    "voorstel": false,
-    "stukken": [],
-    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z12592&did=2026D28580"
-   },
-   {
-    "volgorde": 15,
-    "onderwerp": "Onderzoeken sigarettenfilters, vapes en andere wegwerpplastics",
-    "noot": null,
-    "zaken": [
-     "2026Z12785"
-    ],
-    "besluiten": [
-     "Agenderen voor het commissiedebat Circulaire economie op 1 juli 2026."
-    ],
-    "voorstel": false,
-    "stukken": [],
-    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z12785&did=2026D28929"
-   },
-   {
-    "volgorde": 16,
-    "onderwerp": "Jaarverslag 2025 Staatstoezicht op de Mijnen",
-    "noot": null,
-    "zaken": [
-     "2026Z11430"
-    ],
-    "besluiten": [
-     "Voor kennisgeving aangenomen."
-    ],
-    "voorstel": false,
-    "stukken": [],
-    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z11430&did=2026D26028"
-   },
-   {
-    "volgorde": 17,
-    "onderwerp": "Besluitvormingsproces Moerdijk",
-    "noot": null,
-    "zaken": [
-     "2026Z11428"
-    ],
-    "besluiten": [
-     "Inbrengdatum voor het stellen van feitelijke vragen vastgesteld op 18 juni te 12.00 uur.",
-     "Betrekken bij het plenaire debat over de toekomst van het dorp Moerdijk."
-    ],
-    "voorstel": false,
-    "stukken": [],
-    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z11428&did=2026D26023"
-   },
-   {
-    "volgorde": 18,
-    "onderwerp": "Beantwoording vragen gesteld tijdens het commissiedebat Mijnbouw van 3 juni 2026, over het ontwerpbesluit Havenmond, de zoutwinning door Frisia onder de Waddenzee",
-    "noot": null,
-    "zaken": [
-     "2026Z12209"
-    ],
-    "besluiten": [
-     "Agenderen voor het te zijner tijd te voeren commissiedebat Mijnbouw."
-    ],
-    "voorstel": false,
-    "stukken": [],
-    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z12209&did=2026D27706"
-   },
-   {
-    "volgorde": 19,
-    "onderwerp": "Eindverslag EU-rapporteur Clean Industrial Deal",
-    "noot": null,
-    "zaken": [
-     "2026Z12567"
-    ],
-    "besluiten": [
-     "Ter informatie."
-    ],
-    "voorstel": false,
-    "stukken": [],
-    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z12567&did=2026D28531"
-   },
-   {
-    "volgorde": 24,
-    "onderwerp": "Voorstel planning commissiedebatten commissie K&GG tot aan het kerstreces 2026",
-    "noot": null,
-    "zaken": [
-     "2026Z12463"
-    ],
-    "besluiten": [
-     "Met het voorstel wordt ingestemd, met dien verstande dat in januari 2027 een commissiedebat Circulaire economie wordt  ingepland."
-    ],
-    "voorstel": false,
-    "stukken": [],
-    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z12463&did=2026D28312"
-   },
-   {
-    "volgorde": 25,
-    "onderwerp": "Beantwoording vragen commissie, gesteld aan de Algemene Rekenkamer, over het rapport Resultaten verantwoordingsonderzoek 2025 bij het Ministerie van Klimaat en Groene Groei (Kamerstuk 36945-XXIII-2)",
-    "noot": null,
-    "zaken": [
-     "2026Z12461"
-    ],
-    "besluiten": [
-     "Voor kennisgeving aangenomen."
-    ],
-    "voorstel": false,
-    "stukken": [],
-    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z12461&did=2026D28310"
-   },
-   {
-    "volgorde": 26,
-    "onderwerp": "Verslag over de burgersignalenrapportages 2025",
-    "noot": null,
-    "zaken": [
-     "2026Z10609"
-    ],
-    "besluiten": [
-     "Ter informatie."
-    ],
-    "voorstel": false,
-    "stukken": [],
-    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z10609&did=2026D23962"
-   },
-   {
-    "volgorde": 27,
-    "onderwerp": "Voorstel data procedurevergadering in de periode september t/m december 2006",
-    "noot": "Zomerreces van 3 juli t/m 31 augustus 2026\n- Dinsdag 8 september van 17.00 tot 17.30 uur\n- Dinsdag 22 september van 17.00 tot 17.30 uur\n- Dinsdag 6 oktober van 17.00 tot 17.30 uur\nHerfstreces van 16 t/m 26 oktober 2026\n- Dinsdag 27 oktober van 17.00 tot 17.30 uur\n- Dinsdag 10 november van 17.00 tot 17.30 uur\n- Dinsdag 24 november van 17.00 tot 17.30 uur\n- Dinsdag 8 december van 17.00 tot 17.30 uur\nKerstreces van 18 december 2026 t/m 11 januari 2027",
-    "zaken": [],
-    "besluiten": [],
-    "voorstel": true,
-    "stukken": [],
-    "link": null
-   },
-   {
-    "volgorde": 28,
-    "onderwerp": "Overzicht van plenaire aangemelde wetsvoorstellen",
-    "noot": "- Voorstel van wet van het lid Teunissen houdende wijziging van de Klimaatwet om te bewerkstelligen dat Nederland zo spoedig mogelijk een zo groot mogelijke bijdrage gaat leveren aan het voorkomen van een verdere opwarming van de Aarde (Klimaatwet 1.5) (35953)\n- Wijziging van de Omgevingswet, Algemene wet bestuursrecht en de Wet windenergie op zee ter implementatie van onderdelen van de met Richtlijn 2023/2413 gewijzigde richtlijn hernieuwbare energie (REDIII, vergunnen) (36872)\n- Wijziging van de Wet uitvoering EU-handelingen energie-efficiëntie en enkele andere wetten in verband met de implementatie van richtlijn nr. (EU) 2023/1791 van het Europees Parlement en de Raad van 13 september 2023 betreffende energie-efficiëntie en tot wijziging van Verordening (EU) 2023/955 (herschikking) (Pb EU 2023, L 231) (36868)",
-    "zaken": [],
-    "besluiten": [],
-    "voorstel": true,
-    "stukken": [],
-    "link": null
-   },
-   {
-    "volgorde": 29,
-    "onderwerp": "Overzicht (dertigleden(debatten",
-    "noot": "- Debat over de gerechtelijke uitspraak inzake de klimaatzaak Bonaire (Van Oosterhout)\n- Debat over de vraag of Nederland is voorbereid op een langdurige verstoring van de energieaanvoer (Van den Berg)\n- Dertigledendebat over de Europese CO2-heffing (Kops)\n- Dertigledendebat over de dreigingsanalyse van de Britse inlichtingendiensten over de directe gevolgen voor de nationale veiligheid van het instorten van cruciale ecosystemen (Dassen)\n- Dertigledendebat over de brief van de Europese Commissie waarin het kabinet wordt gemaand tot maatregelen om het verbruik van energie en brandstof te beperken (Kops)\n- Dertigledendebat over de uitkomsten van de eerste internationale conferentie over het uitfaseren van fossiele brandstoffen in Santa Marta (Van Oosterhout)",
-    "zaken": [],
-    "besluiten": [],
-    "voorstel": true,
-    "stukken": [],
-    "link": null
-   },
-   {
-    "volgorde": 30,
-    "onderwerp": "Overzicht geplande commissieactiviteiten",
-    "noot": "- di 16-06-2026 17.00 - 17.30 Procedurevergadering\n- wo 17-06-2026 13.00 - 14.00 Technische briefing Wet jaarverplichting hernieuwbare brandstoffen van niet-biologische oorsprong in de industrie\n- wo 17-06-2026 14.15 - 15.45 Rondetafelgesprek Wet jaarverplichting hernieuwbare brandstoffen van niet-biologische oorsprong in de industrie\n- wo 17-06-2026 16.00 - 17.00 Ontvangst Vietnamese parlementaire delegatie\n- do 18-06-2026 13.30 - 16.30 Commissiedebat Energieraad\n- wo 24-06-2026 10.00 - 11.00 Technische briefing Wet bijmengverplichting groen gas\n- wo 24-06-2026 11.15 - 13.30 Rondetafelgesprek Wet Bijmengverplichting groen gas\n- wo 25-06-2026 10.00 - 12.15 Rondetafelgesprek Verbod op fossiele reclames\n- di 30-06-2026 13.15 - 13.30 Petitie Manifest 'Herbruikbare Verpakkingen in aanloop' door Mission Reuse\n- di 30-06-2026 13.30 - 13.45 Petitie 'Toegankelijke reparatie van elektronica voor iedereen' Namens Natuur & Milieu\n- di 30-06-2026 17.00 - 17.30 Procedurevergadering\n- wo 01-07-2026 16.00 - 20.00 Circulaire economie (debatwijzer)\n- do 02-07-2026 10.00 - 14.00 Kernenergie (debatwijzer)\n- wo 02-09-2026 10.00 - 11.00 Technische briefing door de ACM over het onderzoek naar de prijzen van vier leveranciers van stadswarmte en mogelijke overwinsten\n- vr 04-09-2026 11.00 - 15.00 Werkbezoek Potentiële locaties nieuwe kerncentrales in Zeeland\n- wo 09-09-2026 10.00 - 11.00 Technische briefing ACM over de uitwerking van een invoedingstarief voor grote elektriciteitsproducenten\n- vr 11-09-2026 09.30 - 14.15 Werkbezoek Praktijkdag energietransitie en energie-infrastructuur\n- di 22-09-2026 18.00 - 21.00 Commissiedebat Energieraad (informeel)\n- do 24-09-2026 10.00 - 14.00 Commissiedebat Collectieve warmte (debatwijzer)\n- wo 14-10-2026 15.00 - 18.00 Commissiedabat Energieraad (formeel)\n- di 08-12-2026 18.00 - 21.00 Commissiedabat Energieraad (formeel)",
-    "zaken": [],
-    "besluiten": [],
-    "voorstel": true,
-    "stukken": [],
-    "link": null
-   },
-   {
-    "volgorde": 31,
-    "onderwerp": "Overzicht van nog te plannen commissieactiviteiten",
-    "noot": "- Commissiedebat Voortgang klimaatbeleid (na het zomerreces)\n- Commissiedebat Energiesysteem (na het zomerreces)\n- Commissiedebat Waterstof, groen gas en andere energiedragers\n- Rondetafelgesprek over de versnelde verzwakking van de Atlantische doorstroming (AMOC)\n- Technische briefing door de Europese Commissie over ETS2\n- Kennismakingsgesprek Mijnraad",
-    "zaken": [],
-    "besluiten": [],
-    "voorstel": true,
-    "stukken": [],
-    "link": null
-   },
-   {
-    "volgorde": 32,
-    "onderwerp": "Reactie op de gewijzigde motie van het lid Vermeer over een systeem van vroeg aanvragen van netcapaciteit voor woningbouwprojecten en landelijke normen voor netbewuste nieuwbouw (t.v.v. 29023-658)",
-    "noot": null,
-    "zaken": [
-     "2026Z11647"
-    ],
-    "besluiten": [
-     "Betrokken bij de stemming over de motie op 2 juni 2026."
-    ],
-    "voorstel": false,
-    "stukken": [],
-    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z11647&did=2026D26571"
-   },
-   {
-    "volgorde": 33,
-    "onderwerp": "Wijziging van de Kernenergiewet ten behoeve van bedrijfsduurverlenging van kerncentrale Borssele",
-    "noot": null,
-    "zaken": [
-     "2025Z19456",
-     "2026Z12183"
-    ],
-    "besluiten": [
-     "Reeds plenair behandeld.",
-     "Betrokken bij de verdere behandeling van het wetsvoorstel."
-    ],
-    "voorstel": false,
-    "stukken": [],
-    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025Z19456&did=2026D46191"
-   },
-   {
-    "volgorde": 34,
-    "onderwerp": "Aanpak afhandeling van schade aardbeving Geelbroek",
-    "noot": null,
-    "zaken": [
-     "2026Z11711"
-    ],
-    "besluiten": [
-     "Desgewenst betrokken bij het commissiedebat Mijnbouw op 3 juni 2026."
-    ],
-    "voorstel": false,
-    "stukken": [],
-    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z11711&did=2026D26708"
-   },
-   {
-    "volgorde": 35,
-    "onderwerp": "Schriftelijke appreciaties gewijzigde moties n.a.v. Tweeminutendebatten Waterstof, groen gas en andere energiedragers, Energieraad, Betaalbare energierekening voor huishoudens en Hernieuwbare energie ",
-    "noot": null,
-    "zaken": [
-     "2026Z12436"
-    ],
-    "besluiten": [
-     "Betrokken bij de stemmingen over de moties."
-    ],
-    "voorstel": false,
-    "stukken": [],
-    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z12436&did=2026D28261"
-   },
-   {
-    "volgorde": 37,
-    "onderwerp": "Verzoek om een wetgevingsoverleg over het wetsvoorstel Bijmengverplichting groen gas in september te houden.",
-    "noot": null,
-    "zaken": [
-     "2026Z13282"
-    ],
-    "besluiten": [
-     "Besloten wordt het wetsvoorstel Bijmengverplichting groen gas in een wetgevingsoverleg in september af te handelen (geen plenaire afronding)."
-    ],
-    "voorstel": false,
-    "stukken": [],
-    "link": null
-   },
-   {
-    "volgorde": 38,
-    "onderwerp": "Verzoek van het lid Kroger om de minister te verzoeken de Kamer te informeren over de uitkomsten van de VN-Klimaatonderhandelingen 2026 in Bonn, Duitsland  ",
-    "noot": null,
-    "zaken": [
-     "2026Z13283"
-    ],
-    "besluiten": [
-     "De minister zal worden verzocht de Kamer te informeren over de uitkomsten van de VN-Klimaatonderhandelingen 2026 in Bonn, Duitsland."
-    ],
-    "voorstel": false,
-    "stukken": [],
-    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z13283&did=2026D30301"
-   }
-  ],
-  "puntenTotaal": 33,
-  "bewindspersonen": [],
-  "voorzitter": null,
-  "agendaGewijzigd": "2026-06-17",
-  "deelnemers": [],
-  "zaal": null,
-  "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2025A06614",
-  "sectoren": [
-   "klimaat-energie"
-  ],
-  "besluitenlijst": {
-   "docId": "8edd3381-c6a0-4a9d-a64d-1229529dd068",
-   "id": "2026D30277",
-   "bestand": "PDF",
-   "titel": "Procedurevergadering Klimaat en Groene Groei",
-   "link": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2025A06614"
-  }
  },
  {
   "Id": "109ded14-25f2-4d88-994c-e5acd2483675",
@@ -110627,53 +110641,6 @@
   ]
  },
  {
-  "Id": "6ef5d99a-6c80-40ed-a5f8-06fe9be76714",
-  "Nummer": "2025A04098",
-  "Soort": "Commissiedebat",
-  "Onderwerp": "Landbouw- en Visserijraad (dec.) OMGEZET in een schriftelijk overleg met inbreng 5 december",
-  "Datum": "2025-12-09T17:00:00+01:00",
-  "Aanvangstijd": "2025-12-09T17:00:00+01:00",
-  "Eindtijd": "2025-12-09T20:00:00+01:00",
-  "Locatie": null,
-  "Status": "Geannuleerd",
-  "Voortouwnaam": "vaste commissie voor Landbouw, Visserij, Voedselzekerheid en Natuur",
-  "Voortouwafkorting": "LVVN",
-  "Besloten": false,
-  "Noot": null,
-  "agendapunten": [
-   {
-    "volgorde": 1,
-    "onderwerp": "Geannoteerde agenda van de Landbouw- en Visserijraad (december)",
-    "noot": null,
-    "stukken": []
-   }
-  ],
-  "agendaGewijzigd": "2025-05-19",
-  "bewindspersonen": [
-   {
-    "naam": "F.M. Wiersma",
-    "functie": "minister van Landbouw, Visserij, Voedselzekerheid en Natuur"
-   },
-   {
-    "naam": "J.F. Rummenie",
-    "functie": "staatssecretaris van Landbouw, Visserij, Voedselzekerheid en Natuur"
-   }
-  ],
-  "ministeries": [
-   "Landbouw, Visserij, Voedselzekerheid en Natuur"
-  ],
-  "voorzitter": {
-   "naam": "M. Aardema",
-   "fractie": "PVV"
-  },
-  "deelnemers": [],
-  "zaal": null,
-  "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2025A04098",
-  "sectoren": [
-   "natuur-stikstof-landbouw"
-  ]
- },
- {
   "Id": "3d20072b-a88a-45d8-bea4-285fae280b48",
   "Nummer": "2025A02395",
   "Soort": "Procedurevergadering",
@@ -111095,6 +111062,53 @@
    "titel": "Procedurevergadering Klimaat en Groene Groei",
    "link": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2025A02395"
   }
+ },
+ {
+  "Id": "6ef5d99a-6c80-40ed-a5f8-06fe9be76714",
+  "Nummer": "2025A04098",
+  "Soort": "Commissiedebat",
+  "Onderwerp": "Landbouw- en Visserijraad (dec.) OMGEZET in een schriftelijk overleg met inbreng 5 december",
+  "Datum": "2025-12-09T17:00:00+01:00",
+  "Aanvangstijd": "2025-12-09T17:00:00+01:00",
+  "Eindtijd": "2025-12-09T20:00:00+01:00",
+  "Locatie": null,
+  "Status": "Geannuleerd",
+  "Voortouwnaam": "vaste commissie voor Landbouw, Visserij, Voedselzekerheid en Natuur",
+  "Voortouwafkorting": "LVVN",
+  "Besloten": false,
+  "Noot": null,
+  "agendapunten": [
+   {
+    "volgorde": 1,
+    "onderwerp": "Geannoteerde agenda van de Landbouw- en Visserijraad (december)",
+    "noot": null,
+    "stukken": []
+   }
+  ],
+  "agendaGewijzigd": "2025-05-19",
+  "bewindspersonen": [
+   {
+    "naam": "F.M. Wiersma",
+    "functie": "minister van Landbouw, Visserij, Voedselzekerheid en Natuur"
+   },
+   {
+    "naam": "J.F. Rummenie",
+    "functie": "staatssecretaris van Landbouw, Visserij, Voedselzekerheid en Natuur"
+   }
+  ],
+  "ministeries": [
+   "Landbouw, Visserij, Voedselzekerheid en Natuur"
+  ],
+  "voorzitter": {
+   "naam": "M. Aardema",
+   "fractie": "PVV"
+  },
+  "deelnemers": [],
+  "zaal": null,
+  "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2025A04098",
+  "sectoren": [
+   "natuur-stikstof-landbouw"
+  ]
  },
  {
   "Id": "7b228b55-a6aa-4cc1-9c34-2d118006ddb0",
