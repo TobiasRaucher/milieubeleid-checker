@@ -224,7 +224,7 @@
     },
     kolommen: [
       { titel: true, kop: "Position paper van...", thCls: "ond", tdCls: "ond", tekst: (x) => x.organisatie || x.persoon },
-      { filter: "gesprek", tdCls: "uitslag", cel: (x) => esc(ppGesprek(x).Onderwerp || "") },
+      { filter: "gesprek", tdCls: "uitslag ministerie", cel: (x) => esc(ppGesprek(x).Onderwerp || "") },
       { filter: "commissie", tdCls: "uitslag ministerie", cel: (x) => esc(commissieNaam(ppGesprek(x))) },
       tagKolom((x, TH) => TH.act(ppGesprek(x))),
       { datum: true, kop: "Datum" },
