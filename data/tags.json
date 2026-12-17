@@ -592,7 +592,8 @@
         "tropical forest",
         "veluwe",
         "beheersubsid",
-        "geo-?engineering"
+        "geo-?engineering",
+        "zeggenschap waddeneilanden"
       ],
       "dossiers": [
         "^33576\\b"
@@ -660,7 +661,9 @@
         "uitstoot naar de lucht",
         "vuurwerk",
         "jaarwisseling",
-        "geo-?engineering"
+        "geo-?engineering",
+        "nationaal milieuprogramma",
+        "nederlanders tegen vervuiling"
       ],
       "dossiers": [
         "^28089\\b"
