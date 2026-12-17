@@ -417,10 +417,9 @@
     };
     // inbrengtermijnen staan in de tijdlijn op de dag van de deadline (Tobias, 13 dec 2026: een apart blok bovenin maakte de overgang onoverzichtelijk)
     if (!aan) { for (const i of items) voeg(i.datum, i); if (!terug) voeg(VANDAAG, null); }
-    // recessen (data/recessen.json): een rij op de eerste dag in beeld, buiten filters en tellingen
+    // recessen (data/recessen.json): alleen in de weekkop, geen eigen rij (Tobias, 17 dec 2026); een week van een reces staat er ook zonder vergaderingen
     const recessen = S.data.recessen || { recessen: [] };
-    const recesRij = new Map();
-    if (!aan) for (const r of recessen.recessen) if (terug ? r.van < VANDAAG && r.tot >= start : r.tot >= VANDAAG) { const dag = terug ? r.van : r.van > VANDAAG ? r.van : VANDAAG; recesRij.set(dag, r); voeg(dag, null); for (let w = maandagVan(dag); w <= r.tot; w = plusDagen(w, 7)) if (!weken.has(w)) weken.set(w, new Map()); }
+    if (!aan) for (const r of recessen.recessen) if (terug ? r.van < VANDAAG && r.tot >= start : r.tot >= VANDAAG) { const dag = terug ? r.van : r.van > VANDAAG ? r.van : VANDAAG; for (let w = maandagVan(dag); w <= r.tot; w = plusDagen(w, 7)) if (!weken.has(w)) weken.set(w, new Map()); }
     const dezeWeek = maandagVan(VANDAAG);
     const volgorde = (a, b) => (terug ? b.localeCompare(a) : a.localeCompare(b));
     // een regel: tijd (met Eerstvolgend), inhoud (meta met onderwerpen, titel) en rechts de uitklapknop; de uitgeklapte inhoud over de volle breedte
@@ -448,8 +447,6 @@
         ${live ? `<div class="tl-live"><a href="https://debatdirect.tweedekamer.nl/" target="_blank" rel="noopener">Live op Debat Direct</a></div>` : ""}
         ${extra}</li>`;
     };
-    const recesHtml = (r) => `<li class="tl-item"><div class="tl-tijd"></div><div class="tl-inhoud"><div class="tl-titel"><a href="${esc(recessen.bron)}" target="_blank" rel="noopener">${esc(r.naam)}</a></div>
-      <div class="tl-meta"><span class="tag">Reces</span><span>t/m ${dagKort(r.tot)} ${r.tot.slice(0, 4)}</span></div></div></li>`;
     const weekHtml = [...weken.entries()].sort((a, b) => volgorde(a[0], b[0])).map(([w, dagen]) => {
       const eind = plusDagen(w, 6);
       const label = w === dezeWeek ? "Deze week" : w === plusDagen(dezeWeek, 7) ? "Volgende week" : w === plusDagen(dezeWeek, -7) ? "Vorige week" : "";
@@ -463,7 +460,7 @@
           const klaar = isV && l.every((i) => (!i.gepland && !i.eigen) || nuVoorbij(i, nu));
           return `<div class="tl-dag ${isV ? "vandaag" : ""}${klaar ? " klaar" : ""} ${dag < VANDAAG ? "verleden" : ""}" ${isV ? 'id="vandaag"' : ""}>
             <div class="tl-datum"><span class="dag">${dagKort(dag)}</span>${isV ? `<span class="vandaag-label">Vandaag</span>` : ""}</div>
-            <ul class="tl-lijst">${recesRij.has(dag) ? recesHtml(recesRij.get(dag)) : ""}${l.length || recesRij.has(dag) ? l.sort(opK).map(regel).join("") : `<li class="tl-item leeg muted">${afGefilterd() ? "Niets met deze filters vandaag" : "Geen vergaderingen vandaag"}</li>`}</ul>
+            <ul class="tl-lijst">${l.length ? l.sort(opK).map(regel).join("") : `<li class="tl-item leeg muted">${afGefilterd() ? "Niets met deze filters vandaag" : "Geen vergaderingen vandaag"}</li>`}</ul>
           </div>`;
         }).join("")}
       </section>`;

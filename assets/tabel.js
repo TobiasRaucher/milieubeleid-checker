@@ -31,10 +31,11 @@
   };
   // van(rij, TH): de tags van een rij; de kolom toont S.TH, het filter kiest op S.TH.alle (ook de thema's, voor links als #agenda?onderwerp=<thema>)
   const tagKolom = (van) => ({ filter: "onderwerp", tdCls: "tags hide-sm", cel: (z) => { const l = van(z, S.TH); return l.length ? tagCel(l) : leegCel("Geen onderwerp"); } });
-  // het menu toont de 38 tags onder de naam van hun thema; een thema zelf staat er alleen als het gekozen is (gekozen = aangevinkt of in het adres)
+  // het menu toont elk thema als keuze (het hele thema; Tobias, 17 dec 2026) met zijn tags ingesprongen eronder; een thema met één tag
+  // toont alleen het thema, tenzij die tag gekozen is (gekozen = aangevinkt of in het adres)
   const onderwerpFilter = (tagsVan, alleVan) => ({ label: "Onderwerp", tags: tagsVan, waarden: (z) => (tagsVan(z).length ? alleVan(z) : [...alleVan(z), ""]),
-    orde: (vs, tel, gekozen = []) => [...S.T.lijst.map((t) => t.slug), ""].filter((v) => vs.has(v)).concat(gekozen.filter((v) => v && vs.has(v) && isThema(v))).sort((a, b) => plek(a) - plek(b)),
-    tekst: (v) => esc(v ? S.T.naam(v) : "Geen onderwerp"), groep: (v) => (v ? S.T.naam(S.T.thema(v)?.thema) : "Overig") });
+    orde: (vs, tel, gekozen = []) => [...MRTags.THEMAS.map((t) => t.slug), ...S.T.lijst.map((t) => t.slug), ""].filter((v) => vs.has(v) && (!v || isThema(v) || gekozen.includes(v) || S.T.lijst.filter((t) => t.thema === S.T.thema(v).thema).length > 1)).sort((a, b) => plek(a) - plek(b)),
+    tekst: (v) => esc(v ? S.T.naam(v) : "Geen onderwerp"), groep: (v) => (v ? S.T.naam(S.T.thema(v)?.thema) : "Overig"), kop: (v) => !!v && isThema(v) });
   const isThema = (v) => S.T.thema(v)?.thema === v;
   // volgorde van het menu: per thema, het thema zelf voorop, dan zijn tags; "Geen onderwerp" onderaan
   const plek = (v) => { if (!v) return 1e4; const t = S.T.thema(v); return S.T.thema(t.thema).volgorde * 100 + (isThema(v) ? 0 : 1 + t.volgorde); };
@@ -97,7 +98,7 @@
       return `<details class="facet${open === k ? " al-open" : ""}" data-f="${k}"${open === k ? " open" : ""}>
         <summary>${esc(f.label)}${n ? ` <span class="facet-n">${n}</span>` : ""}</summary>
         <div class="facet-menu" role="group" aria-label="${esc(f.label)}">${f.orde(new Set(tel.keys()), tel, w.st[k]).map((v, i, l) =>
-          `${f.groep && f.groep(v) && (!i || f.groep(l[i - 1]) !== f.groep(v)) ? `<p class="tab-groepkop">${esc(f.groep(v))}</p>` : ""}<label${tel.get(v) ? "" : ' class="nul"'}><input type="checkbox" id="wf-${k}-${i}" data-f="${k}" value="${esc(v)}"${w.st[k].includes(v) ? " checked" : ""}><span>${f.tekst(v)}</span><span class="n">${nl(tel.get(v) || 0)}</span></label>`).join("") || `<div class="muted small">Geen waarden</div>`}</div></details>`;
+          `${f.groep && f.groep(v) && (!i || f.groep(l[i - 1]) !== f.groep(v)) && !f.kop?.(v) ? `<p class="tab-groepkop">${esc(f.groep(v))}</p>` : ""}<label class="${[tel.get(v) ? "" : "nul", f.kop ? (f.kop(v) ? "kop" : v ? "sub" : "") : ""].filter(Boolean).join(" ")}"><input type="checkbox" id="wf-${k}-${i}" data-f="${k}" value="${esc(v)}"${w.st[k].includes(v) ? " checked" : ""}><span>${f.tekst(v)}</span><span class="n">${nl(tel.get(v) || 0)}</span></label>`).join("") || `<div class="muted small">Geen waarden</div>`}</div></details>`;
     };
     // werkbalk (Agenda): alle filters naast elkaar; tabel: elk filter in de kop van zijn kolom
     if (fe.id === "wfacetten") fe.innerHTML = Object.entries(w.filters).map(facet).join("");

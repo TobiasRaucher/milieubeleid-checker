@@ -407,6 +407,9 @@ button.tchip[aria-pressed="true"] { background: var(--accent); border-color: var
 .facet-menu label:has(input:checked), .facet-menu label:has(input:checked) .status { font-weight: 600; }
 .facet-menu label:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: -2px; }
 .facet-menu label > span:first-of-type { flex: 1; }
+/* Onderwerp: het thema is een keuze (het hele thema), zijn onderwerpen springen in tot onder de naam van het thema; 8 boven elk volgend thema */
+.facet-menu label.sub { padding-left: 48px; }
+.facet-menu label.kop:not(:first-child) { margin-top: 8px; }
 .facet-menu .n { color: var(--muted); font-size: var(--t-16); letter-spacing: 0; }
 .facet-menu input { accent-color: var(--accent); width: 20px; height: 20px; margin: 0; align-self: center; }
 .facet-menu .status { font-size: var(--t-20); letter-spacing: var(--sp-20); font-weight: 400; }
