@@ -1,5 +1,30 @@
 [
  {
+  "datum": "2027-01-12",
+  "delen": [
+   {
+    "soort": "Vragenuur",
+    "nummer": "2026A09595",
+    "tijd": "14:00",
+    "eind": "15:00",
+    "status": "Gepland",
+    "aantal": 0,
+    "punten": [],
+    "video": null
+   },
+   {
+    "soort": "Regeling van werkzaamheden",
+    "nummer": "2026A09596",
+    "tijd": "15:00",
+    "eind": "15:45",
+    "status": "Gepland",
+    "aantal": 0,
+    "punten": [],
+    "video": null
+   }
+  ]
+ },
+ {
   "datum": "2026-12-15",
   "delen": [
    {

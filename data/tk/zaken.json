@@ -72,7 +72,15 @@
    }
   ],
   "ministerie": null,
-  "besluiten": [],
+  "besluiten": [
+   {
+    "soort": null,
+    "tekst": null,
+    "stemmingssoort": null,
+    "datum": "2027-01-14",
+    "stemmen": []
+   }
+  ],
   "uitslag": "in behandeling",
   "stemtelling": null,
   "sectoren": [
@@ -47316,7 +47324,7 @@
   "citeertitel": null,
   "gestartOp": "2026-10-26",
   "vergaderjaar": "2026-2027",
-  "afgedaan": false,
+  "afgedaan": true,
   "kabinetsappreciatie": "Ontijdig",
   "behandelstatus": null,
   "dossiers": [

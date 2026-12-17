@@ -1,5 +1,34 @@
 [
  {
+  "id": "2026D67319",
+  "docId": "b1b22b43-fd04-49ed-aacf-19512a9780dc",
+  "bestand": "DOCX",
+  "soort": "Antwoord schriftelijke vragen",
+  "datum": "2026-12-17",
+  "titel": null,
+  "onderwerp": "Antwoord op vragen van het lid Zalinyan over ‘gerommel en gesjoemel’ met inleverpunten voor statiegeld",
+  "zaak": null,
+  "ministerie": "Klimaat en Groene Groei",
+  "ondertekenaar": "S. van Veldhoven-van der Meer",
+  "functie": "minister van Klimaat en Groene Groei",
+  "kamerstuk": null,
+  "dossiers": [],
+  "sectoren": [
+   "circulair-vervuiling",
+   "klimaat-energie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/detail?did=2026D67319",
+  "bijlagen": [
+   {
+    "id": "2026D67320",
+    "titel": "Beslisnota bij Antwoord op vragen van het lid Zalinyan over ‘gerommel en gesjoemel’ met inleverpunten voor statiegeld",
+    "bestand": "PDF",
+    "docId": "4f8a7737-10e9-47d2-bd34-64d472b7ca8d",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D67320"
+   }
+  ]
+ },
+ {
   "id": "2026D67306",
   "docId": "60f3fada-bbe9-458a-96b1-e4ae42299fb1",
   "bestand": "DOCX",
@@ -4931,7 +4960,7 @@
  {
   "id": "2026D60375",
   "docId": "474c31cd-02fb-44ea-a806-368f1f49e748",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "soort": "Antwoord schriftelijke vragen",
   "datum": "2026-11-24",
   "titel": null,
@@ -5414,7 +5443,7 @@
  {
   "id": "2026D60385",
   "docId": "0bee7e8b-714c-48ad-8f67-f460c2a165b1",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "soort": "Antwoord schriftelijke vragen",
   "datum": "2026-11-24",
   "titel": null,

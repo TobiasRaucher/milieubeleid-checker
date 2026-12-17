@@ -1187,6 +1187,46 @@
   "besluitenlijst": null
  },
  {
+  "Id": "b864196d-9919-46b6-bdab-181338b440bd",
+  "Nummer": "2026A09599",
+  "Soort": "Commissiedebat",
+  "Onderwerp": "Milieuraad op 15 juni 2027",
+  "Datum": "2027-06-02T14:00:00+02:00",
+  "Aanvangstijd": "2027-06-02T14:00:00+02:00",
+  "Eindtijd": "2027-06-02T17:00:00+02:00",
+  "Locatie": null,
+  "Status": "Gepland",
+  "Voortouwnaam": "vaste commissie voor Infrastructuur en Waterstaat",
+  "Voortouwafkorting": "I&W",
+  "Besloten": false,
+  "Noot": null,
+  "agendapunten": [
+   {
+    "volgorde": 1,
+    "onderwerp": "Geannoteerde agenda Milieuraad op 15 juni 2027",
+    "noot": "Nog te ontvangen",
+    "stukken": []
+   }
+  ],
+  "agendaGewijzigd": "2026-12-17",
+  "bewindspersonen": [
+   {
+    "naam": "A.W.H. Bertram",
+    "functie": "staatssecretaris van Infrastructuur en Waterstaat"
+   }
+  ],
+  "ministeries": [
+   "Infrastructuur en Waterstaat"
+  ],
+  "voorzitter": null,
+  "deelnemers": [],
+  "zaal": "Suze Groenewegzaal",
+  "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A09599",
+  "sectoren": [
+   "circulair-vervuiling"
+  ]
+ },
+ {
   "Id": "edd1dad5-31fc-45db-befe-f1c68bd7d19a",
   "Nummer": "2026A06809",
   "Soort": "Procedurevergadering",
@@ -2697,6 +2737,46 @@
   "besluitenlijst": null
  },
  {
+  "Id": "af9cec8b-59cb-43fe-8772-39e89d692926",
+  "Nummer": "2026A09597",
+  "Soort": "Commissiedebat",
+  "Onderwerp": "Milieuraad op 12 maart 2027",
+  "Datum": "2027-03-09T16:30:00+01:00",
+  "Aanvangstijd": "2027-03-09T16:30:00+01:00",
+  "Eindtijd": "2027-03-09T19:30:00+01:00",
+  "Locatie": null,
+  "Status": "Gepland",
+  "Voortouwnaam": "vaste commissie voor Infrastructuur en Waterstaat",
+  "Voortouwafkorting": "I&W",
+  "Besloten": false,
+  "Noot": "<br /><em>Indien u een tweeminutendebat inclusief stemmingen wenst te hebben voorafgaand aan de Milieuraad, dan dient u een vooraankondiging te doen tijdens de Regeling van Werkzaamheden van dinsdag 9 maart.</em><br /> ",
+  "agendapunten": [
+   {
+    "volgorde": 1,
+    "onderwerp": "Geannoteerde agenda Milieuraad op 12 maart 2027",
+    "noot": "Nog te ontvangen",
+    "stukken": []
+   }
+  ],
+  "agendaGewijzigd": "2026-12-17",
+  "bewindspersonen": [
+   {
+    "naam": "A.W.H. Bertram",
+    "functie": "staatssecretaris van Infrastructuur en Waterstaat"
+   }
+  ],
+  "ministeries": [
+   "Infrastructuur en Waterstaat"
+  ],
+  "voorzitter": null,
+  "deelnemers": [],
+  "zaal": "Suze Groenewegzaal",
+  "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A09597",
+  "sectoren": [
+   "circulair-vervuiling"
+  ]
+ },
+ {
   "Id": "cc162684-c1cb-4a7e-8191-07d8327e768f",
   "Nummer": "2026A06974",
   "Soort": "Procedurevergadering",
@@ -3002,7 +3082,7 @@
   "Onderwerp": "Procedurevergadering Infrastructuur en Waterstaat",
   "Datum": "2027-02-17T11:00:00+01:00",
   "Aanvangstijd": "2027-02-17T11:00:00+01:00",
-  "Eindtijd": "2027-02-17T12:00:00+01:00",
+  "Eindtijd": "2027-02-17T11:30:00+01:00",
   "Locatie": null,
   "Status": "Gepland",
   "Voortouwnaam": "vaste commissie voor Infrastructuur en Waterstaat",
@@ -4568,19 +4648,66 @@
   ]
  },
  {
+  "Id": "f80858ac-06ed-402a-b3b2-07d55865e5d2",
+  "Nummer": "2026A08812",
+  "Soort": "Inbreng schriftelijk overleg",
+  "Onderwerp": "Informele Raad Algemene Zaken (Cohesie) d.d. 2-3 februari 2027",
+  "Datum": "2027-01-25T12:00:00+01:00",
+  "Aanvangstijd": "2027-01-25T12:00:00+01:00",
+  "Eindtijd": "2027-01-25T12:00:00+01:00",
+  "Locatie": null,
+  "Status": "Gepland",
+  "Voortouwnaam": "vaste commissie voor Europese Zaken",
+  "Voortouwafkorting": "EU",
+  "Besloten": true,
+  "Noot": null,
+  "agendapunten": [
+   {
+    "volgorde": 1,
+    "onderwerp": "Verslag van de informele Raad Algemene Zaken - Cohesie van 14-15 september 2026 ",
+    "noot": null,
+    "stukken": [
+     {
+      "kamerstuk": "21501-08-1062",
+      "soort": "Brief regering",
+      "datum": "2026-10-12",
+      "onderwerp": "Verslag van de informele Raad Algemene Zaken - Cohesie van 14-15 september 2026 ",
+      "ondertekenaar": "H.G. Herbert",
+      "functie": "minister van Economische Zaken en Klimaat",
+      "zaak": "2026Z22004",
+      "document": "2026D50669",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z22004&did=2026D50669"
+     }
+    ]
+   }
+  ],
+  "agendaGewijzigd": "2026-11-26",
+  "bewindspersonen": [],
+  "ministeries": [
+   "Economische Zaken en Klimaat"
+  ],
+  "voorzitter": null,
+  "deelnemers": [],
+  "zaal": null,
+  "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A08812",
+  "sectoren": [
+   "europa"
+  ]
+ },
+ {
   "Id": "b8ef759e-41dc-4376-93aa-9c41e5e174b5",
   "Nummer": "2026A06533",
   "Soort": "Notaoverleg",
   "Onderwerp": "Notaoverleg over de initiatiefnota van het lid Kröger inzake een isolatie-offensief (36729) ",
-  "Datum": "2027-01-25T14:00:00+01:00",
-  "Aanvangstijd": "2027-01-25T14:00:00+01:00",
-  "Eindtijd": "2027-01-25T18:00:00+01:00",
+  "Datum": "2027-01-25T10:00:00+01:00",
+  "Aanvangstijd": "2027-01-25T10:00:00+01:00",
+  "Eindtijd": "2027-01-25T14:00:00+01:00",
   "Locatie": null,
   "Status": "Gepland",
   "Voortouwnaam": "vaste commissie voor Volkshuisvesting en Ruimtelijke Ordening",
   "Voortouwafkorting": "VRO",
   "Besloten": false,
-  "Noot": "<strong>2e Herziene convocatie</strong><br />(i.v.m. aangepaste spreektijden*)<br /><br />Spreektijden 1ste en 2de termijn: <ul><li>D66: 7 en 3 minuten</li><li>VVD: 7 en 3 minuten</li><li>PRO: 6 en 3 minuten</li><li>PVV: 6 en 3 minuten</li><li>CDA: 6 en 3 minuten</li><li>JA21: 5 en 2 minuten</li><li>FVD: 4 en 2 minuten</li><li>Groep Markuszower: 4 en 2 minuten</li><li>DENK: 3 en 2 minuten</li><li>SGP: 3 en 2 minuten</li><li>PvdD: 3 en 2 minuten</li><li>CU: 3 en 2 minuten</li><li>SP: 3 en 2 minuten</li><li>BBB: 3 en 2 minuten</li><li>50PLUS: 3 en 2 minuten</li><li>Volt: 3 en 1 minuten</li><li>Lid Keijzer: 3 en 1 minuten</li></ul>",
+  "Noot": "<strong>3e Herziene convocatie</strong><br />(i.v.m. wijzing tijdstip*)<br /><br />Spreektijden 1ste en 2de termijn: <ul><li>D66: 7 en 3 minuten</li><li>VVD: 7 en 3 minuten</li><li>PRO: 6 en 3 minuten</li><li>PVV: 6 en 3 minuten</li><li>CDA: 6 en 3 minuten</li><li>JA21: 5 en 2 minuten</li><li>FVD: 4 en 2 minuten</li><li>Groep Markuszower: 4 en 2 minuten</li><li>DENK: 3 en 2 minuten</li><li>SGP: 3 en 2 minuten</li><li>PvdD: 3 en 2 minuten</li><li>CU: 3 en 2 minuten</li><li>SP: 3 en 2 minuten</li><li>BBB: 3 en 2 minuten</li><li>50PLUS: 3 en 2 minuten</li><li>Volt: 3 en 1 minuten</li><li>Lid Keijzer: 3 en 1 minuten</li></ul>",
   "agendapunten": [
    {
     "volgorde": 1,
@@ -4635,53 +4762,6 @@
   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A06533",
   "sectoren": [
    "ruimte-mobiliteit"
-  ]
- },
- {
-  "Id": "f80858ac-06ed-402a-b3b2-07d55865e5d2",
-  "Nummer": "2026A08812",
-  "Soort": "Inbreng schriftelijk overleg",
-  "Onderwerp": "Informele Raad Algemene Zaken (Cohesie) d.d. 2-3 februari 2027",
-  "Datum": "2027-01-25T12:00:00+01:00",
-  "Aanvangstijd": "2027-01-25T12:00:00+01:00",
-  "Eindtijd": "2027-01-25T12:00:00+01:00",
-  "Locatie": null,
-  "Status": "Gepland",
-  "Voortouwnaam": "vaste commissie voor Europese Zaken",
-  "Voortouwafkorting": "EU",
-  "Besloten": true,
-  "Noot": null,
-  "agendapunten": [
-   {
-    "volgorde": 1,
-    "onderwerp": "Verslag van de informele Raad Algemene Zaken - Cohesie van 14-15 september 2026 ",
-    "noot": null,
-    "stukken": [
-     {
-      "kamerstuk": "21501-08-1062",
-      "soort": "Brief regering",
-      "datum": "2026-10-12",
-      "onderwerp": "Verslag van de informele Raad Algemene Zaken - Cohesie van 14-15 september 2026 ",
-      "ondertekenaar": "H.G. Herbert",
-      "functie": "minister van Economische Zaken en Klimaat",
-      "zaak": "2026Z22004",
-      "document": "2026D50669",
-      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z22004&did=2026D50669"
-     }
-    ]
-   }
-  ],
-  "agendaGewijzigd": "2026-11-26",
-  "bewindspersonen": [],
-  "ministeries": [
-   "Economische Zaken en Klimaat"
-  ],
-  "voorzitter": null,
-  "deelnemers": [],
-  "zaal": null,
-  "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A08812",
-  "sectoren": [
-   "europa"
   ]
  },
  {
@@ -5500,6 +5580,67 @@
   ]
  },
  {
+  "Id": "8358c4c3-6a21-4f89-86ba-60f16633e376",
+  "Nummer": "2026A07156",
+  "Soort": "Procedurevergadering",
+  "Onderwerp": "Procedurevergadering Binnenlandse Zaken",
+  "Datum": "2027-01-14T13:00:00+01:00",
+  "Aanvangstijd": "2027-01-14T13:00:00+01:00",
+  "Eindtijd": "2027-01-14T13:45:00+01:00",
+  "Locatie": null,
+  "Status": "Gepland",
+  "Voortouwnaam": "vaste commissie voor Binnenlandse Zaken",
+  "Voortouwafkorting": "BiZa",
+  "Besloten": false,
+  "Noot": null,
+  "agendapunten": [
+   {
+    "volgorde": 1,
+    "onderwerp": "Brievenlijst particulieren",
+    "noot": null,
+    "zaken": [],
+    "besluiten": [],
+    "voorstel": true,
+    "stukken": [],
+    "link": null
+   },
+   {
+    "volgorde": 2,
+    "onderwerp": "Brievenlijst organisaties",
+    "noot": null,
+    "zaken": [],
+    "besluiten": [],
+    "voorstel": true,
+    "stukken": [],
+    "link": null
+   },
+   {
+    "volgorde": 10,
+    "onderwerp": "Wijziging van de Financiële-verhoudingswet, de Wet financiën openbare lichamen Bonaire, Sint Eustatius en Saba en enkele andere wetten in verband met de herziening van het uitkeringsstelsel (Wet herziening uitkeringsstelsel financiële verhoudingen)",
+    "noot": null,
+    "zaken": [
+     "2026Z28759",
+     "2026Z15858"
+    ],
+    "besluiten": [],
+    "voorstel": true,
+    "stukken": [],
+    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z28759&did=2026D66823"
+   }
+  ],
+  "puntenTotaal": 11,
+  "bewindspersonen": [],
+  "voorzitter": null,
+  "agendaGewijzigd": "2026-12-17",
+  "deelnemers": [],
+  "zaal": null,
+  "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A07156",
+  "sectoren": [
+   "ruimte-mobiliteit"
+  ],
+  "besluitenlijst": null
+ },
+ {
   "Id": "bb72eb53-64b3-4fc8-b924-d07c165f4838",
   "Nummer": "2026A09405",
   "Soort": "Gesprek",
@@ -5585,12 +5726,36 @@
     "voorstel": true,
     "stukken": [],
     "link": null
+   },
+   {
+    "volgorde": 13,
+    "onderwerp": "Voorstel van wet van het lid Claassen tot wijziging van de Omgevingswet inzake de sturing op de samenstelling van de woningbouwprogrammering (Wet stimulering nieuwbouw en leefbaarheid (SNEL))",
+    "noot": null,
+    "zaken": [
+     "2026Z28839"
+    ],
+    "besluiten": [],
+    "voorstel": true,
+    "stukken": [],
+    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z28839&did=2026D67076"
+   },
+   {
+    "volgorde": 14,
+    "onderwerp": "Toekenning aanvraag Sociaal Klimaatfonds",
+    "noot": null,
+    "zaken": [
+     "2026Z28823"
+    ],
+    "besluiten": [],
+    "voorstel": true,
+    "stukken": [],
+    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z28823&did=2026D66977"
    }
   ],
-  "puntenTotaal": 10,
+  "puntenTotaal": 14,
   "bewindspersonen": [],
   "voorzitter": null,
-  "agendaGewijzigd": "2026-12-15",
+  "agendaGewijzigd": "2026-12-17",
   "deelnemers": [],
   "zaal": null,
   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A06964",
@@ -6358,11 +6523,6 @@
    {
     "naam": "D.J. van den Berg",
     "fractie": "JA21",
-    "functie": "Tweede Kamerlid"
-   },
-   {
-    "naam": "L.A.J.M. Dassen",
-    "fractie": "Volt",
     "functie": "Tweede Kamerlid"
    },
    {
@@ -7786,7 +7946,7 @@
    {
     "volgorde": 58,
     "onderwerp": "Geplande commissieactiviteiten",
-    "noot": "Voorstel: Ter informatie.\nProcedurevergaderingenProcedurevergaderingen t/m juli 2027\nwo 17-02-2027 12.00 - 13.00 Strategische procedurevergadering Infrastructuur en Waterstaat\nOverig\nwo 16-12-2026 13.00 - 17.00 Commissiedebat Verkeersveiligheid (4u, 5m)wo 06-01 t/m vr 08-01 Werkbezoek Kennisthema Gratis openbaar vervoer (Luxemburg)*\ndo 21-01-2027 14.00 - 16.15 Rondetafelgesprek EU-pakket Klimaatweerbaarheid*wo 27-01-2027 14.00 - 17.00 Commissiedebat Duurzaam vervoer (3u, 4m)\nwo 10-02-2027 10.00 - 13.00 Commissiedebat Maritiem (3u, 4m)\nwo 03-03-2027 13.00 - 16.00 Commissiedebat Wadden (3u, 4m)\nwo 10-03-2027 13.00 - 16.00 Commissiedebat Leefomgeving (3u, 4m)\nma 22-03-2027 13.30 - 17.00 Werkbezoek Veiligheid Schiphol (o.v.b.)*\nwo 24-03-2027 13.00 - 16.00 Commissiedebat Strategische keuzes bereikbaarheid (3u, 4m)*\nwo 14-04-2027 13.00 - 17.00 Commissiedebat Luchtvaart (4u, 5m)\ndo 22-04-2027 13.00 - 16.00 Commissiedebat Openbaar vervoer en taxi (3u, 4m)\ndi 27-04-2027 - vr 30-04-2027 Werkbezoek Militaire mobiliteit aan Polen en Zweden*\nwo 12-05-2027 13.00 - 17.00 Commissiedebat Externe veiligheid (4u, 5m)\nwo 19-05-2027 13.00 - 17.00 Commissiedebat Verkeersveiligheid (4u, 5m)\nwo 26-05-2027 13.00 - 17.00 Commissiedebat Spoor (4u, 5m)*\ndo 03-06-2027 10.00 - 13.00 Commissiedebat Spoorveiligheid en ERTMS (3u, 4m)*\nwo 16-06-2027 13.00 - 17.00 Commissiedebat Water (5u, 5m)*\ndo 24-06-2027 13.00 - 16.00 Wetgevingsoverleg Jaarverslagen Infrastructuur en Waterstaat (3u, spreektijd volgt)*\nwo 30-06-2027 12.30 - 17.30 Commissiedebat MIRT (5u, 5m)*\n*Ten behoeve van deze activiteit zal een stafnotitie/reader/wetgevingsrapport/EU-signalering worden verspreid.",
+    "noot": "Besluit: Ter informatie.\nProcedurevergaderingenProcedurevergaderingen t/m juli 2027\nwo 17-02-2027 11.30 - 13.00 Strategische procedurevergadering Infrastructuur en Waterstaat\nOverigwo 06-01 t/m vr 08-01 Werkbezoek Kennisthema Gratis openbaar vervoer (Luxemburg)*\ndo 21-01-2027 14.00 - 16.15 Rondetafelgesprek EU-pakket Klimaatweerbaarheid*wo 27-01-2027 14.00 - 17.00 Commissiedebat Duurzaam vervoer (3u, 4m)\nma 08-02-2027 15.00 - 20.00 Notaoverleg Klimaatadaptatie (5u incl. dinerpauze, spreektijden naar fractiegrootte - zie convocatie)*\nwo 10-02-2027 10.00 - 13.00 Commissiedebat Maritiem (3u, 4m)\nwo 03-03-2027 13.00 - 16.00 Commissiedebat Wadden (3u, 4m)\ndi 09-03-2027 16.30 - 19.30 Commissiedebat Milieuraad 12 maart 2027 (3u, 4m)\nwo 10-03-2027 13.00 - 16.00 Commissiedebat Leefomgeving (3u, 4m)\nma 22-03-2027 13.30 - 17.00 Werkbezoek Veiligheid Schiphol (o.v.b.)*\nwo 24-03-2027 13.00 - 16.00 Commissiedebat Strategische keuzes bereikbaarheid (3u, 4m)*\nwo 14-04-2027 13.00 - 17.00 Commissiedebat Luchtvaart (4u, 5m)\ndo 22-04-2027 13.00 - 16.00 Commissiedebat Openbaar vervoer en taxi (3u, 4m)\ndi 27-04-2027 - vr 30-04-2027 Werkbezoek Militaire mobiliteit aan Polen en Zweden*\nwo 12-05-2027 13.00 - 17.00 Commissiedebat Externe veiligheid (4u, 5m)\nwo 19-05-2027 13.00 - 17.00 Commissiedebat Verkeersveiligheid (4u, 5m)\ndi 25-05-2027 16.30 - 19.30 Commissiedebat Transportraad op 3 juni 2027 (3u, 4m)*\nwo 26-05-2027 13.00 - 17.00 Commissiedebat Spoor (4u, 5m)*\nwo 02-06-2027 14.00 - 17.00 Commissiedebat Milieuraad 15 juni 2027 (3u, 4m)*\ndo 03-06-2027 10.00 - 13.00 Commissiedebat Spoorveiligheid en ERTMS (3u, 4m)*\nwo 16-06-2027 13.00 - 17.00 Commissiedebat Water (5u, 5m)*\ndo 24-06-2027 13.00 - 16.00 Wetgevingsoverleg Jaarverslagen Infrastructuur en Waterstaat (3u, spreektijd volgt)*\nwo 30-06-2027 12.30 - 17.30 Commissiedebat MIRT (5u, 5m)*\n*Ten behoeve van deze activiteit zal een stafnotitie/reader/wetgevingsrapport/EU-signalering worden verspreid.",
     "zaken": [],
     "besluiten": [],
     "voorstel": true,
@@ -7796,7 +7956,7 @@
    {
     "volgorde": 59,
     "onderwerp": "Ongeplande commissieactiviteiten",
-    "noot": "Besluit: Ter informatie.\nNoot: Dit betreft activiteiten waartoe de commissie reeds heeft besloten, maar waarvoor nog geen datum is gepland.\nCommissiedebatten/notaoverleggen/wetgevingsoverleggen\n- Commissiedebat Verduurzaming luchtvaart (9 brieven, uitgesteld tot kort na kerstreces)\n- Commissiedebatten Milieu- en Transportraden eerste helft 2027 (worden op korte termijn ingepland)\nOverige commissieactiviteiten\n- Technische briefing door het RIVM en de GGD over geurhinder van de veehouderij\n- Technische briefing Alternatieve openbaarvervoersstructuren (februari/maart 2027)\n- Rondetafelgesprek Alternatieve openbaarvervoersstructuren (februari/maart 2027; vbg Schutz en De Hoop)\n- Rondetafelgesprek Geurhinder in de veehouderij (na ontvangst ontwerpbesluit tot wijziging van het Besluit kwaliteit leefomgeving; vbg: Kostić en Bikkers)\n- Gesprek met eurocommissaris Tzitzikostas\n- Werkbezoek Onderhoudsopgave infrastructuur (voorjaar 2027; vbg Boelsma-Hoekstra en Van der Plas)\nIndien u ter voorbereiding op een gepland of ongepland commissiedebat extra informatie wenst, kunt u dat bij dit agendapunt aangeven.\nDe staf kan bijvoorbeeld een technische briefing van een externe partij of een stafbriefing organiseren of een stafnotitie opstellen.\nN.b. Een technische briefing zal georganiseerd worden als de commissie hiermee instemt én indien minimaal vier leden zich aanmelden. Aanmelding is niet vrijblijvend; leden die onverhoopt verhinderd zijn dienen voor vervanging te zorgen.",
+    "noot": "Besluit: Ter informatie.\nNoot: Dit betreft activiteiten waartoe de commissie reeds heeft besloten, maar waarvoor nog geen datum is gepland.\nCommissiedebatten/notaoverleggen/wetgevingsoverleggen\n- Commissiedebat Verduurzaming luchtvaart (9 brieven, uitgesteld tot kort na kerstreces)\nOverige commissieactiviteiten\n- Technische briefing door het RIVM en de GGD over geurhinder van de veehouderij\n- Technische briefing Alternatieve openbaarvervoersstructuren (februari/maart 2027)\n- Rondetafelgesprek Alternatieve openbaarvervoersstructuren (februari/maart 2027; vbg Schutz en De Hoop)\n- Rondetafelgesprek Geurhinder in de veehouderij (na ontvangst ontwerpbesluit tot wijziging van het Besluit kwaliteit leefomgeving; vbg: Kostić en Bikkers)\n- Gesprek met eurocommissaris Tzitzikostas\n- Werkbezoek Onderhoudsopgave infrastructuur (voorjaar 2027; vbg Boelsma-Hoekstra en Van der Plas)\nIndien u ter voorbereiding op een gepland of ongepland commissiedebat extra informatie wenst, kunt u dat bij dit agendapunt aangeven.\nDe staf kan bijvoorbeeld een technische briefing van een externe partij of een stafbriefing organiseren of een stafnotitie opstellen.\nN.b. Een technische briefing zal georganiseerd worden als de commissie hiermee instemt én indien minimaal vier leden zich aanmelden. Aanmelding is niet vrijblijvend; leden die onverhoopt verhinderd zijn dienen voor vervanging te zorgen.",
     "zaken": [],
     "besluiten": [],
     "voorstel": true,
@@ -7806,7 +7966,7 @@
    {
     "volgorde": 60,
     "onderwerp": "Ongeplande plenaire debatten",
-    "noot": "Voorstel: Ter informatie.\nMeerderheidsdebatten:7. Debat over droogte in Nederland en de voorbereiding daarop voor de toekomst (Bromet) (minister I&W, minister LVVN, minister VRO)\n21. Debat over de jaarwisseling (Van der Plas) (minister J&V, minister VWS, minister I&W)\nDertigledendebatten:\n11. Dertigledendebat over de kwaliteit van het zwemwater (Kostić) (minister I&W)\n14. Dertigledendebat over de sabotage op het spoor (Kostić) (minister J&V, staatssecretaris I&W)\n18. Dertigledendebat over de keuzes rondom Tata Steel (Kostić) (minister K&GG, staatssecretaris I&W)\n35. Dertigledendebat over de toekomst van de gemeente Moerdijk (Van Houwelingen) (minister-president, minister K&GG, minister I&W)\n36. Dertigledendebat over Staalslakken (Kostić) (staatssecretaris I&W)\n49. Dertigledendebat over onderzoek van de NVWA naar asbest in speelgoed (Dijk) (staatssecretaris I&W, minister VWS)\nTweeminutendebatten:\n- Tweeminutendebat Spoorgoederenvervoer (CD 1/10)\n- Tweeminutendebat Leefomgeving (CD 6/10)\n- Tweeminutendebat Wadden (CD 8/10)\n- Tweeminutendebat Vergunningverlening, toezicht en handhaving (VTH-stelsel) (CD 19/11)\n- Tweeminutendebat Spoor (CD 3/12)\n- Tweeminutendebat Spoorveiligheid en ERTMS (CD 9/12)",
+    "noot": "Besluit: Ter informatie.\nMeerderheidsdebatten:7. Debat over droogte in Nederland en de voorbereiding daarop voor de toekomst (Bromet) (minister I&W, minister LVVN, minister VRO)\n21. Debat over de jaarwisseling (Van der Plas) (minister J&V, minister VWS, minister I&W)\nDertigledendebatten:\n11. Dertigledendebat over de kwaliteit van het zwemwater (Kostić) (minister I&W)\n14. Dertigledendebat over de sabotage op het spoor (Kostić) (minister J&V, staatssecretaris I&W)\n18. Dertigledendebat over de keuzes rondom Tata Steel (Kostić) (minister K&GG, staatssecretaris I&W)\n35. Dertigledendebat over de toekomst van de gemeente Moerdijk (Van Houwelingen) (minister-president, minister K&GG, minister I&W)\n36. Dertigledendebat over Staalslakken (Kostić) (staatssecretaris I&W)\n49. Dertigledendebat over onderzoek van de NVWA naar asbest in speelgoed (Dijk) (staatssecretaris I&W, minister VWS)\nTweeminutendebatten:\n- Tweeminutendebat Spoorgoederenvervoer (CD 1/10)\n- Tweeminutendebat Leefomgeving (CD 6/10)\n- Tweeminutendebat Wadden (CD 8/10)\n- Tweeminutendebat Vergunningverlening, toezicht en handhaving (VTH-stelsel) (CD 19/11)\n- Tweeminutendebat Spoor (CD 3/12)\n- Tweeminutendebat Spoorveiligheid en ERTMS (CD 9/12)\n- Tweeminutendebat Verkeersveiligheid (CD 16/12)",
     "zaken": [],
     "besluiten": [],
     "voorstel": true,
@@ -7816,7 +7976,7 @@
    {
     "volgorde": 61,
     "onderwerp": "Stand van zaken aanhangige wetgeving (uitgezonderd begrotingswetten)",
-    "noot": "Voorstel: Ter informatie.\n1. Initiatiefvoorstel lid De Hoop inzake Wet nuchter op weg, ingediend op 21/03/2017 (34698)De initiatiefnemer heeft het wetsvoorstel op woensdag 9 december 2026 ingetrokken.\n2. Wet sturing en verantwoording ProRail B.V., ingediend op 14/02/2020 (35396)De commissie heeft verslag en twee keer nader verslag uitgebracht. Er zijn drie nota's van wijziging ingediend. Het wetsvoorstel is evenwel meermaals controversieel verklaard. Op 25 maart 2026 is het voorstel (opnieuw) aangemeld voor plenaire behandeling. Op 22 april 2026 besloot de commissie op verzoek van de regering om de behandeling (opnieuw) aan te houden in afwachting van kabinetsberaad.\n3. Initiatiefwetsvoorstel lid Kröger wijziging Wet luchtvaart inzake verbod op nachtvluchten, ingediend op 14/03/2022 (36056)Advies Raad van State uitgebracht op 24 augustus 2022; in afwachting van het nader rapport.\n4. Regels over de aanleg, het beheer, de toegang tot spoorwegen en tot dienstvoorzieningen, en het veilige gebruik van spoorwegen (Spoorwegwet 20..) (36807)\nHet wetsvoorstel is op 1 juli 2026 aangemeld voor plenaire behandeling. Er zijn twee nota's van wijziging ingediend.\n5. Regels over de marktordening van het aanbod van voorzieningen op verzorgingsplaatsen (Wet voorzieningen verzorgingsplaatsen) (36976)\nOp 14 oktober 2026 aangemeld voor plenaire behandeling. In de plenaire Regeling van Werkzaamheden van 27 oktober heeft de Kamer uitgesproken het wetsvoorstel vóór het Kerstreces 2026 te willen behandelen. Er zijn twee nota's van wijziging ingediend. De behandeling is voorzien voor dinsdag 15 december 2026.\n6. Wijziging van de Wet havenstaatcontrole in verband met de implementatie van Richtlijn (EU) 2024/3099 van het Europees Parlement en de Raad van27 november 2024 tot wijziging van Richtlijn 2009/16/EG betreffende havenstaatcontrole (PbEU L 2024/3099) (37091)\nIngediend op 7 december 2026. In deze procedurevergadering ligt de vaststelling van een inbrengdatum voor het verslag voor.",
+    "noot": "Besluit: Ter informatie.\n1. Initiatiefvoorstel lid De Hoop inzake Wet nuchter op weg, ingediend op 21/03/2017 (34698)De initiatiefnemer heeft het wetsvoorstel op woensdag 9 december 2026 ingetrokken.\n2. Wet sturing en verantwoording ProRail B.V., ingediend op 14/02/2020 (35396)De commissie heeft verslag en twee keer nader verslag uitgebracht. Er zijn drie nota's van wijziging ingediend. Het wetsvoorstel is evenwel meermaals controversieel verklaard. Op 25 maart 2026 is het voorstel (opnieuw) aangemeld voor plenaire behandeling. Op 22 april 2026 besloot de commissie op verzoek van de regering om de behandeling (opnieuw) aan te houden in afwachting van kabinetsberaad.\n3. Initiatiefwetsvoorstel lid Kröger wijziging Wet luchtvaart inzake verbod op nachtvluchten, ingediend op 14/03/2022 (36056)Advies Raad van State uitgebracht op 24 augustus 2022; in afwachting van het nader rapport.\n4. Regels over de aanleg, het beheer, de toegang tot spoorwegen en tot dienstvoorzieningen, en het veilige gebruik van spoorwegen (Spoorwegwet 20..) (36807)\nHet wetsvoorstel is op 1 juli 2026 aangemeld voor plenaire behandeling. Er zijn twee nota's van wijziging ingediend.\n5. Regels over de marktordening van het aanbod van voorzieningen op verzorgingsplaatsen (Wet voorzieningen verzorgingsplaatsen) (36976)\nPlenair behandeld op dinsdag 15 december 2026. De stemmingen staan gepland op donderdag 17 december 2027.\n6. Wijziging van de Wet havenstaatcontrole in verband met de implementatie van Richtlijn (EU) 2024/3099 van het Europees Parlement en de Raad van27 november 2024 tot wijziging van Richtlijn 2009/16/EG betreffende havenstaatcontrole (PbEU L 2024/3099) (37091)\nIngediend op 7 december 2026. Inbrengdatum voor het verslag vastgesteld op woensdag 27 januari 2027.",
     "zaken": [],
     "besluiten": [],
     "voorstel": true,
@@ -7851,7 +8011,7 @@
   "puntenTotaal": 63,
   "bewindspersonen": [],
   "voorzitter": null,
-  "agendaGewijzigd": "2026-12-16",
+  "agendaGewijzigd": "2026-12-17",
   "deelnemers": [],
   "zaal": null,
   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A01351",
@@ -21121,14 +21281,14 @@
     "stukken": [
      {
       "kamerstuk": null,
-      "soort": "Eindtekst",
-      "datum": "2026-11-12",
-      "onderwerp": "37025, eindtekst",
+      "soort": "Brief Eerste Kamer",
+      "datum": "2026-12-15",
+      "onderwerp": "Besluit Eerste Kamer inzake wijziging van de Wet minimumbelasting 2024 in verband met de internationaal overeengekomen veiligehavenregels in het Side-by-Side-pakket en een aantal overige technische wijzigingen (Wet veiligehavenregels Wet minimumbelasting 2024)",
       "ondertekenaar": null,
       "functie": null,
       "zaak": "2026Z18843",
-      "document": "2026D59014",
-      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z18843&did=2026D59014"
+      "document": "2026D67343",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z18843&did=2026D67343"
      },
      {
       "kamerstuk": null,
@@ -21143,25 +21303,25 @@
      },
      {
       "kamerstuk": null,
-      "soort": "Eindtekst",
-      "datum": "2026-11-12",
-      "onderwerp": "37023, eindtekst",
-      "ondertekenaar": null,
-      "functie": null,
+      "soort": "Brief Eerste Kamer",
+      "datum": "2026-12-15",
+      "onderwerp": "Besluit Eerste Kamer inzake wijziging van enkele belastingwetten en enige andere wetten (Overige fiscale maatregelen 2027)",
+      "ondertekenaar": "M.L. (Mei Li) Vos (EK/GroenLinks-PvdA)",
+      "functie": "Voorzitter van de Eerste Kamer",
       "zaak": "2026Z18820",
-      "document": "2026D59016",
-      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z18820&did=2026D59016"
+      "document": "2026D67342",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z18820&did=2026D67342"
      },
      {
       "kamerstuk": null,
-      "soort": "Eindtekst",
-      "datum": "2026-11-12",
-      "onderwerp": "37022, eindtekst",
-      "ondertekenaar": null,
-      "functie": null,
+      "soort": "Brief Eerste Kamer",
+      "datum": "2026-12-15",
+      "onderwerp": "Besluit Eerste Kamer inzake wijziging van enkele belastingwetten en enige andere wetten (Belastingplan 2027)",
+      "ondertekenaar": "M.L. (Mei Li) Vos (EK/GroenLinks-PvdA)",
+      "functie": "Voorzitter van de Eerste Kamer",
       "zaak": "2026Z18819",
-      "document": "2026D59011",
-      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z18819&did=2026D59011"
+      "document": "2026D67341",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z18819&did=2026D67341"
      }
     ]
    },
@@ -21873,14 +22033,14 @@
     "stukken": [
      {
       "kamerstuk": null,
-      "soort": "Eindtekst",
-      "datum": "2026-11-12",
-      "onderwerp": "37025, eindtekst",
+      "soort": "Brief Eerste Kamer",
+      "datum": "2026-12-15",
+      "onderwerp": "Besluit Eerste Kamer inzake wijziging van de Wet minimumbelasting 2024 in verband met de internationaal overeengekomen veiligehavenregels in het Side-by-Side-pakket en een aantal overige technische wijzigingen (Wet veiligehavenregels Wet minimumbelasting 2024)",
       "ondertekenaar": null,
       "functie": null,
       "zaak": "2026Z18843",
-      "document": "2026D59014",
-      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z18843&did=2026D59014"
+      "document": "2026D67343",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z18843&did=2026D67343"
      },
      {
       "kamerstuk": null,
@@ -21895,25 +22055,25 @@
      },
      {
       "kamerstuk": null,
-      "soort": "Eindtekst",
-      "datum": "2026-11-12",
-      "onderwerp": "37023, eindtekst",
-      "ondertekenaar": null,
-      "functie": null,
+      "soort": "Brief Eerste Kamer",
+      "datum": "2026-12-15",
+      "onderwerp": "Besluit Eerste Kamer inzake wijziging van enkele belastingwetten en enige andere wetten (Overige fiscale maatregelen 2027)",
+      "ondertekenaar": "M.L. (Mei Li) Vos (EK/GroenLinks-PvdA)",
+      "functie": "Voorzitter van de Eerste Kamer",
       "zaak": "2026Z18820",
-      "document": "2026D59016",
-      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z18820&did=2026D59016"
+      "document": "2026D67342",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z18820&did=2026D67342"
      },
      {
       "kamerstuk": null,
-      "soort": "Eindtekst",
-      "datum": "2026-11-12",
-      "onderwerp": "37022, eindtekst",
-      "ondertekenaar": null,
-      "functie": null,
+      "soort": "Brief Eerste Kamer",
+      "datum": "2026-12-15",
+      "onderwerp": "Besluit Eerste Kamer inzake wijziging van enkele belastingwetten en enige andere wetten (Belastingplan 2027)",
+      "ondertekenaar": "M.L. (Mei Li) Vos (EK/GroenLinks-PvdA)",
+      "functie": "Voorzitter van de Eerste Kamer",
       "zaak": "2026Z18819",
-      "document": "2026D59011",
-      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z18819&did=2026D59011"
+      "document": "2026D67341",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z18819&did=2026D67341"
      }
     ]
    },
@@ -23562,14 +23722,14 @@
     "stukken": [
      {
       "kamerstuk": null,
-      "soort": "Eindtekst",
-      "datum": "2026-11-12",
-      "onderwerp": "37025, eindtekst",
+      "soort": "Brief Eerste Kamer",
+      "datum": "2026-12-15",
+      "onderwerp": "Besluit Eerste Kamer inzake wijziging van de Wet minimumbelasting 2024 in verband met de internationaal overeengekomen veiligehavenregels in het Side-by-Side-pakket en een aantal overige technische wijzigingen (Wet veiligehavenregels Wet minimumbelasting 2024)",
       "ondertekenaar": null,
       "functie": null,
       "zaak": "2026Z18843",
-      "document": "2026D59014",
-      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z18843&did=2026D59014"
+      "document": "2026D67343",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z18843&did=2026D67343"
      },
      {
       "kamerstuk": null,
@@ -23584,25 +23744,25 @@
      },
      {
       "kamerstuk": null,
-      "soort": "Eindtekst",
-      "datum": "2026-11-12",
-      "onderwerp": "37023, eindtekst",
-      "ondertekenaar": null,
-      "functie": null,
+      "soort": "Brief Eerste Kamer",
+      "datum": "2026-12-15",
+      "onderwerp": "Besluit Eerste Kamer inzake wijziging van enkele belastingwetten en enige andere wetten (Overige fiscale maatregelen 2027)",
+      "ondertekenaar": "M.L. (Mei Li) Vos (EK/GroenLinks-PvdA)",
+      "functie": "Voorzitter van de Eerste Kamer",
       "zaak": "2026Z18820",
-      "document": "2026D59016",
-      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z18820&did=2026D59016"
+      "document": "2026D67342",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z18820&did=2026D67342"
      },
      {
       "kamerstuk": null,
-      "soort": "Eindtekst",
-      "datum": "2026-11-12",
-      "onderwerp": "37022, eindtekst",
-      "ondertekenaar": null,
-      "functie": null,
+      "soort": "Brief Eerste Kamer",
+      "datum": "2026-12-15",
+      "onderwerp": "Besluit Eerste Kamer inzake wijziging van enkele belastingwetten en enige andere wetten (Belastingplan 2027)",
+      "ondertekenaar": "M.L. (Mei Li) Vos (EK/GroenLinks-PvdA)",
+      "functie": "Voorzitter van de Eerste Kamer",
       "zaak": "2026Z18819",
-      "document": "2026D59011",
-      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z18819&did=2026D59011"
+      "document": "2026D67341",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z18819&did=2026D67341"
      }
     ]
    },
@@ -25265,7 +25425,7 @@
     ],
     "voorstel": false,
     "stukken": [],
-    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z18819&did=2026D59011"
+    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z18819&did=2026D67341"
    }
   ],
   "puntenTotaal": 4,
@@ -28703,14 +28863,14 @@
     "stukken": [
      {
       "kamerstuk": null,
-      "soort": "Eindtekst",
-      "datum": "2026-11-12",
-      "onderwerp": "37025, eindtekst",
+      "soort": "Brief Eerste Kamer",
+      "datum": "2026-12-15",
+      "onderwerp": "Besluit Eerste Kamer inzake wijziging van de Wet minimumbelasting 2024 in verband met de internationaal overeengekomen veiligehavenregels in het Side-by-Side-pakket en een aantal overige technische wijzigingen (Wet veiligehavenregels Wet minimumbelasting 2024)",
       "ondertekenaar": null,
       "functie": null,
       "zaak": "2026Z18843",
-      "document": "2026D59014",
-      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z18843&did=2026D59014"
+      "document": "2026D67343",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z18843&did=2026D67343"
      },
      {
       "kamerstuk": null,
@@ -28725,25 +28885,25 @@
      },
      {
       "kamerstuk": null,
-      "soort": "Eindtekst",
-      "datum": "2026-11-12",
-      "onderwerp": "37023, eindtekst",
-      "ondertekenaar": null,
-      "functie": null,
+      "soort": "Brief Eerste Kamer",
+      "datum": "2026-12-15",
+      "onderwerp": "Besluit Eerste Kamer inzake wijziging van enkele belastingwetten en enige andere wetten (Overige fiscale maatregelen 2027)",
+      "ondertekenaar": "M.L. (Mei Li) Vos (EK/GroenLinks-PvdA)",
+      "functie": "Voorzitter van de Eerste Kamer",
       "zaak": "2026Z18820",
-      "document": "2026D59016",
-      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z18820&did=2026D59016"
+      "document": "2026D67342",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z18820&did=2026D67342"
      },
      {
       "kamerstuk": null,
-      "soort": "Eindtekst",
-      "datum": "2026-11-12",
-      "onderwerp": "37022, eindtekst",
-      "ondertekenaar": null,
-      "functie": null,
+      "soort": "Brief Eerste Kamer",
+      "datum": "2026-12-15",
+      "onderwerp": "Besluit Eerste Kamer inzake wijziging van enkele belastingwetten en enige andere wetten (Belastingplan 2027)",
+      "ondertekenaar": "M.L. (Mei Li) Vos (EK/GroenLinks-PvdA)",
+      "functie": "Voorzitter van de Eerste Kamer",
       "zaak": "2026Z18819",
-      "document": "2026D59011",
-      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z18819&did=2026D59011"
+      "document": "2026D67341",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z18819&did=2026D67341"
      }
     ]
    },
@@ -31568,14 +31728,14 @@
     "stukken": [
      {
       "kamerstuk": null,
-      "soort": "Eindtekst",
-      "datum": "2026-11-12",
-      "onderwerp": "37025, eindtekst",
+      "soort": "Brief Eerste Kamer",
+      "datum": "2026-12-15",
+      "onderwerp": "Besluit Eerste Kamer inzake wijziging van de Wet minimumbelasting 2024 in verband met de internationaal overeengekomen veiligehavenregels in het Side-by-Side-pakket en een aantal overige technische wijzigingen (Wet veiligehavenregels Wet minimumbelasting 2024)",
       "ondertekenaar": null,
       "functie": null,
       "zaak": "2026Z18843",
-      "document": "2026D59014",
-      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z18843&did=2026D59014"
+      "document": "2026D67343",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z18843&did=2026D67343"
      },
      {
       "kamerstuk": null,
@@ -31590,25 +31750,25 @@
      },
      {
       "kamerstuk": null,
-      "soort": "Eindtekst",
-      "datum": "2026-11-12",
-      "onderwerp": "37023, eindtekst",
-      "ondertekenaar": null,
-      "functie": null,
+      "soort": "Brief Eerste Kamer",
+      "datum": "2026-12-15",
+      "onderwerp": "Besluit Eerste Kamer inzake wijziging van enkele belastingwetten en enige andere wetten (Overige fiscale maatregelen 2027)",
+      "ondertekenaar": "M.L. (Mei Li) Vos (EK/GroenLinks-PvdA)",
+      "functie": "Voorzitter van de Eerste Kamer",
       "zaak": "2026Z18820",
-      "document": "2026D59016",
-      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z18820&did=2026D59016"
+      "document": "2026D67342",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z18820&did=2026D67342"
      },
      {
       "kamerstuk": null,
-      "soort": "Eindtekst",
-      "datum": "2026-11-12",
-      "onderwerp": "37022, eindtekst",
-      "ondertekenaar": null,
-      "functie": null,
+      "soort": "Brief Eerste Kamer",
+      "datum": "2026-12-15",
+      "onderwerp": "Besluit Eerste Kamer inzake wijziging van enkele belastingwetten en enige andere wetten (Belastingplan 2027)",
+      "ondertekenaar": "M.L. (Mei Li) Vos (EK/GroenLinks-PvdA)",
+      "functie": "Voorzitter van de Eerste Kamer",
       "zaak": "2026Z18819",
-      "document": "2026D59011",
-      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z18819&did=2026D59011"
+      "document": "2026D67341",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z18819&did=2026D67341"
      }
     ]
    }
@@ -36112,14 +36272,14 @@
     "stukken": [
      {
       "kamerstuk": null,
-      "soort": "Eindtekst",
-      "datum": "2026-11-12",
-      "onderwerp": "37022, eindtekst",
-      "ondertekenaar": null,
-      "functie": null,
+      "soort": "Brief Eerste Kamer",
+      "datum": "2026-12-15",
+      "onderwerp": "Besluit Eerste Kamer inzake wijziging van enkele belastingwetten en enige andere wetten (Belastingplan 2027)",
+      "ondertekenaar": "M.L. (Mei Li) Vos (EK/GroenLinks-PvdA)",
+      "functie": "Voorzitter van de Eerste Kamer",
       "zaak": "2026Z18819",
-      "document": "2026D59011",
-      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z18819&did=2026D59011"
+      "document": "2026D67341",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z18819&did=2026D67341"
      }
     ]
    }
@@ -38479,7 +38639,7 @@
     ],
     "voorstel": false,
     "stukken": [],
-    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z17075&did=2026D67249"
+    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z17075&did=2026D67322"
    },
    {
     "volgorde": 26,
@@ -38507,7 +38667,7 @@
     ],
     "voorstel": false,
     "stukken": [],
-    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z17084&did=2026D67255"
+    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z17084&did=2026D67323"
    },
    {
     "volgorde": 28,
@@ -38521,7 +38681,7 @@
     ],
     "voorstel": false,
     "stukken": [],
-    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z17087&did=2026D67251"
+    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z17087&did=2026D67329"
    },
    {
     "volgorde": 29,
@@ -39625,7 +39785,7 @@
     ],
     "voorstel": false,
     "stukken": [],
-    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z18843&did=2026D59014"
+    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z18843&did=2026D67343"
    },
    {
     "volgorde": 28,
@@ -42780,25 +42940,25 @@
      },
      {
       "kamerstuk": null,
-      "soort": "Eindtekst",
-      "datum": "2026-11-12",
-      "onderwerp": "37023, eindtekst",
-      "ondertekenaar": null,
-      "functie": null,
+      "soort": "Brief Eerste Kamer",
+      "datum": "2026-12-15",
+      "onderwerp": "Besluit Eerste Kamer inzake wijziging van enkele belastingwetten en enige andere wetten (Overige fiscale maatregelen 2027)",
+      "ondertekenaar": "M.L. (Mei Li) Vos (EK/GroenLinks-PvdA)",
+      "functie": "Voorzitter van de Eerste Kamer",
       "zaak": "2026Z18820",
-      "document": "2026D59016",
-      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z18820&did=2026D59016"
+      "document": "2026D67342",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z18820&did=2026D67342"
      },
      {
       "kamerstuk": null,
-      "soort": "Eindtekst",
-      "datum": "2026-11-12",
-      "onderwerp": "37022, eindtekst",
-      "ondertekenaar": null,
-      "functie": null,
+      "soort": "Brief Eerste Kamer",
+      "datum": "2026-12-15",
+      "onderwerp": "Besluit Eerste Kamer inzake wijziging van enkele belastingwetten en enige andere wetten (Belastingplan 2027)",
+      "ondertekenaar": "M.L. (Mei Li) Vos (EK/GroenLinks-PvdA)",
+      "functie": "Voorzitter van de Eerste Kamer",
       "zaak": "2026Z18819",
-      "document": "2026D59011",
-      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z18819&did=2026D59011"
+      "document": "2026D67341",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z18819&did=2026D67341"
      }
     ]
    }
@@ -43008,14 +43168,14 @@
     "stukken": [
      {
       "kamerstuk": null,
-      "soort": "Eindtekst",
-      "datum": "2026-11-26",
-      "onderwerp": "36989, eindtekst",
-      "ondertekenaar": null,
-      "functie": null,
+      "soort": "Brief Eerste Kamer",
+      "datum": "2026-12-15",
+      "onderwerp": "Besluit Eerste Kamer inzake uitvoering van Verordening (EU) 2024/1252 van het Europees Parlement en de Raad van 11 april 2024 tot vaststelling van een kader om een veilige en duurzame voorziening van kritieke grondstoffen te waarborgen, en tot wijziging van de Verordeningen (EU) nr. 168/2013, (EU) 2018/858, (EU) 2018/1724 en (EU) 2019/1020 (Uitvoeringswet verordening kritieke grondstoffen)",
+      "ondertekenaar": "M.L. (Mei Li) Vos (EK/GroenLinks-PvdA)",
+      "functie": "Voorzitter van de Eerste Kamer",
       "zaak": "2026Z15860",
-      "document": "2026D62548",
-      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z15860&did=2026D62548"
+      "document": "2026D67332",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z15860&did=2026D67332"
      }
     ]
    }
