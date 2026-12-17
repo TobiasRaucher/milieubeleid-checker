@@ -12,7 +12,9 @@
         "klimaattop",
         "eurocommissaris hoekstra",
         "\\bipcc",
-        "temperatuurreeks"
+        "temperatuurreeks",
+        "eerlijk verduurzamen",
+        "green and progressive tax"
       ],
       "dossiers": [
         "^32813\\b",
@@ -352,7 +354,8 @@
         "duurzaamheidsinformatie",
         "consument voor de groene transitie",
         "verantwoord en duurzaam internationaal ondernemen",
-        "zorgvuldigheid in waardeketen"
+        "zorgvuldigheid in waardeketen",
+        "keurmerk"
       ],
       "dossiers": []
     },
@@ -525,7 +528,9 @@
         "\\bvee\\b",
         "agrifood",
         "gve-norm",
-        "destructiebestel"
+        "destructiebestel",
+        "\\bggo",
+        "biotechnolog"
       ],
       "dossiers": [
         "^28973\\b",
