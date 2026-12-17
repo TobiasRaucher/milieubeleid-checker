@@ -11,17 +11,6 @@
   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z26660&did=2026D47511"
  },
  {
-  "id": "2026D47402",
-  "docId": "b7729d3e-dfe8-413c-b0f7-3c34de109bae",
-  "bestand": "DOCX",
-  "datum": "2026-11-23",
-  "gehouden": "2026-09-23",
-  "onderwerp": "Verslag van een commissiedebat, gehouden op 23 september 2026, over voedselzekerheid",
-  "zaak": "2026Z25994",
-  "activiteit": "2026A03083",
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z25994&did=2026D47402"
- },
- {
   "id": "2026D60242",
   "docId": "f3ee5d52-053b-411b-9d31-609b2524ae14",
   "bestand": "DOCX",
@@ -75,17 +64,6 @@
   "zaak": "2025Z22654",
   "activiteit": "2026A05070",
   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025Z22654&did=2026D51997"
- },
- {
-  "id": "2026D43153",
-  "docId": "1bcb8cb9-4bfd-47d3-9141-2370b7d7d522",
-  "bestand": "PDF",
-  "datum": "2026-10-05",
-  "gehouden": "2026-09-03",
-  "onderwerp": "Verslag van een commissiedebat, gehouden op 3 september 2026, over het Ontwerp-Natuurplan",
-  "zaak": "2026Z21116",
-  "activiteit": "2026A05874",
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z21116&did=2026D43153"
  },
  {
   "id": "2026D36382",
@@ -165,17 +143,6 @@
   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z18010&did=2026D31348"
  },
  {
-  "id": "2026D33102",
-  "docId": "2aa64c98-4998-4762-b6ab-6598ca8c87f8",
-  "bestand": "PDF",
-  "datum": "2026-09-04",
-  "gehouden": "2026-06-16",
-  "onderwerp": "Verslag van een commissiedebat, gehouden op 16 juni 2026, over Visserij en Landbouw- en Visserijraad (juni)",
-  "zaak": "2026Z18004",
-  "activiteit": "2025A07582",
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z18004&did=2026D33102"
- },
- {
   "id": "2026D30855",
   "docId": "c28a804e-06c0-487e-971a-381d63518836",
   "bestand": "PDF",
@@ -218,17 +185,6 @@
   "zaak": "2026Z16575",
   "activiteit": "2026A02321",
   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z16575&did=2026D29122"
- },
- {
-  "id": "2026D29907",
-  "docId": "10faba68-e193-492a-bf86-8e12c2251e30",
-  "bestand": "DOCX",
-  "datum": "2026-07-29",
-  "gehouden": "2026-06-04",
-  "onderwerp": "Verslag van een commissiedebat, gehouden op 4 juni 2026, over Natuur",
-  "zaak": "2026Z16578",
-  "activiteit": "2026A00650",
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z16578&did=2026D29907"
  },
  {
   "id": "2026D28774",
@@ -275,17 +231,6 @@
   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z16339&did=2026D26018"
  },
  {
-  "id": "2026D25440",
-  "docId": "157cce74-64e8-46ed-aba3-58b0ce3243ea",
-  "bestand": "PDF",
-  "datum": "2026-07-16",
-  "gehouden": "2026-05-20",
-  "onderwerp": "Verslag van een commissiedebat, gehouden op 20 mei 2026, over Mensenhandel en prostitutie",
-  "zaak": "2026Z16300",
-  "activiteit": "2025A08040",
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z16300&did=2026D25440"
- },
- {
   "id": "2026D25446",
   "docId": "bbc24b9e-41bc-445f-9b9d-65bee0235b35",
   "bestand": "PDF",
@@ -308,15 +253,15 @@
   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z16232&did=2026D22951"
  },
  {
-  "id": "2026D20763",
-  "docId": "6727bdaf-90cc-478f-80cf-b0a140c36637",
+  "id": "2026D20724",
+  "docId": "96d0e9ac-6d0b-434a-abb2-08d4ec0fc9e5",
   "bestand": "PDF",
   "datum": "2026-07-09",
   "gehouden": "2026-04-23",
-  "onderwerp": "Verslag van een commissiedebat, gehouden op 23 april 2026, over dieren in de veehouderij en NVWA",
-  "zaak": "2026Z16029",
-  "activiteit": "2026A01609",
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z16029&did=2026D20763"
+  "onderwerp": "Verslag van een commissiedebat, gehouden op 23 april 2026, over justitiële jeugd",
+  "zaak": "2026Z16035",
+  "activiteit": "2025A03084",
+  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z16035&did=2026D20724"
  },
  {
   "id": "2026D20418",
@@ -418,15 +363,26 @@
   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z12321&did=2026D16483"
  },
  {
-  "id": "2026D14931",
-  "docId": "eacc2e46-3d0d-48c4-9aa0-d4eaa02b30d9",
+  "id": "2026D16265",
+  "docId": "024a288a-b038-4c27-a564-d091eb86bf1e",
   "bestand": "PDF",
-  "datum": "2026-05-29",
-  "gehouden": "2026-03-25",
-  "onderwerp": "Verslag van een commissiedebat, gehouden op 25 maart 2026, over Regio's en grensoverschrijdende samenwerking",
-  "zaak": "2026Z11424",
-  "activiteit": "2025A07577",
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z11424&did=2026D14931"
+  "datum": "2026-06-05",
+  "gehouden": "2026-04-01",
+  "onderwerp": "Verslag van een commissiedebat, gehouden op 1 april 2026, over Eerstelijnszorg",
+  "zaak": "2026Z12197",
+  "activiteit": "2025A07397",
+  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z12197&did=2026D16265"
+ },
+ {
+  "id": "2026D12081",
+  "docId": "deecf23d-531a-4671-9bdf-ad1abdb08f81",
+  "bestand": "PDF",
+  "datum": "2026-04-24",
+  "gehouden": "2026-03-12",
+  "onderwerp": "Verslag van een commissiedebat, gehouden op 12 maart 2026, over Internationale Klimaatstrategie",
+  "zaak": "2026Z09047",
+  "activiteit": "2025A07221",
+  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z09047&did=2026D12081"
  },
  {
   "id": "2026D12051",
@@ -484,17 +440,6 @@
   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025Z15673&did=2026D16554"
  },
  {
-  "id": "2026D07459",
-  "docId": "72c13121-7ecc-4631-b33f-7bb223794d0f",
-  "bestand": "PDF",
-  "datum": "2026-03-23",
-  "gehouden": "2026-02-12",
-  "onderwerp": "Verslag van een commissiedebat, gehouden op 12 februari 2026, over Wadden",
-  "zaak": "2026Z05837",
-  "activiteit": "2025A06436",
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z05837&did=2026D07459"
- },
- {
   "id": "2026D08722",
   "docId": "2ee0203f-c2be-425e-ae73-4816c395fcd2",
   "bestand": "PDF",
@@ -504,6 +449,17 @@
   "zaak": "2026Z05709",
   "activiteit": "2025A00976",
   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z05709&did=2026D08722"
+ },
+ {
+  "id": "2026D05933",
+  "docId": "99b48a14-8008-4ab9-b27a-6c47e763166b",
+  "bestand": "PDF",
+  "datum": "2026-03-16",
+  "gehouden": "2026-02-04",
+  "onderwerp": "Verslag van een commissiedebat, gehouden op 4 februari 2026, over de Informele Raad Buitenlandse Zaken Handel van 19-20 februari 2026",
+  "zaak": "2026Z05223",
+  "activiteit": "2025A06150",
+  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z05223&did=2026D05933"
  },
  {
   "id": "2026D11259",
@@ -539,15 +495,15 @@
   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z04278&did=2026D04809"
  },
  {
-  "id": "2026D03611",
-  "docId": "7c840969-d640-401e-babb-923f9b81026f",
+  "id": "2026D04617",
+  "docId": "81f2c3f9-1463-4507-b494-f9e4a1c501ce",
   "bestand": "PDF",
-  "datum": "2026-02-26",
-  "gehouden": "2026-01-21",
-  "onderwerp": "Verslag van een commissiedebat, gehouden op 21 januari 2026 over WIA-problematiek",
-  "zaak": "2026Z03815",
-  "activiteit": "2025A07538",
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z03815&did=2026D03611"
+  "datum": "2026-03-02",
+  "gehouden": "2026-01-28",
+  "onderwerp": "Verslag van een commissiedebat, gehouden op 28 januari 2026, over Cyberstrategie Defensie",
+  "zaak": "2026Z04062",
+  "activiteit": "2025A04932",
+  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z04062&did=2026D04617"
  },
  {
   "id": "2026D01912",
@@ -603,17 +559,6 @@
   "zaak": "2026Z01312",
   "activiteit": "2025A02843",
   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z01312&did=2025D53981"
- },
- {
-  "id": "2025D52360",
-  "docId": "284b4b64-10e6-4e51-bc9b-e683dadcff81",
-  "bestand": "PDF",
-  "datum": "2026-01-12",
-  "gehouden": "2025-12-09",
-  "onderwerp": "Verslag van een commissiedebat, gehouden op 9 december 2025, over Toenemende spanningen in het Caribisch gebied en de gevolgen voor het Koninkrijk",
-  "zaak": "2026Z00296",
-  "activiteit": "2025A04098",
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z00296&did=2025D52360"
  },
  {
   "id": "2026D00492",
