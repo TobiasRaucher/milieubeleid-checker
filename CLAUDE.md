@@ -166,7 +166,7 @@ die periode voorbij is (`eigenAgenda()` in `tags.js`). `controle.py` meldt items
 - Controleer elke URL voordat je hem toevoegt aan `data/agenda.json` of `data/kerndocumenten.json`.
 - Draai `node pipeline/versie.js` en `node tests/ontwerptest.js` voor elke commit die iets in `assets/` wijzigt.
 - Commit en push naar `main` na elke afgeronde, gecontroleerde wijziging, zonder te vragen, tenzij Tobias anders zegt.
-  Neem `.Rhistory` en `.claude/` niet mee, behalve `.claude/skills/` (skills voor cloudsessies, sinds 11 dec 2026).
+  Neem `.Rhistory` en `.claude/` niet mee, ook niet `.claude/skills/` (uit de repo sinds 17 dec 2026, Tobias).
 - Vindt Tobias iets niet dat er wel is: voeg een synoniem toe in `data/zoeksynoniemen.json` en/of een regel in `tests/zoektest.js`.
 
 **Eerst vragen**
