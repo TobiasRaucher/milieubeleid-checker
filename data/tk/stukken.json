@@ -1,5 +1,41 @@
 [
  {
+  "id": "2026D67306",
+  "docId": "60f3fada-bbe9-458a-96b1-e4ae42299fb1",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-17",
+  "titel": null,
+  "onderwerp": "Schriftelijke beantwoording van vragen gesteld tijdens de eerste termijn van het debat, gehouden op 16 december 2026, over Wijziging van de Omgevingswet (spoedwet vervangen omgevingswaarden stikstofdepositie door omgevingswaarden stikstofemissie) (Kamerstuk 37052)",
+  "zaak": "2026Z28903",
+  "ministerie": "Landbouw, Visserij, Voedselzekerheid en Natuur",
+  "ondertekenaar": "J. van Essen",
+  "functie": "minister van Landbouw, Visserij, Voedselzekerheid en Natuur",
+  "kamerstuk": null,
+  "dossiers": [],
+  "sectoren": [
+   "natuur-stikstof-landbouw",
+   "ruimte-mobiliteit"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28903&did=2026D67306",
+  "bijlagen": [
+   {
+    "id": "2026D67308",
+    "titel": "Beslisnota bij Kamerbrief over schriftelijke beantwoording van vragen gesteld tijdens de eerste termijn van het debat, gehouden op 16 december 2026, over Wijziging van de Omgevingswet (spoedwet vervangen omgevingswaarden stikstofdepositie door omgevingswaarden stikstofemissie) (Kamerstuk 37052)",
+    "bestand": "PDF",
+    "docId": "87accfa3-4b9d-4c82-98ca-105889bfacf9",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D67308"
+   },
+   {
+    "id": "2026D67307",
+    "titel": "Schriftelijke antwoorden op vragen gesteld tijdens de eerste termijn aan de zijde van de Kamer",
+    "bestand": "DOCX",
+    "docId": "e314f09c-e0eb-49f2-94df-0550329ba831",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D67307"
+   }
+  ]
+ },
+ {
   "id": "2026D67271",
   "docId": "102188f8-5f61-465c-9915-e71f26d7778b",
   "bestand": "DOCX",
@@ -5577,7 +5613,7 @@
  {
   "id": "2026D60296",
   "docId": "8b2edf9b-a574-4133-a73c-2a8c69f2a189",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "soort": "Antwoord schriftelijke vragen",
   "datum": "2026-11-23",
   "titel": null,

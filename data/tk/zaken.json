@@ -43626,8 +43626,8 @@
     "stemmen": []
    },
    {
-    "soort": null,
-    "tekst": null,
+    "soort": "Behandeling wordt voortgezet",
+    "tekst": "Behandeling wordt voortgezet.",
     "stemmingssoort": null,
     "datum": "2026-12-16",
     "stemmen": []
@@ -43686,7 +43686,7 @@
     "Nummer": "2026A09457",
     "Soort": "Plenair debat (wetgeving)",
     "Datum": "2026-12-16T14:01:00+01:00",
-    "Status": "Gepland",
+    "Status": "Uitgevoerd",
     "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A09457"
    },
    {
@@ -74826,7 +74826,7 @@
   "citeertitel": "Wet bijmengverplichting groen gas",
   "gestartOp": "2026-09-21",
   "vergaderjaar": "2026-2027",
-  "afgedaan": false,
+  "afgedaan": true,
   "kabinetsappreciatie": "Ontraden",
   "behandelstatus": null,
   "dossiers": [
@@ -74851,8 +74851,8 @@
   "ministerie": null,
   "besluiten": [
    {
-    "soort": null,
-    "tekst": null,
+    "soort": "Termijn - vervallen in verband met verstrijken termijn",
+    "tekst": "Vervallen in verband met verstrijken termijn.",
     "stemmingssoort": null,
     "datum": "2026-12-16",
     "stemmen": []
@@ -74872,7 +74872,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "aangehouden",
+  "uitslag": "vervallen",
   "stemtelling": null,
   "sectoren": [
    "klimaat-energie"
@@ -78878,8 +78878,8 @@
     "stemmen": []
    },
    {
-    "soort": null,
-    "tekst": null,
+    "soort": "Stemmen - aangehouden",
+    "tekst": "Aangehouden.",
     "stemmingssoort": null,
     "datum": "2026-12-16",
     "stemmen": []
@@ -89522,8 +89522,8 @@
   "ministerie": "Economische Zaken en Klimaat",
   "besluiten": [
    {
-    "soort": null,
-    "tekst": null,
+    "soort": "Agenderen - plenair debat",
+    "tekst": "Agenderen voor plenair debat.",
     "stemmingssoort": null,
     "datum": "2026-12-16",
     "stemmen": []
