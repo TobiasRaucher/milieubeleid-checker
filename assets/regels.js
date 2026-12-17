@@ -435,7 +435,7 @@
           if (isDag(z.gestartOp) && past(TH.alle.zaak(z))) items.push({ soort: "Wetgeving", datum: z.gestartOp, param: "wetten", n: 1, zaak: z });
           continue;
         }
-        if ((z.soort !== "Motie" && z.soort !== "Amendement") || !past(TH.alle.zaak(z))) continue;
+        if ((z.soort !== "Motie" && z.soort !== "Amendement") || z.uitslag === "vervangen" || !past(TH.alle.zaak(z))) continue;
         if (z.stemtelling) { // per stemdag, vergadering en soort één item; zonder bekende vergadering elk apart
           if (!isDag(z.stemtelling.datum)) continue;
           const bij = ingediendBij(z), k = `${z.stemtelling.datum}|${bij?.act?.Nummer || bij?.tekst || z.nummer}|${z.soort}`;

@@ -373,7 +373,7 @@
     }
     // moties en amendementen: titel zonder "Motie van het lid X over"; de dossiertitel telt als overige tekst
     for (const z of zaken) {
-      if (z.soort !== "Motie" && z.soort !== "Amendement") continue;
+      if ((z.soort !== "Motie" && z.soort !== "Amendement") || z.uitslag === "vervangen") continue; // alleen de nieuwste versie van een amendement
       uit.push({ sleutel: sleutel.zaak(z), soort: z.soort === "Motie" ? "motie" : "amendement", datum: z.gestartOp, titel: korteTitel(z), overig: [], dossiers: dossierTekst(z), ref: z, vanThema: "zaak", momenten: [] });
     }
     // stukken

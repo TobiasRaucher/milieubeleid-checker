@@ -60,6 +60,9 @@
   function tabelPast(def, st, z, behalve) {
     const q = st.q.trim().toLowerCase();
     if (q && !def.zoektekst(z).toLowerCase().includes(q)) return false;
+    // verborgen: { filter, waarde }: zulke rijen alleen tonen als dat filter een keuze heeft (vervangen amendementen)
+    const v = def.verborgen;
+    if (v && behalve !== v.filter && !(st[v.filter] || []).length && def.filters[v.filter].waarden(z).includes(v.waarde)) return false;
     return pastFilters(def.filters, st, z, behalve);
   }
 
@@ -222,7 +225,9 @@
       meldAantal(rows.length);
       // zichtbaar aantal boven de tabel (UI-plan batch 6, bord G): "1.150 moties", gefilterd "23 van 1.150 moties"
       const eenheid = def.eenheid.replace(/^Vragen/, "vragen");
-      $("#wtel").textContent = rows.length === alle.length ? `${nl(alle.length)} ${eenheid}` : `${nl(rows.length)} van ${nl(alle.length)} ${eenheid}`;
+      // het totaal telt standaard verborgen rijen (def.verborgen) niet mee, tenzij hun filter aan staat
+      const v = def.verborgen, totaal = v && !(st[v.filter] || []).length ? alle.filter((z) => !def.filters[v.filter].waarden(z).includes(v.waarde)).length : alle.length;
+      $("#wtel").textContent = rows.length === totaal ? `${nl(totaal)} ${eenheid}` : `${nl(rows.length)} van ${nl(totaal)} ${eenheid}`;
       schrijfAdres();
       // de schakelaar van een kolom (KOLOMMEN) neemt de gedeelde filters mee naar de andere tab (standaard alleen onderwerp)
       document.querySelectorAll("#view .schakelaar a[data-tab]").forEach((a) => { a.href = `#${a.dataset.tab}${tabelQuery(def, st, def.gedeeld || ["onderwerp"])}`; });

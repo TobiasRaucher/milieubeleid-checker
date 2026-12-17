@@ -3,7 +3,7 @@
 (function () {
   "use strict";
   const { AFGEDAAN, WET_FASEN, WET_STAPPEN, isVraag, tkPlenair } = window.MRRegels;
-  const { S, VANDAAG, deelKnoppen, dagKort, esc, extLink, fmtKort, gaatOverHtml, hoofd, indienerKort, motiesEnAmendementen, naamFractie, nl, onderwerpKlein, opsomming, stemStatus, telwoord, termijn, tagChips, uitslagPill, wetNr, wetsvoorstellenTK, zaakVanNr } = window.MRKern;
+  const { S, VANDAAG, deelKnoppen, dagKort, esc, extLink, fmtKort, gaatOverHtml, hoofd, indienerKort, isVervangen, motiesEnAmendementen, naamFractie, nl, onderwerpKlein, opsomming, stemStatus, telwoord, termijn, tagChips, uitslagPill, wetNr, wetsvoorstellenTK, zaakVanNr } = window.MRKern;
   const { docKnop, docRegel, mlinks, vulTeksten } = window.MRDocument;
   const { kamerstukLabel, tkUrl, wetHref } = window.MRTags;
   const { kdData, kdDetail } = window.MRKerndocumenten;
@@ -90,7 +90,7 @@
      onderaan Kamervragen die het Kamerstuknummer of de titel noemen ("Mogelijk gerelateerd"). */
   function stemBlokken(z) {
     const nr = wetNr(z), perDag = new Map();
-    for (const x of motiesEnAmendementen().filter((x) => x.dossiers.some((d) => String(d.nummer) === nr))) {
+    for (const x of motiesEnAmendementen().filter((x) => !isVervangen(x) && x.dossiers.some((d) => String(d.nummer) === nr))) {
       const dag = S.regels.stemStand(x, VANDAAG).dag || x.gestartOp;
       if (!perDag.has(dag)) perDag.set(dag, []);
       perDag.get(dag).push(x);
@@ -137,7 +137,7 @@
     const voorstel = [...(S.data.wetstukken[nr] || [])].filter((d) => /voorstel van wet/i.test(d.titel) && docKnop(d, "x")).sort((a, b) => b.datum.localeCompare(a.datum))[0];
     const door = z.soort === "Initiatiefwetgeving" ? opsomming(z.indieners.map(naamFractie)) : "Regering";
     // kerncijfers: één strook, het getal eerst; moties en amendementen openen hun tabel gefilterd op het Kamerstuk
-    const mea = motiesEnAmendementen().filter((x) => x.dossiers.some((d) => String(d.nummer) === nr)), am = mea.filter((x) => x.soort === "Amendement").length;
+    const mea = motiesEnAmendementen().filter((x) => !isVervangen(x) && x.dossiers.some((d) => String(d.nummer) === nr)), am = mea.filter((x) => x.soort === "Amendement").length;
     const cijfer = (n, een, meer, href) => `<${href ? `a href="${href}"` : "div"} class="stat"><div class="num">${nl(n)}</div><div class="lbl">${n === 1 ? een : meer}</div></${href ? "a" : "div"}>`;
     const stats = `<div class="stats vier wp-stats">${cijfer(wetStappen(z).filter((x) => x.soort === "stuk").length, "Kamerstuk", "Kamerstukken")}${cijfer(mea.length - am, "motie", "moties", `#moties?q=${nr}`)}${cijfer(am, "amendement", "amendementen", `#amendementen?q=${nr}`)}${cijfer(vragen.length, "Kamervraag", "Kamervragen")}</div>`;
     return `${terug}

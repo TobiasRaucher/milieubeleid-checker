@@ -101,7 +101,7 @@ Filters, zoekterm en volgorde staan in de URL. Regels: DESIGN.md, "Tables".
 - Zonder uitslag heet het "Nog niet gestemd" (`uitslagPill()`, grijze stip; tot 2 dec 2026 "In behandeling").
 - Tekst (`tekstBlok()`/`tekstHtml()`): overwegingen in ink-2, het besluitende deel in inkt; bij een amendement eerst de
   Toelichting, de wijziging ingeklapt. `data/tk/teksten.json` wordt pas geladen als iemand een rij openklapt.
-- Uitslag "Vervangen" (sinds 19 nov 2026, grijze stip): een amendement dat door een gewijzigde versie is vervangen (pipeline).
+- Uitslag "Vervangen" (sinds 19 nov 2026, grijze stip): een amendement dat door een gewijzigde versie is vervangen (pipeline). Sinds 17 dec 2026 staan alleen de nieuwste versies in lijsten en tellingen (tabel via `verborgen` in de definitie, tenzij het filter Uitslag aan staat; wetsvoorstel, Net binnen, themapagina's); een vervangen versie toont "door nr. 25", de nieuwste "Eerdere versies" onder Hoort bij (`vervangenDoor()`, `eerdereVersies()` in kern.js).
 - Moties zonder uitslag tonen de stemmingsdatum ("Stemming di 17 nov"): `S.regels.stemStand(z, vandaag)` (`uitslag`, "in behandeling" telt niet;
   `dag`, `gestemd`, `gepland`, `activiteit`) is de enige plek die dat bepaalt; `stemStatus()`, `vergaderRegels()`, zoeken en Agenda lezen het.
 - Koppeling aan vergaderingen (`ingediendBij(z)` in `regels.js`: `{ act, opSite, cd }`, `{ tekst }` of `null`; de vijf tabellen erachter blijven in `regels.js`):
