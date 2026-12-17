@@ -254,7 +254,10 @@
         "gratis emissierecht",
         "\\bsabic",
         "coldenhove",
-        "raffinage"
+        "raffinage",
+        "fysieke ai\\b",
+        "chipproductie|chipbedrij|halfgeleider",
+        "handelsbeschermend"
       ],
       "dossiers": [
         "^29826\\b",

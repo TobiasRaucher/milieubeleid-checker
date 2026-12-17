@@ -1,6 +1,7 @@
 {
  "_uitleg": "Items die wel door de selectie komen maar niet over milieubeleid gaan (met de hand beoordeeld); fetch_tk.py laat ze weg. Sleutels: zaak:<zaaknummer>, stuk:<documentnummer>, verzoek:<documentnummer>.",
  "sleutels": [
+  "debat:2025A06617",
   "stuk:2025D46913",
   "stuk:2025D47267",
   "stuk:2025D49772",
@@ -36,7 +37,11 @@
   "zaak:2026Z08855",
   "zaak:2026Z11904",
   "zaak:2026Z11905",
-  "zaak:2026Z21248",
-  "debat:2025A06617"
+  "zaak:2026Z15125",
+  "zaak:2026Z15126",
+  "zaak:2026Z15451",
+  "zaak:2026Z15473",
+  "zaak:2026Z18287",
+  "zaak:2026Z21248"
  ]
 }
