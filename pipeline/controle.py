@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 def agenda_sleutel(datum, titel):
-    """Zelfde regel als MRThemas.agendaSleutel (assets/themas.js): kleine letters zonder accenten, de eerste 20 tekens."""
+    """Zelfde regel als MRTags.agendaSleutel (assets/tags.js): kleine letters zonder accenten, de eerste 20 tekens."""
     t = "".join(c for c in unicodedata.normalize("NFKD", titel or "") if not "\u0300" <= c <= "\u036f").lower()
     return f"{datum or ''}|{t[:20]}"
 NL = ZoneInfo("Europe/Amsterdam")
@@ -146,7 +146,7 @@ def main(uitvoer):
     beoordeeld = lees("data/rapporten.json")["beoordeeld"]
     rapporten = {b["id"]: f"{s['datum']} {netjes(b['titel'])} (`{b['id']}`)" for s in lees("data/tk/stukken.json")
                  for b in s.get("bijlagen", []) if b.get("rapport") and b["id"] not in beoordeeld}
-    themas = subprocess.run(["node", "pipeline/themas_review.js", "--nieuw"], cwd=ROOT, capture_output=True, text=True, check=True)
+    zonder_tag = subprocess.run(["node", "pipeline/noscript.js", "--zonder"], cwd=ROOT, capture_output=True, text=True, check=True)
 
     items = lees("data/agenda.json")["items"]
     oud_item = [f"{i['datum']} {netjes(i['titel'])}" for i in items if verlopen(i.get("datum"), vandaag)]
@@ -168,7 +168,7 @@ def main(uitvoer):
         blok(f"Vergaderingen zonder samenvatting en zonder koppeling met gehoord.de (laatste {TERUG_DAGEN} dagen)", niets),
         blok(f"Wel gekoppeld, niet samengevat (laatste {TERUG_DAGEN} dagen)", alleen_link),
         blok("Rapporten te beoordelen", rapporten.values()),
-        blok("Themareview", [netjes(themas.stdout.split(" -> ")[0])]),
+        blok("Onderwerpen", [netjes(zonder_tag.stdout.strip())]),
         blok("Agenda: verlopen", oud_item),
         blok("Agenda: staat ook in de Kamerdata", dubbel),
         blok("Mijlpalen zonder volledige bron (niet op de site)", m_zonder),

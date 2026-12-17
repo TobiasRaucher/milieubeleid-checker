@@ -48,3 +48,4 @@ zoekpagina werkt de pagina direct bij.
 Precies een nummer (3 dec 2026, naar ikregeer.nl): het Kamerstuk van een wetsvoorstel op de site (`37052`), een zaak (`2026Z26588`) of een
 document (`2026D61503`) zet dat item voorop (`exact: true` in `zoek()`, `exactDoc`), en Enter in de kop opent het meteen. Zo'n item wordt
 niet samengevoegd met moties van dezelfde titel. Test: drie regels in `tests/zoektest.js`.
+- Dossiers (sinds 15 dec 2026) staan in de index op titel en nummer (soort "Dossier"); precies een dossiernummer (`21501-08`) opent het dossier, `dossier water` toont alleen dossiers.

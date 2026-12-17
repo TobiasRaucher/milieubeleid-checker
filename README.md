@@ -1,18 +1,35 @@
 # MilieuRadar
 
-Een overzicht van Nederlands milieu- en klimaatbeleid in de Tweede Kamer: de fase van wetsvoorstellen, moties en amendementen met de stemming per fractie, samenvattingen van debatten en de agenda.
+Een neutraal, actueel overzicht van Nederlands milieubeleid in de Tweede Kamer: de agenda, wetsvoorstellen en hun fase, moties en amendementen met de stemming per fractie, Kamerbrieven, Kamervragen, rapporten, position papers en samenvattingen van debatten.
 
 **Website:** https://tobiasraucher.github.io/milieubeleid-checker/
 
-Gestart met **Klimaat & energie** (focus: de Klimaatwet). Water & adaptatie, natuur/stikstof/landbouw en circulaire economie volgen.
+## Wat staat erop
+
+- **Overzicht:** wat net binnenkwam en wat eraan komt.
+- **Agenda:** vergaderingen, plenaire dinsdagen, inbrengtermijnen en aangevraagde debatten, met filters op type, commissie en onderwerp.
+- **Onderwerpen:** tien thema's met 38 onderwerpen eronder (Energie & klimaat, Industrie & circulaire economie, Mobiliteit & infrastructuur, Gebouwde omgeving, Landbouw, natuur & stikstof, Water & bodem, Lucht en gezondheid, Zee, Klimaatadaptatie, Sectoroverstijgend). Een onderwerp bundelt alles, uit alle dossiers.
+- **Dossiers:** de officiële Kamerstukdossiers, elk met de stukken onder één Kamerstuknummer.
+- **Documenten**, in vier groepen:
+  - *Wetgevingsproces:* geldende wetten, wetsvoorstellen (met een eigen pagina per voorstel), amendementen, moties, AMvB's;
+  - *Vanuit het kabinet:* kabinetsplannen, begrotingen, Kamerbrieven (ook aan de Eerste Kamer);
+  - *Vanuit de Kamer:* Kamervragen, commissievragen, initiatiefnota's;
+  - *Achtergrond en inbreng:* rapporten, position papers, rechtspraak, petities.
+- **Hoe staan we ervoor?:** de uitstoot van Nederland tegenover de doelen.
+
+Welke vergaderingen en stukken meetellen bepalen de sectoren in `pipeline/config.json` (commissies, Kamerstukdossiers en trefwoorden). Prioriteit: de wijziging van de Klimaatwet na de Klimaatzaak Bonaire.
 
 ## Hoe het werkt
 
 | Onderdeel | Wie/wat | Bestanden |
 |---|---|---|
-| Wetsvoorstellen, moties, amendementen, stemmingen, activiteiten, Kamerbrieven en Kamervragen | Script, automatisch, zonder AI (Tweede Kamer open data) | `pipeline/fetch_tk.py` → `data/tk/` |
+| Vergaderingen, wetsvoorstellen, moties, amendementen, stemmingen, Kamerbrieven, Kamervragen, commissieverzoeken, toezeggingen, begrotingen, position papers, petities | Script, automatisch, zonder AI (Tweede Kamer open data, Debat Direct) | `pipeline/fetch_tk.py` → `data/tk/` |
+| Eerste Kamer-stukken, Staatsblad, AMvB's | Script, automatisch (officielebekendmakingen.nl) | `pipeline/eerstekamer.py` → `data/tk/` |
+| Onderwerpen | Trefwoordregels, geen handwerk per item | `data/tags.json`, `assets/tags.js` |
+| Wat niet over milieubeleid gaat | Claude of Tobias, per item | `data/niet-relevant.json` |
+| Rapporten bij Kamerbrieven, kerndocumenten | Claude, met bron | `data/rapporten.json`, `data/kerndocumenten.json` |
 | Debatsamenvattingen (kort + gestructureerd) | Claude, op basis van transcripten van gehoord.de | `data/debatten.json` |
-| Mijlpalen en deadlines | Claude | `data/agenda.json` |
+| Eigen mijlpalen (verwachtingen van het kabinet, met bron en citaat) | Claude | `data/agenda.json` |
 | Website | Statische pagina, geen build-stap | `index.html`, `assets/` |
 
 ## Schema
@@ -24,11 +41,12 @@ flowchart TD
   subgraph AUTO["Automatisch, zonder AI"]
     CRON["cron-job.org: elk uur<br/>vangnet: GitHub-schema"] --> ACT["GitHub Action update.yml"]
     TK["Open data Tweede Kamer"] --> FETCH["fetch_tk.py"]
+    DD["Debat Direct: plenaire dinsdagen"] --> FETCH
     OB["officielebekendmakingen.nl<br/>Eerste Kamer, Staatsblad"] --> FETCH
     ACT --> FETCH
     FETCH --> TKDATA["data/tk/*.json"]
     TKDATA --> ICS["maak_ics.js: data/agenda.ics"]
-    TKDATA --> NOS["themas_noscript.js en versie.js:<br/>index.html"]
+    TKDATA --> NOS["noscript.js en versie.js:<br/>index.html"]
   end
   subgraph HAND["Na opdracht"]
     TOB["Tobias: werk de checker bij"] --> CL["Claude: leest en beoordeelt"]
@@ -36,14 +54,12 @@ flowchart TD
     CL --> DEB["debatten.json, gehoord.json"]
     CL --> RAP["rapporten.json, toezeggingen.json"]
     CL --> AG["agenda.json, kerndocumenten.json"]
-    CL --> REV["themas_review.js: CSV"]
-    REV --> NAK["Tobias kijkt de CSV na"]
-    NAK --> MAP["themas-mapping.json"]
+    CL --> TAG["tags.json, niet-relevant.json"]
     CFG["config.json: wat telt als milieubeleid"]
   end
   TKDATA -. "nieuwe debatten, brieven, bijlagen" .-> CL
   CFG -. "selectie" .-> FETCH
-  MAP -. "zonder thema: weg van de site" .-> FETCH
+  TAG -. "niet relevant: weg van de site" .-> FETCH
   MAIN["main: GitHub Pages"]
   TKDATA --> MAIN
   ICS --> MAIN
@@ -51,16 +67,17 @@ flowchart TD
   DEB --> MAIN
   RAP --> MAIN
   AG --> MAIN
-  MAP --> MAIN
+  TAG --> MAIN
   MAIN --> SITE["MilieuRadar in de browser"]
   CBS["CBS open data: uitstoot"] --> SITE
+  PBL["PBL en RIVM: ramingen, in milieu.js"] --> SITE
   TKDATA --> CTRL["controle.yml, elke werkdag:<br/>alarm en openstaand werk"]
   CTRL --> ISS["GitHub-issue, label controle"]
   ISS -.-> TOB
   classDef auto fill:#1f4d3a,stroke:#000,color:#fff
   classDef hand fill:#fff,stroke:#000,color:#000,stroke-dasharray:5 4
-  class CRON,ACT,TK,OB,FETCH,TKDATA,ICS,NOS,MAIN,SITE,CBS,CTRL,ISS auto
-  class TOB,CL,GEH,DEB,RAP,AG,REV,NAK,MAP,CFG hand
+  class CRON,ACT,TK,DD,OB,FETCH,TKDATA,ICS,NOS,MAIN,SITE,CBS,PBL,CTRL,ISS auto
+  class TOB,CL,GEH,DEB,RAP,AG,TAG,CFG hand
 ```
 
 ## Bijwerken
@@ -68,12 +85,35 @@ flowchart TD
 - **Kamerdata (gratis, geen AI):** GitHub → tabblad *Actions* → *Data bijwerken (Tweede Kamer open data)* → *Run workflow*. De Action draait op werkdagen elk uur van 8 tot 19 (cron-job.org), met als vangnet het GitHub-schema van 05:17 en 17:17 UTC (`schedule` in `.github/workflows/update.yml`).
 - **Samenvattingen en mijlpalen:** vraag Claude in het project "Checker Dutch Government Environmental Policy": *"Werk de checker bij"*. Claude haalt de nieuwste data op, vat nieuwe debatten samen en pusht naar deze repo. De werkwijze staat in `CLAUDE.md`.
 
-## Uitbreiden naar een nieuwe sector
+## Selectie en onderwerpen aanpassen
 
-Zet in `pipeline/config.json` de sector op `"actief": true` en vul `commissies`, `kamerstukdossiers` en `zoektermen` in.
+- **Te veel of te weinig op de site:** pas de sector aan in `pipeline/config.json` (`commissies`, `kamerstukdossiers`, `zoektermen`, `trefwoorden`). Nooit de bestanden in `data/tk/` zelf: die worden elk uur overschreven.
+- **Een los item hoort er niet bij:** zet zijn sleutel in `data/niet-relevant.json`; de volgende run laat het weg.
+- **Een onderwerp ontbreekt of klopt niet:** pas het trefwoord aan in `data/tags.json` en draai `node tests/regelstest.js`.
+
+Alle commando's en tests staan in `CLAUDE.md`.
 
 ## Kanttekeningen
 
 - Transcripten van gehoord.de zijn automatisch en niet door mensen gecorrigeerd. Samenvattingen zijn een hulpmiddel, geen officiële bron: citeer de Handelingen.
 - Uitslagen en stemmen komen rechtstreeks uit de open data van de Tweede Kamer.
-- De Eerste Kamer heeft geen vergelijkbare open data; EK-stappen worden handmatig bijgehouden als mijlpalen in `data/agenda.json`.
+- De Eerste Kamer heeft geen eigen open data zoals de Tweede Kamer; haar stukken en het Staatsblad komen van officielebekendmakingen.nl.
+- Onderwerpen worden toegekend op trefwoorden in titels; een item kan dus een onderwerp missen of er een te veel hebben.
+
+## Bronnen en rechten
+
+| Bron | Gebruik | Voorwaarden |
+|---|---|---|
+| [Tweede Kamer open data](https://opendata.tweedekamer.nl) | Bijna alle Kamerdata | CC0, tenzij anders vermeld (portretfoto's van Kamerleden CC BY-NC; die gebruiken we niet) |
+| Debat Direct | Agenda van de plenaire dinsdagen | Geen voorwaarden gevonden; geen officiële API |
+| [officielebekendmakingen.nl](https://www.officielebekendmakingen.nl) (SRU) | Eerste Kamer, Staatsblad, AMvB's | Webdienst voor hergebruik; wetten en besluiten zonder auteursrecht (Auteurswet art. 11) |
+| [CBS](https://www.cbs.nl/nl-nl/over-ons/website/copyright) | Uitstoot | CC BY 4.0, bronvermelding |
+| [PBL](https://www.pbl.nl/over-het-pbl/copyright) | KEV en ERL | CC BY 4.0, bronvermelding |
+| [RIVM](https://www.rivm.nl/disclaimer-copyright) | Doelbereik | Hergebruik met naam, titel en jaar |
+| [gehoord.de](https://gehoord.de) | Transcripten voor samenvattingen, links om terug te kijken | Geen licentie; openbaar volgens de site; geen officieel verslag |
+| tweedekamer.nl, OpenTK, wetten.overheid.nl, rijksfinancien.nl, EUR-Lex | Alleen links | |
+
+- Position papers, petities en bijlagen van derden (bijvoorbeeld rapporten van adviesbureaus) vallen niet onder CC0: de rechten liggen bij de makers. De site kopieert ze niet, maar toont ze vanaf de server van de Kamer.
+- Bibliotheken in `assets/vendor/`: MiniSearch (MIT), pdf.js en docx-preview (Apache 2.0), JSZip (MIT of GPLv3); de licentieregels staan in de bestanden.
+- Lettertypes DM Sans, DM Mono en Carlito (SIL Open Font License) komen van Google Fonts.
+- Voor de eigen code en samenvattingen van deze repository is (nog) geen licentie gekozen.

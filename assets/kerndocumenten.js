@@ -4,21 +4,20 @@
   "use strict";
   const { S, esc, extLink, fmtKort, nl, onthoud } = window.MRKern;
   const { docKnop, docRegel, mlinks } = window.MRDocument;
-  const { kolomPagina, leegCel, opVolgorde, themaFilter, themaKolom } = window.MRTabel;
+  const { kolomPagina, leegCel, opVolgorde, tagFilter, tagKolom } = window.MRTabel;
   /* ---------- Kerndocumenten (#documenten) ----------
      Vaste documenten voor beleidsonderzoek (data/kerndocumenten.json) plus de begrotingsstukken uit de Kamerdata
      (data/tk/begrotingen.json), in het tabelpatroon van Moties & Amendementen: een schakelaar met een tab per groep
      (#documenten/<groep>) en één tabel. Per reeks de nieuwste editie; eerdere edities staan in de uitgeklapte rij.
      Begrotingen en jaarverslagen zijn een rij per hoofdstuk. Groepen met pagina "wetgeving" staan op Wetgeving
-     (Geldende wetten), groepen met verborgen: true nergens (dat filtert MRThemas.kerndocumenten al). */
+     (Geldende wetten), groepen met verborgen: true nergens (dat filtert MRTags.kerndocumenten al). */
   let _kd = null;
   function kdData() {
     if (_kd && _kd.bron === S.data.kerndocumenten) return _kd;
     const { alle, groepen, reeksen } = S.regels.kerndoc();
-    const themasVan = onthoud(S.TH.kerndoc, (d) => d.id);
     // naam per begrotingshoofdstuk (XII: Infrastructuur en Waterstaat)
     const hoofdstukNaam = new Map((S.data.begrotingen || []).filter((b) => b.hoofdstuk && b.naam).map((b) => [b.hoofdstuk, b.naam]));
-    return (_kd = { bron: S.data.kerndocumenten, alle, groepen, reeksen, themasVan, hoofdstukNaam });
+    return (_kd = { bron: S.data.kerndocumenten, alle, groepen, reeksen, hoofdstukNaam });
   }
   // tabs op Kerndocumenten: alle zichtbare groepen behalve die op een andere pagina staan
   const kdTabs = () => kdData().groepen.filter((g) => !g.pagina);
@@ -27,11 +26,11 @@
   const kdBron = (url) => { try { const h = new URL(url).hostname.replace(/^www\./, ""); return h === "tweedekamer.nl" ? "Bekijk op tweedekamer.nl" : `Bekijk op ${h}`; } catch (e) { return "Bekijk het document"; } };
   function kerndocDef(groep) {
     const K = kdData();
-    const themasKd = K.themasVan;
+    const tagsKd = (d, TH) => TH.kerndoc(d);
     const groepLabel = new Map(K.groepen.map((g) => [g.id, g.label]));
     const hoofdstukken = (S.data.config.kerndocumenten?.hoofdstukken) || [];
     const filters = {
-      thema: themaFilter(themasKd),
+      onderwerp: tagFilter(tagsKd),
       soort: { label: "Soort", waarden: (d) => [d.soort || "Document"], orde: opVolgorde(["Nota", "Begroting", "Jaarverslag", "Wetsvoorstel"]), tekst: (v) => esc(v) },
       // meer uitgevers ("RIVM en WUR", "PBL, RIVM en WUR") tellen elk apart; "e.a." valt weg
       uitgever: { label: "Uitgever", waarden: (d) => (d.uitgever ? d.uitgever.replace(/\s+e\.a\.$/, "").split(/, | en /) : [""]), orde: opVolgorde([]), tekst: (v) => esc(v || "Onbekend") },
@@ -46,7 +45,7 @@
       ...(groep === "rapporten" ? [] : [{ filter: "soort", tdCls: "uitslag", cel: (d) => esc(d.soort || "Document") }]),
       ...(groep === "begroting" ? [{ filter: "hoofdstuk", tdCls: "kamerstuk mono", cel: (d) => (d.hoofdstuk ? `<span title="${esc(K.hoofdstukNaam.get(d.hoofdstuk) || "")}">${esc(d.hoofdstuk)}</span>` : leegCel("Rijksbreed")) }] : []),
       { filter: "uitgever", tdCls: "ministerie", cel: (d) => (d.uitgever ? esc(d.uitgever) : leegCel("Onbekend")) },
-      themaKolom(themasKd),
+      tagKolom(tagsKd),
       ...(groep === "rapporten" ? [] : [{ kop: "Kenmerk", thCls: "rechts", tdCls: "kamerstuk rechts mono", cel: (d) => (d.kenmerk ? `<span title="${esc(d.kenmerk)}">${esc(kdKenmerk(d.kenmerk))}</span>` : leegCel("Geen kenmerk")) }]),
       { datum: true, kop: "Datum" },
     ];
@@ -81,9 +80,9 @@
     const groep = kdGroep(), g = kdTabs().find((x) => x.id === groep) || {};
     return kolomPagina(`kerndocumenten/${groep}`, kerndocDef(groep), g.label || "Kerndocumenten", "", "Zoek op titel, afkorting, uitgever of kenmerk", groep === "begroting" ? begrotingscyclus() : "");
   }
-  // Begrotingen: de begrotingscyclus (MRThemas.begrotingsMomenten) als de vijf stappen van de wetsfase, met het volgende moment eronder
+  // Begrotingen: de begrotingscyclus (MRTags.begrotingsMomenten) als de vijf stappen van de wetsfase, met het volgende moment eronder
   function begrotingscyclus() {
-    const { jaar, stappen } = window.MRThemas.begrotingsMomenten(S.data, window.MRThemas.dagNL(new Date()));
+    const { jaar, stappen } = window.MRTags.begrotingsMomenten(S.data, window.MRTags.dagNL(new Date()));
     const rijen = new Set(kdData().reeksen.map((d) => d.id)), nu = stappen.findIndex((s) => !s.klaar);
     const kort = (d) => fmtKort(d).replace(/ \d{4}$/, "");
     const datum = (s) => {

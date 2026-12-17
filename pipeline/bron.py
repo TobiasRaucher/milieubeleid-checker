@@ -6,6 +6,7 @@ Eén beleid voor opnieuw proberen, zodat een mislukte run van de Action op één
   ophalen()  voor losse documenten: None als het niet lukt; de volgende run probeert het opnieuw.
   odata()    OData-vraag met paginering (@odata.nextLink) en eventueel een eenvoudigere vraag als terugval.
 """
+import html as html_lib
 import io
 import json
 import re
@@ -20,6 +21,7 @@ import zipfile
 BASE = "https://gegevensmagazijn.tweedekamer.nl/OData/v4/2.0/"
 RESOURCE = BASE + "Document/{}/resource"
 UA = "milieubeleid-checker"
+AFGEKAPT = []  # (vraag, max_pages) van OData-vragen die na max_pages nog meer hadden; fetch_tk.py zet ze in meta.fouten
 
 
 def log(*a):
@@ -65,12 +67,43 @@ def odata(entity, params, max_pages=40, terugval=None):
             url = data.get("@odata.nextLink")
             if not url:
                 break
+        else:
+            if url:
+                AFGEKAPT.append((f"{entity} {params.get('$filter', '')[:120]}", max_pages))
+                log(f"  {entity}: afgekapt na {max_pages} pagina's")
         return out
     except urllib.error.HTTPError as e:
         if terugval is None:
             raise
         log(f"  {entity}: HTTP {e.code}; terugvallen op een eenvoudigere vraag")
         return odata(entity, terugval, max_pages)
+
+
+# adressen en documentsoorten van de Kamer
+def tk_link(nummer, plenair):
+    """De pagina van een Kameractiviteit op tweedekamer.nl."""
+    pad = "plenaire_vergaderingen/details/activiteit" if plenair else "commissievergaderingen/details"
+    return f"https://www.tweedekamer.nl/debat_en_vergadering/{pad}?id={nummer}"
+
+
+BESTANDSSOORT = {"application/pdf": "PDF", "application/msword": "DOC",
+                 "application/vnd.openxmlformats-officedocument.wordprocessingml.document": "DOCX",
+                 "application/vnd.ms-excel": "XLS",
+                 "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": "XLSX"}
+
+
+def bestandssoort(content_type):
+    return BESTANDSSOORT.get((content_type or "").split(";")[0].strip())
+
+
+def noot_tekst(html):
+    """Noot van een agendapunt (html, bv. het programma van een rondetafelgesprek met sprekers per blok) als platte tekst met regels;
+    op de site onder het punt (Tobias, 13 dec 2026)."""
+    t = re.sub(r"<\s*(br|/p|/li|/div|/h\d)\s*/?>", "\n", html or "", flags=re.I)
+    t = re.sub(r"<\s*li[^>]*>", "\n- ", t, flags=re.I)
+    t = html_lib.unescape(re.sub(r"<[^>]+>", "", t)).replace("\xa0", " ")
+    regels = [re.sub(r"[ \t]+", " ", r).strip() for r in t.splitlines()]
+    return "\n".join(r for r in regels if r) or None
 
 
 # tekst uit documenten (fouten gaan door naar de aanroeper: kapot, beveiligd of geen pypdf)

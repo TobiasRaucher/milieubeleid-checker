@@ -1,8 +1,12 @@
 """Welke sectoren bij een item horen (pipeline/CLAUDE.md, "Sectoren"): de selectieregels uit config.json, zonder netwerk.
 Gebruikt door fetch_tk.py en eerstekamer.py."""
+import json
 import re
+from pathlib import Path
 
 import kamerstuk
+
+CONFIG = json.loads((Path(__file__).resolve().parent / "config.json").read_text(encoding="utf-8"))
 
 
 def regex(lijst):

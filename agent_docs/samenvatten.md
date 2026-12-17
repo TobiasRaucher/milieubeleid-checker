@@ -26,7 +26,6 @@ april 2026 staan niet op gehoord.de.
 | `samenvatting.kern` | Lijst, alleen voor extra punten die niet in de gist staan, vooral bij briefings. |
 | `deskundigen` | Bij technische briefings en rondetafelgesprekken: naam + organisatie (staan niet in de TK-data). |
 | `niveau` | `"kort"` voor minder centrale debatten (zie hieronder). |
-| `themas` | Optioneel; gaat voor de trefwoordregels (zie `assets/CLAUDE.md`, Thema's). |
 
 Geen `dossiers`-veld meer invullen.
 

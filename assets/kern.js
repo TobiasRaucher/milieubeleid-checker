@@ -1,9 +1,9 @@
-/* MilieuRadar: gedeelde bouwstenen van de pagina's: de toestand S, datums, getallen, iconen, statuslabels, themachips
-   en opzoeken van zaken. Gebruikt door app.js en de paginabestanden (tabel.js, agenda.js, zoekpagina.js, document.js, moties.js, wetgeving.js, documenten.js, kerndocumenten.js); laadt na themas.js. */
+/* MilieuRadar: gedeelde bouwstenen van de pagina's: de toestand S, datums, getallen, iconen, statuslabels, tagchips
+   en opzoeken van zaken. Gebruikt door app.js en de paginabestanden (tabel.js, agenda.js, zoekpagina.js, document.js, moties.js, wetgeving.js, documenten.js, kerndocumenten.js); laadt na tags.js. */
 (function () {
   "use strict";
-  const { dagNL, sortKey, achternaam, lijstHref, onthoud, korteTitel } = window.MRThemas;
-  // data, T (thema's), TH (thema's per item) en regels (MRRegels.maak) worden in init() van app.js gezet
+  const { dagNL, sortKey, achternaam, lijstHref, onderwerpHref, onthoud, korteTitel, kamerstuk, dossierTitel } = window.MRTags;
+  // data, T (tags en thema's), TH (tags per item) en regels (MRRegels.maak) worden in init() van app.js gezet
   const S = { data: null, T: null, TH: null, regels: null, zoekMax: 30, zoekKomendAlles: false };
   const $ = (sel, el = document) => el.querySelector(sel);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -91,7 +91,8 @@
 
 
   // De soort vooraan een regel (DESIGN.md, "Rows"): een link naar zijn lijstpagina als die bestaat, anders gewone tekst.
-  const SOORT_PAGINA = { Kamerbrief: "#brieven", Kamervragen: "#vragen", "Antwoord Kamervragen": "#vragen", "Feitelijke vragen": "#verzoeken?vorm=Feitelijke%20vragen", "Schriftelijk overleg": "#debatten?soort=Schriftelijk%20overleg", Commissieverzoek: "#verzoeken", Motie: "#moties", Amendement: "#amendementen", Wetsvoorstel: "#wetgeving", Stemmingen: "#moties" };
+  const SOORT_PAGINA = { Dossier: "#dossiers", Kamerbrief: "#brieven", Kamervraag: "#vragen", Commissievraag: "#verzoeken", "Schriftelijk overleg": "#debatten?soort=Schriftelijk%20overleg", Motie: "#moties", Amendement: "#amendementen", Wetsvoorstel: "#wetgeving", Stemmingen: "#moties",
+    Wet: "#wetgeving/wetten", Kabinetsplan: "#kerndocumenten/kabinet", Begroting: "#kerndocumenten/begroting", Rapport: "#kerndocumenten/rapporten", Rechtspraak: "#kerndocumenten/rechtspraak" };
   const soortTag = (soort, href = SOORT_PAGINA[soort]) => (href ? `<a class="tag" href="${esc(href)}">${esc(soort)}</a>` : `<span class="tag">${esc(soort)}</span>`);
 
   // opzoektabel op sleutel, onthouden op de lijst zelf: wordt de data opnieuw geladen, dan is het een andere lijst en bouwt hij opnieuw
@@ -132,12 +133,16 @@
   }
 
 
-  // gekozen (een lijst, ook leeg): de chips zijn knoppen die de Agenda op dat thema filteren, ingedrukt als ze gekozen zijn
-  function themaChips(ids, gekozen) {
+  // gekozen (een lijst, ook leeg): de chips zijn knoppen die de Agenda op dat onderwerp filteren, ingedrukt als ze gekozen zijn
+  // elders opent een chip de pagina van zijn thema met die tag gekozen
+  const tagChip = (id, extra = "") => `<a class="tchip" href="${esc(onderwerpHref(id))}"${extra}>${esc(S.T.naam(id))}</a>`;
+  function tagChips(ids, gekozen) {
     if (!ids || !ids.length) return "";
+    // op de Agenda filtert een chip op het thema van zijn tag
+    const thema = (id) => S.T.thema(id)?.thema || id;
     return `<span class="tchips">${ids.map((id) => gekozen
-      ? `<button type="button" class="tchip" data-vthema="${esc(id)}" aria-pressed="${gekozen.includes(id)}" title="Filter de agenda op ${esc(S.T.naam(id))}">${esc(S.T.naam(id))}</button>`
-      : `<span class="tchip">${esc(S.T.naam(id))}</span>`).join("")}</span>`;
+      ? `<button type="button" class="tchip" data-vtag="${esc(thema(id))}" aria-pressed="${gekozen.includes(thema(id))}" title="Filter de agenda op ${esc(S.T.naam(thema(id)))}">${esc(S.T.naam(id))}</button>`
+      : tagChip(id)).join("")}</span>`;
   }
   const opAgenda = () => location.hash.slice(1).split(/[/?]/)[0] === "agenda";
 
@@ -156,6 +161,26 @@
 
   /* ---------- moties en amendementen in een regel (tabellen, Net binnen, Agenda) ---------- */
   const motiesEnAmendementen = () => S.data.zaken.filter((z) => (z.soort === "Motie" || z.soort === "Amendement"));
+  // gewijzigde amendementen (Tobias, 17 dec 2026): "ter vervanging van nr. 12" in hetzelfde Kamerstuk; de pipeline zet het oude op uitslag "vervangen".
+  // Lijsten tonen alleen de nieuwste versie; die noemt de eerdere versies, een vervangen versie noemt de nieuwste.
+  let _versies = null;
+  const versies = () => _versies ||= (() => {
+    const sl = (d, nr) => `${d.nummer}-${d.toevoeging || ""}-${nr}`, am = S.data.zaken.filter((z) => z.soort === "Amendement");
+    const opNr = new Map(am.filter((z) => z.volgnummer).flatMap((z) => z.dossiers.map((d) => [sl(d, z.volgnummer), z])));
+    const door = new Map();
+    for (const z of am) {
+      const m = /ter vervanging van (?:\w+ )?nr\.? ?(\d+)/i.exec(z.onderwerp || ""), oud = m && z.dossiers.map((d) => opNr.get(sl(d, +m[1]))).find(Boolean);
+      if (oud && oud !== z && oud.uitslag === "vervangen") door.set(oud.nummer, z);
+    }
+    const nieuwste = (z) => { let n = z; for (let i = 0; i < 20 && door.has(n.nummer); i++) n = door.get(n.nummer); return n; };
+    const eerder = new Map();
+    for (const nr of door.keys()) { const oud = zaakVanNr(nr), nw = nieuwste(oud); eerder.set(nw.nummer, [...(eerder.get(nw.nummer) || []), oud].sort((a, b) => (a.volgnummer || 0) - (b.volgnummer || 0))); }
+    return { nieuwste: (z) => (door.has(z.nummer) ? nieuwste(z) : null), eerder: (z) => eerder.get(z.nummer) || [] };
+  })();
+  const vervangenDoor = (z) => versies().nieuwste(z), eerdereVersies = (z) => versies().eerder(z);
+  const isVervangen = (z) => z.uitslag === "vervangen";
+  // "nr. 24" als link naar het amendement
+  const versieLink = (z) => `<a href="#amendementen/${encodeURIComponent(z.nummer)}">nr. ${esc(z.volgnummer)}</a>`;
   // "J. de Vries (PVV)"
   const naamFractie = (i) => `${esc(i.naam)}${i.fractie ? ` (${esc(i.fractie)})` : ""}`;
   const eersteIndiener = (z) => z.indieners.find((i) => /^indiener|eerste/i.test(i.relatie || "")) || z.indieners[0];
@@ -178,6 +203,9 @@
   // de rij van een Kamerbrief, vraag of antwoord op de site (S.regels.rijVan)
   const stukHref = (x, slug) => lijstHref(...S.regels.rijVan(x), slug);
 
+  // een Kamerstukdossier in een uitgeklapte rij: nummer en titel, met een link naar het dossier (of zijn wetsvoorstel) als dat op de site staat
+  const dossierRegel = (d) => { const h = S.regels.dossierHref(d), t = esc(dossierTitel(d.titel || "")); return `<span class="mono">${esc(kamerstuk(d))}</span> ${h && t ? `<a href="${esc(h)}">${t}</a>` : t}`; };
+
   // wetsvoorstellen uit de open data van de Kamer (soort Wetgeving of Initiatiefwetgeving in de gevolgde Kamerstukdossiers) en hun Kamerstuknummer
   const wetsvoorstellenTK = () => S.data.zaken.filter((z) => (z.soort === "Wetgeving" || z.soort === "Initiatiefwetgeving"));
   const wetNr = (z) => String(z.dossiers[0]?.nummer || "");
@@ -198,5 +226,5 @@
     else navigator.clipboard.writeText(url).then(() => { b.textContent = "Link gekopieerd"; setTimeout(() => { b.textContent = "Kopieer link"; }, 2000); }).catch(() => {});
   });
 
-  window.MRKern = Object.assign(K, { deelKnoppen, S, minKort, $, esc, MAANDEN_KORT, MAANDEN, VANDAAG, NIEUW_VANAF, grensIndex, termijn, WEEKDAGEN, GRENS_LABEL, fmtDatum, fmtKort, fmtDag, dagKop, bronSpan, fmtTijdstip, nl, hoofd, klein, ico, sortKey, load, uitslagPill, uniek, soortTag, extLink, zaakVanNr, actVanNr, verslagVan, ppVanId, ppBij, minderBeweging, opsomming, telwoord, gaatOverHtml, per, dagKort, stemStatus, themaChips, opAgenda, statusPill, onthoud, laadTeksten, motiesEnAmendementen, eersteIndiener, naamFractie, indienerKort, APPRECIATIES, appreciatie, stukHref, wetsvoorstellenTK, wetNr, onderwerpZin, onderwerpKlein });
+  window.MRKern = Object.assign(K, { deelKnoppen, dossierRegel, S, minKort, $, esc, MAANDEN_KORT, MAANDEN, VANDAAG, NIEUW_VANAF, grensIndex, termijn, WEEKDAGEN, GRENS_LABEL, fmtDatum, fmtKort, fmtDag, dagKop, bronSpan, fmtTijdstip, nl, hoofd, klein, ico, sortKey, load, uitslagPill, uniek, soortTag, extLink, zaakVanNr, actVanNr, verslagVan, ppVanId, ppBij, minderBeweging, opsomming, telwoord, gaatOverHtml, per, dagKort, stemStatus, tagChip, tagChips, opAgenda, statusPill, onthoud, laadTeksten, motiesEnAmendementen, vervangenDoor, eerdereVersies, isVervangen, versieLink, eersteIndiener, naamFractie, indienerKort, APPRECIATIES, appreciatie, stukHref, wetsvoorstellenTK, wetNr, onderwerpZin, onderwerpKlein });
 })();

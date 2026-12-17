@@ -30,21 +30,9 @@ jobs:
         run: pip install pypdf
       - name: Data ophalen
         run: python3 pipeline/fetch_tk.py
-      # eenmalig (12 dec 2026): tellen welke documentsoorten er zijn; slaat over zodra data/tk/verkenning.json bestaat
-      - name: Verkenning documentsoorten (eenmalig)
-        if: hashFiles('data/tk/verkenning.json') == ''
-        continue-on-error: true
-        timeout-minutes: 30
-        run: python3 pipeline/verken.py
-      # eenmalig (12 dec 2026): Staatsblad en Staatscourant opnieuw tellen met de verbeterde vraag; slaat over zodra er iets staat
-      - name: Verkenning bekendmakingen (eenmalig)
-        if: hashFiles('data/tk/verkenning.json') != ''
-        continue-on-error: true
-        timeout-minutes: 10
-        run: python3 pipeline/verken.py --bekendmakingen
       - name: Agendafeed maken
         run: node pipeline/maak_ics.js
-      # index.html (thema-lijst en versies) pas maken op de nieuwste main: tijdens het ophalen (9 minuten) kan er iets zijn gepusht
+      # index.html (onderwerpenlijst en versies) pas maken op de nieuwste main: tijdens het ophalen (9 minuten) kan er iets zijn gepusht
       - name: Wijzigingen opslaan
         run: |
           git config user.name "checker-bot"
@@ -54,7 +42,7 @@ jobs:
             git reset -q FETCH_HEAD
             git add data/tk data/agenda.ics
             git checkout -q -- .
-            node pipeline/themas_noscript.js
+            node pipeline/noscript.js
             node pipeline/versie.js
             git add index.html
             if git diff --cached --quiet; then echo "Geen wijzigingen."; exit 0; fi

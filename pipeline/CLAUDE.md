@@ -19,9 +19,9 @@ Geldt naast de root `CLAUDE.md`. Selectie aanpassen gebeurt in `config.json`, no
 - `financien` (sinds 24 nov 2026): milieu en energieprijzen bij Financiën (exportkrediet, TenneT, CSRD, CBAM, overwinsten,
   brandstofprijs en -accijns), de debatten Belastingplan, Fiscaliteit en Staatsdeelnemingen, en de wetten 36678, 36812 en 37022
   (`wetgeving.insluiten`, met al hun moties en amendementen, ook box 3). Zet amendementen op het Belastingplan zonder
-  milieu bij de themareview niet op leeg: dan haalt de relevantiepoort ze weg.
+  milieu niet in `data/niet-relevant.json`: dan haalt de relevantiepoort ze weg.
 - Sinds 15 dec 2026 erbij na vergelijking met de weekagenda van de G11 (MIRT, bereikbaarheid, slacht, Raad Algemene Zaken, BZK regeldruk,
-  Defensie Industrie/Noordzee): trefwoorden bij `ruimte-mobiliteit`, `natuur-stikstof-landbouw` en `europa`, en de commissies BZK en DEF bij
+  Defensie Industrie/Noordzee): trefwoorden bij `ruimte-mobiliteit`, `natuur-stikstof-landbouw` en `europa`, en de commissies BiZa (Binnenlandse Zaken; afkorting in de Kamerdata, niet BZK) en DEF bij
   `ruimte-mobiliteit`. Die commissies halen alleen activiteiten met een trefwoord binnen, maar ook petities (`petities()`) en procedurevergaderingen met een gevolgde zaak.
 - Inbrengtermijnen bij wetsvoorstellen (sinds 15 dec 2026, `inbreng_bij_wetten()`, na stap 4): de Inbreng-activiteiten van elke commissie met een
   agendapunt over een gevolgd wetsvoorstel komen er ook in (anders ontbreekt de inbreng bij een niet-gevolgde commissie, bv. BZK), met de sectoren van de wet.
@@ -36,10 +36,10 @@ Geldt naast de root `CLAUDE.md`. Selectie aanpassen gebeurt in `config.json`, no
 - `meta.json` telt wat na de run in de bestanden staat (`schrijf()` geeft dat aantal): mislukt een stap, dan blijft de vorige
   data staan, telt die mee en staat de fout in `fouten`.
 - Gedeeltelijke run (sinds 11 dec 2026): wat een mislukte stap had moeten leveren komt uit de vorige run, zodat er niets een uur
-  van de site verdwijnt. Activiteiten van een sector waarvan die vraag mislukte, alle ontbrekende zaken als er tot en met de
+  van de site verdwijnt. Zaken en activiteiten van een mislukte sector (`zaken_van_sector`), alle ontbrekende zaken als er tot en met de
   brede zoektocht iets mislukte (een zaak komt via te veel wegen binnen om dat per sector te weten), procedurevergaderingen, stukken, verzoeken, toezeggingen, begrotingen, Eerste Kamer-stukken en `debatten` bij
   wetsvoorstellen (`aanvullen()`, `vorige()`, `vorige_velden()`). Het aantal behouden items staat in `meta.json` onder
-  `vorigeData`; de volgende volledige run ruimt op wat echt weg is (ook wat net in `wetgeving.uitsluiten` kwam). Mislukt de inbreng bij wetsvoorstellen, dan ook de Inbreng-activiteiten van de vorige run.
+  `vorigeData` (niet die van een mislukte sector); de volgende volledige run ruimt op wat echt weg is (ook wat net in `wetgeving.uitsluiten` kwam). Mislukt de inbreng bij wetsvoorstellen, dan ook de Inbreng-activiteiten van de vorige run.
 
 ## Wetsvoorstellen, moties en amendementen (sinds 13 nov 2026)
 
@@ -63,9 +63,9 @@ Geldt naast de root `CLAUDE.md`. Selectie aanpassen gebeurt in `config.json`, no
 
 ## Relevantiepoort
 
-Wat bij de themareview bewust geen thema kreeg (`themas: []` in `data/themas-mapping.json`) is geen milieubeleid.
+Wat in `data/niet-relevant.json` staat (met de hand beoordeeld) is geen milieubeleid.
 `fetch_tk.py` haalt het uit `zaken.json` en `stukken.json` (een vraag en haar antwoord samen); het aantal staat in
-`meta.json` onder `uitgesloten`. "Zonder thema" bij de review betekent dus: weg van de site.
+`meta.json` onder `uitgesloten`.
 
 ## Stukken (`data/tk/stukken.json`)
 
@@ -166,19 +166,25 @@ Elk met het hoofddocument (memorie van toelichting of jaarverslag) met `zaak`, `
 
 - `amvbs()`: Staatsblad via `sru()` (`w.publicatienaam==Staatsblad AND dt.date>=<startdatum>`), alleen titels die met "Besluit van" beginnen (geen wetten of koninklijke besluiten) en met een sectortrefwoord in de titel. Velden: `id` (bv. `stb-2026-401`), `datum`, `titel`, `onderwerp` en `besluit` (`amvb_delen()`: wat na "houdende" of "tot" komt, zonder KetenID; de eerste gewijzigde Besluit-naam), `sectoren`, `link`.
 
+## Dinsdagen in de plenaire zaal (`data/tk/plenair.json`, stap 17, sinds 15 dec 2026)
+
+- `plenaire_dinsdagen()`: per dinsdag vragenuur, stemmingen en regeling van werkzaamheden met tijd, aantal en (regeling) punten. Soms twee rondes stemmingen op een dag.
+- `video` is het exacte adres op Debat Direct (`debatdirect()`, `kies_video()`); een adres met alleen de datum geeft daar "Debat niet gevonden". De bron heeft geen
+  CORS-header, dus alleen de pipeline kan hem lezen. Lukt dat niet, dan gaat de run door en blijft de vorige video staan.
+- NPLV (Nationaal Programma Leefbaarheid en Veiligheid) hoort bij `ruimte-mobiliteit` (Tobias, 15 dec 2026).
+
 ## Petities (`data/tk/petities.json`, stap 16, sinds 12 dec 2026)
 
 - `petities()`: activiteiten van soort `Petitie` vanaf de startdatum, binnen als het onderwerp een sectortrefwoord heeft of de voortouwcommissie wordt gevolgd. `petitie_delen()` haalt titel en organisatie uit het onderwerp ("Petitie WISE inzake X", "Petitie 'X' door Y", "namens de Y"); zonder organisatie is die `null`. Velden: `id` (activiteitnummer), `datum`, `titel`, `organisatie`, `onderwerp`, `commissie`, `status`, `link`.
 
 ## Overige scripts
 
-- `maak_ics.js`: `data/agenda.ics` met geplande en recente activiteiten plus mijlpalen met vaste datum, met de regels van de site (`themas.js`, `regels.js`); inbrengtermijnen
+- `maak_ics.js`: `data/agenda.ics` met geplande en recente activiteiten plus mijlpalen met vaste datum, met de regels van de site (`tags.js`, `regels.js`); inbrengtermijnen
   als hele dag. De abonneerknop is weg, de feed blijft voor bestaande abonnementen.
-- `themas_noscript.js`: thema's met tellingen in het `<noscript>`-blok van `index.html`.
-- `themas_review.js`: wekelijkse review (zie `assets/CLAUDE.md`, Thema's).
+- `noscript.js`: thema's en hun onderwerpen met tellingen in het `<noscript>`-blok van `index.html`; met `--zonder` alleen het aantal items zonder onderwerp.
 - `mijlpaalkandidaten.py`: zinnen in Kamerbrieven met een moment ("eerste kwartaal van 2027", "voor de zomer") en een stap
   (consultatie, wetsvoorstel, besluit, strategie); print kandidaten, wijzigt niets. Leest de brieven via `bron.py` (netwerk).
-- `verken.py` (eenmalig, 12 dec 2026): telt per documentsoort, zaaksoort en Staatsblad/Staatscourant-rubriek de laatste 12 maanden (totaal en binnen de selectie) en de position papers bij rondetafelgesprekken, in `data/tk/verkenning.json`. Draait in `update.yml` alleen zolang dat bestand ontbreekt; weg zodra de nieuwe documentsoorten gebouwd zijn.
+- `verken.py` (eenmalig, 12 dec 2026) telde documentsoorten, zaaksoorten en Staatsblad/Staatscourant-rubrieken in `data/tk/verkenning.json`. Beide zijn weg sinds 17 dec 2026 (de nieuwe documentsoorten zijn gebouwd); terughalen met `git show 970bda2:pipeline/verken.py`.
 - `controle.py`: de controle in `controle.yml`; schrijft alleen het issue, niets in `data/`. Grenzen staan bovenin het script.
 - `versie.js`: zet `?v=<hash van de inhoud>` bij elk bestand uit `assets/` in `index.html`.
 
@@ -193,7 +199,9 @@ Elk met het hoofddocument (memorie van toelichting of jaarverslag) met `zaak`, `
 
 - Procedurevergaderingen van alle commissies van de sectoren, in `activiteiten.json` met per agendapunt `besluiten` (teksten),
   `voorstel` (true bij een geplande vergadering: dan is het een voorstel) en `zaken`, plus `besluitenlijst` (`docId`, PDF).
-  Punten zonder besluit (brievenlijsten, overzichten) vallen weg.
+  `link`: tweedekamer.nl-adres van het eerste stuk, voor een punt waarvan de brief niet op de site staat. Niet in `stukken`: daar hangt `ingediendBij()` moties aan.
+- Algemene punten blijven altijd staan (sinds 15 dec 2026, Tobias; `algemeen_punt()`): punten zonder zaak, de commissie-regeling van werkzaamheden (aan de
+  soort van de zaak) en wat past bij `procedurevergaderingen.algemenePunten` in `config.json` (begrotingsstukken van de commissie). Ze houden een vergadering zonder gevolgde zaak niet vast.
 - K&GG (`procedurevergaderingen.allePunten` in `config.json`): alle punten. Bij de brede commissies (I&W, LVVN, VRO, FIN) alleen punten
   over een zaak die de checker volgt (stuk, commissieverzoek, motie of wet); zonder zulke punten valt de vergadering weg,
   behalve een komende (vandaag of later) van `procedurevergaderingen.komendAltijd` (LVVN, I&W, VRO; sinds 15 dec 2026: de agenda is vaak nog niet gepubliceerd).

@@ -865,6 +865,74 @@
    "kamer": "Staatsblad"
   }
  ],
+ "35194": [
+  {
+   "volgnummer": 1,
+   "soort": "Koninklijke boodschap",
+   "titel": "Koninklijke boodschap",
+   "datum": "2019-04-17",
+   "document": "2019D16456",
+   "docId": "6255cb57-3480-4eaa-b522-0bd2566c9023",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2019Z08113&did=2019D16456"
+  },
+  {
+   "volgnummer": 2,
+   "soort": "Voorstel van wet",
+   "titel": "Voorstel van wet",
+   "datum": "2019-04-17",
+   "document": "2019D16437",
+   "docId": "133c6871-812f-49b9-accc-41a02f20e51d",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2019Z08113&did=2019D16437"
+  },
+  {
+   "volgnummer": 3,
+   "soort": "Memorie van toelichting",
+   "titel": "Memorie van toelichting",
+   "datum": "2019-04-17",
+   "document": "2019D16438",
+   "docId": "1966726a-1438-4606-ab50-c36a5b4053d1",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2019Z08113&did=2019D16438"
+  },
+  {
+   "volgnummer": 4,
+   "soort": "Verslag (initiatief)wetsvoorstel (nader)",
+   "titel": "Verslag",
+   "datum": "2019-06-19",
+   "document": "2019D26096",
+   "docId": "f944724c-d002-4c0c-8e79-958b86601284",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2019Z08113&did=2019D26096"
+  },
+  {
+   "volgnummer": 5,
+   "soort": "Nota n.a.v. het (nader/tweede nader/enz.) verslag",
+   "titel": "Nota naar aanleiding van het verslag",
+   "datum": "2019-09-05",
+   "document": "2019D33951",
+   "docId": "1a0f963e-6103-4539-bc70-63feb91c460d",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2019Z08113&did=2019D33951"
+  },
+  {
+   "volgnummer": "A",
+   "soort": "Verslag",
+   "titel": "Eindverslag",
+   "datum": "2019-10-08",
+   "link": "https://zoek.officielebekendmakingen.nl/kst-35194-A.html",
+   "kamer": "Eerste Kamer"
+  },
+  {
+   "volgnummer": null,
+   "soort": "Staatsblad",
+   "titel": "Wet van 24 oktober 2019, houdende Implementatie van het Verdrag betreffende werk in de visserijsector (Trb. 2011, 152) en van Richtlijn (EU) 2017/159 van de Raad van 19 december 2016 tot uitvoering van de op 21 mei 2012 door het Algemeen Comité van de landbouwcoöperaties van de Europese Unie (COGECA), de Europese Federatie van vervoerswerknemers (EFT) en de Vereniging van de nationale organisaties van visserijondernemingen in de Europese Unie (Europêche) gesloten Overeenkomst betreffende de uitvoering van het Verdrag betreffende werk in de visserijsector van de Internationale Arbeidsorganisatie uit 2007 (PbEU 2016, L 25)",
+   "datum": "2019-11-14",
+   "link": "https://zoek.officielebekendmakingen.nl/stb-2019-416.html",
+   "kamer": "Staatsblad"
+  }
+ ],
  "35205": [
   {
    "volgnummer": 1,
@@ -1250,6 +1318,74 @@
    "titel": "Wet van 5 februari 2020 tot wijziging van de Waterwet ten behoeve van subsidiëring uit het deltafonds van maatregelen en voorzieningen tegen wateroverlast",
    "datum": "2020-02-27",
    "link": "https://zoek.officielebekendmakingen.nl/stb-2020-73.html",
+   "kamer": "Staatsblad"
+  }
+ ],
+ "35215": [
+  {
+   "volgnummer": 1,
+   "soort": "Koninklijke boodschap",
+   "titel": "Koninklijke boodschap",
+   "datum": "2019-05-29",
+   "document": "2019D22622",
+   "docId": "b7f76bd7-f849-4cdc-887d-f8599f92fe7a",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2019Z10934&did=2019D22622"
+  },
+  {
+   "volgnummer": 2,
+   "soort": "Voorstel van wet",
+   "titel": "Voorstel van Rijkswet",
+   "datum": "2019-05-29",
+   "document": "2019D22582",
+   "docId": "0d2b32fd-9b92-4965-a3da-0ada52df04fd",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2019Z10934&did=2019D22582"
+  },
+  {
+   "volgnummer": 3,
+   "soort": "Memorie van toelichting",
+   "titel": "Memorie van toelichting",
+   "datum": "2019-05-29",
+   "document": "2019D22583",
+   "docId": "6e0cfd5f-4de1-49c3-b374-a01803f34a77",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2019Z10934&did=2019D22583"
+  },
+  {
+   "volgnummer": 4,
+   "soort": "Advies Afdeling advisering Raad van State en Nader rapport",
+   "titel": "Advies Afdeling advisering Raad van State van het Koninkrijk en Nader rapport",
+   "datum": "2019-05-29",
+   "document": "2019D22586",
+   "docId": "239a15e4-6269-4cab-9027-74422823a92e",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2019Z10934&did=2019D22586"
+  },
+  {
+   "volgnummer": 5,
+   "soort": "Verslag (initiatief)wetsvoorstel (nader)",
+   "titel": "Verslag (blanco)",
+   "datum": "2019-06-19",
+   "document": "2019D26099",
+   "docId": "aecc2a0d-ab9c-452e-ac81-5f8e4883fcf4",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2019Z10934&did=2019D26099"
+  },
+  {
+   "volgnummer": "A",
+   "soort": "Verslag",
+   "titel": "Eindverslag",
+   "datum": "2019-09-24",
+   "link": "https://zoek.officielebekendmakingen.nl/kst-35215-A.html",
+   "kamer": "Eerste Kamer"
+  },
+  {
+   "volgnummer": null,
+   "soort": "Staatsblad",
+   "titel": "Wet van 2 oktober 2019 tot goedkeuring van het op 14 juni 2007 te Genève tot stand gekomen Verdrag betreffende werk in de visserijsector (Trb. 2011, 152 en Trb. 2016, 113)",
+   "datum": "2019-11-14",
+   "link": "https://zoek.officielebekendmakingen.nl/stb-2019-415.html",
    "kamer": "Staatsblad"
   }
  ],
@@ -7075,6 +7211,104 @@
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2021Z04465&did=2023D51272"
   }
  ],
+ "35770": [
+  {
+   "volgnummer": 1,
+   "soort": "Koninklijke boodschap",
+   "titel": "Koninklijke boodschap",
+   "datum": "2021-03-15",
+   "document": "2021D10236",
+   "docId": "da311b31-358b-4ee2-909e-71b8d99dd89a",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2021Z04657&did=2021D10236"
+  },
+  {
+   "volgnummer": 2,
+   "soort": "Voorstel van wet",
+   "titel": "Voorstel van wet",
+   "datum": "2021-03-15",
+   "document": "2021D10218",
+   "docId": "fec2ffec-1b48-4512-880e-1a298e5e5f15",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2021Z04657&did=2021D10218"
+  },
+  {
+   "volgnummer": 3,
+   "soort": "Memorie van toelichting",
+   "titel": "Memorie van toelichting",
+   "datum": "2021-03-15",
+   "document": "2021D10219",
+   "docId": "da1e9a55-1429-4c1c-a0a0-e770d2bd0edc",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2021Z04657&did=2021D10219"
+  },
+  {
+   "volgnummer": 4,
+   "soort": "Advies Afdeling advisering Raad van State en Nader rapport",
+   "titel": "Advies Afdeling advisering Raad van State en Nader Rapport",
+   "datum": "2021-03-15",
+   "document": "2021D10221",
+   "docId": "b910d341-b71a-4dd3-a570-63d9f84bb5ac",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2021Z04657&did=2021D10221"
+  },
+  {
+   "volgnummer": 5,
+   "soort": "Verslag (initiatief)wetsvoorstel (nader)",
+   "titel": "Verslag",
+   "datum": "2021-06-03",
+   "document": "2021D21572",
+   "docId": "ac829278-99da-4f40-a33c-410b6e1d6ace",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2021Z04657&did=2021D21572"
+  },
+  {
+   "volgnummer": 6,
+   "soort": "Verslag (initiatief)wetsvoorstel (nader)",
+   "titel": "Nader verslag",
+   "datum": "2021-07-09",
+   "document": "2021D28703",
+   "docId": "fe72e062-72e3-4b17-a608-53102854cfe4",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2021Z04657&did=2021D28703"
+  },
+  {
+   "volgnummer": 7,
+   "soort": "Nota n.a.v. het (nader/tweede nader/enz.) verslag",
+   "titel": "Nota naar aanleiding van het verslag",
+   "datum": "2021-07-08",
+   "document": "2021D28548",
+   "docId": "1522e6c0-dfde-48c4-b79d-ac1398c510e5",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2021Z04657&did=2021D28548"
+  },
+  {
+   "volgnummer": 8,
+   "soort": "Nota n.a.v. het (nader/tweede nader/enz.) verslag",
+   "titel": "Nota naar aanleiding van het nader verslag",
+   "datum": "2021-10-14",
+   "document": "2021D38771",
+   "docId": "5a707b76-f25a-40aa-b4c5-bc30a82116f5",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2021Z04657&did=2021D38771"
+  },
+  {
+   "volgnummer": "A",
+   "soort": "Verslag",
+   "titel": "Eindverslag",
+   "datum": "2022-03-29",
+   "link": "https://zoek.officielebekendmakingen.nl/kst-35770-A.html",
+   "kamer": "Eerste Kamer"
+  },
+  {
+   "volgnummer": null,
+   "soort": "Staatsblad",
+   "titel": "Wet van 6 april 2022 tot wijziging van de Mededingingswet in verband met het expliciteren van de uitsluiting van het kartelverbod van gedragingen in het kader van het gemeenschappelijke landbouw- en visserijbeleid en technische wijzigingen van het concentratietoezicht, en wijziging van Boek 6 van het Burgerlijk Wetboek en de Overgangswet nieuw Burgerlijk Wetboek in verband met de nationale toepassing van de mogelijkheid tot privaatrechtelijke handhaving van het mededingingsrecht",
+   "datum": "2022-04-26",
+   "link": "https://zoek.officielebekendmakingen.nl/stb-2022-159.html",
+   "kamer": "Staatsblad"
+  }
+ ],
  "35814": [
   {
    "volgnummer": 1,
@@ -7965,6 +8199,84 @@
    "docId": "9094fc51-d7fd-4dea-92a8-4b92ba9b2080",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2021Z18990&did=2024D15606"
+  }
+ ],
+ "35998": [
+  {
+   "volgnummer": 1,
+   "soort": "Koninklijke boodschap",
+   "titel": "Koninklijke boodschap",
+   "datum": "2021-12-21",
+   "document": "2021D51228",
+   "docId": "4c8bc6af-7e78-4b4b-995e-70da3216fc9f",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2021Z24131&did=2021D51228"
+  },
+  {
+   "volgnummer": 2,
+   "soort": "Voorstel van wet",
+   "titel": "Voorstel van wet",
+   "datum": "2021-12-21",
+   "document": "2021D51218",
+   "docId": "2ae93048-900d-4466-b55a-99456f16a104",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2021Z24131&did=2021D51218"
+  },
+  {
+   "volgnummer": 3,
+   "soort": "Memorie van toelichting",
+   "titel": "Memorie van toelichting",
+   "datum": "2021-12-21",
+   "document": "2021D51221",
+   "docId": "5da61e4b-1ccb-40ea-b59f-b3c8bea1d057",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2021Z24131&did=2021D51221"
+  },
+  {
+   "volgnummer": 4,
+   "soort": "Advies Afdeling advisering Raad van State en Nader rapport",
+   "titel": "Advies Afdeling advisering Raad van State en Nader Rapport",
+   "datum": "2021-12-21",
+   "document": "2021D51226",
+   "docId": "05ef2e2c-269f-4ebc-a873-605f297c815a",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2021Z24131&did=2021D51226"
+  },
+  {
+   "volgnummer": 5,
+   "soort": "Verslag (initiatief)wetsvoorstel (nader)",
+   "titel": "Verslag",
+   "datum": "2022-02-10",
+   "document": "2022D05326",
+   "docId": "5a095ece-57a3-4adf-9b97-e8c1cd3324c3",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2021Z24131&did=2022D05326"
+  },
+  {
+   "volgnummer": 6,
+   "soort": "Nota n.a.v. het (nader/tweede nader/enz.) verslag",
+   "titel": "Nota naar aanleiding van het verslag",
+   "datum": "2022-06-24",
+   "document": "2022D24943",
+   "docId": "cda8bb19-2785-43f9-9327-5210354d8a5e",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2021Z24131&did=2022D24943"
+  },
+  {
+   "volgnummer": "A",
+   "soort": "Verslag",
+   "titel": "Eindverslag",
+   "datum": "2022-07-11",
+   "link": "https://zoek.officielebekendmakingen.nl/kst-35998-A.html",
+   "kamer": "Eerste Kamer"
+  },
+  {
+   "volgnummer": null,
+   "soort": "Staatsblad",
+   "titel": "Wet van 22 augustus 2022 tot wijziging van de Visserijwet 1963 in verband met de invoering van de bestuurlijke boete",
+   "datum": "2022-09-02",
+   "link": "https://zoek.officielebekendmakingen.nl/stb-2022-343.html",
+   "kamer": "Staatsblad"
   }
  ],
  "36041": [
@@ -15425,6 +15737,14 @@
    "datum": "2026-11-18",
    "link": "https://zoek.officielebekendmakingen.nl/kst-1280788.html",
    "kamer": "Eerste Kamer"
+  },
+  {
+   "volgnummer": "D",
+   "soort": "Verslag",
+   "titel": "Tweede verslag",
+   "datum": "2026-12-15",
+   "link": "https://zoek.officielebekendmakingen.nl/kst-1286275.html",
+   "kamer": "Eerste Kamer"
   }
  ],
  "36872": [
@@ -15703,7 +16023,7 @@
    "datum": "2026-10-26",
    "document": "2026D52876",
    "docId": "a36ece23-6344-4e64-9337-576b180a506f",
-   "bestand": "DOCX",
+   "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z22970&did=2026D52876"
   },
   {
@@ -15953,6 +16273,102 @@
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z03446&did=2026D16569"
   }
  ],
+ "36899": [
+  {
+   "volgnummer": 1,
+   "soort": "Koninklijke boodschap",
+   "titel": "Koninklijke boodschap",
+   "datum": "2026-02-20",
+   "document": "2026D08247",
+   "docId": "16a9d26c-4864-47f5-9da2-ffa4c38bde66",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z03557&did=2026D08247"
+  },
+  {
+   "volgnummer": 2,
+   "soort": "Voorstel van wet",
+   "titel": "Voorstel van wet",
+   "datum": "2026-02-19",
+   "document": "2026D08096",
+   "docId": "f93eee8e-19ff-436b-8189-c4e93c18c513",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z03557&did=2026D08096"
+  },
+  {
+   "volgnummer": 3,
+   "soort": "Memorie van toelichting",
+   "titel": "Memorie van toelichting",
+   "datum": "2026-02-19",
+   "document": "2026D08097",
+   "docId": "703c1e1c-2e6e-4abc-85a0-09c600134909",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z03557&did=2026D08097"
+  },
+  {
+   "volgnummer": 4,
+   "soort": "Advies Afdeling advisering Raad van State en Nader rapport",
+   "titel": "Advies Afdeling advisering Raad van State en Nader rapport",
+   "datum": "2026-02-19",
+   "document": "2026D08101",
+   "docId": "0e2b6073-9fe0-42ab-b7e6-daa4e335503d",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z03557&did=2026D08101"
+  },
+  {
+   "volgnummer": 5,
+   "soort": "Verslag (initiatief)wetsvoorstel (nader)",
+   "titel": "36899 Verslag inzake Wijziging van de Visserijwet 1963 in verband met de implementatie van Verordening (EU) 2023/2842 over visserijcontrole met betrekking tot de maximaal op te leggen bestuurlijke boete",
+   "datum": "2026-04-13",
+   "document": "2026D17427",
+   "docId": "4195214f-06a5-4cc5-8252-f1b13a00b42b",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z03557&did=2026D17427"
+  },
+  {
+   "volgnummer": 6,
+   "soort": "Nota n.a.v. het (nader/tweede nader/enz.) verslag",
+   "titel": "Nota naar aanleiding van het verslag",
+   "datum": "2026-06-11",
+   "document": "2026D28768",
+   "docId": "c6097ad4-eadc-453f-bc8e-fd821b2a905e",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z03557&did=2026D28768"
+  },
+  {
+   "volgnummer": 11,
+   "soort": "Brief regering",
+   "titel": "Appreciatie motie van het lid Van der Plas over met spoed onderzoeken hoe de schelpenwinning gedurende de vergunningsperiode 2026-2028 kan worden voortgezet (Kamerstuk 36899-10)",
+   "datum": "2026-10-13",
+   "document": "2026D50773",
+   "docId": "dbab7903-92c2-42d6-8d3c-68de21924ab2",
+   "bestand": "PDF",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z22043&did=2026D50773"
+  },
+  {
+   "volgnummer": null,
+   "soort": "Staatsblad",
+   "titel": "Besluit van 3 september 2026, houdende wijziging van het Besluit bestuurlijke boete Visserijwet 1963 in verband met de implementatie van Verordening (EU) 2023/2842 over visserijcontrole met betrekking tot de op te leggen administratieve financiële sancties bij ernstige inbreuken [KetenID WGK026381]",
+   "datum": "2026-09-17",
+   "link": "https://zoek.officielebekendmakingen.nl/stb-2026-264.html",
+   "kamer": "Staatsblad"
+  },
+  {
+   "volgnummer": "A",
+   "soort": "Verslag",
+   "titel": "Verslag",
+   "datum": "2026-11-03",
+   "link": "https://zoek.officielebekendmakingen.nl/kst-1278318.html",
+   "kamer": "Eerste Kamer"
+  },
+  {
+   "volgnummer": "B",
+   "soort": "Overige Kamerstukken",
+   "titel": "Nota naar aanleiding van het verslag",
+   "datum": "2026-11-30",
+   "link": "https://zoek.officielebekendmakingen.nl/kst-1283518.html",
+   "kamer": "Eerste Kamer"
+  }
+ ],
  "36936": [
   {
    "volgnummer": 1,
@@ -16123,7 +16539,7 @@
    "datum": "2026-09-23",
    "document": "2026D45760",
    "docId": "d65b122a-856f-48c7-b916-5f5daf2d8762",
-   "bestand": "DOCX",
+   "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z19765&did=2026D45760"
   },
   {
@@ -16241,6 +16657,14 @@
    "datum": "2026-12-04",
    "link": "https://zoek.officielebekendmakingen.nl/kst-1284136.html",
    "kamer": "Eerste Kamer"
+  },
+  {
+   "volgnummer": null,
+   "soort": "Staatsblad",
+   "titel": "Wet van 14 december 2026 tot wijziging van de Wet milieubeheer en de Wet op de economische delicten in verband met het verhogen van het aandeel van gas uit hernieuwbare bronnen in de totale leveringen van gas aan afnemers (Wet bijmengverplichting groen gas)",
+   "datum": "2026-12-17",
+   "link": "https://zoek.officielebekendmakingen.nl/stb-2026-478.html",
+   "kamer": "Staatsblad"
   }
  ],
  "36966": [
@@ -16537,7 +16961,7 @@
    "datum": "2026-10-02",
    "document": "2026D48052",
    "docId": "9ac77c6c-2ef3-4497-a451-47d5362b20f7",
-   "bestand": "DOCX",
+   "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z15891&did=2026D48052"
   }
  ],
@@ -16683,7 +17107,7 @@
    "datum": "2026-09-15",
    "document": "2026D43299",
    "docId": "88ce9431-7234-418d-88ec-f5520dc80b82",
-   "bestand": "DOCX",
+   "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z18819&did=2026D43299"
   },
   {
@@ -17213,6 +17637,38 @@
    "docId": "784fd077-866e-4e43-b9bd-2f76609404da",
    "bestand": "DOCX",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z25988&did=2026D60250"
+  }
+ ],
+ "37101": [
+  {
+   "volgnummer": 1,
+   "soort": "Geleidende brief",
+   "titel": "Geleidende brief",
+   "datum": "2026-12-16",
+   "document": "2026D67072",
+   "docId": "4896cac7-e17e-40a3-ac2e-7ec2c3665413",
+   "bestand": "DOCX",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z28839&did=2026D67072"
+  },
+  {
+   "volgnummer": 2,
+   "soort": "Voorstel van wet (initiatiefvoorstel)",
+   "titel": "Voorstel van wet",
+   "datum": "2026-12-16",
+   "document": "2026D67075",
+   "docId": "b91fd9ad-6873-4023-b4b6-b63a10fa698f",
+   "bestand": "DOCX",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z28839&did=2026D67075"
+  },
+  {
+   "volgnummer": 3,
+   "soort": "Memorie van toelichting (initiatiefvoorstel)",
+   "titel": "Memorie van toelichting",
+   "datum": "2026-12-16",
+   "document": "2026D67076",
+   "docId": "96e2850a-9439-4926-9ed6-2937d972a038",
+   "bestand": "DOCX",
+   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z28839&did=2026D67076"
   }
  ]
 }

@@ -2,27 +2,28 @@
    Laadt na tabel.js en document.js, voor wetgeving.js. */
 (function () {
   "use strict";
-  const { $, APPRECIATIES, deelKnoppen, S, VANDAAG, appreciatie, dagKort, eersteIndiener, esc, extLink, fmtKort, hoofd, indienerKort, motiesEnAmendementen, naamFractie, nl, onderwerpKlein, opsomming, stemStatus, themaChips, uitslagPill, wetNr, wetsvoorstellenTK, zaakVanNr } = window.MRKern;
-  const { dagNL, kamerstuk, kamerstukLabel, korteTitel, motieHref, tkUrl, typeNaam, wetHref } = window.MRThemas;
+  const { $, APPRECIATIES, deelKnoppen, dossierRegel, S, VANDAAG, appreciatie, dagKort, eersteIndiener, esc, extLink, fmtKort, hoofd, indienerKort, motiesEnAmendementen, vervangenDoor, eerdereVersies, versieLink, naamFractie, nl, onderwerpKlein, opsomming, stemStatus, tagChips, uitslagPill, wetNr, wetsvoorstellenTK, zaakVanNr } = window.MRKern;
+  const { dagNL, kamerstuk, kamerstukLabel, korteTitel, motieHref, tkUrl, typeNaam, wetHref } = window.MRTags;
   const { docKnop, mlinks, tekstBlok, vulTeksten } = window.MRDocument;
-  const { fractieFilter, kolomPagina, kruimel, leegCel, nlSort, opVolgorde, themaFilter, themaKolom } = window.MRTabel;
+  const { fractieFilter, kolomPagina, kruimel, leegCel, nlSort, opVolgorde, tagFilter, tagKolom } = window.MRTabel;
   /* ---------- Moties en amendementen ---------- */
   // Eén tabel voor beide soorten; de schakelaar van de deur wisselt tussen #moties en #amendementen (filters gaan mee).
   const SOORT_VAN_TAB = { moties: "Motie", amendementen: "Amendement" };
   const motieDatum = (z) => z.stemtelling?.datum || z.gestartOp || "";
   // uitslag (of de stemmingsdatum) met daaronder de stemverhouding in zetels
-  const uitslagCel = (z) => { const t = z.stemtelling, v = window.MRRegels.vervaltAangehouden(z, S.data.recessen?.recessen); return `${stemStatus(z.nummer, z.uitslag) || uitslagPill(z.uitslag)}${t && t.voor + t.tegen ? `<span class="cel-staart">Voor ${nl(t.voor)} / Tegen ${nl(t.tegen)}</span>` : ""}${v >= VANDAAG ? `<span class="cel-staart" title="Een aangehouden motie vervalt als er twaalf weken na het aanhouden niet over is gestemd (Reglement van Orde, art. 8.23); valt dat in een reces, dan de eerste dag erna">vervalt ${fmtKort(v)}</span>` : ""}`; };
+  const uitslagCel = (z) => { const t = z.stemtelling, v = window.MRRegels.vervaltAangehouden(z, S.data.recessen?.recessen); const nw = vervangenDoor(z); return `${stemStatus(z.nummer, z.uitslag) || uitslagPill(z.uitslag)}${nw ? `<span class="cel-staart">door ${versieLink(nw)}</span>` : ""}${t && t.voor + t.tegen ? `<span class="cel-staart">Voor ${nl(t.voor)} / Tegen ${nl(t.tegen)}</span>` : ""}${v >= VANDAAG ? `<span class="cel-staart" title="Een aangehouden motie vervalt als er twaalf weken na het aanhouden niet over is gestemd (Reglement van Orde, art. 8.23); valt dat in een reces, dan de eerste dag erna">vervalt ${fmtKort(v)}</span>` : ""}`; };
   const UITSLAG_ORDE = ["aangenomen", "in behandeling", "aangehouden", "verworpen", "ingetrokken", "vervallen", "vervangen"];
   function motieDef(tab) {
     const soort = SOORT_VAN_TAB[tab];
     return {
-      tab, eenheid: tab, knopLabel: "Stemming per fractie", gedeeld: ["thema", "uitslag", "appreciatie", "fractie"],
+      tab, eenheid: tab, knopLabel: "Stemming per fractie", gedeeld: ["onderwerp", "uitslag", "appreciatie", "fractie"],
       rijen: () => motiesEnAmendementen().filter((z) => z.soort === soort),
+      verborgen: { filter: "uitslag", waarde: "vervangen" },
       datum: motieDatum, sleutel: (z) => z.nummer,
       zoektekst: (z) => `${z.onderwerp} ${z.titel} ${z.indieners.map((i) => `${i.naam} ${i.fractie}`).join(" ")} ${z.dossiers.map(kamerstuk).join(" ")}`,
       // Indiener telt alle indieners, ook mede-indieners
       filters: {
-        thema: themaFilter(S.TH.zaak),
+        onderwerp: tagFilter((z, TH) => TH.zaak(z)),
         uitslag: { label: "Uitslag", waarden: (z) => [z.uitslag || "in behandeling"], orde: opVolgorde(UITSLAG_ORDE), tekst: (v) => uitslagPill(v) },
         appreciatie: { label: "Appreciatie kabinet", waarden: (z) => [appreciatie(z)], orde: opVolgorde([...APPRECIATIES, ""]), tekst: (v) => esc(v || "Geen appreciatie") },
         fractie: fractieFilter("Indiener", (z) => z.indieners),
@@ -33,7 +34,7 @@
         { filter: "uitslag", tdCls: "uitslag", cel: uitslagCel },
         { filter: "appreciatie", tdCls: "appr", cel: (z) => { const a = appreciatie(z), ruw = (z.kabinetsappreciatie || "").trim(); return a ? esc(a) : leegCel(ruw || "Geen appreciatie"); } },
         { filter: "fractie", tdCls: "indiener", cel: indienerKort },
-        themaKolom(S.TH.zaak),
+        tagKolom((z, TH) => TH.zaak(z)),
         { datum: true, kop: "Datum" },
       ],
       // de datum is die van de stemming, anders van het indienen: de staart zegt welke
@@ -61,7 +62,7 @@
       <p class="peil">Zaak ${esc(z.nummer)}${z.document ? ` · document ${esc(z.document)}` : ""}</p>
     </div>`;
   }
-  // stemverhouding in zetels met een balk (voor inkt, tegen lijn), dan per fractie op alfabet (gelijk gewicht) wat ze stemde
+  // stemverhouding in zetels met een balk (voor groen, tegen rood), dan twee kolommen: voor links, tegen rechts, fracties op alfabet (gelijk gewicht)
   function stemmingBlok(z) {
     const b = [...z.besluiten].reverse().find((x) => x.stemmen.length), t = z.stemtelling;
     if (!b || !t) return S.regels.stemStand(z, VANDAAG).dag ? "" : `<p class="muted">Nog niet gestemd</p>`;
@@ -70,16 +71,21 @@
     for (const st of b.stemmen) {
       if (!per.has(st.fractie)) per.set(st.fractie, {});
       const f = per.get(st.fractie);
-      f[st.soort] = (f[st.soort] || 0) + (st.zetels || 1);
+      // fractiestemming: één regel met de zetels; hoofdelijk (naam is een Kamerlid): elke regel is één zetel, de zetels in de data zijn die van de hele fractie
+      f[st.soort] = (f[st.soort] || 0) + (st.naam === st.fractie ? st.zetels || 1 : 1);
     }
-    const niet = [...per.values()].reduce((n, f) => n + (f["Niet deelgenomen"] || 0), 0);
-    const woord = (f) => { const ks = Object.keys(f); return ks.length === 1 ? ks[0] : `Verdeeld: ${ks.map((k) => `${nl(f[k])} ${k.toLowerCase()}`).join(", ")}`; };
-    const zetels = (f) => Object.values(f).reduce((a, x) => a + x, 0);
+    const fracties = [...per].sort((a, c) => nlSort.compare(a[0], c[0]));
+    // verdeeld: leden van één fractie stemden voor én tegen; een afwezig lid maakt een fractie niet verdeeld
+    const kolom = (soort, n) => {
+      const rijen = fracties.filter(([, f]) => f[soort]).map(([naam, f]) =>
+        `<li><span class="fnaam">${esc(naam)}${f.Voor && f.Tegen ? ` <span class="muted">(verdeeld)</span>` : ""}</span> <span class="muted">${nl(f[soort])}</span></li>`);
+      return `<div><h4 class="mtelling">${soort} ${nl(n)}</h4>${rijen.length ? `<ul class="fstemmen" aria-label="Fracties die ${soort.toLowerCase()} stemden">${rijen.join("")}</ul>` : `<p class="muted">Geen fracties</p>`}</div>`;
+    };
+    const niet = fracties.filter(([, f]) => f["Niet deelgenomen"]).map(([naam, f]) => `${esc(naam)} (${nl(f["Niet deelgenomen"])})`);
     return `<div class="mstemming">
-      <div class="stembalk-kop"><span>Voor ${nl(t.voor)}</span>${niet ? `<span class="muted">${nl(niet)} niet deelgenomen</span>` : ""}<span>Tegen ${nl(t.tegen)}</span></div>
       <div class="stembalk" style="--voor: ${+t.voor}; --tegen: ${+t.tegen}" aria-hidden="true"><span class="voor"></span><span class="tegen"></span></div>
-      <ul class="fstemmen" aria-label="Stemming per fractie">${[...per].sort((a, c) => nlSort.compare(a[0], c[0])).map(([naam, f]) =>
-        `<li><span class="fnaam">${esc(naam)} <span class="muted">${nl(zetels(f))}</span></span><span>${esc(woord(f))}</span></li>`).join("")}</ul>
+      <div class="fkolommen">${kolom("Voor", t.voor)}${kolom("Tegen", t.tegen)}</div>
+      ${niet.length ? `<p class="muted">Niet deelgenomen: ${niet.join(", ")}</p>` : ""}
     </div>`;
   }
   // waar de motie bij hoort, altijd in deze volgorde: het wetsvoorstel op de site, de vergadering, de stemming, de andere moties bij het Kamerstuk
@@ -87,8 +93,9 @@
     const nrs = z.dossiers.map((d) => String(d.nummer)), wet = wetsvoorstellenTK().find((w) => nrs.includes(wetNr(w)));
     const lijst = z.soort === "Amendement" ? "amendementen" : "moties", ks = z.dossiers[0] && kamerstuk(z.dossiers[0]);
     const uit = [
-      wet ? `Wetsvoorstel: <a href="${esc(wetHref(wet))}">${esc(hoofd(korteTitel(wet)))}</a>` : "",
+      wet ? `Wetsvoorstel: <a href="${esc(wetHref(wet))}">${esc(hoofd(korteTitel(wet)))}</a>` : z.dossiers[0] ? `Dossier: ${dossierRegel(z.dossiers[0])}` : "",
       ...vergaderRegels(z),
+      eerdereVersies(z).length ? `Eerdere versies: ${eerdereVersies(z).map(versieLink).join(", ")}` : "",
       ks ? `<a href="#${lijst}?q=${encodeURIComponent(ks)}">Alle ${lijst} bij Kamerstuk ${esc(ks)}</a>` : "",
     ].filter(Boolean);
     return uit.length ? `<div class="mstemming"><p class="mtelling">Hoort bij</p><ul class="mstappen">${uit.map((x) => `<li>${x}</li>`).join("")}</ul></div>` : "";
@@ -101,7 +108,7 @@
     const eerste = eersteIndiener(z), door = [eerste, ...z.indieners.filter((i) => i !== eerste)].filter(Boolean).map(naamFractie);
     return { html: `${terug}
       <h1 class="wp-titel">${esc(z.soort)} over ${esc(onderwerpKlein(z))}</h1>
-      <p class="wp-meta">${stemStatus(z.nummer, z.uitslag) || uitslagPill(z.uitslag)}<span>ingediend ${fmtKort(z.gestartOp)}</span>${door.length ? `<span>${opsomming(door)}</span>` : ""}${z.dossiers[0] ? `<span>Kamerstuk <span class="mono">${esc(kamerstukLabel(z.dossiers))}</span></span>` : ""}${themaChips(S.TH.zaak(z))}${deelKnoppen(motieHref(z))}</p>
+      <p class="wp-meta">${stemStatus(z.nummer, z.uitslag) || uitslagPill(z.uitslag)}${vervangenDoor(z) ? `<span>door ${versieLink(vervangenDoor(z))}</span>` : ""}<span>ingediend ${fmtKort(z.gestartOp)}</span>${door.length ? `<span>${opsomming(door)}</span>` : ""}${z.dossiers[0] ? `<span>Kamerstuk <span class="mono">${esc(kamerstukLabel(z.dossiers))}</span></span>` : ""}${tagChips(S.TH.zaak(z))}${deelKnoppen(motieHref(z))}</p>
       <div class="mp-body">${motieDetail(z, true)}</div>`, bind: () => vulTeksten($("#view")) };
   }
   // "Ingediend bij" (vergadering op de Agenda) en "Stemming" (plenaire Stemmingen op tweedekamer.nl)

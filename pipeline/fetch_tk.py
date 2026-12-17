@@ -14,7 +14,7 @@ Wat er wordt opgehaald (per actieve sector in pipeline/config.json):
   * wetsvoorstellen vanaf wetgeving.startdatum (2019) die over milieubeleid gaan (zie "wetgeving" in config.json)
   * alle moties en amendementen vanaf de startdatum met een trefwoord van een sector in het onderwerp,
     of bij een gevolgd wetsvoorstel, of ingediend tijdens een gevolgde vergadering
-  * daarna gaan items die bij de themareview bewust geen thema kregen eruit (data/themas-mapping.json)
+  * daarna gaan items die met de hand als niet relevant zijn beoordeeld eruit (data/niet-relevant.json)
   * activiteiten (debatten, rondetafelgesprekken, briefings) van de opgegeven commissies
     (bij sectoren met activiteitTrefwoorden alleen activiteiten waarvan het onderwerp een
     trefwoord bevat)
@@ -39,7 +39,6 @@ Alleen de toezeggingen bijwerken (op basis van de bestaande activiteiten.json):
 
 Documentatie API: https://opendata.tweedekamer.nl
 """
-import html as html_lib
 import json
 import re
 import sys
@@ -51,13 +50,13 @@ from zoneinfo import ZoneInfo
 import bron
 import kamerstuk
 import teksten
-from eerstekamer import eerste_kamer, sru
-from selectie import Sectoren, regex
-from bron import odata
+from eerstekamer import eerste_kamer
+from selectie import CONFIG, Sectoren, regex
+from bron import bestandssoort, log, noot_tekst, odata, tk_link
+from documenten import amvbs, initiatiefnotas, petities, plenaire_dinsdagen, position_papers, verslagen
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data" / "tk"
-CONFIG = json.loads((ROOT / "pipeline" / "config.json").read_text(encoding="utf-8"))
 
 ZAAK_SOORTEN = ["Wetgeving", "Initiatiefwetgeving", "Motie", "Amendement"]
 ACTIVITEIT_SOORTEN = [
@@ -70,16 +69,6 @@ ACTIVITEIT_SOORTEN = [
 INBRENG_FILTER = "startswith(Soort,'Inbreng')"
 FOUTEN = []
 VORIGE = {}  # bestand -> aantal items uit de vorige run (aanvullen)
-
-
-def tk_link(nummer, plenair):
-    """De pagina van een Kameractiviteit op tweedekamer.nl."""
-    pad = "plenaire_vergaderingen/details/activiteit" if plenair else "commissievergaderingen/details"
-    return f"https://www.tweedekamer.nl/debat_en_vergadering/{pad}?id={nummer}"
-
-
-def log(*a):
-    print(*a, file=sys.stderr, flush=True)
 
 
 EXPAND_VOL = (
@@ -252,21 +241,26 @@ def _act_query(filter_expr, max_pages=40):
 
 def activiteiten(commissies, start, plenaire_termen):
     soort = " or ".join(f"Soort eq '{s}'" for s in ACTIVITEIT_SOORTEN)
-    voortouw = " or ".join(f"Voortouwafkorting eq '{c}'" for c in commissies)
     datum = f"(Datum ge {start}T00:00:00Z or (Status eq 'Gepland' and Datum eq null))"
-    uit = _act_query(f"Verwijderd eq false and ({soort}) and ({voortouw}) and {datum}")
-    uit += _act_query(f"Verwijderd eq false and {INBRENG_FILTER} and ({voortouw}) and {datum}")
+    # per commissie en per zes termen: een langere of-lijst overschrijdt de limiet van 100 knopen (HTTP 400, 15 dec 2026)
+    uit = []
+    for c in commissies:
+        voortouw = f"Voortouwafkorting eq '{c}'"
+        uit += _act_query(f"Verwijderd eq false and ({soort}) and {voortouw} and {datum}")
+        uit += _act_query(f"Verwijderd eq false and {INBRENG_FILTER} and {voortouw} and {datum}")
     # plenaire debatten hebben geen commissie als voortouw: zoek op termen in het onderwerp
-    if plenaire_termen:
-        psoort = "startswith(Soort,'Plenair debat')"
-        termen = " or ".join(f"contains(Onderwerp,'{t}')" for t in plenaire_termen)
+    psoort = "startswith(Soort,'Plenair debat')"
+    for i in range(0, len(plenaire_termen), 6):
+        termen = " or ".join(f"contains(Onderwerp,'{t}')" for t in plenaire_termen[i:i + 6])
         uit += _act_query(f"Verwijderd eq false and ({psoort}) and ({termen}) and {datum}")
-    return [normaliseer_activiteit(a) for a in uit]
+    uniek = {a["Id"]: a for a in uit}
+    return [normaliseer_activiteit(a) for a in uniek.values()]
 
 
 PV_EXPAND = (
     "Agendapunt($filter=Verwijderd eq false;$select=Volgorde,Onderwerp,GewijzigdOp,Noot;"
-    "$expand=Besluit($filter=Verwijderd eq false;$select=BesluitTekst,Status),Zaak($select=Nummer)),"
+    "$expand=Besluit($filter=Verwijderd eq false;$select=BesluitTekst,Status),"
+    "Zaak($select=Nummer,Soort;$expand=Document($filter=Verwijderd eq false;$select=DocumentNummer,Soort,Datum))),"
     "Document($filter=Verwijderd eq false and Soort eq 'Besluitenlijst procedurevergadering';$select=Id,DocumentNummer,ContentType)"
 )
 
@@ -277,6 +271,23 @@ def komende_pv(a, cfg, vandaag):
     return a.get("Voortouwafkorting") in cfg.get("komendAltijd", []) and (a.get("Datum") or "")[:10] >= vandaag
 
 
+def algemeen_punt(ap, rx):
+    """Een algemeen punt van een commissie (regeling van werkzaamheden, begrotingsstukken van de commissie zelf): blijft altijd staan, ook
+    als de Kamer er een zaak aan hangt (bij de regeling een zaak van soort 'Verzoek bij commissie-regeling van werkzaamheden'). `rx`: algemenePunten uit config.json."""
+    return any(z.get("Soort") == "Verzoek bij commissie-regeling van werkzaamheden" for z in ap.get("Zaak") or []) \
+        or bool(rx and rx.search(ap.get("Onderwerp") or ""))
+
+
+def punt_link(ap):
+    """Link naar tweedekamer.nl van het eerste document van de eerste zaak met documenten; anders None. Geen `stukken`: dat veld
+    zou moties aan een procedurevergadering hangen (`ingediendBij()`, `kamerstukkenVan()`)."""
+    for z in ap.get("Zaak") or []:
+        d = kies_doc(z.get("Document") or [])
+        if d:
+            return f"https://www.tweedekamer.nl/kamerstukken/detail?id={z.get('Nummer')}&did={d.get('DocumentNummer')}"
+    return None
+
+
 def procedurevergaderingen(com_sectoren, start, relevant, sect):
     """Procedurevergaderingen van de gevolgde commissies met het besluit per agendapunt (Tobias, 27 nov 2026).
     Een besluit met Status 'Voorstel' (geplande vergadering) heet op de site 'Voorstel'. Bij een brede commissie (alle behalve
@@ -284,6 +295,7 @@ def procedurevergaderingen(com_sectoren, start, relevant, sect):
     sector in het onderwerp, plus de algemene punten zonder zaak (regeling van werkzaamheden, stand van zaken wetgeving;
     Tobias, 11 dec 2026); een vergadering zonder punten over een zaak valt weg, behalve een komende van `komendAltijd` (config). `puntenTotaal`: alle punten van de agenda."""
     cfg = CONFIG.get("procedurevergaderingen") or {}
+    rx_alg = regex(cfg.get("algemenePunten", []))
     voortouw = " or ".join(f"Voortouwafkorting eq '{c}'" for c in com_sectoren)
     rec = odata("Activiteit", {
         "$filter": f"Verwijderd eq false and Soort eq 'Procedurevergadering' and ({voortouw}) and Datum ge {start}T00:00:00Z",
@@ -294,7 +306,7 @@ def procedurevergaderingen(com_sectoren, start, relevant, sect):
         if act_status(a) in ("Geannuleerd", "Verplaatst"):
             continue
         alles = a.get("Voortouwafkorting") in cfg.get("allePunten", [])
-        punten = []
+        punten, raak = [], False
         for ap in sorted(a.get("Agendapunt") or [], key=lambda x: x.get("Volgorde") or 0):
             zaken = [z["Nummer"] for z in ap.get("Zaak") or [] if z.get("Nummer")]
             teksten = []
@@ -302,13 +314,15 @@ def procedurevergaderingen(com_sectoren, start, relevant, sect):
                 t = (b.get("BesluitTekst") or "").strip()
                 if t and t not in teksten:
                     teksten.append(t)
-            # algemene punten (zonder zaak) blijven staan; een punt over een zaak alleen als de zaak gevolgd wordt of het onderwerp past
-            if zaken and not (alles or any(z in relevant for z in zaken) or sect.op_trefwoord(sect.schoon(ap.get("Onderwerp") or ""))):
+            # algemene punten (zonder zaak, of volgens `algemenePunten`) blijven staan; een punt over een zaak alleen als de zaak gevolgd wordt of het onderwerp past
+            inhoud = bool(zaken) and (alles or any(z in relevant for z in zaken) or bool(sect.op_trefwoord(sect.schoon(ap.get("Onderwerp") or ""))))
+            if zaken and not (inhoud or algemeen_punt(ap, rx_alg)):
                 continue
+            raak = raak or inhoud  # alleen een punt over iets wat we volgen houdt de vergadering vast, geen algemeen punt
             voorstel = all(b.get("Status") == "Voorstel" for b in ap.get("Besluit") or [])
             punten.append({"volgorde": ap.get("Volgorde"), "onderwerp": ap.get("Onderwerp"), "noot": noot_tekst(ap.get("Noot")), "zaken": zaken,
-                           "besluiten": teksten, "voorstel": voorstel, "stukken": []})
-        if not any(p["zaken"] for p in punten) and not alles and not komende_pv(a, cfg, vandaag):
+                           "besluiten": teksten, "voorstel": voorstel, "stukken": [], "link": punt_link(ap)})
+        if not raak and not alles and not komende_pv(a, cfg, vandaag):
             continue
         out = {k: a.get(k) for k in ["Id", "Nummer", "Soort", "Onderwerp", "Datum", "Aanvangstijd", "Eindtijd", "Locatie", "Status",
                                      "Voortouwnaam", "Voortouwafkorting", "Besloten", "Noot"]}
@@ -431,14 +445,13 @@ def _stuk(doc, zaak):
     }
 
 
-def noot_tekst(html):
-    """Noot van een agendapunt (html, bv. het programma van een rondetafelgesprek met sprekers per blok) als platte tekst met regels;
-    op de site onder het punt (Tobias, 13 dec 2026)."""
-    t = re.sub(r"<\s*(br|/p|/li|/div|/h\d)\s*/?>", "\n", html or "", flags=re.I)
-    t = re.sub(r"<\s*li[^>]*>", "\n- ", t, flags=re.I)
-    t = html_lib.unescape(re.sub(r"<[^>]+>", "", t)).replace("\xa0", " ")
-    regels = [re.sub(r"[ \t]+", " ", r).strip() for r in t.splitlines()]
-    return "\n".join(r for r in regels if r) or None
+def kies_doc(documenten):
+    """Het document van een zaak dat telt: de brief zelf (zoals op tweedekamer.nl); anders het nieuwste stuk dat geen bijlage is; zonder documenten None."""
+    brieven = [d for d in documenten if (d.get("Soort") or "").lower().startswith("brief")]
+    if brieven:
+        return brieven[0]
+    rest = sorted([d for d in documenten if d.get("Soort") != "Bijlage"] or documenten, key=lambda d: d.get("Datum") or "", reverse=True)
+    return rest[0] if rest else None
 
 
 def normaliseer_activiteit(a):
@@ -446,15 +459,9 @@ def normaliseer_activiteit(a):
     for ap in sorted(a.get("Agendapunt") or [], key=lambda x: x.get("Volgorde") or 0):
         stukken = []
         for z in ap.get("Zaak") or []:
-            alle = z.get("Document") or []
-            # voorkeur: de brief zelf (zoals op tweedekamer.nl); anders het nieuwste stuk dat geen bijlage is
-            brieven = [d for d in alle if (d.get("Soort") or "").lower().startswith("brief")]
-            if brieven:
-                docs = brieven[:1]
-            else:
-                rest = sorted([d for d in alle if d.get("Soort") != "Bijlage"] or alle, key=lambda d: d.get("Datum") or "", reverse=True)
-                docs = rest[:1]
-            stukken += [_stuk(d, z) for d in docs]
+            d = kies_doc(z.get("Document") or [])
+            if d:
+                stukken.append(_stuk(d, z))
         agendapunten.append({"volgorde": ap.get("Volgorde"), "onderwerp": ap.get("Onderwerp"), "noot": noot_tekst(ap.get("Noot")), "stukken": stukken})
     actoren = sorted(a.get("ActiviteitActor") or [], key=lambda x: x.get("Volgorde") or 0)
     bewinds = [{"naam": x["ActorNaam"], "functie": x.get("Functie")} for x in actoren if "bewindspersoon" in (x.get("Relatie") or "").lower()]
@@ -498,16 +505,6 @@ STUK_EXPAND = ("DocumentActor($select=ActorNaam,ActorFractie,Functie,Relatie),"
                "Kamerstukdossier($select=Nummer,Toevoeging,Titel),"
                "Zaak($select=Nummer,Soort;$expand=ZaakActor($select=ActorNaam,Functie,Relatie)),"
                "BijlageDocument($select=Id,DocumentNummer,Onderwerp,Titel,ContentType,Verwijderd)")
-
-BESTANDSSOORT = {"application/pdf": "PDF", "application/msword": "DOC",
-                 "application/vnd.openxmlformats-officedocument.wordprocessingml.document": "DOCX",
-                 "application/vnd.ms-excel": "XLS",
-                 "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": "XLSX"}
-
-
-def bestandssoort(content_type):
-    return BESTANDSSOORT.get((content_type or "").split(";")[0].strip())
-
 
 RAPPORT = CONFIG.get("rapporten") or {}
 RAPPORT_RE = re.compile(RAPPORT.get("titel") or r"(?!)", re.I)
@@ -788,231 +785,6 @@ def commissieverzoeken(start, sect):
     return uit[::-1]
 
 
-MAANDEN_NL = "januari februari maart april mei juni juli augustus september oktober november december".split()
-_PP = re.compile(r"^Position paper (?:van )?(?P<org>.+?) (?:t\.?b\.?v\.?|ten behoeve van|voor) (?:het |de )?(?P<rest>.+)$", re.I)
-_PP_DATUM = re.compile(r"(\d{1,2}) (" + "|".join(MAANDEN_NL) + r") (\d{4})", re.I)
-_PP_SOORTEN = ("Rondetafelgesprek", "Hoorzitting", "Technische briefing", "Gesprek")
-
-
-def datum_uit_tekst(tekst):
-    """Eerste Nederlandse datum in een tekst ("d.d. 11 maart 2026") als "2026-03-11"; anders None."""
-    d = _PP_DATUM.search(tekst or "")
-    return f"{d.group(3)}-{MAANDEN_NL.index(d.group(2).lower()) + 1:02d}-{int(d.group(1)):02d}" if d else None
-
-
-def per_dag_van(act_lijst, soorten):
-    """Activiteiten van de gegeven soorten (met datum) per dag: {"2026-03-11": [activiteit, ...]}."""
-    per_dag = {}
-    for a in act_lijst:
-        if a.get("Soort") in soorten and a.get("Datum"):
-            per_dag.setdefault(a["Datum"][:10], []).append(a)
-    return per_dag
-
-
-def kies_activiteit(kandidaten, tekst, stop=(), nul_ok=False, stop_ook_act=False):
-    """De activiteit met de meeste woorden (4+ letters, zonder stopwoorden `stop`) gemeen met de tekst; de eerste bij gelijke stand.
-    Minstens twee woorden gemeen (of alle, bij een onderwerp van minder woorden); nul gemeen telt alleen met `nul_ok`.
-    `stop_ook_act`: de stopwoorden gaan ook uit het onderwerp van de activiteit. Niets passends: None."""
-    wd = lambda t, stoppen: set(re.findall(r"\w{4,}", (t or "").lower())) - (set(stop) if stoppen else set())
-    woorden = wd(tekst, True)
-    score = [(len(woorden & wd(a.get("Onderwerp"), stop_ook_act)), len(wd(a.get("Onderwerp"), stop_ook_act)), a) for a in kandidaten]
-    top = max((n for n, _, _ in score), default=0)
-    return next((a for n, k, a in score if n == top and n >= min(2, k) and (n or nul_ok)), None)
-
-
-def pp_koppel(onderwerp, per_dag):
-    """Organisatie en gesprek bij een position paper uit de titel ("Position paper HTM t.b.v. rondetafelgesprek X d.d. 11 maart 2026").
-    Het gesprek: een gevolgde activiteit op die dag (rondetafelgesprek, hoorzitting, briefing) met de meeste woorden gemeen; anders None."""
-    m = _PP.match(onderwerp)
-    dag = datum_uit_tekst(onderwerp)
-    if not m or not dag:
-        return None, None
-    rest = m.group("rest").lower()
-    soort = next((sl for w, sl in (("rondetafel", "Rondetafelgesprek"), ("hoorzitting", "Hoorzitting"), ("briefing", "Technische briefing"), ("gesprek", "Gesprek")) if w in rest), None)
-    # zelfde soort gesprek, en minstens twee woorden van het onderwerp gemeen (of alle, bij een onderwerp van één woord)
-    kand = [a for a in per_dag.get(dag, []) if a.get("Soort") == soort]
-    return m.group("org").strip(), kies_activiteit(kand, rest, ("rondetafelgesprek", "hoorzitting", "technische", "briefing", "gesprek", "over", "inzake"))
-
-
-def pp_afzender(naam):
-    """Organisatie en persoon uit de afzender van een position paper: "J. Jansen (TNO)" en "J. Jansen, TNO" worden TNO met J. Jansen;
-    een naam met voorletters zonder organisatie is een persoon ("L. de Kroon"); anders is het een organisatie ("FNV Spoor")."""
-    m = re.match(r"^(?:dhr\.?|mevr\.?|prof\.?|dr\.?|ir\.?|\s)*(.+?)\s*(?:\((.+)\)|,\s*(.+))$", naam)
-    if m and (m.group(2) or m.group(3)):
-        return (m.group(2) or m.group(3)).strip(), m.group(1).strip()
-    return (None, naam) if re.match(r"^(?:[A-Z]\.\s?)+\s*\S", naam) else (naam, None)
-
-
-def position_papers(start, act_lijst):
-    """Position papers bij de rondetafelgesprekken, hoorzittingen en briefings die de checker volgt (sinds 12 dec 2026)."""
-    per_dag = per_dag_van(act_lijst, _PP_SOORTEN)
-    rec = odata("Document", {"$filter": f"Verwijderd eq false and Soort eq 'Position paper' and Datum ge {start}T00:00:00Z",
-                             "$select": "Id,DocumentNummer,Onderwerp,Datum,ContentType", "$orderby": "Datum desc,Id",
-                             "$expand": "Zaak($select=Nummer)"}, max_pages=40)
-    uit, los = [], 0
-    for d in rec:
-        onderwerp = re.sub(r"\s+", " ", d.get("Onderwerp") or "").strip()
-        org, act = pp_koppel(onderwerp, per_dag)
-        if not act:
-            los += 1
-            continue
-        zaak = next((z.get("Nummer") for z in d.get("Zaak") or []), None)
-        organisatie, persoon = pp_afzender(org)
-        uit.append({"id": d["DocumentNummer"], "docId": d["Id"], "bestand": bestandssoort(d.get("ContentType")), "datum": (d.get("Datum") or "")[:10],
-                    "organisatie": organisatie, "persoon": persoon, "onderwerp": onderwerp, "zaak": zaak, "activiteit": act["Nummer"],
-                    "link": f"https://www.tweedekamer.nl/kamerstukken/detail?id={zaak}&did={d['DocumentNummer']}" if zaak else None})
-    log(f"== {len(uit)} position papers bij gevolgde gesprekken ({los} bij andere)")
-    return uit
-
-
-_VERSLAG_SOORTEN = {"commissiedebat": "Commissiedebat", "wetgevingsoverleg": "Wetgevingsoverleg", "notaoverleg": "Notaoverleg"}
-_VERSLAG = re.compile(r"^Verslag van een (commissiedebat|wetgevingsoverleg|notaoverleg), gehouden op (.+?)(?:, over (?P<over>.+))?$", re.I)
-
-
-def verslag_koppel(onderwerp, per_dag):
-    """Dag en activiteit bij een verslag ("Verslag van een commissiedebat, gehouden op 27 november 2025, over X (herdruk)").
-    De activiteit: dezelfde dag en soort; zijn het er meer, dan die met de meeste woorden van het onderwerp gemeen (minstens twee); anders None."""
-    m = _VERSLAG.match(onderwerp)
-    dag = datum_uit_tekst(onderwerp)
-    if not m or not dag:
-        return None, None
-    soort = _VERSLAG_SOORTEN[m.group(1).lower()]
-    kand = [a for a in per_dag.get(dag, []) if a.get("Soort") == soort]
-    # één kandidaat op die dag en soort volstaat, ook zonder woorden gemeen
-    return dag, kand[0] if len(kand) == 1 else kies_activiteit(kand, m.group("over"), ("herdruk",), nul_ok=True, stop_ook_act=True)
-
-
-def verslagen(start, act_lijst):
-    """Officiële verslagen van gevolgde commissiedebatten, wetgevingsoverleggen en notaoverleggen (sinds 12 dec 2026).
-    Een herdruk vervangt het eerdere verslag van dezelfde activiteit."""
-    per_dag = per_dag_van(act_lijst, _VERSLAG_SOORTEN.values())
-    soorten = " or ".join(f"Soort eq 'Verslag van een {s}'" for s in _VERSLAG_SOORTEN)
-    rec = odata("Document", {"$filter": f"Verwijderd eq false and ({soorten}) and Datum ge {start}T00:00:00Z",
-                             "$select": "Id,DocumentNummer,Onderwerp,Datum,ContentType", "$orderby": "Datum desc,Id",
-                             "$expand": "Zaak($select=Nummer)"}, max_pages=20)
-    uit, gezien, los = [], set(), 0
-    for d in rec:
-        onderwerp = re.sub(r"\s+", " ", d.get("Onderwerp") or "").strip()
-        dag, act = verslag_koppel(onderwerp, per_dag)
-        if not act:
-            los += 1
-            continue
-        if act["Nummer"] in gezien:  # nieuwste eerst: een herdruk gaat voor
-            continue
-        gezien.add(act["Nummer"])
-        zaak = next((z.get("Nummer") for z in d.get("Zaak") or []), None)
-        uit.append({"id": d["DocumentNummer"], "docId": d["Id"], "bestand": bestandssoort(d.get("ContentType")), "datum": (d.get("Datum") or "")[:10],
-                    "gehouden": dag, "onderwerp": onderwerp, "zaak": zaak, "activiteit": act["Nummer"],
-                    "link": f"https://www.tweedekamer.nl/kamerstukken/detail?id={zaak}&did={d['DocumentNummer']}" if zaak else None})
-    log(f"== {len(uit)} verslagen bij gevolgde debatten en overleggen ({los} bij andere)")
-    return uit
-
-
-def initiatiefnotas(start, act_lijst):
-    """Initiatiefnota's van Kamerleden (zaken van de soort Initiatiefnota) met een sector, met indieners, hoofddocument en
-    de vergaderingen waar een stuk bij de zaak op de agenda staat (notaoverleg; sinds 12 dec 2026). Selectie als bij stukken."""
-    sect = Sectoren(CONFIG, stukken=True)
-    rec = odata("Zaak", {"$filter": f"Verwijderd eq false and Soort eq 'Initiatiefnota' and GestartOp ge {start}T00:00:00Z",
-                         "$select": "Id,Nummer,Soort,Onderwerp,GestartOp", "$orderby": "GestartOp desc",
-                         "$expand": "ZaakActor($filter=Verwijderd eq false;$select=ActorNaam,ActorFractie,Relatie),"
-                                    "Kamerstukdossier($select=Nummer,Toevoeging,Titel),"
-                                    "Document($filter=Verwijderd eq false;$select=Id,DocumentNummer,Soort,Onderwerp,Datum,ContentType)"},
-               max_pages=20)
-    per_zaak = {}
-    for a in act_lijst:
-        for ap in a.get("agendapunten") or []:
-            for st in ap.get("stukken") or []:
-                if st.get("zaak"):
-                    per_zaak.setdefault(st["zaak"], {})[a["Nummer"]] = a.get("Datum") or ""
-    uit = []
-    for z in rec:
-        onderwerp = re.sub(r"\s+", " ", z.get("Onderwerp") or "").strip()
-        dossiers = [{"nummer": k.get("Nummer"), "toevoeging": k.get("Toevoeging"), "titel": k.get("Titel")} for k in z.get("Kamerstukdossier") or []]
-        sectoren = sect.voor(kamerstuk.sleutels(dossiers), sect.schoon(onderwerp))
-        if not sectoren:
-            continue
-        indieners = [{"naam": a["ActorNaam"], "fractie": a.get("ActorFractie")}
-                     for r in ("Indiener", "Medeindiener") for a in z.get("ZaakActor") or []
-                     if a.get("Relatie") == r and a.get("ActorNaam")]
-        doc = next((d for d in z.get("Document") or [] if "initiatiefnota" in (d.get("Soort") or "").lower()), None)
-        uit.append({
-            "id": z["Nummer"], "datum": (z.get("GestartOp") or "")[:10], "onderwerp": onderwerp, "indieners": indieners,
-            "kamerstuk": kamerstuk.label(dossiers[0]) if dossiers else None, "dossiers": dossiers, "sectoren": sectoren,
-            "document": {"id": doc["DocumentNummer"], "docId": doc["Id"], "bestand": bestandssoort(doc.get("ContentType")), "datum": (doc.get("Datum") or "")[:10]} if doc else None,
-            "activiteiten": [n for n, _ in sorted(per_zaak.get(z["Nummer"], {}).items(), key=lambda t: t[1])],
-            "link": f"https://www.tweedekamer.nl/kamerstukken/detail?id={z['Nummer']}" + (f"&did={doc['DocumentNummer']}" if doc else ""),
-        })
-    log(f"== {len(uit)} initiatiefnota's over milieu (van {len(rec)})")
-    return uit
-
-
-_AMVB = re.compile(r"^Besluit van \d{1,2} \w+ \d{4},?\s*(?:houdende |tot )?", re.I)
-_AMVB_BESLUIT = re.compile(r"wijziging van (?:het |de )?((?:Besluit|Omgevingsbesluit)\b.*?)(?= en (?:van )?(?:het |de )?(?:Besluit|Omgevingsbesluit)| in verband| vanwege| ter | inzake|,|\(|\[|$)", re.I)
-
-
-def amvb_delen(titel):
-    """Onderwerp en gewijzigd besluit uit de titel van een AMvB in het Staatsblad: "Besluit van 17 november 2026 tot wijziging van het
-    Besluit X in verband met Y [KetenID ...]" geeft ("wijziging van het Besluit X in verband met Y", "Besluit X")."""
-    onderwerp = _AMVB.sub("", re.sub(r"\s*\[KetenID [^\]]*\]\s*$", "", titel)).strip()
-    m = _AMVB_BESLUIT.search(onderwerp)
-    return onderwerp, m[1].strip() if m else None
-
-
-def amvbs(start, sect):
-    """AMvB's (Staatsblad, titel begint met "Besluit van") vanaf de startdatum met een trefwoord van een sector in de titel
-    (sinds 12 dec 2026). Wetten ("Wet van"), koninklijke besluiten en andere rubrieken tellen niet."""
-    uit = []
-    for r in sru(f"w.publicatienaam==Staatsblad AND dt.date>={start}"):
-        if not r["titel"].startswith("Besluit van"):
-            continue
-        sectoren = sect.op_trefwoord(sect.schoon(r["titel"]))
-        if sectoren:
-            onderwerp, besluit = amvb_delen(r["titel"])
-            uit.append({"id": r["id"], "datum": r["datum"], "titel": r["titel"], "onderwerp": onderwerp, "besluit": besluit,
-                        "sectoren": sectoren, "link": r["url"] or None})
-    log(f"== {len(uit)} AMvB's over milieu")
-    return sorted(uit, key=lambda x: x["datum"] or "", reverse=True)
-
-
-_PETITIE_CITAAT = re.compile(r"^[\"'\u2018\u201c](.+?)[\"'\u2019\u201d]\s*(?:(?:namens (?:de |het )?|door )(.+))?$")
-
-
-def petitie_delen(onderwerp):
-    """Titel en organisatie uit het onderwerp van een petitie-aanbieding: "Petitie WISE inzake X" (WISE, X), "Petitie 'X' door Y met Z" (Y, X),
-    "Petitie 'X' namens de Y", "Petitie over X door Y". Zonder organisatie in de tekst (of "door een alliantie van ...") is die None."""
-    t = re.sub(r"^Petitie\s+", "", re.sub(r"\s+", " ", onderwerp).strip(), flags=re.I)
-    if m := _PETITIE_CITAAT.match(t):
-        titel, org = m[1], m[2]
-    elif m := re.match(r"^over (.+?) (?:door|namens (?:de |het )?)(.+)$", t, re.I):
-        titel, org = m[1], m[2]
-    elif m := re.match(r"^(.+?) inzake (.+)$", t, re.I):
-        org, titel = m[1], m[2]
-    else:
-        titel, org = re.sub(r"^over ", "", t), None
-    org = re.sub(r" met .*$", "", org or "").strip()
-    return titel.strip(), None if not org or org.lower().startswith("een ") else org
-
-
-def petities(start):
-    """Petitie-aanbiedingen (activiteiten van soort Petitie) vanaf de startdatum met een trefwoord van een sector in het onderwerp of
-    een gevolgde commissie als voortouw (sinds 12 dec 2026)."""
-    sect = Sectoren(CONFIG)
-    niet = set((CONFIG.get("petities") or {}).get("nietOpCommissie", []))
-    rec = odata("Activiteit", {"$filter": f"Verwijderd eq false and Soort eq 'Petitie' and Datum ge {start}T00:00:00Z",
-                               "$select": "Nummer,Onderwerp,Datum,Status,Voortouwnaam,Voortouwafkorting", "$orderby": "Datum desc"}, max_pages=20)
-    uit = []
-    for a in rec:
-        onderwerp = re.sub(r"\s+", " ", a.get("Onderwerp") or "").strip()
-        # commissies die er alleen voor enkele vergaderingen in staan (BZK, DEF) tellen hier niet: niet al hun petities (15 dec 2026)
-        if not (sect.op_trefwoord(sect.schoon(onderwerp)) or (a.get("Voortouwafkorting") in sect.commissies and a.get("Voortouwafkorting") not in niet)):
-            continue
-        titel, organisatie = petitie_delen(onderwerp)
-        uit.append({"id": a["Nummer"], "datum": (a.get("Datum") or "")[:10], "titel": titel, "organisatie": organisatie, "onderwerp": onderwerp,
-                    "commissie": a.get("Voortouwnaam"), "status": a.get("Status"), "link": tk_link(a["Nummer"], False)})
-    log(f"== {len(uit)} petities over milieu (van {len(rec)})")
-    return uit
-
-
 def toezeggingen(start, act_nummers):
     """Officiële toezeggingen (toezeggingenregister Tweede Kamer) bij gevolgde activiteiten."""
     cfg = CONFIG.get("toezeggingen", {})
@@ -1138,18 +910,15 @@ def breed_zoeken(alle_zaken, sect, wet_dossiers, start, act_sectoren=None):
     log(f"== moties en amendementen: {len(ruw)} bekeken, {len(gekozen)} erbij ({via_act} via een gevolgde vergadering)")
 
 
-def relevantiepoort(alle_zaken, stuk_lijst, verzoek_lijst, mapping):
-    """Items die bij de themareview bewust geen thema kregen (mapping uit data/themas-mapping.json, themas leeg) zijn niet
-    relevant voor milieubeleid en gaan eruit. Een Kamervraag en haar antwoord gaan samen. Zonder mapping gaat er niets uit."""
-    if not mapping:
-        return alle_zaken, stuk_lijst, verzoek_lijst, {}
-    leeg = {k for k, v in mapping.items() if isinstance(v, dict) and not v.get("themas")}
-    zaken_uit = {i: z for i, z in alle_zaken.items() if f"zaak:{z['nummer']}" not in leeg}
-    weg_zaken = {s["zaak"] for s in stuk_lijst if f"stuk:{s['id']}" in leeg and s.get("zaak") and vraag_of_antwoord(s["soort"])}
-    stukken_uit = [s for s in stuk_lijst if f"stuk:{s['id']}" not in leeg and s.get("zaak") not in weg_zaken]
-    verzoeken_uit = [v for v in verzoek_lijst if f"verzoek:{v['id']}" not in leeg]
+def relevantiepoort(alle_zaken, stuk_lijst, verzoek_lijst, weg):
+    """Items die niet over milieubeleid gaan (weg: sleutels uit data/niet-relevant.json) gaan eruit.
+    Een Kamervraag en haar antwoord gaan samen."""
+    zaken_uit = {i: z for i, z in alle_zaken.items() if f"zaak:{z['nummer']}" not in weg}
+    weg_zaken = {s["zaak"] for s in stuk_lijst if f"stuk:{s['id']}" in weg and s.get("zaak") and vraag_of_antwoord(s["soort"])}
+    stukken_uit = [s for s in stuk_lijst if f"stuk:{s['id']}" not in weg and s.get("zaak") not in weg_zaken]
+    verzoeken_uit = [v for v in verzoek_lijst if f"verzoek:{v['id']}" not in weg]
     telling = {"zaken": len(alle_zaken) - len(zaken_uit), "stukken": len(stuk_lijst) - len(stukken_uit), "verzoeken": len(verzoek_lijst) - len(verzoeken_uit)}
-    log(f"== niet relevant (review zonder thema): {telling}")
+    log(f"== niet relevant: {telling}")
     return zaken_uit, stukken_uit, verzoeken_uit, telling
 
 
@@ -1380,6 +1149,20 @@ def stap(naam, fn, *args, anders=None):
         return anders
 
 
+def bewaar(bestand, naam, fn, *args):
+    """Een stap die één bestand in data/tk maakt. Mislukt hij of geeft hij niets, dan blijft de data van de vorige run staan.
+    Geeft het aantal items in het bestand (voor meta.json)."""
+    return schrijf(bestand, stap(naam, fn, *args, anders=[]))
+
+
+def vorige(naam):
+    """data/tk/<naam> van de vorige run; [] als het bestand ontbreekt of kapot is."""
+    try:
+        return json.loads((OUT / naam).read_text(encoding="utf-8"))
+    except (FileNotFoundError, json.JSONDecodeError):
+        return []
+
+
 def schrijf(naam, data, leeg=False, **opties):
     """data/tk/<naam>. Een lege lijst schrijft niets (leeg=False): dan blijft de data van de vorige run staan.
     Geeft het aantal items dat nu in het bestand staat (voor meta.json, ook als de vorige data bleef staan)."""
@@ -1388,13 +1171,6 @@ def schrijf(naam, data, leeg=False, **opties):
         return len(data)
     return len(vorige(naam))
 
-
-def vorige(naam):
-    """De inhoud van data/tk/<naam> van de vorige run; [] als die er niet is."""
-    try:
-        return json.loads((OUT / naam).read_text(encoding="utf-8"))
-    except (FileNotFoundError, json.JSONDecodeError):
-        return []
 
 
 def aanvullen(nieuw, naam, sleutel, houden):
@@ -1481,27 +1257,31 @@ def zaken_van_sector(code, s, sect, start, alle_zaken, alle_act):
         log(f"  {len(rec)} activiteiten")
 
     log(f"== Sector {s['naam']}")
+    fouten_voor = len(FOUTEN)
     for d in s["kamerstukdossiers"]:  # 1. zaken per kamerstukdossier
         log(f"  dossier {kamerstuk.label(d)} ({d['label']})")
         stap(f"dossier {d['nummer']}", dossier, d)
     for term in s["zoektermen"]:  # 2. zaken op zoekterm
         log(f"  zoekterm '{term}'")
         stap(f"zoekterm {term}", zoekterm, term)
-    voor = len(FOUTEN)
-    stap(f"activiteiten {code}", acts)  # 3. activiteiten
-    return len(FOUTEN) > voor  # True: de activiteiten van deze sector mislukten
+    # mislukt er iets, dan blijven de items van deze sector uit de vorige run staan (17 dec 2026: anders verdwenen ze een uur van de site)
+    if len(FOUTEN) > fouten_voor:
+        for z in vorige("zaken.json"):
+            if code in (z.get("sectoren") or []):
+                met_sector(alle_zaken, z, code)
+    if stap(f"activiteiten {code}", acts, anders=False) is False:  # 3. activiteiten
+        for a in vorige("activiteiten.json"):
+            if code in (a.get("sectoren") or []):
+                met_sector(alle_act, a, code, sleutel="Id")
 
 
 def main():
     start = CONFIG["startdatum"]
     alle_zaken, alle_act = {}, {}
     sect = Sectoren(CONFIG)
-    act_fout = set()  # sectoren waarvan de activiteiten mislukten
     for code, s in CONFIG["sectoren"].items():
-        if s.get("actief") and zaken_van_sector(code, s, sect, start, alle_zaken, alle_act):
-            act_fout.add(code)
-    # activiteiten van een sector die mislukte: die van de vorige run (ook voor moties via vergadering en toezeggingen)
-    aanvullen(alle_act, "activiteiten.json", "Id", lambda a: set(a.get("sectoren") or []) & act_fout)
+        if s.get("actief"):
+            zaken_van_sector(code, s, sect, start, alle_zaken, alle_act)
 
     # 4. wetsvoorstellen vanaf wetgeving.startdatum, en moties/amendementen buiten de vaste dossiers
     def wetten_en_breed():
@@ -1536,12 +1316,9 @@ def main():
     log(f"== {len(verzoek_lijst)} commissieverzoeken, {len(tz_lijst)} toezeggingen, "
         f"stemmingsdatum voor {len(stem_data or {})} zaken, {len(begr)} begrotingsstukken")
 
-    # 7. wat bij de review "zonder thema" kreeg, is niet relevant en gaat eruit
-    try:
-        mapping = json.loads((ROOT / "data" / "themas-mapping.json").read_text(encoding="utf-8"))
-    except Exception:
-        mapping = {}
-    alle_zaken, stuk_lijst, verzoek_lijst, uitgesloten = relevantiepoort(alle_zaken, stuk_lijst, verzoek_lijst, mapping)
+    # 7. wat met de hand als niet relevant is beoordeeld, gaat eruit; ontbreekt het bestand, dan staat dat in meta.fouten (alarm)
+    weg = stap("niet relevant", lambda: set(json.loads((ROOT / "data" / "niet-relevant.json").read_text(encoding="utf-8"))["sleutels"]), anders=set())
+    alle_zaken, stuk_lijst, verzoek_lijst, uitgesloten = relevantiepoort(alle_zaken, stuk_lijst, verzoek_lijst, weg)
     stem_data = alleen_gevolgd(stem_data, alle_zaken.values())
 
     # 8. procedurevergaderingen met besluiten (na de relevantiepoort: alleen punten over gevolgde zaken);
@@ -1569,7 +1346,7 @@ def main():
         log("Niets opgehaald en wel fouten: bestaande data blijft staan.")
         schrijf("meta.json", {"laatstePoging": datetime.now(timezone.utc).isoformat(timespec="seconds"), "status": "mislukt", "fouten": FOUTEN})
         sys.exit(1)
-    n = {"aantalZaken": schrijf("zaken.json", zaken_lijst, leeg=True), "aantalActiviteiten": schrijf("activiteiten.json", act_lijst)}
+    n = {"aantalZaken": schrijf("zaken.json", zaken_lijst, leeg=not FOUTEN), "aantalActiviteiten": schrijf("activiteiten.json", act_lijst)}
     if not act_lijst:
         log("Geen activiteiten opgehaald: bestaande activiteiten.json blijft staan.")
 
@@ -1597,18 +1374,21 @@ def main():
         log(f"== Kamerstukken voor {len(ws)} wetsvoorstellen")
     stap("wetstukken", kamerstukken)
     # 11. de tekst van moties en amendementen (data/tk/teksten.json; zie pipeline/teksten.py)
-    teksten_telling = stap("teksten", teksten.bijwerken, zaken_lijst)
+    teksten_telling = stap("teksten", teksten.bijwerken, zaken_lijst, bool(FOUTEN))
     n["aantalToezeggingen"] = schrijf("toezeggingen.json", tz_lijst)
     # 12. position papers bij gevolgde rondetafelgesprekken (Inbreng; data/tk/positionpapers.json)
-    n["aantalPositionPapers"] = schrijf("positionpapers.json", stap("position papers", position_papers, start, act_lijst, anders=[]))
+    n["aantalPositionPapers"] = bewaar("positionpapers.json", "position papers", position_papers, start, act_lijst)
     # 13. verslagen van commissiedebatten, wetgevingsoverleggen en notaoverleggen (data/tk/verslagen.json)
-    n["aantalVerslagen"] = schrijf("verslagen.json", stap("verslagen", verslagen, start, act_lijst, anders=[]))
+    n["aantalVerslagen"] = bewaar("verslagen.json", "verslagen", verslagen, start, act_lijst)
     # 14. initiatiefnota's (data/tk/initiatiefnotas.json; zonder items blijft het bestand weg of staan zoals het was)
-    n["aantalInitiatiefnotas"] = schrijf("initiatiefnotas.json", stap("initiatiefnota's", initiatiefnotas, start, act_lijst, anders=[]))
+    n["aantalInitiatiefnotas"] = bewaar("initiatiefnotas.json", "initiatiefnota's", initiatiefnotas, start, act_lijst)
     # 15. AMvB's uit het Staatsblad (data/tk/amvbs.json)
-    n["aantalAmvbs"] = schrijf("amvbs.json", stap("AMvB's", amvbs, start, sect, anders=[]))
+    n["aantalAmvbs"] = bewaar("amvbs.json", "AMvB's", amvbs, start, sect)
     # 16. petitie-aanbiedingen (data/tk/petities.json)
-    n["aantalPetities"] = schrijf("petities.json", stap("petities", petities, start, anders=[]))
+    n["aantalPetities"] = bewaar("petities.json", "petities", petities, start)
+    # 17. de dinsdagen in de plenaire zaal (data/tk/plenair.json); oud: de video's van de vorige run
+    bewaar("plenair.json", "plenair", plenaire_dinsdagen, start, vorige("plenair.json"))
+    FOUTEN.extend(f"afgekapt na {p} pagina's, er is meer: {v}" for v, p in bron.AFGEKAPT)
     # aantallen: wat nu in de bestanden staat; een mislukte stap laat de vorige data staan en staat in fouten
     schrijf("meta.json", {
         "bijgewerkt": datetime.now(timezone.utc).isoformat(timespec="seconds"),

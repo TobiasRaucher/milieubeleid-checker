@@ -3,9 +3,9 @@
    tabelPagina(def, ...) geeft { html, bind } voor de router in app.js. Filters en zoekterm staan in de URL. Laadt na kern.js en document.js. */
 (function () {
   "use strict";
-  const { S, $, esc, nl, hoofd, ico, uniek, fmtKort, fmtDatum, grensIndex, GRENS_LABEL, themaChips, gaatOverHtml, deelKnoppen } = window.MRKern;
+  const { S, $, esc, nl, hoofd, ico, uniek, fmtKort, fmtDatum, grensIndex, GRENS_LABEL, tagChip, tagChips, gaatOverHtml, deelKnoppen } = window.MRKern;
   const { vulTeksten } = window.MRDocument;
-  const { fractie } = window.MRThemas;
+  const { fractie } = window.MRTags;
   const nlSort = new Intl.Collator("nl", { sensitivity: "base" });
   // vaste volgorde in een filtermenu; onbekende waarden achteraan
   const opVolgorde = (vast) => (vs) => [...vast.filter((v) => vs.has(v)), ...[...vs].filter((v) => !vast.includes(v)).sort(nlSort.compare)];
@@ -23,14 +23,23 @@
     }
     return uit;
   }
-  // in een rij één thema plus "+n" (Tobias, 2 dec 2026: rijen even hoog); met de muis op de cel (of focus op de uitklapknop) staan ze er allemaal
-  const themaCel = (ids) => {
-    if (ids.length <= 1) return themaChips(ids);
+  // in een rij één onderwerp plus "+n" (Tobias, 2 dec 2026: rijen even hoog); met de muis op de cel (of focus op de uitklapknop) staan ze er allemaal
+  const tagCel = (ids) => {
+    if (ids.length <= 1) return tagChips(ids);
     const rest = ids.slice(1);
-    return `<span class="tchips"><span class="tchip-rij"><span class="tchip">${esc(S.T.naam(ids[0]))}</span><span class="tplus" aria-hidden="true">+${rest.length}</span></span></span><span class="sr-only">, ${rest.map((id) => esc(S.T.naam(id))).join(", ")}</span><span class="talle" aria-hidden="true">${themaChips(ids)}</span>`;
+    return `<span class="tchips"><span class="tchip-rij">${tagChip(ids[0])}<span class="tplus" aria-hidden="true">+${rest.length}</span></span></span><span class="sr-only">, ${rest.map((id) => esc(S.T.naam(id))).join(", ")}</span><span class="talle" aria-hidden="true">${ids.map((id) => tagChip(id, ' tabindex="-1"')).join("")}</span>`;
   };
-  const themaKolom = (themasVan) => ({ filter: "thema", tdCls: "thema hide-sm", cel: (z) => { const th = themasVan(z); return th.length ? themaCel(th) : leegCel("Geen thema"); } });
-  const themaFilter = (themasVan) => ({ label: "Thema", waarden: (z) => (themasVan(z).length ? themasVan(z) : [""]), orde: (vs) => opVolgorde([...S.T.lijst.map((t) => t.slug), ""])(vs), tekst: (v) => esc(v ? S.T.naam(v) : "Geen thema") });
+  // van(rij, TH): de tags van een rij; de kolom toont S.TH, het filter kiest op S.TH.alle (ook de thema's, voor links als #agenda?onderwerp=<thema>)
+  const tagKolom = (van) => ({ filter: "onderwerp", tdCls: "tags hide-sm", cel: (z) => { const l = van(z, S.TH); return l.length ? tagCel(l) : leegCel("Geen onderwerp"); } });
+  // het menu toont elk thema als keuze (het hele thema; Tobias, 17 dec 2026) met zijn tags ingesprongen eronder; een thema met één tag
+  // toont alleen het thema, tenzij die tag gekozen is (gekozen = aangevinkt of in het adres)
+  const onderwerpFilter = (tagsVan, alleVan) => ({ label: "Onderwerp", tags: tagsVan, waarden: (z) => (tagsVan(z).length ? alleVan(z) : [...alleVan(z), ""]),
+    orde: (vs, tel, gekozen = []) => [...MRTags.THEMAS.map((t) => t.slug), ...S.T.lijst.map((t) => t.slug), ""].filter((v) => vs.has(v) && (!v || isThema(v) || gekozen.includes(v) || S.T.lijst.filter((t) => t.thema === S.T.thema(v).thema).length > 1)).sort((a, b) => plek(a) - plek(b)),
+    tekst: (v) => esc(v ? S.T.naam(v) : "Geen onderwerp"), groep: (v) => (v ? S.T.naam(S.T.thema(v)?.thema) : "Overig"), kop: (v) => !!v && isThema(v) });
+  const isThema = (v) => S.T.thema(v)?.thema === v;
+  // volgorde van het menu: per thema, het thema zelf voorop, dan zijn tags; "Geen onderwerp" onderaan
+  const plek = (v) => { if (!v) return 1e4; const t = S.T.thema(v); return S.T.thema(t.thema).volgorde * 100 + (isThema(v) ? 0 : 1 + t.volgorde); };
+  const tagFilter = (van) => onderwerpFilter((z) => van(z, S.TH), (z) => van(z, S.TH.alle));
 
   function tabelStaat(def) {
     const q = hashQuery();
@@ -52,6 +61,9 @@
   function tabelPast(def, st, z, behalve) {
     const q = st.q.trim().toLowerCase();
     if (q && !def.zoektekst(z).toLowerCase().includes(q)) return false;
+    // verborgen: { filter, waarde }: zulke rijen alleen tonen als dat filter een keuze heeft (vervangen amendementen)
+    const v = def.verborgen;
+    if (v && behalve !== v.filter && !(st[v.filter] || []).length && def.filters[v.filter].waarden(z).includes(v.waarde)) return false;
     return pastFilters(def.filters, st, z, behalve);
   }
 
@@ -85,8 +97,8 @@
       const n = w.st[k].length;
       return `<details class="facet${open === k ? " al-open" : ""}" data-f="${k}"${open === k ? " open" : ""}>
         <summary>${esc(f.label)}${n ? ` <span class="facet-n">${n}</span>` : ""}</summary>
-        <div class="facet-menu" role="group" aria-label="${esc(f.label)}">${f.orde(new Set(tel.keys()), tel).map((v, i, l) =>
-          `${f.groep && f.groep(v) && (!i || f.groep(l[i - 1]) !== f.groep(v)) ? `<p class="tab-groepkop">${esc(f.groep(v))}</p>` : ""}<label${tel.get(v) ? "" : ' class="nul"'}><input type="checkbox" id="wf-${k}-${i}" data-f="${k}" value="${esc(v)}"${w.st[k].includes(v) ? " checked" : ""}><span>${f.tekst(v)}</span><span class="n">${nl(tel.get(v) || 0)}</span></label>`).join("") || `<div class="muted small">Geen waarden</div>`}</div></details>`;
+        <div class="facet-menu" role="group" aria-label="${esc(f.label)}">${f.orde(new Set(tel.keys()), tel, w.st[k]).map((v, i, l) =>
+          `${f.groep && f.groep(v) && (!i || f.groep(l[i - 1]) !== f.groep(v)) && !f.kop?.(v) ? `<p class="tab-groepkop">${esc(f.groep(v))}</p>` : ""}<label class="${[tel.get(v) ? "" : "nul", f.kop ? (f.kop(v) ? "kop" : v ? "sub" : "") : ""].filter(Boolean).join(" ")}"><input type="checkbox" id="wf-${k}-${i}" data-f="${k}" value="${esc(v)}"${w.st[k].includes(v) ? " checked" : ""}><span>${f.tekst(v)}</span><span class="n">${nl(tel.get(v) || 0)}</span></label>`).join("") || `<div class="muted small">Geen waarden</div>`}</div></details>`;
     };
     // werkbalk (Agenda): alle filters naast elkaar; tabel: elk filter in de kop van zijn kolom
     if (fe.id === "wfacetten") fe.innerHTML = Object.entries(w.filters).map(facet).join("");
@@ -174,10 +186,10 @@
   function itemPagina(def, titel, tab, id) {
     const terug = kruimel([["Documenten"], [titel, "#" + tab]]), z = def.rijen().find((x) => String(def.sleutel(x)) === id);
     if (!z) return `${terug}<h1>Niet gevonden</h1><p>Dit stuk staat niet tussen de ${esc(def.eenheid)} op deze site.</p>`;
-    const naam = hoofd(def.kolommen.find((c) => c.titel).tekst(z)), th = def.filters.thema ? def.filters.thema.waarden(z).filter(Boolean) : [];
+    const naam = hoofd(def.kolommen.find((c) => c.titel).tekst(z)), th = def.filters.onderwerp ? def.filters.onderwerp.tags(z) : [];
     return { html: `${terug}
       <h1 class="wp-titel">${esc(naam)}</h1>
-      <p class="wp-meta">${def.datum(z) ? `<span>${fmtKort(def.datum(z))}</span>` : ""}${themaChips(th)}${deelKnoppen(itemHref(def, z))}</p>
+      <p class="wp-meta">${def.datum(z) ? `<span>${fmtKort(def.datum(z))}</span>` : ""}${tagChips(th)}${deelKnoppen(itemHref(def, z))}</p>
       <div class="mp-body">${rijDetail(def, z)}</div>`, bind: () => { document.title = `${naam} · milieuradar`; vulTeksten($("#view")); } };
   }
 
@@ -214,10 +226,12 @@
       meldAantal(rows.length);
       // zichtbaar aantal boven de tabel (UI-plan batch 6, bord G): "1.150 moties", gefilterd "23 van 1.150 moties"
       const eenheid = def.eenheid.replace(/^Vragen/, "vragen");
-      $("#wtel").textContent = rows.length === alle.length ? `${nl(alle.length)} ${eenheid}` : `${nl(rows.length)} van ${nl(alle.length)} ${eenheid}`;
+      // het totaal telt standaard verborgen rijen (def.verborgen) niet mee, tenzij hun filter aan staat
+      const v = def.verborgen, totaal = v && !(st[v.filter] || []).length ? alle.filter((z) => !def.filters[v.filter].waarden(z).includes(v.waarde)).length : alle.length;
+      $("#wtel").textContent = rows.length === totaal ? `${nl(totaal)} ${eenheid}` : `${nl(rows.length)} van ${nl(totaal)} ${eenheid}`;
       schrijfAdres();
-      // de schakelaar van een kolom (KOLOMMEN) neemt de gedeelde filters mee naar de andere tab (standaard alleen thema)
-      document.querySelectorAll("#view .schakelaar a[data-tab]").forEach((a) => { a.href = `#${a.dataset.tab}${tabelQuery(def, st, def.gedeeld || ["thema"])}`; });
+      // de schakelaar van een kolom (KOLOMMEN) neemt de gedeelde filters mee naar de andere tab (standaard alleen onderwerp)
+      document.querySelectorAll("#view .schakelaar a[data-tab]").forEach((a) => { a.href = `#${a.dataset.tab}${tabelQuery(def, st, def.gedeeld || ["onderwerp"])}`; });
     };
     bindWerkbalk(w);
 
@@ -296,6 +310,6 @@
   }
   const fractieFilter = (label, indieners) => ({ label, waarden: (z) => uniek(indieners(z).map((i) => fractie(i.fractie)).filter(Boolean)), orde: opVolgorde([]), tekst: (v) => esc(v) });
 
-  window.MRTabel = { nlSort, opVolgorde, leegCel, rijTitel, statusPunt, hashQuery, themaKolom, themaFilter, themaCel, tabelStaat, tabelQuery, tabelPast, tabelGefilterd,
+  window.MRTabel = { nlSort, opVolgorde, leegCel, rijTitel, statusPunt, hashQuery, tagKolom, tagFilter, tagCel, tabelStaat, tabelQuery, tabelPast, tabelGefilterd,
     werkbalk, tekenWerkbalk, bindWerkbalk, meldAantal, tabelPagina, paginaKop, kruimel, itemHref, schakelaar, KOLOMMEN, kolomVan, kolomPagina, fractieFilter };
 })();
