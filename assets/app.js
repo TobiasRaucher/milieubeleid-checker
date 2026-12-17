@@ -368,7 +368,7 @@
   function overzicht() {
     return { html: `
       <div class="ov-top">${OV_INTRO}${window.MRMilieu ? MI_MINI : ""}</div>
-      ${ovOnder("", "ov", `<a class="knop licht" href="#vragen">Alle Kamervragen</a><a class="knop licht" href="#brieven">Alle Kamerbrieven</a><a class="knop licht" href="#moties">Alle moties</a><a class="knop licht" href="#wetgeving">Alle wetgeving</a>`,
+      ${ovOnder("", "ov", `<a class="knop licht" href="#wetgeving">Het hele wetgevingsproces</a><a class="knop licht" href="#brieven">Alles vanuit het kabinet</a><a class="knop licht" href="#vragen">Alles vanuit de Kamer</a><a class="knop licht" href="#kerndocumenten/rapporten">Alle achtergrond en inbreng</a>`,
         `<a class="knop licht" href="#agenda">Volledige agenda</a>`)}`, bind: () => window.MRMilieu && MRMilieu.vul() };
   }
   // de volledige grafiek, zoals hij tot 11 dec 2026 onderaan Overzicht stond
