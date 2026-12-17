@@ -46,6 +46,115 @@
   "zoekterm": "stikstof"
  },
  {
+  "id": "51f3ed8c-2115-42ab-a4a0-bc78ace463e3",
+  "nummer": "2026Z28953",
+  "soort": "Amendement",
+  "titel": "Wijziging van de Omgevingswet (spoedwet vervangen omgevingswaarden stikstofdepositie door omgevingswaarden stikstofemissie)",
+  "onderwerp": "Amendement van het lid Grinwis c.s. ter vervanging van nr. 11 over emissiereductiedoelen voor 2030 voor de sectoren industrie en mobiliteit",
+  "citeertitel": null,
+  "gestartOp": "2026-12-17",
+  "vergaderjaar": "2026-2027",
+  "afgedaan": false,
+  "kabinetsappreciatie": "Niet beschikbaar bij gewijzigde moties en/of amendementen",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 37052,
+    "toevoeging": null,
+    "titel": "Wijziging van de Omgevingswet (spoedwet vervangen omgevingswaarden stikstofdepositie door omgevingswaarden stikstofemissie)"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "L. Bromet",
+    "fractie": "PRO",
+    "relatie": "Medeindiener"
+   },
+   {
+    "naam": "P.A. Grinwis",
+    "fractie": "ChristenUnie",
+    "relatie": "Indiener"
+   },
+   {
+    "naam": "S.M. Beckerman",
+    "fractie": "SP",
+    "relatie": "Medeindiener"
+   }
+  ],
+  "ministerie": null,
+  "besluiten": [],
+  "uitslag": "in behandeling",
+  "stemtelling": null,
+  "sectoren": [
+   "natuur-stikstof-landbouw",
+   "ruimte-mobiliteit"
+  ],
+  "document": "2026D67402",
+  "docId": "f397dcf8-72f0-4925-ab06-40cec72d345e",
+  "bestand": "DOCX",
+  "volgnummer": 30,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z28953&did=2026D67402",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z28953"
+ },
+ {
+  "id": "62c30c70-34bf-4e9f-9f36-d41f9780b4a7",
+  "nummer": "2026Z28942",
+  "soort": "Motie",
+  "titel": "Voorzienings- en leveringszekerheid energie",
+  "onderwerp": "Nader gewijzigde motie van het lid Van den Berg c.s. over in de uitwerking van het NPE vastleggen welke nog operationele productie-, import- en opslagcapaciteit voor aardgas nodig blijft (t.v.v. 29023-760)",
+  "citeertitel": null,
+  "gestartOp": "2026-12-17",
+  "vergaderjaar": "2026-2027",
+  "afgedaan": false,
+  "kabinetsappreciatie": "Niet beschikbaar bij gewijzigde moties en/of amendementen",
+  "behandelstatus": null,
+  "dossiers": [],
+  "indieners": [
+   {
+    "naam": "D.J. van den Berg",
+    "fractie": "JA21",
+    "relatie": "Indiener"
+   },
+   {
+    "naam": "H. Vermeer",
+    "fractie": "BBB",
+    "relatie": "Medeindiener"
+   },
+   {
+    "naam": "A.J. Flach",
+    "fractie": "SGP",
+    "relatie": "Medeindiener"
+   },
+   {
+    "naam": "T.K. Russcher",
+    "fractie": "FVD",
+    "relatie": "Medeindiener"
+   }
+  ],
+  "ministerie": null,
+  "besluiten": [
+   {
+    "soort": null,
+    "tekst": null,
+    "stemmingssoort": null,
+    "datum": "2026-12-17",
+    "stemmen": []
+   }
+  ],
+  "uitslag": "in behandeling",
+  "stemtelling": null,
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "document": "2026D67378",
+  "docId": "9907ce41-84c3-47e2-a2e7-46cbf14e38b7",
+  "bestand": "DOCX",
+  "volgnummer": null,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z28942&did=2026D67378",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z28942",
+  "ingediendBij": null
+ },
+ {
   "id": "efa2ac6b-50c4-4984-a055-ddc4e45d92ce",
   "nummer": "2026Z28839",
   "soort": "Initiatiefwetgeving",
@@ -976,7 +1085,7 @@
   "citeertitel": null,
   "gestartOp": "2026-12-15",
   "vergaderjaar": "2026-2027",
-  "afgedaan": false,
+  "afgedaan": true,
   "kabinetsappreciatie": "Nog niet bekend",
   "behandelstatus": null,
   "dossiers": [
@@ -1000,7 +1109,7 @@
   ],
   "ministerie": null,
   "besluiten": [],
-  "uitslag": "in behandeling",
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "natuur-stikstof-landbouw",
@@ -5435,6 +5544,70 @@
    "Datum": "2026-12-08T16:35:00+01:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A08433"
   }
+ },
+ {
+  "id": "12e822ed-a1ba-48d9-9912-786dd765b50f",
+  "nummer": "2026Z27188",
+  "soort": "Motie",
+  "titel": "Voorzienings- en leveringszekerheid energie",
+  "onderwerp": "Gewijzigde motie van het lid Van den Berg c.s. over in de uitwerking van het NPE vastleggen welke nog operationele productie-, import- en opslagcapaciteit voor aardgas nodig blijft (t.v.v. 29023-742)",
+  "citeertitel": null,
+  "gestartOp": "2026-12-08",
+  "vergaderjaar": "2026-2027",
+  "afgedaan": true,
+  "kabinetsappreciatie": "Niet beschikbaar bij gewijzigde moties en/of amendementen",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 29023,
+    "toevoeging": null,
+    "titel": "Voorzienings- en leveringszekerheid energie"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "T.K. Russcher",
+    "fractie": "FVD",
+    "relatie": "Medeindiener"
+   },
+   {
+    "naam": "D.J. van den Berg",
+    "fractie": "JA21",
+    "relatie": "Indiener"
+   },
+   {
+    "naam": "A.J. Flach",
+    "fractie": "SGP",
+    "relatie": "Medeindiener"
+   },
+   {
+    "naam": "H. Vermeer",
+    "fractie": "BBB",
+    "relatie": "Medeindiener"
+   }
+  ],
+  "ministerie": null,
+  "besluiten": [
+   {
+    "soort": "Stemmen - aangehouden",
+    "tekst": "Aangehouden.",
+    "stemmingssoort": null,
+    "datum": "2026-12-08",
+    "stemmen": []
+   }
+  ],
+  "uitslag": "aangehouden",
+  "stemtelling": null,
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "document": "2026D63071",
+  "docId": "d9f7a431-bc15-461c-9b20-3d264b82c756",
+  "bestand": "DOCX",
+  "volgnummer": 760,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z27188&did=2026D63071",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z27188",
+  "ingediendBij": null
  },
  {
   "id": "62db0f62-475d-491e-b523-80aefeae68ab",
@@ -10039,64 +10212,6 @@
    "Datum": "2026-12-03T10:16:00+01:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A08908"
   }
- },
- {
-  "id": "12e822ed-a1ba-48d9-9912-786dd765b50f",
-  "nummer": "2026Z27188",
-  "soort": "Motie",
-  "titel": "Voorzienings- en leveringszekerheid energie",
-  "onderwerp": "Gewijzigde motie van het lid Van den Berg c.s. over in de uitwerking van het NPE vastleggen welke nog operationele productie-, import- en opslagcapaciteit voor aardgas nodig blijft (t.v.v. 29023-742)",
-  "citeertitel": null,
-  "gestartOp": "2026-12-03",
-  "vergaderjaar": "2026-2027",
-  "afgedaan": false,
-  "kabinetsappreciatie": "Niet beschikbaar bij gewijzigde moties en/of amendementen",
-  "behandelstatus": null,
-  "dossiers": [],
-  "indieners": [
-   {
-    "naam": "T.K. Russcher",
-    "fractie": "FVD",
-    "relatie": "Medeindiener"
-   },
-   {
-    "naam": "D.J. van den Berg",
-    "fractie": "JA21",
-    "relatie": "Indiener"
-   },
-   {
-    "naam": "A.J. Flach",
-    "fractie": "SGP",
-    "relatie": "Medeindiener"
-   },
-   {
-    "naam": "H. Vermeer",
-    "fractie": "BBB",
-    "relatie": "Medeindiener"
-   }
-  ],
-  "ministerie": null,
-  "besluiten": [
-   {
-    "soort": "Stemmen - aangehouden",
-    "tekst": "Aangehouden.",
-    "stemmingssoort": null,
-    "datum": "2026-12-08",
-    "stemmen": []
-   }
-  ],
-  "uitslag": "aangehouden",
-  "stemtelling": null,
-  "sectoren": [
-   "klimaat-energie"
-  ],
-  "document": "2026D63071",
-  "docId": "d9f7a431-bc15-461c-9b20-3d264b82c756",
-  "bestand": "DOCX",
-  "volgnummer": null,
-  "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z27188&did=2026D63071",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z27188",
-  "ingediendBij": null
  },
  {
   "id": "a765fa45-c59f-4283-84f9-ee09288ea461",

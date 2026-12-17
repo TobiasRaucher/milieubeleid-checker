@@ -1199,6 +1199,17 @@
     "docId": "1d7c036b-b0d1-461d-8f67-1ddf416bdabd",
     "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65378"
    }
+  ],
+  "besluiten": [
+   {
+    "datum": "2026-12-16",
+    "activiteit": "2026A01351",
+    "commissie": "I&W",
+    "teksten": [
+     "Inbrengdatum voor het stellen van feitelijke vragen vastgesteld op woensdag 3 februari 2027 om 12.00 uur.",
+     "Agenderen voor het commissiedebat Water op woensdag 16 juni 2027."
+    ]
+   }
   ]
  },
  {
@@ -1227,6 +1238,17 @@
     "bestand": "PDF",
     "docId": "ef644e65-cc7e-416a-958c-3e60506661fa",
     "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65383"
+   }
+  ],
+  "besluiten": [
+   {
+    "datum": "2026-12-16",
+    "activiteit": "2026A01351",
+    "commissie": "I&W",
+    "teksten": [
+     "Agenderen voor het commissiedebat Water op woensdag 16 juni 2027.",
+     "Inbrengdatum voor het stellen van feitelijke vragen vastgesteld op woensdag 3 februari 2027 om 12.00 uur."
+    ]
    }
   ]
  },
@@ -1325,6 +1347,16 @@
     "bestand": "PDF",
     "docId": "914c675d-f71c-4c08-9b6c-23e303d1665b",
     "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65381"
+   }
+  ],
+  "besluiten": [
+   {
+    "datum": "2026-12-16",
+    "activiteit": "2026A01351",
+    "commissie": "I&W",
+    "teksten": [
+     "Agenderen voor het nog te plannen notaoverleg Klimaatadaptatie in het voorjaar van 2027."
+    ]
    }
   ]
  },
@@ -5244,7 +5276,7 @@
  {
   "id": "2026D60471",
   "docId": "2a84f278-0c53-4f56-bc3c-978719a80b52",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "soort": "Antwoord schriftelijke vragen",
   "datum": "2026-11-24",
   "titel": null,
