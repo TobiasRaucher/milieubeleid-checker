@@ -115,7 +115,7 @@
   const AGENDA_FILTERS = {
     type: { label: "Type", waarden: (i) => i.types || arr(agendaType(i.type)), orde: () => AGENDA_TYPES, tekst: (v) => esc(v), groep: AGENDA_TYPE_GROEP },
     commissie: { label: "Commissie", waarden: commissieWaarden, orde: (vs, tel) => [...COMMISSIES_VAST, ...opAantal([...vs].filter((v) => !COMMISSIES_VAST.includes(v)), tel)], tekst: (v) => esc(v) },
-    onderwerp: { label: "Onderwerp", waarden: (i) => { if (i.plaatshouder) return []; const t = (i.onderwerpen || []).filter(isThema); return t.length ? t : [""]; },
+    onderwerp: { label: "Onderwerp", waarden: (i) => { const t = (i.onderwerpen || []).filter(isThema); return t.length || i.plenair ? t : [""]; }, // een plenaire dinsdag zonder milieustemmingen of -vragen is geen "Geen onderwerp"
       orde: (vs) => [...MRTags.THEMAS.map((t) => t.slug), ""].filter((v) => vs.has(v)), tekst: (v) => esc(v ? S.T.naam(v) : "Geen onderwerp") },
   };
   // dezelfde filterstand als de tabellen (assets/tabel.js), plus Terugblik
