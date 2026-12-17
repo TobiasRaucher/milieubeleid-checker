@@ -29,6 +29,42 @@
   ]
  },
  {
+  "id": "2026D67442",
+  "docId": "39027451-0952-4bed-b872-bb946b3e7a23",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-17",
+  "titel": null,
+  "onderwerp": "Afvalpreventieprogramma 2026 - 2032",
+  "zaak": "2026Z28964",
+  "ministerie": "Klimaat en Groene Groei",
+  "ondertekenaar": "S. van Veldhoven-van der Meer",
+  "functie": "minister van Klimaat en Groene Groei",
+  "kamerstuk": null,
+  "dossiers": [],
+  "sectoren": [
+   "circulair-vervuiling",
+   "klimaat-energie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28964&did=2026D67442",
+  "bijlagen": [
+   {
+    "id": "2026D67444",
+    "titel": "Beslisnota bij Kamerbrief over afvalpreventieprogramma 2026-2032",
+    "bestand": "PDF",
+    "docId": "db6d2e16-0148-4e63-8795-2fec9fab1db3",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D67444"
+   },
+   {
+    "id": "2026D67443",
+    "titel": "Afvalpreventieprogramma 2026-2032",
+    "bestand": "PDF",
+    "docId": "d65a883c-5dd1-43d7-b9b4-d93e78964565",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D67443"
+   }
+  ]
+ },
+ {
   "id": "2026D67306",
   "docId": "60f3fada-bbe9-458a-96b1-e4ae42299fb1",
   "bestand": "DOCX",
@@ -1355,7 +1391,7 @@
     "activiteit": "2026A01351",
     "commissie": "I&W",
     "teksten": [
-     "Agenderen voor het nog te plannen notaoverleg Klimaatadaptatie in het voorjaar van 2027."
+     "Agenderen voor het notaoverleg Klimaatadaptatie op maandag 8 februari 2027."
     ]
    }
   ]
@@ -21637,34 +21673,6 @@
   ]
  },
  {
-  "id": "2026D45151",
-  "docId": "96e9f5f9-94c9-4489-9a4a-15b3a763859c",
-  "bestand": "PDF",
-  "soort": "Antwoord schriftelijke vragen",
-  "datum": "2026-09-22",
-  "titel": null,
-  "onderwerp": "Antwoord op vragen van het lid Grinwis over de rentmeestervennootschap (steward ownership) in relatie tot het voorstel voor een verordening tot oprichting van EU Inc",
-  "zaak": "2026Z16258",
-  "ministerie": "Justitie en Veiligheid",
-  "ondertekenaar": "K.T. van Bruggen",
-  "functie": "staatssecretaris van Justitie en Veiligheid",
-  "kamerstuk": null,
-  "dossiers": [],
-  "sectoren": [
-   "klimaat-energie"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/kamervragen/detail?id=2026Z16258&did=2026D45151",
-  "bijlagen": [
-   {
-    "id": "2026D45152",
-    "titel": "Beslisnota bij antwoord op vragen van het lid Grinwis over de rentmeestervennootschap (steward ownership) in relatie tot het voorstel voor een verordening tot oprichting van EU Inc",
-    "bestand": "PDF",
-    "docId": "d36eb692-3d6e-4b7c-bcb2-f4bea97d1485",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D45152"
-   }
-  ]
- },
- {
   "id": "2026D45302",
   "docId": "b7846c3a-6a70-488a-b386-b5dc8af0b9fc",
   "bestand": "DOCX",
@@ -31817,45 +31825,6 @@
   ]
  },
  {
-  "id": "2026D36893",
-  "docId": "9bb17358-6d19-4ec0-a217-303a62aa5802",
-  "bestand": "PDF",
-  "soort": "Schriftelijke vragen",
-  "datum": "2026-07-15",
-  "titel": null,
-  "onderwerp": "De rentmeestervennootschap (steward ownership) in relatie tot het voorstel voor een verordening tot oprichting van EU Inc",
-  "zaak": "2026Z16258",
-  "ministerie": "Klimaat en Groene Groei",
-  "ondertekenaar": "S. van Veldhoven-van der Meer",
-  "functie": "minister van Klimaat en Groene Groei",
-  "kamerstuk": null,
-  "dossiers": [],
-  "sectoren": [
-   "klimaat-energie"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/kamervragen/detail?id=2026Z16258&did=2026D36893",
-  "ministeries": [
-   "Klimaat en Groene Groei",
-   "Justitie en Veiligheid"
-  ],
-  "indieners": [
-   {
-    "naam": "P.A. Grinwis",
-    "fractie": "ChristenUnie",
-    "relatie": "Eerste ondertekenaar"
-   }
-  ],
-  "uitstel": [
-   {
-    "id": "2026D37903",
-    "docId": "83f9f763-c617-4b3c-ba49-ff7b2ec517c5",
-    "bestand": "PDF",
-    "datum": "2026-08-05",
-    "link": "https://www.tweedekamer.nl/kamerstukken/kamervragen/detail?id=2026Z16258&did=2026D37903"
-   }
-  ]
- },
- {
   "id": "2026D36839",
   "docId": "b8ac9bb8-ab3b-4540-9c7b-507dd7bf8399",
   "bestand": "PDF",
@@ -39802,62 +39771,6 @@
   ]
  },
  {
-  "id": "2026D32282",
-  "docId": "73929039-fb6a-46bb-b16f-2fcd5a4a8eeb",
-  "bestand": "PDF",
-  "soort": "Antwoord schriftelijke vragen",
-  "datum": "2026-06-24",
-  "titel": null,
-  "onderwerp": "Antwoord op vragen van de leden Vervuurt en Vellinga-Beemsterboer  over de huisartsenzorg op de Waddeneilanden ",
-  "zaak": "2026Z12992",
-  "ministerie": "Volksgezondheid, Welzijn en Sport",
-  "ondertekenaar": "S.T.M. Hermans",
-  "functie": "minister van Volksgezondheid, Welzijn en Sport",
-  "kamerstuk": null,
-  "dossiers": [],
-  "sectoren": [
-   "water-adaptatie"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/kamervragen/detail?id=2026Z12992&did=2026D32282",
-  "bijlagen": [
-   {
-    "id": "2026D32283",
-    "titel": "Beslisnota bij Kamerbrief Antwoord op vragen van de leden Vervuurt en Vellinga-Beemsterboer over de huisartsenzorg op de Waddeneilanden",
-    "bestand": "PDF",
-    "docId": "9f0a514a-c35e-43ff-bfd4-0ab848483329",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D32283"
-   }
-  ]
- },
- {
-  "id": "2026D32277",
-  "docId": "d55a8888-b9f7-4693-bb26-3aab333a3204",
-  "bestand": "PDF",
-  "soort": "Antwoord schriftelijke vragen",
-  "datum": "2026-06-24",
-  "titel": null,
-  "onderwerp": "Antwoord op vragen van het lid Wiersma over de continuïteit van huisartsenzorg op de Friese Waddeneilanden",
-  "zaak": "2026Z13067",
-  "ministerie": "Volksgezondheid, Welzijn en Sport",
-  "ondertekenaar": "S.T.M. Hermans",
-  "functie": "minister van Volksgezondheid, Welzijn en Sport",
-  "kamerstuk": null,
-  "dossiers": [],
-  "sectoren": [
-   "water-adaptatie"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/kamervragen/detail?id=2026Z13067&did=2026D32277",
-  "bijlagen": [
-   {
-    "id": "2026D32278",
-    "titel": "Beslisnota bij Kamerbrief Antwoord op vragen van het lid Wiersma over de continuïteit van huisartsenzorg op de Friese Waddeneilanden",
-    "bestand": "PDF",
-    "docId": "23fe47ea-1d0d-4553-81a9-0bd3c5b5b909",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D32278"
-   }
-  ]
- },
- {
   "id": "2026D32381",
   "docId": "e5c8b891-47e0-45e2-8031-52b446dee4aa",
   "bestand": "PDF",
@@ -43145,35 +43058,6 @@
   "link": "https://www.tweedekamer.nl/kamerstukken/kamervragen/detail?id=2026Z07912&did=2026D29573"
  },
  {
-  "id": "2026D29838",
-  "docId": "eb540363-41b4-4b00-8511-9d1f412c7fd3",
-  "bestand": "PDF",
-  "soort": "Schriftelijke vragen",
-  "datum": "2026-06-15",
-  "titel": null,
-  "onderwerp": "De continuïteit van huisartsenzorg op de Friese Waddeneilanden",
-  "zaak": "2026Z13067",
-  "ministerie": "Volksgezondheid, Welzijn en Sport",
-  "ondertekenaar": "S.T.M. Hermans",
-  "functie": "minister van Volksgezondheid, Welzijn en Sport",
-  "kamerstuk": null,
-  "dossiers": [],
-  "sectoren": [
-   "water-adaptatie"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/kamervragen/detail?id=2026Z13067&did=2026D29838",
-  "ministeries": [
-   "Volksgezondheid, Welzijn en Sport"
-  ],
-  "indieners": [
-   {
-    "naam": "F.M. Wiersma",
-    "fractie": "BBB",
-    "relatie": "Eerste ondertekenaar"
-   }
-  ]
- },
- {
   "id": "2026D29571",
   "docId": "586002af-3a0e-4a2a-9f23-f8a54b259c3c",
   "bestand": "PDF",
@@ -43375,40 +43259,6 @@
     "teksten": [
      "Reeds geagendeerd voor het commissiedebat Visserij en Landbouw- en Visserijraad (juni) op 16 juni 2026."
     ]
-   }
-  ]
- },
- {
-  "id": "2026D29473",
-  "docId": "a9517bf7-ed9e-44a6-8050-93c45a19017c",
-  "bestand": "PDF",
-  "soort": "Schriftelijke vragen",
-  "datum": "2026-06-12",
-  "titel": null,
-  "onderwerp": "De huisartsenzorg op de Waddeneilanden",
-  "zaak": "2026Z12992",
-  "ministerie": "Volksgezondheid, Welzijn en Sport",
-  "ondertekenaar": "S.T.M. Hermans",
-  "functie": "minister van Volksgezondheid, Welzijn en Sport",
-  "kamerstuk": null,
-  "dossiers": [],
-  "sectoren": [
-   "water-adaptatie"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/kamervragen/detail?id=2026Z12992&did=2026D29473",
-  "ministeries": [
-   "Volksgezondheid, Welzijn en Sport"
-  ],
-  "indieners": [
-   {
-    "naam": "M. Vervuurt",
-    "fractie": "D66",
-    "relatie": "Eerste ondertekenaar"
-   },
-   {
-    "naam": "M.C.A. Vellinga-Beemsterboer",
-    "fractie": "D66",
-    "relatie": "Mede ondertekenaar"
    }
   ]
  },
@@ -66109,47 +65959,6 @@
   ]
  },
  {
-  "id": "2026D09029",
-  "docId": "097383a0-c1e3-4b79-96ca-a329c956ca48",
-  "bestand": "PDF",
-  "soort": "Brief regering",
-  "datum": "2026-02-27",
-  "titel": "Bestrijding georganiseerde criminaliteit",
-  "onderwerp": "Circulaire Bewaken en Beveiligen",
-  "zaak": "2026Z03953",
-  "ministerie": "Justitie en Veiligheid",
-  "ondertekenaar": "D.M. van Weel",
-  "functie": "minister van Justitie en Veiligheid",
-  "kamerstuk": "29911-499",
-  "dossiers": [
-   {
-    "nummer": 29911,
-    "toevoeging": null,
-    "titel": "Bestrijding georganiseerde criminaliteit"
-   }
-  ],
-  "sectoren": [
-   "circulair-vervuiling"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z03953&did=2026D09029",
-  "bijlagen": [
-   {
-    "id": "2026D09031",
-    "titel": "Beslisnota bij Kamerbrief inzake circulaire Bewaken en Beveiligen",
-    "bestand": "PDF",
-    "docId": "b67d4acb-fd37-41e5-a45a-196e8eedfe6b",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D09031"
-   },
-   {
-    "id": "2026D09030",
-    "titel": "Circulaire Bewaken en Beveiligen",
-    "bestand": "PDF",
-    "docId": "c4adca6d-f653-4af1-86b0-fe4c086352ef",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D09030"
-   }
-  ]
- },
- {
   "id": "2026D08903",
   "docId": "cc33359a-158b-4ebd-93d2-d73e858bb858",
   "bestand": "PDF",
@@ -71547,34 +71356,6 @@
     "teksten": [
      "Agenderen voor het schriftelijk overleg over de (informele) Energieraad op 6 mei 2026."
     ]
-   }
-  ]
- },
- {
-  "id": "2026D04817",
-  "docId": "a005adf2-e0c6-4bf6-bb5c-6a14f86a4d4e",
-  "bestand": "PDF",
-  "soort": "Antwoord schriftelijke vragen",
-  "datum": "2026-02-02",
-  "titel": null,
-  "onderwerp": "Antwoord op vragen van het lid Van den Berg over het Rapport Wennink",
-  "zaak": "2025Z22167",
-  "ministerie": "Klimaat en Groene Groei",
-  "ondertekenaar": "S.T.M. Hermans",
-  "functie": "minister van Klimaat en Groene Groei",
-  "kamerstuk": null,
-  "dossiers": [],
-  "sectoren": [
-   "klimaat-energie"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/kamervragen/detail?id=2025Z22167&did=2026D04817",
-  "bijlagen": [
-   {
-    "id": "2026D04818",
-    "titel": "Beslisnota bij Antwoord op vragen van het lid Van den Berg over het Rapport Wennink",
-    "bestand": "PDF",
-    "docId": "f43f3648-0299-426e-855b-c419f005ce40",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D04818"
    }
   ]
  },
@@ -77737,51 +77518,6 @@
   ]
  },
  {
-  "id": "2026D00195",
-  "docId": "6a09dd23-9d00-4faa-8b1c-e93db974ae69",
-  "bestand": "PDF",
-  "soort": "Brief regering",
-  "datum": "2026-01-07",
-  "titel": "Toekomst pensioenstelsel",
-  "onderwerp": "Stand van zaken van het wetsvoorstel dat de overdracht van de Appa-pensioenen naar het nieuwe pensioenstelsel regelt en onderzoek naar schatting van de kosten van de overgang naar het nieuwe stelsel voor provincies, gemeenten en waterschappen",
-  "zaak": "2026Z00086",
-  "ministerie": "Binnenlandse Zaken en Koninkrijksrelaties",
-  "ondertekenaar": "F. Rijkaart",
-  "functie": "minister van Binnenlandse Zaken en Koninkrijksrelaties",
-  "kamerstuk": "32043-692",
-  "dossiers": [
-   {
-    "nummer": 32043,
-    "toevoeging": null,
-    "titel": "Toekomst pensioenstelsel"
-   }
-  ],
-  "sectoren": [
-   "water-adaptatie"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z00086&did=2026D00195",
-  "bijlagen": [
-   {
-    "id": "2026D00196",
-    "titel": "Beslisnota bij Kamerbrief over stand van zaken van het wetsvoorstel dat de overdracht van de Appa-pensioenen naar het nieuwe pensioenstelsel regelt en onderzoek naar schatting van de kosten van de overgang naar het nieuwe stelsel voor provincies, gemeenten en waterschappen",
-    "bestand": "PDF",
-    "docId": "5831e0f0-5c58-4b5f-98a3-f2d3724579bb",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D00196"
-   }
-  ],
-  "besluiten": [
-   {
-    "datum": "2026-01-22",
-    "activiteit": "2025A04409",
-    "commissie": "BiZa",
-    "teksten": [
-     "Agenderen voor het tot nader order uitgestelde commissiedebat Financiën decentrale overheden.",
-     "Niet controversieel verklaren."
-    ]
-   }
-  ]
- },
- {
   "id": "2026D00056",
   "docId": "e59bd556-5cef-4ab6-8317-589a06825681",
   "bestand": "PDF",
@@ -79189,47 +78925,6 @@
      "Agenderen voor het (in concept op 2 maart 2026 geplande) wetgevingsoverleg over de novelle Wet versterking regie op de volkshuisvesting (Kamerstuk 36881).",
      "Niet controversieel verklaren."
     ]
-   }
-  ]
- },
- {
-  "id": "2025D53590",
-  "docId": "21b1920a-1bce-4ab4-914f-d68998859dc0",
-  "bestand": "PDF",
-  "soort": "Brief regering",
-  "datum": "2025-12-19",
-  "titel": "Wijziging van de Gemeentewet, de Wet openbare lichamen Bonaire, Sint Eustatius en Saba en enkele andere wetten in verband met uitbreiding van de sluitingsbevoegdheid van de burgemeester en de gezaghebber ter handhaving van de openbare orde en om enkele omissies te herstellen",
-  "onderwerp": "Kabinetsreactie op Invoeringstoets artikel 174a van de Gemeentewet",
-  "zaak": "2025Z22571",
-  "ministerie": "Justitie en Veiligheid",
-  "ondertekenaar": "F. van Oosten",
-  "functie": "minister van Justitie en Veiligheid",
-  "kamerstuk": "36217-15",
-  "dossiers": [
-   {
-    "nummer": 36217,
-    "toevoeging": null,
-    "titel": "Wijziging van de Gemeentewet, de Wet openbare lichamen Bonaire, Sint Eustatius en Saba en enkele andere wetten in verband met uitbreiding van de sluitingsbevoegdheid van de burgemeester en de gezaghebber ter handhaving van de openbare orde en om enkele omissies te herstellen"
-   }
-  ],
-  "sectoren": [
-   "klimaat-energie"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2025Z22571&did=2025D53590",
-  "bijlagen": [
-   {
-    "id": "2025D53592",
-    "titel": "Beslisnota bij Kabinetsreactie Invoeringstoets artikel 174a van de Gemeentewet",
-    "bestand": "PDF",
-    "docId": "0237d4b0-ad98-4309-bc09-897941c42f0b",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2025D53592"
-   },
-   {
-    "id": "2025D53591",
-    "titel": "Invoeringstoets artikel 174a Gemeentewet",
-    "bestand": "PDF",
-    "docId": "85d93550-708b-43b3-a69f-a458a524c85c",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2025D53591"
    }
   ]
  },
@@ -81063,46 +80758,6 @@
     "bestand": "PDF",
     "docId": "aae3fd47-4ec8-4c16-9c62-715177b19c31",
     "link": "https://www.tweedekamer.nl/downloads/document?id=2025D52395"
-   }
-  ]
- },
- {
-  "id": "2025D52493",
-  "docId": "43032bf1-4ebf-4930-8d4d-d6b64b040d15",
-  "bestand": "PDF",
-  "soort": "Schriftelijke vragen",
-  "datum": "2025-12-16",
-  "titel": null,
-  "onderwerp": "Het Rapport Wennink",
-  "zaak": "2025Z22167",
-  "ministerie": "Financiën",
-  "ondertekenaar": "E. Heinen",
-  "functie": "minister van Financiën",
-  "kamerstuk": null,
-  "dossiers": [],
-  "sectoren": [
-   "klimaat-energie"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/kamervragen/detail?id=2025Z22167&did=2025D52493",
-  "ministeries": [
-   "Financiën",
-   "Economische Zaken",
-   "Klimaat en Groene Groei"
-  ],
-  "indieners": [
-   {
-    "naam": "D.J. van den Berg",
-    "fractie": "JA21",
-    "relatie": "Eerste ondertekenaar"
-   }
-  ],
-  "uitstel": [
-   {
-    "id": "2025D53284",
-    "docId": "2fa37c2a-bbfc-4e05-8861-6dddad3d8246",
-    "bestand": "PDF",
-    "datum": "2025-12-18",
-    "link": "https://www.tweedekamer.nl/kamerstukken/kamervragen/detail?id=2025Z22167&did=2025D53284"
    }
   ]
  },

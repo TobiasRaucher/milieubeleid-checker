@@ -110,17 +110,6 @@
   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z19749&did=2026D36373"
  },
  {
-  "id": "2026D36022",
-  "docId": "27fcad7e-d961-4c1c-b910-6f09a674ee7e",
-  "bestand": "PDF",
-  "datum": "2026-09-15",
-  "gehouden": "2026-06-25",
-  "onderwerp": "Verslag van een commissiedebat, gehouden op 25 juni 2026, over innovatie",
-  "zaak": "2026Z18998",
-  "activiteit": "2025A07712",
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z18998&did=2026D36022"
- },
- {
   "id": "2026D34978",
   "docId": "f05fe8dc-c8d9-4625-af3b-0d389a14f5e0",
   "bestand": "PDF",
@@ -207,17 +196,6 @@
   "zaak": "2025Z21209",
   "activiteit": "2026A03497",
   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025Z21209&did=2026D37757"
- },
- {
-  "id": "2026D37758",
-  "docId": "953ea14c-d9e0-4fe6-9e04-8024422d4239",
-  "bestand": "PDF",
-  "datum": "2026-07-31",
-  "gehouden": "2026-06-04",
-  "onderwerp": "Verslag van een wetgevingsoverleg, gehouden op 4 juni 2026, over wijziging van de begrotingsstaat voor Buitenlandse Handel en Ontwikkelingshulp voor het jaar 2026 (wijziging samenhangende met de Voorjaarsnota)",
-  "zaak": "2026Z04514",
-  "activiteit": "2025A07252",
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z04514&did=2026D37758"
  },
  {
   "id": "2026D30852",
@@ -506,17 +484,6 @@
   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025Z15673&did=2026D16554"
  },
  {
-  "id": "2026D14289",
-  "docId": "fa6753c5-074e-4545-87f2-ddb0b4ef14a5",
-  "bestand": "PDF",
-  "datum": "2026-03-26",
-  "gehouden": "2026-02-02",
-  "onderwerp": "Verslag van een wetgevingsoverleg, gehouden op 2 februari 2026, over water",
-  "zaak": "2025Z15682",
-  "activiteit": "2025A06411",
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025Z15682&did=2026D14289"
- },
- {
   "id": "2026D07459",
   "docId": "72c13121-7ecc-4631-b33f-7bb223794d0f",
   "bestand": "PDF",
@@ -524,7 +491,7 @@
   "gehouden": "2026-02-12",
   "onderwerp": "Verslag van een commissiedebat, gehouden op 12 februari 2026, over Wadden",
   "zaak": "2026Z05837",
-  "activiteit": "2025A03189",
+  "activiteit": "2025A06436",
   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z05837&did=2026D07459"
  },
  {
@@ -614,17 +581,6 @@
   "zaak": "2026Z03451",
   "activiteit": "2025A07953",
   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z03451&did=2026D01670"
- },
- {
-  "id": "2026D07809",
-  "docId": "7daa86f6-3266-4a46-a7ed-ac4a43cd9aeb",
-  "bestand": "PDF",
-  "datum": "2026-02-18",
-  "gehouden": "2026-01-15",
-  "onderwerp": "Verslag van een wetgevingsoverleg, gehouden op 15 januari 2026, over Begrotingsonderzoek Infrastructuur en Waterstaat",
-  "zaak": "2025Z15667",
-  "activiteit": "2025A06120",
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025Z15667&did=2026D07809"
  },
  {
   "id": "2026D01254",

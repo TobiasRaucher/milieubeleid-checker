@@ -540,102 +540,6 @@
   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z18971&did=2026D43869"
  },
  {
-  "id": "2026D43388",
-  "docId": "fb15848d-536a-4a34-9ca8-648123333e35",
-  "bestand": "PDF",
-  "datum": "2026-09-15",
-  "organisatie": "TLN",
-  "persoon": null,
-  "onderwerp": "Position paper TLN t.b.v. rondetafelgesprek Hindermanagement bij waterbouwprojecten d.d. 24 september 2026",
-  "zaak": "2026Z18855",
-  "activiteit": "2026A02516",
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z18855&did=2026D43388"
- },
- {
-  "id": "2026D42866",
-  "docId": "1c4a0948-15fc-47ac-b085-6217718ccbb6",
-  "bestand": "PDF",
-  "datum": "2026-09-11",
-  "organisatie": "Antea Group",
-  "persoon": null,
-  "onderwerp": "Position paper Antea Group t.b.v. rondetafelgesprek Hindermanagement bij waterbouwprojecten d.d. 24 september 2026",
-  "zaak": "2026Z18681",
-  "activiteit": "2026A02516",
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z18681&did=2026D42866"
- },
- {
-  "id": "2026D42649",
-  "docId": "0d5540d6-5832-4e5c-a771-22c2bad0b196",
-  "bestand": "PDF",
-  "datum": "2026-09-10",
-  "organisatie": "KNWV",
-  "persoon": null,
-  "onderwerp": "Position paper KNWV t.b.v. rondetafelgesprek Hindermanagement bij waterbouwprojecten d.d. 24 september 2026",
-  "zaak": "2026Z18604",
-  "activiteit": "2026A02516",
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z18604&did=2026D42649"
- },
- {
-  "id": "2026D42464",
-  "docId": "0a55fad6-64ba-401b-9ea6-4d9c45aede9f",
-  "bestand": "PDF",
-  "datum": "2026-09-10",
-  "organisatie": "BBZ",
-  "persoon": null,
-  "onderwerp": "Position paper BBZ t.b.v. rondetafelgesprek Hindermanagement bij waterbouwprojecten d.d. 24 september 2026",
-  "zaak": "2026Z18549",
-  "activiteit": "2026A02516",
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z18549&did=2026D42464"
- },
- {
-  "id": "2026D42734",
-  "docId": "cef51dab-bddd-48fb-88fb-8cb9e700f143",
-  "bestand": "PDF",
-  "datum": "2026-09-10",
-  "organisatie": "Deltares",
-  "persoon": null,
-  "onderwerp": "Position paper Deltares t.b.v. rondetafelgesprek Hindermanagement bij waterbouwprojecten d.d. 24 september 2026",
-  "zaak": "2026Z18630",
-  "activiteit": "2026A02516",
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z18630&did=2026D42734"
- },
- {
-  "id": "2026D42666",
-  "docId": "afe3febf-16fe-43d1-b0f5-e3ef048bd177",
-  "bestand": "PDF",
-  "datum": "2026-09-10",
-  "organisatie": "HISWA-RECRON",
-  "persoon": null,
-  "onderwerp": "Position paper HISWA-RECRON t.b.v. rondetafelgesprek Hindermanagement bij waterbouwprojecten d.d. 24 september 2026",
-  "zaak": "2026Z18609",
-  "activiteit": "2026A02516",
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z18609&did=2026D42666"
- },
- {
-  "id": "2026D42363",
-  "docId": "ddc6707a-5d25-4ba4-9e4a-f918f9c956a1",
-  "bestand": "PDF",
-  "datum": "2026-09-10",
-  "organisatie": "Vereniging van Waterbouwers",
-  "persoon": null,
-  "onderwerp": "Position paper Vereniging van Waterbouwers t.b.v. rondetafelgesprek Hindermanagement bij waterbouwprojecten d.d. 24 september 2026",
-  "zaak": "2026Z18502",
-  "activiteit": "2026A02516",
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z18502&did=2026D42363"
- },
- {
-  "id": "2026D42083",
-  "docId": "97ea1e6e-3864-4101-82d3-bd2a595f4dac",
-  "bestand": "PDF",
-  "datum": "2026-09-08",
-  "organisatie": "Evofenedex",
-  "persoon": null,
-  "onderwerp": "Position paper Evofenedex t.b.v. rondetafelgesprek Hindermanagement bij waterbouwprojecten d.d. 24 september 2026",
-  "zaak": "2026Z18392",
-  "activiteit": "2026A02516",
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z18392&did=2026D42083"
- },
- {
   "id": "2026D41628",
   "docId": "de3c2713-82e9-4151-8e47-c4b71eccaeb3",
   "bestand": "PDF",
@@ -646,18 +550,6 @@
   "zaak": "2026Z18215",
   "activiteit": "2026A04254",
   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z18215&did=2026D41628"
- },
- {
-  "id": "2026D41839",
-  "docId": "4eef5c05-285a-4e8b-a43b-e432f844e493",
-  "bestand": "PDF",
-  "datum": "2026-09-08",
-  "organisatie": "Topsector Logistiek",
-  "persoon": null,
-  "onderwerp": "Position paper Topsector Logistiek t.b.v. rondetafelgesprek Hindermanagement bij waterbouwprojecten d.d. 24 september 2026",
-  "zaak": "2026Z18266",
-  "activiteit": "2026A02516",
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z18266&did=2026D41839"
  },
  {
   "id": "2026D41408",
@@ -684,18 +576,6 @@
   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z18007&did=2026D41038"
  },
  {
-  "id": "2026D40422",
-  "docId": "7b0112ed-0de2-4d3c-80ed-22df664f07d3",
-  "bestand": "PDF",
-  "datum": "2026-09-02",
-  "organisatie": "Ecorys",
-  "persoon": null,
-  "onderwerp": "Position paper Ecorys t.b.v. rondetafelgesprek Hindermanagement bij waterbouwprojecten d.d. 24 september 2026",
-  "zaak": "2026Z17675",
-  "activiteit": "2026A02516",
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z17675&did=2026D40422"
- },
- {
   "id": "2026D40958",
   "docId": "40cca293-4143-4c9d-8b6d-48c65ff577f9",
   "bestand": "PDF",
@@ -720,18 +600,6 @@
   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z17964&did=2026D40956"
  },
  {
-  "id": "2026D38640",
-  "docId": "99f59cd5-54a2-490a-8f24-ab2d9f87228e",
-  "bestand": "PDF",
-  "datum": "2026-08-19",
-  "organisatie": "KBN",
-  "persoon": null,
-  "onderwerp": "Position paper KBN t.b.v. rondetafelgesprek Hindermanagement bij waterbouwprojecten d.d. 24 september 2026",
-  "zaak": "2026Z17027",
-  "activiteit": "2026A02516",
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z17027&did=2026D38640"
- },
- {
   "id": "2026D31716",
   "docId": "22fc14d1-a198-405d-849d-1503d102a160",
   "bestand": "PDF",
@@ -742,18 +610,6 @@
   "zaak": "2026Z14144",
   "activiteit": "2026A04208",
   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z14144&did=2026D31716"
- },
- {
-  "id": "2026D31404",
-  "docId": "f2df784f-e816-4bd1-9981-a33c4e1afe64",
-  "bestand": "PDF",
-  "datum": "2026-06-22",
-  "organisatie": "UvW",
-  "persoon": null,
-  "onderwerp": "Position paper UvW t.b.v. rondetafelgesprek Kaderrichtlijn Water d.d. 24 juni 2026",
-  "zaak": "2026Z14004",
-  "activiteit": "2026A03971",
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z14004&did=2026D31404"
  },
  {
   "id": "2026D31784",
@@ -768,30 +624,6 @@
   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z14176&did=2026D31784"
  },
  {
-  "id": "2026D31642",
-  "docId": "feb3706e-eb7f-452b-bd9b-dfb582999919",
-  "bestand": "PDF",
-  "datum": "2026-06-22",
-  "organisatie": "Leisurelands",
-  "persoon": null,
-  "onderwerp": "Position paper Leisurelands t.b.v. rondetafelgesprek Kaderrichtlijn Water d.d. 24 juni 2026",
-  "zaak": "2026Z14112",
-  "activiteit": "2026A03971",
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z14112&did=2026D31642"
- },
- {
-  "id": "2026D30722",
-  "docId": "6b50320b-21d2-4bef-b68f-1aefa95f7fcb",
-  "bestand": "PDF",
-  "datum": "2026-06-18",
-  "organisatie": "RIWA-Rijn",
-  "persoon": null,
-  "onderwerp": "Position paper RIWA-Rijn t.b.v. rondetafelgesprek Kaderrichtlijn Water d.d. 24 juni 2026",
-  "zaak": "2026Z13650",
-  "activiteit": "2026A03971",
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z13650&did=2026D30722"
- },
- {
   "id": "2026D31103",
   "docId": "1a2c7796-f42d-4bf0-9bf2-1ecf769d94bd",
   "bestand": "PDF",
@@ -802,18 +634,6 @@
   "zaak": "2026Z13868",
   "activiteit": "2026A03391",
   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z13868&did=2026D31103"
- },
- {
-  "id": "2026D31137",
-  "docId": "bb162afe-f5a2-4948-ad5d-317d2869ec02",
-  "bestand": "PDF",
-  "datum": "2026-06-18",
-  "organisatie": "IPO",
-  "persoon": null,
-  "onderwerp": "Position paper IPO t.b.v. rondetafelgesprek Kaderrichtlijn Water d.d. 24 juni 2026",
-  "zaak": "2026Z13890",
-  "activiteit": "2026A03971",
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z13890&did=2026D31137"
  },
  {
   "id": "2026D31098",
@@ -838,18 +658,6 @@
   "zaak": "2026Z13743",
   "activiteit": "2026A04208",
   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z13743&did=2026D30908"
- },
- {
-  "id": "2026D30918",
-  "docId": "072b2d7c-056d-4140-9071-46f06335e1eb",
-  "bestand": "PDF",
-  "datum": "2026-06-18",
-  "organisatie": "Natuur & Milieu en Natuurmonumenten",
-  "persoon": null,
-  "onderwerp": "Position paper Natuur & Milieu en Natuurmonumenten t.b.v. rondetafelgesprek Kaderrichtlijn Water d.d. 24 juni 2026",
-  "zaak": "2026Z15443",
-  "activiteit": "2026A03971",
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z15443&did=2026D30918"
  },
  {
   "id": "2026D31131",
@@ -886,18 +694,6 @@
   "zaak": "2026Z13880",
   "activiteit": "2026A03391",
   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z13880&did=2026D31128"
- },
- {
-  "id": "2026D31141",
-  "docId": "792e2dcc-2916-43ed-aa03-9545826a5435",
-  "bestand": "PDF",
-  "datum": "2026-06-18",
-  "organisatie": "LTO Nederland",
-  "persoon": null,
-  "onderwerp": "Position paper LTO Nederland t.b.v. rondetafelgesprek Kaderrichtlijn Water d.d. 24 juni 2026",
-  "zaak": "2026Z15443",
-  "activiteit": "2026A03971",
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z15443&did=2026D31141"
  },
  {
   "id": "2026D31124",
@@ -984,18 +780,6 @@
   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z13741&did=2026D30907"
  },
  {
-  "id": "2026D30463",
-  "docId": "7c1098aa-dcf5-4072-992b-071c4f094e37",
-  "bestand": "PDF",
-  "datum": "2026-06-17",
-  "organisatie": "Deltares",
-  "persoon": null,
-  "onderwerp": "Position paper Deltares t.b.v. rondetafelgesprek Kaderrichtlijn Water d.d. 24 juni 2026",
-  "zaak": "2026Z13478",
-  "activiteit": "2026A03971",
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z13478&did=2026D30463"
- },
- {
   "id": "2026D30838",
   "docId": "2d20ee6c-a20d-4507-a2d3-2adfcd5676bd",
   "bestand": "PDF",
@@ -1006,126 +790,6 @@
   "zaak": "2026Z13716",
   "activiteit": "2026A04208",
   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z13716&did=2026D30838"
- },
- {
-  "id": "2026D30706",
-  "docId": "6adc491c-7007-4152-a3da-3384a5519bde",
-  "bestand": "PDF",
-  "datum": "2026-06-17",
-  "organisatie": "HbR",
-  "persoon": null,
-  "onderwerp": "Position paper HbR t.b.v. rondetafelgesprek Kaderrichtlijn Water d.d. 24 juni 2026",
-  "zaak": "2026Z15443",
-  "activiteit": "2026A03971",
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z15443&did=2026D30706"
- },
- {
-  "id": "2026D30386",
-  "docId": "f95d529c-2259-4564-8e70-3aff94dc2982",
-  "bestand": null,
-  "datum": "2026-06-17",
-  "organisatie": null,
-  "persoon": "P. van den Brink",
-  "onderwerp": "Position paper P. van den Brink t.b.v. rondetafelgesprek Kaderrichtlijn Water d.d. 24 juni 2026",
-  "zaak": "2026Z15443",
-  "activiteit": "2026A03971",
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z15443&did=2026D30386"
- },
- {
-  "id": "2026D30460",
-  "docId": "d42355df-9c77-4f46-80d0-4a827cfa91ed",
-  "bestand": "PDF",
-  "datum": "2026-06-17",
-  "organisatie": "Bouwend Nederland",
-  "persoon": null,
-  "onderwerp": "Position paper Bouwend Nederland t.b.v. rondetafelgesprek Kaderrichtlijn Water d.d. 24 juni 2026",
-  "zaak": "2026Z13476",
-  "activiteit": "2026A03971",
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z13476&did=2026D30460"
- },
- {
-  "id": "2026D30614",
-  "docId": "90522eb0-c660-410f-8e9a-54756185ff7b",
-  "bestand": "PDF",
-  "datum": "2026-06-17",
-  "organisatie": "Caring Farmers",
-  "persoon": null,
-  "onderwerp": "Position paper Caring Farmers t.b.v. rondetafelgesprek Kaderrichtlijn Water d.d. 24 juni 2026",
-  "zaak": "2026Z13581",
-  "activiteit": "2026A03971",
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z13581&did=2026D30614"
- },
- {
-  "id": "2026D30611",
-  "docId": "ff59d555-201f-410f-9d57-574aa6a77f5e",
-  "bestand": "PDF",
-  "datum": "2026-06-17",
-  "organisatie": "KNWV",
-  "persoon": null,
-  "onderwerp": "Position paper KNWV t.b.v. rondetafelgesprek Kaderrichtlijn Water d.d. 24 juni 2026",
-  "zaak": "2026Z13579",
-  "activiteit": "2026A03971",
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z13579&did=2026D30611"
- },
- {
-  "id": "2026D30343",
-  "docId": "0b2848a4-ac47-46c0-867e-5b6fa5259840",
-  "bestand": "PDF",
-  "datum": "2026-06-17",
-  "organisatie": "NAV",
-  "persoon": null,
-  "onderwerp": "Position paper NAV t.b.v. rondetafelgesprek Kaderrichtlijn Water d.d. 24 juni 2026",
-  "zaak": "2026Z13425",
-  "activiteit": "2026A03971",
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z13425&did=2026D30343"
- },
- {
-  "id": "2026D30377",
-  "docId": "41825dc7-31f5-4510-aa52-5e79e983be93",
-  "bestand": null,
-  "datum": "2026-06-17",
-  "organisatie": null,
-  "persoon": "H. Rijnaarts",
-  "onderwerp": "Position paper H. Rijnaarts t.b.v. rondetafelgesprek Kaderrichtlijn Water d.d. 24 juni 2026",
-  "zaak": "2026Z13442",
-  "activiteit": "2026A03971",
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z13442&did=2026D30377"
- },
- {
-  "id": "2026D30259",
-  "docId": "9d3b11eb-f878-4971-9562-641c66871653",
-  "bestand": "PDF",
-  "datum": "2026-06-17",
-  "organisatie": "KBN",
-  "persoon": null,
-  "onderwerp": "Position paper KBN t.b.v. rondetafelgesprek Kaderrichtlijn Water d.d. 24 juni 2026",
-  "zaak": "2026Z13375",
-  "activiteit": "2026A03971",
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z13375&did=2026D30259"
- },
- {
-  "id": "2026D30218",
-  "docId": "79a8130f-2c2a-4135-9384-6d42527fc026",
-  "bestand": "PDF",
-  "datum": "2026-06-17",
-  "organisatie": "VNO-NCW en MKB-Nederland",
-  "persoon": null,
-  "onderwerp": "Position paper VNO-NCW en MKB-Nederland t.b.v. rondetafelgesprek Kaderrichtlijn Water d.d. 24 juni 2026",
-  "zaak": "2026Z13358",
-  "activiteit": "2026A03971",
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z13358&did=2026D30218"
- },
- {
-  "id": "2026D30727",
-  "docId": "7d1e792a-76c3-4700-88d8-f525e7866bb4",
-  "bestand": "PDF",
-  "datum": "2026-06-17",
-  "organisatie": "Future Up",
-  "persoon": null,
-  "onderwerp": "Position paper Future Up t.b.v. rondetafelgesprek Kaderrichtlijn Water d.d. 24 juni 2026",
-  "zaak": "2026Z13652",
-  "activiteit": "2026A03971",
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z13652&did=2026D30727"
  },
  {
   "id": "2026D29941",
