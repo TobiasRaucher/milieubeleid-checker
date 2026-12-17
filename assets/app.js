@@ -352,7 +352,7 @@
     }
   }
   const OV_INTRO = `<header class="ov-intro"><h1 class="ov-lead">Volg het Nederlandse milieubeleid in de Tweede Kamer.</h1>
-      <p class="ov-uitleg">Hieronder zie je wat er recent binnenkwam en welke vergaderingen eraan komen. Kies een <a href="#onderwerpen">thema</a>, bekijk de <a href="#agenda">agenda</a> of zoek een <a href="#wetgeving">wet</a>, <a href="#moties">motie</a>, <a href="#amendementen">amendement</a>, <a href="#brieven">Kamerbrief</a> of ander Kamerdocument. Je kunt ook zoeken op Kamerstuknummer of Kamerlid.</p></header>`;
+      <p class="ov-uitleg">Volg een <a href="#onderwerpen">onderwerp</a> of <a href="#dossiers">dossier</a>, bekijk de <a href="#agenda">agenda</a> of blader door recente stukken zoals <a href="#wetgeving">wetten</a>, <a href="#moties">moties</a>, <a href="#brieven">Kamerbrieven</a> en <a href="#kerndocumenten/rapporten">rapporten</a>. Je kunt ook direct zoeken op Kamerstuknummer of Kamerlid.</p></header>`;
   // "Hoe staan we ervoor?" rechtsboven, boven Komt eraan: klein, zonder kaart, het hele blok is een link naar #uitstoot (Tobias, 11 dec 2026, batch 11)
   const MI_MINI = `<a class="mi-mini" href="#uitstoot" aria-label="Hoe staan we ervoor? Bekijk de uitstoot en de doelen">
         <h2 class="mi-mini-kop">Hoe staan we ervoor?</h2><div class="mi-mini-plek"><div class="sk sk-kaart"></div></div><span class="mi-mini-pijl">${ico("pijlrechts")}</span></a>`;
