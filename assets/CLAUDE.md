@@ -56,7 +56,7 @@ Een pagina geeft html terug, of `{ html, bind }` als er na het tekenen nog iets 
 - `MRTags.tagsVoor(T, data)` geeft `TH.zaak`, `TH.stuk`, `TH.act`, ... : de tags die een rij toont. `TH.alle.zaak` enz. geeft tags en thema's:
   daarop kiezen de themapagina's, de filters en de noscript-lijst. Een procedurevergadering heeft de tags van de brieven op haar agenda.
 - Alle items komen uit `MRTags.bronItems`.
-- `#onderwerpen`: alleen de tien namen als 5 x 2 tegels (geen telling en geen "Nieuw": geprobeerd en weg, 23 nov 2026).
+- `#onderwerpen`: een ondertitel met link naar Dossiers (en op `#dossiers` andersom; 17 dec 2026), dan de tien namen als 5 x 2 tegels (geen telling en geen "Nieuw": geprobeerd en weg, 23 nov 2026).
 - `#onderwerpen/<thema>?type=<param>&onderwerp=<tag>,<tag>` (`themaDetail()`): het blok met termen per tag (`themaTermen()`, `leesbareTermen()`), een rij
   met de tags (`data-ktag`; niets gekozen is het hele thema; een thema met één tag heeft geen rij) en de schakelaar met Overzicht en de
   documentsoorten: dezelfde tabellen als op hun eigen pagina, zonder kolom Onderwerp (`themaDef()`).

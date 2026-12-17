@@ -180,7 +180,7 @@ die periode voorbij is (`eigenAgenda()` in `tags.js`). `controle.py` meldt items
 - Pagina's Toezeggingen en Per fractie, de abonneerknop van de agendafeed, de algemene sectorfilter.
 - Op Overzicht: CO2-band, kerncijfers, Aandachtsdossier, Laatste samenvattingen, planetaire grenzen, Recente stemmingen
   en Nieuwste stukken als losse blokken (met `fetch_milieu.py`). Zie `agent_docs/uitstoot-grafiek.md` voor wat de grafiek bewust weglaat.
-- Introteksten en ondertitels boven tabellen en op Agenda (ondertitels weer weg sinds 23 nov 2026); tellingen en introtekst op `#onderwerpen`.
+- Introteksten en ondertitels boven tabellen en op Agenda (ondertitels weer weg sinds 23 nov 2026); tellingen en introtekst op `#onderwerpen`. Uitzondering (Tobias, 17 dec 2026): één ondertitel op `#onderwerpen` en `#dossiers` die het verschil uitlegt en naar de ander linkt.
 - Lichtgroen, overal (sinds 24 nov 2026).
 - Grijze vlakken en het roze vlak onder de uitstootlijn (sinds 23 nov 2026).
 - Het label "Nieuw" op `#onderwerpen` (sinds 23 nov 2026).

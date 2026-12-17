@@ -375,6 +375,7 @@
   function onderwerpenPagina() {
     const sub = (location.hash || "").slice(1).split("?")[0].split("/")[1];
     return sub ? themaDetail(decodeURIComponent(sub)) : `<h1>Onderwerpen</h1>
+      <p>Alles wat de Kamer doet over een onderwerp, uit alle dossiers samen. Zoek je de stukken onder één Kamerstuknummer, kijk dan bij <a href="#dossiers">Dossiers</a>.</p>
       <ul class="themagrid">${THEMAS.map(themaKaart).join("")}</ul>`;
   }
   // Themapagina: een rij met de tags van het thema (niets gekozen: het hele thema) en een schakelaar tussen Overzicht (Net binnen en
