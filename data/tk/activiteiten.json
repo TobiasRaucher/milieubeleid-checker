@@ -229,6 +229,55 @@
   "besluitenlijst": null
  },
  {
+  "Id": "b17498fa-c09b-4563-8070-45fda741f3a2",
+  "Nummer": "2026A09253",
+  "Soort": "Commissiedebat",
+  "Onderwerp": "Klimaat en voedsel",
+  "Datum": "2027-10-14T14:00:00+02:00",
+  "Aanvangstijd": "2027-10-14T14:00:00+02:00",
+  "Eindtijd": "2027-10-14T18:00:00+02:00",
+  "Locatie": null,
+  "Status": "Gepland",
+  "Voortouwnaam": "vaste commissie voor Landbouw, Visserij, Voedselzekerheid en Natuur",
+  "Voortouwafkorting": "LVVN",
+  "Besloten": false,
+  "Noot": "SPREEKTIJD EERSTE TERMIJN 5 MINUTEN",
+  "agendapunten": [
+   {
+    "volgorde": 1,
+    "onderwerp": "Klimaat en voedsel",
+    "noot": "AGENDA VOLGT",
+    "stukken": []
+   }
+  ],
+  "agendaGewijzigd": "2026-12-18",
+  "bewindspersonen": [
+   {
+    "naam": "J. van Essen",
+    "functie": "minister van Landbouw, Visserij, Voedselzekerheid en Natuur"
+   },
+   {
+    "naam": "S.P.A. Erkens",
+    "functie": "staatssecretaris van Landbouw, Visserij, Voedselzekerheid en Natuur"
+   },
+   {
+    "naam": "S. van Veldhoven-van der Meer",
+    "functie": "minister van Klimaat en Groene Groei"
+   }
+  ],
+  "ministeries": [
+   "Klimaat en Groene Groei",
+   "Landbouw, Visserij, Voedselzekerheid en Natuur"
+  ],
+  "voorzitter": null,
+  "deelnemers": [],
+  "zaal": "Groen van Prinstererzaal",
+  "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A09253",
+  "sectoren": [
+   "natuur-stikstof-landbouw"
+  ]
+ },
+ {
   "Id": "b11bc2d4-ba27-4479-aaea-37522460ec71",
   "Nummer": "2026A08997",
   "Soort": "Procedurevergadering",
@@ -1359,6 +1408,39 @@
   "besluitenlijst": null
  },
  {
+  "Id": "f5344707-1243-4044-9e50-5359f8396f19",
+  "Nummer": "2026A09240",
+  "Soort": "Inbreng schriftelijk overleg",
+  "Onderwerp": "Landbouw- en Visserijraad (informeel)",
+  "Datum": "2027-05-31T12:00:00+02:00",
+  "Aanvangstijd": "2027-05-31T12:00:00+02:00",
+  "Eindtijd": "2027-05-31T12:00:00+02:00",
+  "Locatie": null,
+  "Status": "Gepland",
+  "Voortouwnaam": "vaste commissie voor Landbouw, Visserij, Voedselzekerheid en Natuur",
+  "Voortouwafkorting": "LVVN",
+  "Besloten": false,
+  "Noot": null,
+  "agendapunten": [
+   {
+    "volgorde": 1,
+    "onderwerp": "Geannoteerde agenda Landbouw- en Visserijraad (informeel)",
+    "noot": null,
+    "stukken": []
+   }
+  ],
+  "agendaGewijzigd": "2026-12-18",
+  "bewindspersonen": [],
+  "ministeries": [],
+  "voorzitter": null,
+  "deelnemers": [],
+  "zaal": null,
+  "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A09240",
+  "sectoren": [
+   "natuur-stikstof-landbouw"
+  ]
+ },
+ {
   "Id": "f1d651e4-0eae-424b-b8c1-0ece0bb982a6",
   "Nummer": "2026A06985",
   "Soort": "Procedurevergadering",
@@ -2400,6 +2482,39 @@
    "ruimte-mobiliteit"
   ],
   "besluitenlijst": null
+ },
+ {
+  "Id": "f9cc17bf-9c72-48d2-a8b7-dd18c522ce10",
+  "Nummer": "2026A09224",
+  "Soort": "Inbreng schriftelijk overleg",
+  "Onderwerp": "Landbouw- en Visserijraad (maart)",
+  "Datum": "2027-03-15T12:00:00+01:00",
+  "Aanvangstijd": "2027-03-15T12:00:00+01:00",
+  "Eindtijd": "2027-03-15T12:00:00+01:00",
+  "Locatie": null,
+  "Status": "Gepland",
+  "Voortouwnaam": "vaste commissie voor Landbouw, Visserij, Voedselzekerheid en Natuur",
+  "Voortouwafkorting": "LVVN",
+  "Besloten": false,
+  "Noot": null,
+  "agendapunten": [
+   {
+    "volgorde": 1,
+    "onderwerp": "Geannoteerde agenda Landbouw- en Visserijraad (maart)",
+    "noot": null,
+    "stukken": []
+   }
+  ],
+  "agendaGewijzigd": "2026-12-18",
+  "bewindspersonen": [],
+  "ministeries": [],
+  "voorzitter": null,
+  "deelnemers": [],
+  "zaal": null,
+  "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A09224",
+  "sectoren": [
+   "natuur-stikstof-landbouw"
+  ]
  },
  {
   "Id": "8e40c416-f4a4-4849-b224-4b052f1641c0",
@@ -5936,6 +6051,18 @@
    },
    {
     "volgorde": 4,
+    "onderwerp": "Regels in verband met de toepassing van tweerichtingscontracten ter verrekening van verschillen ter uitvoering van artikel 19 quinquies van Verordening (EU) 2019/943 en ten behoeve van andere activiteiten die bijdragen aan de vermindering van broeikasgassen (Wet toepassing tweerichtingscontracten ter verrekening van verschillen voor klimaat en energie)",
+    "noot": null,
+    "zaken": [
+     "2026Z14605"
+    ],
+    "besluiten": [],
+    "voorstel": true,
+    "stukken": [],
+    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z14605&did=2026D48147"
+   },
+   {
+    "volgorde": 5,
     "onderwerp": "De voortgang van collectieve warmte eind 2026",
     "noot": null,
     "zaken": [
@@ -5947,7 +6074,7 @@
     "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z28370&did=2026D65759"
    },
    {
-    "volgorde": 5,
+    "volgorde": 6,
     "onderwerp": "Hoger beroep Klimaatzaak Greenpeace Bonaire",
     "noot": null,
     "zaken": [
@@ -5959,7 +6086,7 @@
     "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z07681&did=2026D17226"
    },
    {
-    "volgorde": 6,
+    "volgorde": 7,
     "onderwerp": "Energietransitie Bonaire",
     "noot": null,
     "zaken": [
@@ -5971,7 +6098,7 @@
     "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z15313&did=2026D34413"
    },
    {
-    "volgorde": 7,
+    "volgorde": 8,
     "onderwerp": "Reactie op verzoek commissie inzake Commentaar Greenpeace Nederland t.b.v. technische briefing Rechtelijke uitspraak in de  Bonaire-klimaatzaak d.d. 13 mei 2026",
     "noot": null,
     "zaken": [
@@ -5983,7 +6110,7 @@
     "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z16482&did=2026D37404"
    },
    {
-    "volgorde": 8,
+    "volgorde": 9,
     "onderwerp": "Klimaatzaak Bonaire",
     "noot": null,
     "zaken": [
@@ -5995,7 +6122,7 @@
     "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z27509&did=2026D63717"
    },
    {
-    "volgorde": 9,
+    "volgorde": 10,
     "onderwerp": "Afvalpreventieprogramma 2026 - 2032",
     "noot": null,
     "zaken": [
@@ -6007,7 +6134,7 @@
     "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z28964&did=2026D67442"
    },
    {
-    "volgorde": 10,
+    "volgorde": 11,
     "onderwerp": "Vertrouwelijke Kamerbrief windenergie op zee",
     "noot": null,
     "zaken": [
@@ -6019,7 +6146,7 @@
     "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z28996&did=2026D67496"
    },
    {
-    "volgorde": 11,
+    "volgorde": 12,
     "onderwerp": "Appreciatie van de gewijzigde motie van de leden Van Oosterhout en Kathmann over extra afspraken en eisen vastleggen in de nationale geïntegreerde aanpak datacenters (t.v.v. 29023-739)",
     "noot": null,
     "zaken": [
@@ -6031,7 +6158,7 @@
     "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z28554&did=2026D66313"
    },
    {
-    "volgorde": 12,
+    "volgorde": 13,
     "onderwerp": "Voortgang schadeafhandeling Geelbroek",
     "noot": null,
     "zaken": [
@@ -6043,7 +6170,7 @@
     "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z28887&did=2026D67233"
    },
    {
-    "volgorde": 13,
+    "volgorde": 14,
     "onderwerp": "Verslag van een schriftelijk overleg over de appreciatie van het voorstel van de Europese Commissie tot wijziging Methaanverordening, zoals opgenomen in het verslag van de Energieraad d.d. 29 oktober 2026 (Kamerstuk 21501-33-1272)",
     "noot": null,
     "zaken": [
@@ -6053,16 +6180,6 @@
     "voorstel": true,
     "stukken": [],
     "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z29006&did=2026D67518"
-   },
-   {
-    "volgorde": 14,
-    "onderwerp": "Wetgevingsoverleg Wet toepassing tweerichtingscontracten ter verrekening van verschillen voor klimaat en energie",
-    "noot": "Voor het wetgevingsoverleg Wet toepassing tweerichtingscontracten ter verrekening van verschillen voor klimaat en energie (36973) is gereserveerd: maandag 8 maart 2027 van 10.00 tot 16.30 uur",
-    "zaken": [],
-    "besluiten": [],
-    "voorstel": true,
-    "stukken": [],
-    "link": null
    },
    {
     "volgorde": 16,
@@ -6097,7 +6214,7 @@
    {
     "volgorde": 19,
     "onderwerp": "Overzicht van nog te plannen commissieactiviteiten ",
-    "noot": "- Commissiedebat Hernieuwbare energie\n- Commissiedebat Energiebesparing\n- Technische briefing Aanpassing van de Europese RFNBO-regel\n- Werkbezoek aan nucleaire locatie Penly in Normandië en hoofdkantoor EDF in Parijs",
+    "noot": "- Wetgevingsoverleg Wet toepassing tweerichtingscontracten ter verrekening van verschillen voor klimaat en energie (36973)\n- Commissiedebat Hernieuwbare energie\n- Commissiedebat Energiebesparing\n- Technische briefing Aanpassing van de Europese RFNBO-regel\n- Werkbezoek aan nucleaire locatie Penly in Normandië en hoofdkantoor EDF in Parijs",
     "zaken": [],
     "besluiten": [],
     "voorstel": true,
@@ -6338,10 +6455,10 @@
     "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z28759&did=2026D66823"
    }
   ],
-  "puntenTotaal": 15,
+  "puntenTotaal": 16,
   "bewindspersonen": [],
   "voorzitter": null,
-  "agendaGewijzigd": "2026-12-17",
+  "agendaGewijzigd": "2026-12-18",
   "deelnemers": [],
   "zaal": null,
   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A07156",
@@ -6465,7 +6582,7 @@
   "puntenTotaal": 17,
   "bewindspersonen": [],
   "voorzitter": null,
-  "agendaGewijzigd": "2026-12-17",
+  "agendaGewijzigd": "2026-12-18",
   "deelnemers": [],
   "zaal": null,
   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A06964",
@@ -7317,7 +7434,7 @@
   "Aanvangstijd": "2026-12-17T15:00:00+01:00",
   "Eindtijd": "2026-12-17T20:58:00+01:00",
   "Locatie": null,
-  "Status": "Gepland",
+  "Status": "Uitgevoerd",
   "Voortouwnaam": "TK",
   "Voortouwafkorting": "TK",
   "Besloten": false,
@@ -7988,7 +8105,7 @@
   "Aanvangstijd": "2026-12-17T10:16:00+01:00",
   "Eindtijd": "2026-12-17T15:00:00+01:00",
   "Locatie": null,
-  "Status": "Gepland",
+  "Status": "Uitgevoerd",
   "Voortouwnaam": "TK",
   "Voortouwafkorting": "TK",
   "Besloten": false,
@@ -8908,7 +9025,13 @@
   "sectoren": [
    "natuur-stikstof-landbouw"
   ],
-  "besluitenlijst": null
+  "besluitenlijst": {
+   "docId": "d0392764-0892-49ac-a8cf-592ad7e63f3f",
+   "id": "2026D67877",
+   "bestand": "PDF",
+   "titel": "Procedurevergadering Landbouw, Visserij, Voedselzekerheid en Natuur",
+   "link": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A04232"
+  }
  },
  {
   "Id": "609bee2b-73e3-4e4e-b56c-83ebc1a6343e",
