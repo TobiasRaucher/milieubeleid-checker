@@ -96062,7 +96062,7 @@
     "soort": null,
     "tekst": null,
     "stemmingssoort": null,
-    "datum": null,
+    "datum": "2027-01-14",
     "stemmen": []
    },
    {
@@ -156265,7 +156265,7 @@
    {
     "Nummer": "2026A06382",
     "Soort": "Plenair debat (wetgeving)",
-    "Datum": "2027-01-11T00:00:00+01:00",
+    "Datum": "2027-01-18T00:00:00+01:00",
     "Status": "Gepland",
     "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A06382"
    }
@@ -250636,7 +250636,7 @@
     "soort": null,
     "tekst": null,
     "stemmingssoort": null,
-    "datum": "2027-01-11",
+    "datum": "2027-01-13",
     "stemmen": []
    },
    {
@@ -250704,7 +250704,7 @@
    {
     "Nummer": "2026A09084",
     "Soort": "Plenair debat (wetgeving)",
-    "Datum": "2027-01-11T00:00:00+01:00",
+    "Datum": "2027-01-13T11:00:00+01:00",
     "Status": "Gepland",
     "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A09084"
    }
