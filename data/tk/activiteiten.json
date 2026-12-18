@@ -1742,6 +1742,385 @@
   ]
  },
  {
+  "Id": "9b6c094c-4e6d-4047-b352-41207adb6f89",
+  "Nummer": "2023A04988",
+  "Soort": "Commissiedebat",
+  "Onderwerp": "Fiscaliteit - Milieu en Klimaat",
+  "Datum": "2027-05-12T13:00:00+02:00",
+  "Aanvangstijd": "2027-05-12T13:00:00+02:00",
+  "Eindtijd": "2027-05-12T16:00:00+02:00",
+  "Locatie": null,
+  "Status": "Gepland",
+  "Voortouwnaam": "vaste commissie voor Financiën",
+  "Voortouwafkorting": "FIN",
+  "Besloten": false,
+  "Noot": "Leden die wensen deel te nemen aan het commissiedebat wordt verzocht zich aan te melden via het tabblad deelnemers bij de activiteit in Parlis.",
+  "agendapunten": [
+   {
+    "volgorde": 1,
+    "onderwerp": "*Spreektijd per fractie: 4 min (in eerste termijn)*",
+    "noot": null,
+    "stukken": []
+   },
+   {
+    "volgorde": 2,
+    "onderwerp": "Brieven vanaf februari 2026 (start kabinet-Jetten)",
+    "noot": null,
+    "stukken": [
+     {
+      "kamerstuk": "32800-93",
+      "soort": "Brief regering",
+      "datum": "2026-06-22",
+      "onderwerp": "Stand van zaken toezeggingen autobelastingen",
+      "ondertekenaar": "E. Eerenberg",
+      "functie": "staatssecretaris van Financiën",
+      "zaak": "2026Z14023",
+      "document": "2026D31448",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z14023&did=2026D31448"
+     }
+    ]
+   },
+   {
+    "volgorde": 3,
+    "onderwerp": "Brieven in het Kamerstukdossier \"Kabinetsaanpak Klimaatbeleid\" (32813) uit de periode december 2020 - juli 2023",
+    "noot": null,
+    "stukken": [
+     {
+      "kamerstuk": "32813-1081",
+      "soort": "Brief regering",
+      "datum": "2022-07-01",
+      "onderwerp": "Hoofdlijnen Betalen naar Gebruik",
+      "ondertekenaar": "M.L.A. van Rij",
+      "functie": "staatssecretaris van Financiën",
+      "zaak": "2022Z13846",
+      "document": "2022D28577",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2022Z13846&did=2022D28577"
+     },
+     {
+      "kamerstuk": "32813-1406",
+      "soort": "Brief regering",
+      "datum": "2024-06-21",
+      "onderwerp": "Hand aan de kraan analyse 2024 - stimulering elektrische auto's",
+      "ondertekenaar": "M.L.A. van Rij",
+      "functie": "staatssecretaris van Financiën",
+      "zaak": "2024Z11102",
+      "document": "2024D26452",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2024Z11102&did=2024D26452"
+     },
+     {
+      "kamerstuk": "32813-1290",
+      "soort": "Brief regering",
+      "datum": "2023-07-14",
+      "onderwerp": "Stimuleringsbeleid emissievrije personenauto's - \"hand aan de kraan\" analyse 2023 ",
+      "ondertekenaar": "M.L.A. van Rij",
+      "functie": "staatssecretaris van Financiën",
+      "zaak": "2023Z13737",
+      "document": "2023D32788",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2023Z13737&did=2023D32788"
+     },
+     {
+      "kamerstuk": "32813-1179",
+      "soort": "Brief regering",
+      "datum": "2023-03-20",
+      "onderwerp": "Tussenevaluatie fiscale regelingen emissieloze voertuigen en plug-in-hybrides",
+      "ondertekenaar": "M.L.A. van Rij",
+      "functie": "staatssecretaris van Financiën",
+      "zaak": "2023Z04703",
+      "document": "2023D11141",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2023Z04703&did=2023D11141"
+     },
+     {
+      "kamerstuk": "32813-1080",
+      "soort": "Brief regering",
+      "datum": "2022-07-07",
+      "onderwerp": "HADK-analyse emissievrije personenauto's 2022",
+      "ondertekenaar": "M.L.A. van Rij",
+      "functie": "staatssecretaris van Financiën",
+      "zaak": "2022Z14561",
+      "document": "2022D29961",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2022Z14561&did=2022D29961"
+     },
+     {
+      "kamerstuk": "32813-648",
+      "soort": "Brief regering",
+      "datum": "2020-12-17",
+      "onderwerp": "Eindrapportages onderzoek betalen naar gebruik",
+      "ondertekenaar": "J.A. Vijlbrief",
+      "functie": "staatssecretaris van Financiën",
+      "zaak": "2020Z25390",
+      "document": "2020D53298",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020Z25390&did=2020D53298"
+     },
+     {
+      "kamerstuk": "32813-650",
+      "soort": "Brief regering",
+      "datum": "2020-12-17",
+      "onderwerp": "MKBA Betalen naar Gebruik",
+      "ondertekenaar": "J.A. Vijlbrief",
+      "functie": "staatssecretaris van Financiën",
+      "zaak": "2020Z25389",
+      "document": "2020D53296",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020Z25389&did=2020D53296"
+     },
+     {
+      "kamerstuk": "32813-815",
+      "soort": "Brief regering",
+      "datum": "2021-07-14",
+      "onderwerp": "Stand van zaken 'Hand aan de kraan' analyse 2021 - fiscale stimulering emissievrije personenauto's",
+      "ondertekenaar": "J.A. Vijlbrief",
+      "functie": "staatssecretaris van Financiën",
+      "zaak": "2021Z13706",
+      "document": "2021D29195",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2021Z13706&did=2021D29195"
+     }
+    ]
+   },
+   {
+    "volgorde": 4,
+    "onderwerp": "Brieven in het Kamerstukdossier \"Maatregelen op het gebied van autobelastingen (“Autobrief”)\" (32800) uit de periode december 2020 - juli 2025",
+    "noot": null,
+    "stukken": [
+     {
+      "kamerstuk": "32800-74",
+      "soort": "Brief regering",
+      "datum": "2021-04-09",
+      "onderwerp": "Toezegging gedaan tijdens het algemeen overleg Autobelastingen van 4 november 2020, over de Keuzewijzer Autobelastingen",
+      "ondertekenaar": "J.A. Vijlbrief",
+      "functie": "staatssecretaris van Financiën",
+      "zaak": "2021Z05681",
+      "document": "2021D12532",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2021Z05681&did=2021D12532"
+     },
+     {
+      "kamerstuk": "32800-76",
+      "soort": "Brief regering",
+      "datum": "2022-07-01",
+      "onderwerp": "Evaluatierapport 'Bijzondere regelingen MRB en BPM' ",
+      "ondertekenaar": "M.L.A. van Rij",
+      "functie": "staatssecretaris van Financiën",
+      "zaak": "2022Z13803",
+      "document": "2022D28474",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2022Z13803&did=2022D28474"
+     },
+     {
+      "kamerstuk": "32800-80",
+      "soort": "Brief regering",
+      "datum": "2023-04-20",
+      "onderwerp": "Stand van zaken versterking handhaving op de bpm parallelimport",
+      "ondertekenaar": "M.L.A. van Rij",
+      "functie": "staatssecretaris van Financiën",
+      "zaak": "2023Z07358",
+      "document": "2023D17257",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2023Z07358&did=2023D17257"
+     },
+     {
+      "kamerstuk": "32800-73",
+      "soort": "Brief regering",
+      "datum": "2021-02-12",
+      "onderwerp": "Beschouwing over de import van gebruikte motorrijtuigen",
+      "ondertekenaar": "J.A. Vijlbrief",
+      "functie": "staatssecretaris van Financiën",
+      "zaak": "2021Z03089",
+      "document": "2021D06746",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2021Z03089&did=2021D06746"
+     },
+     {
+      "kamerstuk": "32800-77",
+      "soort": "Brief regering",
+      "datum": "2022-07-01",
+      "onderwerp": "Onderzoek gedragseffecten rond de overstap van NEDC naar WLTP voor de bpm",
+      "ondertekenaar": "M.L.A. van Rij",
+      "functie": "staatssecretaris van Financiën",
+      "zaak": "2022Z13806",
+      "document": "2022D28480",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2022Z13806&did=2022D28480"
+     },
+     {
+      "kamerstuk": "32800-75",
+      "soort": "Brief regering",
+      "datum": "2022-06-03",
+      "onderwerp": "Onderzoek MIA uitstootvrije personenautotaxi’s en taxibussen",
+      "ondertekenaar": "M.L.A. van Rij",
+      "functie": "staatssecretaris van Financiën",
+      "zaak": "2022Z11184",
+      "document": "2022D22984",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2022Z11184&did=2022D22984"
+     },
+     {
+      "kamerstuk": "32800-79",
+      "soort": "Brief regering",
+      "datum": "2022-11-17",
+      "onderwerp": "Onderzoek naar effecten van hoofdvarianten betalen naar gebruik in de autobelastingen",
+      "ondertekenaar": "M.L.A. van Rij",
+      "functie": "staatssecretaris van Financiën",
+      "zaak": "2022Z22313",
+      "document": "2022D48118",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2022Z22313&did=2022D48118"
+     },
+     {
+      "kamerstuk": "32800-89",
+      "soort": "Brief regering",
+      "datum": "2025-07-11",
+      "onderwerp": "De auto rijdt door: contourenbrief hervorming autobelastingen",
+      "ondertekenaar": "T. van Oostenbruggen",
+      "functie": "staatssecretaris van Financiën",
+      "zaak": "2025Z14578",
+      "document": "2025D33385",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025Z14578&did=2025D33385"
+     },
+     {
+      "kamerstuk": "32800-78",
+      "soort": "Brief regering",
+      "datum": "2022-09-30",
+      "onderwerp": "Onderzoek inzake de belasting van personenauto’s en motorrijwielen",
+      "ondertekenaar": "M.L.A. van Rij",
+      "functie": "staatssecretaris van Financiën",
+      "zaak": "2022Z18302",
+      "document": "2022D38877",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2022Z18302&did=2022D38877"
+     }
+    ]
+   },
+   {
+    "volgorde": 5,
+    "onderwerp": "Brieven in het Kamerstukdossier \"Mobiliteitsbeleid\" (31305) uit de periode januari 2023 - juni 2024",
+    "noot": null,
+    "stukken": [
+     {
+      "kamerstuk": "31305-461",
+      "soort": "Brief regering",
+      "datum": "2024-05-15",
+      "onderwerp": "Invulling aan de motie van het lid Van Ginneken over onderzoeken hoe de deelauto nader gestimuleerd kan worden binnen bestaande groene fiscale regelingen voor werkgevers (Kamerstuk 31305-422)",
+      "ondertekenaar": "M.L.A. van Rij",
+      "functie": "staatssecretaris van Financiën",
+      "zaak": "2024Z08286",
+      "document": "2024D19373",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2024Z08286&did=2024D19373"
+     },
+     {
+      "kamerstuk": "31305-382",
+      "soort": "Brief regering",
+      "datum": "2023-01-19",
+      "onderwerp": "Onderzoek naar oplossingsrichtingen kilometerregistratie Betalen naar Gebruik en burgerpeiling",
+      "ondertekenaar": "M.L.A. van Rij",
+      "functie": "staatssecretaris van Financiën",
+      "zaak": "2023Z00641",
+      "document": "2023D01526",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2023Z00641&did=2023D01526"
+     },
+     {
+      "kamerstuk": "31305-409",
+      "soort": "Brief regering",
+      "datum": "2023-06-26",
+      "onderwerp": "Aanvullende onderzoeksrapporten Betalen naar Gebruik",
+      "ondertekenaar": "M.L.A. van Rij",
+      "functie": "staatssecretaris van Financiën",
+      "zaak": "2023Z11922",
+      "document": "2023D28352",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2023Z11922&did=2023D28352"
+     },
+     {
+      "kamerstuk": "31305-467",
+      "soort": "Brief regering",
+      "datum": "2024-06-13",
+      "onderwerp": "Marktverkenning emissievrije bestelauto's",
+      "ondertekenaar": "M.L.A. van Rij",
+      "functie": "staatssecretaris van Financiën",
+      "zaak": "2024Z10482",
+      "document": "2024D24705",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2024Z10482&did=2024D24705"
+     },
+     {
+      "kamerstuk": "31305-415",
+      "soort": "Brief regering",
+      "datum": "2023-09-07",
+      "onderwerp": "Onderzoeken Betalen naar Gebruik",
+      "ondertekenaar": "M.L.A. van Rij",
+      "functie": "staatssecretaris van Financiën",
+      "zaak": "2023Z14842",
+      "document": "2023D35840",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2023Z14842&did=2023D35840"
+     }
+    ]
+   },
+   {
+    "volgorde": 6,
+    "onderwerp": "Brieven in overige Kamerstukdossiers uit de periode april 2023 - juni 2025",
+    "noot": null,
+    "stukken": [
+     {
+      "kamerstuk": "36202-138",
+      "soort": "Brief regering",
+      "datum": "2023-04-21",
+      "onderwerp": "Certificeringen en ramingstoelichtingen maatregelen april 2023",
+      "ondertekenaar": "S.A.M. Kaag",
+      "functie": "minister van Financiën",
+      "zaak": "2023Z07435",
+      "document": "2023D17456",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2023Z07435&did=2023D17456"
+     },
+     {
+      "kamerstuk": "36418-147",
+      "soort": "Brief regering",
+      "datum": "2024-06-20",
+      "onderwerp": "Toepassen laag schorsingstarief kamperauto",
+      "ondertekenaar": "M.L.A. van Rij",
+      "functie": "staatssecretaris van Financiën",
+      "zaak": "2024Z10975",
+      "document": "2024D26090",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2024Z10975&did=2024D26090"
+     },
+     {
+      "kamerstuk": "32140-260",
+      "soort": "Brief regering",
+      "datum": "2025-06-24",
+      "onderwerp": "Goedkeurend beleid bpm - emissievrije bijzondere personenauto's en emissievrije motorrijwielen",
+      "ondertekenaar": "T. van Oostenbruggen",
+      "functie": "staatssecretaris van Financiën",
+      "zaak": "2025Z13069",
+      "document": "2025D29595",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025Z13069&did=2025D29595"
+     }
+    ]
+   },
+   {
+    "volgorde": 7,
+    "onderwerp": "Voorkomen dubbele energiebelasting bij thuisbatterijen",
+    "noot": null,
+    "stukken": [
+     {
+      "kamerstuk": null,
+      "soort": "Brief regering",
+      "datum": "2026-12-07",
+      "onderwerp": "Voorkomen dubbele energiebelasting bij thuisbatterijen",
+      "ondertekenaar": "E. Eerenberg",
+      "functie": "staatssecretaris van Financiën",
+      "zaak": "2026Z27556",
+      "document": "2026D63848",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z27556&did=2026D63848"
+     }
+    ]
+   }
+  ],
+  "agendaGewijzigd": "2026-12-18",
+  "bewindspersonen": [
+   {
+    "naam": "E. Eerenberg",
+    "functie": "staatssecretaris van Financiën"
+   }
+  ],
+  "ministeries": [
+   "Financiën"
+  ],
+  "voorzitter": null,
+  "deelnemers": [],
+  "zaal": "Groen van Prinstererzaal",
+  "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2023A04988",
+  "sectoren": [
+   "financien"
+  ]
+ },
+ {
   "Id": "e7b3b501-391c-4091-a961-a8b5aca14bdf",
   "Nummer": "2026A08991",
   "Soort": "Procedurevergadering",
@@ -5498,7 +5877,7 @@
   "puntenTotaal": 21,
   "bewindspersonen": [],
   "voorzitter": null,
-  "agendaGewijzigd": "2026-12-17",
+  "agendaGewijzigd": "2026-12-18",
   "deelnemers": [],
   "zaal": null,
   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A07994",
@@ -6372,6 +6751,61 @@
   ]
  },
  {
+  "Id": "d7d74ce7-aa28-44bc-a7ab-42609765b48e",
+  "Nummer": "2026A06382",
+  "Soort": "Plenair debat (wetgeving)",
+  "Onderwerp": "Wijziging van de Wet milieubeheer en de Wet op de economische delicten in verband met een jaarverplichting voor het vervangen van het waterstofgebruik door exploitanten van industriële installaties in de industrie door het gebruik van hernieuwbare brandstoffen van niet-biologische oorsprong ter ondersteuning van het behalen van het doel in de richtlijn (EU) 2018/2001 van het Europees Parlement en de Raad van 11 december 2018 ter bevordering van het gebruik van energie uit hernieuwbare bronnen (PbEU 2018, L 328) ter bevordering van het verbruik van hernieuwbare brandstoffen van niet-biologische oorsprong in de industrie (Wet jaarverplichting hernieuwbare brandstoffen van niet-biologische oorsprong in de industrie) (36936)",
+  "Datum": "2027-01-18T00:00:00+01:00",
+  "Aanvangstijd": null,
+  "Eindtijd": null,
+  "Locatie": null,
+  "Status": "Gepland",
+  "Voortouwnaam": "TK",
+  "Voortouwafkorting": "TK",
+  "Besloten": false,
+  "Noot": null,
+  "agendapunten": [
+   {
+    "volgorde": 1,
+    "onderwerp": "Wijziging van de Wet milieubeheer en de Wet op de economische delicten in verband met een jaarverplichting voor het vervangen van het waterstofgebruik door exploitanten van industriële installaties in de industrie door het gebruik van hernieuwbare brandstoffen van niet-biologische oorsprong ter ondersteuning van het behalen van het doel in de richtlijn (EU) 2018/2001 van het Europees Parlement en de Raad van 11 december 2018 ter bevordering van het gebruik van energie uit hernieuwbare bronnen (PbEU 2018, L 328) ter bevordering van het verbruik van hernieuwbare brandstoffen van niet-biologische oorsprong in de industrie (Wet jaarverplichting hernieuwbare brandstoffen van niet-biologische oorsprong in de industrie) (36936)",
+    "noot": null,
+    "stukken": [
+     {
+      "kamerstuk": "36936-7",
+      "soort": "Nota van wijziging",
+      "datum": "2026-09-03",
+      "onderwerp": "Nota van wijziging",
+      "ondertekenaar": "S. van Veldhoven-van der Meer",
+      "functie": "minister van Klimaat en Groene Groei",
+      "zaak": "2026Z09131",
+      "document": "2026D40327",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z09131&did=2026D40327"
+     }
+    ]
+   }
+  ],
+  "agendaGewijzigd": "2026-09-10",
+  "bewindspersonen": [],
+  "ministeries": [
+   "Klimaat en Groene Groei"
+  ],
+  "voorzitter": null,
+  "deelnemers": [
+   {
+    "naam": "P.A. Grinwis",
+    "fractie": "ChristenUnie",
+    "functie": "Tweede Kamerlid"
+   }
+  ],
+  "zaal": "Plenaire zaal",
+  "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A06382",
+  "sectoren": [
+   "circulair-vervuiling",
+   "klimaat-energie",
+   "water-adaptatie"
+  ]
+ },
+ {
   "Id": "f31fc54d-a171-4d93-a4dd-326891934697",
   "Nummer": "2026A07671",
   "Soort": "Commissiedebat",
@@ -6886,8 +7320,15 @@
   "Noot": "Toegevoegd tijdens de <a href=\"https://parlisweb.tweedekamer.nl/parlis/activiteit.aspx?id=7f567491-594e-4fee-880c-f8d8919742d1&tab=1\">Regeling van werkzaamheden </a>van 24 september 2026 (<a href=\"https://parlisweb.tweedekamer.nl/parlis/activiteit.aspx?id=683694f4-31cc-41c3-a2e1-22d2d6b33c0d\">CD 23/9</a>)",
   "agendapunten": [],
   "agendaGewijzigd": null,
-  "bewindspersonen": [],
-  "ministeries": [],
+  "bewindspersonen": [
+   {
+    "naam": "S.P.A. Erkens",
+    "functie": "staatssecretaris van Landbouw, Visserij, Voedselzekerheid en Natuur"
+   }
+  ],
+  "ministeries": [
+   "Landbouw, Visserij, Voedselzekerheid en Natuur"
+  ],
   "voorzitter": null,
   "deelnemers": [
    {
@@ -7421,61 +7862,6 @@
   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A09146",
   "sectoren": [
    "natuur-stikstof-landbouw"
-  ]
- },
- {
-  "Id": "d7d74ce7-aa28-44bc-a7ab-42609765b48e",
-  "Nummer": "2026A06382",
-  "Soort": "Plenair debat (wetgeving)",
-  "Onderwerp": "Wijziging van de Wet milieubeheer en de Wet op de economische delicten in verband met een jaarverplichting voor het vervangen van het waterstofgebruik door exploitanten van industriële installaties in de industrie door het gebruik van hernieuwbare brandstoffen van niet-biologische oorsprong ter ondersteuning van het behalen van het doel in de richtlijn (EU) 2018/2001 van het Europees Parlement en de Raad van 11 december 2018 ter bevordering van het gebruik van energie uit hernieuwbare bronnen (PbEU 2018, L 328) ter bevordering van het verbruik van hernieuwbare brandstoffen van niet-biologische oorsprong in de industrie (Wet jaarverplichting hernieuwbare brandstoffen van niet-biologische oorsprong in de industrie) (36936)",
-  "Datum": "2027-01-11T00:00:00+01:00",
-  "Aanvangstijd": null,
-  "Eindtijd": null,
-  "Locatie": null,
-  "Status": "Gepland",
-  "Voortouwnaam": "TK",
-  "Voortouwafkorting": "TK",
-  "Besloten": false,
-  "Noot": null,
-  "agendapunten": [
-   {
-    "volgorde": 1,
-    "onderwerp": "Wijziging van de Wet milieubeheer en de Wet op de economische delicten in verband met een jaarverplichting voor het vervangen van het waterstofgebruik door exploitanten van industriële installaties in de industrie door het gebruik van hernieuwbare brandstoffen van niet-biologische oorsprong ter ondersteuning van het behalen van het doel in de richtlijn (EU) 2018/2001 van het Europees Parlement en de Raad van 11 december 2018 ter bevordering van het gebruik van energie uit hernieuwbare bronnen (PbEU 2018, L 328) ter bevordering van het verbruik van hernieuwbare brandstoffen van niet-biologische oorsprong in de industrie (Wet jaarverplichting hernieuwbare brandstoffen van niet-biologische oorsprong in de industrie) (36936)",
-    "noot": null,
-    "stukken": [
-     {
-      "kamerstuk": "36936-7",
-      "soort": "Nota van wijziging",
-      "datum": "2026-09-03",
-      "onderwerp": "Nota van wijziging",
-      "ondertekenaar": "S. van Veldhoven-van der Meer",
-      "functie": "minister van Klimaat en Groene Groei",
-      "zaak": "2026Z09131",
-      "document": "2026D40327",
-      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z09131&did=2026D40327"
-     }
-    ]
-   }
-  ],
-  "agendaGewijzigd": "2026-09-10",
-  "bewindspersonen": [],
-  "ministeries": [
-   "Klimaat en Groene Groei"
-  ],
-  "voorzitter": null,
-  "deelnemers": [
-   {
-    "naam": "P.A. Grinwis",
-    "fractie": "ChristenUnie",
-    "functie": "Tweede Kamerlid"
-   }
-  ],
-  "zaal": "Plenaire zaal",
-  "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A06382",
-  "sectoren": [
-   "circulair-vervuiling",
-   "klimaat-energie",
-   "water-adaptatie"
   ]
  },
  {
@@ -8836,6 +9222,20 @@
     "voorstel": false,
     "stukken": [],
     "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z27674&did=2026D64142"
+   },
+   {
+    "volgorde": 13,
+    "onderwerp": "Appreciatie van de RDA zienswijze ‘(Was)Beren op de weg’ ",
+    "noot": null,
+    "zaken": [
+     "2026Z27495"
+    ],
+    "besluiten": [
+     "Agenderen voor het commissiedebat Natuur op 10 juni 2027."
+    ],
+    "voorstel": false,
+    "stukken": [],
+    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z27495&did=2026D63690"
    },
    {
     "volgorde": 14,
@@ -121658,380 +122058,6 @@
   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A09560",
   "sectoren": [
    "ruimte-mobiliteit"
-  ]
- },
- {
-  "Id": "9b6c094c-4e6d-4047-b352-41207adb6f89",
-  "Nummer": "2023A04988",
-  "Soort": "Commissiedebat",
-  "Onderwerp": "Fiscaliteit - Milieu en Klimaat",
-  "Datum": null,
-  "Aanvangstijd": null,
-  "Eindtijd": null,
-  "Locatie": null,
-  "Status": "Gepland",
-  "Voortouwnaam": "vaste commissie voor Financiën",
-  "Voortouwafkorting": "FIN",
-  "Besloten": false,
-  "Noot": "Leden die wensen deel te nemen aan het commissiedebat wordt verzocht zich aan te melden via het tabblad deelnemers bij de activiteit in Parlis.",
-  "agendapunten": [
-   {
-    "volgorde": 1,
-    "onderwerp": "*Indicatieve spreektijd per fractie 4 minuten*",
-    "noot": null,
-    "stukken": []
-   },
-   {
-    "volgorde": 2,
-    "onderwerp": "Brieven vanaf februari 2026 (start kabinet-Jetten)",
-    "noot": null,
-    "stukken": [
-     {
-      "kamerstuk": "32800-93",
-      "soort": "Brief regering",
-      "datum": "2026-06-22",
-      "onderwerp": "Stand van zaken toezeggingen autobelastingen",
-      "ondertekenaar": "E. Eerenberg",
-      "functie": "staatssecretaris van Financiën",
-      "zaak": "2026Z14023",
-      "document": "2026D31448",
-      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z14023&did=2026D31448"
-     }
-    ]
-   },
-   {
-    "volgorde": 3,
-    "onderwerp": "Brieven in het Kamerstukdossier \"Kabinetsaanpak Klimaatbeleid\" (32813) uit de periode december 2020 - juli 2023",
-    "noot": null,
-    "stukken": [
-     {
-      "kamerstuk": "32813-1081",
-      "soort": "Brief regering",
-      "datum": "2022-07-01",
-      "onderwerp": "Hoofdlijnen Betalen naar Gebruik",
-      "ondertekenaar": "M.L.A. van Rij",
-      "functie": "staatssecretaris van Financiën",
-      "zaak": "2022Z13846",
-      "document": "2022D28577",
-      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2022Z13846&did=2022D28577"
-     },
-     {
-      "kamerstuk": "32813-1406",
-      "soort": "Brief regering",
-      "datum": "2024-06-21",
-      "onderwerp": "Hand aan de kraan analyse 2024 - stimulering elektrische auto's",
-      "ondertekenaar": "M.L.A. van Rij",
-      "functie": "staatssecretaris van Financiën",
-      "zaak": "2024Z11102",
-      "document": "2024D26452",
-      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2024Z11102&did=2024D26452"
-     },
-     {
-      "kamerstuk": "32813-1290",
-      "soort": "Brief regering",
-      "datum": "2023-07-14",
-      "onderwerp": "Stimuleringsbeleid emissievrije personenauto's - \"hand aan de kraan\" analyse 2023 ",
-      "ondertekenaar": "M.L.A. van Rij",
-      "functie": "staatssecretaris van Financiën",
-      "zaak": "2023Z13737",
-      "document": "2023D32788",
-      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2023Z13737&did=2023D32788"
-     },
-     {
-      "kamerstuk": "32813-1179",
-      "soort": "Brief regering",
-      "datum": "2023-03-20",
-      "onderwerp": "Tussenevaluatie fiscale regelingen emissieloze voertuigen en plug-in-hybrides",
-      "ondertekenaar": "M.L.A. van Rij",
-      "functie": "staatssecretaris van Financiën",
-      "zaak": "2023Z04703",
-      "document": "2023D11141",
-      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2023Z04703&did=2023D11141"
-     },
-     {
-      "kamerstuk": "32813-1080",
-      "soort": "Brief regering",
-      "datum": "2022-07-07",
-      "onderwerp": "HADK-analyse emissievrije personenauto's 2022",
-      "ondertekenaar": "M.L.A. van Rij",
-      "functie": "staatssecretaris van Financiën",
-      "zaak": "2022Z14561",
-      "document": "2022D29961",
-      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2022Z14561&did=2022D29961"
-     },
-     {
-      "kamerstuk": "32813-648",
-      "soort": "Brief regering",
-      "datum": "2020-12-17",
-      "onderwerp": "Eindrapportages onderzoek betalen naar gebruik",
-      "ondertekenaar": "J.A. Vijlbrief",
-      "functie": "staatssecretaris van Financiën",
-      "zaak": "2020Z25390",
-      "document": "2020D53298",
-      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020Z25390&did=2020D53298"
-     },
-     {
-      "kamerstuk": "32813-650",
-      "soort": "Brief regering",
-      "datum": "2020-12-17",
-      "onderwerp": "MKBA Betalen naar Gebruik",
-      "ondertekenaar": "J.A. Vijlbrief",
-      "functie": "staatssecretaris van Financiën",
-      "zaak": "2020Z25389",
-      "document": "2020D53296",
-      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020Z25389&did=2020D53296"
-     },
-     {
-      "kamerstuk": "32813-815",
-      "soort": "Brief regering",
-      "datum": "2021-07-14",
-      "onderwerp": "Stand van zaken 'Hand aan de kraan' analyse 2021 - fiscale stimulering emissievrije personenauto's",
-      "ondertekenaar": "J.A. Vijlbrief",
-      "functie": "staatssecretaris van Financiën",
-      "zaak": "2021Z13706",
-      "document": "2021D29195",
-      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2021Z13706&did=2021D29195"
-     }
-    ]
-   },
-   {
-    "volgorde": 4,
-    "onderwerp": "Brieven in het Kamerstukdossier \"Maatregelen op het gebied van autobelastingen (“Autobrief”)\" (32800) uit de periode december 2020 - juli 2025",
-    "noot": null,
-    "stukken": [
-     {
-      "kamerstuk": "32800-74",
-      "soort": "Brief regering",
-      "datum": "2021-04-09",
-      "onderwerp": "Toezegging gedaan tijdens het algemeen overleg Autobelastingen van 4 november 2020, over de Keuzewijzer Autobelastingen",
-      "ondertekenaar": "J.A. Vijlbrief",
-      "functie": "staatssecretaris van Financiën",
-      "zaak": "2021Z05681",
-      "document": "2021D12532",
-      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2021Z05681&did=2021D12532"
-     },
-     {
-      "kamerstuk": "32800-76",
-      "soort": "Brief regering",
-      "datum": "2022-07-01",
-      "onderwerp": "Evaluatierapport 'Bijzondere regelingen MRB en BPM' ",
-      "ondertekenaar": "M.L.A. van Rij",
-      "functie": "staatssecretaris van Financiën",
-      "zaak": "2022Z13803",
-      "document": "2022D28474",
-      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2022Z13803&did=2022D28474"
-     },
-     {
-      "kamerstuk": "32800-80",
-      "soort": "Brief regering",
-      "datum": "2023-04-20",
-      "onderwerp": "Stand van zaken versterking handhaving op de bpm parallelimport",
-      "ondertekenaar": "M.L.A. van Rij",
-      "functie": "staatssecretaris van Financiën",
-      "zaak": "2023Z07358",
-      "document": "2023D17257",
-      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2023Z07358&did=2023D17257"
-     },
-     {
-      "kamerstuk": "32800-73",
-      "soort": "Brief regering",
-      "datum": "2021-02-12",
-      "onderwerp": "Beschouwing over de import van gebruikte motorrijtuigen",
-      "ondertekenaar": "J.A. Vijlbrief",
-      "functie": "staatssecretaris van Financiën",
-      "zaak": "2021Z03089",
-      "document": "2021D06746",
-      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2021Z03089&did=2021D06746"
-     },
-     {
-      "kamerstuk": "32800-77",
-      "soort": "Brief regering",
-      "datum": "2022-07-01",
-      "onderwerp": "Onderzoek gedragseffecten rond de overstap van NEDC naar WLTP voor de bpm",
-      "ondertekenaar": "M.L.A. van Rij",
-      "functie": "staatssecretaris van Financiën",
-      "zaak": "2022Z13806",
-      "document": "2022D28480",
-      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2022Z13806&did=2022D28480"
-     },
-     {
-      "kamerstuk": "32800-75",
-      "soort": "Brief regering",
-      "datum": "2022-06-03",
-      "onderwerp": "Onderzoek MIA uitstootvrije personenautotaxi’s en taxibussen",
-      "ondertekenaar": "M.L.A. van Rij",
-      "functie": "staatssecretaris van Financiën",
-      "zaak": "2022Z11184",
-      "document": "2022D22984",
-      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2022Z11184&did=2022D22984"
-     },
-     {
-      "kamerstuk": "32800-79",
-      "soort": "Brief regering",
-      "datum": "2022-11-17",
-      "onderwerp": "Onderzoek naar effecten van hoofdvarianten betalen naar gebruik in de autobelastingen",
-      "ondertekenaar": "M.L.A. van Rij",
-      "functie": "staatssecretaris van Financiën",
-      "zaak": "2022Z22313",
-      "document": "2022D48118",
-      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2022Z22313&did=2022D48118"
-     },
-     {
-      "kamerstuk": "32800-89",
-      "soort": "Brief regering",
-      "datum": "2025-07-11",
-      "onderwerp": "De auto rijdt door: contourenbrief hervorming autobelastingen",
-      "ondertekenaar": "T. van Oostenbruggen",
-      "functie": "staatssecretaris van Financiën",
-      "zaak": "2025Z14578",
-      "document": "2025D33385",
-      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025Z14578&did=2025D33385"
-     },
-     {
-      "kamerstuk": "32800-78",
-      "soort": "Brief regering",
-      "datum": "2022-09-30",
-      "onderwerp": "Onderzoek inzake de belasting van personenauto’s en motorrijwielen",
-      "ondertekenaar": "M.L.A. van Rij",
-      "functie": "staatssecretaris van Financiën",
-      "zaak": "2022Z18302",
-      "document": "2022D38877",
-      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2022Z18302&did=2022D38877"
-     }
-    ]
-   },
-   {
-    "volgorde": 5,
-    "onderwerp": "Brieven in het Kamerstukdossier \"Mobiliteitsbeleid\" (31305) uit de periode januari 2023 - juni 2024",
-    "noot": null,
-    "stukken": [
-     {
-      "kamerstuk": "31305-461",
-      "soort": "Brief regering",
-      "datum": "2024-05-15",
-      "onderwerp": "Invulling aan de motie van het lid Van Ginneken over onderzoeken hoe de deelauto nader gestimuleerd kan worden binnen bestaande groene fiscale regelingen voor werkgevers (Kamerstuk 31305-422)",
-      "ondertekenaar": "M.L.A. van Rij",
-      "functie": "staatssecretaris van Financiën",
-      "zaak": "2024Z08286",
-      "document": "2024D19373",
-      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2024Z08286&did=2024D19373"
-     },
-     {
-      "kamerstuk": "31305-382",
-      "soort": "Brief regering",
-      "datum": "2023-01-19",
-      "onderwerp": "Onderzoek naar oplossingsrichtingen kilometerregistratie Betalen naar Gebruik en burgerpeiling",
-      "ondertekenaar": "M.L.A. van Rij",
-      "functie": "staatssecretaris van Financiën",
-      "zaak": "2023Z00641",
-      "document": "2023D01526",
-      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2023Z00641&did=2023D01526"
-     },
-     {
-      "kamerstuk": "31305-409",
-      "soort": "Brief regering",
-      "datum": "2023-06-26",
-      "onderwerp": "Aanvullende onderzoeksrapporten Betalen naar Gebruik",
-      "ondertekenaar": "M.L.A. van Rij",
-      "functie": "staatssecretaris van Financiën",
-      "zaak": "2023Z11922",
-      "document": "2023D28352",
-      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2023Z11922&did=2023D28352"
-     },
-     {
-      "kamerstuk": "31305-467",
-      "soort": "Brief regering",
-      "datum": "2024-06-13",
-      "onderwerp": "Marktverkenning emissievrije bestelauto's",
-      "ondertekenaar": "M.L.A. van Rij",
-      "functie": "staatssecretaris van Financiën",
-      "zaak": "2024Z10482",
-      "document": "2024D24705",
-      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2024Z10482&did=2024D24705"
-     },
-     {
-      "kamerstuk": "31305-415",
-      "soort": "Brief regering",
-      "datum": "2023-09-07",
-      "onderwerp": "Onderzoeken Betalen naar Gebruik",
-      "ondertekenaar": "M.L.A. van Rij",
-      "functie": "staatssecretaris van Financiën",
-      "zaak": "2023Z14842",
-      "document": "2023D35840",
-      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2023Z14842&did=2023D35840"
-     }
-    ]
-   },
-   {
-    "volgorde": 6,
-    "onderwerp": "Brieven in overige Kamerstukdossiers uit de periode april 2023 - juni 2025",
-    "noot": null,
-    "stukken": [
-     {
-      "kamerstuk": "36202-138",
-      "soort": "Brief regering",
-      "datum": "2023-04-21",
-      "onderwerp": "Certificeringen en ramingstoelichtingen maatregelen april 2023",
-      "ondertekenaar": "S.A.M. Kaag",
-      "functie": "minister van Financiën",
-      "zaak": "2023Z07435",
-      "document": "2023D17456",
-      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2023Z07435&did=2023D17456"
-     },
-     {
-      "kamerstuk": "36418-147",
-      "soort": "Brief regering",
-      "datum": "2024-06-20",
-      "onderwerp": "Toepassen laag schorsingstarief kamperauto",
-      "ondertekenaar": "M.L.A. van Rij",
-      "functie": "staatssecretaris van Financiën",
-      "zaak": "2024Z10975",
-      "document": "2024D26090",
-      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2024Z10975&did=2024D26090"
-     },
-     {
-      "kamerstuk": "32140-260",
-      "soort": "Brief regering",
-      "datum": "2025-06-24",
-      "onderwerp": "Goedkeurend beleid bpm - emissievrije bijzondere personenauto's en emissievrije motorrijwielen",
-      "ondertekenaar": "T. van Oostenbruggen",
-      "functie": "staatssecretaris van Financiën",
-      "zaak": "2025Z13069",
-      "document": "2025D29595",
-      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025Z13069&did=2025D29595"
-     }
-    ]
-   },
-   {
-    "volgorde": 7,
-    "onderwerp": "Voorkomen dubbele energiebelasting bij thuisbatterijen",
-    "noot": null,
-    "stukken": [
-     {
-      "kamerstuk": null,
-      "soort": "Brief regering",
-      "datum": "2026-12-07",
-      "onderwerp": "Voorkomen dubbele energiebelasting bij thuisbatterijen",
-      "ondertekenaar": "E. Eerenberg",
-      "functie": "staatssecretaris van Financiën",
-      "zaak": "2026Z27556",
-      "document": "2026D63848",
-      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z27556&did=2026D63848"
-     }
-    ]
-   }
-  ],
-  "agendaGewijzigd": "2026-12-11",
-  "bewindspersonen": [],
-  "ministeries": [
-   "Financiën"
-  ],
-  "voorzitter": null,
-  "deelnemers": [],
-  "zaal": null,
-  "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2023A04988",
-  "sectoren": [
-   "financien"
   ]
  },
  {
