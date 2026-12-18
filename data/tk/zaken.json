@@ -696,6 +696,67 @@
   }
  },
  {
+  "id": "3bedacd2-5fcb-41cb-af91-3fe7db218d78",
+  "nummer": "2026Z29079",
+  "soort": "Motie",
+  "titel": "Wijziging van de Omgevingswet (spoedwet vervangen omgevingswaarden stikstofdepositie door omgevingswaarden stikstofemissie)",
+  "onderwerp": "Gewijzigde motie van de leden Bromet en Dassen over een verplicht groeiend aandeel biologische producten in de afzet van ketenpartijen (t.v.v. 37052-31)",
+  "citeertitel": null,
+  "gestartOp": "2026-12-17",
+  "vergaderjaar": "2026-2027",
+  "afgedaan": true,
+  "kabinetsappreciatie": "Niet beschikbaar bij gewijzigde moties en/of amendementen",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 37052,
+    "toevoeging": null,
+    "titel": "Wijziging van de Omgevingswet (spoedwet vervangen omgevingswaarden stikstofdepositie door omgevingswaarden stikstofemissie)"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "L. Bromet",
+    "fractie": "PRO",
+    "relatie": "Indiener"
+   },
+   {
+    "naam": "L.A.J.M. Dassen",
+    "fractie": "Volt",
+    "relatie": "Medeindiener"
+   }
+  ],
+  "ministerie": null,
+  "besluiten": [
+   {
+    "soort": "Stemmen - aangenomen",
+    "tekst": "Aangenomen.",
+    "stemmingssoort": "Met handopsteken",
+    "datum": "2026-12-17",
+    "stemmen": []
+   }
+  ],
+  "uitslag": "aangenomen",
+  "stemtelling": null,
+  "sectoren": [
+   "natuur-stikstof-landbouw",
+   "ruimte-mobiliteit"
+  ],
+  "document": "2026D67847",
+  "docId": "36bd5bdc-1098-4bda-89a3-cce835e777bb",
+  "bestand": "DOCX",
+  "volgnummer": 48,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z29079&did=2026D67847",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z29079",
+  "ingediendBij": {
+   "Nummer": "2026A09593",
+   "Soort": "Plenair debat (wetgeving)",
+   "Onderwerp": "Wijziging van de Omgevingswet (spoedwet vervangen omgevingswaarden stikstofdepositie door omgevingswaarden stikstofemissie) (37052) (antwoord 1e termijn en rest)",
+   "Datum": "2026-12-17T10:16:00+01:00",
+   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A09593"
+  }
+ },
+ {
   "id": "fb225b61-c6b1-469c-be63-4f24a3a32350",
   "nummer": "2026Z29093",
   "soort": "Motie",
@@ -1063,6 +1124,62 @@
    "Onderwerp": "Debat over energiearmoede",
    "Datum": "2026-12-17T15:00:00+01:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A08334"
+  }
+ },
+ {
+  "id": "77d31a98-a4e4-43f6-b0e9-6e646b957e37",
+  "nummer": "2026Z29073",
+  "soort": "Motie",
+  "titel": "Wijziging van de Omgevingswet (spoedwet vervangen omgevingswaarden stikstofdepositie door omgevingswaarden stikstofemissie)",
+  "onderwerp": "Gewijzigde motie van het lid Van der Plas over bedrijfsnormen baseren op de resterende landelijke reductieopgave (t.v.v. 37052-38)",
+  "citeertitel": null,
+  "gestartOp": "2026-12-17",
+  "vergaderjaar": "2026-2027",
+  "afgedaan": true,
+  "kabinetsappreciatie": "Niet beschikbaar bij gewijzigde moties en/of amendementen",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 37052,
+    "toevoeging": null,
+    "titel": "Wijziging van de Omgevingswet (spoedwet vervangen omgevingswaarden stikstofdepositie door omgevingswaarden stikstofemissie)"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "C.A.M. van der Plas",
+    "fractie": "BBB",
+    "relatie": "Indiener"
+   }
+  ],
+  "ministerie": null,
+  "besluiten": [
+   {
+    "soort": "Stemmen - verworpen",
+    "tekst": "Verworpen.",
+    "stemmingssoort": "Met handopsteken",
+    "datum": "2026-12-17",
+    "stemmen": []
+   }
+  ],
+  "uitslag": "verworpen",
+  "stemtelling": null,
+  "sectoren": [
+   "natuur-stikstof-landbouw",
+   "ruimte-mobiliteit"
+  ],
+  "document": "2026D67828",
+  "docId": "85285513-f0ef-40a3-a816-a9b192447304",
+  "bestand": "DOCX",
+  "volgnummer": 49,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z29073&did=2026D67828",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z29073",
+  "ingediendBij": {
+   "Nummer": "2026A09593",
+   "Soort": "Plenair debat (wetgeving)",
+   "Onderwerp": "Wijziging van de Omgevingswet (spoedwet vervangen omgevingswaarden stikstofdepositie door omgevingswaarden stikstofemissie) (37052) (antwoord 1e termijn en rest)",
+   "Datum": "2026-12-17T10:16:00+01:00",
+   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A09593"
   }
  },
  {
@@ -1589,7 +1706,13 @@
   "afgedaan": true,
   "kabinetsappreciatie": "Niet beschikbaar bij gewijzigde moties en/of amendementen",
   "behandelstatus": null,
-  "dossiers": [],
+  "dossiers": [
+   {
+    "nummer": 29023,
+    "toevoeging": null,
+    "titel": "Voorzienings- en leveringszekerheid energie"
+   }
+  ],
   "indieners": [
    {
     "naam": "D.J. van den Berg",
@@ -1630,7 +1753,7 @@
   "document": "2026D67378",
   "docId": "9907ce41-84c3-47e2-a2e7-46cbf14e38b7",
   "bestand": "DOCX",
-  "volgnummer": null,
+  "volgnummer": 781,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z28942&did=2026D67378",
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z28942",
   "ingediendBij": null
@@ -1689,6 +1812,62 @@
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z29002&did=2026D67511",
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z29002",
   "vervangt": "2026Z28893"
+ },
+ {
+  "id": "17c84719-939f-4210-bbeb-dcdf891bd820",
+  "nummer": "2026Z29060",
+  "soort": "Motie",
+  "titel": "Wijziging van de Omgevingswet (spoedwet vervangen omgevingswaarden stikstofdepositie door omgevingswaarden stikstofemissie)",
+  "onderwerp": "Gewijzigde motie van het lid Beckerman over een prioriteitskader om voorrang te geven aan projecten met een maatschappelijk belang (t.v.v. 37052-41)",
+  "citeertitel": null,
+  "gestartOp": "2026-12-17",
+  "vergaderjaar": "2026-2027",
+  "afgedaan": true,
+  "kabinetsappreciatie": "Niet beschikbaar bij gewijzigde moties en/of amendementen",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 37052,
+    "toevoeging": null,
+    "titel": "Wijziging van de Omgevingswet (spoedwet vervangen omgevingswaarden stikstofdepositie door omgevingswaarden stikstofemissie)"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "S.M. Beckerman",
+    "fractie": "SP",
+    "relatie": "Indiener"
+   }
+  ],
+  "ministerie": null,
+  "besluiten": [
+   {
+    "soort": "Stemmen - verworpen",
+    "tekst": "Verworpen.",
+    "stemmingssoort": "Met handopsteken",
+    "datum": "2026-12-17",
+    "stemmen": []
+   }
+  ],
+  "uitslag": "verworpen",
+  "stemtelling": null,
+  "sectoren": [
+   "natuur-stikstof-landbouw",
+   "ruimte-mobiliteit"
+  ],
+  "document": "2026D67747",
+  "docId": "f8eebeef-8684-41be-bec1-e83b6650e297",
+  "bestand": "DOCX",
+  "volgnummer": 50,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z29060&did=2026D67747",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z29060",
+  "ingediendBij": {
+   "Nummer": "2026A09593",
+   "Soort": "Plenair debat (wetgeving)",
+   "Onderwerp": "Wijziging van de Omgevingswet (spoedwet vervangen omgevingswaarden stikstofdepositie door omgevingswaarden stikstofemissie) (37052) (antwoord 1e termijn en rest)",
+   "Datum": "2026-12-17T10:16:00+01:00",
+   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A09593"
+  }
  },
  {
   "id": "4a2a747b-48af-474a-b4f3-e03e1edcc557",
