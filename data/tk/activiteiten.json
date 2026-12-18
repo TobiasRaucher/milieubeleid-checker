@@ -3142,7 +3142,13 @@
    "Binnenlandse Zaken en Koninkrijksrelaties"
   ],
   "voorzitter": null,
-  "deelnemers": [],
+  "deelnemers": [
+   {
+    "naam": "A. Kisteman",
+    "fractie": "VVD",
+    "functie": "Tweede Kamerlid"
+   }
+  ],
   "zaal": "Suze Groenewegzaal",
   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A09531",
   "sectoren": [
@@ -3992,7 +3998,7 @@
     "noot": null,
     "stukken": [
      {
-      "kamerstuk": null,
+      "kamerstuk": "31409-521",
       "soort": "Brief regering",
       "datum": "2026-12-04",
       "onderwerp": "Vlootvernieuwing Rijksrederij",
@@ -5026,14 +5032,9 @@
    {
     "naam": "E. Boekholt-O’Sullivan",
     "functie": "minister van Volkshuisvesting en Ruimtelijke Ordening"
-   },
-   {
-    "naam": "J. van Essen",
-    "functie": "minister van Landbouw, Visserij, Voedselzekerheid en Natuur"
    }
   ],
   "ministeries": [
-   "Landbouw, Visserij, Voedselzekerheid en Natuur",
    "Volkshuisvesting en Ruimtelijke Ordening"
   ],
   "voorzitter": null,
@@ -5716,7 +5717,7 @@
     "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z28516&did=2026D66196"
    },
    {
-    "volgorde": 15,
+    "volgorde": 14,
     "onderwerp": "Appreciatie van de motie van het lid Van der Plas over stijging van de vrachttarieven gelijktrekken met de indexatie onder de huidige Waddenveerconcessie (Kamerstuk 37020-A-31)",
     "noot": null,
     "zaken": [
@@ -5728,10 +5729,10 @@
     "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z28615&did=2026D66433"
    }
   ],
-  "puntenTotaal": 15,
+  "puntenTotaal": 14,
   "bewindspersonen": [],
   "voorzitter": null,
-  "agendaGewijzigd": "2026-12-17",
+  "agendaGewijzigd": "2026-12-18",
   "deelnemers": [],
   "zaal": null,
   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A06801",
@@ -8076,7 +8077,7 @@
    {
     "volgorde": 29,
     "onderwerp": "Activiteiten van de commissie",
-    "noot": "- wo 16-12-2026 12.00 - 12.00 Inbreng feitelijke vragen Nationaal Programma Defensie Industrie en Innovatie\n- wo 16-12-2026 12.45 - 13.45 Gesprek Presentatie rapport Impact van inzet van kernwapens\n- do 17-12-2026 10.45 - 11.15 Procedurevergadering\n- vr 15-01-2027 10.00 - 12.00 Werkbezoek Gemeente Weert\n- do 21-01-2027 10.45 - 11.15 Procedurevergadering\n- wo 27-01-2027 12.00 - 14.15 Rondetafelgesprek Risico's en regulering van onbemenste systemen en AI\n- wo 03-02-2027 10.00 - 13.00 Commissiedebat Europese Defensiesamenwerking, RBZ Defensie en NAVO Defensie ministeriële\n- do 04-02-2027 10.45 - 11.15 Procedurevergadering\n- di 09-02-2027 17.00 - 17.45 Strategische procedurevergadering\n- ma 15-02-2027 10.00 - 15.30 Notaoverleg Nationaal Programma Defensie Industrie en Innovatie\n- wo 17-02-2027 12.30 - 13.30 Technische briefing Militaire dreigingen op de Noordzee\n- do 18-02-2027 09.45 - 10.15 Procedurevergadering (afwijkende tijd)\n- do 04-03-2027 14.00 - 14.30 Procedurevergadering\n- vr 05-03-2027 10.00 - 16.00 Werkbezoek Zeeland\n- do 18-03-2027 14.00 - 14.30 Procedurevergadering\n- do 01-04-2027 14.00 - 14.30 Procedurevergadering\n- zo 04-04 t/m di 06-04 Werkbezoek Interparlementaire conferentie EU buitenland- en defensiebeleid (IPC GBVB/GVDB) in Litouwen\n- do 15-04-2027 14.00 - 14.30 Procedurevergadering\n- do 13-05-2027 14.00 - 14.30 Procedurevergadering\n- do 27-05-2027 14.00 - 14.30 Procedurevergadering\n- do 10-06-2027 14.00 - 14.30 Procedurevergadering\n- do 24-06-2027 14.00 - 14.30 Procedurevergadering\n- do 08-07-2027 14.00 - 14.30 Procedurevergadering\n(On)geplande (plenaire) activiteiten​\n- Werkbezoek Oirschot (2027)\n- Commissiedebat Europese veiligheidsarchitectuur\n- Commissiedebat Materieel\n- Commissiedebat Personeel\n- Commisiedebat Kustwacht Caribisch gebied\n- Tweeminutendebat Voortgang en evaluatie missies\n- Commissiedebat Risico's en regulering van onbemenste systemen en AI\n- Commissiedebat Veiligheid en integriteit",
+    "noot": "- wo 16-12-2026 12.00 - 12.00 Inbreng feitelijke vragen Nationaal Programma Defensie Industrie en Innovatie\n- wo 16-12-2026 12.45 - 13.45 Gesprek Presentatie rapport Impact van inzet van kernwapens\n- do 17-12-2026 10.45 - 11.15 Procedurevergadering\n- vr 15-01-2027 10.00 - 12.00 Werkbezoek Gemeente Weert\n- do 21-01-2027 10.45 - 11.15 Procedurevergadering\n- wo 27-01-2027 12.00 - 14.00 Rondetafelgesprek Risico's en regulering van onbemenste systemen en AI\n- do 28-01-2027 11.15 - 12.00 Gesprek Middelbare Defensievorming\n- wo 03-02-2027 10.00 - 13.00 Commissiedebat Europese Defensiesamenwerking, RBZ Defensie en NAVO Defensie ministeriële\n- do 04-02-2027 10.45 - 11.15 Procedurevergadering\n- di 09-02-2027 17.00 - 17.45 Strategische procedurevergadering\n- ma 15-02-2027 10.00 - 15.30 Notaoverleg Nationaal Programma Defensie Industrie en Innovatie\n- wo 17-02-2027 12.30 - 13.30 Technische briefing Militaire dreigingen op de Noordzee\n- do 18-02-2027 09.45 - 10.15 Procedurevergadering (afwijkende tijd)\n- do 04-03-2027 14.00 - 14.30 Procedurevergadering\n- vr 05-03-2027 10.00 - 16.00 Werkbezoek Zeeland\n- do 18-03-2027 14.00 - 14.30 Procedurevergadering\n- do 01-04-2027 14.00 - 14.30 Procedurevergadering\n- zo 04-04 t/m di 06-04 Werkbezoek Interparlementaire conferentie EU buitenland- en defensiebeleid (IPC GBVB/GVDB) in Litouwen\n- do 15-04-2027 14.00 - 14.30 Procedurevergadering\n- do 13-05-2027 14.00 - 14.30 Procedurevergadering\n- do 27-05-2027 14.00 - 14.30 Procedurevergadering\n- do 10-06-2027 14.00 - 14.30 Procedurevergadering\n- do 24-06-2027 14.00 - 14.30 Procedurevergadering\n- do 08-07-2027 14.00 - 14.30 Procedurevergadering\n(On)geplande (plenaire) activiteiten​\n- Werkbezoek Oirschot (2027)\n- Commissiedebat Europese veiligheidsarchitectuur\n- Commissiedebat Materieel\n- Commissiedebat Personeel\n- Commisiedebat Kustwacht Caribisch gebied\n- Tweeminutendebat Voortgang en evaluatie missies\n- Commissiedebat Risico's en regulering van onbemenste systemen en AI\n- Commissiedebat Veiligheid en integriteit\n- Technische briefing digitale aspecten Wet op de defensiegereedheid (in te plannen na ontvangst nota n.a.v. het verslag)\n- Technische briefing effecten Wet op de defensiegereedheid op de Omgevingswet en andere aspecten uit de ruimtelijke ordening (in te plannen na ontvangst nota n.a.v. het verslag)",
     "zaken": [],
     "besluiten": [],
     "voorstel": true,
@@ -8087,7 +8088,7 @@
   "puntenTotaal": 29,
   "bewindspersonen": [],
   "voorzitter": null,
-  "agendaGewijzigd": "2026-12-17",
+  "agendaGewijzigd": "2026-12-18",
   "deelnemers": [],
   "zaal": null,
   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A04473",
@@ -9500,7 +9501,7 @@
     ],
     "voorstel": false,
     "stukken": [],
-    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z26677&did=2026D61751"
+    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z26677&did=2026D66808"
    },
    {
     "volgorde": 8,

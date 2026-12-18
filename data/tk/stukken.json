@@ -3039,14 +3039,20 @@
   "bestand": "DOCX",
   "soort": "Brief regering",
   "datum": "2026-12-04",
-  "titel": null,
+  "titel": "Kabinetsaanpak Klimaatbeleid",
   "onderwerp": "Kabinetsreactie IBO nieuwe energie",
   "zaak": "2026Z27485",
   "ministerie": "Volkshuisvesting en Ruimtelijke Ordening",
   "ondertekenaar": "E. Boekholt-O’Sullivan",
   "functie": "minister van Volkshuisvesting en Ruimtelijke Ordening",
-  "kamerstuk": null,
-  "dossiers": [],
+  "kamerstuk": "32813-1602",
+  "dossiers": [
+   {
+    "nummer": 32813,
+    "toevoeging": null,
+    "titel": "Kabinetsaanpak Klimaatbeleid"
+   }
+  ],
   "sectoren": [
    "klimaat-energie"
   ],
