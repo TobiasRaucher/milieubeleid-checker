@@ -2288,6 +2288,42 @@
   "besluitenlijst": null
  },
  {
+  "Id": "693307f7-f41f-4089-8892-16966d96b854",
+  "Nummer": "2026A07322",
+  "Soort": "Commissiedebat",
+  "Onderwerp": "Raad Algemene Zaken 20 april 2027",
+  "Datum": "2027-04-15T18:00:00+02:00",
+  "Aanvangstijd": "2027-04-15T18:00:00+02:00",
+  "Eindtijd": "2027-04-15T20:00:00+02:00",
+  "Locatie": null,
+  "Status": "Gepland",
+  "Voortouwnaam": "vaste commissie voor Europese Zaken",
+  "Voortouwafkorting": "EU",
+  "Besloten": false,
+  "Noot": null,
+  "agendapunten": [
+   {
+    "volgorde": 1,
+    "onderwerp": "Geannoteerde agenda Raad Algemene Zaken 20 april 2027",
+    "noot": "Nog te ontvangen.",
+    "stukken": []
+   }
+  ],
+  "agendaGewijzigd": "2026-10-09",
+  "bewindspersonen": [],
+  "ministeries": [],
+  "voorzitter": {
+   "naam": "R.F. van Meetelen",
+   "fractie": "PVV"
+  },
+  "deelnemers": [],
+  "zaal": "Wttewaall van Stoetwegenzaal",
+  "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A07322",
+  "sectoren": [
+   "europa"
+  ]
+ },
+ {
   "Id": "2d86bfbe-8a59-4120-829a-710ece3f8b08",
   "Nummer": "2026A08628",
   "Soort": "Commissiedebat",
@@ -2671,42 +2707,6 @@
    "ruimte-mobiliteit"
   ],
   "besluitenlijst": null
- },
- {
-  "Id": "693307f7-f41f-4089-8892-16966d96b854",
-  "Nummer": "2026A07322",
-  "Soort": "Commissiedebat",
-  "Onderwerp": "Raad Algemene Zaken 20 april 2027",
-  "Datum": "2027-04-01T10:30:00+02:00",
-  "Aanvangstijd": "2027-04-01T10:30:00+02:00",
-  "Eindtijd": "2027-04-01T12:30:00+02:00",
-  "Locatie": null,
-  "Status": "Gepland",
-  "Voortouwnaam": "vaste commissie voor Europese Zaken",
-  "Voortouwafkorting": "EU",
-  "Besloten": false,
-  "Noot": null,
-  "agendapunten": [
-   {
-    "volgorde": 1,
-    "onderwerp": "Geannoteerde agenda Raad Algemene Zaken 20 april 2027",
-    "noot": "Nog te ontvangen.",
-    "stukken": []
-   }
-  ],
-  "agendaGewijzigd": "2026-10-09",
-  "bewindspersonen": [],
-  "ministeries": [],
-  "voorzitter": {
-   "naam": "R.F. van Meetelen",
-   "fractie": "PVV"
-  },
-  "deelnemers": [],
-  "zaal": "Klompézaal",
-  "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A07322",
-  "sectoren": [
-   "europa"
-  ]
  },
  {
   "Id": "ff27f810-56b2-4c72-9fab-4df68d4098f4",
@@ -13446,7 +13446,7 @@
     ],
     "voorstel": false,
     "stukken": [],
-    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z25988&did=2026D60224"
+    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z25988&did=2026D68359"
    },
    {
     "volgorde": 8,
@@ -13460,7 +13460,7 @@
     ],
     "voorstel": false,
     "stukken": [],
-    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z25952&did=2026D60114"
+    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z25952&did=2026D68366"
    },
    {
     "volgorde": 22,
