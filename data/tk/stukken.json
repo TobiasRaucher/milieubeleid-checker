@@ -1,5 +1,97 @@
 [
  {
+  "id": "2026D68336",
+  "docId": "b34688b0-42ab-4b23-af24-bfba3f4d5a32",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-21",
+  "titel": null,
+  "onderwerp": "Ontwerpprogramma's onder de omgevingswet NWP, SGBP, ORBP en BOG",
+  "zaak": "2026Z29247",
+  "ministerie": "Infrastructuur en Waterstaat",
+  "ondertekenaar": "V.P.G. Karremans",
+  "functie": "minister van Infrastructuur en Waterstaat",
+  "kamerstuk": null,
+  "dossiers": [],
+  "sectoren": [
+   "ruimte-mobiliteit"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z29247&did=2026D68336",
+  "bijlagen": [
+   {
+    "id": "2026D68346",
+    "titel": "Beslisnota bij Kamerbrief over ontwerpprogramma's onder de omgevingswet NWP, SGBP, ORBP en BOG",
+    "bestand": "PDF",
+    "docId": "9b39ab21-a728-4258-9a1d-ca6171095a56",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D68346"
+   },
+   {
+    "id": "2026D68342",
+    "titel": "Ontwerp programma Bodem, Ondergrond en Grondwater",
+    "bestand": "PDF",
+    "docId": "ccbde1ac-ac2c-4f32-a012-2008eb224aef",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D68342",
+    "rapport": true
+   },
+   {
+    "id": "2026D68341",
+    "titel": "Ontwerp Overstromingsrisicobeheerplan 2028-2033",
+    "bestand": "PDF",
+    "docId": "4dd1b86d-0c2a-47cd-a2b8-b6e7d28ff891",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D68341"
+   },
+   {
+    "id": "2026D68343",
+    "titel": "Ontwerp programma Bodem, Ondergrond en Grondwater - uitvoeringsparagraaf",
+    "bestand": "PDF",
+    "docId": "77b5370c-6cd1-4133-beac-50f95f14ae34",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D68343"
+   },
+   {
+    "id": "2026D68344",
+    "titel": "Ontwerp programma Bodem, Ondergrond en Grondwater Uitvoerbaarheidstoets Decentrale Overheden",
+    "bestand": "PDF",
+    "docId": "4ef93a57-01d7-455c-9280-f90ac48a6ae0",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D68344"
+   },
+   {
+    "id": "2026D68340",
+    "titel": "Ontwerp-Stroomgebiedbeheerplannen 2028-2033",
+    "bestand": "PDF",
+    "docId": "31c9bb76-da97-4f89-8f0d-d1c32936b0cc",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D68340"
+   },
+   {
+    "id": "2026D68339",
+    "titel": "Participatieverslag NWP",
+    "bestand": "PDF",
+    "docId": "b2199ff2-bf19-43ed-92a0-1ead551bb564",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D68339"
+   },
+   {
+    "id": "2026D68345",
+    "titel": "Plan-MER Programma Bodem, Ondergrond en Grondwater",
+    "bestand": "PDF",
+    "docId": "3bab9509-10a5-43d7-891e-410e2659b8b0",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D68345"
+   },
+   {
+    "id": "2026D68337",
+    "titel": "PlanMER NWP",
+    "bestand": "PDF",
+    "docId": "6d3ce73a-439a-4dd8-83eb-a1f390139f80",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D68337"
+   },
+   {
+    "id": "2026D68338",
+    "titel": "Voortoets en passende beoordeling voor Nationaal Water Programma 2028-2033",
+    "bestand": "PDF",
+    "docId": "b6a17d59-3248-4de9-b5eb-8074a6b77701",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D68338"
+   }
+  ]
+ },
+ {
   "id": "2026D67931",
   "docId": "ddee1833-8e10-4f20-b478-0564a0c260a2",
   "bestand": "DOCX",
@@ -13854,7 +13946,7 @@
   ]
  },
  {
-  "id": "kst-1276333",
+  "id": "kst-37035-J-A",
   "kamer": "Eerste Kamer",
   "soort": "Brief regering",
   "ekSoort": "Verslag",
@@ -13865,35 +13957,10 @@
   "ministerie": null,
   "ondertekenaar": null,
   "functie": null,
-  "kamerstuk": "37035 M-A",
+  "kamerstuk": "37035-J-A",
   "dossiers": [
    {
-    "nummer": "37035 M",
-    "toevoeging": null,
-    "titel": "Wijziging van de begrotingsstaat van het Klimaatfonds voor het jaar 2026 (wijziging samenhangende met de Miljoenennota)"
-   }
-  ],
-  "sectoren": [
-   "klimaat-energie"
-  ],
-  "link": "https://zoek.officielebekendmakingen.nl/kst-1276333.html"
- },
- {
-  "id": "kst-1276315",
-  "kamer": "Eerste Kamer",
-  "soort": "Brief regering",
-  "ekSoort": "Verslag",
-  "datum": "2026-10-27",
-  "titel": null,
-  "onderwerp": "Blanco verslag",
-  "zaak": null,
-  "ministerie": null,
-  "ondertekenaar": null,
-  "functie": null,
-  "kamerstuk": "37035 J-A",
-  "dossiers": [
-   {
-    "nummer": "37035 J",
+    "nummer": "37035-J",
     "toevoeging": null,
     "titel": "Wijziging van de begrotingsstaat van het Deltafonds voor het jaar 2026 (wijziging samenhangende met de Miljoenennota)"
    }
@@ -13901,7 +13968,32 @@
   "sectoren": [
    "water-adaptatie"
   ],
-  "link": "https://zoek.officielebekendmakingen.nl/kst-1276315.html"
+  "link": "https://zoek.officielebekendmakingen.nl/kst-37035-J-A.html"
+ },
+ {
+  "id": "kst-37035-M-A",
+  "kamer": "Eerste Kamer",
+  "soort": "Brief regering",
+  "ekSoort": "Verslag",
+  "datum": "2026-10-27",
+  "titel": null,
+  "onderwerp": "Blanco verslag",
+  "zaak": null,
+  "ministerie": null,
+  "ondertekenaar": null,
+  "functie": null,
+  "kamerstuk": "37035-M-A",
+  "dossiers": [
+   {
+    "nummer": "37035-M",
+    "toevoeging": null,
+    "titel": "Wijziging van de begrotingsstaat van het Klimaatfonds voor het jaar 2026 (wijziging samenhangende met de Miljoenennota)"
+   }
+  ],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": "https://zoek.officielebekendmakingen.nl/kst-37035-M-A.html"
  },
  {
   "id": "kst-1278094",
@@ -16972,6 +17064,16 @@
     "docId": "d2b47a54-8b58-4d4e-af2b-f10f7831cc24",
     "link": "https://www.tweedekamer.nl/downloads/document?id=2026D50174"
    }
+  ],
+  "besluiten": [
+   {
+    "datum": "2026-11-04",
+    "activiteit": "2026A04229",
+    "commissie": "LVVN",
+    "teksten": [
+     "Agenderen voor het commissiedebat Natuur op 9 december 2026."
+    ]
+   }
   ]
  },
  {
@@ -18009,7 +18111,7 @@
   ]
  },
  {
-  "id": "kst-1273577",
+  "id": "kst-32849-I",
   "kamer": "Eerste Kamer",
   "soort": "Brief regering",
   "ekSoort": "Brief",
@@ -18031,7 +18133,7 @@
   "sectoren": [
    "klimaat-energie"
   ],
-  "link": "https://zoek.officielebekendmakingen.nl/kst-1273577.html"
+  "link": "https://zoek.officielebekendmakingen.nl/kst-32849-I.html"
  },
  {
   "id": "2026D48879",

@@ -5117,7 +5117,7 @@
   "agendapunten": [
    {
     "volgorde": 1,
-    "onderwerp": "*Indicatieve spreektijd per fractie 4 minuten*",
+    "onderwerp": "*Spreektijd per fractie: 4 min (in eerste termijn)*",
     "noot": null,
     "stukken": []
    },
@@ -5194,7 +5194,7 @@
     ]
    }
   ],
-  "agendaGewijzigd": "2026-10-30",
+  "agendaGewijzigd": "2026-12-21",
   "bewindspersonen": [
    {
     "naam": "E. Heinen",
@@ -5944,7 +5944,7 @@
     "link": null
    },
    {
-    "volgorde": 18,
+    "volgorde": 22,
     "onderwerp": "Afronding Aanbesteding Uitvoerder Exportkredietverzekeringen (EKV)",
     "noot": null,
     "zaken": [
@@ -5956,10 +5956,10 @@
     "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z28863&did=2026D67152"
    }
   ],
-  "puntenTotaal": 21,
+  "puntenTotaal": 28,
   "bewindspersonen": [],
   "voorzitter": null,
-  "agendaGewijzigd": "2026-12-20",
+  "agendaGewijzigd": "2026-12-21",
   "deelnemers": [],
   "zaal": null,
   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A07994",
@@ -26663,8 +26663,10 @@
     "zaken": [
      "2026Z21819"
     ],
-    "besluiten": [],
-    "voorstel": true,
+    "besluiten": [
+     "Agenderen voor het commissiedebat Natuur op 9 december 2026."
+    ],
+    "voorstel": false,
     "stukken": [],
     "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z21819&did=2026D50173"
    },
