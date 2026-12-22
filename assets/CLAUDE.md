@@ -45,7 +45,7 @@ Een documentpagina staat in `PAGINAS` met `docPagina()`; daarmee is ook elk suba
   Kamer schrijft `37020 XIV`, dat wordt `37020-XIV`). Een toevoeging is een eigen dossier. De titel van de Tweede Kamer gaat voor; alleen een begroting wordt ingekort (`dossierTitel()`).
 - `#dossiers`: alle dossiers behalve die van een wetsvoorstel (`wet: true`); `#dossiers/<nummer>` van een wetsvoorstel gaat naar `#wetgeving/<nummer>`.
 - `#dossiers/<nummer>` opent de Tijdlijn (sinds 22 dec 2026, zie Onderwerpen): wat het nummer noemt, met de vergaderingen die het op de agenda hadden (`dossierOpAgenda()`).
-- `#dossiers/<nummer>?type=<param>`: de bestaande tabellen (`ONDERDELEN`, ook van de themapagina), beperkt tot het dossier. Bestanden is precies de som van die tabellen (`tests/regelstest.js`).
+- `#dossiers/<nummer>?type=<param>`: de bestaande tabellen (`ONDERDELEN`; een themapagina heeft `THEMADELEN`: de groepen en pagina's van het menu Documenten, `?type=<param>`), beperkt tot het dossier. Bestanden is precies de som van die tabellen (`tests/regelstest.js`).
 - De onderwerpen van een dossier komen uit zijn titel en nummer (`TH.dossier`), niet uit zijn bestanden.
 - `dossierRegel(d)` (kern.js) linkt een Kamerstuk in een uitgeklapte rij naar het dossier of het wetsvoorstel.
 - De bron is officielebekendmakingen.nl: tweedekamer.nl heeft geen pagina per dossier.
@@ -60,10 +60,10 @@ Een documentpagina staat in `PAGINAS` met `docPagina()`; daarmee is ook elk suba
 - `MRTags.tagsVoor(T, data)` geeft `TH.zaak`, `TH.stuk`, `TH.act`, ... : de tags die een rij toont. `TH.alle.zaak` enz. geeft tags en thema's:
   daarop kiezen de themapagina's, de filters en de noscript-lijst. Een procedurevergadering heeft de tags van de brieven op haar agenda.
 - Alle items komen uit `MRTags.bronItems`.
-- `#onderwerpen`: een ondertitel met link naar Dossiers (en op `#dossiers` andersom; 17 dec 2026), dan de tien namen als 5 x 2 tegels (geen telling en geen "Nieuw": geprobeerd en weg, 23 nov 2026).
+- `#onderwerpen`: een ondertitel met link naar Dossiers (en op `#dossiers` andersom; 17 dec 2026), dan de tien thema's onder elkaar met hun onderwerpen als links ernaast (`.themalijst`; 22 dec 2026; geen telling en geen "Nieuw": geprobeerd en weg, 23 nov 2026).
 - `#onderwerpen/<thema>?type=<param>&onderwerp=<tag>,<tag>` (`themaDetail()`): het blok met termen per tag (`themaTermen()`, `leesbareTermen()`), een rij
-  met de tags (`data-ktag`; niets gekozen is het hele thema; een thema met één tag heeft geen rij) en de schakelaar met Overzicht en de
-  documentsoorten: dezelfde tabellen als op hun eigen pagina, zonder kolom Onderwerp (`themaDef()`).
+  met de tags (`data-ktag`; niets gekozen is het hele thema; een thema met één tag heeft geen rij) en de schakelaar met Overzicht, Tijdlijn en de
+  vier groepen van het menu Documenten, met bij een groep een tweede schakelaar met zijn documentsoorten (22 dec 2026): dezelfde tabellen als op hun eigen pagina, zonder kolom Onderwerp (`themaDef()`).
 - Tijdlijn (`?type=tijdlijn`, sinds 22 dec 2026, ook op een dossier): `S.regels.geschiedenis(vandaag, { keuze, nr })` in `regels.js` kiest en ordent (alles van `netBinnen()`, plus gehouden vergaderingen,
   wetstemmingen, commissieverzoeken en achtergronddocumenten), `tijdlijnPagina()` in `app.js` tekent met `NET_HTML`, 50 regels per keer. Niet te verwarren met `S.regels.tijdlijn()`: dat zijn de items van de Agenda.
 - Elke lijstpagina heeft het filter Onderwerp (`tagKolom()`, `tagFilter()`): de tags onder de naam van hun thema. Op Agenda alleen de tien thema's

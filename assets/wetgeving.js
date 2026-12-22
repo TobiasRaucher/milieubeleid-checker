@@ -181,5 +181,5 @@
   }
 
 
-  window.MRWetgeving = { WET_DEF, wetgeving };
+  window.MRWetgeving = { WET_DEF, wettenDef, wetgeving };
 })();

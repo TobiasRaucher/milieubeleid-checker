@@ -16,7 +16,7 @@
   const { ingediendNaam, moties } = window.MRMoties;
   const { kdGroep, kerndocumentenPagina } = window.MRKerndocumenten;
   const { onderwerpZin } = window.MRKern;
-  const { ONDERDELEN, dossiersPagina } = window.MRDossiers;
+  const { THEMADELEN, dossiersPagina } = window.MRDossiers;
   // S.TH en S.regels worden pas in init() gezet: definities die bij het laden worden gemaakt (WET_DEF in wetgeving.js, BRIEF_DEF in documenten.js) lezen ze daarom in een pijlfunctie
   // S.data.<naam>: het bestand, en wat geldt als het niet laadt
   const BRONNEN = {
@@ -346,7 +346,7 @@
     const regels = (van, tot) => alle.slice(van, tot).map((i, n) => (i.datum === alle[van + n - 1]?.datum ? "" : `<li class="dagkop">${dagKop(i.datum)}</li>`) + NET_HTML[i.soort](i, slug)).join("");
     const over = () => `${nl(alle.length - tot)} over`;
     return { html: `${kop}
-      <div class="werkbalk themaschak">${schak}</div>
+      <div class="themaschak">${schak}</div>
       <section class="zsectie" aria-label="Tijdlijn"><div class="card"><ul class="list dagen">${regels(0, tot) || `<li class="empty">Nog niets in deze tijdlijn</li>`}</ul>
         ${alle.length > tot ? `<div class="kaartvoet"><button type="button" class="knop licht" id="tlmeer">Toon meer <span class="n">${over()}</span></button></div>` : ""}</div></section>`,
       bind: () => $("#tlmeer")?.addEventListener("click", (e) => {
@@ -394,16 +394,20 @@
 
   /* ---------- Onderwerpen ---------- */
   // Routes: #onderwerpen (de tien thema's) en #onderwerpen/<thema>?type=<soort>&onderwerp=<tag>,<tag> (type: param uit MRTags.SOORTEN).
-  // Overzicht: alleen de naam; tellingen en details staan op de themapagina (Tobias, 14 nov 2026)
-  const themaKaart = (t) => `<li><a class="themakaart" href="#onderwerpen/${esc(t.slug)}"><h3>${esc(t.label)}</h3></a></li>`;
+  // Overzicht: onder elkaar de naam, met ernaast de onderwerpen die eronder vallen, elk een link (Tobias, 22 dec 2026); geen tellingen (14 nov 2026)
+  const themaKaart = (t) => {
+    const tags = S.T.lijst.filter((x) => x.thema === t.slug);
+    return `<li><h2><a href="${esc(MRTags.onderwerpHref(t.slug))}">${esc(t.label)}</a></h2>${tags.length > 1 ? `<div class="thematags">${tags.map((x) => `<a href="${esc(MRTags.onderwerpHref(x.slug))}">${esc(x.label)}</a>`).join("")}</div>` : ""}</li>`;
+  };
   function onderwerpenPagina() {
     const sub = (location.hash || "").slice(1).split("?")[0].split("/")[1];
     return sub ? themaDetail(decodeURIComponent(sub)) : `<h1>Onderwerpen</h1>
       <p>Alles wat de Kamer doet over een onderwerp, uit alle dossiers samen. Zoek je de stukken onder één Kamerstuknummer, kijk dan bij <a href="#dossiers">Dossiers</a>.</p>
-      <ul class="themagrid">${THEMAS.map(themaKaart).join("")}</ul>`;
+      <ul class="themalijst">${THEMAS.map(themaKaart).join("")}</ul>`;
   }
-  // Themapagina: een rij met de tags van het thema (niets gekozen: het hele thema) en een schakelaar tussen Overzicht (Net binnen en
-  // Komt eraan) en de documentsoorten: dezelfde tabellen als op hun eigen pagina, zonder kolom Onderwerp.
+  // Themapagina: een rij met de tags van het thema (niets gekozen: het hele thema), een schakelaar met Overzicht (Net binnen en Komt eraan),
+  // Tijdlijn en de groepen van het menu Documenten, en bij een groep eronder een schakelaar met zijn documentsoorten: dezelfde tabellen als op
+  // hun eigen pagina, zonder kolom Onderwerp.
   // een tabeldefinitie beperkt tot een thema of een paar tags (keuze): zonder kolom en filter Onderwerp, met het adres van de themapagina
   function themaDef(def, slug, param, keuze) {
     const { onderwerp, ...filters } = def.filters;
@@ -446,18 +450,24 @@
     const t = THEMAS.find((x) => x.slug === slug);
     if (!t) return `<h1>Onderwerp niet gevonden</h1><p class="themas-intro">Er is geen onderwerp "${esc(slug)}". <a href="#onderwerpen">Naar alle onderwerpen</a></p>`;
     const tags = S.T.lijst.filter((x) => x.thema === slug), q = hashQuery();
-    // een thema met één tag (Zee) heeft geen rij: thema en tag zijn dan hetzelfde
+    // een thema met één tag (Oceanen) heeft geen rij: thema en tag zijn dan hetzelfde
     const gekozen = tags.length > 1 ? tags.filter((x) => (q.onderwerp || []).includes(x.slug)) : [], keuze = gekozen.length ? gekozen.map((x) => x.slug) : [slug];
     // welke onderdelen er zijn hangt af van het hele thema, zodat de schakelaar niet verandert bij een andere keuze
-    const tabs = ONDERDELEN.filter((tb) => themaDef(tb.def(), slug, tb.param, [slug]).rijen().length);
+    const groepen = THEMADELEN.map((g) => ({ naam: g.naam, delen: g.delen.filter((d) => themaDef(d.def(), slug, d.param, [slug]).rijen().length) })).filter((g) => g.delen.length);
+    const delen = groepen.flatMap((g) => g.delen), openen = (g) => (g.delen.find((d) => d.eerst) || g.delen[0]).param;
     let gevraagd = (q.type || [])[0] || "";
     if (gevraagd === "antwoorden") gevraagd = "kamervragen";
-    const actief = tabs.find((tb) => tb.param === gevraagd) || null, tijdlijn = gevraagd === "tijdlijn";
+    // een commissievraag openen via een link naar kamervragen (Net binnen)
+    const heeft = (param, id) => delen.find((d) => d.param === param)?.def().rijen().some((r) => r.id === id);
+    if (gevraagd === "kamervragen" && q.open && !heeft("kamervragen", q.open[0]) && heeft("verzoeken", q.open[0])) gevraagd = "verzoeken";
+    // tot 22 dec 2026 stonden alle kerndocumenten samen onder Achtergrond
+    if (gevraagd === "kerndocumenten") gevraagd = delen.find((d) => /^(rapporten|kabinet|begroting|rechtspraak)$/.test(d.param) && (!q.open || heeft(d.param, q.open[0])))?.param || "";
+    const actief = delen.find((d) => d.param === gevraagd) || null, groep = groepen.find((g) => g.delen.includes(actief)), tijdlijn = gevraagd === "tijdlijn";
     const href = (param) => { const v = themaVraag(param, keuze, slug); return `#onderwerpen/${esc(slug)}${v ? "?" + v : ""}`; };
     const schak = `<nav class="schakelaar" aria-label="Onderdelen van dit thema">
         <a href="${href("")}"${actief || tijdlijn ? "" : ' aria-current="page"'}>Overzicht</a>
         <a href="${href("tijdlijn")}"${tijdlijn ? ' aria-current="page"' : ""}>Tijdlijn</a>
-        ${tabs.map((tb) => `<a href="${href(tb.param)}"${tb === actief ? ' aria-current="page"' : ""}>${esc(tb.label)}</a>`).join("")}
+        ${groepen.map((g) => `<a href="${href(openen(g))}"${g === groep ? ' aria-current="page"' : ""}>${esc(g.naam)}</a>`).join("")}
       </nav>`;
     const rij = tags.length > 1 ? `<div class="themarij" role="group" aria-label="Kies onderwerpen">${tags.map((x) => `<button type="button" class="chip" data-ktag="${esc(x.slug)}" aria-pressed="${gekozen.includes(x)}">${esc(x.label)}</button>`).join("")}</div>` : "";
     const kop = `${kruimel([["Onderwerpen", "#onderwerpen"]])}
@@ -466,16 +476,16 @@
     const naam = gekozen.length ? gekozen.map((x) => x.label).join(", ") : t.label;
     if (actief) {
       const basis = actief.def();
-      return tabelPagina(themaDef(basis, slug, actief.param, keuze), kop,
-        `${esc(actief.label)} over ${esc(naam)}; dezelfde tabel als op <a href="#${basis.tab}?onderwerp=${keuze.join(",")}">${esc(actief.alle)}</a>.`,
-        "Zoeken", schak); // kort: het veld is hier smal (Tobias, 27 nov 2026)
+      const soorten = `<nav class="schakelaar" aria-label="${esc(groep.naam)}">${groep.delen.map((d) => `<a href="${href(d.param)}"${d === actief ? ' aria-current="page"' : ""}>${esc(d.label)}</a>`).join("")}</nav>`;
+      return tabelPagina(themaDef(basis, slug, actief.param, keuze), `${kop}<div class="themaschak">${schak}</div>`,
+        `${esc(actief.label)} over ${esc(naam)}; dezelfde tabel als op <a href="#${basis.tab}?onderwerp=${keuze.join(",")}">${esc(actief.label)}</a>.`,
+        "Zoeken", soorten); // kort: het veld is hier smal (Tobias, 27 nov 2026)
     }
     if (tijdlijn) return tijdlijnPagina(kop, schak, { keuze }, slug);
     // Overzicht: Net binnen en Komt eraan, zoals op de voorpagina, alleen voor deze keuze
-    const tabLink = (param, tekst) => (tabs.some((tb) => tb.param === param) ? `<a class="knop licht" href="${href(param)}">${tekst}</a>` : "");
     return `${kop}
-      <div class="werkbalk themaschak">${schak}</div>
-      ${ovOnder(slug, "th", `${tabLink("kamervragen", "Alle vragen en antwoorden")}${tabLink("kamerbrieven", "Alle Kamerbrieven")}${tabLink("moties", "Alle moties")}${tabLink("wetten", "Alle wetten")}`,
+      <div class="themaschak">${schak}</div>
+      ${ovOnder(slug, "th", `<span class="muted">Alle documenten:</span>${groepen.map((g) => `<a class="knop licht" href="${href(openen(g))}">${esc(g.naam)}</a>`).join("")}`,
         `<a class="knop licht" href="#agenda?onderwerp=${esc(slug)}">Agenda voor dit thema</a>`, keuze)}`;
   }
   // een tag aan of uit op de themapagina: het adres verandert, onderdeel, zoekterm en andere filters blijven staan

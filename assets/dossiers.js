@@ -1,29 +1,35 @@
 /* MilieuRadar: Dossiers (#dossiers, sinds 15 dec 2026): de tabel met officiële Kamerstukdossiers en de pagina per dossier (#dossiers/<nummer>)
    met dezelfde tabellen als de lijstpagina's. Welke dossiers er zijn: MRTags.dossiers() (via S.regels.dossiers()). Wetsvoorstellen staan
-   op Wetgeving. Laadt na documenten.js, voor app.js; ONDERDELEN is ook de schakelaar van de themapagina's. */
+   op Wetgeving. Laadt na documenten.js, voor app.js; THEMADELEN zijn de onderdelen van een themapagina (app.js). */
 (function () {
   "use strict";
   const { S, deelKnoppen, esc, extLink, fmtKort, lijstBlok, nl, tagChips } = window.MRKern;
   const { mlinks } = window.MRDocument;
   const { OB_DOSSIER, inDossier } = window.MRTags;
-  const { hashQuery, kruimel, tabelPagina, tagFilter, tagKolom } = window.MRTabel;
-  const { BRIEF_DEF, VRAAG_DEF } = window.MRDocumenten;
-  const { WET_DEF } = window.MRWetgeving;
+  const { KOLOMMEN, hashQuery, kruimel, tabelPagina, tagFilter, tagKolom } = window.MRTabel;
+  const { BRIEF_DEF, DEFS, VRAAG_DEF } = window.MRDocumenten;
+  const { WET_DEF, wettenDef } = window.MRWetgeving;
   const { motieDef } = window.MRMoties;
   const { kerndocDef } = window.MRKerndocumenten;
 
-  // de onderdelen van een thema of dossier: elk een bestaande tabel, beperkt tot dat thema of dossier
+  // de onderdelen van een dossier: elk een bestaande tabel, beperkt tot dat dossier
   const ONDERDELEN = [
     { param: "wetten", label: "Wetten", def: () => WET_DEF, alle: "Wetsvoorstellen" },
     { param: "amendementen", label: "Amendementen", def: () => motieDef("amendementen"), alle: "Amendementen" },
     { param: "moties", label: "Moties", def: () => motieDef("moties"), alle: "Moties" },
     { param: "kamerbrieven", label: "Kamerbrieven", def: () => BRIEF_DEF, alle: "Kamerbrieven" },
     { param: "kamervragen", label: "Vragen en antwoorden", def: () => VRAAG_DEF, alle: "Vragen en antwoorden" },
-    { param: "kerndocumenten", label: "Achtergrond", def: () => kerndocDef(null), alle: "Kerndocumenten" },
   ];
+  // de onderdelen van een themapagina: de groepen en pagina's van het menu Documenten (Tobias, 22 dec 2026). param staat in het adres (?type=);
+  // eerst: het onderdeel dat opent bij een klik op de groep, dezelfde als onder Net binnen op Overzicht
+  const PARAM = { "wetgeving/wetten": "geldende-wetten", wetgeving: "wetten", brieven: "kamerbrieven", vragen: "kamervragen" };
+  const EERST = new Set(["wetgeving", "brieven", "vragen", "kerndocumenten/rapporten"]);
+  const defVan = (route) => route === "wetgeving" ? WET_DEF : route === "wetgeving/wetten" ? wettenDef() : /^(moties|amendementen)$/.test(route) ? motieDef(route)
+    : route.startsWith("kerndocumenten/") ? kerndocDef(route.split("/")[1]) : DEFS.find((d) => d.tab === route);
+  const THEMADELEN = KOLOMMEN.map((k) => ({ naam: k.naam, delen: k.paginas.map(([route, label]) => ({ param: PARAM[route] || route.split("/").pop(), label, eerst: EERST.has(route), def: () => defVan(route) })) }));
   const href = (nr, param) => `#dossiers/${encodeURIComponent(nr)}${param ? `?type=${param}` : ""}`;
   // de onderdelen met bestanden in dit dossier, met hun rijen
-  const delen = (nr) => ONDERDELEN.filter((o) => o.param !== "kerndocumenten").map((o) => {
+  const delen = (nr) => ONDERDELEN.map((o) => {
     const def = o.def();
     return { ...o, def, rijen: def.rijen().filter((x) => inDossier(x, nr)) };
   }).filter((o) => o.rijen.length);
@@ -68,5 +74,5 @@
       `<p class="kaartvoet"><a class="knop licht" href="#wetgeving">Wetsvoorstellen</a><a class="knop licht" href="#vragen">Kamervragen (horen niet bij een dossier)</a></p>`);
   }
 
-  window.MRDossiers = { ONDERDELEN, dossiersPagina };
+  window.MRDossiers = { THEMADELEN, dossiersPagina };
 })();

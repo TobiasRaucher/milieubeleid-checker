@@ -344,12 +344,12 @@ button.tchip[aria-pressed="true"] { background: var(--accent); border-color: var
 .kopbalk:has(> .kop > h1 + p):not(:has(> .kopschakelaar)) > .werkbalk { margin-top: calc(var(--ruimte-boven) + var(--s-4)); }
 .kopbalk > .werkbalk input[type=search] { width: auto; flex: 0 1 440px; } /* het zoekveld krimpt tot 240 voordat de werkbalk afbreekt (13 dec 2026: Wetgevingsproces heeft vijf tabs) */
 .kopbalk > .kop:has(~ .kopschakelaar) { flex-basis: 100%; }
-.kopbalk > .kopschakelaar { flex: 0 0 auto; margin-top: var(--ruimte-kop); } /* themapagina: de schakelaar op een eigen rij onder de titel, het zoekveld rechts op die rij (Tobias, 11 dec 2026) */
+.kopbalk > .kopschakelaar { flex: 0 1 auto; min-width: 0; margin-top: var(--ruimte-kop); } /* themapagina: de schakelaar op een eigen rij onder de titel, het zoekveld rechts op die rij (Tobias, 11 dec 2026) */
 .kopbalk > .kop:has(+ .kopnaast) { flex: 0 0 auto; } /* Agenda en Wetgeving: titel, schakelaar en zoekveld op één rij (Tobias, 11 dec 2026) */
 .kopbalk > .kopnaast { flex: 0 0 auto; margin-top: 24px; }
 .kopbalk > .kopschakelaar ~ .werkbalk { flex: 1 1 0; min-width: 240px; margin-top: var(--ruimte-kop); } /* themapagina: het zoekveld neemt de rest van de rij, tot 400; zo past de rij ook bij een langere schakelaar (11 dec 2026) */
 .kopschakelaar ~ .werkbalk input[type=search] { flex: 0 1 400px; width: auto; }
-.werkbalk.themaschak { margin-top: var(--ruimte-kop); } /* Overzicht van een thema: de schakelaar even ver onder de termen als op de tabbladen */
+.themaschak { margin-top: var(--ruimte-kop); } /* Overzicht van een thema: de schakelaar even ver onder de termen als op de tabbladen */
 .kopbalk + #agendawrap { margin-top: var(--ruimte-kop); }
 .kopbalk > .actieve-filters { flex-basis: 100%; order: 1; margin: var(--ruimte-kop) 0 0; } /* geen ondermarge: de tabel eronder geeft de 16 */
 .kopbalk + .tablewrap { margin-top: var(--ruimte-kop); } /* werkbalk of actieve filters tot de inhoud: 16 op elke pagina */
@@ -808,16 +808,17 @@ ul.zook li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px;
 .zoeklijst mark, .ztitel mark { background: none; color: inherit; font-weight: 600; text-decoration: underline 2px var(--accent); text-underline-offset: 2px; }
 .zoektips { color: var(--muted); }
 .zoektips code { font-family: var(--font-mono); font-size: var(--t-13); line-height: 20px; border: 1px solid var(--line); border-radius: var(--r-binnen); padding: 0 4px; }
-/* Thema's: overzicht van tien vaste thema's als 5 x 2 tegels met alleen de naam; elke tegel is één link (DESIGN.md, "Themes") */
 /* de tags van een thema: een rij knoppen boven de schakelaar (15 dec 2026) */
 .themarij { display: flex; flex-wrap: wrap; gap: var(--s-8); margin-top: var(--ruimte-kop); }
 .themas-intro { max-width: var(--leesbreedte); text-wrap: pretty; }
-.themagrid { list-style: none; margin: var(--ruimte-kop) 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 var(--s-32); }
-.themagrid > li { display: flex; min-width: 0; }
-/* plat, zonder tegel (Tobias, 11 dec 2026, UI-plan batch 10): een lijn boven elke naam, zoals de regels op Overzicht; aanwijzen maakt de naam forest en onderstreept */
-.themakaart { flex: 1; min-width: 0; display: flex; padding: var(--s-16) 0 var(--s-32); border-top: 1px solid var(--line); color: var(--ink); text-decoration: none; }
-.themakaart:hover h3 { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
-.themakaart h3 { font-size: var(--t-20); line-height: 28px; letter-spacing: var(--sp-20); font-weight: 500; margin: 0; text-wrap: balance; }
+/* de tien thema's onder elkaar, elk met zijn onderwerpen ernaast (Tobias, 22 dec 2026; 5 x 2 namen tot dan) */
+.themalijst { list-style: none; margin: var(--ruimte-kop) 0 0; padding: 0; }
+.themalijst > li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); column-gap: var(--s-32); align-items: baseline; padding: var(--s-16) 0; border-top: 1px solid var(--line); }
+.themalijst h2 { margin: 0; font-size: var(--t-20); line-height: 28px; letter-spacing: var(--sp-20); font-weight: 500; }
+.themalijst a { text-decoration: none; color: var(--ink); }
+.thematags { display: flex; flex-wrap: wrap; gap: var(--s-4) var(--s-24); font-size: var(--t-16); line-height: 24px; }
+.thematags a { color: var(--muted); }
+.themalijst a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 .terug { margin: var(--ruimte-boven) 0 0; font-size: var(--t-13); line-height: 18px; color: var(--muted); }
 .terug a { color: var(--muted); }
 .terug a:hover { color: var(--ink); }
