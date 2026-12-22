@@ -1,7 +1,7 @@
 {
- "bijgewerkt": "2026-12-22T17:15:12+00:00",
+ "bijgewerkt": "2026-12-22T17:31:53+00:00",
  "status": "ok",
- "aantalZaken": 1755,
+ "aantalZaken": 1753,
  "aantalActiviteiten": 844,
  "aantalStukken": 2161,
  "aantalVerzoeken": 139,
@@ -13,12 +13,12 @@
  "aantalKalender": 84,
  "aantalPetities": 105,
  "uitgesloten": {
-  "zaken": 5,
+  "zaken": 7,
   "stukken": 33,
   "verzoeken": 0
  },
  "teksten": {
-  "ob": 1504,
+  "ob": 1502,
   "pdf": 114
  },
  "fouten": [],
