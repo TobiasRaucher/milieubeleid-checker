@@ -38,7 +38,7 @@
 
   // geplande stemming over een motie of amendement zonder uitslag
   // een wetsvoorstel toont in de zoekresultaten zijn fase, zoals op Wetgeving
-  const zoekStatus = (d) => { const z = d.cat === "wetgeving" && zaakVanNr(d.nummer); return z ? S.regels.wetStatus(z) : d.uitslag; };
+  const zoekStatus = (d) => { if (d.ontwerp) return S.regels.wetStatus(S.regels.ontwerpen(d.ontwerp).find((x) => x.id === d.nummer), VANDAAG); const z = d.cat === "wetgeving" && zaakVanNr(d.nummer); return z ? S.regels.wetStatus(z) : d.uitslag; };
   // ("in behandeling" is geen uitslag: S.regels.stemStand)
   const stemOp = (d) => { const z = d.cat === "moties" && zaakVanNr(d.nummer), st = z && S.regels.stemStand(z, VANDAAG); return st && st.gepland ? st.dag : ""; };
   // wanneer iets gebeurt: geplande stemming, anders de datum; agenda zonder datum telt als toekomst
@@ -169,7 +169,7 @@
       const stem = stemOp(d);
       return `<li>
         <a class="ztitel" ${link}>${Z.markeer(d.titel, termen, esc)}${d.extern ? `<span class="sr-only"> (opent nieuwe pagina)</span>` : ""}</a>
-        <div class="zmeta">${zoekDatum(d)}${zoekSoortTag(d)}${d.antwoord ? "<span>Antwoord</span>" : ""}${d.uitslag ? uitslagPill(zoekStatus(d)) : ""}${d.cat === "toezeggingen" ? statusPill(d.status) : ""}${d.niveau === "kort" ? `<span class="badge stil">Kort</span>` : ""}${stem >= VANDAAG ? `<span>Stemming ${esc(dagKort(stem))}</span>` : ""}${d.indiener ? `<span>${esc(d.indiener)}</span>` : ""}${ook && ook.length && d.kamerstuk ? `<span>Kamerstuk ${esc(d.kamerstuk)}</span>` : ""}${d.ministerie ? `<span>${esc(d.ministerie)}</span>` : ""}</div>
+        <div class="zmeta">${zoekDatum(d)}${zoekSoortTag(d)}${d.antwoord ? "<span>Antwoord</span>" : ""}${d.uitslag || d.ontwerp ? uitslagPill(zoekStatus(d)) : ""}${d.cat === "toezeggingen" ? statusPill(d.status) : ""}${d.niveau === "kort" ? `<span class="badge stil">Kort</span>` : ""}${stem >= VANDAAG ? `<span>Stemming ${esc(dagKort(stem))}</span>` : ""}${d.indiener ? `<span>${esc(d.indiener)}</span>` : ""}${ook && ook.length && d.kamerstuk ? `<span>Kamerstuk ${esc(d.kamerstuk)}</span>` : ""}${d.ministerie ? `<span>${esc(d.ministerie)}</span>` : ""}</div>
         <div class="zfrag">${Z.fragment(d, termen, esc)}</div>
         ${ook && ook.length ? `<ul class="zook">${ook.map(({ doc: o }) => `<li><span class="muted">Ook:</span> <a href="${esc(o.link)}"${o.extern ? ` target="_blank" rel="noopener"` : ""}>${esc(o.soort)}${o.indiener ? ` ${esc(o.indiener)}` : ""}${o.kamerstuk ? `, Kamerstuk ${esc(o.kamerstuk)}` : ""}${o.extern ? `<span class="sr-only"> (opent nieuwe pagina)</span>` : ""}</a>${o.uitslag ? uitslagPill(zoekStatus(o)) : ""}${o.datum ? `<span class="datum">${fmtKort(o.datum)}</span>` : ""}</li>`).join("")}</ul>` : ""}
         ${d.tags && d.tags.length ? `<div class="ztags">${tagCel(d.tags)}</div>` : ""}

@@ -5,6 +5,7 @@
 import json
 import sys
 import urllib.error
+from datetime import date
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "pipeline"))
@@ -12,6 +13,7 @@ import activiteiten  # noqa: E402
 import bron  # noqa: E402
 import documenten  # noqa: E402
 import fetch_tk  # noqa: E402
+import kalender  # noqa: E402
 import kamerstuk  # noqa: E402
 import raadvanstate  # noqa: E402
 import selectie  # noqa: E402
@@ -241,11 +243,16 @@ _nep_stukken = {
 }
 
 
+# het adviescheck- en kalendercheck-bestand schrijven de stappen zelf; hier telt alleen wat er bij een fout met de data gebeurt
+_nep_kal = {"kalender": lambda *a: [{"id": "WGK1"}]}
+_nep_rvs = {"bij_amvbs": lambda lijst, *a: [x.update(advies={"dictum": "niet"}) for x in lijst]}
+
+
 def _run(kapot=None):
     """main() in een map met de data van een goede run; kapot: de functie die mislukt. Geeft de bestanden (zonder meta.json) en het aantal fouten."""
     def stuk(*a):
         raise RuntimeError("geen antwoord")
-    for doel, nep in ((fetch_tk, _nep), (stukken, _nep_stukken), (teksten, {"bijwerken": lambda *a: {}})):
+    for doel, nep in ((fetch_tk, _nep), (stukken, _nep_stukken), (teksten, {"bijwerken": lambda *a: {}}), (kalender, _nep_kal), (raadvanstate, _nep_rvs)):
         for n, f in nep.items():
             setattr(doel, n, stuk if n == kapot else f)
     uitvoer.FOUTEN.clear()
@@ -255,7 +262,7 @@ def _run(kapot=None):
     return {p.name: json.loads(p.read_text(encoding="utf-8")) for p in sorted(uitvoer.OUT.glob("*.json")) if p.name != "meta.json"}, n
 
 
-_echt = [(doel, n, getattr(doel, n)) for doel, nep in ((fetch_tk, _nep), (stukken, _nep_stukken), (teksten, {"bijwerken": 0})) for n in nep]
+_echt = [(doel, n, getattr(doel, n)) for doel, nep in ((fetch_tk, _nep), (stukken, _nep_stukken), (teksten, {"bijwerken": 0}), (kalender, _nep_kal), (raadvanstate, _nep_rvs)) for n in nep]
 _log, bron.log = bron.log, lambda *a: None
 fetch_tk.log = uitvoer.log = bron.log
 with tempfile.TemporaryDirectory() as d:
@@ -264,7 +271,7 @@ with tempfile.TemporaryDirectory() as d:
     gelijk((_n, [z["id"] for z in _goed["zaken.json"]], sorted(a["Id"] for a in _goed["activiteiten.json"]), len(_goed["wetstukken.json"]["222"]),
             [("besluiten" in x, "uitstel" in x) for x in _goed["stukken.json"] if x["id"] == "D1"]),
            (0, ["M1", "W2"], ["A1", "I3", "V4"], 3, [(True, True)]), "hele run zonder fouten")
-    for _k in [*_nep, *_nep_stukken]:
+    for _k in [*_nep, *_nep_stukken, *_nep_kal, *_nep_rvs]:
         for _p in uitvoer.OUT.glob("*.json"):
             _p.unlink()
         _run()
@@ -274,6 +281,40 @@ with tempfile.TemporaryDirectory() as d:
 for _doel, _n, _f in _echt:
     setattr(_doel, _n, _f)
 bron.log = fetch_tk.log = uitvoer.log = _log
+
+# Wetgevingskalender: wat er uit een fiche komt, welke ontwerpen blijven en waar ze bij horen
+_mp = lambda **m: "".join(f"<mijlpaal><mijlpaalTitel>{kalender_titel[k]}</mijlpaalTitel><mijlpaalDatum>{d}</mijlpaalDatum></mijlpaal>" for k, d in m.items())
+kalender_titel = {**{v: k for k, v in kalender.STAPPEN.items()}, "tk": "Wetsvoorstel ingediend bij Tweede Kamer"}
+_fiche = lambda extra="", **m: f'<f><departementEersteOndertekenaar>Ministerie van X</departementEersteOndertekenaar><opschrift>Op</opschrift>{_mp(**m)}{extra}</f>'.encode()
+_f = kalender.fiche(_fiche('<d r="http://www.internetconsultatie.nl/6080"/><filename>36111.pdf</filename><n>36222</n><u>W17.26.00406/IV</u>', start="2026-01-02", bijRvS="2026-03-04"))
+gelijk((_f["ministerie"], _f["nummers"], _f["adviezen"], _f["stappen"], _f["laatste"], _f["klaar"], _f["link"]),
+       ("X", ["36222"], ["W17.26.00406/IV"], {"start": "2026-01-02", "bijRvS": "2026-03-04"}, "2026-03-04", False, "https://www.internetconsultatie.nl/6080"), "fiche")
+gelijk(kalender.fiche(_fiche(tk="2026-01-01"))["klaar"], True, "fiche: al bij de Kamer")
+gelijk([kalender.soort_uit_titel(t) for t in ["Wijziging Omgevingsbesluit en Omgevingsregeling", "Wijziging van Boek 5 van het Burgerlijk Wetboek (notificatieregeling)", "Subsidieregeling X op grond van de Wet Y", "Verzamelwet IenW", "Consultatiedocument lege boedel"]],
+       ["Amvb", "Wet", None, "Wet", None], "soort uit de titel in de feed")
+gelijk([kalender.zelfde(a, b) for a, b in [
+    ("Luchthavenbesluit Rotterdam", "Voorhang Luchthavenbesluit Rotterdam"),
+    ("Wijziging Besluit gewasbeschermingsmiddelen en biociden (alternatieven chemische middelen)", "Ontwerpbesluit wijziging Besluit gewasbeschermingsmiddelen en biociden in verband met beoordelingsmethoden en adviestaak"),
+    ("Wijziging Besluit kwaliteit leefomgeving", "Wijziging Besluit kwaliteit leefomgeving en Besluit activiteiten leefomgeving")]], [True, False, False], "zelfde besluit")
+gelijk([raadvanstate.keten(t) for t in ["[KetenID WGK26233]", "[KetenID WGK 26233]", "WGK026233", "geen"]], ["26233", "26233", "26233", None], "KetenID")
+_rec = lambda soort, titel, fase="Voorbereiding": {"titel": titel, "soort": soort, "fase": fase, "gewijzigd": "2026-12-01", "milieu": True, "url": "u"}
+_fs = {i: {"gewijzigd": "2026-12-01", **kalender.fiche(b)} for i, b in {
+    "WGK01": _fiche("<n>36222</n>", start="2026-01-02", tk="2026-05-01"), "WGK02": _fiche(start="2026-11-01"), "WGK03": _fiche(start="2022-04-01"),
+    "WGK04": _fiche(advies="2026-06-01"), "WGK05": _fiche("<u>W17.26.00999/IV</u>", advies="2026-06-01"), "WGK06": _fiche(eind="2026-10-01"), "WGK07": _fiche(start="2026-11-01")}.items()}
+_kaart = {"WGK01": _rec("Wet", "Wet a", "Tweede Kamer"), "WGK02": _rec("Wet", "Klimaatwet b"), "WGK03": _rec("Wet", "Oud c"), "WGK04": _rec("Amvb", "Besluit d"), "WGK05": _rec("Amvb", "Besluit e"),
+          "WGK06": _rec("Amvb", "Besluit dierwaardige veehouderij"), "WGK07": _rec("Wet", "Weg g")}
+_oud = {n: getattr(kalender, n) for n in ("index", "fiches", "rss", "sru")}
+kalender.index, kalender.fiches = lambda: _kaart, lambda k, pad: _fs
+kalender.sru = lambda q: [{"id": "stb-1", "titel": "Besluit van 1 juli 2026 [KetenID WGK 4]", "datum": "2026-07-01"}]
+kalender.rss = lambda: [{"titel": "Klimaatwet b", "link": "https://x/b"}, {"titel": "Wijziging Omgevingsbesluit", "link": "https://x/OB"}, {"titel": "Subsidieregeling klimaat", "link": "https://x/s"}]
+_brief = {"id": "B1", "soort": "Brief regering", "onderwerp": "Voorhang ontwerp-AMvB dierwaardige veehouderij", "titel": None}
+bron.log, _log = (lambda *a: None), bron.log
+_k = kalender.kalender([{"soort": "Wetgeving", "dossiers": [{"nummer": 36222}], "titel": "Wet a"}], {}, [_brief], {"W17.26.00999/IV"}, fetch_tk.Sectoren(fetch_tk.CONFIG), {"kalender:WGK07"}, None, date(2026, 12, 22))
+bron.log = _log
+for _n, _v in _oud.items():
+    setattr(kalender, _n, _v)
+gelijk([(x["id"], x.get("kamerstuk"), x.get("brieven")) for x in _k], [("WGK01", "36222", None), ("WGK02", None, []), ("WGK06", None, ["B1"]), ("ic-ob", None, [])],
+       "kalender: gekoppeld, oud, in het Staatsblad, advies openbaar en niet relevant weg; brief en feed erbij")
 
 # position papers: organisatie en gesprek uit de titel, op dag en woorden (documenten.pp_koppel)
 _pd = {"2026-03-04": [{"Nummer": "A1", "Soort": "Rondetafelgesprek", "Onderwerp": "Verduurzaming gebouwde omgeving"}, {"Nummer": "A2", "Soort": "Gesprek", "Onderwerp": "Kennismaking Rathenau"}],
@@ -361,9 +402,22 @@ _adv = lambda i, **x: {"docId": i, "document": i, "soort": "Advies Afdeling advi
 _ws, _gevraagd = {"1": [_adv("a"), _adv("b"), _adv("c"), {"soort": "Verslag", "docId": "v"}]}, []
 _oud = bron.ophalen, bron.tekst, bron.log
 bron.ophalen, bron.tekst, bron.log = (lambda u: _gevraagd.append(u) or (None if "/c/" in u else b"x")), (lambda d: _rvs + "geen opmerkingen bij het voorstel."), lambda *a: None
-raadvanstate.bij_wetten(_ws, {"1": [_adv("a", dictum=None)]})
+raadvanstate.bij_wetten(_ws, {"1": [_adv("a", dictum=None, adviesnummer=None)]})
 bron.ophalen, bron.tekst, bron.log = _oud
 gelijk(([d.get("dictum", "-") for d in _ws["1"]], len(_gevraagd)), ([None, "geen opmerkingen", "-", "-"], 2), "Raad van State: alleen nieuwe adviezen lezen")
+# AMvB's: op KetenID of op het volledige onderwerp; twee adviezen met een ander oordeel: niets; een advies wordt een keer gelezen
+_lang = "wijziging van het Besluit veehouderij in verband met de afroming"
+_stcrt = {"s1": ("Advies A", f"[KetenID WGK 0011] {_rvs}geen opmerkingen over het ontwerpbesluit."), "s2": (f"Advies inzake {_lang}", _rvs + "bezwaar tegen het ontwerpbesluit en adviseert dit besluit niet te nemen."),
+          "s3": ("Advies B", f"[KetenID WGK12] {_rvs}geen opmerkingen."), "s4": ("Advies C", f"[KetenID WGK12] {_rvs}een aantal opmerkingen.")}
+_ams = [{"titel": "Besluit [KetenID WGK11]", "onderwerp": "a"}, {"titel": "Besluit", "onderwerp": _lang + " (Besluit X)"}, {"titel": "Besluit [KetenID WGK12]", "onderwerp": "b"}, {"titel": "Besluit", "onderwerp": "kort"}]
+_oud, _keren = (raadvanstate.sru, bron.ophalen, bron.log), []
+raadvanstate.sru = lambda q: [{"id": i, "titel": t, "datum": "2026-01-01", "url": i} for i, (t, _) in _stcrt.items()]
+bron.ophalen, bron.log = (lambda u: _keren.append(u) or f"<a>{_stcrt[u.split('/')[-1][:-4]][1]}</a>".encode()), lambda *a: None
+with tempfile.TemporaryDirectory() as d:
+    for _ in range(2):
+        raadvanstate.bij_amvbs(_ams, "2026-01-01", Path(d) / "c.json")
+raadvanstate.sru, bron.ophalen, bron.log = _oud
+gelijk(([a.get("advies", {}).get("dictum") for a in _ams], len(_keren)), (["geen opmerkingen", "niet", None, None], 4), "Raad van State: AMvB's")
 
 # petities: titel en organisatie uit het onderwerp
 gelijk([documenten.petitie_delen(t) for t in [

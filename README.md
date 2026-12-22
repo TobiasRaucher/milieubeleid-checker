@@ -25,6 +25,8 @@ Welke vergaderingen en stukken meetellen bepalen de sectoren in `pipeline/config
 |---|---|---|
 | Vergaderingen, wetsvoorstellen, moties, amendementen, stemmingen, Kamerbrieven, Kamervragen, commissieverzoeken, toezeggingen, begrotingen, position papers, petities | Script, automatisch, zonder AI (Tweede Kamer open data, Debat Direct) | `pipeline/fetch_tk.py` → `data/tk/` |
 | Eerste Kamer-stukken, Staatsblad, AMvB's | Script, automatisch (officielebekendmakingen.nl) | `pipeline/eerstekamer.py` → `data/tk/` |
+| Ontwerpen van wetten en AMvB's, internetconsultaties | Script, automatisch (Wetgevingskalender, feed van internetconsultatie.nl) | `pipeline/kalender.py` → `data/tk/` |
+| Oordeel van de Raad van State | Script, automatisch (Kamerstukken, Staatscourant) | `pipeline/raadvanstate.py` → `data/tk/` |
 | Onderwerpen | Trefwoordregels, geen handwerk per item | `data/tags.json`, `assets/tags.js` |
 | Wat niet over milieubeleid gaat | Claude of Tobias, per item | `data/niet-relevant.json` |
 | Rapporten bij Kamerbrieven, kerndocumenten | Claude, met bron | `data/rapporten.json`, `data/kerndocumenten.json` |
@@ -42,7 +44,8 @@ flowchart TD
     CRON["cron-job.org: elk uur<br/>vangnet: GitHub-schema"] --> ACT["GitHub Action update.yml"]
     TK["Open data Tweede Kamer"] --> FETCH["fetch_tk.py"]
     DD["Debat Direct: plenaire dinsdagen"] --> FETCH
-    OB["officielebekendmakingen.nl<br/>Eerste Kamer, Staatsblad"] --> FETCH
+    OB["officielebekendmakingen.nl<br/>Eerste Kamer, Staatsblad, Staatscourant"] --> FETCH
+    WGK["Wetgevingskalender en<br/>internetconsultatie.nl (feed)"] --> FETCH
     ACT --> FETCH
     FETCH --> TKDATA["data/tk/*.json"]
     TKDATA --> ICS["maak_ics.js: data/agenda.ics"]
@@ -106,7 +109,9 @@ Alle commando's en tests staan in `CLAUDE.md`.
 |---|---|---|
 | [Tweede Kamer open data](https://opendata.tweedekamer.nl) | Bijna alle Kamerdata | CC0, tenzij anders vermeld (portretfoto's van Kamerleden CC BY-NC; die gebruiken we niet) |
 | Debat Direct | Agenda van de plenaire dinsdagen | Geen voorwaarden gevonden; geen officiële API |
-| [officielebekendmakingen.nl](https://www.officielebekendmakingen.nl) (SRU) | Eerste Kamer, Staatsblad, AMvB's | Webdienst voor hergebruik; wetten en besluiten zonder auteursrecht (Auteurswet art. 11) |
+| [officielebekendmakingen.nl](https://www.officielebekendmakingen.nl) (SRU) | Eerste Kamer, Staatsblad, AMvB's, adviezen van de Raad van State over AMvB's | Webdienst voor hergebruik; wetten en besluiten zonder auteursrecht (Auteurswet art. 11) |
+| [Wetgevingskalender](https://wetgevingskalender.overheid.nl) (SRU) | Ontwerpen van wetten en AMvB's, consultatiedata | CC0 |
+| [internetconsultatie.nl](https://www.internetconsultatie.nl) (RSS-feed) | Open consultaties | Alleen de feed; `robots.txt` sluit de rest van de site uit voor scripts |
 | [CBS](https://www.cbs.nl/nl-nl/over-ons/website/copyright) | Uitstoot | CC BY 4.0, bronvermelding |
 | [PBL](https://www.pbl.nl/over-het-pbl/copyright) | KEV en ERL | CC BY 4.0, bronvermelding |
 | [RIVM](https://www.rivm.nl/disclaimer-copyright) | Doelbereik | Hergebruik met naam, titel en jaar |

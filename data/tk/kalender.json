@@ -1,0 +1,1336 @@
+[
+ {
+  "id": "WGK004577",
+  "kamerstuk": "35133",
+  "stappen": {
+   "start": "2016-07-01",
+   "eind": "2017-09-16",
+   "bijRvS": "2018-03-28",
+   "advies": "2018-08-03"
+  },
+  "link": null
+ },
+ {
+  "id": "WGK009153",
+  "kamerstuk": "35167",
+  "stappen": {
+   "start": "2018-05-18",
+   "eind": "2018-06-15",
+   "ministerraad": "2018-09-28",
+   "bijRvS": "2018-10-12",
+   "advies": "2019-01-16"
+  },
+  "link": null
+ },
+ {
+  "id": "WGK010091",
+  "kamerstuk": "35205",
+  "stappen": {
+   "start": "2018-07-01",
+   "eind": "2018-09-01",
+   "bijRvS": "2018-12-12",
+   "advies": "2019-02-28"
+  },
+  "link": null
+ },
+ {
+  "id": "WGK007665",
+  "kamerstuk": "35247",
+  "stappen": {
+   "start": "2017-05-19",
+   "eind": "2017-07-07",
+   "ministerraad": "2018-03-09",
+   "bijRvS": "2018-03-21",
+   "advies": "2018-09-10"
+  },
+  "link": null
+ },
+ {
+  "id": "WGK009628",
+  "kamerstuk": "35250",
+  "stappen": {
+   "start": "2018-07-03",
+   "eind": "2018-08-14",
+   "bijRvS": "2020-02-24",
+   "advies": "2020-05-20"
+  },
+  "link": "https://www.internetconsultatie.nl/instituutmijnbouwschadegroningen"
+ },
+ {
+  "id": "WGK010129",
+  "kamerstuk": "35328",
+  "stappen": {
+   "start": "2019-03-19",
+   "eind": "2019-04-15",
+   "ministerraad": "2019-06-07",
+   "bijRvS": "2019-06-20",
+   "advies": "2019-09-19"
+  },
+  "link": "https://www.internetconsultatie.nl/1349"
+ },
+ {
+  "id": "WGK008184",
+  "kamerstuk": "35462",
+  "stappen": {
+   "start": "2019-04-30",
+   "eind": "2019-06-01",
+   "ministerraad": "2019-07-05",
+   "bijRvS": "2019-07-11",
+   "advies": "2019-12-18"
+  },
+  "link": null
+ },
+ {
+  "id": "WGK010710",
+  "kamerstuk": "35469",
+  "stappen": {
+   "start": "2019-07-12",
+   "eind": "2019-08-30",
+   "ministerraad": "2020-03-27",
+   "bijRvS": "2020-04-02",
+   "advies": "2020-04-22"
+  },
+  "link": "https://www.internetconsultatie.nl/1466"
+ },
+ {
+  "id": "WGK009642",
+  "kamerstuk": "35519",
+  "stappen": {
+   "start": "2019-02-28",
+   "eind": "2019-03-28",
+   "ministerraad": "2019-06-28",
+   "bijRvS": "2019-07-04",
+   "advies": "2019-10-03"
+  },
+  "link": "https://www.internetconsultatie.nl/1330"
+ },
+ {
+  "id": "WGK011246",
+  "kamerstuk": "35594",
+  "stappen": {
+   "start": "2019-10-28",
+   "eind": "2019-11-25",
+   "bijRvS": "2020-04-14",
+   "advies": "2020-06-17"
+  },
+  "link": null
+ },
+ {
+  "id": "WGK010195",
+  "kamerstuk": "35603",
+  "stappen": {
+   "start": "2019-11-06",
+   "eind": "2019-11-20",
+   "ministerraad": "2020-02-21"
+  },
+  "link": "https://www.internetconsultatie.nl/1548"
+ },
+ {
+  "id": "WGK010209",
+  "kamerstuk": "35626",
+  "stappen": {
+   "start": "2020-01-07",
+   "eind": "2020-02-04",
+   "ministerraad": "2020-06-05",
+   "bijRvS": "2020-06-26",
+   "advies": "2020-08-26"
+  },
+  "link": "https://www.internetconsultatie.nl/1606"
+ },
+ {
+  "id": "WGK011017",
+  "kamerstuk": "35629",
+  "stappen": {
+   "start": "2019-07-01",
+   "eind": "2019-09-30",
+   "ministerraad": "2020-06-12",
+   "bijRvS": "2020-06-24",
+   "advies": "2020-07-15"
+  },
+  "link": null
+ },
+ {
+  "id": "WGK010631",
+  "kamerstuk": "35756",
+  "stappen": {
+   "start": "2019-12-04",
+   "eind": "2020-01-14",
+   "ministerraad": "2020-11-13",
+   "bijRvS": "2023-04-14",
+   "advies": "2023-07-06"
+  },
+  "link": "https://www.internetconsultatie.nl/1577"
+ },
+ {
+  "id": "WGK010344",
+  "kamerstuk": "35757",
+  "stappen": {
+   "start": "2020-07-16",
+   "eind": "2020-09-10",
+   "ministerraad": "2020-11-06",
+   "bijRvS": "2020-11-12",
+   "advies": "2020-12-16"
+  },
+  "link": "https://www.internetconsultatie.nl/1704"
+ },
+ {
+  "id": "WGK011355",
+  "kamerstuk": "35881",
+  "stappen": {
+   "start": "2020-04-23",
+   "eind": "2020-06-04",
+   "ministerraad": "2021-03-12",
+   "bijRvS": "2021-03-18",
+   "advies": "2021-04-28"
+  },
+  "link": "https://www.internetconsultatie.nl/1722"
+ },
+ {
+  "id": "WGK008597",
+  "kamerstuk": "36050",
+  "stappen": {
+   "start": "2020-10-21",
+   "eind": "2020-11-18",
+   "ministerraad": "2021-06-25",
+   "bijRvS": "2021-07-06",
+   "advies": "2021-07-22"
+  },
+  "link": "https://www.internetconsultatie.nl/1440"
+ },
+ {
+  "id": "WGK013105",
+  "kamerstuk": "36094",
+  "stappen": {
+   "start": "2021-07-26",
+   "eind": "2021-08-23",
+   "bijRvS": "2021-11-19",
+   "advies": "2021-12-22"
+  },
+  "link": "https://www.internetconsultatie.nl/2160"
+ },
+ {
+  "id": "WGK012516",
+  "kamerstuk": "36331",
+  "stappen": {
+   "start": "2022-04-26",
+   "eind": "2022-06-21"
+  },
+  "link": null
+ },
+ {
+  "id": "WGK013258",
+  "kamerstuk": "36367",
+  "stappen": {
+   "start": "2022-08-08",
+   "eind": "2022-09-16",
+   "ministerraad": "2023-01-20",
+   "bijRvS": "2023-02-07",
+   "advies": "2023-03-15"
+  },
+  "link": null
+ },
+ {
+  "id": "WGK010483",
+  "kamerstuk": "36378",
+  "stappen": {
+   "start": "2020-12-17",
+   "eind": "2021-02-11",
+   "ministerraad": "2022-07-01",
+   "bijRvS": "2022-07-07",
+   "advies": "2023-02-01"
+  },
+  "link": null
+ },
+ {
+  "id": "WGK010405",
+  "kamerstuk": "36387",
+  "stappen": {
+   "start": "2021-12-15",
+   "eind": "2022-01-26",
+   "ministerraad": "2022-06-10",
+   "bijRvS": "2022-07-19",
+   "advies": "2022-11-30"
+  },
+  "link": null
+ },
+ {
+  "id": "WGK013923",
+  "kamerstuk": "36412",
+  "stappen": {
+   "start": "2022-08-04",
+   "eind": "2022-09-30",
+   "ministerraad": "2023-03-31",
+   "bijRvS": "2023-04-04",
+   "advies": "2023-06-30"
+  },
+  "link": "https://www.internetconsultatie.nl/3459"
+ },
+ {
+  "id": "WGK012497",
+  "kamerstuk": "36441",
+  "stappen": {
+   "start": "2021-04-06",
+   "eind": "2021-04-06",
+   "ministerraad": "2021-06-18",
+   "bijRvS": "2021-06-29",
+   "advies": "2021-09-30"
+  },
+  "link": "https://www.internetconsultatie.nl/2020"
+ },
+ {
+  "id": "WGK012003",
+  "kamerstuk": "36490",
+  "stappen": {
+   "start": "2022-11-21",
+   "eind": "2022-12-19",
+   "ministerraad": "2023-07-14",
+   "bijRvS": "2023-07-17",
+   "advies": "2023-07-26"
+  },
+  "link": "https://www.internetconsultatie.nl/3566"
+ },
+ {
+  "id": "WGK012601",
+  "kamerstuk": "36544",
+  "stappen": {
+   "start": "2023-04-14",
+   "eind": "2023-05-26",
+   "bijRvS": "2023-12-08",
+   "advies": "2024-02-12"
+  },
+  "link": "https://www.internetconsultatie.nl/4695"
+ },
+ {
+  "id": "WGK014812",
+  "kamerstuk": "36565",
+  "stappen": {
+   "start": "2022-12-16",
+   "eind": "2023-01-30",
+   "ministerraad": "2023-07-14",
+   "bijRvS": "2023-07-19",
+   "advies": "2023-10-05"
+  },
+  "link": "https://www.internetconsultatie.nl/3585"
+ },
+ {
+  "id": "WGK010356",
+  "kamerstuk": "36576",
+  "stappen": {
+   "start": "2020-06-22",
+   "eind": "2020-08-03",
+   "ministerraad": "2023-11-03",
+   "bijRvS": "2023-11-14",
+   "advies": "2024-04-18"
+  },
+  "link": null
+ },
+ {
+  "id": "WGK014699",
+  "kamerstuk": "36581",
+  "stappen": {
+   "start": "2023-07-17",
+   "eind": "2023-09-11",
+   "ministerraad": "2024-04-05",
+   "bijRvS": "2024-04-18",
+   "advies": "2024-05-23"
+  },
+  "link": "https://www.internetconsultatie.nl/4804"
+ },
+ {
+  "id": "WGK025790",
+  "kamerstuk": "36655",
+  "stappen": {
+   "start": "2023-10-16",
+   "eind": "2023-11-20",
+   "ministerraad": "2024-05-31",
+   "bijRvS": "2024-06-07",
+   "advies": "2024-09-11"
+  },
+  "link": "https://www.internetconsultatie.nl/4873"
+ },
+ {
+  "id": "WGK014704",
+  "kamerstuk": "36678",
+  "stappen": {
+   "start": "2023-07-17",
+   "eind": "2023-09-10",
+   "ministerraad": "2024-06-07",
+   "bijRvS": "2024-06-17",
+   "advies": "2024-08-29"
+  },
+  "link": "https://www.internetconsultatie.nl/4837"
+ },
+ {
+  "id": "WGK027233",
+  "kamerstuk": "36755",
+  "stappen": {
+   "ministerraad": "2025-01-31",
+   "start": "2026-04-17",
+   "eind": "2026-05-29",
+   "bijRvS": "2025-02-07",
+   "advies": "2025-03-06"
+  },
+  "link": "https://www.internetconsultatie.nl/5851"
+ },
+ {
+  "id": "WGK025455",
+  "kamerstuk": "36766",
+  "stappen": {
+   "start": "2023-10-02",
+   "eind": "2023-11-03",
+   "ministerraad": "2024-06-28",
+   "bijRvS": "2024-07-02",
+   "advies": "2024-11-14"
+  },
+  "link": "https://www.internetconsultatie.nl/4878"
+ },
+ {
+  "id": "WGK026193",
+  "kamerstuk": "36824",
+  "stappen": {
+   "start": "2025-01-07",
+   "eind": "2025-03-08",
+   "ministerraad": "2025-06-06",
+   "bijRvS": "2025-06-12",
+   "advies": "2025-07-23"
+  },
+  "link": "https://www.internetconsultatie.nl/5300"
+ },
+ {
+  "id": "WGK025709",
+  "kamerstuk": "36836",
+  "stappen": {
+   "start": "2024-09-10",
+   "eind": "2024-09-10",
+   "ministerraad": "2024-12-20",
+   "bijRvS": "2024-12-23",
+   "advies": "2025-07-01"
+  },
+  "link": null
+ },
+ {
+  "id": "WGK026462",
+  "kamerstuk": "36843",
+  "stappen": {
+   "start": "2025-02-18",
+   "eind": "2025-04-02",
+   "ministerraad": "2025-06-30",
+   "bijRvS": "2025-07-02",
+   "advies": "2025-08-13"
+  },
+  "link": "https://www.internetconsultatie.nl/5366"
+ },
+ {
+  "id": "WGK014853",
+  "kamerstuk": "36862",
+  "stappen": {
+   "start": "2024-06-13",
+   "eind": "2025-04-22",
+   "ministerraad": "2025-07-04",
+   "bijRvS": "2025-07-08",
+   "advies": "2025-10-10"
+  },
+  "link": "https://www.internetconsultatie.nl/5119"
+ },
+ {
+  "id": "WGK026235",
+  "kamerstuk": "36936",
+  "stappen": {
+   "start": "2024-10-30",
+   "eind": "2024-12-12",
+   "ministerraad": "2025-06-20",
+   "bijRvS": "2025-06-24",
+   "advies": "2025-12-11"
+  },
+  "link": "https://www.internetconsultatie.nl/5250"
+ },
+ {
+  "id": "WGK025362",
+  "kamerstuk": "36947",
+  "stappen": {
+   "start": "2023-07-20",
+   "eind": "2023-09-09",
+   "ministerraad": "2025-11-14",
+   "bijRvS": "2025-11-19",
+   "advies": "2026-03-19"
+  },
+  "link": null
+ },
+ {
+  "id": "WGK027460",
+  "kamerstuk": "36997",
+  "stappen": {
+   "start": "2025-07-10",
+   "eind": "2025-08-21",
+   "ministerraad": "2025-11-15",
+   "bijRvS": "2025-11-28",
+   "advies": "2026-04-02"
+  },
+  "link": "https://www.internetconsultatie.nl/5469"
+ },
+ {
+  "id": "WGK013556",
+  "kamerstuk": "37077",
+  "stappen": {
+   "start": "2026-04-08",
+   "eind": "2026-05-08",
+   "ministerraad": "2026-08-28",
+   "bijRvS": "2026-09-08",
+   "advies": "2026-10-14"
+  },
+  "link": null
+ },
+ {
+  "id": "WGK027977",
+  "soort": "Amvb",
+  "titel": "Wijziging van het Besluit activiteiten leefomgeving, het Besluit kwaliteit leefomgeving en het Omgevingsbesluit in verband met de implementatie van de herziening van de Richtlijn industriële emissies en de uitvoering van de PIE-verordening",
+  "opschrift": "Besluit van.. houdende regels ter implementatie van Richtlijn nr. (EU) 2024/1785 van het Europees Parlement en de Raad van de Europese Unie van 24 april 2024 tot wijziging van Richtlijn 2010/75/EU van het Europees Parlement en de Raad inzake industriële emissies (geïntegreerde preventie en bestrijding van verontreiniging) en Richtlijn 1999/31/EG van de Raad betreffende het storten van afvalstoffen en de uitvoering van Verordening (EU) 2024/1244 van het Europees Parlement en de Raad van 24 april 2024 betreffende de rapportage van milieugegevens van industriële installaties, tot oprichting van een portaal voor industriële emissies en tot intrekking van Verordening (EG) nr. 166/2006 (uitvoeringsbesluit EG-verordening PIE);",
+  "ministerie": "Infrastructuur en Waterstaat",
+  "stappen": {
+   "ministerraad": "2026-12-11",
+   "bijRvS": "2026-12-15"
+  },
+  "datum": "2026-12-15",
+  "adviezen": [
+   "W17.26.00430/IV"
+  ],
+  "brieven": [],
+  "sectoren": [
+   "circulair-vervuiling"
+  ],
+  "link": null,
+  "kalender": "https://wetgevingskalender.overheid.nl/Regeling/WGK027977"
+ },
+ {
+  "id": "WGK028057",
+  "soort": "Wet",
+  "titel": "Wetsvoorstel verbeterde implementatie kaderrichtlijn water",
+  "opschrift": "regels tot wijziging van de Omgevingswet ter verbetering van de implementatie van de kaderrichtlijn water en implementatie van wijzigingsrichtlijn 2026/805 (Wet verbeterde implementatie kaderrichtlijn water)",
+  "ministerie": "Infrastructuur en Waterstaat",
+  "stappen": {
+   "eind": "2026-07-16",
+   "bijRvS": "2026-12-14"
+  },
+  "datum": "2026-12-14",
+  "adviezen": [
+   "W17.26.00426/IV"
+  ],
+  "brieven": [],
+  "sectoren": [
+   "water-adaptatie",
+   "ruimte-mobiliteit"
+  ],
+  "link": "https://www.internetconsultatie.nl/5898",
+  "kalender": "https://wetgevingskalender.overheid.nl/Regeling/WGK028057"
+ },
+ {
+  "id": "WGK028993",
+  "soort": "Amvb",
+  "titel": "Wijziging Besluit kwaliteit leefomgeving in verband met de implementatie van de herziene richtlijn luchtkwaliteit",
+  "opschrift": "Besluit van xxx tot wijziging van het Besluit kwaliteit leefomgeving in verband met de implementatie van de herziening van de richtlijn luchtkwaliteit",
+  "ministerie": "Infrastructuur en Waterstaat",
+  "stappen": {
+   "ministerraad": "2026-09-11",
+   "bijRvS": "2026-09-24",
+   "advies": "2026-12-10"
+  },
+  "datum": "2026-12-10",
+  "adviezen": [
+   "W17.26.00313/IV"
+  ],
+  "brieven": [],
+  "sectoren": [
+   "circulair-vervuiling"
+  ],
+  "link": null,
+  "kalender": "https://wetgevingskalender.overheid.nl/Regeling/WGK028993"
+ },
+ {
+  "id": "WGK027553",
+  "soort": "Amvb",
+  "titel": "Besluit van … tot wijziging van het Besluit kwaliteit leefomgeving, het Besluit activiteiten leefomgeving, het Besluit bouwwerken leefomgeving en het Omgevingsbesluit in verband met aanvullende regels voor externe veiligheid (Verzamelbesluit Omgevingswet IenW externe veiligheid)",
+  "opschrift": "Besluit van … tot wijziging van het Besluit kwaliteit leefomgeving, het Besluit activiteiten leefomgeving en het Omgevingsbesluit in verband met aanvullende regels voor externe veiligheid",
+  "ministerie": "Infrastructuur en Waterstaat",
+  "stappen": {
+   "start": "2026-05-19",
+   "eind": "2026-06-16",
+   "ministerraad": "2026-12-04",
+   "voorhang": "2026-12-09"
+  },
+  "datum": "2026-12-09",
+  "adviezen": [],
+  "brieven": [
+   "2026D66950"
+  ],
+  "sectoren": [
+   "circulair-vervuiling",
+   "ruimte-mobiliteit"
+  ],
+  "link": "https://www.internetconsultatie.nl/5820",
+  "kalender": "https://wetgevingskalender.overheid.nl/Regeling/WGK027553"
+ },
+ {
+  "id": "WGK028329",
+  "soort": "Wet",
+  "titel": "Implementatiewet herziene gasrichtlijn en uitvoering herziene gasverordening",
+  "opschrift": "Wijziging van de Energiewet en enkele andere wetten in verband met de implementatie van richtlijn nr. 2024/1788 en verordening nr. 2024/1789 van het Europees Parlement en de Raad van 13 juni 2024 met het oog op de regulering van de markt voor waterstofgas en het doorvoeren van enkele aanpassingen op het terrein van gas en consumentenbescherming (Implementatiewet herziene gasrichtlijn en uitvoering herziene gasverordening)",
+  "ministerie": "Economische Zaken en Klimaat",
+  "stappen": {
+   "eind": "2025-09-30",
+   "ministerraad": "2026-07-03",
+   "bijRvS": "2026-07-15",
+   "advies": "2026-12-02"
+  },
+  "datum": "2026-12-02",
+  "adviezen": [
+   "W19.26.00237/IV"
+  ],
+  "brieven": [],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": null,
+  "kalender": "https://wetgevingskalender.overheid.nl/Regeling/WGK028329"
+ },
+ {
+  "id": "WGK002936",
+  "soort": "Amvb",
+  "titel": "Luchthavenbesluit Rotterdam",
+  "opschrift": null,
+  "ministerie": "Infrastructuur en Waterstaat",
+  "stappen": {
+   "ministerraad": "2026-03-13",
+   "voorhang": "2026-03-20",
+   "bijRvS": "2026-11-30"
+  },
+  "datum": "2026-11-30",
+  "adviezen": [
+   "W17.26.00406/IV"
+  ],
+  "brieven": [
+   "2026D12566"
+  ],
+  "sectoren": [],
+  "link": null,
+  "kalender": "https://wetgevingskalender.overheid.nl/Regeling/WGK002936"
+ },
+ {
+  "id": "WGK029621",
+  "soort": "Amvb",
+  "titel": "Aanpassingsbesluit voorzieningen verzorgingsplaatsen",
+  "opschrift": "Besluit van [datum] tot aanpassing van het Vrijstellingenbesluit Winkeltijdenwet, het Besluit activiteiten leefomgeving, het Besluit kwaliteit leefomgeving en het Omgevingsbesluit in verband met de inwerkingtreding van de Wet voorzieningen verzorgingsplaatsen (Aanpassingsbesluit voorzieningen verzorgingsplaatsen)",
+  "ministerie": "Infrastructuur en Waterstaat",
+  "stappen": {
+   "start": "2026-11-30"
+  },
+  "datum": "2026-11-30",
+  "adviezen": [],
+  "brieven": [],
+  "sectoren": [],
+  "link": "https://www.internetconsultatie.nl/6125",
+  "kalender": "https://wetgevingskalender.overheid.nl/Regeling/WGK029621"
+ },
+ {
+  "id": "WGK029064",
+  "soort": "Wet",
+  "titel": "Verzamelwet IenW 2026",
+  "opschrift": "Wet van [PM] tot wijziging van enkele wetten van het Ministerie van Infrastructuur en Waterstaat (Verzamelwet IenW 2026)",
+  "ministerie": "Infrastructuur en Waterstaat",
+  "stappen": {
+   "start": "2026-11-27"
+  },
+  "datum": "2026-11-27",
+  "adviezen": [],
+  "brieven": [],
+  "sectoren": [],
+  "link": "https://www.internetconsultatie.nl/6099",
+  "kalender": "https://wetgevingskalender.overheid.nl/Regeling/WGK029064"
+ },
+ {
+  "id": "WGK026179",
+  "soort": "Wet",
+  "titel": "Wijziging Drinkwaterwet i.v.m. borging financiële gezondheid drinkwaterbedrijven",
+  "opschrift": "Wijziging van de Drinkwaterwet in verband met de borging van de financiële gezondheid van drinkwaterbedrijven",
+  "ministerie": "Infrastructuur en Waterstaat",
+  "stappen": {
+   "start": "2026-01-26",
+   "eind": "2026-02-23",
+   "ministerraad": "2026-07-10",
+   "bijRvS": "2026-07-21",
+   "advies": "2026-11-12"
+  },
+  "datum": "2026-11-12",
+  "adviezen": [
+   "W17.26.00241/IV"
+  ],
+  "brieven": [],
+  "sectoren": [
+   "water-adaptatie"
+  ],
+  "link": "https://www.internetconsultatie.nl/5780",
+  "kalender": "https://wetgevingskalender.overheid.nl/Regeling/WGK026179"
+ },
+ {
+  "id": "WGK028604",
+  "soort": "Wet",
+  "titel": "Wijziging Waterwet in verband met extra vrijwillige bijdrage Deltafonds",
+  "opschrift": "Wijziging van de Waterwet in verband met een extra vrijwillige bijdrage in Deltafonds [KetenID WGK028604]",
+  "ministerie": "Infrastructuur en Waterstaat",
+  "stappen": {
+   "ministerraad": "2026-10-16",
+   "bijRvS": "2026-11-12"
+  },
+  "datum": "2026-11-12",
+  "adviezen": [
+   "W17.26.00378/IV"
+  ],
+  "brieven": [],
+  "sectoren": [
+   "water-adaptatie"
+  ],
+  "link": null,
+  "kalender": "https://wetgevingskalender.overheid.nl/Regeling/WGK028604"
+ },
+ {
+  "id": "WGK027775",
+  "soort": "Wet",
+  "titel": "Implementatiewet herziening richtlijn stedelijk afvalwater",
+  "opschrift": "Voorstel van wet tot wijziging van de Omgevingswet en enkele andere wetten in verband met de implementatie van Richtlijn (EU) 2024/3019 van het Europees Parlement en de Raad van 27 november 2024 inzake de behandeling van stedelijk afvalwater (Implementatiewet herziening richtlijn stedelijk afvalwater)",
+  "ministerie": "Infrastructuur en Waterstaat",
+  "stappen": {
+   "start": "2026-09-22",
+   "eind": "2026-11-03"
+  },
+  "datum": "2026-11-03",
+  "adviezen": [],
+  "brieven": [],
+  "sectoren": [
+   "circulair-vervuiling",
+   "ruimte-mobiliteit"
+  ],
+  "link": "https://www.internetconsultatie.nl/5889",
+  "kalender": "https://wetgevingskalender.overheid.nl/Regeling/WGK027775"
+ },
+ {
+  "id": "WGK014272",
+  "soort": "Amvb",
+  "titel": "wijziging Besluit gewasbeschermingsmiddelen en biociden",
+  "opschrift": "actualisering beoordelingsmethoden, uitbreiding adviestaak Ctgb voor biociden en enkele technische wijzigingen",
+  "ministerie": "Landbouw, Visserij, Voedselzekerheid en Natuur",
+  "stappen": {
+   "start": "2025-10-07",
+   "eind": "2025-11-04",
+   "bijRvS": "2026-11-02"
+  },
+  "datum": "2026-11-02",
+  "adviezen": [
+   "W11.26.00366/IV"
+  ],
+  "brieven": [
+   "2026D44599"
+  ],
+  "sectoren": [
+   "natuur-stikstof-landbouw"
+  ],
+  "link": "https://www.internetconsultatie.nl/5636",
+  "kalender": "https://wetgevingskalender.overheid.nl/Regeling/WGK014272"
+ },
+ {
+  "id": "WGK028599",
+  "soort": "Amvb",
+  "titel": "Wijziging Besluit bouwwerken leefomgeving in verband met de implementatie van de artikelen 7 en 11 van de EU-richtlijn 2024/1275 betreffende de energieprestatie van gebouwen (tweede tranche)",
+  "opschrift": "Besluit van [datum] tot wijziging van het Besluit bouwwerken leefomgeving in verband met de implementatie van artikel 7, eerste lid, onder a, tweede lid, onder a, en vierde lid, en artikel 11 van (EU) richtlijn 2024/1275 van het Europees Parlement en de Raad van 24 april 2024 betreffende de energieprestatie van gebouwen",
+  "ministerie": "Binnenlandse Zaken en Koninkrijksrelaties",
+  "stappen": {
+   "start": "2026-04-28",
+   "eind": "2026-05-26",
+   "bijRvS": "2026-10-28"
+  },
+  "datum": "2026-10-28",
+  "adviezen": [
+   "W04.26.00357/I"
+  ],
+  "brieven": [],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": null,
+  "kalender": "https://wetgevingskalender.overheid.nl/Regeling/WGK028599"
+ },
+ {
+  "id": "WGK026090",
+  "soort": "Amvb",
+  "titel": "Wijziging van het Arbeidsomstandighedenbesluit ivm de implementatie van wijzigingsrichtlijn 2023/2668 (bescherming van werknemers tegen asbest)",
+  "opschrift": null,
+  "ministerie": "Sociale Zaken en Werkgelegenheid",
+  "stappen": {
+   "start": "2026-04-09",
+   "eind": "2026-05-10",
+   "ministerraad": "2026-09-18",
+   "bijRvS": "2026-09-21",
+   "advies": "2026-10-21"
+  },
+  "datum": "2026-10-21",
+  "adviezen": [
+   "W12.26.00307/III"
+  ],
+  "brieven": [],
+  "sectoren": [
+   "circulair-vervuiling"
+  ],
+  "link": null,
+  "kalender": "https://wetgevingskalender.overheid.nl/Regeling/WGK026090"
+ },
+ {
+  "id": "WGK028696",
+  "soort": "Amvb",
+  "titel": "Besluit tot wijziging Bal en Bbl i.v.m. actualisering plicht ter verduurzaming van het energiegebruik",
+  "opschrift": null,
+  "ministerie": "Economische Zaken en Klimaat",
+  "stappen": {
+   "eind": "2026-05-28",
+   "ministerraad": "2026-08-28",
+   "bijRvS": "2026-10-21"
+  },
+  "datum": "2026-10-21",
+  "adviezen": [
+   "W19.26.00351/IV"
+  ],
+  "brieven": [
+   "2026D40191"
+  ],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": null,
+  "kalender": "https://wetgevingskalender.overheid.nl/Regeling/WGK028696"
+ },
+ {
+  "id": "WGK029374",
+  "soort": "Wet",
+  "titel": "Wijziging van enkele wetten ter versnelling van energie- en CO2-projecten",
+  "opschrift": "Wet van [datum] tot wijziging van enkele wetten ter versnelling van energie- en CO2-projecten",
+  "ministerie": "Economische Zaken en Klimaat",
+  "stappen": {
+   "start": "2026-08-31",
+   "eind": "2026-09-28"
+  },
+  "datum": "2026-09-28",
+  "adviezen": [],
+  "brieven": [],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": "https://www.internetconsultatie.nl/6024",
+  "kalender": "https://wetgevingskalender.overheid.nl/Regeling/WGK029374"
+ },
+ {
+  "id": "WGK025590",
+  "soort": "Wet",
+  "titel": "Wijziging Meststoffenwet in verband met het opnemen van een grondslag voor certificering mestverwerking en -transport",
+  "opschrift": "Wet van [DATUM] houdende een wijziging van de Meststoffenweg om rechtsgevolgen te kunnen verbinden aan deelname aan private certificeringssystemen",
+  "ministerie": "Landbouw, Visserij, Voedselzekerheid en Natuur",
+  "stappen": {
+   "eind": "2024-12-31",
+   "bijRvS": "2026-09-21"
+  },
+  "datum": "2026-09-21",
+  "adviezen": [
+   "W11.26.00309/IV"
+  ],
+  "brieven": [],
+  "sectoren": [
+   "natuur-stikstof-landbouw"
+  ],
+  "link": null,
+  "kalender": "https://wetgevingskalender.overheid.nl/Regeling/WGK025590"
+ },
+ {
+  "id": "WGK029228",
+  "soort": "Wet",
+  "titel": "Wet versnelling verduurzaming en onderhoud verenigingen van eigenaars",
+  "opschrift": "Wijziging van Boek 5 van het Burgerlijk Wetboek in verband met het wegnemen van belemmeringen bij de besluitvorming over het verduurzamen en onderhouden van gebouwen in beheer bij verenigingen van eigenaars (Wet versnelling verduurzaming en onderhoud verenigingen van eigenaars)",
+  "ministerie": "Binnenlandse Zaken en Koninkrijksrelaties",
+  "stappen": {
+   "start": "2026-07-01",
+   "eind": "2026-09-20"
+  },
+  "datum": "2026-09-20",
+  "adviezen": [],
+  "brieven": [],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": null,
+  "kalender": "https://wetgevingskalender.overheid.nl/Regeling/WGK029228"
+ },
+ {
+  "id": "WGK028852",
+  "soort": "Amvb",
+  "titel": "Besluit van ……… , houdende wijziging van het Besluit activiteiten leefomgeving en van het Omgevingsbesluit in verband met het vervallen van uitzonderingen op de meld- en herbeplantingsplicht bij vellen houtopstand",
+  "opschrift": "Besluit van ……… , houdende wijziging van het Besluit activiteiten leefomgeving en van het Omgevingsbesluit in verband met het vervallen van uitzonderingen op de meld- en herbeplantingsplicht bij vellen houtopstand",
+  "ministerie": "Landbouw, Visserij, Voedselzekerheid en Natuur",
+  "stappen": {
+   "start": "2026-06-16",
+   "eind": "2026-08-26"
+  },
+  "datum": "2026-08-26",
+  "adviezen": [],
+  "brieven": [],
+  "sectoren": [],
+  "link": null,
+  "kalender": "https://wetgevingskalender.overheid.nl/Regeling/WGK028852"
+ },
+ {
+  "id": "WGK028832",
+  "soort": "Amvb",
+  "titel": "Besluit sturende milieukostenindicator",
+  "opschrift": "Besluit houdende nadere regels omtrent de verplichting tot het stellen van milieuprestatie-eisen in aanbestedingen voor grond-, weg- en waterbouwwerken",
+  "ministerie": "Economische Zaken en Klimaat",
+  "stappen": {
+   "start": "2026-07-06",
+   "eind": "2026-08-24"
+  },
+  "datum": "2026-08-24",
+  "adviezen": [],
+  "brieven": [],
+  "sectoren": [
+   "circulair-vervuiling"
+  ],
+  "link": "https://www.internetconsultatie.nl/5923",
+  "kalender": "https://wetgevingskalender.overheid.nl/Regeling/WGK028832"
+ },
+ {
+  "id": "WGK028163",
+  "soort": "Wet",
+  "titel": "Uitvoeringswet Natuurherstelverordening",
+  "opschrift": "Wet van DATUM tot wijziging van de Omgevingswet in verband met de uitvoering van Verordening (EU) 2024/1991 van het Europees Parlement en de Raad van 24 juni 2024 inzake natuurherstel (Uitvoeringswet Natuurherstelverordening)",
+  "ministerie": "Landbouw, Visserij, Voedselzekerheid en Natuur",
+  "stappen": {
+   "start": "2026-06-26",
+   "eind": "2026-08-23"
+  },
+  "datum": "2026-08-23",
+  "adviezen": [],
+  "brieven": [],
+  "sectoren": [
+   "natuur-stikstof-landbouw",
+   "ruimte-mobiliteit"
+  ],
+  "link": "https://www.internetconsultatie.nl/5940",
+  "kalender": "https://wetgevingskalender.overheid.nl/Regeling/WGK028163"
+ },
+ {
+  "id": "WGK029035",
+  "soort": "Wet",
+  "titel": "Uitvoeringswet BBNJ-overeenkomst",
+  "opschrift": "Regels ter bescherming van de mariene biodiversiteit van gebieden voorbij de grenzen van de nationale rechtsmacht ter uitvoering van de op 19 juni 2023 te New York tot stand gekomen overeenkomst in het kader van het Verdrag van de Verenigde Naties inzake het recht van de zee, inzake het behoud en het duurzame gebruik van de mariene biologische diversiteit van gebieden voorbij de grenzen van de nationale rechtsmacht (Uitvoeringswet BBNJ-overeenkomst)",
+  "ministerie": "Infrastructuur en Waterstaat",
+  "stappen": {
+   "start": "2026-07-03",
+   "eind": "2026-08-16"
+  },
+  "datum": "2026-08-16",
+  "adviezen": [],
+  "brieven": [],
+  "sectoren": [
+   "natuur-stikstof-landbouw"
+  ],
+  "link": "https://www.internetconsultatie.nl/5965",
+  "kalender": "https://wetgevingskalender.overheid.nl/Regeling/WGK029035"
+ },
+ {
+  "id": "WGK028400",
+  "soort": "Wet",
+  "titel": "Wet van tot wijziging van de Wet milieubeheer en de Wet op de economische delicten in verband met het opnieuw ordenen van regels over stoffen, producten en afvalstoffen in een kaderregeling voor de transitie naar een circulaire economie (Kaderwet circulaire economie)",
+  "opschrift": "Wet milieubeheer en de Wet op de economische delicten in verband met het opnieuw ordenen van regels over stoffen, producten en afvalstoffen in een kaderregeling voor de transitie naar een circulaire economie (Kaderwet circulaire economie)",
+  "ministerie": "Infrastructuur en Waterstaat",
+  "stappen": {
+   "start": "2026-06-18",
+   "eind": "2026-08-13"
+  },
+  "datum": "2026-08-13",
+  "adviezen": [],
+  "brieven": [],
+  "sectoren": [
+   "circulair-vervuiling"
+  ],
+  "link": "https://www.internetconsultatie.nl/5929",
+  "kalender": "https://wetgevingskalender.overheid.nl/Regeling/WGK028400"
+ },
+ {
+  "id": "WGK014954",
+  "soort": "Amvb",
+  "titel": "Besluit duurzaamheid biomassa",
+  "opschrift": "Besluit van... houdende regels inzake de duurzaamheid van biomassa (Besluit duurzaamheid biomassa)",
+  "ministerie": "Economische Zaken en Klimaat",
+  "stappen": {
+   "start": "2026-05-18",
+   "eind": "2026-07-13"
+  },
+  "datum": "2026-07-13",
+  "adviezen": [],
+  "brieven": [],
+  "sectoren": [],
+  "link": null,
+  "kalender": "https://wetgevingskalender.overheid.nl/Regeling/WGK014954"
+ },
+ {
+  "id": "WGK028213",
+  "soort": "Wet",
+  "titel": "Wijziging Wet milieubeheer (toezicht en handhaving Nederlandse Emissie Autoriteit",
+  "opschrift": "Wet van … houdende wijziging van de Wet milieubeheer in verband met toezicht en handhaving door de Nederlandse Emissieautoriteit",
+  "ministerie": "Economische Zaken en Klimaat",
+  "stappen": {
+   "start": "2026-05-18",
+   "eind": "2026-07-13"
+  },
+  "datum": "2026-07-13",
+  "adviezen": [],
+  "brieven": [],
+  "sectoren": [
+   "circulair-vervuiling"
+  ],
+  "link": "https://www.internetconsultatie.nl/5857",
+  "kalender": "https://wetgevingskalender.overheid.nl/Regeling/WGK028213"
+ },
+ {
+  "id": "WGK028262",
+  "soort": "Amvb",
+  "titel": "Implementatiebesluit Richtlijn tot wijziging van de KRW, RPS en GWR",
+  "opschrift": null,
+  "ministerie": "Infrastructuur en Waterstaat",
+  "stappen": {},
+  "datum": "2026-07-06",
+  "adviezen": [],
+  "brieven": [],
+  "sectoren": [
+   "water-adaptatie"
+  ],
+  "link": null,
+  "kalender": "https://wetgevingskalender.overheid.nl/Regeling/WGK028262"
+ },
+ {
+  "id": "WGK028430",
+  "soort": "Amvb",
+  "titel": "Wijziging besluit UPV textiel i.v.m. implementatie herziening Kra",
+  "opschrift": null,
+  "ministerie": "Economische Zaken en Klimaat",
+  "stappen": {},
+  "datum": "2026-06-30",
+  "adviezen": [],
+  "brieven": [],
+  "sectoren": [
+   "circulair-vervuiling"
+  ],
+  "link": null,
+  "kalender": "https://wetgevingskalender.overheid.nl/Regeling/WGK028430"
+ },
+ {
+  "id": "WGK029018",
+  "soort": "Amvb",
+  "titel": "Besluit jaarverplichting hernieuwbare waterstofeenheden industrie",
+  "opschrift": null,
+  "ministerie": "Economische Zaken en Klimaat",
+  "stappen": {
+   "start": "2026-05-25",
+   "eind": "2026-06-23"
+  },
+  "datum": "2026-06-23",
+  "adviezen": [],
+  "brieven": [],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": "https://www.internetconsultatie.nl/5910",
+  "kalender": "https://wetgevingskalender.overheid.nl/Regeling/WGK029018"
+ },
+ {
+  "id": "WGK027135",
+  "soort": "Amvb",
+  "titel": "Verzamelbesluit Omgevingswet IenW water en bodem 2026",
+  "opschrift": "Besluit van […] tot wijziging van het Besluit activiteiten leefomgeving en het Besluit kwaliteit leefomgeving (Verzamelbesluit Omgevingswet IENW water 2026)",
+  "ministerie": "Infrastructuur en Waterstaat",
+  "stappen": {
+   "start": "2026-05-07",
+   "eind": "2026-06-11"
+  },
+  "datum": "2026-06-11",
+  "adviezen": [],
+  "brieven": [],
+  "sectoren": [
+   "water-adaptatie",
+   "circulair-vervuiling",
+   "ruimte-mobiliteit"
+  ],
+  "link": "https://www.internetconsultatie.nl/5516",
+  "kalender": "https://wetgevingskalender.overheid.nl/Regeling/WGK027135"
+ },
+ {
+  "id": "WGK013847",
+  "soort": "Wet",
+  "titel": "Wijziging van de Algemene wet bestuursrecht en de Omgevingswet n.a.v. uitspraak HvJEU (“Varkens in Nood”) inzake uitleg van de artikelen 6 en 9 van het Verdrag van Aarhus (Reparatiewet Varkens in Nood-arrest)",
+  "opschrift": "Wijziging van de artikelen 6:13 en 8:1 van de Algemene wet bestuursrecht naar aanleiding van het arrest van het Hof van Justitie van de Europese Unie van 14 januari 2021 (C-8266/18) inzake de uitleg van artikel 9, tweede en derde lid, van het op 25 juni 1998 te Aarhus tot stand gekomen Verdrag betreffende toegang tot informatie, inspraak bij besluitvorming en toegang tot de rechter inzake milieuaangelegenheden (Trb. 1998, 289)",
+  "ministerie": "Justitie en Veiligheid",
+  "stappen": {
+   "start": "2022-04-02",
+   "eind": "2022-05-15",
+   "ministerraad": "2025-07-11",
+   "bijRvS": "2025-07-15",
+   "advies": "2026-04-23"
+  },
+  "datum": "2026-04-23",
+  "adviezen": [
+   "W16.25.00197/II"
+  ],
+  "brieven": [],
+  "sectoren": [
+   "circulair-vervuiling",
+   "ruimte-mobiliteit"
+  ],
+  "link": null,
+  "kalender": "https://wetgevingskalender.overheid.nl/Regeling/WGK013847"
+ },
+ {
+  "id": "WGK028392",
+  "soort": "Amvb",
+  "titel": "Wijziging van het Kentekenreglement en het RVV 1990 ivm de vaststelling van de emissieklasse van een voertuig op basis van de energiebron en enkele technische wijzigingen",
+  "opschrift": null,
+  "ministerie": "Infrastructuur en Waterstaat",
+  "stappen": {
+   "start": "2026-02-09",
+   "eind": "2026-03-09"
+  },
+  "datum": "2026-03-09",
+  "adviezen": [],
+  "brieven": [],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": "https://www.internetconsultatie.nl/5328",
+  "kalender": "https://wetgevingskalender.overheid.nl/Regeling/WGK028392"
+ },
+ {
+  "id": "WGK028192",
+  "soort": "Amvb",
+  "titel": "AMvB vergunningvrije verduurzamingsactiviteiten",
+  "opschrift": null,
+  "ministerie": "Landbouw, Visserij, Voedselzekerheid en Natuur",
+  "stappen": {
+   "start": "2025-08-25",
+   "eind": "2025-10-05"
+  },
+  "datum": "2025-10-05",
+  "adviezen": [],
+  "brieven": [],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": "https://www.internetconsultatie.nl/5581",
+  "kalender": "https://wetgevingskalender.overheid.nl/Regeling/WGK028192"
+ },
+ {
+  "id": "WGK028002",
+  "soort": "Amvb",
+  "titel": "Wijzigingsbesluit in verband met het betrekken van glastuinbouw bij ETS II",
+  "opschrift": "Besluit van ……… tot wijziging van het Besluit handel in emissierechten in verband met het betrekken van glastuinbouw bij de gereglementeerde activiteiten die onder het emissiehandelssysteem vallen ten behoeve van het vergroten van de uitvoerbaarheid",
+  "ministerie": "Klimaat en Groene Groei",
+  "stappen": {
+   "bijRvS": "2025-07-10",
+   "advies": "2025-10-02"
+  },
+  "datum": "2025-10-02",
+  "adviezen": [
+   "W19.25.00180/IV"
+  ],
+  "brieven": [],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": null,
+  "kalender": "https://wetgevingskalender.overheid.nl/Regeling/WGK028002"
+ },
+ {
+  "id": "WGK011400",
+  "soort": "Wet",
+  "titel": "Wijziging Wet luchtvaart in verband met het belasten van de LVNL met het ontwerpen van vluchtprocedures en in verband met de onderbrenging van het onderdeel van het ministerie van Defensie belast met de verlening van luchtvaartverkeersdiensten bij de LVNL",
+  "opschrift": "Wijziging van de Wet luchtvaart in verband met de civiele en militaire integratie van luchtverkeersdienstverlening",
+  "ministerie": "Infrastructuur en Waterstaat",
+  "stappen": {
+   "start": "2025-08-08",
+   "eind": "2025-09-21"
+  },
+  "datum": "2025-09-21",
+  "adviezen": [],
+  "brieven": [],
+  "sectoren": [
+   "ruimte-mobiliteit"
+  ],
+  "link": "https://www.internetconsultatie.nl/5572",
+  "kalender": "https://wetgevingskalender.overheid.nl/Regeling/WGK011400"
+ },
+ {
+  "id": "WGK026488",
+  "soort": "Amvb",
+  "titel": "Wijziging Besluit gewasbeschermingsmiddelen en biociden (alternatieven chemische gewasbeschermingsmiddelen)",
+  "opschrift": "Besluit van ... tot wijziging van het Besluit gewasbeschermingsmiddelen en biociden in verband met het verplicht kunnen stellen van alternatieven voor chemische gewasbeschermingsmiddelen",
+  "ministerie": "Landbouw, Visserij, Voedselzekerheid en Natuur",
+  "stappen": {
+   "bijRvS": "2025-05-13",
+   "advies": "2025-08-14"
+  },
+  "datum": "2025-08-14",
+  "adviezen": [
+   "W11.25.00111/IV"
+  ],
+  "brieven": [],
+  "sectoren": [
+   "natuur-stikstof-landbouw"
+  ],
+  "link": null,
+  "kalender": "https://wetgevingskalender.overheid.nl/Regeling/WGK026488"
+ },
+ {
+  "id": "WGK027731",
+  "soort": "Amvb",
+  "titel": "Besluit dierwaardige veehouderij",
+  "opschrift": "Besluit van ……… , houdende wijziging van het Besluit houders van dieren, het Besluit diergeneeskundigen en enkele andere besluiten vanwege het aanwijzen van gedragsbehoeften van in de veehouderij gehouden pluimvee, kalveren, runderen en varkens en daarmee samenhangende houdvoorschriften en het uitfaseren van lichamelijke ingrepen in de veehouderij",
+  "ministerie": "Landbouw, Visserij, Voedselzekerheid en Natuur",
+  "stappen": {
+   "eind": "2025-08-05"
+  },
+  "datum": "2025-08-05",
+  "adviezen": [],
+  "brieven": [
+   "2026D42804",
+   "kst-28286-AH",
+   "kst-28286-AG"
+  ],
+  "sectoren": [
+   "natuur-stikstof-landbouw"
+  ],
+  "link": null,
+  "kalender": "https://wetgevingskalender.overheid.nl/Regeling/WGK027731"
+ },
+ {
+  "id": "WGK028301",
+  "soort": "Wet",
+  "titel": "Wet bestrijden energieleveringscrisis",
+  "opschrift": "Wet van [PM], houdende maatregelen ter voorkoming en bestrijding van een energieleveringscrisis (Wet bestrijden energieleveringscrisis)",
+  "ministerie": "Economische Zaken en Klimaat",
+  "stappen": {
+   "start": "2025-02-26",
+   "eind": "2025-03-26"
+  },
+  "datum": "2025-03-26",
+  "adviezen": [],
+  "brieven": [],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": null,
+  "kalender": "https://wetgevingskalender.overheid.nl/Regeling/WGK028301"
+ },
+ {
+  "id": "WGK025721",
+  "soort": "Amvb",
+  "titel": "Besluit uitgebreide producentenverantwoordelijkheid Luiers en Incontinentiemateriaal",
+  "opschrift": null,
+  "ministerie": "Economische Zaken en Klimaat",
+  "stappen": {
+   "start": "2025-01-08",
+   "eind": "2025-02-05"
+  },
+  "datum": "2025-02-05",
+  "adviezen": [],
+  "brieven": [],
+  "sectoren": [],
+  "link": "https://www.internetconsultatie.nl/5303",
+  "kalender": "https://wetgevingskalender.overheid.nl/Regeling/WGK025721"
+ },
+ {
+  "id": "WGK027383",
+  "soort": "Amvb",
+  "titel": "Implementatiebesluit assurance-onderzoek duurzaamheidsrapportering",
+  "opschrift": null,
+  "ministerie": "Financiën",
+  "stappen": {
+   "start": "2024-12-23",
+   "eind": "2025-02-04"
+  },
+  "datum": "2025-02-04",
+  "adviezen": [],
+  "brieven": [],
+  "sectoren": [
+   "financien"
+  ],
+  "link": "https://www.internetconsultatie.nl/5320",
+  "kalender": "https://wetgevingskalender.overheid.nl/Regeling/WGK027383"
+ },
+ {
+  "id": "WGK026285",
+  "soort": "Wet",
+  "titel": "Wijziging van de Wet milieubeheer in verband met de invoering van een jaarverplichting circulaire polymeren, circulaire polymeereenheden en een register circulaire polymeereenheden",
+  "opschrift": "Wijziging van de Wet milieubeheer in verband met de invoering van een jaarverplichting circulaire polymeren, circulaire polymeereenheden en een register circulaire polymeereenheden",
+  "ministerie": "Infrastructuur en Waterstaat",
+  "stappen": {
+   "start": "2024-04-19",
+   "eind": "2024-05-31",
+   "bijRvS": "2025-01-08"
+  },
+  "datum": "2025-01-08",
+  "adviezen": [
+   "W17.25.00004/IV"
+  ],
+  "brieven": [],
+  "sectoren": [
+   "circulair-vervuiling"
+  ],
+  "link": "https://www.internetconsultatie.nl/5064",
+  "kalender": "https://wetgevingskalender.overheid.nl/Regeling/WGK026285"
+ },
+ {
+  "id": "ic-epbdiv",
+  "soort": "Wet",
+  "titel": "Wijziging van Boek 5 en Boek 7 van het Burgerlijk Wetboek en de Omgevingswet in verband met het invoeren van een notificatieregeling voor laadpunten, het opnemen van een initiatiefrecht voor …",
+  "opschrift": null,
+  "ministerie": null,
+  "stappen": {},
+  "datum": null,
+  "adviezen": [],
+  "brieven": [],
+  "sectoren": [
+   "ruimte-mobiliteit"
+  ],
+  "link": "https://www.internetconsultatie.nl/epbdiv",
+  "kalender": null
+ },
+ {
+  "id": "ic-samenwerkfunctionaliteit",
+  "soort": "Amvb",
+  "titel": "Wijziging Omgevingsbesluit en Omgevingsregeling samenwerkfunctionaliteit voor toezicht en handhaving",
+  "opschrift": null,
+  "ministerie": null,
+  "stappen": {},
+  "datum": null,
+  "adviezen": [],
+  "brieven": [],
+  "sectoren": [],
+  "link": "https://www.internetconsultatie.nl/samenwerkfunctionaliteit",
+  "kalender": null
+ },
+ {
+  "id": "ic-iab_bes_afvalinrichtingen",
+  "soort": "Amvb",
+  "titel": "Inrichtingen- en activiteitenbesluit BES",
+  "opschrift": null,
+  "ministerie": null,
+  "stappen": {},
+  "datum": null,
+  "adviezen": [],
+  "brieven": [],
+  "sectoren": [],
+  "link": "https://www.internetconsultatie.nl/iab_bes_afvalinrichtingen",
+  "kalender": null
+ }
+]

@@ -134,7 +134,7 @@ Filters, zoekterm en volgorde staan in de URL. Regels: DESIGN.md, "Tables".
 
 ## AMvB's (`#amvbs`) en Petities (`#petities`, sinds 12 dec 2026)
 
-- `AMVB_DEF` op `data/tk/amvbs.json` (Staatsblad, fase Vastgesteld) plus ontwerpen in voorhang uit Kamerbrieven (`voorhang()` in `regels.js`, woorden in `pipeline/config.json` onder `voorhang`: Brief regering met voorhang of ontwerpbesluit in het onderwerp, een per onderwerp en dag; sleutel `v-<id>`; fase `amvbFase()`: In voorhang tot 28 dagen na de brief, daarna Voorhang voorbij; sinds 13 dec 2026) (kolommen Besluit over..., Fase (filter), Onderwerp, Datum; detail met Staatsblad-nummer, volledige titel en link naar officielebekendmakingen.nl, of bij een voorhang brief, de termijn van vier weken en de brief) en `PETITIE_DEF` op `data/tk/petities.json` (Petitie..., Aangeboden door, Commissie, Onderwerp, Aangeboden). Onderwerp via `S.TH.stuk()` op id en onderwerp. Een tab zonder rijen is er niet.
+- `AMVB_DEF` op `data/tk/amvbs.json` (Staatsblad, fase Vastgesteld) plus ontwerpen uit de Wetgevingskalender (zie Wetgeving, "Ontwerpen") plus ontwerpen in voorhang uit Kamerbrieven die niet bij zo'n ontwerp horen (`voorhang()` in `regels.js`, woorden in `pipeline/config.json` onder `voorhang`: Brief regering met voorhang of ontwerpbesluit in het onderwerp, een per onderwerp en dag; sleutel `v-<id>`; fase `amvbFase()`: In voorhang tot 28 dagen na de brief, daarna Voorhang voorbij; sinds 13 dec 2026) (kolommen Besluit over..., Fase (filter), Advies (filter), Onderwerp, Datum; detail met Staatsblad-nummer, volledige titel en link naar officielebekendmakingen.nl, of bij een voorhang brief, de termijn van vier weken en de brief) en `PETITIE_DEF` op `data/tk/petities.json` (Petitie..., Aangeboden door, Commissie, Onderwerp, Aangeboden). Onderwerp via `S.TH.stuk()` op id en onderwerp. Een tab zonder rijen is er niet.
 
 ## Position papers (`#positionpapers`, sinds 12 dec 2026)
 
@@ -182,9 +182,12 @@ ontbreekt; voetnoten in een kaartje bij het cijfer; vanaf 3 tussenkoppen een inh
 
 - Schakelaar (sinds 17 nov 2026): Wetsvoorstellen en Geldende wetten, sinds 3 dec 2026 op een eigen rij onder de titel (`links` van `tabelPagina()` wordt `.kopschakelaar`, zoals de themapagina); het zoekveld blijft op de titelrij, even groot als overal. Van 23 nov tot 3 dec 2026 was hij de kop van de titelkolom.
 - Wetsvoorstellen: uit `zaken.json` (soort Wetgeving of Initiatiefwetgeving) als tabel: Wetsvoorstel, Status, Advies, Indiener,
-  Onderwerp, Kamerstuk, Ingediend.
+  Onderwerp, Kamerstuk, Datum.
+- Ontwerpen (sinds 22 dec 2026): `S.regels.ontwerpen("Wet")` en `("Amvb")` uit `kalender.json`, in de vorm van een zaak (`ontwerp: true`), staan tussen de andere rijen op Wetsvoorstellen en AMvB's.
+  Fase: `ontwerpFase()` in regels.js (In consultatie, In voorbereiding, Bij Raad van State, Advies uitgebracht). Zonder einddatum telt een consultatie acht weken als open.
+  De titel is geen link (geen Kamerstuk); `ontwerpDetail()` in wetgeving.js tekent de uitgeklapte rij en de eigen pagina (`#wetgeving/<WGK-nummer>`). Bij een wetsvoorstel is de consultatie een stap in de tijdlijn (`wetStappen()`).
 - Advies (sinds 22 dec 2026): het oordeel van de Raad van State (`wetAdvies()` en `DICTUM` in regels.js; veld `dictum` in `wetstukken.json`), als kolom, filter
-  en regel onder de fasebalk (`adviesRegel()`). Alleen het advies over het voorstel zelf, niet over een nota van wijziging. Geen oordeel herkend: alleen de link.
+  en regel onder de fasebalk (`adviesRegel()`); AMvB's gebruiken dezelfde `adviesFilter()`, `adviesKolom()` en `oordeelRegel()`. Alleen het advies over het voorstel zelf, niet over een nota van wijziging. Geen oordeel herkend: alleen de link.
 - Status (sinds 19 nov 2026): de fase zoals op tweedekamer.nl (Voorbereiding, Debat, Stemming, Eerste Kamer, Afgedaan), maar afgeleid uit
   onze besluiten, vergaderingen (`kamerstukkenVan()` plus `z.debatten` uit de pipeline) en stemmingen (`wetFase()`); afgedaan
   toont de uitslag. Ook in de zoekresultaten (`zoekStatus()`). Eerste Kamer (sinds 23 nov 2026): aangenomen door de Tweede

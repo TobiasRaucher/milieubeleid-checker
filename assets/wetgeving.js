@@ -3,7 +3,7 @@
 (function () {
   "use strict";
   const { AFGEDAAN, DICTUM, WET_FASEN, WET_STAPPEN, isVraag, tkPlenair } = window.MRRegels;
-  const { S, VANDAAG, deelKnoppen, detailKader, dagKort, esc, extLink, fmtKort, gaatOverHtml, hoofd, indienerKort, isVervangen, motiesEnAmendementen, naamFractie, nl, onderwerpKlein, opsomming, stemStatus, telwoord, termijn, tagChips, uitslagPill, wetNr, wetsvoorstellenTK, zaakVanNr } = window.MRKern;
+  const { S, VANDAAG, deelKnoppen, detailKader, dagKort, esc, extLink, fmtKort, gaatOverHtml, hoofd, indienerKort, isVervangen, lijstBlok, motiesEnAmendementen, naamFractie, nl, onderwerpKlein, opsomming, stemStatus, telwoord, termijn, tagChips, uitslagPill, wetNr, wetsvoorstellenTK, zaakVanNr } = window.MRKern;
   const { docKnop, docRegel, mlinks, vulTeksten } = window.MRDocument;
   const { kamerstukLabel, tkUrl, wetHref } = window.MRTags;
   const { kdData, kdDetail } = window.MRKerndocumenten;
@@ -17,6 +17,7 @@
     if (x.soort === "staatsblad") return `Gepubliceerd in het Staatsblad: ${extLink(x.stuk.link, x.tekst)}`;
     if (x.soort === "eerstekamer") return `Eerste Kamer: ${extLink(x.stuk.link, x.tekst)} <span class="muted mono">${esc(x.kenmerk)}</span>`;
     if (x.soort === "stuk") return docRegel({ ...x.stuk, id: x.stuk.document }, x.tekst, ` <span class="muted mono">${esc(x.kenmerk)}</span>`);
+    if (x.soort === "consultatie") return `${x.link ? extLink(x.link, x.tekst) : x.tekst}${x.eind ? `, tot en met ${fmtKort(x.eind)}` : ""}`;
     if (x.soort === "activiteit") return x.opAgenda ? `<a href="#agenda/a-${esc(x.act.Nummer)}">${esc(x.tekst)}</a>` : extLink(x.act.tkLink, x.tekst);
     if (x.soort === "stemming") return x.activiteit ? extLink(tkPlenair(x.activiteit), x.tekst) : esc(x.tekst);
     return esc(x.tekst);
@@ -38,37 +39,53 @@
   // (kolom met `tekst`), op de wetspagina en in de uitgeklapte agenda staat hij hier en in agenda.js
   const wettenInTitel = (z) => gaatOverHtml(S.regels.verwijzingen(wetTekst(z)));
   // Raad van State: kolom en filter (naam van het oordeel), en de regel op de pagina en in de uitgeklapte rij
-  const GEEN_ADVIES = "Geen advies bekend", ZONDER_OORDEEL = "Advies zonder vaste slotzin";
-  const adviesNaam = (z) => { const d = S.regels.wetAdvies(z); return !d ? GEEN_ADVIES : DICTUM[d.dictum]?.naam || ZONDER_OORDEEL; };
-  const adviesRegel = (z) => {
-    const d = S.regels.wetAdvies(z), o = d && DICTUM[d.dictum];
-    return o ? `<p>Raad van State over het ontwerp: <strong>${esc(o.zin(z.soort === "Initiatiefwetgeving"))}</strong>. Het voorstel kan daarna zijn aangepast.</p>` : "";
-  };
+  const GEEN_ADVIES = "Geen advies bekend", NIET_OPENBAAR = "Advies nog niet openbaar", ZONDER_OORDEEL = "Advies zonder vaste slotzin";
+  // het advies over een ontwerp wordt openbaar als het voorstel bij de Kamer ligt of het besluit in het Staatsblad staat
+  const adviesNaam = (d, z) => (!d ? (z.stappen?.advies ? NIET_OPENBAAR : GEEN_ADVIES) : DICTUM[d.dictum]?.naam || ZONDER_OORDEEL);
+  // van: het advies bij een rij, of null; ook voor de tabel AMvB's (documenten.js)
+  const adviesFilter = (van) => ({ label: "Advies", waarden: (z) => [adviesNaam(van(z), z)], orde: opVolgorde([...Object.values(DICTUM).map((d) => d.naam), ZONDER_OORDEEL, NIET_OPENBAAR, GEEN_ADVIES]), tekst: (v) => esc(v) });
+  const adviesKolom = (van) => ({ filter: "advies", cel: (z) => { const n = adviesNaam(van(z), z); return [GEEN_ADVIES, NIET_OPENBAAR, ZONDER_OORDEEL].includes(n) ? leegCel(n) : esc(n); } });
+  const oordeelRegel = (d, wat, ding) => (DICTUM[d?.dictum] ? `<p>Raad van State over het ontwerp: <strong>${esc(DICTUM[d.dictum].zin(wat))}</strong>. Het ${ding} kan daarna zijn aangepast.</p>` : "");
+  const adviesRegel = (z) => oordeelRegel(S.regels.wetAdvies(z), z.soort === "Initiatiefwetgeving" ? "niet in behandeling nemen" : "niet indienen", "voorstel");
   const adviesKnop = (z) => { const d = S.regels.wetAdvies(z); return d ? docKnop({ ...d, id: d.document }, "Lees het advies van de Raad van State", "licht") : ""; };
+  // uitgeklapte rij en eigen pagina van een ontwerp (S.regels.ontwerpen()): wat het is, het verloop tot nu toe, de bronnen; ook voor AMvB's
+  function ontwerpDetail(x) {
+    const s = x.stappen, stap = (d, t) => (d ? [[d, t]] : []);
+    const verloop = [...stap(s.start || s.eind, s.start ? `Internetconsultatie${s.eind ? `, tot en met ${fmtKort(s.eind)}` : ""}` : `Internetconsultatie ${s.eind >= VANDAAG ? "sluit" : "gesloten"}`),
+      ...stap(s.ministerraad, "Akkoord van de ministerraad"), ...(x.brieven.length ? [] : stap(s.voorhang, "In voorhang bij de Eerste en Tweede Kamer")),
+      ...x.brieven.map((b) => [b.datum, docRegel({ ...b, titel: b.onderwerp }, "Kamerbrief bij het ontwerp (voorhang)")]),
+      ...stap(s.bijRvS, "Naar de Raad van State voor advies"), ...stap(s.advies, "Advies van de Raad van State uitgebracht (nog niet openbaar)")].sort((a, b) => a[0].localeCompare(b[0]));
+    return `<p>Ontwerp${x.ministerie ? ` · ministerie van ${esc(x.ministerie)}` : ""}${x.kalender ? ` · <span class="mono">${esc(x.id)}</span>` : ""}</p>
+      ${x.opschrift && x.opschrift !== x.titel ? `<p>${esc(hoofd(x.opschrift))}</p>` : ""}
+      ${x.kalender ? "" : "<p>Open voor reacties op internetconsultatie.nl; daar staat ook tot wanneer.</p>"}
+      ${lijstBlok("Verloop", verloop.map(([d, t]) => `<span class="datum">${fmtKort(d)}</span> ${t}`))}
+      ${mlinks("", `${x.link ? extLink(x.link, "Bekijk de internetconsultatie") : ""}${x.kalender ? extLink(x.kalender, "Bekijk op wetgevingskalender.overheid.nl") : ""}`)}`;
+  }
   const WET_DEF = {
     tab: "wetgeving", titel: "Wetsvoorstellen", hint: "Zoek op titel, nummer of indiener",
-    voet: "Wetsvoorstellen sinds 2019 over milieu, klimaat, energie, water, natuur en leefomgeving, rechtstreeks uit de open data van de Tweede Kamer. Advies is het oordeel van de Raad van State over het ontwerp; de tekst kan daarna zijn aangepast.",
-    pagina: wetHref, eenheid: "wetsvoorstellen", knopLabel: "Details",
-    rijen: () => wetsvoorstellenTK(),
+    voet: "Wetsvoorstellen sinds 2019 over milieu, klimaat, energie, water, natuur en leefomgeving, uit de open data van de Tweede Kamer, en ontwerpen die het kabinet nog voorbereidt, uit de Wetgevingskalender en van internetconsultatie.nl. De datum is de dag van indiening, bij een ontwerp de laatste stap. Advies is het oordeel van de Raad van State over het ontwerp; de tekst kan daarna zijn aangepast.",
+    pagina: (z) => (z.ontwerp ? `#wetgeving/${z.id}` : wetHref(z)), eenheid: "wetsvoorstellen", knopLabel: "Details",
+    rijen: () => [...S.regels.ontwerpen("Wet"), ...wetsvoorstellenTK()],
     datum: (z) => z.gestartOp, sleutel: (z) => z.nummer,
-    zoektekst: (z) => `${z.titel} ${z.onderwerp} ${z.citeertitel || ""} ${z.nummer} ${kamerstukLabel(z.dossiers)} ${z.indieners.map((i) => i.naam).join(" ")}`,
+    zoektekst: (z) => `${z.titel} ${z.opschrift || z.onderwerp} ${z.citeertitel || ""} ${z.nummer} ${kamerstukLabel(z.dossiers)} ${z.indieners.map((i) => i.naam).join(" ")}`,
     filters: {
       onderwerp: tagFilter((z, TH) => TH.zaak(z)),
-      status: { label: "Status", waarden: (z) => [S.regels.wetStatus(z)], orde: opVolgorde(["schriftelijke ronde", "debat", "stemming Tweede Kamer", "Eerste Kamer", ...AFGEDAAN]), tekst: (v) => uitslagPill(v) },
-      advies: { label: "Advies", waarden: (z) => [adviesNaam(z)], orde: opVolgorde([...Object.values(DICTUM).map((d) => d.naam), ZONDER_OORDEEL, GEEN_ADVIES]), tekst: (v) => esc(v) },
+      status: { label: "Status", waarden: (z) => [S.regels.wetStatus(z, VANDAAG)], orde: opVolgorde(["in consultatie", "in voorbereiding", "bij Raad van State", "advies uitgebracht", "schriftelijke ronde", "debat", "stemming Tweede Kamer", "Eerste Kamer", ...AFGEDAAN]), tekst: (v) => uitslagPill(v) },
+      advies: adviesFilter((z) => S.regels.wetAdvies(z)),
       soort: { label: "Indiener", waarden: (z) => [wetSoort(z)], orde: opVolgorde(["Regering", "Initiatiefwetsvoorstel"]), tekst: (v) => esc(v === "Regering" ? "Regering" : "Kamerleden (initiatief)") },
     },
     kolommen: [
-      { titel: true, kop: "Wetsvoorstel", thCls: "ond", tdCls: "ond", tekst: wetTekst, cel: (z) => wetTitel(z) },
-      { filter: "status", tdCls: "uitslag", cel: (z) => uitslagPill(S.regels.wetStatus(z)) },
-      { filter: "advies", cel: (z) => { const n = adviesNaam(z); return n === GEEN_ADVIES || n === ZONDER_OORDEEL ? leegCel(n) : esc(n); } },
+      { titel: true, kop: "Wetsvoorstel", thCls: "ond", tdCls: "ond", tekst: wetTekst, cel: (z) => (z.ontwerp ? wetTitel(z, "") : wetTitel(z)) },
+      { filter: "status", tdCls: "uitslag", cel: (z) => uitslagPill(S.regels.wetStatus(z, VANDAAG)) },
+      adviesKolom((z) => S.regels.wetAdvies(z)),
       { filter: "soort", tdCls: "indiener", cel: (z) => (z.soort === "Initiatiefwetgeving" ? indienerKort(z) : "Regering") },
       tagKolom((z, TH) => TH.zaak(z)),
-      { kop: "Kamerstuk", thCls: "rechts", tdCls: "kamerstuk rechts mono", cel: (z) => esc(kamerstukLabel(z.dossiers)) },
-      { datum: true, kop: "Ingediend" },
+      { kop: "Kamerstuk", thCls: "rechts", tdCls: "kamerstuk rechts mono", cel: (z) => (z.ontwerp ? leegCel("Nog geen Kamerstuk") : esc(kamerstukLabel(z.dossiers))) },
+      { datum: true, kop: "Datum" },
     ],
     // uitgeklapte rij: kenmerken, fase en volgende stap; het hele verloop staat op de eigen pagina
     detail: (z) => {
+      if (z.ontwerp) return ontwerpDetail(z);
       const door = z.indieners.map(naamFractie);
       const ks = z.dossiers[0];
       return `<p>Zaak <span class="mono">${esc(z.nummer)}</span>${ks ? ` · Kamerstuk <span class="mono">${esc(kamerstukLabel(z.dossiers))}</span>` : ""} · ingediend ${fmtKort(z.gestartOp)}${door.length ? `, door ${opsomming(door)}` : ""}</p>
@@ -192,5 +209,5 @@
   }
 
 
-  window.MRWetgeving = { WET_DEF, wettenDef, wetgeving };
+  window.MRWetgeving = { WET_DEF, adviesFilter, adviesKolom, oordeelRegel, ontwerpDetail, wettenDef, wetgeving };
 })();
