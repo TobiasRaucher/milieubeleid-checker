@@ -3490,15 +3490,22 @@
   "bestand": "DOCX",
   "soort": "Brief regering",
   "datum": "2026-12-08",
-  "titel": null,
+  "titel": "Schoon en zuinig",
   "onderwerp": "Ontwikkelingen Aanschafsubsidieregeling Zero-Emissie Trucks (AanZET)",
   "zaak": "2026Z27740",
   "ministerie": "Infrastructuur en Waterstaat",
   "ondertekenaar": "V.P.G. Karremans",
   "functie": "minister van Infrastructuur en Waterstaat",
-  "kamerstuk": null,
-  "dossiers": [],
+  "kamerstuk": "31209-272",
+  "dossiers": [
+   {
+    "nummer": 31209,
+    "toevoeging": null,
+    "titel": "Schoon en zuinig"
+   }
+  ],
   "sectoren": [
+   "klimaat-energie",
    "ruimte-mobiliteit"
   ],
   "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z27740&did=2026D64294",
