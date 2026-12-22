@@ -1284,6 +1284,8 @@
     "I&W": "mobiliteit-infrastructuur",
     "VRO": "gebouwde-omgeving",
     "LVVN": "landbouw-natuur-stikstof",
-    "FIN": "sectoroverstijgend"
+    "FIN": "sectoroverstijgend",
+    "BiZa": "sectoroverstijgend",
+    "DEF": "sectoroverstijgend"
   }
 }

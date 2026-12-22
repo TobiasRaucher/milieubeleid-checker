@@ -427,7 +427,8 @@ for (const z of wetten) if (!toegestaan.has(M.wetStatus(z))) { fout++; console.l
     const TH = T.tagsVoor(E, { stukken: [] }), pv = (afk, ap = []) => ({ Nummer: "P" + afk, Soort: "Procedurevergadering", Onderwerp: "Procedurevergadering", Voortouwafkorting: afk, agendapunten: ap });
     is(Object.values(regels.commissies).filter((th) => !T.THEMAS.some((t) => t.slug === th)), [], "tags.json: elke commissie wijst naar een thema");
     is([TH.act(pv("K&GG")), TH.alle.act(pv("K&GG"))], [[], ["energie-klimaat"]], "vergadering zonder onderwerp: thema van de commissie, zonder tag");
-    is(TH.alle.act(pv("BiZa")), [], "commissie zonder thema: geen onderwerp");
+    is(TH.alle.act(pv("BiZa")), ["sectoroverstijgend"], "Binnenlandse Zaken zonder onderwerp: sectoroverstijgend");
+    is(TH.alle.act(pv("SZW")), [], "commissie zonder thema: geen onderwerp");
   }
   is(E.voor("Motie over het stroomnet", []), ["stroomnet"], "onderwerp: trefwoord in de titel");
   is(E.voor("Debat", ["Netcongestie en het stroomnet", "Iets anders"]), [], "onderwerp: een agendapunt is niet genoeg");
