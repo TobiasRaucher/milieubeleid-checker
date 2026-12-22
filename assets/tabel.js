@@ -6,7 +6,7 @@
   "use strict";
   const { S, $, esc, nl, hoofd, ico, uniek, fmtKort, fmtDatum, grensIndex, GRENS_LABEL, tagChip, tagChips, gaatOverHtml, detailKader, deelKnoppen } = window.MRKern;
   const { vulTeksten } = window.MRDocument;
-  const { fractie } = window.MRTags;
+  const { fractie, bevatWoorden } = window.MRTags;
   const nlSort = new Intl.Collator("nl", { sensitivity: "base" });
   // vaste volgorde in een filtermenu; onbekende waarden achteraan
   const opVolgorde = (vast) => (vs) => [...vast.filter((v) => vs.has(v)), ...[...vs].filter((v) => !vast.includes(v)).sort(nlSort.compare)];
@@ -60,8 +60,7 @@
   // past een rij bij de gekozen filters (binnen een filter "of", tussen filters "en"); behalve: dat filter telt niet mee
   const pastFilters = (filters, st, rij, behalve) => Object.entries(filters).every(([k, f]) => k === behalve || !st[k].length || f.waarden(rij).some((v) => st[k].includes(v)));
   function tabelPast(def, st, z, behalve) {
-    const q = st.q.trim().toLowerCase();
-    if (q && !def.zoektekst(z).toLowerCase().includes(q)) return false;
+    if (st.q.trim() && !bevatWoorden(def.zoektekst(z), st.q)) return false;
     // verborgen: { filter, waarde }: zulke rijen alleen tonen als dat filter een keuze heeft (vervangen amendementen)
     const v = def.verborgen;
     if (v && behalve !== v.filter && !(st[v.filter] || []).length && def.filters[v.filter].waarden(z).includes(v.waarde)) return false;
@@ -76,6 +75,8 @@
   // tabelpagina's (metFacetten false): de filters staan in de kolomkoppen (tabelKoppen(); Tobias, 23 nov 2026)
   const werkbalk = (hint, q, links = "", metFacetten = true) => `<div class="werkbalk">${links}${metFacetten ? `<div class="facetten" id="wfacetten"></div>` : ""}<input type="search" id="wq" placeholder="${esc(hint)}" value="${esc(q)}" aria-label="${esc(hint)}"></div>
       <div class="actieve-filters" id="wactief" hidden></div><p class="sr-only" id="wstatus" role="status"></p>`;
+  // niets gevonden: filters wissen, en met een zoekterm verder in de hele site (die zoekt ook op synoniemen en typefouten)
+  const nietsGevonden = (tekst, q) => `${tekst} <button type="button" class="linkknop" data-wisalles>Filters wissen</button>${q.trim() ? ` <a class="linkknop" href="#zoeken?q=${encodeURIComponent(q.trim())}">Zoek in heel milieuradar</a>` : ""}`;
   // statusmelding voor schermlezers na zoeken of filteren (WCAG 4.1.3); de eerste tekening van de pagina meldt niets
   let _meldTimer = null;
   function meldAantal(n) {
@@ -215,7 +216,7 @@
       $("#mbody").innerHTML = rows.map((z, i) => (i === grens ? `<tr class="grens"><td colspan="${n}">${GRENS_LABEL}</td></tr>` : "")
         + (perMaand && maand(z) !== maand(rows[i - 1]) ? `<tr class="maand"><th colspan="${n}" scope="rowgroup">${maand(z) ? esc(hoofd(fmtDatum(maand(z)))) : "Zonder datum"}</th></tr>` : "")
         + `<tr class="row" data-i="${i}">${def.kolommen.map((c) => tabelCel(def, c, z)).join("")}</tr>`).join("")
-        || `<tr><td colspan="${n}" class="empty">Geen ${def.eenheid} ${tabelGefilterd(def, st) ? `met deze filters <button type="button" class="linkknop" data-wisalles>Filters wissen</button>` : "gevonden"}</td></tr>`;
+        || `<tr><td colspan="${n}" class="empty">${tabelGefilterd(def, st) ? nietsGevonden(`Geen ${def.eenheid} met deze filters`, st.q) : `Geen ${def.eenheid} gevonden`}</td></tr>`;
     };
     // op een themapagina: eigen adres plus vast deel (type=...)
     const schrijfAdres = () => {
@@ -317,5 +318,5 @@
   const fractieFilter = (label, indieners) => ({ label, waarden: (z) => uniek(indieners(z).map((i) => fractie(i.fractie)).filter(Boolean)), orde: opVolgorde([]), tekst: (v) => esc(v) });
 
   window.MRTabel = { nlSort, opVolgorde, leegCel, rijTitel, statusPunt, hashQuery, tagKolom, tagFilter, tagCel, tabelStaat, tabelQuery, tabelPast, tabelGefilterd,
-    werkbalk, tekenWerkbalk, bindWerkbalk, meldAantal, tabelPagina, paginaKop, kruimel, itemHref, schakelaar, KOLOMMEN, kolomVan, kolomPagina, fractieFilter };
+    werkbalk, tekenWerkbalk, bindWerkbalk, meldAantal, nietsGevonden, tabelPagina, paginaKop, kruimel, itemHref, schakelaar, KOLOMMEN, kolomVan, kolomPagina, fractieFilter };
 })();

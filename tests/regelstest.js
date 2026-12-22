@@ -13,6 +13,9 @@ is(T.korteTitel({ onderwerp: "Wijziging van de Energiewet" }), "Wijziging van de
 is(T.kamerstuk({ nummer: 21501, toevoeging: "33" }), "21501-33", "kamerstuk");
 is(["GroenLinks-PvdA", "gl-pvda", "Lid Omtzigt", "PVV (fractie)"].map(T.fractie), ["PRO", "PRO", "Omtzigt", "PVV"], "fractie");
 
+// zoekveld boven een lijst
+is(["natuur stikstof", "Kostic", " KOSTIĆ  ", "natuur water"].map((q) => T.bevatWoorden("Stikstof en natuur Kostić (PvdD)", q)), [true, true, true, false], "bevatWoorden");
+
 // fase van een wetsvoorstel
 const wet = (x) => ({ nummer: "W1", soort: "Wetgeving", dossiers: [{ nummer: 36000 }], besluiten: [], ...x });
 const debat = { Nummer: "A1", Soort: "Plenair debat", Status: "Uitgevoerd", Datum: "2026-11-10T10:00:00+01:00", Onderwerp: "Wijziging (36 000)" };
@@ -124,6 +127,11 @@ is(bij({ ...motie, gestartOp: "2026-12-01" }, [debat]), null, "niets bekend");
   const reces = [{ naam: "Kerstreces", van: "2026-12-18", tot: "2027-01-11" }], leeg = new Map(), vol = new Map([["2027-01-12", [1]]]);
   const weken = [["2026-12-21", new Map([["2026-12-22", []]])], ["2026-12-28", leeg], ["2027-01-04", leeg], ["2027-01-11", vol]];
   is(R.weekKoppen(weken, reces).map((k) => k.weken), [["2026-12-21"], ["2026-12-28", "2027-01-04"], ["2027-01-11"]], "weekKoppen komend");
+  const dag = (d) => d.slice(5), k = reces[0];
+  is(R.recesNaam(k, "2026-12-14", "2026-12-20", dag), "Kerstreces vanaf 12-18", "recesNaam: begint in de week");
+  is(R.recesNaam(k, "2026-12-28", "2027-01-10", dag), "Kerstreces", "recesNaam: hele weken");
+  is(R.recesNaam(k, "2027-01-11", "2027-01-17", dag), "Kerstreces t/m 01-11", "recesNaam: eindigt in de week");
+  is(R.recesNaam(k, "2026-12-14", "2027-01-17", dag), "Kerstreces 12-18 t/m 01-11", "recesNaam: begint en eindigt erin");
   is(R.weekKoppen([...weken].reverse(), reces).map((k) => k.weken)[1], ["2026-12-28", "2027-01-04"], "weekKoppen geweest: oudste eerst");
 }
 

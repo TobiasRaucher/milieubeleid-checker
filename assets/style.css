@@ -100,7 +100,7 @@ b, strong { font-weight: 600; }
 .wrap { max-width: var(--breedte); margin: 0 auto; padding: 0 var(--marge); }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-#view:focus { outline: none; }
+#view:focus, #view h1:focus { outline: none; } /* krijgt de focus na een klik op een link (route()), niet met Tab */
 .muted { color: var(--muted); }
 :where(p) { margin: 16px 0; } /* in plaats van de browsermarge (1em, niet op het raster) */
 :where(ul) { list-style-type: disc; } /* één opsommingsteken, ook in een lijst in een lijst */
@@ -346,7 +346,8 @@ button.tchip[aria-pressed="true"] { background: var(--accent); border-color: var
 .kopbalk > .werkbalk { flex: 1 1 240px; max-width: 100%; margin: 24px 0 0 auto; }
 .kopbalk:has(> .kop > h1 + p):not(:has(> .kopschakelaar)) { align-items: flex-start; } /* met een ondertitel (Dossiers) blijft het zoekveld op de rij van de titel: onderkant 40 onder de bovenkant van de h1, zoals overal */
 .kopbalk:has(> .kop > h1 + p):not(:has(> .kopschakelaar)) > .werkbalk { margin-top: calc(var(--ruimte-boven) + var(--s-4)); }
-.kopbalk > .werkbalk input[type=search] { width: auto; flex: 0 1 440px; } /* het zoekveld krimpt tot 240 voordat de werkbalk afbreekt (13 dec 2026: Wetgevingsproces heeft vijf tabs) */
+.kopbalk > .werkbalk input[type=search] { width: auto; flex: 1 1 240px; max-width: 440px; } /* het zoekveld krimpt tot 240 voordat de werkbalk afbreekt (13 dec 2026: Wetgevingsproces heeft vijf tabs) */
+.kopbalk:has(> #agendaknoppen) > .werkbalk { flex-basis: 688px; } /* Agenda: de filters met een aantal erin plus het zoekveld van 240; past dat niet naast de schakelaar, dan staat de hele werkbalk eronder, ook zonder filters, zodat er niets verspringt als je er een kiest */
 .kopbalk > .kop:has(~ .kopschakelaar) { flex-basis: 100%; }
 .kopbalk > .kopschakelaar { flex: 0 1 auto; min-width: 0; margin-top: var(--ruimte-kop); } /* themapagina: de schakelaar op een eigen rij onder de titel, het zoekveld rechts op die rij (Tobias, 11 dec 2026) */
 .kopbalk > .kop:has(+ .kopnaast) { flex: 0 0 auto; } /* Agenda en Wetgeving: titel, schakelaar en zoekveld op één rij (Tobias, 11 dec 2026) */
@@ -354,7 +355,7 @@ button.tchip[aria-pressed="true"] { background: var(--accent); border-color: var
 .kopbalk > .kopschakelaar ~ .werkbalk { flex: 1 1 0; min-width: 240px; margin-top: var(--ruimte-kop); } /* themapagina: het zoekveld neemt de rest van de rij, tot 400; zo past de rij ook bij een langere schakelaar (11 dec 2026) */
 .kopschakelaar ~ .werkbalk input[type=search] { flex: 0 1 400px; width: auto; }
 .themaschak { margin-top: var(--ruimte-kop); } /* Overzicht van een thema: de schakelaar even ver onder de termen als op de tabbladen */
-.kopbalk + #agendawrap { margin-top: var(--ruimte-kop); }
+.kopbalk ~ #agendawrap { margin-top: var(--ruimte-kop); }
 .kopbalk > .actieve-filters { flex-basis: 100%; order: 1; margin: var(--ruimte-kop) 0 0; } /* geen ondermarge: de tabel eronder geeft de 16 */
 .kopbalk + .tablewrap { margin-top: var(--ruimte-kop); } /* werkbalk of actieve filters tot de inhoud: 16 op elke pagina */
 .facetten:empty { display: none; }
@@ -951,6 +952,8 @@ details.thematermen > p.termen { color: var(--ink); }
 @keyframes uitgang { to { opacity: 0; } }
 /* Nieuwe pagina: één korte binnenkomst, alleen bij wisselen van tab */
 #view.binnenkomst { animation: binnenkomst var(--d-lang) var(--ease) both; }
+/* focus met Tab: niet achter wat bovenaan blijft staan (kopbalk, tabelkop en maandkop of weekkop); :where, dus een eigen scroll-margin gaat voor */
+:where(#view :is(a, button, input, summary)) { scroll-margin-top: calc(var(--kop-h, 64px) + var(--h-control) + var(--s-48)); }
 :target, .debat, .tl-dag, .card[id] { scroll-margin-top: calc(var(--kop-h, 64px) + 16px); }
 .tl-item[id] { scroll-margin-top: calc(var(--kop-h, 64px) + var(--s-64)); } /* ook onder de weekkop die blijft staan */
 

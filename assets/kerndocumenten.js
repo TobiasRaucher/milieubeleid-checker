@@ -50,7 +50,7 @@
       { datum: true, kop: "Datum" },
     ];
     return {
-      tab: groep ? `kerndocumenten/${groep}` : "kerndocumenten", titel: groepLabel.get(groep) || "Kerndocumenten", hint: "Zoek op titel, afkorting, uitgever of kenmerk",
+      tab: groep ? `kerndocumenten/${groep}` : "kerndocumenten", titel: groepLabel.get(groep) || "Kerndocumenten", hint: "Zoek op titel, uitgever of kenmerk",
       geenPagina: true, eenheid: "kerndocumenten", knopLabel: "Details",
       rijen: () => K.reeksen.filter((d) => (groep ? d.groep === groep : K.groepen.some((g) => g.id === d.groep))),
       datum: (d) => d.datum, sleutel: (d) => d.id,

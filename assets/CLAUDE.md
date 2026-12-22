@@ -100,7 +100,7 @@ Filters, zoekterm en volgorde staan in de URL. Regels: DESIGN.md, "Tables".
   `MRTags.motieHref()` gaat daarheen (Net binnen, Agenda, zoeken). Een opengeklapte rij zet zijn sleutel in het adres (`?open=`, `tabel.js`).
 - Filters in de werkbalk: Onderwerp, Uitslag, Appreciatie kabinet en Indiener (meerdere keuzes). Een rij zonder onderwerp heet
   "Geen onderwerp". Indiener telt alle indieners; GroenLinks-PvdA telt als PRO (`FRACTIE_ALIAS`).
-- Alleen Datum sorteert (pijltje rechts van het woord). Het zoekveld zoekt ook op Kamerstuknummer.
+- Alleen Datum sorteert (pijltje rechts van het woord). Het zoekveld zoekt ook op Kamerstuknummer; elk woord moet voorkomen, in elke volgorde, zonder accenten (`bevatWoorden()` in `tags.js`, voor alle lijsten en Agenda, 22 dec 2026).
 - "Bekijk op tweedekamer.nl" in de details (`tkUrl`, via het D-nummer; zonder D-nummer een zoeklink op het zaaknummer).
 - Uitgeklapte rij (`motieDetail()`): indiendatum en indieners; de tekst; de stemming (`stemmingBlok()`: balk met voor groen en tegen rood, voor links en tegen rechts met zetels, fracties op alfabet, uit
   `besluiten[].stemmen`; een fractie die voor én tegen stemde staat in beide met "(verdeeld)"; bij een hoofdelijke stemming telt elke regel als één zetel); "Hoort bij" (`hoortBij()`: wetsvoorstel op de site, "Ingediend bij" met link naar `#agenda/a-<nummer>` (bij een
@@ -215,7 +215,7 @@ ontbreekt; voetnoten in een kaartje bij het cijfer; vanaf 3 tussenkoppen een inh
 - Eén tijdlijn per week en dag met geplande en gehouden Kameractiviteiten, samengevatte vergaderingen en eigen mijlpalen
   (`S.regels.tijdlijn()` in `regels.js`, `renderAgenda()` in `agenda.js`). Elk item heeft een `soort` (vergadering, inbreng, samenvatting, mijlpaal,
   vragenuur, plenair, plaatshouder, stemming, aanvraag); wat een soort doet (anker, voorbij, Eerstvolgend, uitklappen) staat in één tabel, `SOORTEN` in `agenda.js`.
-  Recessen (`data/recessen.json`) staan alleen als label in de weekkop, buiten filters en tellingen (geen eigen rij sinds 17 dec 2026); lege weken achter elkaar in hetzelfde reces zijn één weekkop (`weekKoppen()` in `regels.js`, 22 dec 2026). Komt eraan neemt de geplande items daaruit
+  Recessen (`data/recessen.json`) staan alleen als label in de weekkop, buiten filters en tellingen (geen eigen rij sinds 17 dec 2026); lege weken achter elkaar in hetzelfde reces zijn één weekkop (`weekKoppen()` in `regels.js`, 22 dec 2026). Met een filter of zoekterm staan er geen lege recesweken. `recesNaam()` zet de dagen erbij als maar een deel van de week reces is. Komt eraan neemt de geplande items daaruit
   (`S.regels.komend()`), in dezelfde volgorde (`k`, `volgordeKey()`: zonder tijd achteraan de dag, een inbrengtermijn of stemming bij
   gelijke tijd eerst), zodat tijd, volgorde, inbrengtermijn ("tot 14:00") en dubbele mijlpalen overal hetzelfde zijn. De filters gebruiken
   dezelfde stand als de tabellen (`tabelStaat()`/`tabelQuery()`/`tabelPast()`), plus `terugblik`.
@@ -225,7 +225,7 @@ ontbreekt; voetnoten in een kaartje bij het cijfer; vanaf 3 tussenkoppen een inh
 - Datumkolom: de dag op één regel (`dagKort()`, "do 3 dec"), vandaag rood met "Vandaag" eronder (sinds 3 dec 2026); grijs (`.klaar`) zodra de laatste vergadering van vandaag voorbij is.
 - Voorbij is ook een vergadering van vandaag waarvan de eindtijd verstreken is, terwijl de Kamer nog "Gepland" zegt (`nuVoorbij()`): grijs, in Geweest, niet meer in Komt eraan (`komendNu()`, ook voor de telling in de voetknop).
 - Regel in drie kolommen: tijd (als bereik "10:00–14:00" via `tijdHtml()`, een inbrengtermijn als "uiterlijk 14:00"; de regels houden "tot 14:00"; "Eerstvolgend" eronder (eerstvolgende vergadering, stemming of inbrengtermijn, op tijd)), inhoud (titel 18/500, daaronder meta met themalabels),
-  rechts één uitklapknop (verticaal in het midden) en "Live op Debat Direct". Weekkop blijft staan bij scrollen. Alle lijnen even
+  rechts één uitklapknop (verticaal in het midden; de inhoud wordt pas getekend bij het openen of afdrukken: `uitklapBlok()` krijgt een functie, `vulInhoud()`, 22 dec 2026) en "Live op Debat Direct". Weekkop blijft staan bij scrollen. Alle lijnen even
   breed en overal 16px tussen lijn en tekst; binnen een dag op tijd, een inbrengtermijn bij gelijke tijd eerst.
 - Plenaire stemmingen per dag als regel (`S.regels.stemItems()`, ook voor Komt eraan; met `{ geweest: true }` de stemdagen van Geweest, met de uitslag per motie), type Stemmingen; uitklapbaar
   met alle moties per dossier (`stemBlok()`, `#agenda/s-<datum>`).

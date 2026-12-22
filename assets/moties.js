@@ -16,7 +16,7 @@
   function motieDef(tab) {
     const soort = SOORT_VAN_TAB[tab];
     return {
-      tab, titel: tab === "moties" ? "Moties" : "Amendementen", hint: "Zoek op onderwerp, Kamerlid of Kamerstuknummer",
+      tab, titel: tab === "moties" ? "Moties" : "Amendementen", hint: "Zoek op onderwerp, Kamerlid of nummer",
       voet: "Alle gegevens komen rechtstreeks uit de open data van de Tweede Kamer.",
       eenheid: tab, knopLabel: "Stemming per fractie", gedeeld: ["onderwerp", "uitslag", "appreciatie", "fractie"],
       rijen: () => motiesEnAmendementen().filter((z) => z.soort === soort),

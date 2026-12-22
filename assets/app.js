@@ -221,6 +221,8 @@
     // een pagina geeft html, of { html, bind } als er na het tekenen nog iets moet gebeuren (tabel vullen, knoppen binden)
     const v = pagina.view(), { html, bind } = typeof v === "string" ? { html: v } : v;
     $("#view").innerHTML = html;
+    // de link waarop is geklikt is weg met de vorige pagina: de focus naar de nieuwe titel, zodat een schermlezer die voorleest en Tab daar verdergaat
+    if (_vorigeTab !== null && document.activeElement === document.body) { const h = $("#view h1") || $("#view"); h.tabIndex = -1; h.focus({ preventScroll: true }); }
     const tabGewisseld = tab !== _vorigeTab, eerste = _vorigeTab === null;
     if (tabGewisseld) { const v = $("#view"); v.classList.remove("binnenkomst"); void v.offsetWidth; v.classList.add("binnenkomst"); }
     // eerste bezoek aan Overzicht na een andere pagina: het radarsignaal speelt nog één keer (bij het laden speelt het vanzelf)
