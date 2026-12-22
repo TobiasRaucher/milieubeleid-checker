@@ -162,6 +162,8 @@
   const dagNL = (iso) => (iso ? new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Amsterdam", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(iso)) : null);
   // "Antwoord op vragen van het lid X over Y" -> "Y" (namen van Kamerleden tellen niet als trefwoord)
   const stukTitel = (s) => (s.onderwerp || s.titel || "").replace(/^(antwoord(en)? op )?(de )?(schriftelijke )?vragen van (het lid|de leden) .*? over /i, "");
+  // een Woo-besluit: het onderwerp, met "tweede deelbesluit" erachter
+  const wooTitel = (x) => x.onderwerp + (x.deelbesluit ? ` (${x.deelbesluit} ${x.deelbesluit === "gedeeltelijk" ? "besluit" : "deelbesluit"})` : "");
   // "Motie van het lid X over Y" -> "Y"; gedeeld door de site en de zoekfunctie
   const korteTitel = (z) => { const t = z.onderwerp || z.titel || ""; return /^(nader )?(gewijzigde? )?(motie|amendement)\b/i.test(t) ? t.replace(/^.*? over /i, "").replace(/^over /i, "").trim() : t; };
   // Kamerstuk als tekst: "36169" of "21501-33"; meerdere: "36169, 21501-33"
@@ -495,7 +497,7 @@
 
   // Eigen lijstpagina met die rij(en, gescheiden door een komma) opengeklapt; op een themapagina de tabel van dat thema
   // (#onderwerpen/<slug>?type=<param>&open=<sleutel>; Debatten, met het schriftelijk overleg, heeft geen themapagina). Eén regel voor Net binnen, Komt eraan, Agenda en de zoekresultaten.
-  const LIJST_PAGINA = { moties: "moties", amendementen: "amendementen", kamerbrieven: "brieven", kamervragen: "vragen", wetten: "wetgeving", debatten: "debatten" };
+  const LIJST_PAGINA = { moties: "moties", amendementen: "amendementen", kamerbrieven: "brieven", kamervragen: "vragen", wetten: "wetgeving", debatten: "debatten", woo: "woo" };
   const lijstHref = (param, sleutel, slug) => {
     const open = sleutel ? `open=${sleutel.split(",").map(encodeURIComponent).join(",")}` : "";
     return slug && param !== "debatten" ? `#onderwerpen/${slug}?type=${param}${open ? "&" + open : ""}` : `#${LIJST_PAGINA[param]}${open ? "?" + open : ""}`;
@@ -538,5 +540,5 @@
     return `https://www.tweedekamer.nl/zoeken?q=${encodeURIComponent(z.nummer)}`;
   }
 
-  return { kdVerwijzing, THEMAS, TAGS, SOORTEN, maak, tkUrl, kerndocumenten, kerndocReeksen, metRapport, norm, bevatWoorden, agendaSleutel, bronItems, tagsVoor, sortKey, onthoud, samenvattingPerActiviteit, eigenAgenda, begrotingsMomenten, lijstHref, onderwerpHref, motieHref, wetHref, achternaam, verwijzing, korteTitel, stukTitel, stukSoort, kerndocSoort, kamerstukLabel, verzoekTitel, typeNaam, AGENDA_TYPES, AGENDA_TYPE_GROEP, agendaType, kamerstuk, dossierNr, dossierTitel, dossiers, inDossier, OB_DOSSIER, EUR_LEX, fractie, isDebat, dagNL };
+  return { kdVerwijzing, THEMAS, TAGS, SOORTEN, maak, tkUrl, kerndocumenten, kerndocReeksen, metRapport, norm, bevatWoorden, agendaSleutel, bronItems, tagsVoor, sortKey, onthoud, samenvattingPerActiviteit, eigenAgenda, begrotingsMomenten, lijstHref, onderwerpHref, motieHref, wetHref, achternaam, verwijzing, korteTitel, stukTitel, wooTitel, stukSoort, kerndocSoort, kamerstukLabel, verzoekTitel, typeNaam, AGENDA_TYPES, AGENDA_TYPE_GROEP, agendaType, kamerstuk, dossierNr, dossierTitel, dossiers, inDossier, OB_DOSSIER, EUR_LEX, fractie, isDebat, dagNL };
 });

@@ -834,6 +834,41 @@
     "_uitleg": "Ontwerpen van wetten en AMvB's uit de Wetgevingskalender en de feed van internetconsultatie.nl (pipeline/kalender.py). Een ontwerp telt met een trefwoord van een sector, met een onderwerp 'Natuur en milieu' in de kalender, of met een van deze woorden (reguliere uitdrukkingen, hoofdletterongevoelig) in titel of opschrift.",
     "trefwoorden": ["omgevingsbesluit", "activiteitenbesluit", "besluit (activiteiten|bouwwerken|kwaliteit) leefomgeving", "verzamelwet ienw"]
   },
+  "woo": {
+    "_uitleg": "Woo-besluiten van ministeries op open.overheid.nl (pipeline/woo.py). Een besluit telt met een trefwoord van een sector of een van deze woorden in de titel (reguliere uitdrukkingen, hoofdletterongevoelig), behalve met een woord uit uitsluiten: verzoeken over een persoon, bedrijf of adres en onderwerpen die geen milieubeleid zijn. Na een wijziging: data/tk/woo.json weggooien, dan komt alles opnieuw. Eén besluit weglaten: woo:<id> in data/niet-relevant.json. Rijkswaterstaat doet niet mee: daar staan alleen losse bestanden.",
+    "organisaties": [
+      "ministerie van Algemene Zaken",
+      "ministerie van Asiel en Migratie",
+      "ministerie van Binnenlandse Zaken en Koninkrijksrelaties",
+      "ministerie van Buitenlandse Zaken",
+      "ministerie van Defensie",
+      "ministerie van Economische Zaken",
+      "ministerie van Economische Zaken en Klimaat",
+      "ministerie van Financiën",
+      "ministerie van Infrastructuur en Waterstaat",
+      "ministerie van Justitie en Veiligheid",
+      "ministerie van Klimaat en Groene Groei",
+      "ministerie van Landbouw, Visserij, Voedselzekerheid en Natuur",
+      "ministerie van Onderwijs, Cultuur en Wetenschap",
+      "ministerie van Sociale Zaken en Werkgelegenheid",
+      "ministerie van Volksgezondheid, Welzijn en Sport",
+      "ministerie van Volkshuisvesting en Ruimtelijke Ordening",
+      "Nederlandse Emissieautoriteit",
+      "Nederlandse Voedsel- en Warenautoriteit",
+      "Rijksdienst voor Ondernemend Nederland"
+    ],
+    "trefwoorden": [
+      "winningsplan", "gasveld", "fosfaat(rechten|reductie)", "gasvormige.*verliezen", "PAS-melding", "derogatie", "\\bN2000", "\\bKDW\\b", "Wnb-vergunning", "flora- en fauna", "grote grazers", "\\bpeel\\b",
+      "bijensterfte", "spuitschade", "zeevisserij", "palingvisserij", "elektrovissen", "bruinvis", "kunstmest", "biocide", "eiwittransitie", "wolvenbeleid", "excreties melkvee",
+      "granuliet", "grondstromen", "F-gassen", "benzeen", "chemelot", "kunststofafval", "bollennetten", "Stichting OPEN", "Aarhus", "emissiegegevens", "methaanverordening", "houtpellets",
+      "RED III", "HVO-brandstof", "Net Zero Industry", "380 kV", "hoogspanning", "splijtstof", "nucleaire", "geo-engineering", "Lelystad Airport", "Parenco", "luchtruimindeling", "windturbine"
+    ],
+    "uitsluiten": [
+      "specifiek(e|)? (?!klimaat|energiecode)", "stallijst", "diertelgegevens", "\\bhond", "inbeslagname", "inzageverzoek", "voorzitter Energie-Nederland", "wapens en munitie", "search and rescue", "\\bSAR\\b", "F-35", "verzoeker",
+      "inspectierapporten", "onbemande", "generator", "vaarbevoegdheid", "Catshuis", "denk vooruit", "woningbouwproject", "TenneT-locatie", "landgoed", "in Enschede", "energielabel woning", "Schelluinen", "landbouwperceel",
+      "adressen Rijswijk", "Arbeidsinspectie", "militaire goederen", "opvanglocaties", "vliegbasis Deelen", "exmoorpony", "energiemeterwissel", "mestboekhouding", "waardering mestvoorraad", "aanvraag op basis van"
+    ]
+  },
   "toezeggingen": {
     "_uitleg": "Toezeggingen uit het toezeggingenregister van de Tweede Kamer. Een toezegging komt in de checker als ze bij een gevolgde activiteit hoort, of als ze van een van deze ministeries is.",
     "altijdMinisteries": [

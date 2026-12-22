@@ -13,6 +13,7 @@
 - Sinds 22 dec 2026 ook de volledige tekst van debatten, Kamervragen en Kamerbrieven. Die is te groot voor de browser (50 MB), dus `pipeline/woorden.js` maakt er een lijst van stammen met vindplaatsen van:
   `data/tk/woorden/<JJJJ-MM>.json`, samen 1,9 MB met gzip, geladen met `teksten.json` bij de eerste zoekopdracht (`laadWoorden()`). Strenger dan de gewone index (`raakt()`): het woord zelf, of vanaf zes letters
   het begin of eind van een samenstelling; geen tikfouten. `zoek()` geeft die treffers apart, in `tekst`, zonder wat al in `resultaten` staat. Wijzigt `stam()`, `norm()` of de stopwoorden: draai `woorden.js` opnieuw.
+- Woo-besluiten (sinds 23 dec 2026) op titel en omschrijving, onder een eigen knop; het woord "woo" in de zoekvraag laat alleen die zien.
 - Nederlandse stamvorming, synoniemen, tikfoutcorrectie en titelweging staan in `zoek.js` beschreven.
 - Score: binnen een synoniemgroep telt de beste variant, niet de som; afgeleide woorden (voorvoegsel, tikfout) wegen minder;
   de titel van het Kamerstukdossier staat in een eigen veld met laag gewicht (`dossier`); dubbele agendapunten tellen één

@@ -34,6 +34,7 @@ import stukken
 import teksten
 import uitvoer
 import volledig
+import woo
 from activiteiten import activiteiten, besluiten_bij_stukken, inbreng_bij_wetten, procedurevergaderingen, stemmingen, toezeggingen
 from bron import log
 from documenten import amvbs, initiatiefnotas, petities, plenaire_dinsdagen, position_papers, verslagen, videos
@@ -251,6 +252,8 @@ def main():
     bewaar("plenair.json", "plenair", plenaire_dinsdagen, start, vorige("plenair.json"))
     # 18. voorstellen die de EU-wetten op de site wijzigen (data/tk/europa.json), één keer per dag
     bewaar("europa.json", "EUR-Lex", europa.europa, vorige("europa.json"))
+    # 18b. Woo-besluiten van ministeries (data/tk/woo.json), één keer per dag
+    n["aantalWoo"] = bewaar("woo.json", "Woo-besluiten", woo.woo, start, sect, weg, vorige("woo.json"))
     # 19. transcripten van debatten (transcripten.json en data/tk/volledig/); wat niet meer op de site staat gaat weg
     n["aantalTranscripten"] = len(schrijf_transcripten(start, act_lijst))
     if met_tekst is not None and not FOUTEN:
@@ -265,7 +268,7 @@ def main():
         "uitgesloten": uitgesloten,
         "teksten": teksten_telling,
         "fouten": FOUTEN,
-        "bron": "Tweede Kamer open data (gegevensmagazijn.tweedekamer.nl); Eerste Kamer en Staatsblad via officielebekendmakingen.nl; ontwerpen via de Wetgevingskalender en internetconsultatie.nl; voorstellen voor EU-wetten via EUR-Lex",
+        "bron": "Tweede Kamer open data (gegevensmagazijn.tweedekamer.nl); Eerste Kamer en Staatsblad via officielebekendmakingen.nl; ontwerpen via de Wetgevingskalender en internetconsultatie.nl; Woo-besluiten via open.overheid.nl; voorstellen voor EU-wetten via EUR-Lex",
     })
     log(f"Klaar: {len(zaken_lijst)} zaken, {len(act_lijst)} activiteiten, {len(FOUTEN)} fouten")
 

@@ -8,7 +8,7 @@ const lees = (p) => JSON.parse(fs.readFileSync(path.join(__dirname, "..", p), "u
 const D = {
   debatten: lees("data/debatten.json").debatten, zaken: lees("data/tk/zaken.json"),
   stukken: lees("data/tk/stukken.json"), verzoeken: lees("data/tk/verzoeken.json"), activiteiten: lees("data/tk/activiteiten.json"), agenda: lees("data/agenda.json").items, toezeggingen: lees("data/tk/toezeggingen.json"),
-  kerndocumenten: lees("data/kerndocumenten.json"), begrotingen: lees("data/tk/begrotingen.json"), rapporten: lees("data/rapporten.json"), kalender: lees("data/tk/kalender.json"), europa: lees("data/tk/europa.json"), teksten: lees("data/tk/teksten.json"),
+  kerndocumenten: lees("data/kerndocumenten.json"), begrotingen: lees("data/tk/begrotingen.json"), rapporten: lees("data/rapporten.json"), kalender: lees("data/tk/kalender.json"), woo: lees("data/tk/woo.json"), europa: lees("data/tk/europa.json"), teksten: lees("data/tk/teksten.json"),
   T: T.maak(lees("data/tags.json")),
   woorden: fs.readdirSync(path.join(__dirname, "../data/tk/woorden")).map((f) => lees("data/tk/woorden/" + f)),
 };
@@ -40,6 +40,7 @@ const TESTS = [
   ["kaderrichtlijn water", "kaderrichtlijn water", 3],
   ["netcongestie", "netcongestie", 2],
   ["kernenergie", "kernenergie", 3],
+  ["woo tata steel", "tata steel", 3],
   ["kerncentrale borssele", "borssele", 3],
   ["groen gas", "bijmengverplichting groen gas", 3],
   ["bijmengverplichting", "bijmengverplichting groen gas", 3],
@@ -115,7 +116,7 @@ for (const [q, test] of SOORT_TESTS) {
 const TH = T.tagsVoor(D.T, D);
 const getagd = D.zaken.find((x) => TH.zaak(x).length);
 // documentsoorten: één lijst (tags.js); daarbuiten alleen vergaderingen, eigen mijlpalen en toezeggingen
-const SOORTEN = ["Wetsvoorstel", "AMvB", "Amendement", "Motie", "Kabinetsplan", "Begroting", "Kamerbrief", "Kamervraag", "Commissievraag", "Rapport", "Wet", "Rechtspraak", "EU-wetgeving", "Schriftelijk overleg", "Dossier"];
+const SOORTEN = ["Wetsvoorstel", "AMvB", "Amendement", "Motie", "Kabinetsplan", "Begroting", "Kamerbrief", "Kamervraag", "Commissievraag", "Rapport", "Wet", "Rechtspraak", "EU-wetgeving", "Schriftelijk overleg", "Dossier", "Woo-besluit"];
 const { index } = require("../pipeline/woorden.js");
 // een klein stel volledige teksten, los van de echte data
 const klein = Z.maak({ stukken: [["A1", "Vragen over de haven"], ["A2", "Vragen over het Waddengebied"], ["A3", "Vragen over natuur"]].map(([id, onderwerp]) => ({ id, soort: "Antwoord schriftelijke vragen", zaak: id, onderwerp, datum: "2026-10-01" })),

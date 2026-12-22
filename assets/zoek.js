@@ -300,6 +300,10 @@
     for (const d of MRTags.dossiers(D).values()) if (!d.wet) add({
       id: "dossier:" + d.nr, cat: "dossiers", menu: "dossiers", soort: "Dossier", datum: d.laatste, titel: d.titel, tekst: j([d.nr, d.officieel !== d.titel && d.officieel]), link: "#dossiers/" + encodeURIComponent(d.nr), extern: false, tags: TH && TH.dossier(d),
     });
+    // Woo-besluiten, op titel en omschrijving; niet de openbaar gemaakte documenten zelf
+    for (const w of D.woo || []) add({
+      id: "woo:" + w.id, cat: "woo", menu: "woo", soort: "Woo-besluit", datum: w.datum, titel: MRTags.wooTitel(w), tekst: j([w.omschrijving, w.ministerie]), link: "#woo?open=" + encodeURIComponent(w.id), extern: false, tags: TH && TH.stuk(w),
+    });
     // dubbele id's (zelfde agendaregel) overslaan
     const gezien = new Set();
     return docs.filter((d) => (gezien.has(d.id) ? false : (gezien.add(d.id), true)));
@@ -324,6 +328,7 @@
     [["wetsvoorstel", "wetsvoorstellen"], "wetsvoorstellen", (d) => /^Wetsvoorstel/.test(d.soort)],
     [["internetconsultatie", "internetconsultaties", "consultatie", "consultaties"], "internetconsultaties", (d) => d.consultatie],
     [["dossier", "dossiers"], "dossiers", (d) => d.cat === "dossiers"],
+    [["woo", "wob"], "Woo-besluiten", (d) => d.cat === "woo"],
     [["agenda"], "agenda", (d) => d.cat === "agenda"],
     [["toezegging", "toezeggingen"], "toezeggingen", (d) => d.cat === "toezeggingen"],
     [["kerndocument", "kerndocumenten"], "kerndocumenten", (d) => d.cat === "kerndocumenten"],

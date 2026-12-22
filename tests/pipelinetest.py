@@ -22,6 +22,7 @@ import stukken  # noqa: E402
 import teksten  # noqa: E402
 import uitvoer  # noqa: E402
 import volledig  # noqa: E402
+import woo  # noqa: E402
 import zaken  # noqa: E402
 
 fouten = []
@@ -250,6 +251,7 @@ _nep_stukken = {
 _nep_kal = {"kalender": lambda *a: [{"id": "WGK1"}]}
 _nep_vol = {"debatten": lambda *a: {"gelezen": {}, "debatten": {"A1": {"versie": "Gecorrigeerd"}}}, "stukken": lambda *a: {"D1"}}
 _nep_eu = {"europa": lambda *a: {"wetten": ["32000L0060"]}}
+_nep_woo = {"woo": lambda *a: [{"id": "O1"}]}
 _nep_rvs = {"bij_amvbs": lambda lijst, *a: [x.update(advies={"dictum": "niet"}) for x in lijst]}
 
 
@@ -257,7 +259,7 @@ def _run(kapot=None):
     """main() in een map met de data van een goede run; kapot: de functie die mislukt. Geeft de bestanden (zonder meta.json) en het aantal fouten."""
     def stuk(*a):
         raise RuntimeError("geen antwoord")
-    for doel, nep in ((fetch_tk, _nep), (stukken, _nep_stukken), (teksten, {"bijwerken": lambda *a: {}}), (kalender, _nep_kal), (raadvanstate, _nep_rvs), (volledig, _nep_vol), (europa, _nep_eu)):
+    for doel, nep in ((fetch_tk, _nep), (stukken, _nep_stukken), (teksten, {"bijwerken": lambda *a: {}}), (kalender, _nep_kal), (raadvanstate, _nep_rvs), (volledig, _nep_vol), (europa, _nep_eu), (woo, _nep_woo)):
         for n, f in nep.items():
             setattr(doel, n, stuk if n == kapot else f)
     uitvoer.FOUTEN.clear()
@@ -267,7 +269,7 @@ def _run(kapot=None):
     return {p.name: json.loads(p.read_text(encoding="utf-8")) for p in sorted(uitvoer.OUT.glob("*.json")) if p.name != "meta.json"}, n
 
 
-_echt = [(doel, n, getattr(doel, n)) for doel, nep in ((fetch_tk, _nep), (stukken, _nep_stukken), (teksten, {"bijwerken": 0}), (kalender, _nep_kal), (raadvanstate, _nep_rvs), (volledig, _nep_vol), (europa, _nep_eu)) for n in nep]
+_echt = [(doel, n, getattr(doel, n)) for doel, nep in ((fetch_tk, _nep), (stukken, _nep_stukken), (teksten, {"bijwerken": 0}), (kalender, _nep_kal), (raadvanstate, _nep_rvs), (volledig, _nep_vol), (europa, _nep_eu), (woo, _nep_woo)) for n in nep]
 _log, bron.log = bron.log, lambda *a: None
 fetch_tk.log = uitvoer.log = bron.log
 with tempfile.TemporaryDirectory() as d:
@@ -276,7 +278,7 @@ with tempfile.TemporaryDirectory() as d:
     gelijk((_n, [z["id"] for z in _goed["zaken.json"]], sorted(a["Id"] for a in _goed["activiteiten.json"]), len(_goed["wetstukken.json"]["222"]),
             [("besluiten" in x, "uitstel" in x) for x in _goed["stukken.json"] if x["id"] == "D1"]),
            (0, ["M1", "W2"], ["A1", "I3", "V4"], 3, [(True, True)]), "hele run zonder fouten")
-    for _k in [*_nep, *_nep_stukken, *_nep_kal, *_nep_rvs, *_nep_vol, *_nep_eu]:
+    for _k in [*_nep, *_nep_stukken, *_nep_kal, *_nep_rvs, *_nep_vol, *_nep_eu, *_nep_woo]:
         for _p in uitvoer.OUT.glob("*.json"):
             _p.unlink()
         _run()
@@ -653,6 +655,24 @@ gelijk({c: [(x["celex"], x["titel"]) for x in l] for c, l in europa.lopend([
     _v("32008L0098", "52025PC0004(01)", "2025-03-01", "D"), _v("32008L0098", "52025PC0004(02)", "2025-03-01", "D", "Omnibus"), _v("32008L0098", "52025PC0004", "2025-03-01", "D"),
     _v("32008L0098", "52025SC0009", "2025-03-01", "D")], {"C", "52025PC0001"}).items()},
     {"32000L0060": [("52026PC0002", "Nieuw voorstel")], "32008L0098": [("52025PC0004", "Omnibus")]}, "EU: lopende voorstellen")
+
+# Woo-besluiten: onderwerp, deelbesluit en soort uit de titel; documenten bij één besluit samen, hetzelfde onderwerp maanden later apart
+for _titel, _o in {
+    "Besluit op Woo-verzoek over EU-klimaatdoel 2040": ("EU-klimaatdoel 2040", "", "Besluit"),
+    "Documenten deel 4, 5, 6, en 7 bij besluit op een Woo-verzoek over zeevisserij": ("Zeevisserij", "", "Documenten"),
+    "Lijst van documenten bij 2e deelbesluit op Woo-verzoek over staalslakken\u200b": ("Staalslakken", "tweede", "Lijst van documenten"),
+    "Besluit op Woo-verzoek inclusief lijst van documenten over wolven": ("Wolven", "", "Besluit"),
+    "Woo-besluit over de natuurvergunning": ("Natuurvergunning", "", "Besluit"),
+    "20260102-bijlage-3-pdf": None, "Documentenset": None,
+}.items():
+    gelijk(woo.ontleed(_titel), _o, f"Woo-titel: {_titel}")
+_wd = lambda i, titel, dag, wie="Klimaat en Groene Groei": {"id": i, "titel": titel, "omschrijving": "", "datum": dag, "ministerie": wie, "link": i}
+gelijk([(x["id"], x["datum"], [d["id"] for d in x["documenten"]]) for x in woo.besluiten([
+    _wd("b", "Besluit op Woo-verzoek over stikstof", "2026-03-04"), _wd("a", "Documenten bij besluit op Woo-verzoek over stikstof", "2026-03-02"),
+    _wd("c", "Besluit op Woo-verzoek over stikstof", "2026-09-01"), _wd("d", "Besluit op Woo-verzoek over stikstof", "2026-03-04", "Financiën"),
+    _wd("e", "Besluit op Woo-verzoek over paspoorten", "2026-03-04"), _wd("f", "Besluit op Woo-verzoek over stikstof bij specifieke veehouderij", "2026-03-04"),
+    _wd("g", "Besluit op Woo-verzoek over mestbeleid", "2026-03-05")], fetch_tk.Sectoren(fetch_tk.CONFIG), {"woo:g"})],
+    [("c", "2026-09-01", ["c"]), ("d", "2026-03-04", ["d"]), ("a", "2026-03-04", ["b", "a"])], "Woo-besluiten: samen en apart")
 
 print("\n".join(fouten) if fouten else "pipelinetest: goed")
 sys.exit(1 if fouten else 0)

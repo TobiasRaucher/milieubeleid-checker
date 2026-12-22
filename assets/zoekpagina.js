@@ -171,7 +171,7 @@
     return { html: `<h1>Zoeken</h1><div id="zoekres" aria-live="polite"></div>`, bind: renderZoekResultaten };
   }
   // dezelfde soorten en namen als het menu Documenten; vergaderingen en toezeggingen vallen onder Agenda
-  const ZOEK_CATS = [["", "Alles"], ["agenda", "Agenda"], ["dossiers", "Dossiers"], ["wetgeving", "Wetgeving"], ["moties", "Moties"], ["amendementen", "Amendementen"], ["kamervragen", "Vragen en antwoorden"], ["kamerbrieven", "Kamerbrieven"], ["kerndocumenten", "Kerndocumenten"]];
+  const ZOEK_CATS = [["", "Alles"], ["agenda", "Agenda"], ["dossiers", "Dossiers"], ["wetgeving", "Wetgeving"], ["moties", "Moties"], ["amendementen", "Amendementen"], ["kamervragen", "Vragen en antwoorden"], ["kamerbrieven", "Kamerbrieven"], ["kerndocumenten", "Kerndocumenten"], ["woo", "Woo-besluiten"]];
 
   function renderZoekResultaten() {
     const el = $("#zoekres");

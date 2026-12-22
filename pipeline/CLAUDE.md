@@ -226,6 +226,15 @@ Twee soorten items in één lijst: met `kamerstuk` (de consultatie bij een gevol
   (de methaanverordening hing niet aan de procedure). Een ingetrokken voorstel blijft staan.
 - `voorstellen`, `omzetting` en `nederland` (handelingen met Nederland in de titel sinds 2026) zijn alleen voor `controle.py`: `eu_wetgeving()` meldt wat in de lijst moet worden aangepast.
 
+## Woo-besluiten (`data/tk/woo.json`, stap 18b, sinds 23 dec 2026, `woo.py`)
+
+- Bron: de zoekdienst van open.overheid.nl, informatiecategorie "Woo-verzoeken en -besluiten", alleen de organisaties in `woo.organisaties` (`config.json`). Rijkswaterstaat niet: daar staan alleen losse bestanden zonder titel.
+  Hoogstens 50 per vraag. Eén keer per dag, alleen de laatste 14 dagen; zonder `woo.json` alles sinds de startdatum (100 vragen, 30 seconden).
+- Een besluit staat er als losse documenten zonder onderlinge verwijzing. `ontleed()` haalt onderwerp en deelbesluit uit de titel; zelfde ministerie, onderwerp en deelbesluit binnen 45 dagen is één item (`besluiten()`).
+- Selectie op de titel, niet op de omschrijving: trefwoorden van de sectoren plus `woo.trefwoorden`, min `woo.uitsluiten` (verzoeken over één persoon, bedrijf of adres). Na een wijziging daarvan: `woo.json` weggooien.
+  Eén besluit weglaten: `woo:<id>` in `data/niet-relevant.json`.
+- `robots.txt` van de site sluit scripts uit; Tobias vraagt toestemming. Bij een nee: de stap uit `fetch_tk.py` halen.
+
 ## Dinsdagen in de plenaire zaal (`data/tk/plenair.json`, stap 17, sinds 15 dec 2026)
 
 - `plenaire_dinsdagen()`: per dinsdag vragenuur, stemmingen en regeling van werkzaamheden met tijd, aantal en (regeling) punten. Soms twee rondes stemmingen op een dag.

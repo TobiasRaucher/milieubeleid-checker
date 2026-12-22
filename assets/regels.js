@@ -534,6 +534,7 @@
       }
       for (const z of zaken) if (/wetgeving/i.test(z.soort) && isDag(z.stemtelling?.datum) && past("zaak", z)) items.push({ soort: "Wetstemming", datum: z.stemtelling.datum, zaak: z });
       if (!nr) {
+        for (const w of data.woo || []) if (isDag(w.datum) && past("stuk", w)) items.push({ soort: "Woo", datum: w.datum, woo: w });
         for (const v of data.verzoeken || []) if (isDag(v.datum) && past("verzoek", v)) items.push({ soort: "Verzoek", datum: v.datum, verzoek: v });
         for (const rij of kerndoc().reeksen) for (const doc of [rij, ...(rij.eerder || [])]) if (isDag(doc.datum) && past("kerndoc", doc)) items.push({ soort: "Achtergrond", datum: doc.datum, doc, rij });
       }

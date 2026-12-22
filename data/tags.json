@@ -104,7 +104,7 @@
     },
     "kernenergie": {
       "trefwoorden": [
-        "kernenerg",
+        "splijtstof", "kernenerg",
         "kerncentral",
         "kerninstall",
         "nucleair",
@@ -126,7 +126,7 @@
     },
     "fossiel": {
       "trefwoorden": [
-        "aardgas",
+        "gasveld", "parenco", "aardgas",
         "\\blng\\b",
         "leveringszeker",
         "voorzieningszeker",
@@ -239,7 +239,7 @@
     },
     "industrie": {
       "trefwoorden": [
-        "chemie",
+        "net zero industry", "chemie",
         "chemelot",
         "\\bmaatwerkafspra",
         "\\bstaal(?!slak)",
@@ -269,7 +269,7 @@
     },
     "afval": {
       "trefwoorden": [
-        "recycl",
+        "bollennet", "\\bavi'?s?\\b", "recycl",
         "plastic",
         "verpakking",
         "statiegeld",
@@ -306,7 +306,7 @@
     },
     "chemische-stoffen": {
       "trefwoorden": [
-        "pfas",
+        "benzeen", "pfas",
         "chemours",
         "zorgwekkende stof",
         "\\bzzs",
@@ -363,7 +363,7 @@
     },
     "luchtvaart": {
       "trefwoorden": [
-        "luchtvaart",
+        "luchtruim", "luchtvaart",
         "schiphol",
         "vliegveld",
         "lelystad airport",
@@ -488,7 +488,7 @@
     },
     "stikstof": {
       "trefwoorden": [
-        "stikstof",
+        "\\bpas-?melding", "stikstof",
         "ammoniak",
         "\\bkdw\\b",
         "\\bpas-?melder",
@@ -514,7 +514,7 @@
     },
     "landbouw": {
       "trefwoorden": [
-        "veehoud",
+        "eiwittransitie", "veehoud",
         "\\bboer",
         "agrar",
         "tuinbouw",
@@ -572,7 +572,7 @@
     },
     "natuur": {
       "trefwoorden": [
-        "biodivers",
+        "grote grazers", "biodivers",
         "\\bbos(sen)?\\b",
         "\\bbomen",
         "\\bvogel(?!griep)",
@@ -624,7 +624,7 @@
     },
     "bodem": {
       "trefwoorden": [
-        "veenweide",
+        "granuliet", "grondstrom", "veenweide",
         "grondverzet",
         "diepe ondergrond",
         "(?<!eigen )\\bbodem(?!as\\b|diergemeenschap|beroerend| kas)",
@@ -671,7 +671,7 @@
     },
     "zee": {
       "trefwoorden": [
-        "noordzee",
+        "elektroviss", "noordzee",
         "\\bvis\\b",
         "marien",
         "oceaan",

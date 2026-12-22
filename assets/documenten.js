@@ -6,7 +6,7 @@
   const { S, VANDAAG, actVanNr, dossierRegel, esc, extLink, fmtKort, hoofd, ico, indienerKort, klein, lijstBlok, naamFractie, nl, onthoud, opsomming, ppBij, samStempel, transcriptVan, uniek, vergaderVerwijzing, verslagVan, videoLink } = window.MRKern;
   const { docKnop, docRegel, mlinks } = window.MRDocument;
   const { toezeggingBrieven } = window.MRAgenda;
-  const { achternaam, fractie, stukSoort, typeNaam, verwijzing } = window.MRTags;
+  const { achternaam, fractie, stukSoort, typeNaam, verwijzing, wooTitel } = window.MRTags;
   const { fractieFilter, hashQuery, itemHref, leegCel, nlSort, opVolgorde, statusPunt, tagFilter, tagKolom } = window.MRTabel;
   const { adviesFilter, adviesKolom, oordeelRegel, ontwerpDetail, consultatieStaart } = window.MRWetgeving;
   // volledige tekst (volledigBlok() in document.js): op de eigen pagina van de rij; in de uitgeklapte rij een knop daarheen
@@ -408,7 +408,31 @@
     },
   };
 
-  const DEFS = [vraagDef("vragen"), vraagDef("verzoeken"), BRIEF_DEF, DEBAT_DEF, GESPREK_DEF, PP_DEF, INITIATIEFNOTA_DEF, AMVB_DEF, PETITIE_DEF, TOEZEGGING_DEF];
+  // Woo-besluiten (#woo, sinds 23 dec 2026): besluiten van ministeries op een verzoek om documenten (data/tk/woo.json), één rij per besluit met al zijn documenten.
+  const WOO_DEF = {
+    tab: "woo", titel: "Woo-besluiten", hint: "Zoek op onderwerp of ministerie",
+    voet: "Besluiten van ministeries op verzoeken om documenten openbaar te maken (Wet open overheid).",
+    eenheid: "Woo-besluiten", knopLabel: "Details", verwijzing: (x) => `Ministerie van ${x.ministerie}, besluit op Woo-verzoek "${wooTitel(x)}", ${fmtKort(x.datum)}, ${x.documenten[0].link}`,
+    rijen: () => S.data.woo || [],
+    datum: (x) => x.datum, sleutel: (x) => x.id,
+    zoektekst: (x) => `${wooTitel(x)} ${x.ministerie} ${x.omschrijving}`,
+    filters: {
+      onderwerp: tagFilter((x, TH) => TH.stuk(x)),
+      ministerie: { label: "Ministerie", waarden: (x) => [x.ministerie], orde: opVolgorde([]), tekst: (v) => esc(v) },
+    },
+    kolommen: [
+      { titel: true, kop: "Besluit over...", thCls: "ond", tdCls: "ond", tekst: wooTitel },
+      { filter: "ministerie", tdCls: "ministerie", cel: (x) => esc(x.ministerie) },
+      tagKolom((x, TH) => TH.stuk(x)),
+      { datum: true, kop: "Datum" },
+    ],
+    detail: (x) => `<p>Woo-besluit · ${fmtKort(x.datum)} · ministerie van ${esc(x.ministerie)}</p>
+        ${x.omschrijving ? `<p>${esc(x.omschrijving)}</p>` : ""}
+        ${lijstBlok(x.documenten.length === 1 ? "Document" : `Documenten (${x.documenten.length})`, x.documenten.map((d) => `${extLink(d.link, d.titel)} <span class="muted">${fmtKort(d.datum)}</span>`))}
+        ${mlinks("", extLink(x.documenten[0].link, "Op open.overheid.nl"))}`,
+  };
+
+  const DEFS = [vraagDef("vragen"), vraagDef("verzoeken"), BRIEF_DEF, DEBAT_DEF, GESPREK_DEF, PP_DEF, INITIATIEFNOTA_DEF, AMVB_DEF, PETITIE_DEF, WOO_DEF, TOEZEGGING_DEF];
 
   window.MRDocumenten = { DEFS, vragenstellerKort, VRAAG_DEF, BRIEF_DEF, SO_SOORT, FV_SOORT, VRAAG_PAGINAS, vraagPaginaVoor };
 })();
