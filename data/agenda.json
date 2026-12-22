@@ -1,6 +1,6 @@
 {
   "_uitleg": "Eigen mijlpalen: consultaties, besluiten, beleid dat koers zet en wettelijke termijnen die aan de regel in CLAUDE.md (\"Eigen mijlpalen\") voldoen. Geplande Kameractiviteiten komen automatisch uit data/tk/activiteiten.json en horen hier niet. Verplicht: datum (JJJJ-MM-DD, JJJJ-MM, JJJJ-Qn of JJJJ-voorjaar), type, titel, bron (soort stuk, bv. \"Kamerbrief\"), brondatum, url (de pagina van het stuk op tweedekamer.nl) en citaat (de zin uit de bron); zonder bron toont de site het item niet. Optioneel: zoek (woorden; een nieuwere brief met zo'n woord in titel of onderwerp meldt controle.py), kamerstuk (bv. \"37052\": ook op de pagina van dat wetsvoorstel en voor controle.py), gecontroleerd (JJJJ-MM-DD: na nalezen van een nieuwere brief). behaald (woorden; staan ze allemaal in de titel van een brief of Voorjaarsnota van na brondatum, dan verdwijnt de mijlpaal vanzelf van de site). Een vage datum verdwijnt van de site zodra de periode voorbij is.",
-  "bijgewerkt": "2026-12-22T13:18:00Z",
+  "bijgewerkt": "2026-12-22T14:10:00Z",
   "items": [
     {
       "datum": "2027-Q1",
@@ -19,7 +19,7 @@
         "Bonaire",
         "Klimaatwet"
       ],
-      "gecontroleerd": "2026-12-09"
+      "gecontroleerd": "2026-12-22"
     },
     {
       "datum": "2027-07-28",
@@ -34,7 +34,7 @@
         "Bonaire",
         "Klimaatwet"
       ],
-      "gecontroleerd": "2026-12-09"
+      "gecontroleerd": "2026-12-22"
     },
     {
       "datum": "2027-voorjaar",
@@ -53,6 +53,114 @@
         "voorjaarsbesluitvorming"
       ],
       "gecontroleerd": "2026-12-09"
+    },
+    {
+      "datum": "2027-02-22",
+      "type": "Consultatie",
+      "titel": "Laatste dag zienswijzen ontwerpprogramma Bodem, Ondergrond en Grondwater (vanaf 11 jan)",
+      "sector": "water-adaptatie",
+      "bron": "Kamerbrief",
+      "brondatum": "2026-12-21",
+      "url": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z29247&did=2026D68336",
+      "citaat": "Het programma BOG volgt de standaard termijn van 6 weken voor de periode van 11 januari 2027 tot en met 22 februari 2027.",
+      "behaald": [
+        "definitief",
+        "ondergrond"
+      ],
+      "zoek": [
+        "Ondergrond en Grondwater"
+      ],
+      "gecontroleerd": "2026-12-22"
+    },
+    {
+      "datum": "2027-06-21",
+      "type": "Consultatie",
+      "titel": "Laatste dag zienswijzen ontwerp Nationaal Waterprogramma 2028-2033",
+      "sector": "water-adaptatie",
+      "bron": "Kamerbrief",
+      "brondatum": "2026-12-21",
+      "url": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z29247&did=2026D68336",
+      "citaat": "Vanaf 21 december liggen de Ontwerp-NWP, SGBP en ORBP gedurende 6 maanden (tot en met 21 juni 2027) ter inzage.",
+      "behaald": [
+        "definitief",
+        "waterprogramma"
+      ],
+      "zoek": [
+        "Nationaal Waterprogramma"
+      ],
+      "gecontroleerd": "2026-12-22"
+    },
+    {
+      "datum": "2027-Q1",
+      "type": "Consultatie",
+      "titel": "Consultatie tenderregelingen en CfD-overeenkomst windenergie op zee (Nederwiek)",
+      "sector": "klimaat-energie",
+      "bron": "Kamerbrief",
+      "brondatum": "2026-12-18",
+      "url": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z29180&did=2026D68090",
+      "citaat": "Het kabinet voorziet de ontwerpregelingen voor de tender van Nederwiek Ia en Ib en de bijhorende CfD-overeenkomst in het eerste kwartaal van 2027 te consulteren.",
+      "behaald": [
+        "consultatie",
+        "nederwiek"
+      ],
+      "zoek": [
+        "Nederwiek"
+      ],
+      "gecontroleerd": "2026-12-22"
+    },
+    {
+      "datum": "2027-Q1",
+      "type": "Besluit",
+      "titel": "Besluit over het herinvoeren van afroming in de varkenshouderij",
+      "sector": "natuur-stikstof-landbouw",
+      "bron": "Kamerbrief",
+      "brondatum": "2026-12-11",
+      "url": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28325&did=2026D65651",
+      "citaat": "In het eerste kwartaal van 2027 vindt tevens besluitvorming over het herintroduceren van afroming in de varkenshouderij plaats.",
+      "behaald": [
+        "afroming",
+        "varkenshouderij"
+      ],
+      "zoek": [
+        "afroming"
+      ],
+      "gecontroleerd": "2026-12-22"
+    },
+    {
+      "datum": "2027-Q2",
+      "type": "Besluit",
+      "titel": "Principebesluit over een circulaire hefboom voor textiel",
+      "sector": "circulair-vervuiling",
+      "bron": "Kamerbrief",
+      "brondatum": "2026-12-18",
+      "url": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z29170&did=2026D68054",
+      "citaat": "Het kabinet streeft ernaar in het tweede kwartaal van 2027 een principebesluit te nemen over de invoering van de circulaire hefboom of een gelijkwaardig beleidsalternatief.",
+      "behaald": [
+        "circulaire",
+        "hefboom"
+      ],
+      "zoek": [
+        "circulaire hefboom"
+      ],
+      "gecontroleerd": "2026-12-22"
+    },
+    {
+      "datum": "2027-12-01",
+      "type": "Deadline",
+      "titel": "Definitief Natuurplan uiterlijk naar de Europese Commissie",
+      "sector": "natuur-stikstof-landbouw",
+      "bron": "Kamerbrief",
+      "brondatum": "2026-12-03",
+      "url": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z27282&did=2026D63265",
+      "citaat": "Daarom heb ik besloten om het definitieve Natuurplan niet op 1 september 2027, maar uiterlijk op 1 december 2027 bij de Europese Commissie in te dienen.",
+      "behaald": [
+        "definitief",
+        "natuurplan"
+      ],
+      "zoek": [
+        "Natuurplan"
+      ],
+      "gecontroleerd": "2026-12-22"
     }
   ]
 }
