@@ -45,6 +45,7 @@ Naslag (lees bij de taak):
 | Openstaand werk en alarm (geen AI; zelftest met `--test`) | `python3 pipeline/controle.py <uitvoer.md>` |
 | Alleen lopende voorstellen voor EU-wetten (EUR-Lex) | `python3 pipeline/fetch_tk.py --europa` |
 | Alleen begrotingen (Kerndocumenten) | `python3 pipeline/fetch_tk.py --begrotingen` |
+| Woorden van de volledige teksten, voor het zoeken (na `fetch_tk.py`) | `node pipeline/woorden.js` |
 | Agendafeed `data/agenda.ics` | `node pipeline/maak_ics.js` |
 | Onderwerpen in het `<noscript>`-blok van `index.html` | `node pipeline/noscript.js` |
 | Versies `?v=<hash>` in `index.html` (na elke wijziging in `assets/`) | `node pipeline/versie.js` |
@@ -57,7 +58,7 @@ Naslag (lees bij de taak):
 | Site lokaal (poort 8765) | `preview_start` met naam `site` (`.claude/launch.json`) |
 
 De Action `.github/workflows/update.yml` draait op werkdagen elk uur van 8 tot 19 (gestart door cron-job.org, zie `agent_docs/elk-uur.md`; GitHub-schema 05:17 en 17:17 UTC als vangnet) `fetch_tk.py`,
-`maak_ics.js`, `noscript.js` en `versie.js`, en commit `data/tk`, `data/agenda.ics` en `index.html`.
+`maak_ics.js`, `woorden.js`, `noscript.js` en `versie.js`, en commit `data/tk`, `data/agenda.ics` en `index.html`.
 De Action `.github/workflows/controle.yml` draait op werkdagen `controle.py` (data te oud of gekrompen, tests, openstaand werk, agenda, dode links) en werkt
 het GitHub-issue met label `controle` bij; bij een alarm wordt de run rood en stuurt GitHub een mail.
 `fetch_tk.py` heeft `pypdf` nodig (voorlopige teksten uit pdf).
@@ -71,17 +72,18 @@ het GitHub-issue met label `controle` bij; bij een alarm wordt de run rood en st
 | `pipeline/zaken.py` | Wetsvoorstellen, moties en amendementen, waar een motie is ingediend, de Kamerbrieven na een aangenomen motie (`vervolg()`), Kamerstukken per wet; draait in `fetch_tk.py` | |
 | `pipeline/activiteiten.py` | Activiteiten, procedurevergaderingen, inbrengtermijnen, stemmingen, toezeggingen en hun termijn uit de tekst (`termijn()`); draait in `fetch_tk.py` | |
 | `pipeline/stukken.py` | Kamerbrieven, Kamervragen, bijlagen en rapporten, uitstel, commissieverzoeken, begrotingsstukken; draait in `fetch_tk.py` | |
-| `pipeline/documenten.py` | Position papers, verslagen, initiatiefnota's, AMvB's, petities en plenaire dinsdagen; draait in `fetch_tk.py` | |
+| `pipeline/documenten.py` | Position papers, verslagen, initiatiefnota's, AMvB's, petities, plenaire dinsdagen en de video bij elke vergadering; draait in `fetch_tk.py` | |
 | `pipeline/eerstekamer.py` | Eerste Kamer-stukken en Staatsblad via officielebekendmakingen.nl (SRU); draait in `fetch_tk.py` | |
 | `pipeline/raadvanstate.py` | Het oordeel (dictum) van de Raad van State uit de slotzin van het advies, bij wetsvoorstellen en AMvB's; draait in `fetch_tk.py` | |
-| `pipeline/kalender.py` | Internetconsultaties en ontwerpen van wetten en AMvB's (Wetgevingskalender en de feed van internetconsultatie.nl); draait in `fetch_tk.py` | |
+| `pipeline/kalender.py` | Internetconsultaties en ontwerpen van wetten en AMvB's (Wetgevingskalender en internetconsultatie.nl); draait in `fetch_tk.py` | |
 | `pipeline/europa.py` | Voorstellen van de Commissie die een EU-wet uit `data/kerndocumenten.json` (groep `eu`) wijzigen, omzettingsdatums en nieuwe besluiten over Nederland, uit EUR-Lex; één keer per dag in `fetch_tk.py` | |
 | `pipeline/selectie.py` | `CONFIG` (config.json), de sectoren daaruit (`Sectoren`: dossier, trefwoord, `schoon()`) en `ministerie_uit_functie()`; zonder netwerk | |
 | `pipeline/teksten.py` | Teksten van moties en amendementen (draait in `fetch_tk.py`) | script |
-| `pipeline/bron.py` | Ophalen bij de bronnen (OData, SRU, documenten) met één beleid voor opnieuw proberen; tekst uit pdf en Word; `tk_link`, `bestandssoort`, `noot_tekst` | |
+| `pipeline/volledig.py` | Transcripten van debatten en de volledige tekst van Kamervragen en brieven (`data/tk/volledig/`); draait in `fetch_tk.py` | script |
+| `pipeline/bron.py` | Ophalen bij de bronnen (OData, SRU, documenten) met één beleid voor opnieuw proberen; na de eerste run van de dag alleen wijzigingen (`wijzigingen()`); tekst uit pdf en Word; `tk_link`, `bestandssoort`, `noot_tekst` | |
 | `pipeline/kamerstuk.py` | Kamerstuknummers (`label`, `sleutels`, `is_wet`) | |
 | `pipeline/config.json` | Sectoren, trefwoorden, dossiers, in- en uitsluitingen | Claude/Tobias |
-| `data/tk/*.json` | `activiteiten`, `zaken`, `stukken`, `stemmingen`, `teksten`, `toezeggingen`, `begrotingen`, `wetstukken`, `verzoeken`, `rapportcheck`, `positionpapers`, `verslagen`, `initiatiefnotas`, `amvbs`, `petities`, `kalender` (ontwerpen en consultaties), `europa` (lopende voorstellen voor EU-wetten), `kalendercheck` en `adviescheck` (geheugen van de pipeline), `plenair` (de dinsdagen: vragenuur, stemmingen, regeling van werkzaamheden, met video op Debat Direct), `meta` | alleen script |
+| `data/tk/*.json` | `activiteiten`, `zaken`, `stukken`, `stemmingen`, `teksten`, `toezeggingen`, `begrotingen`, `wetstukken`, `verzoeken`, `rapportcheck`, `positionpapers`, `verslagen`, `initiatiefnotas`, `amvbs`, `petities`, `kalender` (ontwerpen en consultaties), `europa` (lopende voorstellen voor EU-wetten), `transcripten` (welke debatten een transcript hebben), `kalendercheck` en `adviescheck` (geheugen van de pipeline), `plenair` (de dinsdagen: vragenuur, stemmingen, regeling van werkzaamheden, met video op Debat Direct), `meta` | alleen script |
 | `data/debatten.json` | Samenvattingen van debatten | Claude |
 | `data/recessen.json` | Recessen van de Kamer (van en tot met; Agenda en vervaldatum van aangehouden moties en aangevraagde debatten) | Claude |
 | `data/agenda.json` | Eigen mijlpalen met bron en citaat (zie "Eigen mijlpalen") | Claude |
@@ -116,7 +118,7 @@ het GitHub-issue met label `controle` bij; bij een alarm wordt de run rood en st
 Bij "werk de checker bij" (of "werk MilieuRadar bij"):
 
 0. Lees het issue: `gh issue list --label controle` (wat staat open, dode links, verlopen agenda-items).
-1. `git pull`, dan `python3 pipeline/fetch_tk.py` en `node pipeline/maak_ics.js`. Controleer `data/tk/meta.json` op fouten.
+1. `git pull`, dan `python3 pipeline/fetch_tk.py` `node pipeline/maak_ics.js` en `node pipeline/woorden.js`. Controleer `data/tk/meta.json` op fouten.
 2. Zoek nieuwe debatten: activiteiten met Status `Uitgevoerd` (relevante soorten) in `data/tk/activiteiten.json`
    die nog niet in `data/debatten.json` staan (koppeling op datum + soort). Sla procedurevergaderingen over.
 3. Vat elk nieuw relevant debat samen volgens `agent_docs/samenvatten.md`. Staan er veel open, meld dan aan Tobias hoeveel.
@@ -212,7 +214,7 @@ die periode voorbij is (`eigenAgenda()` in `tags.js`). `controle.py` meldt items
 
 ## Valkuilen
 
-- Debatten van vóór april 2026 staan niet op gehoord.de en kunnen niet worden samengevat.
+- Debatten van vóór april 2026 staan niet op gehoord.de; het verslag van de Kamer staat er wel (`data/tk/volledig/<activiteitnummer>.json`).
 - Sleutels in de CBS-tabellen zijn soms met spaties opgevuld: filter met `startswith(...)`, niet met `eq`.
 - De Titel van een motie in de TK-data is de titel van het dossier; zoektermen kijken daarom alleen naar het onderwerp.
 - graphify kent alleen `function`-declaraties: helpers als `const esc = …` (138 in app.js, ook in zoek.js, tags.js,

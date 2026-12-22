@@ -21,6 +21,7 @@ import selectie  # noqa: E402
 import stukken  # noqa: E402
 import teksten  # noqa: E402
 import uitvoer  # noqa: E402
+import volledig  # noqa: E402
 import zaken  # noqa: E402
 
 fouten = []
@@ -236,6 +237,7 @@ _nep = {
     "eerste_kamer": lambda *a: ([dict(_ek, id="E1")], {"222": [dict(_ek, id="E2"), dict(_ek, id="S1", kamer="Staatsblad")]}),
     "wetstukken": lambda *a: {"222": [{"volgnummer": 1, "document": "D1"}]},
     **{n: (lambda *a, n=n: [{"id": n}]) for n in ("position_papers", "verslagen", "initiatiefnotas", "amvbs", "petities", "plenaire_dinsdagen")},
+    "videos": lambda acts, *a: [a.update(video="V") for a in acts],
 }
 _nep_stukken = {
     "stukken": lambda *a: [{"id": "D1", "zaak": "Z1", "soort": "Schriftelijke vragen", "datum": "2026-10-02", "sectoren": []}],
@@ -246,6 +248,7 @@ _nep_stukken = {
 
 # het adviescheck- en kalendercheck-bestand schrijven de stappen zelf; hier telt alleen wat er bij een fout met de data gebeurt
 _nep_kal = {"kalender": lambda *a: [{"id": "WGK1"}]}
+_nep_vol = {"debatten": lambda *a: {"gelezen": {}, "debatten": {"A1": {"versie": "Gecorrigeerd"}}}, "stukken": lambda *a: {"D1"}}
 _nep_eu = {"europa": lambda *a: {"wetten": ["32000L0060"]}}
 _nep_rvs = {"bij_amvbs": lambda lijst, *a: [x.update(advies={"dictum": "niet"}) for x in lijst]}
 
@@ -254,7 +257,7 @@ def _run(kapot=None):
     """main() in een map met de data van een goede run; kapot: de functie die mislukt. Geeft de bestanden (zonder meta.json) en het aantal fouten."""
     def stuk(*a):
         raise RuntimeError("geen antwoord")
-    for doel, nep in ((fetch_tk, _nep), (stukken, _nep_stukken), (teksten, {"bijwerken": lambda *a: {}}), (kalender, _nep_kal), (raadvanstate, _nep_rvs), (europa, _nep_eu)):
+    for doel, nep in ((fetch_tk, _nep), (stukken, _nep_stukken), (teksten, {"bijwerken": lambda *a: {}}), (kalender, _nep_kal), (raadvanstate, _nep_rvs), (volledig, _nep_vol), (europa, _nep_eu)):
         for n, f in nep.items():
             setattr(doel, n, stuk if n == kapot else f)
     uitvoer.FOUTEN.clear()
@@ -264,7 +267,7 @@ def _run(kapot=None):
     return {p.name: json.loads(p.read_text(encoding="utf-8")) for p in sorted(uitvoer.OUT.glob("*.json")) if p.name != "meta.json"}, n
 
 
-_echt = [(doel, n, getattr(doel, n)) for doel, nep in ((fetch_tk, _nep), (stukken, _nep_stukken), (teksten, {"bijwerken": 0}), (kalender, _nep_kal), (raadvanstate, _nep_rvs), (europa, _nep_eu)) for n in nep]
+_echt = [(doel, n, getattr(doel, n)) for doel, nep in ((fetch_tk, _nep), (stukken, _nep_stukken), (teksten, {"bijwerken": 0}), (kalender, _nep_kal), (raadvanstate, _nep_rvs), (volledig, _nep_vol), (europa, _nep_eu)) for n in nep]
 _log, bron.log = bron.log, lambda *a: None
 fetch_tk.log = uitvoer.log = bron.log
 with tempfile.TemporaryDirectory() as d:
@@ -273,7 +276,7 @@ with tempfile.TemporaryDirectory() as d:
     gelijk((_n, [z["id"] for z in _goed["zaken.json"]], sorted(a["Id"] for a in _goed["activiteiten.json"]), len(_goed["wetstukken.json"]["222"]),
             [("besluiten" in x, "uitstel" in x) for x in _goed["stukken.json"] if x["id"] == "D1"]),
            (0, ["M1", "W2"], ["A1", "I3", "V4"], 3, [(True, True)]), "hele run zonder fouten")
-    for _k in [*_nep, *_nep_stukken, *_nep_kal, *_nep_rvs, *_nep_eu]:
+    for _k in [*_nep, *_nep_stukken, *_nep_kal, *_nep_rvs, *_nep_vol, *_nep_eu]:
         for _p in uitvoer.OUT.glob("*.json"):
             _p.unlink()
         _run()
@@ -283,6 +286,48 @@ with tempfile.TemporaryDirectory() as d:
 for _doel, _n, _f in _echt:
     setattr(_doel, _n, _f)
 bron.log = fetch_tk.log = uitvoer.log = _log
+
+# video: zelfde zaal, dan de meeste woorden gemeen, dan de tijd; plenair nooit alleen op tijd
+_dd = lambda naam, tijd, zaal="Plenaire zaal", soort="Commissiedebat": {"name": naam, "startsAt": f"2026-12-10T{tijd}:00+01:00", "locationName": zaal, "debateType": soort, "categoryIds": ["x"]}
+_va = lambda ond, tijd="10:15", zaal="Plenaire zaal", soort="Commissiedebat": {"Onderwerp": ond, "Datum": f"2026-12-10T{tijd}:00+01:00", "zaal": zaal, "Soort": soort}
+_dag = [_dd("Water", "10:15"), _dd("Landbouw- en Visserijraad", "10:40"), _dd("Netcongestie", "14:20", "Troelstrazaal"), _dd("Netcongestie", "14:00", "Groen van Prinstererzaal")]
+gelijk([(d or {}).get("startsAt", "")[11:16] for d in (documenten.kies_debat(_dag, a) for a in [
+    _va("Tweeminutendebat Landbouw- en Visserijraad d.d. 14 december"), _va("Tweeminutendebat Wadden"), _va("Leveringszekerheid", "14:00", "Troelstrazaal"), _va("Leveringszekerheid", "15:00", "Troelstrazaal")])],
+       ["10:40", "", "14:20", ""], "video bij een vergadering")
+
+# volledige teksten: Kamervragen met antwoord, en de spreekbeurten van een debat
+gelijk([volledig.publicatie(x) for x in [{"id": "D", "publicatie": "ah-tk-1", "soort": "Antwoord"}, {"id": "D", "soort": "Schriftelijke vragen", "zaak": "Z1"}, {"id": "kst-1-A", "soort": "Brief regering"},
+        {"id": "D", "soort": "Brief regering", "kamerstuk": "32813-1"}, {"id": "D", "soort": "Brief regering", "kamerstuk": None}]], ["ah-tk-1", "kv-tk-Z1", "kst-1-A", "kst-32813-1", None], "nummer van de publicatie")
+gelijk(volledig.alineas(b"<x><kamervragen><kamervraagkop><tekstregel>weg</tekstregel></kamervraagkop><vraag><nr>Vraag 1</nr><al>Kent u <i>dit</i><noot><noot.al>weg</noot.al></noot>?</al></vraag>"
+                        b"<antwoord><nr>Antwoord 1</nr><lijst><li><li.nr>a</li.nr><al>Ja.</al></li></lijst></antwoord></kamervragen></x>"),
+       [["kop", "Vraag 1"], ["p", "Kent u dit?"], ["kop", "Antwoord 1"], ["p", "Ja."]], "tekst van een Kamervraag")
+gelijk(volledig.alineas(b"<x><metadata/></x>"), None, "publicatie zonder tekst")
+_wv = lambda naam, tekst, vz="false", na="": (f"<woordvoerder><spreker><fractie>SGP</fractie><aanhef>De heer</aanhef><verslagnaam>{naam}</verslagnaam></spreker><markeertijdbegin>2025-11-27T14:31:17</markeertijdbegin>"
+                                       f"<isvoorzitter>{vz}</isvoorzitter><tekst>{tekst}</tekst>{na}</woordvoerder>")
+gelijk(volledig.beurten(("<v xmlns='x'><activiteit><parlisid>A1</parlisid><activiteithoofd>"
+                         + _wv("Vz", "<alinea><alineaitem>De <nadruk>voorzitter</nadruk>:</alineaitem><alineaitem>Welkom.</alineaitem></alinea>", "true")
+                         + _wv("Flach", "<alinea><alineaitem>De heer <nadruk>Flach</nadruk> (SGP):</alineaitem><alineaitem>Dank.</alineaitem></alinea><alinea><alineaitem>Over water.</alineaitem></alinea>",
+                               na="<draadboekfragment><tekst><alinea><alineaitem>verzoekt de regering</alineaitem></alinea></tekst></draadboekfragment>")
+                         + "</activiteithoofd></activiteit><activiteit><activiteithoofd/></activiteit></v>").encode()),
+       {"A1": [["De voorzitter", "", "14:31", ["Welkom."]], ["De heer Flach", "SGP", "14:31", ["Dank.", "Over water.", "verzoekt de regering"]]]}, "spreekbeurten")
+
+# lange lijsten: na de eerste run alleen wat er is gewijzigd; verwijderd gaat eruit, en bij een fout komt alles opnieuw
+with tempfile.TemporaryDirectory() as d:
+    _oud, bron.GEHEUGEN, _vragen = (bron.odata, bron.GEHEUGEN), Path(d), []
+    _par = {"$filter": "Verwijderd eq false and Soort eq 'X'", "$select": "Id,Datum", "$orderby": "Datum desc"}
+    def _odata(entity, params, *a):
+        _vragen.append(params["$filter"])
+        if "ApiGewijzigdOp" not in params["$filter"]:
+            return [{"Id": 1, "Datum": "2026-01-03"}, {"Id": 2, "Datum": "2026-01-02"}, {"Id": 3, "Datum": "2026-01-01"}]
+        return [{"Id": 4, "Datum": "2026-01-04", "Verwijderd": False}, {"Id": 2, "Datum": "2026-01-02", "Verwijderd": True}, {"Id": 3, "Datum": "2026-01-01", "Verwijderd": False}]
+    bron.odata = _odata
+    gelijk([r["Id"] for r in bron.wijzigingen("E", _par, "Datum")], [1, 2, 3], "volledige run")
+    bron.VOLLEDIG = False
+    gelijk([r["Id"] for r in bron.wijzigingen("E", _par, "Datum")], [4, 1, 3], "alleen wijzigingen")
+    gelijk(["ApiGewijzigdOp ge" in v for v in _vragen], [False, True], "vraag naar wijzigingen")
+    next(Path(d).glob("*.gz")).write_bytes(b"kapot")
+    gelijk([r["Id"] for r in bron.wijzigingen("E", _par, "Datum")], [1, 2, 3], "kapot geheugen: alles opnieuw")
+    (bron.odata, bron.GEHEUGEN), bron.VOLLEDIG = _oud, True
 
 # Wetgevingskalender: wat er uit een fiche komt, welke ontwerpen blijven en waar ze bij horen
 _mp = lambda **m: "".join(f"<mijlpaal><mijlpaalTitel>{kalender_titel[k]}</mijlpaalTitel><mijlpaalDatum>{d}</mijlpaalDatum></mijlpaal>" for k, d in m.items())
@@ -305,18 +350,31 @@ _fs = {i: {"gewijzigd": "2026-12-01", **kalender.fiche(b)} for i, b in {
     "WGK04": _fiche(advies="2026-06-01"), "WGK05": _fiche("<u>W17.26.00999/IV</u>", advies="2026-06-01"), "WGK06": _fiche(eind="2026-10-01"), "WGK07": _fiche(start="2026-11-01")}.items()}
 _kaart = {"WGK01": _rec("Wet", "Wet a", "Tweede Kamer"), "WGK02": _rec("Wet", "Klimaatwet b"), "WGK03": _rec("Wet", "Oud c"), "WGK04": _rec("Amvb", "Besluit d"), "WGK05": _rec("Amvb", "Besluit e"),
           "WGK06": _rec("Amvb", "Besluit dierwaardige veehouderij"), "WGK07": _rec("Wet", "Weg g")}
-_oud = {n: getattr(kalender, n) for n in ("index", "fiches", "rss", "sru")}
+_oud = {n: getattr(kalender, n) for n in ("index", "fiches", "open_consultaties", "sru")}
 kalender.index, kalender.fiches = lambda: _kaart, lambda k, pad: _fs
 kalender.sru = lambda q: [{"id": "stb-1", "titel": "Besluit van 1 juli 2026 [KetenID WGK 4]", "datum": "2026-07-01"}]
-kalender.rss = lambda: [{"titel": "Klimaatwet b", "link": "https://x/b"}, {"titel": "Wijziging Omgevingsbesluit", "link": "https://x/OB"}, {"titel": "Subsidieregeling klimaat", "link": "https://x/s"}]
+_ic = lambda titel, link, **s: {"titel": titel, "kort": "", "link": link, "ministerie": None, "stappen": s}
+kalender.open_consultaties = lambda: [_ic("Klimaatwet b", "https://x/b", start="2026-11-02", eind="2027-01-10"), _ic("Wijziging Omgevingsbesluit", "https://x/OB", start="2026-12-17", eind="2027-01-28"), _ic("Subsidieregeling klimaat", "https://x/s")]
 _brief = {"id": "B1", "soort": "Brief regering", "onderwerp": "Voorhang ontwerp-AMvB dierwaardige veehouderij", "titel": None}
 bron.log, _log = (lambda *a: None), bron.log
 _k = kalender.kalender([{"soort": "Wetgeving", "dossiers": [{"nummer": 36222}], "titel": "Wet a"}], {}, [_brief], {"W17.26.00999/IV"}, fetch_tk.Sectoren(fetch_tk.CONFIG), {"kalender:WGK07"}, None, date(2026, 12, 22))
 bron.log = _log
 for _n, _v in _oud.items():
     setattr(kalender, _n, _v)
-gelijk([(x["id"], x.get("kamerstuk"), x.get("brieven")) for x in _k], [("WGK01", "36222", None), ("WGK02", None, []), ("WGK06", None, ["B1"]), ("ic-ob", None, [])],
+gelijk([(x["id"], x.get("kamerstuk"), x.get("brieven")) for x in _k], [("WGK01", "36222", None), ("ic-ob", None, []), ("WGK02", None, []), ("WGK06", None, ["B1"])],
        "kalender: gekoppeld, oud, in het Staatsblad, advies openbaar en niet relevant weg; brief en feed erbij")
+
+gelijk([(x["stappen"], x["datum"]) for x in _k[1:3]], [({"start": "2026-12-17", "eind": "2027-01-28"}, "2026-12-17"), ({"start": "2026-11-02", "eind": "2027-01-10"}, "2026-11-02")],
+       "kalender: begin en einde van internetconsultatie.nl")
+# na de sluiting staat een consultatie niet meer in de lijst: het einde van de vorige run blijft; een afgerond fiche met dezelfde titel krijgt geen datums
+gelijk([f["stappen"] for f in kalender.met_open_datums({"A": {"opschrift": None, "link": None, "stappen": {"start": "2026-11-27"}}, "B": {"opschrift": None, "link": None, "stappen": {}}},
+                                                       {"A": _rec("Wet", "Wet a"), "B": _rec("Wet", "Wet b", "Tweede Kamer")}, [_ic("Wet b", "https://x/b", start="2026-12-01")], [{"id": "A", "stappen": {"eind": "2027-01-08"}}]).values()],
+       [{"start": "2026-11-27", "eind": "2027-01-08"}, {}], "einde van een gesloten consultatie blijft staan")
+_get, bron.get = bron.get, lambda url, **k: (b'\xef\xbb\xbf<consultaties><consultatie><titel>Kort</titel><url>https://x/AB</url><startdatum>17-12-2026</startdatum><einddatum></einddatum><departementen><departement>IenW</departement></departementen></consultatie></consultaties>'
+    if url == kalender.OPEN else b'<rss><item><title>Lang</title><link>https://x/ab</link></item><item><title>Nieuw</title><link>https://x/n</link></item></rss>')
+gelijk(kalender.open_consultaties(), [{"titel": "Lang", "kort": "Kort", "link": "https://x/ab", "ministerie": "Infrastructuur en Waterstaat", "stappen": {"start": "2026-12-17"}},
+                                      {"titel": "Nieuw", "kort": "", "link": "https://x/n", "ministerie": None, "stappen": {}}], "open consultaties: titel uit de feed, datums uit de lijst")
+bron.get = _get
 
 # position papers: organisatie en gesprek uit de titel, op dag en woorden (documenten.pp_koppel)
 _pd = {"2026-03-04": [{"Nummer": "A1", "Soort": "Rondetafelgesprek", "Onderwerp": "Verduurzaming gebouwde omgeving"}, {"Nummer": "A2", "Soort": "Gesprek", "Onderwerp": "Kennismaking Rathenau"}],

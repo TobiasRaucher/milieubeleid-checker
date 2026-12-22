@@ -1,6 +1,7 @@
 {
- "bijgewerkt": "2026-12-22T22:34:37+00:00",
+ "bijgewerkt": "2026-12-22T22:55:12+00:00",
  "status": "ok",
+ "volledigOp": "2026-12-22",
  "aantalZaken": 1753,
  "aantalActiviteiten": 843,
  "aantalStukken": 2161,
@@ -12,6 +13,7 @@
  "aantalAmvbs": 70,
  "aantalKalender": 84,
  "aantalPetities": 105,
+ "aantalTranscripten": 173,
  "uitgesloten": {
   "zaken": 7,
   "stukken": 33,

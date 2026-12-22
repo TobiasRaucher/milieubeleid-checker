@@ -85,6 +85,28 @@ Wat in `data/niet-relevant.json` staat (met de hand beoordeeld) is geen milieube
 - Voor de documentweergave zet `fetch_tk.py` `docId` en `bestand` (PDF, DOCX) bij moties, amendementen, stukken en
   bijlagen, en `volgnummer` bij moties en amendementen.
 
+## Volledige teksten en transcripten (`data/tk/volledig/`, `transcripten.json`, `woorden/`, sinds 22 dec 2026, `volledig.py`)
+
+- Een bestand per stuk (D-nummer) of debat (activiteitnummer) in `volledig/`; de site laadt het pas bij openen. Wat niet meer op de site staat gaat weg (`ruim_op()`, alleen na een run zonder fouten).
+- Debatten (`debatten()`): het verslag van de Dienst Verslag en Redactie (OData `Verslag`, XML). Elke `activiteit` daarin noemt het activiteitnummer (`parlisid`), dus koppelen is exact; een plenaire dag is
+  één verslag. Van elke vergadering telt de nieuwste versie die geen `Casco` is; elke versie wordt één keer gelezen (`gelezen`). Bestaat voor commissiedebatten, wetgevings- en notaoverleggen en plenaire
+  debatten, niet voor gesprekken en briefings. Eerst `Ongecorrigeerd`, na ongeveer twee weken `Gecorrigeerd`. Na een wijziging van `beurten()`: `transcripten.json` weggooien.
+- Kamervragen, antwoorden, Kamerbrieven, schriftelijk overleg (`stukken()`): de XML van officielebekendmakingen.nl, op `publicatie` (het nummer dat de Kamer noemt) of anders het zaak- of Kamerstuknummer.
+  Vragen verschijnen na een paar dagen, antwoorden en brieven na twee tot vijf weken; tot dan is er geen tekst (geen terugval op de pdf). Wat ontbreekt wordt een keer per dag geprobeerd.
+  In een antwoord staan de vragen ook: een beantwoorde vraag heeft geen eigen bestand. Een stuk met tekst heeft `volledig: true` in `stukken.json`.
+- `node pipeline/woorden.js` maakt daarna de woorden voor het zoeken (`agent_docs/zoekfunctie.md`).
+
+## Video (`video` in `activiteiten.json`, sinds 22 dec 2026, `videos()` in `documenten.py`)
+
+Het adres op Debat Direct bij elke openbare vergadering tot en met vandaag: zelfde zaal, dan de meeste woorden van het onderwerp gemeen, dan de begintijd (`kies_debat()`). In de plenaire zaal nooit alleen op tijd: daar
+delen debatten een tijdvak. `null` is: niet gevonden. De laatste week wordt elke run opnieuw gevraagd.
+
+## Alleen wijzigingen (sinds 22 dec 2026, `wijzigingen()` in `bron.py`)
+
+De eerste goede run van de dag (`volledigOp` in `meta.json`) haalt alles op. De andere vragen voor de stukken, de commissieverzoeken, de toezeggingen en alle moties en amendementen alleen wat er sinds de vorige run is
+gewijzigd (`ApiGewijzigdOp`), plus de laatste week. De vorige antwoorden staan in `.cache/odata` (niet in git; in de Action een cache). `vervolg()` en de ontbrekende volledige teksten gaan ook maar een keer per dag.
+Een koppeling die de Kamer later legt bij een ouder stuk, komt daardoor uiterlijk de volgende ochtend.
+
 ## Teksten (`data/tk/teksten.json`, `teksten.py`)
 
 - Bron: de XML van officielebekendmakingen.nl (`kst-<dossier>[-<toevoeging>]-<volgnummer>`; "Officiële tekst").
@@ -113,7 +135,7 @@ Het toezeggingenregister van de Kamer, alleen bij gevolgde activiteiten plus de 
   agenda, alle datums en commissies (`Nummer`, `Soort`, `Datum`, `Status`, `tkLink`). Voor de fase op Wetgeving; `activiteiten.json`
   heeft alleen de huidige Kamerperiode en de gevolgde commissies.
 - `vervolg` bij elke aangenomen motie (`vervolg()`, `kies_vervolg()`, 22 dec 2026): de Kamerbrieven die de Kamer aan de motie koppelt (`GerelateerdVanuit`), van na de dag van de
-  stemming, zonder appreciaties. `[]` is: geen brief. Elke run opnieuw gevraagd, 15 moties per verzoek (20 geeft HTTP 400). Steekproef: van 104 moties zonder brief werden er 8 toch ergens genoemd.
+  stemming, zonder appreciaties. `[]` is: geen brief. Elke dag opnieuw gevraagd, 15 moties per verzoek (20 geeft HTTP 400). Steekproef: van 104 moties zonder brief werden er 8 toch ergens genoemd.
 - `ingediendBij` bij elke motie (`ingediend_bij()`, sinds 2 dec 2026): het debat waarbij de Kamer zelf de motie heeft
   ingediend, alleen uit agendapunten "Moties ingediend ..." (niet "Opnieuw aanhouden moties" of "Ingetrokken amendement"), in de vorm van
   een activiteit (`Nummer`, `Soort`, `Onderwerp`, `Datum`, `tkLink`); een gewijzigde motie heeft alleen een agendapunt bij Stemmingen,
@@ -187,8 +209,9 @@ Elk met het hoofddocument (memorie van toelichting of jaarverslag) met `zaak`, `
 Twee soorten items in één lijst: met `kamerstuk` (de consultatie bij een gevolgd wetsvoorstel) en zonder (ontwerpen van wetten en AMvB's, `soort` Wet of Amvb).
 - Bron 1: de Wetgevingskalender (CC-0, SRU `zoekservice.overheid.nl`, `x-connection=wgk`). `index()` haalt alle wetten en AMvB's sinds 2019 op, `fiches()` leest alleen de fiches met een nieuwe
   wijzigingsdatum; `kalendercheck.json` onthoudt de rest (eerste keer zo'n 1.800 bestanden, twee minuten; de site laadt het niet). Ministeriële regelingen doen niet mee.
-- Bron 2: de RSS-feed van internetconsultatie.nl, omdat de kalender open consultaties weken te laat of niet noemt. Alleen de feed: `robots.txt` sluit de rest van de site uit. De feed geeft geen datums;
-  de site zegt dat dan ook en noemt nooit een zelfbedachte einddatum.
+- Bron 2: internetconsultatie.nl, omdat de kalender open consultaties weken te laat of niet noemt (`open_consultaties()`, sinds 22 dec 2026): de volledige titel uit de RSS-feed; begin, eind en ministerie
+  uit `/rest/openconsultaties/`, dezelfde lijst als data. Alleen die twee adressen: `robots.txt` sluit de rest van de site uit. De datums gaan voor die van de kalender (`met_open_datums()`), en een einddatum
+  blijft staan als de consultatie van de lijst is. Zonder datum noemt de site er geen; nooit een zelfbedachte einddatum.
 - Koppelen aan een wetsvoorstel (`fiche_bij_wet()`): Kamerstuknummer, anders adviesnummer, anders exacte titel (111 van 137).
 - Een ontwerp telt met een sectortrefwoord in titel of opschrift, een onderwerp "Natuur en milieu" in de kalender, of een woord uit `kalender.trefwoorden` in `config.json`.
 - Weg gaat wat al bij de Kamer of in het Staatsblad staat (mijlpaal, KetenID, titel; bij een AMvB ook een openbaar advies in de Staatscourant) en wat twee jaar geen mijlpaal had

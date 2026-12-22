@@ -148,7 +148,11 @@ Rondetafelgesprekken, hoorzittingen, technische briefings en gesprekken (`GESPRE
 
 ## Debatten (`#debatten`, sinds 12 dec 2026)
 
-- `DEBAT_DEF` in `documenten.js`: gehouden activiteiten (`isDebat` zonder `GESPREK_SOORTEN`, Status Uitgevoerd) uit `activiteiten.json` plus de verslagen van schriftelijk overleg (stukken); filters Soort, Commissie (zonder "vaste commissie voor"; plenair heet "Tweede Kamer (plenair)"), Samenvatting, Onderwerp. De uitgeklapte rij toont de kern (`gist`) en linkt naar de volledige samenvatting op de Agenda (`#agenda/a-<nummer>`), gehoord.de en tweedekamer.nl. Verslagen en Handelingen volgen.
+- `DEBAT_DEF` in `documenten.js`: gehouden activiteiten (`isDebat` zonder `GESPREK_SOORTEN`, Status Uitgevoerd) uit `activiteiten.json` plus de verslagen van schriftelijk overleg (stukken); filters Soort, Commissie (zonder "vaste commissie voor"; plenair heet "Tweede Kamer (plenair)"), Samenvatting, Onderwerp. De uitgeklapte rij toont de kern (`gist`) en linkt naar de volledige samenvatting op de Agenda (`#agenda/a-<nummer>`), gehoord.de en tweedekamer.nl.
+- Volledige tekst (sinds 22 dec 2026): op de eigen pagina van een debat, Kamervraag of Kamerbrief (`#debatten/<nummer>`, `#vragen/<id>`, `#brieven/<id>`) staat onder de details het transcript of de tekst, met een eigen zoekveld
+  (`volledig(z)` in de definitie geeft kop, bron en bestanden; `volledigBlok()`, `bindVolledig()` in `document.js`; `?zoek=` vult het zoekveld). In de uitgeklapte rij alleen een knop daarheen ("Lees het transcript",
+  "Zoek in de tekst"), op de Agenda een link in de voet. Bij een debat staat erbij of de Kamer het verslag al heeft gecorrigeerd.
+- "Terugkijken op Debat Direct" (`videoLink()` in kern.js, veld `video`) in de voet op de Agenda en op Debatten en Gesprekken; "Live op Debat Direct" gaat naar hetzelfde adres.
 
 ## Kamervragen en Kamerbrieven (`#vragen`, `#brieven`; twee pagina's sinds 17 nov 2026)
 
@@ -187,7 +191,7 @@ ontbreekt; voetnoten in een kaartje bij het cijfer; vanaf 3 tussenkoppen een inh
 - Wetsvoorstellen: uit `zaken.json` (soort Wetgeving of Initiatiefwetgeving) als tabel: Wetsvoorstel, Status, Advies, Indiener,
   Onderwerp, Kamerstuk, Datum.
 - Ontwerpen (sinds 22 dec 2026): `S.regels.ontwerpen("Wet")` en `("Amvb")` uit `kalender.json`, in de vorm van een zaak (`ontwerp: true`), staan tussen de andere rijen op Wetsvoorstellen en AMvB's.
-  Fase: `ontwerpFase()` in regels.js (In consultatie, In voorbereiding, Bij Raad van State, Advies uitgebracht). Zonder einddatum telt een consultatie acht weken als open.
+  Fase: `ontwerpFase()` in regels.js (In consultatie, In voorbereiding, Bij Raad van State, Advies uitgebracht). Zonder einddatum telt een consultatie acht weken als open. Met einddatum staat die onder de fase ("tot en met 28 jan 2027", `consultatieStaart()`) en in de uitgeklapte rij (22 dec 2026).
   De titel is geen link (geen Kamerstuk); `ontwerpDetail()` in wetgeving.js tekent de uitgeklapte rij en de eigen pagina (`#wetgeving/<WGK-nummer>`). Bij een wetsvoorstel is de consultatie een stap in de tijdlijn (`wetStappen()`).
 - Advies (sinds 22 dec 2026): het oordeel van de Raad van State (`wetAdvies()` en `DICTUM` in regels.js; veld `dictum` in `wetstukken.json`), als kolom, filter
   en regel onder de fasebalk (`adviesRegel()`); AMvB's gebruiken dezelfde `adviesFilter()`, `adviesKolom()` en `oordeelRegel()`. Alleen het advies over het voorstel zelf, niet over een nota van wijziging. Geen oordeel herkend: alleen de link.

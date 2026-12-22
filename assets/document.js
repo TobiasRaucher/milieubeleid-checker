@@ -4,7 +4,7 @@
    amendementen in een uitgeklapte rij (tekstBlok(), vulTeksten(); data/tk/teksten.json). */
 (function () {
   "use strict";
-  const { S, $, esc, nl, fmtKort, ico, extLink, citeerKnop, DEEL_PLEK, laadTeksten, zaakVanNr } = window.MRKern;
+  const { S, $, esc, nl, fmtKort, ico, extLink, citeerKnop, DEEL_PLEK, laadTeksten, laadVolledig, zaakVanNr } = window.MRKern;
 
   // Documentweergave: pdf (pdf.js) en Word (docx-preview) rechtstreeks uit de open data van de Kamer.
   // Het gegevensmagazijn staat ophalen vanaf elke site toe (CORS), maar niet tonen in een iframe.
@@ -472,5 +472,55 @@
   const tekstBlok = (z) => (z.soort === "Motie" || z.soort === "Amendement"
     ? `<div class="mt-plek" data-tekst="${esc(z.nummer)}">${S.data.teksten ? tekstHtml(z) : `<p class="muted">Tekst laden</p>`}</div>` : "");
 
-  window.MRDocument = { alsKnop, docKnop, docRegel, mlinks, tekstBlok, vulTeksten };
+  /* ---------- volledige tekst op de eigen pagina van een debat, Kamervraag of brief ----------
+     Een definitie met volledig(z) geeft { kop, bron, sleutels } (of niets); itemPagina() in tabel.js zet het blok onder de details. Het zoekveld toont alleen de stukken
+     met die woorden, en daarvan alleen de alinea's waar ze in staan, volgens dezelfde regels als de zoekpagina (MRZoek.lezer); "In verband" toont het stuk weer tussen de rest. */
+  const volledigBlok = (v) => (v ? `<section class="vt" aria-labelledby="vt-kop"><div class="kopbalk"><h2 id="vt-kop">${esc(v.kop)}</h2>
+      <div class="werkbalk"><input type="search" id="vtq" placeholder="Zoek in deze tekst" aria-label="Zoek in deze tekst"></div></div>
+      <p class="small muted">${v.bron}</p><p class="small muted telregel" id="vtel" role="status"></p><ol class="list vtlijst" id="vtlijst"><li>Tekst laden</li></ol></section>` : "");
+  // de delen van een tekst: een spreekbeurt, een vraag of antwoord, of een stuk brief onder één tussenkop
+  function delenVan(v) {
+    if (v.beurten) return v.beurten.map(([wie, rol, tijd, alineas]) => ({ links: wie, onder: [rol, tijd].filter(Boolean).join(" · "), alineas }));
+    const uit = [];
+    for (const [soort, tekst] of v.blokken) {
+      if (soort === "kop" || !uit.length) uit.push({ links: "", kop: "", alineas: [] });
+      const deel = uit[uit.length - 1];
+      if (soort !== "kop") deel.alineas.push(tekst);
+      else if (/^(Vraag|Antwoord)\b/.test(tekst)) deel.links = tekst;
+      else deel.kop = tekst;
+    }
+    return uit;
+  }
+  function bindVolledig(v) {
+    if (!v) return;
+    const lijst = $("#vtlijst"), veld = $("#vtq"), tel = $("#vtel");
+    veld.value = new URLSearchParams(location.hash.split("?")[1] || "").get("zoek") || "";
+    Promise.all(v.sleutels.map(laadVolledig)).then((teksten) => {
+      if (!lijst.isConnected) return;
+      const delen = teksten.filter(Boolean).flatMap(delenVan), M = window.MRZoek;
+      if (!delen.length) { lijst.innerHTML = "<li>De tekst kon niet worden geladen.</li>"; veld.disabled = true; return; }
+      const alineas = (d, termen) => (d.kop ? `<p class="vt-kop">${M.markeer(d.kop, termen, esc)}</p>` : "") + d.alineas.map((a) => [a, M.markeer(a, termen, esc)]).filter(([a, html]) => !termen.size || html !== esc(a)).map(([, html]) => `<p>${html}</p>`).join("");
+      const teken = () => {
+        const q = veld.value.trim(), lees = M.lezer(q, S.data.synoniemen);
+        let raak = q ? delen.map((d, i) => { const t = [d.kop, ...d.alineas].join(" "); return { d, i, ...lees(t, (d.woorden ||= M.stammen(t))) }; }).filter((r) => r.termen.size && r.frase) : [];
+        const samen = raak.some((r) => r.alles);
+        if (samen) raak = raak.filter((r) => r.alles);
+        const toon = raak.length ? raak : delen.map((d, i) => ({ d, i, termen: new Set() }));
+        tel.textContent = !q ? "" : raak.length ? `${nl(raak.length)} van ${nl(delen.length)} delen van de tekst${samen ? "" : "; de woorden staan nergens bij elkaar"}` : "Niets gevonden; dit is de hele tekst.";
+        lijst.innerHTML = toon.map(({ d, i, termen }) => `<li data-deel="${i}"><div class="vt-wie">${d.links ? `<b>${esc(d.links)}</b>` : ""}${d.onder ? `<span>${esc(d.onder)}</span>` : ""}${raak.length ? `<button type="button" class="linkknop" data-verband="${i}">In verband</button>` : ""}</div><div class="vt-tekst">${alineas(d, termen)}</div></li>`).join("");
+      };
+      let timer = null;
+      veld.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(teken, 200); });
+      lijst.addEventListener("click", (e) => {
+        const b = e.target.closest("[data-verband]");
+        if (!b) return;
+        veld.value = ""; teken();
+        const li = lijst.querySelector(`[data-deel="${b.dataset.verband}"]`);
+        li.tabIndex = -1; li.focus({ preventScroll: true }); li.scrollIntoView({ block: "center" });
+      });
+      teken();
+    });
+  }
+
+  window.MRDocument = { volledigBlok, bindVolledig, alsKnop, docKnop, docRegel, mlinks, tekstBlok, vulTeksten };
 })();

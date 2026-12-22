@@ -1,6 +1,6 @@
 """Wat er gebeurt voordat een voorstel bij de Tweede Kamer ligt (pipeline/CLAUDE.md, "Wetgevingskalender"): internetconsultaties bij
 wetsvoorstellen, en wetten en AMvB's die het kabinet nog voorbereidt. Uit de open data van de Wetgevingskalender (CC-0, via SRU) en de
-RSS-feed van internetconsultatie.nl. Gebruikt door fetch_tk.py."""
+twee lijsten met open consultaties van internetconsultatie.nl. Gebruikt door fetch_tk.py."""
 import json
 import re
 import urllib.parse
@@ -9,12 +9,16 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import date, timedelta
 
 import bron
-from eerstekamer import sru
+import uitvoer
+from eerstekamer import EK_MINISTERIES, sru
 from raadvanstate import WNR, kaal, keten
 from selectie import CONFIG, regex
 
 SRU = "https://zoekservice.overheid.nl/sru/Search"
 RSS = "https://www.internetconsultatie.nl/rss/feed"
+OPEN = "https://www.internetconsultatie.nl/rest/openconsultaties/"  # dezelfde consultaties, met datums en ministerie, maar met een korte titel
+MINISTERIES = {**EK_MINISTERIES, "EZK": "Economische Zaken en Klimaat", "Fin": "Financiën", "SZW": "Sociale Zaken en Werkgelegenheid",
+               "OCW": "Onderwijs, Cultuur en Wetenschap", "BuZa": "Buitenlandse Zaken"}
 VANAF = "2019-01-01"  # zoals wetgeving.startdatum: oudere fiches horen bij geen gevolgd wetsvoorstel
 STIL_DAGEN = 730  # een ontwerp zonder nieuwe mijlpaal in twee jaar ligt stil: niet tonen
 BEZIG = ("Voorbereiding", "Raad van State")
@@ -108,11 +112,38 @@ def fiches(kaart, pad):
     return uit
 
 
-def rss():
-    """De open consultaties uit de feed: [{titel, link}]. Alleen de feed zelf: robots.txt van de site sluit de rest uit."""
+def ic_id(link):
+    return link.rstrip("/").split("/")[-1].lower()
+
+
+def open_consultaties():
+    """De consultaties die nu open zijn: [{titel, kort, link, ministerie, stappen}]. De feed heeft de volledige titel, de lijst OPEN de datums en een
+    korte titel. Alleen deze twee adressen: robots.txt sluit de rest van de site uit voor scripts."""
     def titel(t):  # de feed kapt titels af op 200 tekens, midden in een woord
         return re.sub(r"\s+", " ", t if len(t) < 200 else t.rsplit(" ", 1)[0] + " …").strip()
-    return [{"titel": titel(x.findtext("title") or ""), "link": x.findtext("link")} for x in ET.fromstring(bron.get(RSS)).iter("item")]
+    iso = lambda t: "-".join(reversed((t or "").strip().split("-"))) if re.fullmatch(r"\s*\d\d-\d\d-\d{4}\s*", t or "") else None
+    lijst = {ic_id(c.findtext("url") or ""): c for c in ET.fromstring(bron.get(OPEN)).iter("consultatie")}
+    uit = []
+    for x in ET.fromstring(bron.get(RSS)).iter("item"):
+        c = lijst.get(ic_id(x.findtext("link")))
+        departementen = [d.text for d in c.iter("departement")] if c is not None else []
+        stappen = {k: d for k, d in (("start", iso(c.findtext("startdatum"))), ("eind", iso(c.findtext("einddatum")))) if d} if c is not None else {}
+        uit.append({"titel": titel(x.findtext("title") or ""), "kort": (c.findtext("titel") or "").strip() if c is not None else "", "link": x.findtext("link"),
+                    "ministerie": MINISTERIES.get(departementen[0]) if len(departementen) == 1 else None, "stappen": stappen})  # bij meer ministeries is de eerste ondertekenaar niet bekend
+    return uit
+
+
+def met_open_datums(fs, kaart, consultaties, vorig):
+    """Zet begin en einde uit de lijst van internetconsultatie.nl in de fiches: de kalender noemt het einde vaak pas na de sluiting. Na de sluiting staat de
+    consultatie niet meer in de lijst; dan blijft het einde uit vorig (kalender.json van de vorige run) staan. Koppelen op titel of adres."""
+    per = {k: c["stappen"] for c in consultaties for k in (kaal(c["titel"]), kaal(c["kort"]), ic_id(c["link"])) if k}
+    eind = {x["id"]: x["stappen"]["eind"] for x in vorig if (x.get("stappen") or {}).get("eind")}
+    uit = {}
+    for i, f in fs.items():
+        # alleen een fiche dat nog loopt: een oud besluit kan dezelfde titel hebben
+        nu = kaart[i]["fase"] in BEZIG and (per.get(kaal(kaart[i]["titel"])) or per.get(kaal(f["opschrift"])) or (f["link"] and per.get(ic_id(f["link"])))) or {}
+        uit[i] = {**f, "stappen": {**({"eind": eind[i]} if i in eind else {}), **f["stappen"], **nu}}
+    return uit
 
 
 def soort_uit_titel(titel):
@@ -147,7 +178,8 @@ def kalender(zaken, wetstukken, stukken, gepubliceerd, sect, weg, pad, vandaag=N
     gepubliceerd: nummers van adviezen over AMvB's in de Staatscourant (dan is het besluit er ook); weg: sleutels uit data/niet-relevant.json (kalender:<id>)."""
     vandaag = vandaag or date.today()
     kaart = index()
-    fs = fiches(kaart, pad)
+    consultaties = open_consultaties()
+    fs = met_open_datums(fiches(kaart, pad), kaart, consultaties, uitvoer.vorige("kalender.json"))
     wetten = [z for z in zaken if z["soort"] in ("Wetgeving", "Initiatiefwetgeving") and z["dossiers"]]
     bij = fiche_bij_wet(wetten, wetstukken, kaart, fs)
     uit = [{"id": i, "kamerstuk": nr, "stappen": fs[i]["stappen"], "link": fs[i]["link"]} for nr, i in sorted(bij.items()) if "start" in fs[i]["stappen"]]
@@ -175,13 +207,14 @@ def kalender(zaken, wetstukken, stukken, gepubliceerd, sect, weg, pad, vandaag=N
                               "datum": max([d for d in f["stappen"].values() if d <= vandaag.isoformat()] or [f["laatste"]]),
                               "adviezen": f["adviezen"], "brieven": erbij, "sectoren": sectoren, "link": f["link"],
                               "kalender": f"https://wetgevingskalender.overheid.nl/Regeling/{i}"})
-    # de kalender mist soms een consultatie die al open is: die komt uit de feed, zonder datum (de feed noemt er geen)
+    # de kalender mist soms een consultatie die al open is: die komt van internetconsultatie.nl
     titels = {kaal(x["titel"]) for x in kaart.values()} | {kaal(f["opschrift"]) for f in fs.values()}
-    for x in rss():
+    lopend = {kaal(x["titel"]) for x in kaart.values() if x["fase"] in BEZIG}
+    for x in consultaties:
         soort, sectoren = soort_uit_titel(x["titel"]), sectoren_van(x["titel"])
-        i = "ic-" + x["link"].rstrip("/").split("/")[-1].lower()
-        if soort and (sectoren or extra.search(x["titel"])) and kaal(x["titel"]) not in titels and f"kalender:{i}" not in weg:
-            ontwerpen.append({"id": i, "soort": soort, "titel": x["titel"], "opschrift": None, "ministerie": None, "stappen": {}, "datum": None,
+        i = "ic-" + ic_id(x["link"])
+        if soort and (sectoren or extra.search(x["titel"])) and kaal(x["titel"]) not in titels and kaal(x["kort"]) not in lopend and f"kalender:{i}" not in weg:
+            ontwerpen.append({"id": i, "soort": soort, "titel": x["titel"], "opschrift": None, "ministerie": x["ministerie"], "stappen": x["stappen"], "datum": x["stappen"].get("start"),
                               "adviezen": [], "brieven": [], "sectoren": sectoren, "link": x["link"], "kalender": None})
     bron.log(f"== Wetgevingskalender: {len(bij)} van {len(wetten)} wetsvoorstellen gekoppeld, {len(uit)} met consultatie; {len(ontwerpen)} ontwerpen")
     return uit + sorted(ontwerpen, key=lambda x: x["datum"] or "", reverse=True)

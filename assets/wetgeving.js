@@ -2,7 +2,7 @@
    Laadt na kerndocumenten.js en moties.js. */
 (function () {
   "use strict";
-  const { AFGEDAAN, DICTUM, WET_FASEN, WET_STAPPEN, isVraag, tkPlenair } = window.MRRegels;
+  const { AFGEDAAN, DICTUM, WET_FASEN, WET_STAPPEN, amvbFase, isVraag, tkPlenair } = window.MRRegels;
   const { S, VANDAAG, detailKader, dagKort, esc, extLink, fmtKort, gaatOverHtml, hoofd, indienerKort, isVervangen, lijstBlok, metDeel, motiesEnAmendementen, naamFractie, nl, onderwerpKlein, opsomming, stemStatus, telwoord, termijn, tagChips, uitslagPill, wetNr, wetsvoorstellenTK, zaakVanNr } = window.MRKern;
   const { docKnop, docRegel, mlinks, vulTeksten } = window.MRDocument;
   const { kamerstukLabel, tkUrl, verwijzing, wetHref } = window.MRTags;
@@ -57,10 +57,12 @@
       ...stap(s.bijRvS, "Naar de Raad van State voor advies"), ...stap(s.advies, "Advies van de Raad van State uitgebracht (nog niet openbaar)")].sort((a, b) => a[0].localeCompare(b[0]));
     return `<p>Ontwerp${x.ministerie ? ` · ministerie van ${esc(x.ministerie)}` : ""}${x.kalender ? ` · <span class="mono">${esc(x.id)}</span>` : ""}</p>
       ${x.opschrift && x.opschrift !== x.titel ? `<p>${esc(hoofd(x.opschrift))}</p>` : ""}
-      ${x.kalender ? "" : "<p>Open voor reacties op internetconsultatie.nl; daar staat ook tot wanneer.</p>"}
+      ${(s.eind || !x.kalender) && amvbFase(x, VANDAAG) === "In consultatie" ? `<p>Open voor reacties op internetconsultatie.nl${s.eind ? ` tot en met ${fmtKort(s.eind)}` : ""}.</p>` : ""}
       ${lijstBlok("Verloop", verloop.map(([d, t]) => `<span class="datum">${fmtKort(d)}</span> ${t}`))}
       ${mlinks("", `${x.link ? extLink(x.link, "Bekijk de internetconsultatie") : ""}${x.kalender ? extLink(x.kalender, "Op wetgevingskalender.overheid.nl") : ""}`)}`;
   }
+  // onder de fase in de tabellen Wetsvoorstellen en AMvB's: tot wanneer je kunt reageren
+  const consultatieStaart = (x) => (x.ontwerp && x.stappen.eind && amvbFase(x, VANDAAG) === "In consultatie" ? `<span class="cel-staart">tot en met ${fmtKort(x.stappen.eind)}</span>` : "");
   const WET_DEF = {
     tab: "wetgeving", titel: "Wetsvoorstellen", hint: "Zoek op titel, nummer of indiener",
     voet: "Wetsvoorstellen sinds 2019 over milieu, klimaat, energie, water, natuur en leefomgeving, uit de open data van de Tweede Kamer, en ontwerpen die het kabinet nog voorbereidt, uit de Wetgevingskalender en van internetconsultatie.nl. De datum is de dag van indiening, bij een ontwerp de laatste stap. Advies is het oordeel van de Raad van State over het ontwerp; de tekst kan daarna zijn aangepast.",
@@ -76,7 +78,7 @@
     },
     kolommen: [
       { titel: true, kop: "Wetsvoorstel", thCls: "ond", tdCls: "ond", tekst: wetTekst, cel: (z) => (z.ontwerp ? wetTitel(z, "") : wetTitel(z)) },
-      { filter: "status", tdCls: "uitslag", cel: (z) => uitslagPill(S.regels.wetStatus(z, VANDAAG)) },
+      { filter: "status", tdCls: "uitslag", cel: (z) => uitslagPill(S.regels.wetStatus(z, VANDAAG)) + consultatieStaart(z) },
       adviesKolom((z) => S.regels.wetAdvies(z)),
       { filter: "soort", tdCls: "indiener", cel: (z) => (z.soort === "Initiatiefwetgeving" ? indienerKort(z) : "Regering") },
       tagKolom((z, TH) => TH.zaak(z)),
@@ -209,5 +211,5 @@
   }
 
 
-  window.MRWetgeving = { WET_DEF, adviesFilter, adviesKolom, oordeelRegel, ontwerpDetail, wettenDef, wetgeving };
+  window.MRWetgeving = { WET_DEF, adviesFilter, adviesKolom, oordeelRegel, ontwerpDetail, consultatieStaart, wettenDef, wetgeving };
 })();

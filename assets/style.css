@@ -846,7 +846,19 @@ ul.zook li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px;
 .zsug-alle { margin-top: 4px; border-top: 1px solid var(--line); border-radius: 0 0 var(--r-binnen) var(--r-binnen); font-size: var(--t-13); line-height: 20px; color: var(--muted); }
 .zoeklijst .ztitel { font-weight: 500; font-size: var(--t-16); }
 .zoeklijst .zfrag { font-size: var(--t-13); line-height: 20px; color: var(--muted); margin-top: 2px; }
-.zoeklijst mark, .ztitel mark { background: none; color: inherit; font-weight: 600; text-decoration: underline 2px var(--accent); text-underline-offset: 2px; }
+/* volledige tekst op de pagina van een debat, Kamervraag of brief (22 dec 2026; volledigBlok() in document.js): links wie of welke vraag, rechts de tekst */
+.vt > .kopbalk > h2 { flex: 1 1 320px; margin-bottom: 0; }
+.vt > .kopbalk > .werkbalk { margin-top: var(--ruimte-blok); }
+.vt > .small { margin: var(--s-8) 0 0; }
+.vtlijst { margin-top: var(--ruimte-kop); }
+.vtlijst li { display: grid; grid-template-columns: 176px minmax(0, var(--leesbreedte)); column-gap: var(--s-16); }
+.vt-wie b { display: block; font-size: var(--t-16); line-height: 24px; font-weight: 500; }
+.vt-wie span { display: block; font-size: var(--t-13); line-height: 18px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.vt-wie .linkknop { padding: 0; }
+.vt-tekst p { margin: 0 0 var(--s-8); font-size: var(--t-16); line-height: 26px; }
+.vt-tekst p:last-child { margin-bottom: 0; }
+.vt-tekst .vt-kop { font-weight: 500; }
+.vtlijst mark, .zoeklijst mark, .ztitel mark { background: none; color: inherit; font-weight: 600; text-decoration: underline 2px var(--accent); text-underline-offset: 2px; }
 .zoektips { color: var(--muted); }
 .zoektips code { font-family: var(--font-mono); font-size: var(--t-13); line-height: 20px; border: 1px solid var(--line); border-radius: var(--r-binnen); padding: 0 4px; }
 /* de tags van een thema: een rij knoppen boven de schakelaar (15 dec 2026) */

@@ -5,6 +5,7 @@ Zo verdwijnt er niets van de site omdat de Kamer of officielebekendmakingen.nl e
 (of gebruikt bewaar()); een stap die een verzameling aanvult, wordt hersteld met vul_aan() of vul_veld().
 Gevolg: wat de Kamer intussen heeft ingetrokken, blijft staan tot de eerste run zonder fouten."""
 import json
+import time
 from pathlib import Path
 
 from bron import log
@@ -15,12 +16,16 @@ FOUTEN = []
 
 def stap(naam, fn, *args, vorig=lambda: None):
     """Eén stap van de run. Een fout komt in meta.json (status "gedeeltelijk") en de run gaat door met vorig(): de data van de vorige run."""
+    begin = time.monotonic()
     try:
         return fn(*args)
     except Exception as e:
         FOUTEN.append(f"{naam}: {e}")
         log(f"    FOUT {naam}: {e}")
         return vorig()
+    finally:
+        if (duur := time.monotonic() - begin) >= 5:
+            log(f"    {naam}: {duur:.0f} seconden")
 
 
 def vorige(naam):

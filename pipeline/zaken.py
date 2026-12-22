@@ -3,10 +3,11 @@
 import re
 from datetime import date, timedelta
 
+import bron
 import kamerstuk
 import uitvoer
 from activiteiten import act_status
-from bron import bestandssoort, log, odata, tk_link
+from bron import bestandssoort, log, odata, tk_link, wijzigingen
 from selectie import CONFIG, ministerie_uit_functie, regex
 
 ZAAK_SOORTEN = ["Wetgeving", "Initiatiefwetgeving", "Motie", "Amendement"]
@@ -212,12 +213,12 @@ def breed_zoeken(alle_zaken, sect, wet_dossiers, start, act_sectoren=None):
     over stikstof waarvan het onderwerp zelf geen trefwoord heeft."""
     act_sectoren = act_sectoren or {}
     uit = {str(x) for x in (CONFIG.get("wetgeving") or {}).get("uitsluiten", [])}
-    ruw = odata("Zaak", {
+    ruw = wijzigingen("Zaak", {
         "$filter": f"Verwijderd eq false and (Soort eq 'Motie' or Soort eq 'Amendement') and GestartOp ge {start}T00:00:00Z",
         "$select": LICHT_SELECT,
         "$expand": "Kamerstukdossier($select=Nummer,Toevoeging),"
                    "Agendapunt($filter=Verwijderd eq false;$select=Id;$expand=Activiteit($select=Id))",
-    }, max_pages=200)
+    }, "GestartOp")
     via_act = 0
     bekend = set(alle_zaken)
     gekozen = {}
@@ -344,8 +345,12 @@ def kies_vervolg(brieven, gestemd):
 
 
 def vervolg(zaken_lijst, batch=15):  # meer geeft HTTP 400
-    """z['vervolg'] voor aangenomen moties: de Kamerbrieven van na de stemming (kies_vervolg). Elke run opnieuw: een brief kan altijd nog komen."""
-    todo = [z for z in zaken_lijst if z["soort"] == "Motie" and z["uitslag"] == "aangenomen" and (z["stemtelling"] or {}).get("datum")]
+    """z['vervolg'] voor aangenomen moties: de Kamerbrieven van na de stemming (kies_vervolg). Elke dag opnieuw (een brief kan altijd nog komen);
+    de andere runs van die dag alleen voor moties die er nog geen hebben gevraagd."""
+    if not bron.VOLLEDIG:
+        uitvoer.vul_veld(zaken_lijst, "zaken.json", "id", "vervolg")
+    todo = [z for z in zaken_lijst if z["soort"] == "Motie" and z["uitslag"] == "aangenomen" and (z["stemtelling"] or {}).get("datum")
+            and (bron.VOLLEDIG or "vervolg" not in z)]
     for i in range(0, len(todo), batch):
         deel = todo[i:i + batch]
         ids = " or ".join(f"Id eq {z['id']}" for z in deel)

@@ -3,8 +3,8 @@
   "id": "WGK004577",
   "kamerstuk": "35133",
   "stappen": {
-   "start": "2016-07-01",
    "eind": "2017-09-16",
+   "start": "2016-07-01",
    "bijRvS": "2018-03-28",
    "advies": "2018-08-03"
   },
@@ -14,8 +14,8 @@
   "id": "WGK009153",
   "kamerstuk": "35167",
   "stappen": {
-   "start": "2018-05-18",
    "eind": "2018-06-15",
+   "start": "2018-05-18",
    "ministerraad": "2018-09-28",
    "bijRvS": "2018-10-12",
    "advies": "2019-01-16"
@@ -26,8 +26,8 @@
   "id": "WGK010091",
   "kamerstuk": "35205",
   "stappen": {
-   "start": "2018-07-01",
    "eind": "2018-09-01",
+   "start": "2018-07-01",
    "bijRvS": "2018-12-12",
    "advies": "2019-02-28"
   },
@@ -37,8 +37,8 @@
   "id": "WGK007665",
   "kamerstuk": "35247",
   "stappen": {
-   "start": "2017-05-19",
    "eind": "2017-07-07",
+   "start": "2017-05-19",
    "ministerraad": "2018-03-09",
    "bijRvS": "2018-03-21",
    "advies": "2018-09-10"
@@ -49,8 +49,8 @@
   "id": "WGK009628",
   "kamerstuk": "35250",
   "stappen": {
-   "start": "2018-07-03",
    "eind": "2018-08-14",
+   "start": "2018-07-03",
    "bijRvS": "2020-02-24",
    "advies": "2020-05-20"
   },
@@ -60,8 +60,8 @@
   "id": "WGK010129",
   "kamerstuk": "35328",
   "stappen": {
-   "start": "2019-03-19",
    "eind": "2019-04-15",
+   "start": "2019-03-19",
    "ministerraad": "2019-06-07",
    "bijRvS": "2019-06-20",
    "advies": "2019-09-19"
@@ -72,8 +72,8 @@
   "id": "WGK008184",
   "kamerstuk": "35462",
   "stappen": {
-   "start": "2019-04-30",
    "eind": "2019-06-01",
+   "start": "2019-04-30",
    "ministerraad": "2019-07-05",
    "bijRvS": "2019-07-11",
    "advies": "2019-12-18"
@@ -84,8 +84,8 @@
   "id": "WGK010710",
   "kamerstuk": "35469",
   "stappen": {
-   "start": "2019-07-12",
    "eind": "2019-08-30",
+   "start": "2019-07-12",
    "ministerraad": "2020-03-27",
    "bijRvS": "2020-04-02",
    "advies": "2020-04-22"
@@ -96,8 +96,8 @@
   "id": "WGK009642",
   "kamerstuk": "35519",
   "stappen": {
-   "start": "2019-02-28",
    "eind": "2019-03-28",
+   "start": "2019-02-28",
    "ministerraad": "2019-06-28",
    "bijRvS": "2019-07-04",
    "advies": "2019-10-03"
@@ -108,8 +108,8 @@
   "id": "WGK011246",
   "kamerstuk": "35594",
   "stappen": {
-   "start": "2019-10-28",
    "eind": "2019-11-25",
+   "start": "2019-10-28",
    "bijRvS": "2020-04-14",
    "advies": "2020-06-17"
   },
@@ -119,8 +119,8 @@
   "id": "WGK010195",
   "kamerstuk": "35603",
   "stappen": {
-   "start": "2019-11-06",
    "eind": "2019-11-20",
+   "start": "2019-11-06",
    "ministerraad": "2020-02-21"
   },
   "link": "https://www.internetconsultatie.nl/1548"
@@ -129,8 +129,8 @@
   "id": "WGK010209",
   "kamerstuk": "35626",
   "stappen": {
-   "start": "2020-01-07",
    "eind": "2020-02-04",
+   "start": "2020-01-07",
    "ministerraad": "2020-06-05",
    "bijRvS": "2020-06-26",
    "advies": "2020-08-26"
@@ -141,8 +141,8 @@
   "id": "WGK011017",
   "kamerstuk": "35629",
   "stappen": {
-   "start": "2019-07-01",
    "eind": "2019-09-30",
+   "start": "2019-07-01",
    "ministerraad": "2020-06-12",
    "bijRvS": "2020-06-24",
    "advies": "2020-07-15"
@@ -153,8 +153,8 @@
   "id": "WGK010631",
   "kamerstuk": "35756",
   "stappen": {
-   "start": "2019-12-04",
    "eind": "2020-01-14",
+   "start": "2019-12-04",
    "ministerraad": "2020-11-13",
    "bijRvS": "2023-04-14",
    "advies": "2023-07-06"
@@ -165,8 +165,8 @@
   "id": "WGK010344",
   "kamerstuk": "35757",
   "stappen": {
-   "start": "2020-07-16",
    "eind": "2020-09-10",
+   "start": "2020-07-16",
    "ministerraad": "2020-11-06",
    "bijRvS": "2020-11-12",
    "advies": "2020-12-16"
@@ -177,8 +177,8 @@
   "id": "WGK011355",
   "kamerstuk": "35881",
   "stappen": {
-   "start": "2020-04-23",
    "eind": "2020-06-04",
+   "start": "2020-04-23",
    "ministerraad": "2021-03-12",
    "bijRvS": "2021-03-18",
    "advies": "2021-04-28"
@@ -189,8 +189,8 @@
   "id": "WGK008597",
   "kamerstuk": "36050",
   "stappen": {
-   "start": "2020-10-21",
    "eind": "2020-11-18",
+   "start": "2020-10-21",
    "ministerraad": "2021-06-25",
    "bijRvS": "2021-07-06",
    "advies": "2021-07-22"
@@ -201,8 +201,8 @@
   "id": "WGK013105",
   "kamerstuk": "36094",
   "stappen": {
-   "start": "2021-07-26",
    "eind": "2021-08-23",
+   "start": "2021-07-26",
    "bijRvS": "2021-11-19",
    "advies": "2021-12-22"
   },
@@ -212,8 +212,8 @@
   "id": "WGK012516",
   "kamerstuk": "36331",
   "stappen": {
-   "start": "2022-04-26",
-   "eind": "2022-06-21"
+   "eind": "2022-06-21",
+   "start": "2022-04-26"
   },
   "link": null
  },
@@ -221,8 +221,8 @@
   "id": "WGK013258",
   "kamerstuk": "36367",
   "stappen": {
-   "start": "2022-08-08",
    "eind": "2022-09-16",
+   "start": "2022-08-08",
    "ministerraad": "2023-01-20",
    "bijRvS": "2023-02-07",
    "advies": "2023-03-15"
@@ -233,8 +233,8 @@
   "id": "WGK010483",
   "kamerstuk": "36378",
   "stappen": {
-   "start": "2020-12-17",
    "eind": "2021-02-11",
+   "start": "2020-12-17",
    "ministerraad": "2022-07-01",
    "bijRvS": "2022-07-07",
    "advies": "2023-02-01"
@@ -245,8 +245,8 @@
   "id": "WGK010405",
   "kamerstuk": "36387",
   "stappen": {
-   "start": "2021-12-15",
    "eind": "2022-01-26",
+   "start": "2021-12-15",
    "ministerraad": "2022-06-10",
    "bijRvS": "2022-07-19",
    "advies": "2022-11-30"
@@ -257,8 +257,8 @@
   "id": "WGK013923",
   "kamerstuk": "36412",
   "stappen": {
-   "start": "2022-08-04",
    "eind": "2022-09-30",
+   "start": "2022-08-04",
    "ministerraad": "2023-03-31",
    "bijRvS": "2023-04-04",
    "advies": "2023-06-30"
@@ -269,8 +269,8 @@
   "id": "WGK012497",
   "kamerstuk": "36441",
   "stappen": {
-   "start": "2021-04-06",
    "eind": "2021-04-06",
+   "start": "2021-04-06",
    "ministerraad": "2021-06-18",
    "bijRvS": "2021-06-29",
    "advies": "2021-09-30"
@@ -281,8 +281,8 @@
   "id": "WGK012003",
   "kamerstuk": "36490",
   "stappen": {
-   "start": "2022-11-21",
    "eind": "2022-12-19",
+   "start": "2022-11-21",
    "ministerraad": "2023-07-14",
    "bijRvS": "2023-07-17",
    "advies": "2023-07-26"
@@ -293,8 +293,8 @@
   "id": "WGK012601",
   "kamerstuk": "36544",
   "stappen": {
-   "start": "2023-04-14",
    "eind": "2023-05-26",
+   "start": "2023-04-14",
    "bijRvS": "2023-12-08",
    "advies": "2024-02-12"
   },
@@ -304,8 +304,8 @@
   "id": "WGK014812",
   "kamerstuk": "36565",
   "stappen": {
-   "start": "2022-12-16",
    "eind": "2023-01-30",
+   "start": "2022-12-16",
    "ministerraad": "2023-07-14",
    "bijRvS": "2023-07-19",
    "advies": "2023-10-05"
@@ -316,8 +316,8 @@
   "id": "WGK010356",
   "kamerstuk": "36576",
   "stappen": {
-   "start": "2020-06-22",
    "eind": "2020-08-03",
+   "start": "2020-06-22",
    "ministerraad": "2023-11-03",
    "bijRvS": "2023-11-14",
    "advies": "2024-04-18"
@@ -328,8 +328,8 @@
   "id": "WGK014699",
   "kamerstuk": "36581",
   "stappen": {
-   "start": "2023-07-17",
    "eind": "2023-09-11",
+   "start": "2023-07-17",
    "ministerraad": "2024-04-05",
    "bijRvS": "2024-04-18",
    "advies": "2024-05-23"
@@ -340,8 +340,8 @@
   "id": "WGK025790",
   "kamerstuk": "36655",
   "stappen": {
-   "start": "2023-10-16",
    "eind": "2023-11-20",
+   "start": "2023-10-16",
    "ministerraad": "2024-05-31",
    "bijRvS": "2024-06-07",
    "advies": "2024-09-11"
@@ -352,8 +352,8 @@
   "id": "WGK014704",
   "kamerstuk": "36678",
   "stappen": {
-   "start": "2023-07-17",
    "eind": "2023-09-10",
+   "start": "2023-07-17",
    "ministerraad": "2024-06-07",
    "bijRvS": "2024-06-17",
    "advies": "2024-08-29"
@@ -364,9 +364,9 @@
   "id": "WGK027233",
   "kamerstuk": "36755",
   "stappen": {
+   "eind": "2026-05-29",
    "ministerraad": "2025-01-31",
    "start": "2026-04-17",
-   "eind": "2026-05-29",
    "bijRvS": "2025-02-07",
    "advies": "2025-03-06"
   },
@@ -376,8 +376,8 @@
   "id": "WGK025455",
   "kamerstuk": "36766",
   "stappen": {
-   "start": "2023-10-02",
    "eind": "2023-11-03",
+   "start": "2023-10-02",
    "ministerraad": "2024-06-28",
    "bijRvS": "2024-07-02",
    "advies": "2024-11-14"
@@ -388,8 +388,8 @@
   "id": "WGK026193",
   "kamerstuk": "36824",
   "stappen": {
-   "start": "2025-01-07",
    "eind": "2025-03-08",
+   "start": "2025-01-07",
    "ministerraad": "2025-06-06",
    "bijRvS": "2025-06-12",
    "advies": "2025-07-23"
@@ -400,8 +400,8 @@
   "id": "WGK025709",
   "kamerstuk": "36836",
   "stappen": {
-   "start": "2024-09-10",
    "eind": "2024-09-10",
+   "start": "2024-09-10",
    "ministerraad": "2024-12-20",
    "bijRvS": "2024-12-23",
    "advies": "2025-07-01"
@@ -412,8 +412,8 @@
   "id": "WGK026462",
   "kamerstuk": "36843",
   "stappen": {
-   "start": "2025-02-18",
    "eind": "2025-04-02",
+   "start": "2025-02-18",
    "ministerraad": "2025-06-30",
    "bijRvS": "2025-07-02",
    "advies": "2025-08-13"
@@ -424,8 +424,8 @@
   "id": "WGK014853",
   "kamerstuk": "36862",
   "stappen": {
-   "start": "2024-06-13",
    "eind": "2025-04-22",
+   "start": "2024-06-13",
    "ministerraad": "2025-07-04",
    "bijRvS": "2025-07-08",
    "advies": "2025-10-10"
@@ -436,8 +436,8 @@
   "id": "WGK026235",
   "kamerstuk": "36936",
   "stappen": {
-   "start": "2024-10-30",
    "eind": "2024-12-12",
+   "start": "2024-10-30",
    "ministerraad": "2025-06-20",
    "bijRvS": "2025-06-24",
    "advies": "2025-12-11"
@@ -448,8 +448,8 @@
   "id": "WGK025362",
   "kamerstuk": "36947",
   "stappen": {
-   "start": "2023-07-20",
    "eind": "2023-09-09",
+   "start": "2023-07-20",
    "ministerraad": "2025-11-14",
    "bijRvS": "2025-11-19",
    "advies": "2026-03-19"
@@ -460,8 +460,8 @@
   "id": "WGK027460",
   "kamerstuk": "36997",
   "stappen": {
-   "start": "2025-07-10",
    "eind": "2025-08-21",
+   "start": "2025-07-10",
    "ministerraad": "2025-11-15",
    "bijRvS": "2025-11-28",
    "advies": "2026-04-02"
@@ -472,13 +472,66 @@
   "id": "WGK013556",
   "kamerstuk": "37077",
   "stappen": {
-   "start": "2026-04-08",
    "eind": "2026-05-08",
+   "start": "2026-04-08",
    "ministerraad": "2026-08-28",
    "bijRvS": "2026-09-08",
    "advies": "2026-10-14"
   },
   "link": null
+ },
+ {
+  "id": "ic-epbdiv",
+  "soort": "Wet",
+  "titel": "Wijziging van Boek 5 en Boek 7 van het Burgerlijk Wetboek en de Omgevingswet in verband met het invoeren van een notificatieregeling voor laadpunten, het opnemen van een initiatiefrecht voor …",
+  "opschrift": null,
+  "ministerie": null,
+  "stappen": {
+   "start": "2026-12-17",
+   "eind": "2027-01-28"
+  },
+  "datum": "2026-12-17",
+  "adviezen": [],
+  "brieven": [],
+  "sectoren": [
+   "ruimte-mobiliteit"
+  ],
+  "link": "https://www.internetconsultatie.nl/epbdiv",
+  "kalender": null
+ },
+ {
+  "id": "ic-samenwerkfunctionaliteit",
+  "soort": "Amvb",
+  "titel": "Wijziging Omgevingsbesluit en Omgevingsregeling samenwerkfunctionaliteit voor toezicht en handhaving",
+  "opschrift": null,
+  "ministerie": "Binnenlandse Zaken en Koninkrijksrelaties",
+  "stappen": {
+   "start": "2026-12-17",
+   "eind": "2027-01-28"
+  },
+  "datum": "2026-12-17",
+  "adviezen": [],
+  "brieven": [],
+  "sectoren": [],
+  "link": "https://www.internetconsultatie.nl/samenwerkfunctionaliteit",
+  "kalender": null
+ },
+ {
+  "id": "ic-iab_bes_afvalinrichtingen",
+  "soort": "Amvb",
+  "titel": "Inrichtingen- en activiteitenbesluit BES",
+  "opschrift": null,
+  "ministerie": "Infrastructuur en Waterstaat",
+  "stappen": {
+   "start": "2026-12-16",
+   "eind": "2027-01-27"
+  },
+  "datum": "2026-12-16",
+  "adviezen": [],
+  "brieven": [],
+  "sectoren": [],
+  "link": "https://www.internetconsultatie.nl/iab_bes_afvalinrichtingen",
+  "kalender": null
  },
  {
   "id": "WGK027977",
@@ -552,8 +605,8 @@
   "opschrift": "Besluit van … tot wijziging van het Besluit kwaliteit leefomgeving, het Besluit activiteiten leefomgeving en het Omgevingsbesluit in verband met aanvullende regels voor externe veiligheid",
   "ministerie": "Infrastructuur en Waterstaat",
   "stappen": {
-   "start": "2026-05-19",
    "eind": "2026-06-16",
+   "start": "2026-05-19",
    "ministerraad": "2026-12-04",
    "voorhang": "2026-12-09"
   },
@@ -621,6 +674,7 @@
   "opschrift": "Besluit van [datum] tot aanpassing van het Vrijstellingenbesluit Winkeltijdenwet, het Besluit activiteiten leefomgeving, het Besluit kwaliteit leefomgeving en het Omgevingsbesluit in verband met de inwerkingtreding van de Wet voorzieningen verzorgingsplaatsen (Aanpassingsbesluit voorzieningen verzorgingsplaatsen)",
   "ministerie": "Infrastructuur en Waterstaat",
   "stappen": {
+   "eind": "2027-01-11",
    "start": "2026-11-30"
   },
   "datum": "2026-11-30",
@@ -637,6 +691,7 @@
   "opschrift": "Wet van [PM] tot wijziging van enkele wetten van het Ministerie van Infrastructuur en Waterstaat (Verzamelwet IenW 2026)",
   "ministerie": "Infrastructuur en Waterstaat",
   "stappen": {
+   "eind": "2027-01-08",
    "start": "2026-11-27"
   },
   "datum": "2026-11-27",
@@ -653,8 +708,8 @@
   "opschrift": "Wijziging van de Drinkwaterwet in verband met de borging van de financiële gezondheid van drinkwaterbedrijven",
   "ministerie": "Infrastructuur en Waterstaat",
   "stappen": {
-   "start": "2026-01-26",
    "eind": "2026-02-23",
+   "start": "2026-01-26",
    "ministerraad": "2026-07-10",
    "bijRvS": "2026-07-21",
    "advies": "2026-11-12"
@@ -698,8 +753,8 @@
   "opschrift": "Voorstel van wet tot wijziging van de Omgevingswet en enkele andere wetten in verband met de implementatie van Richtlijn (EU) 2024/3019 van het Europees Parlement en de Raad van 27 november 2024 inzake de behandeling van stedelijk afvalwater (Implementatiewet herziening richtlijn stedelijk afvalwater)",
   "ministerie": "Infrastructuur en Waterstaat",
   "stappen": {
-   "start": "2026-09-22",
-   "eind": "2026-11-03"
+   "eind": "2026-11-03",
+   "start": "2026-09-22"
   },
   "datum": "2026-11-03",
   "adviezen": [],
@@ -718,8 +773,8 @@
   "opschrift": "actualisering beoordelingsmethoden, uitbreiding adviestaak Ctgb voor biociden en enkele technische wijzigingen",
   "ministerie": "Landbouw, Visserij, Voedselzekerheid en Natuur",
   "stappen": {
-   "start": "2025-10-07",
    "eind": "2025-11-04",
+   "start": "2025-10-07",
    "bijRvS": "2026-11-02"
   },
   "datum": "2026-11-02",
@@ -742,8 +797,8 @@
   "opschrift": "Besluit van [datum] tot wijziging van het Besluit bouwwerken leefomgeving in verband met de implementatie van artikel 7, eerste lid, onder a, tweede lid, onder a, en vierde lid, en artikel 11 van (EU) richtlijn 2024/1275 van het Europees Parlement en de Raad van 24 april 2024 betreffende de energieprestatie van gebouwen",
   "ministerie": "Binnenlandse Zaken en Koninkrijksrelaties",
   "stappen": {
-   "start": "2026-04-28",
    "eind": "2026-05-26",
+   "start": "2026-04-28",
    "bijRvS": "2026-10-28"
   },
   "datum": "2026-10-28",
@@ -764,8 +819,8 @@
   "opschrift": null,
   "ministerie": "Sociale Zaken en Werkgelegenheid",
   "stappen": {
-   "start": "2026-04-09",
    "eind": "2026-05-10",
+   "start": "2026-04-09",
    "ministerraad": "2026-09-18",
    "bijRvS": "2026-09-21",
    "advies": "2026-10-21"
@@ -812,8 +867,8 @@
   "opschrift": "Wet van [datum] tot wijziging van enkele wetten ter versnelling van energie- en CO2-projecten",
   "ministerie": "Economische Zaken en Klimaat",
   "stappen": {
-   "start": "2026-08-31",
-   "eind": "2026-09-28"
+   "eind": "2026-09-28",
+   "start": "2026-08-31"
   },
   "datum": "2026-09-28",
   "adviezen": [],
@@ -852,8 +907,8 @@
   "opschrift": "Wijziging van Boek 5 van het Burgerlijk Wetboek in verband met het wegnemen van belemmeringen bij de besluitvorming over het verduurzamen en onderhouden van gebouwen in beheer bij verenigingen van eigenaars (Wet versnelling verduurzaming en onderhoud verenigingen van eigenaars)",
   "ministerie": "Binnenlandse Zaken en Koninkrijksrelaties",
   "stappen": {
-   "start": "2026-07-01",
-   "eind": "2026-09-20"
+   "eind": "2026-09-20",
+   "start": "2026-07-01"
   },
   "datum": "2026-09-20",
   "adviezen": [],
@@ -871,8 +926,8 @@
   "opschrift": "Besluit van ……… , houdende wijziging van het Besluit activiteiten leefomgeving en van het Omgevingsbesluit in verband met het vervallen van uitzonderingen op de meld- en herbeplantingsplicht bij vellen houtopstand",
   "ministerie": "Landbouw, Visserij, Voedselzekerheid en Natuur",
   "stappen": {
-   "start": "2026-06-16",
-   "eind": "2026-08-26"
+   "eind": "2026-08-26",
+   "start": "2026-06-16"
   },
   "datum": "2026-08-26",
   "adviezen": [],
@@ -888,8 +943,8 @@
   "opschrift": "Besluit houdende nadere regels omtrent de verplichting tot het stellen van milieuprestatie-eisen in aanbestedingen voor grond-, weg- en waterbouwwerken",
   "ministerie": "Economische Zaken en Klimaat",
   "stappen": {
-   "start": "2026-07-06",
-   "eind": "2026-08-24"
+   "eind": "2026-08-24",
+   "start": "2026-07-06"
   },
   "datum": "2026-08-24",
   "adviezen": [],
@@ -907,8 +962,8 @@
   "opschrift": "Wet van DATUM tot wijziging van de Omgevingswet in verband met de uitvoering van Verordening (EU) 2024/1991 van het Europees Parlement en de Raad van 24 juni 2024 inzake natuurherstel (Uitvoeringswet Natuurherstelverordening)",
   "ministerie": "Landbouw, Visserij, Voedselzekerheid en Natuur",
   "stappen": {
-   "start": "2026-06-26",
-   "eind": "2026-08-23"
+   "eind": "2026-08-23",
+   "start": "2026-06-26"
   },
   "datum": "2026-08-23",
   "adviezen": [],
@@ -927,8 +982,8 @@
   "opschrift": "Regels ter bescherming van de mariene biodiversiteit van gebieden voorbij de grenzen van de nationale rechtsmacht ter uitvoering van de op 19 juni 2023 te New York tot stand gekomen overeenkomst in het kader van het Verdrag van de Verenigde Naties inzake het recht van de zee, inzake het behoud en het duurzame gebruik van de mariene biologische diversiteit van gebieden voorbij de grenzen van de nationale rechtsmacht (Uitvoeringswet BBNJ-overeenkomst)",
   "ministerie": "Infrastructuur en Waterstaat",
   "stappen": {
-   "start": "2026-07-03",
-   "eind": "2026-08-16"
+   "eind": "2026-08-16",
+   "start": "2026-07-03"
   },
   "datum": "2026-08-16",
   "adviezen": [],
@@ -946,8 +1001,8 @@
   "opschrift": "Wet milieubeheer en de Wet op de economische delicten in verband met het opnieuw ordenen van regels over stoffen, producten en afvalstoffen in een kaderregeling voor de transitie naar een circulaire economie (Kaderwet circulaire economie)",
   "ministerie": "Infrastructuur en Waterstaat",
   "stappen": {
-   "start": "2026-06-18",
-   "eind": "2026-08-13"
+   "eind": "2026-08-13",
+   "start": "2026-06-18"
   },
   "datum": "2026-08-13",
   "adviezen": [],
@@ -965,8 +1020,8 @@
   "opschrift": "Besluit van... houdende regels inzake de duurzaamheid van biomassa (Besluit duurzaamheid biomassa)",
   "ministerie": "Economische Zaken en Klimaat",
   "stappen": {
-   "start": "2026-05-18",
-   "eind": "2026-07-13"
+   "eind": "2026-07-13",
+   "start": "2026-05-18"
   },
   "datum": "2026-07-13",
   "adviezen": [],
@@ -982,8 +1037,8 @@
   "opschrift": "Wet van … houdende wijziging van de Wet milieubeheer in verband met toezicht en handhaving door de Nederlandse Emissieautoriteit",
   "ministerie": "Economische Zaken en Klimaat",
   "stappen": {
-   "start": "2026-05-18",
-   "eind": "2026-07-13"
+   "eind": "2026-07-13",
+   "start": "2026-05-18"
   },
   "datum": "2026-07-13",
   "adviezen": [],
@@ -1033,8 +1088,8 @@
   "opschrift": null,
   "ministerie": "Economische Zaken en Klimaat",
   "stappen": {
-   "start": "2026-05-25",
-   "eind": "2026-06-23"
+   "eind": "2026-06-23",
+   "start": "2026-05-25"
   },
   "datum": "2026-06-23",
   "adviezen": [],
@@ -1052,8 +1107,8 @@
   "opschrift": "Besluit van […] tot wijziging van het Besluit activiteiten leefomgeving en het Besluit kwaliteit leefomgeving (Verzamelbesluit Omgevingswet IENW water 2026)",
   "ministerie": "Infrastructuur en Waterstaat",
   "stappen": {
-   "start": "2026-05-07",
-   "eind": "2026-06-11"
+   "eind": "2026-06-11",
+   "start": "2026-05-07"
   },
   "datum": "2026-06-11",
   "adviezen": [],
@@ -1073,8 +1128,8 @@
   "opschrift": "Wijziging van de artikelen 6:13 en 8:1 van de Algemene wet bestuursrecht naar aanleiding van het arrest van het Hof van Justitie van de Europese Unie van 14 januari 2021 (C-8266/18) inzake de uitleg van artikel 9, tweede en derde lid, van het op 25 juni 1998 te Aarhus tot stand gekomen Verdrag betreffende toegang tot informatie, inspraak bij besluitvorming en toegang tot de rechter inzake milieuaangelegenheden (Trb. 1998, 289)",
   "ministerie": "Justitie en Veiligheid",
   "stappen": {
-   "start": "2022-04-02",
    "eind": "2022-05-15",
+   "start": "2022-04-02",
    "ministerraad": "2025-07-11",
    "bijRvS": "2025-07-15",
    "advies": "2026-04-23"
@@ -1098,8 +1153,8 @@
   "opschrift": null,
   "ministerie": "Infrastructuur en Waterstaat",
   "stappen": {
-   "start": "2026-02-09",
-   "eind": "2026-03-09"
+   "eind": "2026-03-09",
+   "start": "2026-02-09"
   },
   "datum": "2026-03-09",
   "adviezen": [],
@@ -1117,8 +1172,8 @@
   "opschrift": null,
   "ministerie": "Landbouw, Visserij, Voedselzekerheid en Natuur",
   "stappen": {
-   "start": "2025-08-25",
-   "eind": "2025-10-05"
+   "eind": "2025-10-05",
+   "start": "2025-08-25"
   },
   "datum": "2025-10-05",
   "adviezen": [],
@@ -1157,8 +1212,8 @@
   "opschrift": "Wijziging van de Wet luchtvaart in verband met de civiele en militaire integratie van luchtverkeersdienstverlening",
   "ministerie": "Infrastructuur en Waterstaat",
   "stappen": {
-   "start": "2025-08-08",
-   "eind": "2025-09-21"
+   "eind": "2025-09-21",
+   "start": "2025-08-08"
   },
   "datum": "2025-09-21",
   "adviezen": [],
@@ -1219,8 +1274,8 @@
   "opschrift": "Wet van [PM], houdende maatregelen ter voorkoming en bestrijding van een energieleveringscrisis (Wet bestrijden energieleveringscrisis)",
   "ministerie": "Economische Zaken en Klimaat",
   "stappen": {
-   "start": "2025-02-26",
-   "eind": "2025-03-26"
+   "eind": "2025-03-26",
+   "start": "2025-02-26"
   },
   "datum": "2025-03-26",
   "adviezen": [],
@@ -1238,8 +1293,8 @@
   "opschrift": null,
   "ministerie": "Economische Zaken en Klimaat",
   "stappen": {
-   "start": "2025-01-08",
-   "eind": "2025-02-05"
+   "eind": "2025-02-05",
+   "start": "2025-01-08"
   },
   "datum": "2025-02-05",
   "adviezen": [],
@@ -1255,8 +1310,8 @@
   "opschrift": null,
   "ministerie": "Financiën",
   "stappen": {
-   "start": "2024-12-23",
-   "eind": "2025-02-04"
+   "eind": "2025-02-04",
+   "start": "2024-12-23"
   },
   "datum": "2025-02-04",
   "adviezen": [],
@@ -1274,8 +1329,8 @@
   "opschrift": "Wijziging van de Wet milieubeheer in verband met de invoering van een jaarverplichting circulaire polymeren, circulaire polymeereenheden en een register circulaire polymeereenheden",
   "ministerie": "Infrastructuur en Waterstaat",
   "stappen": {
-   "start": "2024-04-19",
    "eind": "2024-05-31",
+   "start": "2024-04-19",
    "bijRvS": "2025-01-08"
   },
   "datum": "2025-01-08",
@@ -1288,49 +1343,5 @@
   ],
   "link": "https://www.internetconsultatie.nl/5064",
   "kalender": "https://wetgevingskalender.overheid.nl/Regeling/WGK026285"
- },
- {
-  "id": "ic-epbdiv",
-  "soort": "Wet",
-  "titel": "Wijziging van Boek 5 en Boek 7 van het Burgerlijk Wetboek en de Omgevingswet in verband met het invoeren van een notificatieregeling voor laadpunten, het opnemen van een initiatiefrecht voor …",
-  "opschrift": null,
-  "ministerie": null,
-  "stappen": {},
-  "datum": null,
-  "adviezen": [],
-  "brieven": [],
-  "sectoren": [
-   "ruimte-mobiliteit"
-  ],
-  "link": "https://www.internetconsultatie.nl/epbdiv",
-  "kalender": null
- },
- {
-  "id": "ic-samenwerkfunctionaliteit",
-  "soort": "Amvb",
-  "titel": "Wijziging Omgevingsbesluit en Omgevingsregeling samenwerkfunctionaliteit voor toezicht en handhaving",
-  "opschrift": null,
-  "ministerie": null,
-  "stappen": {},
-  "datum": null,
-  "adviezen": [],
-  "brieven": [],
-  "sectoren": [],
-  "link": "https://www.internetconsultatie.nl/samenwerkfunctionaliteit",
-  "kalender": null
- },
- {
-  "id": "ic-iab_bes_afvalinrichtingen",
-  "soort": "Amvb",
-  "titel": "Inrichtingen- en activiteitenbesluit BES",
-  "opschrift": null,
-  "ministerie": null,
-  "stappen": {},
-  "datum": null,
-  "adviezen": [],
-  "brieven": [],
-  "sectoren": [],
-  "link": "https://www.internetconsultatie.nl/iab_bes_afvalinrichtingen",
-  "kalender": null
  }
 ]

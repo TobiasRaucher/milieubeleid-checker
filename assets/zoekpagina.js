@@ -2,7 +2,7 @@
    app.js gebruikt zoeken(), renderZoekResultaten(), bindZoekveld() en zoekVraag(). */
 (function () {
   "use strict";
-  const { S, $, esc, nl, hoofd, fmtKort, sortKey, dagKort, MAANDEN, VANDAAG, soortTag, soortKol, uitslagPill, statusPill, zaakVanNr, laadTeksten } = window.MRKern;
+  const { S, $, esc, nl, hoofd, fmtKort, sortKey, dagKort, MAANDEN, VANDAAG, soortTag, soortKol, uitslagPill, statusPill, zaakVanNr, laadTeksten, laadVolledig, load, tekstHref } = window.MRKern;
   const { plusDagen } = window.MRRegels;
   const { THEMAS, agendaType } = window.MRTags;
   const { tagCel } = window.MRTabel; // één onderwerp plus "+n", zoals in de tabellen (UI-plan batch 4)
@@ -14,9 +14,16 @@
   // De index (assets/zoek.js) wordt pas gebouwd bij de eerste zoekopdracht.
   // Alles wat de resultaten bepaalt staat in de URL: #zoeken?q=…&cat=moties&periode=maand&wie=f:pvv
   let _zoek = null;
-  // de index neemt de motieteksten mee zodra die geladen zijn (1,3 MB, pas bij de eerste zoekopdracht); daarna opnieuw bouwen
+  // de woorden van de volledige teksten staan per maand in een bestand (pipeline/woorden.js), vanaf het begin van de Kamerperiode
+  const laadWoorden = () => {
+    const maanden = [];
+    for (let [j, m] = S.data.config.startdatum.split("-").map(Number); `${j}-${String(m).padStart(2, "0")}` <= VANDAAG.slice(0, 7); m === 12 ? (j++, m = 1) : m++) maanden.push(`${j}-${String(m).padStart(2, "0")}`);
+    return Promise.all(maanden.map((m) => load(`data/tk/woorden/${m}.json`, { docs: [], woorden: {} }))).then((w) => (S.data.woorden = w));
+  };
+  // de index neemt de motieteksten en die woorden mee zodra ze geladen zijn (samen 2,6 MB met gzip, pas bij de eerste zoekopdracht); daarna opnieuw bouwen
+  let _laadt = null;
   const zoekIndex = () => {
-    if (!S.data.teksten) laadTeksten().then(() => { _zoek = null; if (location.hash.startsWith("#zoeken")) renderZoekResultaten(); });
+    if (!S.data.woorden) _laadt ||= Promise.all([laadTeksten(), laadWoorden()]).then(() => { _zoek = null; if (location.hash.startsWith("#zoeken")) renderZoekResultaten(); });
     return _zoek || (_zoek = window.MRZoek.maak({ ...S.data, T: S.T }, S.data.synoniemen));
   };
   const zoekParams = () => new URLSearchParams(location.hash.split("?")[1] || "");
@@ -34,6 +41,32 @@
     zoekVanVoren();
     renderZoekResultaten();
   }
+  // Treffers alleen in de volledige tekst. Voor een woordgroep tussen aanhalingstekens kent de index alleen de losse woorden: dan de nieuwste teksten zelf nalezen.
+  // shortcut: hoogstens de 300 nieuwste teksten; worden oudere gemist, dan moet woorden.js ook woordparen bewaren
+  const FRASE_MAX = 300;
+  const _frase = new Map(); // zoekvraag -> sleutels van de teksten met die woordgroep, of null zolang ze laden
+  function inVolledig(uit, q) {
+    if (!uit.frasen.length || !uit.tekst.length) return uit.tekst;
+    if (!_frase.has(q)) {
+      _frase.set(q, null);
+      const lees = window.MRZoek.lezer(q, S.data.synoniemen), kandidaten = [...uit.tekst].sort((a, b) => (b.doc.datum || "").localeCompare(a.doc.datum || "")).slice(0, FRASE_MAX);
+      Promise.all(kandidaten.map((r) => laadVolledig(r.sleutel).then((v) => v && alineasVan(v).some((a) => lees(a.tekst, LEEG).frase) && r.sleutel)))
+        .then((s) => { _frase.set(q, new Set(s)); if (zoekVraag().trim() === q) renderZoekResultaten(); });
+    }
+    return uit.tekst.filter((r) => _frase.get(q)?.has(r.sleutel));
+  }
+  const LEEG = new Set();
+  // alinea's van een volledige tekst, bij een debat met de spreker ervoor
+  const alineasVan = (v) => (v.beurten ? v.beurten.flatMap(([wie, rol, , alineas]) => alineas.map((tekst) => ({ wie: wie && `${wie}${rol ? ` (${rol})` : ""}`, tekst }))) : v.blokken.map(([, tekst]) => ({ tekst })));
+  // het fragment bij zo'n treffer: de alinea met de meeste gezochte woorden (met een woordgroep: de alinea waar die in staat), uit de tekst zelf
+  function vulFragmenten(el, Z, q) {
+    const lees = window.MRZoek.lezer(q, S.data.synoniemen);
+    for (const p of el.querySelectorAll("[data-volledig]")) laadVolledig(p.dataset.volledig).then((v) => {
+      let best = null;
+      for (const a of v ? alineasVan(v) : []) { const l = lees(a.tekst), n = l.frase ? l.termen.size : 0; if (n > (best?.n || 0)) best = { ...a, n, termen: l.termen }; }
+      p.innerHTML = best ? `${best.wie ? `${esc(best.wie)}: ` : ""}${Z.fragment({ tekst: best.tekst }, best.termen, esc)}` : "";
+    });
+  }
   const ZOEK_PERIODES = [["", "Alle jaren"], ["kamer", "Deze Kamerperiode"], ["maand", "Afgelopen maand"]];
   const periodeVan = (p) => (p === "maand" ? plusDagen(VANDAAG, -30) : p === "kamer" ? S.data.config.startdatum : "");
 
@@ -43,6 +76,12 @@
   // ("in behandeling" is geen uitslag: S.regels.stemStand)
   const stemOp = (d) => { const z = d.cat === "moties" && zaakVanNr(d.nummer), st = z && S.regels.stemStand(z, VANDAAG); return st && st.gepland ? st.dag : ""; };
   // wanneer iets gebeurt: geplande stemming, anders de datum; agenda zonder datum telt als toekomst
+  // het adres van de pagina met de volledige tekst van een zoekresultaat (volledig() in documenten.js)
+  function tekstAdres(d, sleutel, q) {
+    if (d.cat !== "stukken") return tekstHref(`#debatten/${encodeURIComponent(sleutel)}`, q);
+    const [tab, rij] = /^#([a-z]+)\?open=(.+)$/.exec(d.link).slice(1);
+    return tekstHref(`#${tab}/${rij}`, q);
+  }
   const zoekWanneer = (d) => { const st = stemOp(d); return st >= VANDAAG ? st : d.datum ? sortKey(d.datum) : d.cat === "agenda" ? "9999" : ""; };
   const zoekDatum = (d) => (d.datum === VANDAAG ? `<span class="badge alarm">Vandaag</span>` : d.datum ? `<span class="datum">${fmtKort(d.datum)}</span>` : d.cat === "agenda" ? `<span class="datum">datum volgt</span>` : "");
 
@@ -157,7 +196,10 @@
     const periode = ZOEK_PERIODES.some(([p]) => p === P.get("periode")) ? P.get("periode") || "" : "";
     const uit = Z.zoek(q, { wie: P.get("wie") || "" });
     if (P.get("wie") && !uit.wie) history.replaceState(null, "", zoekUrl({ wie: "" }));
-    const alle = voegSamen(uit.resultaten);
+    // treffers alleen in de volledige tekst staan tussen de andere als er weinig andere zijn; anders zet een knop ze aan of uit (tekst=1 of 0 in het adres)
+    const gewoon = voegSamen(uit.resultaten), inTekst = inVolledig(uit, q), wilTekst = P.get("tekst");
+    const metTekst = inTekst.length > 0 && (wilTekst ? wilTekst === "1" : gewoon.length < window.MRZoek.TEKST_VANAF);
+    const alle = metTekst ? [...gewoon, ...inTekst] : gewoon;
     const isKomend = (r) => r.doc.cat !== "dossiers" && zoekWanneer(r.doc) >= VANDAAG;
     const vanaf = periodeVan(periode);
     const binnen = vanaf ? alle.filter((r) => isKomend(r) || (r.doc.datum && sortKey(r.doc.datum) >= vanaf)) : alle;
@@ -165,13 +207,14 @@
     if (cat && !tel[cat]) cat = "";
     const lijst = cat ? binnen.filter((r) => r.doc.menu === cat) : binnen;
 
-    const item = ({ doc: d, termen, ook }) => {
-      const link = d.extern ? `href="${esc(d.link)}" target="_blank" rel="noopener"` : `href="${esc(d.link)}"`;
+    const item = ({ doc: d, termen, ook, sleutel }) => {
+      // een treffer in de volledige tekst opent de pagina met die tekst, op de gezochte woorden
+      const link = sleutel ? `href="${esc(tekstAdres(d, sleutel, q))}"` : d.extern ? `href="${esc(d.link)}" target="_blank" rel="noopener"` : `href="${esc(d.link)}"`;
       const stem = stemOp(d);
       return `<li>${soortKol(zoekSoortTag(d))}
         <a class="ztitel" ${link}>${Z.markeer(d.titel, termen, esc)}${d.extern ? `<span class="sr-only"> (opent nieuwe pagina)</span>` : ""}</a>
         <div class="zmeta">${zoekDatum(d)}${NIET_SAM.test(d.soort) ? "<span>Niet samengevat</span>" : ""}${d.uitslag || d.ontwerp ? uitslagPill(zoekStatus(d)) : ""}${d.cat === "toezeggingen" ? statusPill(d.status) : ""}${d.niveau === "kort" ? `<span class="badge stil">Kort</span>` : ""}${stem >= VANDAAG ? `<span>Stemming ${esc(dagKort(stem))}</span>` : ""}${d.indiener ? `<span>${esc(d.indiener)}</span>` : ""}${ook && ook.length && d.kamerstuk ? `<span>Kamerstuk ${esc(d.kamerstuk)}</span>` : ""}${d.ministerie ? `<span>${esc(d.ministerie)}</span>` : ""}</div>
-        <div class="zfrag">${Z.fragment(d, termen, esc)}</div>
+        ${sleutel ? `<div class="zfrag" data-volledig="${esc(sleutel)}">Tekst laden</div>` : `<div class="zfrag">${Z.fragment(d, termen, esc)}</div>`}
         ${ook && ook.length ? `<ul class="zook">${ook.map(({ doc: o }) => `<li><span class="muted">Ook:</span> <a href="${esc(o.link)}"${o.extern ? ` target="_blank" rel="noopener"` : ""}>${esc(o.soort)}${o.indiener ? ` ${esc(o.indiener)}` : ""}${o.kamerstuk ? `, Kamerstuk ${esc(o.kamerstuk)}` : ""}${o.extern ? `<span class="sr-only"> (opent nieuwe pagina)</span>` : ""}</a>${o.uitslag ? uitslagPill(zoekStatus(o)) : ""}${o.datum ? `<span class="datum">${fmtKort(o.datum)}</span>` : ""}</li>`).join("")}</ul>` : ""}
         ${d.tags && d.tags.length ? `<div class="ztags">${tagCel(d.tags)}</div>` : ""}
       </li>`;
@@ -235,6 +278,7 @@
       const aan = uit.wie && uit.wie.k === w.k;
       return `<button type="button" class="chip" data-zwie="${esc(w.k)}" aria-pressed="${aan}" title="Alleen items waarbij ${esc(w.label)} indiener, vragensteller of spreker is">Alleen ${esc(w.label)}${w.fractie ? ` <span class="n">${esc(w.fractie)}</span>` : ""}</button>`;
     }).join("");
+    const tekstChip = inTekst.length ? `<button type="button" class="chip" data-ztekst="${metTekst ? 0 : 1}" aria-pressed="${metTekst}" title="Ook waar deze woorden alleen in de tekst van een debat, Kamervraag of brief staan">Ook in de volledige tekst <span class="n">${nl(inTekst.length)}</span></button>` : "";
     const periodeOpen = !!el.querySelector(".facet[open]"); // blijft open na een keuze, zoals elk filter
     el.innerHTML = `
       <div class="zfilterrij">
@@ -247,10 +291,11 @@
           <p class="small muted telregel">${nl(binnen.length)} ${binnen.length === 1 ? "resultaat" : "resultaten"} voor <b>${esc(q)}</b>.
             ${uit.modus === "OR" ? " Niets gevonden met al deze woorden; dit zijn resultaten met een deel ervan." : ""}
             ${uit.typeFilter ? ` Alleen <b>${esc(uit.typeFilter)}</b>, omdat dat woord in je zoekvraag staat.` : ""}
+            ${uit.frasen.length && uit.tekst.length > FRASE_MAX ? ` In volledige teksten is deze woordgroep gezocht in de ${nl(FRASE_MAX)} nieuwste.` : ""}
             ${uit.wie ? ` Alleen waar <b>${esc(uit.wie.label)}</b> indiener, vragensteller of spreker is.` : ""}
             ${spelling.length ? ` Bedoelde je ${spelling.map((x) => `<button type="button" class="linkknop" data-zzet='${esc(JSON.stringify({ q: x.q }))}'>${esc(x.q)}</button>`).join(" of ")}?` : ""}
             ${los.length ? ` Zoek ook op ${los.map((x) => `<button type="button" class="linkknop" data-zzet='${esc(JSON.stringify({ q: x.q, cat: "" }))}'>${esc(x.q)}</button> (${nl(x.n)})`).join(" of ")}.` : ""}</p>
-          ${wieChips ? `<div class="agendamodus" role="group" aria-label="Persoon of fractie">${wieChips}</div>` : ""}
+          ${wieChips || tekstChip ? `<div class="agendamodus" role="group" aria-label="Persoon, fractie of volledige tekst">${wieChips}${tekstChip}</div>` : ""}
         </div>
         <details class="facet${periodeOpen ? " al-open" : ""}"${periodeOpen ? " open" : ""}>
           <summary>${periode ? `<span class="facet-n">${esc(ZOEK_PERIODES.find(([p]) => p === periode)[1])}</span>` : "Periode"}</summary>
@@ -262,6 +307,8 @@
     el.querySelectorAll("[data-zcat]").forEach((b) => b.addEventListener("click", (e) => { e.preventDefault(); zetZoek({ cat: b.dataset.zcat }); houdFocus(`button[data-zcat="${b.dataset.zcat}"]`); }));
     el.querySelector(".facet").addEventListener("change", (e) => { zetZoek({ periode: e.target.value }); houdFocus("[name=zperiode]:checked"); });
     el.querySelectorAll("[data-zwie]").forEach((b) => b.addEventListener("click", () => { const k = b.dataset.zwie; zetZoek({ wie: uit.wie && uit.wie.k === k ? "" : k }); houdFocus(`[data-zwie="${k}"]`); }));
+    el.querySelectorAll("[data-ztekst]").forEach((b) => b.addEventListener("click", () => { zetZoek({ tekst: b.dataset.ztekst }); houdFocus("[data-ztekst]"); }));
+    vulFragmenten(el, Z, q);
     el.querySelectorAll("[data-zzet]").forEach((b) => b.addEventListener("click", () => { const w = JSON.parse(b.dataset.zzet); if (w.q != null) $("#zoekveld").value = w.q; zetZoek(w); }));
     const meer = $("#zmeer"); if (meer) meer.addEventListener("click", () => { S.zoekMax += 30; renderZoekResultaten(); });
     const km = $("#zkomendmeer"); if (km) km.addEventListener("click", () => { S.zoekKomendAlles = true; renderZoekResultaten(); });

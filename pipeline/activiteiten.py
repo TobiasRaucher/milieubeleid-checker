@@ -5,7 +5,7 @@ from datetime import date, datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
 import kamerstuk
-from bron import bestandssoort, log, noot_tekst, odata, tk_link
+from bron import bestandssoort, log, noot_tekst, odata, tk_link, wijzigingen
 from selectie import CONFIG, ministerie_uit_functie, regex
 
 ACTIVITEIT_SOORTEN = [
@@ -377,10 +377,10 @@ def toezeggingen(start, act_nummers):
     """Officiële toezeggingen (toezeggingenregister Tweede Kamer) bij gevolgde activiteiten."""
     cfg = CONFIG.get("toezeggingen", {})
     altijd = set(cfg.get("altijdMinisteries", ["Klimaat en Groene Groei"]))
-    rec = odata("Toezegging", {"$filter": f"Verwijderd eq false and Aanmaakdatum ge {start}T00:00:00Z",
+    rec = wijzigingen("Toezegging", {"$filter": f"Verwijderd eq false and Aanmaakdatum ge {start}T00:00:00Z",
                                "$orderby": "Aanmaakdatum desc",
                                "$expand": "KamerbriefNakoming($select=DocumentNummer,Datum,Onderwerp,Verwijderd),"
-                                          "ToegezegdAan($expand=Persoon($select=Initialen,Tussenvoegsel,Achternaam),Fractie($select=Afkorting))"}, max_pages=100)
+                                          "ToegezegdAan($expand=Persoon($select=Initialen,Tussenvoegsel,Achternaam),Fractie($select=Afkorting))"}, "Aanmaakdatum")
     uit = []
     for t in rec:
         if t.get("ActiviteitNummer") not in act_nummers and t.get("Ministerie") not in altijd:

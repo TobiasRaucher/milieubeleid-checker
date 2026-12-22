@@ -13,6 +13,7 @@
    - samengestelde woorden worden in de index ook gesplitst (klimaatwet → klimaat + wet), zodat "wet" ook "Klimaatwet" vindt;
    - soortwoorden werken als filter: "motie stikstof" toont alleen moties;
    - onderwerpen (data/tags.json) tellen mee, zodat "adaptatie" ook vergaderingen daarover vindt;
+   - de volledige tekst van debatten, Kamervragen en brieven telt mee als D.woorden is geladen, als aparte lijst (`tekst`);
    - alle woorden moeten voorkomen; levert dat niets op, dan volstaat een deel van de woorden.
 */
 (function (root, factory) {
@@ -91,6 +92,70 @@
     return w.replace(/Y/g, "y").replace(/I/g, "i");
   }
   const term = (t) => (STOP.has(t) ? null : stam(t));
+
+  /* ---------- de zoekvraag ---------- */
+  // synoniemgroepen als lijsten van tokenreeksen
+  const groepenVan = (synoniemen) => ((synoniemen && synoniemen.groepen) || []).map((g) => g.map((v) => tokens(v)).filter((t) => t.length));
+  function vindGroep(tk, i, groepen) {
+    // langste variant die op positie i begint
+    let best = null;
+    for (const g of groepen) for (const v of g) {
+      if (v.length && v.every((t, k) => tk[i + k] === t) && (!best || v.length > best.len)) best = { g, len: v.length };
+    }
+    return best;
+  }
+  // de woorden van een vraag als delen: een woord, of een synoniemgroep
+  function delenVan(tk, groepen) {
+    const delen = [];
+    for (let i = 0; i < tk.length;) {
+      const gr = vindGroep(tk, i, groepen);
+      if (gr) {
+        delen.push({ combineWith: "OR", queries: gr.g.map((v) => (v.length > 1 ? { combineWith: "AND", queries: v.filter((t) => !STOP.has(t)) } : v[0])) });
+        i += gr.len;
+      } else {
+        if (!STOP.has(tk[i])) delen.push(tk[i]);
+        i++;
+      }
+    }
+    return delen;
+  }
+  const frasenVan = (q) => [...String(q).matchAll(/"([^"]+)"/g)].map((m) => tokens(m[1]).join(" ")).filter(Boolean);
+
+  /* ---------- volledige teksten (transcripten, Kamervragen, brieven; data/tk/volledig) ----------
+     Strenger dan de gewone index, want in een debat van drie uur komt bijna elk woord wel voor: het woord zelf (op stam), of vanaf zes letters
+     het begin of eind van een samenstelling (depositie in stikstofdepositie); geen tikfouten. */
+  const TEKST_VANAF = 10; // zijn er minder gewone treffers, dan toont de zoekpagina die in de volledige tekst vanzelf
+  const raakt = (t, w) => w === t || (t.length >= 6 && (w.startsWith(t) || w.endsWith(t)));
+  const varianten = (deel) => (typeof deel === "string" ? [deel] : deel.queries).map((v) => (typeof v === "string" ? [v] : v.queries).map(term).filter(Boolean)).filter((v) => v.length);
+  const stammen = (tekst) => new Set(tokens(tekst).map(term).filter(Boolean));
+  // zoeken binnen één tekst (de pagina van een debat of Kamervraag), met dezelfde regels: geeft per stuk tekst de gevonden woorden en of alles erin staat
+  function lezer(q, synoniemen) {
+    const frasen = frasenVan(q), delen = delenVan(tokens(String(q).replace(/"/g, " ")), groepenVan(synoniemen)).map(varianten);
+    return (tekst, woorden = stammen(tekst)) => {
+      const termen = new Set();
+      let n = 0;
+      for (const vs of delen) {
+        const raak = vs.map((v) => v.map((t) => [...woorden].filter((w) => raakt(t, w)))).filter((v) => v.every((w) => w.length));
+        if (raak.length) n++;
+        raak.flat(2).forEach((w) => termen.add(w));
+      }
+      const t = frasen.length ? ` ${tokens(tekst).join(" ")} ` : "";
+      return { termen, frase: frasen.every((f) => t.includes(` ${f} `)), alles: delen.length > 0 && n === delen.length && frasen.every((f) => t.includes(` ${f} `)) };
+    };
+  }
+
+  // markeer woorden waarvan de stam een gevonden term is
+  function markeer(tekst, termen, esc) {
+    const t = String(tekst ?? "");
+    let uit = "", last = 0;
+    for (const m of t.matchAll(/[\p{L}\p{N}]+/gu)) {
+      const w = term(norm(m[0]).replace(/[^a-z0-9]/g, ""));
+      uit += esc(t.slice(last, m.index));
+      uit += w && termen.has(w) ? `<mark>${esc(m[0])}</mark>` : esc(m[0]);
+      last = m.index + m[0].length;
+    }
+    return uit + esc(t.slice(last));
+  }
 
   /* ---------- documenten ----------
      cat: soort document voor het zoeken (gewicht, soortwoorden); menu: de groep op de resultatenpagina, zoals het menu Documenten */
@@ -268,6 +333,13 @@
   function maak(D, synoniemen) {
     const docs = bouwDocumenten(D);
     const perId = new Map(docs.map((d) => [d.id, d]));
+    // een volledige tekst heet naar het document (D-nummer) of het debat (activiteitnummer, dat ook bij een samenvatting hoort)
+    const samenvatting = MRTags.samenvattingPerActiviteit(D.debatten), sleutelVan = new Map();
+    const tekstId = (sleutel) => {
+      const id = ["stuk:" + sleutel, "act:" + sleutel, "debat:" + samenvatting.get(sleutel)?.id].find((x) => perId.has(x));
+      if (id && !sleutelVan.has(id)) sleutelVan.set(id, sleutel);
+      return id;
+    };
     // woordenschat voor het splitsen van samenstellingen
     const freq = new Map();
     for (const d of docs) for (const t of tokens([d.titel, d.kern, d.tekst].join(" "))) freq.set(t, (freq.get(t) || 0) + 1);
@@ -311,17 +383,7 @@
     ms.addAll(docs);
     const wieMap = WIE;
 
-    // synoniemgroepen als lijsten van tokenreeksen
-    const groepen = ((synoniemen && synoniemen.groepen) || []).map((g) => g.map((v) => tokens(v)).filter((t) => t.length));
-
-    function vindGroep(tk, i) {
-      // langste variant die op positie i begint
-      let best = null;
-      for (const g of groepen) for (const v of g) {
-        if (v.length && v.every((t, k) => tk[i + k] === t) && (!best || v.length > best.len)) best = { g, len: v.length };
-      }
-      return best;
-    }
+    const groepen = groepenVan(synoniemen);
 
     // namen in de zoekvraag: achternamen (met of zonder tussenvoegsel) en fracties met hun synoniemen (groenlinks -> PRO)
     const TUSSEN = new Set(["van", "der", "den", "de", "het", "ter", "ten", "te", "in", "t", "op"]);
@@ -372,8 +434,41 @@
       }
       return uit;
     }
-    function combineer(delen, filter, modus) {
-      const maps = delen.map((d) => zoekDeel(d, filter));
+    // de documenten waarvan de volledige tekst een deel van de vraag bevat: id -> gevonden woorden (D.woorden: per maand een index, pipeline/woorden.js)
+    const teksten = (D.woorden || []).map((m) => ({ woorden: m.woorden, ids: m.docs.map(tekstId) }));
+    const _plek = new Map();
+    function plekken(t) {
+      if (_plek.has(t)) return _plek.get(t);
+      const uit = new Map();
+      for (const { woorden, ids } of teksten) {
+        for (const w of t.length >= 6 ? Object.keys(woorden).filter((w) => raakt(t, w)) : Object.hasOwn(woorden, t) ? [t] : []) {
+          let nr = 0;
+          for (const stap of woorden[w].split(" ")) { nr += parseInt(stap, 36); const id = ids[nr]; if (id) uit.set(id, (uit.get(id) || new Set()).add(w)); }
+        }
+      }
+      _plek.set(t, uit);
+      return uit;
+    }
+    function tekstDeel(deel) {
+      const uit = new Map();
+      for (const v of varianten(deel)) {
+        const maps = v.map(plekken);
+        for (const [id] of maps[0]) if (maps.every((m) => m.has(id))) uit.set(id, new Set([...(uit.get(id) || []), ...maps.flatMap((m) => [...m.get(id)])]));
+      }
+      return uit;
+    }
+    // stukken die pas voldoen als hun volledige tekst meetelt; een woordgroep tussen aanhalingstekens moet de pagina in de tekst zelf nakijken
+    function alleenInTekst(delen, maps, gevonden, past, frasen) {
+      if (!teksten.length) return [];
+      const perDeel = delen.map((d, i) => {
+        const m = tekstDeel(d);
+        if (!frasen) for (const [id, o] of maps[i]) if (o.direct) m.set(id, new Set([...(m.get(id) || []), ...o.terms]));
+        return m;
+      });
+      return [...perDeel[0].keys()].filter((id) => !gevonden.has(id) && sleutelVan.has(id) && past(perId.get(id)) && perDeel.every((m) => m.has(id)))
+        .map((id) => ({ doc: perId.get(id), sleutel: sleutelVan.get(id), score: 0, termen: new Set(perDeel.flatMap((m) => [...m.get(id)])), inTitel: false, zwak: false }));
+    }
+    function combineer(maps, modus) {
       const ids = modus === "AND" ? [...maps[0].keys()].filter((id) => maps.every((m) => m.has(id))) : [...new Set(maps.flatMap((m) => [...m.keys()]))];
       return ids.map((id) => {
         let score = 0, n = 0, zwak = false; const terms = new Set(), velden = new Set();
@@ -387,7 +482,7 @@
       : /^\d{4}D\d+$/.test(nr) ? perId.get("stuk:" + nr) : null);
     function zoek(q, opts = {}) {
       const sector = opts.sector || "alle";
-      const frasen = [...String(q).matchAll(/"([^"]+)"/g)].map((m) => tokens(m[1]).join(" ")).filter(Boolean);
+      const frasen = frasenVan(q);
       let tk = tokens(String(q).replace(/"/g, " "));
       let typeFilter = null, typeTest = null;
       const zonderStop = tk.filter((t) => !STOP.has(t));
@@ -403,22 +498,12 @@
       // vond dierenwelzijn), maar stukken van die persoon of fractie gaan voor (Tobias, 27 nov 2026)
       const naam = !wie && wieOpties.find((w) => w.len > 1 && w.len < tk.length);
       if (wie || naam) { const w = wie || naam; tk = tk.filter((t, i) => i < w.start || i >= w.start + w.len); }
-      const delen = [];
-      for (let i = 0; i < tk.length;) {
-        const gr = vindGroep(tk, i);
-        if (gr) {
-          delen.push({ combineWith: "OR", queries: gr.g.map((v) => (v.length > 1 ? { combineWith: "AND", queries: v.filter((t) => !STOP.has(t)) } : v[0])) });
-          i += gr.len;
-        } else {
-          if (!STOP.has(tk[i])) delen.push(tk[i]);
-          i++;
-        }
-      }
+      const delen = delenVan(tk, groepen);
       const past = (d) => (sector === "alle" || (d.sectoren || []).includes(sector)) && (!typeTest || typeTest(d)) && (!wie || d.wie.includes(wie.k));
       if (!delen.length) {
-        if (!wie) return { resultaten: [], modus: "AND", frasen, typeFilter, wieOpties, leeg: true };
+        if (!wie) return { resultaten: [], tekst: [], modus: "AND", frasen, typeFilter, wieOpties, leeg: true };
         // alleen een naam: alles van die persoon of fractie
-        return { modus: "AND", frasen, typeFilter, wieOpties, wie,
+        return { modus: "AND", frasen, typeFilter, wieOpties, wie, tekst: [],
           resultaten: docs.filter(past).map((d) => ({ doc: d, score: 1, termen: new Set(), inTitel: false, zwak: false })) };
       }
       const filter = (r) => {
@@ -431,19 +516,21 @@
         return true;
       };
       let modus = "AND";
-      let res = combineer(delen, filter, "AND");
-      if (!res.length && delen.length > 1) { modus = "OR"; res = combineer(delen, filter, "OR"); }
+      const maps = delen.map((d) => zoekDeel(d, filter));
+      let res = combineer(maps, "AND");
+      const tekst = alleenInTekst(delen, maps, new Set(res.filter((r) => !r.zwak).map((r) => r.id)), past, frasen.length);
+      if (!res.length && !tekst.length && delen.length > 1) { modus = "OR"; res = combineer(maps, "OR"); }
       // een treffer is "zwak" als een woord uit de vraag alleen via tikfoutcorrectie past (kerncentrales -> kolencentrales,
       // energieverkenning -> energierekening); die tonen we alleen als er niets anders is (de vraag bevat dan zelf een tikfout)
       let resultaten = res.map((r) => ({ doc: perId.get(r.id), score: r.score, termen: new Set(r.terms), inTitel: r.velden.has("titel"), zwak: r.zwak }));
-      const tikfout = resultaten.length > 0 && resultaten.every((r) => r.zwak);
+      const tikfout = !tekst.length && resultaten.length > 0 && resultaten.every((r) => r.zwak);
       if (!tikfout) resultaten = resultaten.filter((r) => !r.zwak);
       if (naam) resultaten.sort((a, b) => b.doc.wie.includes(naam.k) - a.doc.wie.includes(naam.k));
       // precies een nummer (Kamerstuk van een wetsvoorstel, zaak of document): dat item voorop, als "exact" (Enter opent het)
       // ook zoals de Kamer het schrijft: "Kamerstuk 37 052"
       const nr = String(q).trim().toUpperCase().replace(/^KAMERSTUK\s+/, "").replace(/^(\d{2}) (\d{3})\b/, "$1$2"), ex = exactDoc(nr);
       if (ex) resultaten = [{ doc: ex, score: Infinity, termen: new Set([nr.toLowerCase()]), inTitel: false, zwak: false, exact: true }, ...resultaten.filter((r) => r.doc !== ex)];
-      return { modus, frasen, typeFilter, wieOpties, wie, resultaten, tikfout };
+      return { modus, frasen, typeFilter, wieOpties, wie, resultaten, tekst: ex ? tekst.filter((r) => r.doc !== ex) : tekst, tikfout };
     }
 
     // bij nul resultaten: "Bedoelde je ...?" (dichtstbijzijnde bekende woorden) en welke losse woorden wel iets opleveren
@@ -461,6 +548,8 @@
       }
       return vorig[b.length];
     }
+    // wat de zoekpagina zonder keuze toont: minder dan TEKST_VANAF gewone treffers, dan ook die in de volledige tekst
+    const aantal = (q) => { const { resultaten: r, tekst: t } = zoek(q); return r.length < TEKST_VANAF ? r.length + t.length : r.length; };
     function suggesties(q) {
       const tk = tokens(String(q).replace(/"/g, " ")).filter((t) => !STOP.has(t));
       const uit = [];
@@ -477,23 +566,11 @@
         if (best) { veranderd = true; return best.w; }
         return t;
       });
-      if (veranderd) { const vq = nieuw.join(" "); const n = zoek(vq).resultaten.length; if (n) uit.push({ q: vq, n, soort: "spelling" }); }
-      if (tk.length > 1) for (const t of tk) { const n = zoek(t).resultaten.length; if (n && !uit.some((u) => u.q === t)) uit.push({ q: t, n, soort: "woord" }); }
+      if (veranderd) { const vq = nieuw.join(" "); const n = aantal(vq); if (n) uit.push({ q: vq, n, soort: "spelling" }); }
+      if (tk.length > 1) for (const t of tk) { const n = aantal(t); if (n && !uit.some((u) => u.q === t)) uit.push({ q: t, n, soort: "woord" }); }
       return uit;
     }
 
-    // markeer woorden waarvan de stam een gevonden term is
-    function markeer(tekst, termen, esc) {
-      const t = String(tekst ?? "");
-      let uit = "", last = 0;
-      for (const m of t.matchAll(/[\p{L}\p{N}]+/gu)) {
-        const w = term(norm(m[0]).replace(/[^a-z0-9]/g, ""));
-        uit += esc(t.slice(last, m.index));
-        uit += w && termen.has(w) ? `<mark>${esc(m[0])}</mark>` : esc(m[0]);
-        last = m.index + m[0].length;
-      }
-      return uit + esc(t.slice(last));
-    }
     // tekstfragment rond de eerste treffer (uit kern, tekst, de volledige tekst of personen)
     function fragment(doc, termen, esc, lengte = 220) {
       for (const veld of ["kern", "tekst", "volledig", "personen"]) {
@@ -515,5 +592,5 @@
     return { zoek, markeer, fragment, suggesties, docs, aantal: docs.length, wieInfo: (k) => wieMap.get(k) };
   }
 
-  return { maak, stam, tokens, norm };
+  return { TEKST_VANAF, maak, stam, tokens, norm, stammen, lezer, markeer };
 });

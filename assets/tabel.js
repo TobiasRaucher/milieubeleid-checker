@@ -5,7 +5,7 @@
 (function () {
   "use strict";
   const { S, $, esc, nl, hoofd, ico, uniek, VANDAAG, fmtKort, fmtDatum, grensIndex, GRENS_LABEL, tagChip, tagChips, gaatOverHtml, detailKader, metDeel, LIJST_LINK, download } = window.MRKern;
-  const { vulTeksten } = window.MRDocument;
+  const { bindVolledig, volledigBlok, vulTeksten } = window.MRDocument;
   const { fractie, bevatWoorden } = window.MRTags;
   const nlSort = new Intl.Collator("nl", { sensitivity: "base" });
   // vaste volgorde in een filtermenu; onbekende waarden achteraan
@@ -199,7 +199,8 @@
     return { html: `${terug}
       <h1 class="wp-titel">${esc(naam)}</h1>
       <p class="wp-meta">${def.datum(z) ? `<span>${fmtKort(def.datum(z))}</span>` : ""}${tagChips(th)}</p>
-      <div class="mp-body">${rijDetail(def, z)}</div>`, bind: () => { document.title = `${naam} · milieuradar`; vulTeksten($("#view")); } };
+      <div class="mp-body">${rijDetail(def, z)}</div>
+      ${volledigBlok(def.volledig?.(z))}`, bind: () => { document.title = `${naam} · milieuradar`; vulTeksten($("#view")); bindVolledig(def.volledig?.(z)); } };
   }
 
   // de rijen als CSV, voor een spreadsheet: titel, elke kolom (een filterkolom met de woorden van het filter), datum, verwijzing en link

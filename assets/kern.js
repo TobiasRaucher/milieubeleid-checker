@@ -162,8 +162,18 @@
     return `<span class="status ${cls}"><span class="dot" aria-hidden="true"></span>${esc(hoofd(s.toLowerCase()))}</span>`;
   }
 
+  // opname van een vergadering op Debat Direct (veld video, uit de pipeline), en het verslag dat de Kamer er woord voor woord van maakt (data/tk/transcripten.json)
+  const videoLink = (a) => (a?.video ? extLink(a.video, "Terugkijken op Debat Direct") : "");
+  const transcriptVan = (nummer) => S.data.transcripten?.debatten?.[nummer];
+
   let tekstenBelofte = null;
   const laadTeksten = () => tekstenBelofte || (tekstenBelofte = load("data/tk/teksten.json", {}).then((t) => (S.data.teksten = t || {})));
+
+  // de volledige tekst van één debat, Kamervraag of brief (data/tk/volledig/<sleutel>.json), pas geladen als iemand hem opent
+  const _volledig = new Map();
+  const laadVolledig = (sleutel) => _volledig.get(sleutel) || _volledig.set(sleutel, load(`data/tk/volledig/${encodeURIComponent(sleutel)}.json`, null)).get(sleutel);
+  // adres van een item met zijn volledige tekst, met het zoekveld daarin al ingevuld
+  const tekstHref = (href, q) => `${href}?zoek=${encodeURIComponent(q)}`;
 
   // naar een adres binnen de site, ook als het al het huidige is (wordt in app.js door de router gezet)
   const K = { naar: (h) => { location.hash = h; } };
@@ -269,5 +279,5 @@
     if (b) kopieer(b);
   });
 
-  window.MRKern = Object.assign(K, { soortKol, meld, download, deelKnoppen, citeerKnop, DEEL_PLEK, metDeel, vergaderNaam, vergaderVerwijzing, LIJST_LINK, dossierRegel, S, minKort, $, esc, MAANDEN_KORT, MAANDEN, VANDAAG, NIEUW_VANAF, grensIndex, termijn, WEEKDAGEN, GRENS_LABEL, fmtDatum, fmtKort, fmtDag, dagKop, bronSpan, fmtTijdstip, nl, hoofd, klein, ico, sortKey, load, uitslagPill, uniek, soortTag, extLink, zaakVanNr, actVanNr, verslagVan, ppVanId, ppBij, minderBeweging, opsomming, telwoord, gaatOverHtml, detailKader, lijstBlok, per, dagKort, stemStatus, tagChip, tagChips, opAgenda, samStempel, statusPill, onthoud, laadTeksten, motiesEnAmendementen, vervangenDoor, eerdereVersies, isVervangen, versieLink, eersteIndiener, naamFractie, indienerKort, APPRECIATIES, appreciatie, stukHref, wetsvoorstellenTK, wetNr, onderwerpZin, onderwerpKlein });
+  window.MRKern = Object.assign(K, { soortKol, meld, download, deelKnoppen, citeerKnop, DEEL_PLEK, metDeel, vergaderNaam, vergaderVerwijzing, LIJST_LINK, dossierRegel, S, minKort, $, esc, MAANDEN_KORT, MAANDEN, VANDAAG, NIEUW_VANAF, grensIndex, termijn, WEEKDAGEN, GRENS_LABEL, fmtDatum, fmtKort, fmtDag, dagKop, bronSpan, fmtTijdstip, nl, hoofd, klein, ico, sortKey, load, uitslagPill, uniek, soortTag, extLink, zaakVanNr, actVanNr, verslagVan, ppVanId, ppBij, minderBeweging, opsomming, telwoord, gaatOverHtml, detailKader, lijstBlok, per, dagKort, stemStatus, tagChip, tagChips, opAgenda, samStempel, statusPill, onthoud, laadTeksten, laadVolledig, tekstHref, videoLink, transcriptVan, motiesEnAmendementen, vervangenDoor, eerdereVersies, isVervangen, versieLink, eersteIndiener, naamFractie, indienerKort, APPRECIATIES, appreciatie, stukHref, wetsvoorstellenTK, wetNr, onderwerpZin, onderwerpKlein });
 })();

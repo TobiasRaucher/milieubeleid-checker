@@ -28,10 +28,18 @@ jobs:
           python-version: "3.12"
       - name: pypdf (tekst van nieuwe moties uit het pdf-bestand)
         run: pip install pypdf
+      # de antwoorden van de vorige run (pipeline/bron.py): na de eerste run van de dag haalt fetch_tk.py alleen de wijzigingen op
+      - uses: actions/cache@v4
+        with:
+          path: .cache/odata
+          key: odata-${{ github.run_id }}
+          restore-keys: odata-
       - name: Data ophalen
         run: python3 pipeline/fetch_tk.py
       - name: Agendafeed maken
         run: node pipeline/maak_ics.js
+      - name: Woorden van de volledige teksten voor de zoekfunctie
+        run: node pipeline/woorden.js
       # index.html (onderwerpenlijst en versies) pas maken op de nieuwste main: tijdens het ophalen (9 minuten) kan er iets zijn gepusht
       - name: Wijzigingen opslaan
         run: |

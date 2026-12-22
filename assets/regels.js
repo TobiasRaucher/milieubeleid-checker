@@ -41,8 +41,8 @@
   // AMvB in voorhang (pagina AMvB's): de Kamer kan meestal vier weken reageren; de fase volgt uit de datum van de brief
   const VOORHANG_DAGEN = 28;
   const amvbFase = (x, vandaag) => (x.ontwerp ? ontwerpFase(x, vandaag) : !x.voorhang ? "Vastgesteld" : plusDagen(x.datum, VOORHANG_DAGEN) >= vandaag ? "In voorhang" : "Voorhang voorbij");
-  // fase van een ontwerp (MRRegels.maak().ontwerpen()). Zonder einddatum telt een consultatie acht weken als open; een ontwerp uit de feed van
-  // internetconsultatie.nl (zonder kalender) is open zolang het in de feed staat
+  // fase van een ontwerp (MRRegels.maak().ontwerpen()). Zonder einddatum telt een consultatie acht weken als open; een ontwerp van
+  // internetconsultatie.nl (zonder kalender) is open zolang het daar in de lijst staat
   const ONTWERP_FASEN = ["In consultatie", "In voorbereiding", "In voorhang", "Voorhang voorbij", "Bij Raad van State", "Advies uitgebracht"], CONSULTATIE_DAGEN = 56;
   function ontwerpFase(x, vandaag) {
     const s = x.stappen;

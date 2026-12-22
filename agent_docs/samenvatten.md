@@ -2,7 +2,8 @@
 
 Stap 3 van "werk de checker bij". Een transcript van een commissiedebat kost ongeveer 30k tot 60k tokens: vat alleen
 nieuwe, relevante debatten samen en meld aan Tobias hoeveel er openstaan als het er veel zijn. Debatten van vóór
-april 2026 staan niet op gehoord.de.
+april 2026 staan niet op gehoord.de; gebruik dan het verslag van de Kamer (`data/tk/volledig/<activiteitnummer>.json`), ook om een
+citaat of naam uit gehoord.de na te kijken.
 
 ## Werkwijze (POLITIEK-connector, gehoord.de)
 

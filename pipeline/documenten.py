@@ -2,6 +2,7 @@
 de dinsdagen in de plenaire zaal. Elke functie haalt één soort op en geeft een lijst; fetch_tk.py schrijft die naar data/tk/."""
 import json
 import re
+from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta
 from zoneinfo import ZoneInfo
 
@@ -248,7 +249,10 @@ def kies_video(debatten, soort, tijd):
             and "(stemmingen)" not in (d.get("name") or "").lower()]
     if not kand:
         return None
-    d = min(kand, key=lambda d: abs(min_(d["startsAt"][11:16]) - min_(tijd)) if tijd else 0)
+    return video_adres(min(kand, key=lambda d: abs(min_(d["startsAt"][11:16]) - min_(tijd)) if tijd else 0))
+
+
+def video_adres(d):
     return f"https://debatdirect.tweedekamer.nl/{d['debateDate']}/{d['categoryIds'][0]}/{d['locationId']}/{d['slug']}"
 
 
@@ -261,6 +265,45 @@ def debatdirect(dag):
     except Exception as e:
         log(f"    Debat Direct {dag}: {e}")
         return []
+
+
+# woorden die in veel titels staan en dus niets zeggen over welk debat het is
+_VIDEO_STOP = set("debat tweeminutendebat commissiedebat over naar voor gesprek briefing technische wijziging verband begroting begrotingen vaststelling termijn kamer antwoord raad deel openbaar".split())
+
+
+def kies_debat(debatten, a):
+    """Het debat op Debat Direct bij een activiteit: zelfde zaal, met de meeste woorden van het onderwerp gemeen en bij gelijke stand de begintijd die
+    het dichtst bij ligt. Zonder woorden gemeen alleen in een commissiezaal, met dezelfde soort en hooguit een half uur verschil; anders None."""
+    woorden = lambda t: {w for w in re.findall(r"[^\W\d_]{4,}", (t or "").lower())} - _VIDEO_STOP
+    eigen, begin = woorden(a["Onderwerp"]), datetime.fromisoformat(a["Datum"]).replace(tzinfo=None)
+    kand = []
+    for d in debatten:
+        if d.get("locationName") != a.get("zaal") or not d.get("categoryIds") or (d.get("debateType") == "Procedurevergadering"):
+            continue
+        samen, verschil = len(eigen & woorden(d.get("name"))), abs((datetime.fromisoformat(d["startsAt"][:19]) - begin).total_seconds()) / 60
+        if samen or (a["zaal"] != "Plenaire zaal" and d.get("debateType") == a["Soort"] and verschil <= 30):
+            kand.append((-samen, verschil, d))
+    return min(kand, key=lambda x: x[:2])[2] if kand else None
+
+
+def videos(act_lijst, oud):
+    """Zet `video` (het adres op Debat Direct, of None) bij elke openbare vergadering tot en met vandaag. Oudere dagen houden wat de vorige run (oud) vond;
+    de laatste week wordt opnieuw gevraagd, omdat een opname later kan komen."""
+    vandaag = datetime.now(ZoneInfo("Europe/Amsterdam")).date()
+    grens, vorig, dagen = (vandaag - timedelta(days=7)).isoformat(), {a["Nummer"]: a["video"] for a in oud or [] if "video" in a}, {}
+    for a in act_lijst:
+        dag = (a.get("Datum") or "")[:10]
+        if not dag or dag > vandaag.isoformat() or a.get("Besloten") or a.get("Status") not in ("Gepland", "Uitgevoerd") or re.match(r"Inbreng|Procedurevergadering", a["Soort"]):
+            continue
+        a["video"] = vorig.get(a["Nummer"])
+        if dag >= grens or a["Nummer"] not in vorig:
+            dagen.setdefault(dag, []).append(a)
+    with ThreadPoolExecutor(6) as ex:
+        for lijst, debatten in zip(dagen.values(), ex.map(debatdirect, dagen)):
+            for a in lijst:
+                d = kies_debat(debatten, a)
+                a["video"] = video_adres(d) if d else a["video"]
+    log(f"== video: {sum(1 for a in act_lijst if a.get('video'))} vergaderingen op Debat Direct, {len(dagen)} dagen gevraagd")
 
 
 def plenaire_dinsdagen(start, oud):

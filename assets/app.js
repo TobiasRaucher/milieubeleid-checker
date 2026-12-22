@@ -34,6 +34,7 @@
     stemmingen: ["data/tk/stemmingen.json", {}],
     wetstukken: ["data/tk/wetstukken.json", {}],
     europa: ["data/tk/europa.json", {}],
+    transcripten: ["data/tk/transcripten.json", {}],
     ...Object.fromEntries(["zaken", "activiteiten", "stukken", "toezeggingen", "begrotingen", "verzoeken", "positionpapers", "verslagen", "initiatiefnotas", "amvbs", "petities", "plenair", "kalender"].map((n) => [n, [`data/tk/${n}.json`, []]])),
   };
   async function init() {

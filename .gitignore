@@ -3,3 +3,6 @@ __pycache__/
 graphify-out/
 
 .claude/*
+
+# antwoorden van de Kamer van de vorige run (pipeline/bron.py)
+.cache/

@@ -23,6 +23,7 @@ import json
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 import bron
 import europa
@@ -32,9 +33,10 @@ import raadvanstate
 import stukken
 import teksten
 import uitvoer
+import volledig
 from activiteiten import activiteiten, besluiten_bij_stukken, inbreng_bij_wetten, procedurevergaderingen, stemmingen, toezeggingen
 from bron import log
-from documenten import amvbs, initiatiefnotas, petities, plenaire_dinsdagen, position_papers, verslagen
+from documenten import amvbs, initiatiefnotas, petities, plenaire_dinsdagen, position_papers, verslagen, videos
 from eerstekamer import eerste_kamer
 from selectie import CONFIG, Sectoren, regex
 from stukken import vraag_of_antwoord
@@ -123,10 +125,20 @@ def wetstukken_vorig(ek):
     return {nr: deel for nr, lijst in dict(vorige("wetstukken.json")).items() if (deel := [x for x in lijst if is_ek(x) == ek])}
 
 
+def schrijf_transcripten(start, act_lijst):
+    t = stap("transcripten", volledig.debatten, start, act_lijst, vorige("transcripten.json"), vorig=lambda: dict(vorige("transcripten.json")))
+    schrijf("transcripten.json", t)
+    return t.get("debatten") or {}
+
+
 def main():
     start = CONFIG["startdatum"]
     alle_zaken, alle_act = {}, {}
     sect = Sectoren(CONFIG)
+    # de eerste goede run van de dag haalt alles op, de andere van de lange lijsten alleen wat er is gewijzigd (bron.wijzigingen)
+    vandaag, volledig_op = datetime.now(ZoneInfo("Europe/Amsterdam")).date().isoformat(), dict(vorige("meta.json")).get("volledigOp")
+    bron.VOLLEDIG = volledig_op != vandaag
+    log("== volledige run" if bron.VOLLEDIG else "== alleen wijzigingen")
     for code, s in CONFIG["sectoren"].items():
         if s.get("actief"):
             zaken_van_sector(code, s, sect, start, alle_zaken, alle_act)
@@ -191,6 +203,7 @@ def main():
     stap("ingediend bij", ingediend_bij, zaken_lijst, vorig=lambda: vul_veld(zaken_lijst, "zaken.json", "id", "ingediendBij"))
     stap("vervolg op moties", vervolg, zaken_lijst, vorig=lambda: vul_veld(zaken_lijst, "zaken.json", "id", "vervolg"))
     act_lijst = sorted((a for a in alle_act.values() if f"debat:{a.get('Nummer')}" not in weg), key=lambda a: a.get("Datum") or "", reverse=True)
+    stap("video's", videos, act_lijst, vorige("activiteiten.json"), vorig=lambda: vul_veld(act_lijst, "activiteiten.json", "Id", "video"))
     n = {"aantalZaken": schrijf("zaken.json", zaken_lijst), "aantalActiviteiten": schrijf("activiteiten.json", act_lijst)}
 
     # 9. Eerste Kamer: brieven en verslagen bij de stukken, Eerste Kamer-fase bij de wetsvoorstellen
@@ -200,6 +213,8 @@ def main():
                                vorig=lambda: ([x for x in vorige("stukken.json") if is_ek(x)], wetstukken_vorig(True)))
     stuk_lijst = sorted(stuk_lijst + ek_stukken, key=lambda x: x["datum"] or "", reverse=True)
     stap("rapporten", stukken.rapporten_uit_inhoud, stuk_lijst, uitvoer.OUT / "rapportcheck.json")
+    # 9b. de volledige tekst van Kamervragen, antwoorden en brieven (data/tk/volledig/; daarna pipeline/woorden.js voor het zoeken)
+    met_tekst = stap("volledige teksten", volledig.stukken, stuk_lijst, vorig=lambda: vul_veld(stuk_lijst, "stukken.json", "id", "volledig"))
     log(f"== Eerste Kamer: {len(ek_stukken)} stukken, {len(ek_wet)} wetsvoorstellen met Eerste Kamer-stukken")
     n["aantalStukken"] = schrijf("stukken.json", stuk_lijst)
     n["aantalVerzoeken"] = schrijf("verzoeken.json", verzoek_lijst)
@@ -236,11 +251,16 @@ def main():
     bewaar("plenair.json", "plenair", plenaire_dinsdagen, start, vorige("plenair.json"))
     # 18. voorstellen die de EU-wetten op de site wijzigen (data/tk/europa.json), één keer per dag
     bewaar("europa.json", "EUR-Lex", europa.europa, vorige("europa.json"))
+    # 19. transcripten van debatten (transcripten.json en data/tk/volledig/); wat niet meer op de site staat gaat weg
+    n["aantalTranscripten"] = len(schrijf_transcripten(start, act_lijst))
+    if met_tekst is not None and not FOUTEN:
+        volledig.ruim_op(met_tekst | {a["Nummer"] for a in act_lijst})
     FOUTEN.extend(f"afgekapt na {p} pagina's, er is meer: {v}" for v, p in bron.AFGEKAPT)
     # aantallen: wat nu in de bestanden staat; een mislukte stap laat de vorige data staan en staat in fouten
     schrijf("meta.json", {
         "bijgewerkt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "status": "ok" if not FOUTEN else "gedeeltelijk",
+        "volledigOp": volledig_op if FOUTEN else vandaag,
         **n,
         "uitgesloten": uitgesloten,
         "teksten": teksten_telling,

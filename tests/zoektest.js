@@ -10,6 +10,7 @@ const D = {
   stukken: lees("data/tk/stukken.json"), verzoeken: lees("data/tk/verzoeken.json"), activiteiten: lees("data/tk/activiteiten.json"), agenda: lees("data/agenda.json").items, toezeggingen: lees("data/tk/toezeggingen.json"),
   kerndocumenten: lees("data/kerndocumenten.json"), begrotingen: lees("data/tk/begrotingen.json"), rapporten: lees("data/rapporten.json"), kalender: lees("data/tk/kalender.json"), europa: lees("data/tk/europa.json"), teksten: lees("data/tk/teksten.json"),
   T: T.maak(lees("data/tags.json")),
+  woorden: fs.readdirSync(path.join(__dirname, "../data/tk/woorden")).map((f) => lees("data/tk/woorden/" + f)),
 };
 const z = Z.maak(D, lees("data/zoeksynoniemen.json"));
 
@@ -115,7 +116,17 @@ const TH = T.tagsVoor(D.T, D);
 const getagd = D.zaken.find((x) => TH.zaak(x).length);
 // documentsoorten: één lijst (tags.js); daarbuiten alleen vergaderingen, eigen mijlpalen en toezeggingen
 const SOORTEN = ["Wetsvoorstel", "AMvB", "Amendement", "Motie", "Kabinetsplan", "Begroting", "Kamerbrief", "Kamervraag", "Commissievraag", "Rapport", "Wet", "Rechtspraak", "EU-wetgeving", "Schriftelijk overleg", "Dossier"];
+const { index } = require("../pipeline/woorden.js");
+// een klein stel volledige teksten, los van de echte data
+const klein = Z.maak({ stukken: [["A1", "Vragen over de haven"], ["A2", "Vragen over het Waddengebied"], ["A3", "Vragen over natuur"]].map(([id, onderwerp]) => ({ id, soort: "Antwoord schriftelijke vragen", zaak: id, onderwerp, datum: "2026-10-01" })),
+  woorden: [JSON.parse(index([["A1", "De stikstofdepositie van garnalenkotters."], ["weg", "garnalenkotters"], ["A2", "Een kotter vangt garnalen. Kaderrichtlijn Water."]])), JSON.parse(index([["A3", "Niets over kotters, wel over waterkwaliteit."]]))] }, { groepen: [["KRW", "Kaderrichtlijn Water"]] });
+const inTekst = (q) => klein.zoek(q).tekst.map((r) => r.sleutel).sort().join();
 const extra = [
+  ["volledige tekst: woord, meervoud, eind van een samenstelling, synoniem", () => inTekst("kotters") === "A1,A2,A3" && inTekst("garnalenkotter") === "A1" && inTekst("depositie") === "A1" && inTekst("krw") === "A2"],
+  ["volledige tekst: een kort woord vindt geen langere woorden, een tikfout niets", () => inTekst("water") === "A2" && inTekst("garnalnkotters") === ""],
+  ["volledige tekst: het ene woord in de titel, het andere in de tekst; wat al gevonden is staat er niet dubbel", () => inTekst("haven depositie") === "A1" && inTekst("haven") === ""],
+  ["zoeken binnen een tekst: alle woorden, een deel, een woordgroep", () => { const l = (q, t) => { const r = Z.lezer(q, { groepen: [] })(t); return [r.alles, r.termen.size, r.frase].join(); }; return l("groen gas", "Gas dat groen is") === "true,2,true" && l("groen gas", "alleen gas") === "false,1,true" && l('"groen gas"', "Gas dat groen is") === "false,2,false"; }],
+  ["echte volledige teksten doorzoekbaar", () => z.zoek("netbeheerders").tekst.length > 50],
   ["documentsoorten volgens de lijst", () => z.docs.filter((d) => !["agenda", "debatten", "toezeggingen"].includes(d.cat)).every((d) => SOORTEN.includes(d.soort.replace(/, Eerste Kamer$/, "")))],
   ["EU-wet opent op de site; omnibus en COM-nummer vinden de wet die wordt herzien", () => { const eu = (v) => z.zoek(v).resultaten.filter((r) => r.doc.soort === "EU-wetgeving"); return eu("kaderrichtlijn water")[0]?.doc.link === "#kerndocumenten/eu?open=eu-krw" && eu("omnibus").length > 3 && eu("COM(2025) 986").length > 0; }],
   ["zoekresultaat heeft dezelfde onderwerpen als de site", () => { const r = z.zoek(getagd.nummer).resultaten.find((x) => x.doc.id === "zaak:" + getagd.nummer); return r && r.doc.tags.join() === TH.zaak(getagd).join(); }],

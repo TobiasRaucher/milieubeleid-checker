@@ -3,7 +3,7 @@
    De items komen uit MRRegels (S.regels.tijdlijn); filters zoals de tabellen (assets/tabel.js). Laadt na tabel.js. */
 (function () {
   "use strict";
-  const { S, $, LIJST_LINK, esc, VANDAAG, MAANDEN_KORT, WEEKDAGEN, fmtDatum, fmtKort, dagKop, bronSpan, nl, hoofd, uitslagPill, soortTag, soortKol, meld, download, extLink, zaakVanNr, actVanNr, verslagVan, ppVanId, ppBij, minderBeweging, opsomming, telwoord, gaatOverHtml, stemStatus, tagChips, samStempel, statusPill, onthoud, indienerKort, eersteIndiener, naamFractie, appreciatie, stukHref, dagKort, deelKnoppen, vergaderVerwijzing } = window.MRKern;
+  const { S, $, LIJST_LINK, esc, VANDAAG, MAANDEN_KORT, WEEKDAGEN, fmtDatum, fmtKort, dagKop, bronSpan, nl, hoofd, uitslagPill, soortTag, soortKol, meld, download, extLink, zaakVanNr, actVanNr, verslagVan, ppVanId, ppBij, minderBeweging, opsomming, telwoord, gaatOverHtml, stemStatus, tagChips, samStempel, statusPill, onthoud, indienerKort, eersteIndiener, naamFractie, appreciatie, stukHref, dagKort, deelKnoppen, vergaderVerwijzing, videoLink, transcriptVan } = window.MRKern;
   // tijd van een agendaregel: een bereik "10:00–14:00"; een inbrengtermijn ("tot 14:00" in de regels) leest als "uiterlijk 14:00"
   const tijdTekst = (i) => (i.tijd || "").startsWith("tot ") ? "uiterlijk " + i.tijd.slice(4) : (i.tijd || "") + (i.tijd && i.eind ? "–" + i.eind : "");
   const tijdHtml = (i) => (i.tijd || "").startsWith("tot ") ? `<span class="tl-pre">uiterlijk</span> ${esc(i.tijd.slice(4))}`
@@ -263,6 +263,9 @@
     if (!ids.length && a.Datum && dagNL(new Date(a.Datum)) === VANDAAG && !a.Besloten && !/^Inbreng/.test(a.Soort)) return extLink("https://gehoord.de/beraadslagingen", "Debatten van vandaag op gehoord.de");
     return ids.map((g, i) => extLink(`https://gehoord.de/beraadslagingen/${g}`, `Transcript op gehoord.de${ids.length > 1 ? `, deel ${i + 1}` : ""}`)).join("");
   };
+  // terugkijken en nalezen: de opname, het verslag van de Kamer (met zoekveld, op de pagina van het debat) en gehoord.de
+  const transcriptLink = (nummer) => (transcriptVan(nummer) ? `<a href="#debatten/${encodeURIComponent(nummer)}">Lees het transcript</a>` : "");
+  const nalezen = (a) => videoLink(a) + transcriptLink(a.Nummer) + gehoordLinks(a);
   const vergaderKnoppen = (a) => (a.Nummer ? deelKnoppen(`#agenda/a-${encodeURIComponent(a.Nummer)}`, vergaderVerwijzing(a)) : "");
   // officieel verslag (data/tk/verslagen.json), net als de besluitenlijst een regel in de voet
   const verslagRegel = (a) => {
@@ -281,7 +284,7 @@
   const ppSectie = (pp) => (pp.length ? `<section><h4>Position papers</h4><ul class="stukken">${pp.map(ppRegel).join("")}</ul></section>` : "");
   function agendaBlok(a, id, ms = [], url = "") {
     const al = inPunten(a); ms = ms.filter((z) => !al.has(z.nummer));
-    const n = heeftAgenda(a) ? puntenVan(a).length : 0, deelnemers = deelnemersBlok(a), transcript = gehoordLinks(a), tz = a.Nummer ? toezeggingenVan([a.Nummer]) : [], pp = ppBij(a);
+    const n = heeftAgenda(a) ? puntenVan(a).length : 0, deelnemers = deelnemersBlok(a), transcript = nalezen(a), tz = a.Nummer ? toezeggingenVan([a.Nummer]) : [], pp = ppBij(a);
     if (!n && !ms.length && !tz.length && !pp.length && !(deelnemers && transcript)) return "";
     // de delen van de knop: [tekst bij Toon, tekst bij Verberg]; alleen wat er is, zonder deelnemers
     const delen = [n && ["agenda", "agenda"], ms.length && [telwoord(ms.length, "motie", "moties"), "moties"], pp.length && [telwoord(pp.length, "position paper", "position papers"), "position papers"], tz.length && [telwoord(tz.length, "toezegging", "toezeggingen"), "toezeggingen"]].filter(Boolean);
@@ -382,7 +385,6 @@
       ((s.doorgeleid || []).length ? `<div class="small muted">Doorgeleid:</div>${lijst(s.doorgeleid)}` : "");
     return `<div class="sam-raster"><div class="sam-hoofd">
         ${samStempel(d)}
-        ${d.video ? `<div class="links"><a href="${esc(d.video)}" target="_blank" rel="noopener">Terugkijken op Debat Direct</a></div>` : ""}
         ${blok("Aanzet", d.aanzet ? `<p>${esc(d.aanzet)}</p>` : "")}
         ${blok("Kern", `<p>${esc(d.gist)}</p>${(s.kern || []).length ? lijst(s.kern) : ""}`)}
         ${blok("Standpunten fracties", standpunten)}
@@ -394,7 +396,7 @@
         ${blok("Agendapunten", agendapunten)}
         ${blok("Deelnemers", deelnemers ? `<div class="deelnemers">${deelnemers}</div>` : "")}
         </div></div>
-        <div class="uitvoet">${verslagRegel({ Nummer: d.activiteit })}${vergaderKnoppen(a)}${alsKnop(`${url ? extLink(url, "Op tweedekamer.nl") : ""}${d.bron ? extLink(d.bron, "Transcript op gehoord.de") : ""}`)}</div>`;
+        <div class="uitvoet">${verslagRegel({ Nummer: d.activiteit })}${vergaderKnoppen(a)}${alsKnop(`${videoLink({ video: a.video || d.video })}${transcriptLink(d.activiteit)}${url ? extLink(url, "Op tweedekamer.nl") : ""}${d.bron ? extLink(d.bron, "Transcript op gehoord.de") : ""}`)}</div>`;
   }
 
   // Wat elk soort item (i.soort, regels.js) op de Agenda doet; een nieuw soort is een regel hier:
@@ -427,7 +429,7 @@
       const r = i.delen.flatMap((d) => d.rondes).sort((x, y) => x.tijd.localeCompare(y.tijd)).find((r) => rondeStand(i.datum, r, nu) !== "voorbij");
       return r?.video ? link(r.video, rondeStand(i.datum, r, nu) === "loopt" ? "Live op Debat Direct" : "Debat Direct") : "";
     }
-    return i.soort === "vergadering" && !i.a.Besloten && !isVoorbij(i, nu) ? link("https://debatdirect.tweedekamer.nl/", "Live op Debat Direct") : "";
+    return i.soort === "vergadering" && !i.a.Besloten && !isVoorbij(i, nu) ? link(i.a.video || "https://debatdirect.tweedekamer.nl/", "Live op Debat Direct") : "";
   }
   // een regel: tijd (met Eerstvolgend), soort, inhoud (titel, meta met onderwerpen) en rechts de uitklapknop; de uitgeklapte inhoud over de volle breedte
   function agendaRegel(i, nu, eerst) {

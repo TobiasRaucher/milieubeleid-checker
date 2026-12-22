@@ -5,7 +5,10 @@ Eén beleid voor opnieuw proberen, zodat een mislukte run van de Action op één
              na 5, 10 en 20 seconden, daarna RuntimeError (het gegevensmagazijn gaf op 17 dec 2026 soms langer dan 18 seconden HTTP 500).
   ophalen()  voor losse documenten: None als het niet lukt; de volgende run probeert het opnieuw.
   odata()    OData-vraag met paginering (@odata.nextLink) en eventueel een eenvoudigere vraag als terugval.
+  wijzigingen()  dezelfde lijst, maar alleen de eerste run van de dag helemaal opgehaald; daarna alleen wat er sinds de vorige run is gewijzigd.
 """
+import gzip
+import hashlib
 import html as html_lib
 import io
 import json
@@ -17,10 +20,14 @@ import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 import zipfile
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
 
 BASE = "https://gegevensmagazijn.tweedekamer.nl/OData/v4/2.0/"
 RESOURCE = BASE + "Document/{}/resource"
 UA = "milieubeleid-checker"
+GEHEUGEN = Path(__file__).resolve().parent.parent / ".cache" / "odata"  # niet in git; de Action bewaart de map tussen de runs
+VOLLEDIG = True  # fetch_tk.py: alleen de eerste run van de dag (wijzigingen())
 AFGEKAPT = []  # (vraag, max_pages) van OData-vragen die na max_pages nog meer hadden; fetch_tk.py zet ze in meta.fouten
 
 
@@ -77,6 +84,36 @@ def odata(entity, params, max_pages=40, terugval=None):
             raise
         log(f"  {entity}: HTTP {e.code}; terugvallen op een eenvoudigere vraag")
         return odata(entity, terugval, max_pages)
+
+
+def wijzigingen(entity, params, datumveld, max_pages=200):
+    """Alle records van een lange lijst (filter begint met "Verwijderd eq false and"). De antwoorden van de vorige run staan in GEHEUGEN; daar komt bij wat
+    de Kamer sindsdien wijzigde, en wat ze verwijderde gaat eruit. Met VOLLEDIG, of zonder geheugen, wordt alles opgehaald: een wijziging bij een
+    gekoppeld stuk (een later agendapunt) verandert het record zelf niet altijd, en een record dat niet meer aan het filter voldoet meldt de Kamer niet.
+    Om dezelfde reden komt de laatste week (volgens datumveld) elke run opnieuw mee: daar komen de koppelingen."""
+    pad = GEHEUGEN / f"{entity}-{hashlib.sha1(json.dumps(params, sort_keys=True).encode()).hexdigest()[:16]}.json.gz"
+    nu = (datetime.now(timezone.utc) - timedelta(minutes=15)).strftime("%Y-%m-%dT%H:%M:%SZ")  # ruim: liever iets dubbel dan iets gemist
+    week = (datetime.now(timezone.utc) - timedelta(days=7)).strftime("%Y-%m-%dT00:00:00Z")
+    rec = None
+    if not VOLLEDIG:
+        try:
+            oud = json.loads(gzip.decompress(pad.read_bytes()))
+            nieuw = odata(entity, {**params, "$filter": params["$filter"].replace("Verwijderd eq false and ", f"(ApiGewijzigdOp ge {oud['tot']} or {datumveld} ge {week}) and ", 1),
+                                   **({"$select": params["$select"] + ",Verwijderd"} if "$select" in params else {})}, max_pages)
+            weg = {r["Id"] for r in nieuw}
+            rec = [r for r in nieuw if not r["Verwijderd"]] + [r for r in oud["records"] if r["Id"] not in weg]
+            rec.sort(key=lambda r: r[datumveld] or "", reverse="desc" in params.get("$orderby", ""))
+            log(f"  {entity}: {len(nieuw)} recent of gewijzigd sinds {oud['tot']}, {len(rec)} in totaal")
+        except (OSError, EOFError, ValueError, KeyError, RuntimeError, urllib.error.HTTPError) as e:
+            log(f"  {entity}: alles ophalen ({type(e).__name__})")
+    if rec is None:
+        afgekapt = len(AFGEKAPT)
+        rec = odata(entity, params, max_pages)
+        if len(AFGEKAPT) > afgekapt:
+            return rec  # niet compleet, dus niet onthouden
+    pad.parent.mkdir(parents=True, exist_ok=True)
+    pad.write_bytes(gzip.compress(json.dumps({"tot": nu, "records": rec}, ensure_ascii=False).encode(), 5))
+    return rec
 
 
 # adressen en documentsoorten van de Kamer

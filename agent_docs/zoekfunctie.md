@@ -10,6 +10,9 @@
 - Sinds 19 nov 2026 ook de volledige tekst van moties en amendementen (veld `volledig`, gewicht 0,5, zonder de vaste zinnen
   "De Kamer," enz.). `data/tk/teksten.json` (1,3 MB) laadt pas bij de eerste zoekopdracht; tot dan zoekt de index zonder
   teksten en daarna wordt hij opnieuw gebouwd (`zoekIndex()` in zoekpagina.js). De zoektest leest de teksten wel.
+- Sinds 22 dec 2026 ook de volledige tekst van debatten, Kamervragen en Kamerbrieven. Die is te groot voor de browser (50 MB), dus `pipeline/woorden.js` maakt er een lijst van stammen met vindplaatsen van:
+  `data/tk/woorden/<JJJJ-MM>.json`, samen 1,9 MB met gzip, geladen met `teksten.json` bij de eerste zoekopdracht (`laadWoorden()`). Strenger dan de gewone index (`raakt()`): het woord zelf, of vanaf zes letters
+  het begin of eind van een samenstelling; geen tikfouten. `zoek()` geeft die treffers apart, in `tekst`, zonder wat al in `resultaten` staat. Wijzigt `stam()`, `norm()` of de stopwoorden: draai `woorden.js` opnieuw.
 - Nederlandse stamvorming, synoniemen, tikfoutcorrectie en titelweging staan in `zoek.js` beschreven.
 - Score: binnen een synoniemgroep telt de beste variant, niet de som; afgeleide woorden (voorvoegsel, tikfout) wegen minder;
   de titel van het Kamerstukdossier staat in een eigen veld met laag gewicht (`dossier`); dubbele agendapunten tellen één
@@ -36,6 +39,9 @@ Alle keuzes staan in de URL: `#zoeken?q=…&cat=moties&periode=maand&wie=f:pvv`.
   Zonder die knop telt een naam van meer woorden naast andere zoekwoorden niet als zoekwoord, maar gaan stukken van die
   persoon of fractie voor (sinds 27 nov 2026: "dieren" uit Partij voor de Dieren vond dierenwelzijn).
 - Moties en amendementen met dezelfde titel (gewijzigd, ter vervanging, opnieuw ingediend) zijn één rij met "Ook: …" (`voegSamen()`).
+- Knop "Ook in de volledige tekst" (22 dec 2026, `tekst=1` of `0` in het adres): treffers die alleen in een volledige tekst staan. Vanzelf aan bij minder dan tien gewone treffers (`TEKST_VANAF`); anders zou elk gewoon woord
+  honderden debatten geven. Zo'n treffer toont de alinea met de meeste gezochte woorden (bij een debat met de spreker) en opent de pagina met de tekst, op die woorden. Een woordgroep tussen aanhalingstekens
+  wordt in de teksten zelf nagekeken, hoogstens de 300 nieuwste (`FRASE_MAX`); de telregel zegt dat erbij.
 - Geen resultaten: welk filter het veroorzaakt, "Bedoelde je …?" (dichtstbijzijnde bekende woorden), welke losse woorden wel
   iets opleveren, en de thema's. "Bedoelde je" staat ook in de telregel bij alleen gedeeltelijke of tikfouttreffers.
 - Minder dan tien treffers op meer woorden samen: de telregel biedt ook de losse woorden aan ("Zoek ook op ...", sinds 23 nov 2026).

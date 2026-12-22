@@ -7,11 +7,12 @@ from datetime import date
 
 import bron
 import kamerstuk
-from bron import bestandssoort, log, odata
+from bron import bestandssoort, log, odata, wijzigingen
 from selectie import CONFIG, Sectoren, ministerie_uit_functie, regex
 
 STUK_EXPAND = ("DocumentActor($select=ActorNaam,ActorFractie,Functie,Relatie),"
                "Kamerstukdossier($select=Nummer,Toevoeging,Titel),"
+               "HuidigeDocumentVersie($select=ExterneIdentifier),"
                "Zaak($select=Nummer,Soort;$expand=ZaakActor($select=ActorNaam,Functie,Relatie)),"
                "BijlageDocument($select=Id,DocumentNummer,Onderwerp,Titel,ContentType,Verwijderd)")
 
@@ -96,7 +97,7 @@ def stukken(start):
     params = {"$filter": f"Verwijderd eq false and ({soort}) and Datum ge {start}T00:00:00Z",
               "$select": "Id,Soort,DocumentNummer,Titel,Onderwerp,Datum,Volgnummer,ContentType",
               "$expand": STUK_EXPAND, "$orderby": "Datum desc"}
-    ruw = odata("Document", params, max_pages=200)
+    ruw = wijzigingen("Document", params, "Datum")
     # brede dossiers (stukken.bredeDossiers, bv. 21501-33, Raad VTE: ook telecom) tellen alleen samen met een trefwoord
     sect = Sectoren(CONFIG, stukken=True)
     uit = regex(cfg.get("uitsluiten", []))
@@ -184,6 +185,9 @@ def stuk_uit_document(d, sect, uit, altijd):
     bl = bijlagen(d)
     if bl:
         item["bijlagen"] = bl
+    # nummer op officielebekendmakingen.nl ("ah-tk-20262027-303"), voor de volledige tekst (volledig.py); leeg tot de officiële publicatie
+    if nr := (d.get("HuidigeDocumentVersie") or {}).get("ExterneIdentifier"):
+        item["publicatie"] = nr
     return item
 
 
@@ -239,10 +243,9 @@ def commissieverzoeken(start, sect):
     """Brieven waarin een Kamercommissie een bewindspersoon om een reactie of informatie vraagt."""
     soort = " or ".join(f"Soort eq '{x}'" for x in CONFIG["verzoeken"]["soorten"])
     rel = "$select=Nummer,Soort,Onderwerp,GestartOp,Verwijderd;$expand=Document($filter=Verwijderd eq false;$select=DocumentNummer,Soort)"
-    rec = odata("Document", {"$filter": f"Verwijderd eq false and ({soort}) and Datum ge {start}T00:00:00Z",
+    rec = wijzigingen("Document", {"$filter": f"Verwijderd eq false and ({soort}) and Datum ge {start}T00:00:00Z",
                              "$select": "Id,DocumentNummer,Onderwerp,Datum,ContentType", "$orderby": "Datum",
-                             "$expand": f"Zaak($select=Nummer,Soort;$expand=ZaakActor($select=ActorNaam,Functie,Relatie),GerelateerdNaar({rel}),GerelateerdVanuit({rel}))"},
-                max_pages=200)
+                             "$expand": f"Zaak($select=Nummer,Soort;$expand=ZaakActor($select=ActorNaam,Functie,Relatie),GerelateerdNaar({rel}),GerelateerdVanuit({rel}))"}, "Datum")
     altijd = (CONFIG.get("stukken") or {}).get("altijdMinisteries", {})
     uit, gezien = [], set()
     for d in rec:
