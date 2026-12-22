@@ -2373,6 +2373,31 @@
   "link": "https://zoek.officielebekendmakingen.nl/kst-1285157.html"
  },
  {
+  "id": "kst-1286989",
+  "kamer": "Eerste Kamer",
+  "soort": "Brief regering",
+  "ekSoort": "Brief",
+  "datum": "2026-12-11",
+  "titel": null,
+  "onderwerp": "Brief van de staatssecretaris van KGG over locatiekeuze kerncentrale in Terneuzen",
+  "zaak": null,
+  "ministerie": "Klimaat en Groene Groei",
+  "ondertekenaar": null,
+  "functie": null,
+  "kamerstuk": "32645-AB",
+  "dossiers": [
+   {
+    "nummer": "32645",
+    "toevoeging": null,
+    "titel": "Kernenergie"
+   }
+  ],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": "https://zoek.officielebekendmakingen.nl/kst-1286989.html"
+ },
+ {
   "id": "2026D65188",
   "docId": "b611e0c4-90a0-4ec1-a7c0-30950c27a5f3",
   "bestand": "PDF",
@@ -3225,14 +3250,20 @@
   "bestand": "DOCX",
   "soort": "Brief regering",
   "datum": "2026-12-08",
-  "titel": null,
+  "titel": "Milieuraad",
   "onderwerp": "Non-paper PFAS en onderzoeksrapport over de EU CO2-emmissienormen",
   "zaak": "2026Z27736",
   "ministerie": "Infrastructuur en Waterstaat",
   "ondertekenaar": "A.W.H. Bertram",
   "functie": "staatssecretaris van Infrastructuur en Waterstaat",
-  "kamerstuk": null,
-  "dossiers": [],
+  "kamerstuk": "21501-08-1072",
+  "dossiers": [
+   {
+    "nummer": 21501,
+    "toevoeging": "08",
+    "titel": "Milieuraad"
+   }
+  ],
   "sectoren": [
    "klimaat-energie",
    "circulair-vervuiling"
@@ -3630,6 +3661,58 @@
     "bestand": "PDF",
     "docId": "da2ceb43-a6e2-4680-92f1-1cba1305077e",
     "link": "https://www.tweedekamer.nl/downloads/document?id=2026D64208"
+   }
+  ]
+ },
+ {
+  "id": "2026D64237",
+  "docId": "25e9ac7c-81c4-4621-94a0-349ece134106",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-07",
+  "titel": "Gaswinning",
+  "onderwerp": "Moties en toezeggingen Herstel Groningen ",
+  "zaak": "2026Z27718",
+  "ministerie": "Binnenlandse Zaken en Koninkrijksrelaties",
+  "ondertekenaar": "P.E. Heerma",
+  "functie": "minister van Binnenlandse Zaken en Koninkrijksrelaties",
+  "kamerstuk": "33529-1401",
+  "dossiers": [
+   {
+    "nummer": 33529,
+    "toevoeging": null,
+    "titel": "Gaswinning"
+   }
+  ],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z27718&did=2026D64237",
+  "bijlagen": [
+   {
+    "id": "2026D64239",
+    "titel": "Beslisnota bij Kamerbrief over moties en toezeggingen Herstel Groningen",
+    "bestand": "PDF",
+    "docId": "e6665920-5b45-4927-8835-ce40e7f92406",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D64239"
+   },
+   {
+    "id": "2026D64238",
+    "titel": "Juridische analyse voorwaardelijke finaliteit",
+    "bestand": "PDF",
+    "docId": "fb35506a-c427-465a-85c3-ce54d04805da",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D64238",
+    "rapport": true
+   }
+  ],
+  "besluiten": [
+   {
+    "datum": "2026-12-17",
+    "activiteit": "2026A00241",
+    "commissie": "BiZa",
+    "teksten": [
+     "Agenderen voor het commissiedebat Herstel Groningen op 14 april 2027."
+    ]
    }
   ]
  },
