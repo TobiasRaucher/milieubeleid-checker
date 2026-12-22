@@ -170,7 +170,7 @@
   // Documentsoort voor de lezer, één lijst voor de hele site (Tobias, 15 dec 2026): Wet, Wetsvoorstel, Amendement, Motie, AMvB, Kabinetsplan, Begroting,
   // Kamerbrief, Kamervraag, Commissievraag, Initiatiefnota, Rapport, Position paper, Rechtspraak, Petitie. Een vergadering toont haar eigen soort ("Commissiedebat").
   const STUK_SOORT = { "Brief regering": "Kamerbrief", "Schriftelijke vragen": "Kamervraag", "Mondelinge vragen": "Kamervraag", "Antwoord schriftelijke vragen": "Kamervraag", "Antwoord schriftelijke vragen (nader)": "Kamervraag", "Verslag houdende een lijst van vragen en antwoorden": "Commissievraag", "Verslag van een schriftelijk overleg": "Schriftelijk overleg" };
-  const KERNDOC_SOORT = { kabinet: "Kabinetsplan", begroting: "Begroting", rapporten: "Rapport", wet: "Wet", rechtspraak: "Rechtspraak" };
+  const KERNDOC_SOORT = { kabinet: "Kabinetsplan", begroting: "Begroting", rapporten: "Rapport", wet: "Wet", rechtspraak: "Rechtspraak", eu: "EU-wetgeving" };
   const kerndocSoort = (d) => KERNDOC_SOORT[d.groep] || d.soort || "Kerndocument";
   const stukSoort = (x) => (x.kamer ? `${STUK_SOORT[x.soort]}, ${x.kamer}` : STUK_SOORT[x.soort] || x.soort);
   // GroenLinks-PvdA (en de oude losse namen) is voortgezet als PRO en telt daarom mee bij PRO; "Lid X" en "(…)" vallen weg
@@ -195,6 +195,7 @@
      als één lijst documenten in dezelfde vorm; het handmatige veld `tags` (slugs uit TAGS) staat in beide data-bestanden.
      Gebruikt door de tab Kerndocumenten, de themapagina's en de zoekfunctie. */
   const TK_DOC = (d) => `https://www.tweedekamer.nl/downloads/document?id=${encodeURIComponent(d)}`;
+  const EUR_LEX = (celex) => `https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:${celex}`;
   const OB_DOSSIER = (n, t) => `https://zoek.officielebekendmakingen.nl/dossier/${n}${t ? "-" + t : ""}`;
   // onderwerpen per begrotingshoofdstuk (letters zoals in de Rijksbegroting); elk begrotingsstuk krijgt ook begroting-en-belastingen
   const HOOFDSTUK_TAGS = {
@@ -217,9 +218,9 @@
   const metRapport = (b, rapp) => !!b.rapport && ((rapp && rapp.beoordeeld) || {})[b.id]?.oordeel !== "nee";
   function kerndocumenten(kd, begr, rapp, stukken) {
     const uit = [];
-    // groepen met verborgen: true (nu Europese Unie) staan nergens op de site: niet op de tab, de themapagina's of in de zoekfunctie
+    // groepen met verborgen: true staan nergens op de site: niet op de tab, de themapagina's of in de zoekfunctie
     const verborgen = new Set(((kd && kd.groepen) || []).filter((g) => g.verborgen).map((g) => g.id));
-    for (const d of (kd && kd.documenten) || []) if (!verborgen.has(d.groep)) uit.push({ ...d, tags: d.tags || [], links: d.links || [] });
+    for (const d of (kd && kd.documenten) || []) if (!verborgen.has(d.groep)) uit.push({ ...d, url: d.url || (d.celex && EUR_LEX(d.celex[0])), tags: d.tags || [], links: d.links || [] });
     // goedgekeurde rapporten uit bijlagen van Kamerbrieven (data/rapporten.json); een handmatig kerndocument met hetzelfde D-nummer gaat voor
     const handmatig = new Set(uit.flatMap((d) => [d.document, d.kenmerk]).filter(Boolean));
     const oordeel = (rapp && rapp.beoordeeld) || {};
@@ -527,5 +528,5 @@
     return `https://www.tweedekamer.nl/zoeken?q=${encodeURIComponent(z.nummer)}`;
   }
 
-  return { THEMAS, TAGS, SOORTEN, maak, tkUrl, kerndocumenten, kerndocReeksen, metRapport, norm, bevatWoorden, agendaSleutel, bronItems, tagsVoor, sortKey, onthoud, samenvattingPerActiviteit, eigenAgenda, begrotingsMomenten, lijstHref, onderwerpHref, motieHref, wetHref, achternaam, verwijzing, korteTitel, stukTitel, stukSoort, kerndocSoort, kamerstukLabel, verzoekTitel, typeNaam, AGENDA_TYPES, AGENDA_TYPE_GROEP, agendaType, kamerstuk, dossierNr, dossierTitel, dossiers, inDossier, OB_DOSSIER, fractie, isDebat, dagNL };
+  return { THEMAS, TAGS, SOORTEN, maak, tkUrl, kerndocumenten, kerndocReeksen, metRapport, norm, bevatWoorden, agendaSleutel, bronItems, tagsVoor, sortKey, onthoud, samenvattingPerActiviteit, eigenAgenda, begrotingsMomenten, lijstHref, onderwerpHref, motieHref, wetHref, achternaam, verwijzing, korteTitel, stukTitel, stukSoort, kerndocSoort, kamerstukLabel, verzoekTitel, typeNaam, AGENDA_TYPES, AGENDA_TYPE_GROEP, agendaType, kamerstuk, dossierNr, dossierTitel, dossiers, inDossier, OB_DOSSIER, EUR_LEX, fractie, isDebat, dagNL };
 });

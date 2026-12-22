@@ -12,6 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "pipeline"))
 import activiteiten  # noqa: E402
 import bron  # noqa: E402
 import documenten  # noqa: E402
+import europa  # noqa: E402
 import fetch_tk  # noqa: E402
 import kalender  # noqa: E402
 import kamerstuk  # noqa: E402
@@ -245,6 +246,7 @@ _nep_stukken = {
 
 # het adviescheck- en kalendercheck-bestand schrijven de stappen zelf; hier telt alleen wat er bij een fout met de data gebeurt
 _nep_kal = {"kalender": lambda *a: [{"id": "WGK1"}]}
+_nep_eu = {"europa": lambda *a: {"wetten": ["32000L0060"]}}
 _nep_rvs = {"bij_amvbs": lambda lijst, *a: [x.update(advies={"dictum": "niet"}) for x in lijst]}
 
 
@@ -252,7 +254,7 @@ def _run(kapot=None):
     """main() in een map met de data van een goede run; kapot: de functie die mislukt. Geeft de bestanden (zonder meta.json) en het aantal fouten."""
     def stuk(*a):
         raise RuntimeError("geen antwoord")
-    for doel, nep in ((fetch_tk, _nep), (stukken, _nep_stukken), (teksten, {"bijwerken": lambda *a: {}}), (kalender, _nep_kal), (raadvanstate, _nep_rvs)):
+    for doel, nep in ((fetch_tk, _nep), (stukken, _nep_stukken), (teksten, {"bijwerken": lambda *a: {}}), (kalender, _nep_kal), (raadvanstate, _nep_rvs), (europa, _nep_eu)):
         for n, f in nep.items():
             setattr(doel, n, stuk if n == kapot else f)
     uitvoer.FOUTEN.clear()
@@ -262,7 +264,7 @@ def _run(kapot=None):
     return {p.name: json.loads(p.read_text(encoding="utf-8")) for p in sorted(uitvoer.OUT.glob("*.json")) if p.name != "meta.json"}, n
 
 
-_echt = [(doel, n, getattr(doel, n)) for doel, nep in ((fetch_tk, _nep), (stukken, _nep_stukken), (teksten, {"bijwerken": 0}), (kalender, _nep_kal), (raadvanstate, _nep_rvs)) for n in nep]
+_echt = [(doel, n, getattr(doel, n)) for doel, nep in ((fetch_tk, _nep), (stukken, _nep_stukken), (teksten, {"bijwerken": 0}), (kalender, _nep_kal), (raadvanstate, _nep_rvs), (europa, _nep_eu)) for n in nep]
 _log, bron.log = bron.log, lambda *a: None
 fetch_tk.log = uitvoer.log = bron.log
 with tempfile.TemporaryDirectory() as d:
@@ -271,7 +273,7 @@ with tempfile.TemporaryDirectory() as d:
     gelijk((_n, [z["id"] for z in _goed["zaken.json"]], sorted(a["Id"] for a in _goed["activiteiten.json"]), len(_goed["wetstukken.json"]["222"]),
             [("besluiten" in x, "uitstel" in x) for x in _goed["stukken.json"] if x["id"] == "D1"]),
            (0, ["M1", "W2"], ["A1", "I3", "V4"], 3, [(True, True)]), "hele run zonder fouten")
-    for _k in [*_nep, *_nep_stukken, *_nep_kal, *_nep_rvs]:
+    for _k in [*_nep, *_nep_stukken, *_nep_kal, *_nep_rvs, *_nep_eu]:
         for _p in uitvoer.OUT.glob("*.json"):
             _p.unlink()
         _run()
@@ -585,6 +587,14 @@ gelijk([b["id"] for b in zaken.kies_vervolg([_brief("4", "2026-09-01", "Voortgan
                                              _brief("3", "2026-03-10", "Appreciatie moties"), _brief("5", "2026-04-01", " Uitvoering  moties ")], "2026-03-03")],
        ["D5", "D4"], "vervolg: na de stemming, oudste eerst")
 gelijk(zaken.kies_vervolg([{"Nummer": "9", "Onderwerp": "Zonder document", "GestartOp": "2026-05-01T00:00:00Z", "Document": []}], "2026-03-03"), [], "vervolg: zonder document")
+
+# voorstellen van de Commissie die een EU-wet wijzigen: aangenomen telt niet meer (via de procedure of het voorstel zelf), delen van een voorstel zijn er één
+_v = lambda c, x, d, p, t="": {"c": c, "x": x, "d": d, "p": p, "t": t}
+gelijk({c: [(x["celex"], x["titel"]) for x in l] for c, l in europa.lopend([
+    _v("32000L0060", "52025PC0001", "2025-01-01", "A"), _v("32000L0060", "52026PC0002", "2026-01-01", "B", "Nieuw  voorstel"), _v("32008L0098", "52025PC0003", "2025-02-01", "C"),
+    _v("32008L0098", "52025PC0004(01)", "2025-03-01", "D"), _v("32008L0098", "52025PC0004(02)", "2025-03-01", "D", "Omnibus"), _v("32008L0098", "52025PC0004", "2025-03-01", "D"),
+    _v("32008L0098", "52025SC0009", "2025-03-01", "D")], {"C", "52025PC0001"}).items()},
+    {"32000L0060": [("52026PC0002", "Nieuw voorstel")], "32008L0098": [("52025PC0004", "Omnibus")]}, "EU: lopende voorstellen")
 
 print("\n".join(fouten) if fouten else "pipelinetest: goed")
 sys.exit(1 if fouten else 0)

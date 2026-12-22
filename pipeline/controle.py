@@ -91,6 +91,28 @@ def mijlpalen(items, stukken, vandaag):
     return zonder, nieuwer, oud
 
 
+def eu_wetgeving(docs, europa, weg, vandaag):
+    """EU-wetgeving (groep eu in data/kerndocumenten.json) naast wat EUR-Lex geeft (data/tk/europa.json): een latere omzettingsdatum, een aangenomen
+    voorstel, een nieuwe handeling over Nederland en een verlopen of oud plan. Klopt een melding niet: de sleutel erachter in data/niet-relevant.json."""
+    uit, bekend = [], {c for d in docs for c in d.get("celex", [])}
+    grens = (datetime.fromisoformat(vandaag) - timedelta(days=BRON_DAGEN)).date().isoformat()
+    for d in docs:
+        eigen = {t["datum"] for t in d.get("termijnen", []) if t.get("omzetting")}
+        for c in d.get("celex", []) if eigen else []:
+            uit += [f"{d['titel']}: EUR-Lex noemt een nieuwe omzettingsdatum, {x} (`eu:{c}:{x}`)" for x in europa.get("omzetting", {}).get(c, []) if x > max(eigen) and f"eu:{c}:{x}" not in weg]
+        aangenomen = [a for c in d.get("celex", []) for a in europa.get("voorstellen", {}).get(c, {}).get("aangenomen", [])]
+        if d["soort"] == "Voorstel" and aangenomen:
+            uit.append(f"{d['titel']}: het voorstel is aangenomen ({', '.join(aangenomen)}); maak er een richtlijn of verordening van")
+        for p in d.get("plan", []):
+            if verlopen(p.get("datum"), vandaag):
+                uit.append(f"{d['titel']}: plan verlopen, {p['datum']} {netjes(p['tekst'])}")
+            elif max(p["brondatum"], p.get("gecontroleerd") or "") < grens:
+                uit.append(f"{d['titel']}: plan langer dan {BRON_DAGEN} dagen niet gecontroleerd, {netjes(p['tekst'])} (bron {p['brondatum']})")
+    uit += [f"Nieuwe handeling over Nederland: {x['datum']} {netjes(x['titel'])} (`eu:{x['celex']}`)" for x in europa.get("nederland", [])
+            if x["celex"] not in bekend and f"eu:{x['celex']}" not in weg]
+    return uit
+
+
 def meta_van_gisteren(nu):
     """meta.json zoals die een dag geleden in git stond; None als de geschiedenis of het bestand er niet is."""
     git = lambda *a: subprocess.run(["git", *a], cwd=ROOT, capture_output=True, text=True).stdout.strip()
@@ -156,6 +178,9 @@ def main(uitvoer):
 
     m_zonder, m_nieuwer, m_oud = mijlpalen(items, lees("data/tk/stukken.json"), vandaag)
 
+    eu = eu_wetgeving([d for d in lees("data/kerndocumenten.json")["documenten"] if d["groep"] == "eu"], lees("data/tk/europa.json"),
+                      set(lees("data/niet-relevant.json")["sleutels"]), vandaag)
+
     urls = sorted({u for f in ("agenda", "kerndocumenten")
                    for u in re.findall(r'"(https?://[^"\s]+)"', (ROOT / f"data/{f}.json").read_text(encoding="utf-8"))})
     with ThreadPoolExecutor(4) as pool:
@@ -174,6 +199,7 @@ def main(uitvoer):
         blok("Mijlpalen zonder volledige bron (niet op de site)", m_zonder),
         blok("Mijlpalen: nieuwere brief, lees na en zet daarna gecontroleerd", m_nieuwer),
         blok(f"Mijlpalen: bron langer dan {BRON_DAGEN} dagen niet gecontroleerd", m_oud),
+        blok("EU-wetgeving", eu),
         blok(f"Dode links ({len(urls)} gecontroleerd)", links("dood")),
         blok("Links die niet te controleren waren", links("onbekend")),
     ])
@@ -202,6 +228,13 @@ def test():
     z, n, o = mijlpalen([{**b, "titel": "A", "zoek": ["bonaire"], "kamerstuk": "36169"}, {"titel": "B"},
                          {**b, "titel": "C", "zoek": ["bonaire"], "gecontroleerd": "2026-12-08"}, {**b, "titel": "D", "brondatum": "2026-01-01"}], st, "2026-12-09")
     assert z == ["None B"] and len(n) == 2 and "(l1)" in n[0] and "(l4)" in n[1] and o == ["None D (bron 2026-01-01)"], (z, n, o)
+    eu = [{"titel": "A", "soort": "Richtlijn", "celex": ["32000L0001"], "termijnen": [{"datum": "2027-01-01", "omzetting": True}], "plan": [
+              {"tekst": "p1", "datum": "2026-11", "brondatum": "2026-10-01"}, {"tekst": "p2", "datum": None, "brondatum": "2026-01-01"},
+              {"tekst": "p3", "datum": "2027-Q1", "brondatum": "2026-01-01", "gecontroleerd": "2026-12-01"}]},
+          {"titel": "B", "soort": "Voorstel", "celex": ["52025PC0001"]}, {"titel": "C", "soort": "Richtlijn", "celex": ["32000L0002"]}]
+    uit = eu_wetgeving(eu, {"omzetting": {"32000L0001": ["2026-01-01", "2028-01-01"], "32000L0002": ["2028-01-01"]}, "voorstellen": {"52025PC0001": {"aangenomen": ["32026L0009"]}},
+                            "nederland": [{"celex": c, "datum": "2026-12-20", "titel": "T"} for c in ("32026D0001", "32026D0002", "32000L0001")]}, {"eu:32026D0002"}, "2026-12-22")
+    assert len(uit) == 5 and all(w in u for w, u in zip(("2028-01-01", "p1", "p2", "aangenomen", "eu:32026D0001"), uit)), uit
     assert netjes("a@b [x](y)\n<i>") == "a@​b \\[x\\](y) \\<i\\>"
     print("controle: goed")
 

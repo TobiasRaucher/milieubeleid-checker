@@ -15,7 +15,7 @@ Wat er wordt opgehaald en waarom: pipeline/CLAUDE.md. In het kort, per actieve s
     andere documentsoorten (documenten.py), teksten van moties en amendementen (teksten.py)
 
 Dit bestand heeft de volgorde van de stappen; wat er gebeurt als een stap mislukt, staat in uitvoer.py.
-Eén stap opnieuw: python3 pipeline/fetch_tk.py --begrotingen | --teksten | --rapporten | --toezeggingen
+Eén stap opnieuw: python3 pipeline/fetch_tk.py --begrotingen | --teksten | --rapporten | --toezeggingen | --europa
 
 Documentatie API: https://opendata.tweedekamer.nl
 """
@@ -25,6 +25,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import bron
+import europa
 import kalender
 import kamerstuk
 import raadvanstate
@@ -233,6 +234,8 @@ def main():
     n["aantalPetities"] = bewaar("petities.json", "petities", petities, start)
     # 17. de dinsdagen in de plenaire zaal (data/tk/plenair.json); oud: de video's van de vorige run
     bewaar("plenair.json", "plenair", plenaire_dinsdagen, start, vorige("plenair.json"))
+    # 18. voorstellen die de EU-wetten op de site wijzigen (data/tk/europa.json), één keer per dag
+    bewaar("europa.json", "EUR-Lex", europa.europa, vorige("europa.json"))
     FOUTEN.extend(f"afgekapt na {p} pagina's, er is meer: {v}" for v, p in bron.AFGEKAPT)
     # aantallen: wat nu in de bestanden staat; een mislukte stap laat de vorige data staan en staat in fouten
     schrijf("meta.json", {
@@ -242,7 +245,7 @@ def main():
         "uitgesloten": uitgesloten,
         "teksten": teksten_telling,
         "fouten": FOUTEN,
-        "bron": "Tweede Kamer open data (gegevensmagazijn.tweedekamer.nl); Eerste Kamer en Staatsblad via officielebekendmakingen.nl; ontwerpen via de Wetgevingskalender en internetconsultatie.nl",
+        "bron": "Tweede Kamer open data (gegevensmagazijn.tweedekamer.nl); Eerste Kamer en Staatsblad via officielebekendmakingen.nl; ontwerpen via de Wetgevingskalender en internetconsultatie.nl; voorstellen voor EU-wetten via EUR-Lex",
     })
     log(f"Klaar: {len(zaken_lijst)} zaken, {len(act_lijst)} activiteiten, {len(FOUTEN)} fouten")
 
@@ -257,6 +260,10 @@ def alleen_toezeggingen():
     log(f"Klaar: {len(tz)} toezeggingen")
 
 
+def alleen_europa():
+    print(bewaar("europa.json", "EUR-Lex", europa.europa, []), "velden,", len(FOUTEN), "fouten")
+
+
 def alleen_rapporten():
     lijst = json.loads((uitvoer.OUT / "stukken.json").read_text(encoding="utf-8"))
     stukken.rapporten_uit_inhoud(lijst, uitvoer.OUT / "rapportcheck.json")
@@ -264,7 +271,9 @@ def alleen_rapporten():
 
 
 if __name__ == "__main__":
-    if "--toezeggingen" in sys.argv:
+    if "--europa" in sys.argv:
+        alleen_europa()
+    elif "--toezeggingen" in sys.argv:
         alleen_toezeggingen()
     elif "--rapporten" in sys.argv:
         alleen_rapporten()

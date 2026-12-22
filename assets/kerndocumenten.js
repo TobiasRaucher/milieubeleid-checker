@@ -2,7 +2,9 @@
    Laadt na tabel.js en document.js, voor wetgeving.js. */
 (function () {
   "use strict";
-  const { S, esc, extLink, fmtKort, lijstBlok, nl, onthoud } = window.MRKern;
+  const { S, VANDAAG, bronSpan, esc, extLink, fmtKort, hoofd, lijstBlok, motiesEnAmendementen, isVervangen, nl, onderwerpZin, onthoud, stukHref, uniek } = window.MRKern;
+  const { EU_GROEPEN, EU_STATUS, comNummer, euHerzien, euNoemt, euTermijn, euZoektekst } = window.MRRegels;
+  const { EUR_LEX, dagNL, motieHref, stukSoort, typeNaam } = window.MRTags;
   const { docKnop, docRegel, mlinks } = window.MRDocument;
   const { kolomPagina, leegCel, opVolgorde, tagFilter, tagKolom } = window.MRTabel;
   /* ---------- Kerndocumenten (#documenten) ----------
@@ -25,6 +27,7 @@
   const kdKenmerk = (k) => String(k || "").replace(/^Kamerstuk /, "").replace(/^(\d+) ([A-Z]+)$/, "$1-$2");
   const kdBron = (url) => { try { const h = new URL(url).hostname.replace(/^www\./, ""); return h === "tweedekamer.nl" ? "Bekijk op tweedekamer.nl" : `Bekijk op ${h}`; } catch (e) { return "Bekijk het document"; } };
   function kerndocDef(groep) {
+    if (groep === "eu") return EU_DEF;
     const K = kdData();
     const tagsKd = (d, TH) => TH.kerndoc(d);
     const groepLabel = new Map(K.groepen.map((g) => [g.id, g.label]));
@@ -69,6 +72,68 @@
       ${lijstBlok(eerder.length === 1 ? "Eerdere editie" : `Eerdere edities (${nl(eerder.length)})`, eerder.map(ed))}
       ${mlinks(docKnop({ ...d, id: d.document, link: d.url }, "Bekijk het origineel", ""), `${extLink(d.url, kdBron(d.url))}${(d.links || []).map((l) => extLink(l.url, l.tekst)).join("")}`)}`;
   }
+  /* ---------- EU-wetgeving (#kerndocumenten/eu, sinds 22 dec 2026) ----------
+     De EU-wetten waar Nederland zich aan moet houden, per soort (EU_GROEPEN). Wat er in Nederland nog loopt: S.regels.euStand();
+     lopende voorstellen van de Commissie: data/tk/europa.json (pipeline/europa.py). */
+  const euOpen = (d) => S.regels.euStand(d, VANDAAG), herzien = (d) => euHerzien(d, S.data.europa);
+  const euStap = (o) => (o.stap ? `${o.status} (${o.stap})` : o.status);
+  // "Richtlijn (EU) 2024/1799" -> "(EU) 2024/1799": de soort staat er al voor
+  const euNummer = (d) => d.kenmerk.replace(/^(Richtlijn|Verordening|Besluit|Aanbeveling) /, "");
+  function euTermijnCel(d) {
+    const t = euTermijn(d, euOpen(d), VANDAAG);
+    if (!t) return leegCel("Geen termijn die nog loopt");
+    return t.gemist ? `<span class="badge termijn alarm" title="${esc(hoofd(t.tekst))}; er loopt in Nederland nog een voorstel">${fmtKort(t.datum)}</span>` : `<span title="${esc(hoofd(t.tekst))}">${fmtKort(t.datum)}</span>`;
+  }
+  const EU_DEF = {
+    tab: "kerndocumenten/eu", titel: "EU-wetgeving", hint: "Zoek op naam of nummer",
+    voet: "EU-wetten over milieu waar Nederland zich aan moet houden, met de hand gekozen; bij besluiten en adviezen alleen die over Nederland. Een richtlijn zet Nederland om in eigen regels, een verordening geldt direct. Nu in Nederland: wetsvoorstellen, AMvB's en plannen die nog lopen en die de EU-wet in hun titel noemen of er met de hand aan zijn gekoppeld. Een rode EU-termijn is verstreken terwijl het Nederlandse voorstel nog loopt. Wordt herzien: voorstellen van de Europese Commissie die nog niet zijn aangenomen, uit EUR-Lex.",
+    geenPagina: true, eenheid: "EU-wetten", knopLabel: "Details", gedeeld: ["onderwerp"],
+    rijen: () => S.regels.euWetten(VANDAAG), groep: (d) => EU_GROEPEN.find(([s]) => s === d.soort)[1],
+    datum: () => "", sleutel: (d) => d.id, // zonder datum laat tabelVolgorde de volgorde van euWetten() staan
+    zoektekst: (d) => euZoektekst(d, S.data.europa),
+    filters: {
+      onderwerp: tagFilter((d, TH) => TH.kerndoc(d)),
+      soort: { label: "Soort", csv: (d) => d.kenmerk, waarden: (d) => [d.soort], orde: opVolgorde(EU_GROEPEN.map(([s]) => s)), tekst: (v) => esc(v) },
+      status: { label: "Nu in Nederland", csv: (d) => euOpen(d).map(euStap).join(", "), waarden: (d) => { const s = uniek(euOpen(d).map((o) => o.status)); return s.length ? s : [""]; }, orde: opVolgorde(EU_STATUS), tekst: (v) => esc(v || "Geen besluit bekend") },
+      herzien: { label: "Wordt herzien", csv: (d) => herzien(d).map((v) => comNummer(v.celex)).join(", "), waarden: (d) => [herzien(d).length ? "Ja" : "Nee"], orde: opVolgorde(["Ja", "Nee"]), tekst: (v) => esc(v) },
+    },
+    kolommen: [
+      { titel: true, kop: "Wet", thCls: "ond", tdCls: "ond", tekst: (d) => d.titel },
+      { filter: "soort", tdCls: "ministerie", cel: (d) => `${esc(d.type || d.soort)}<span class="cel-staart">${esc(euNummer(d))}</span>` },
+      { filter: "status", tdCls: "uitslag", cel: (d) => {
+        const o = euOpen(d), meer = o.length > 1 ? `en nog ${o.length - 1}` : "";
+        return o.length ? `${esc(o[0].status)}<span class="cel-staart">${esc([o[0].stap, meer].filter(Boolean).join(", "))}</span>` : leegCel("Geen besluit bekend");
+      } },
+      { kop: "EU-termijn", tdCls: "datum", cel: euTermijnCel },
+      { filter: "herzien", tdCls: "datum", cel: (d) => { const v = herzien(d); return v.length ? `${fmtKort(v[0].datum)}<span class="cel-staart">${esc(comNummer(v[0].celex))}${v.length > 1 ? `, en nog ${v.length - 1}` : ""}</span>` : leegCel("Geen lopend voorstel"); } },
+      tagKolom((d, TH) => TH.kerndoc(d)),
+    ],
+    detail: euDetail,
+  };
+  // moties, amendementen, Kamerbrieven, Kamervragen, vergaderingen en toezeggingen die de EU-wet in hun titel of tekst noemen, nieuwste eerst: [datum, soort, tekst, adres]
+  function euInKamer(d) {
+    const noemt = euNoemt(d), uit = [];
+    for (const z of motiesEnAmendementen()) if (!isVervangen(z) && noemt(z.onderwerp)) uit.push([z.gestartOp, z.soort, onderwerpZin(z), motieHref(z)]);
+    for (const x of S.data.stukken) if (noemt(x.onderwerp || x.titel)) uit.push([x.datum, stukSoort(x), x.onderwerp || x.titel, stukHref(x)]);
+    for (const a of S.data.activiteiten) if (a.Datum && noemt(a.Onderwerp)) uit.push([dagNL(new Date(a.Datum)), typeNaam(a.Soort), a.Onderwerp, `#agenda/a-${a.Nummer}`]);
+    for (const t of S.data.toezeggingen) if (S.TH.alle.toezegging(t).length && noemt(t.tekst)) uit.push([t.datum.slice(0, 10), "Toezegging", t.tekst.replace(/\s+/g, " "), `#toezeggingen?open=${encodeURIComponent(t.nummer)}`]);
+    return uit.sort((a, b) => b[0].localeCompare(a[0]));
+  }
+  function euDetail(d) {
+    const open = euOpen(d), kamer = euInKamer(d), kort = (t) => (t.length <= 160 ? t : t.slice(0, 161).replace(/[,;:]?\s\S*$/, "") + " …");
+    const dag = (x) => (x ? `<span class="datum">${fmtKort(x)}</span> ` : "");
+    const stand = (o) => (o.plan ? `${o.plan === d.standpunt ? "" : `${esc(o.status)}: `}${extLink(o.adres, o.tekst)}${o.plan.bron ? `${o.datum ? `, ${fmtKort(o.datum)}` : ""} (${bronSpan(o.plan)})` : `, ${fmtKort(o.datum)}`}` : `${esc(euStap(o))}: <a href="${esc(o.adres)}">${esc(kort(hoofd(o.tekst)))}</a>`);
+    return `<p>${esc(d.type || d.soort)} <span class="mono">${esc(euNummer(d))}</span></p>
+      ${lijstBlok(/^(Richtlijn|Verordening)$/.test(d.soort) ? "Verplicht" : "Inhoud", [esc(d.verplicht)])}
+      ${lijstBlok("EU-termijn", (d.termijnen || []).map((t) => `${dag(t.datum)}${esc(t.tekst)}${t.bron ? ` (${bronSpan(t)})` : ""}`))}
+      ${lijstBlok("Nu in Nederland", open.length ? open.map(stand) : [`<span class="muted">Geen wetsvoorstel, AMvB of plan gevonden dat nog loopt</span>`])}
+      ${lijstBlok("Kamerbrief", (d.bronnen || []).map((b) => `${dag(b.datum)}${extLink(b.url, b.tekst)}`))}
+      ${lijstBlok("Wordt herzien", herzien(d).map((v) => `${dag(v.datum)}${extLink(EUR_LEX(v.celex), comNummer(v.celex))} <span class="muted">${esc(euVoorstelTitel(v.titel))}</span>`))}
+      ${lijstBlok("In de Kamer", kamer.slice(0, 5).map(([datum, soort, tekst, adres]) => `${dag(datum)}${esc(soort)}: <a href="${esc(adres)}">${esc(kort(hoofd(tekst)))}</a>`))}
+      ${mlinks(kamer.length ? `<a class="knop" href="#zoeken?q=${encodeURIComponent(d.titel.replace(/ \(.*$/, ""))}">Zoek in heel milieuradar</a>` : "", extLink(d.url, d.celex ? "Bekijk op EUR-Lex" : kdBron(d.url)))}`;
+  }
+  // de officiële titel zonder "Voorstel voor een RICHTLIJN VAN HET EUROPEES PARLEMENT EN DE RAAD"
+  const euVoorstelTitel = (t) => { const s = (t || "").replace(/^Voorstel voor (?:een )?(?:richtlijn|verordening|besluit) van (?:het europees parlement en )?(?:van )?de raad\s*/i, ""); return s.length <= 200 ? s : s.slice(0, 201).replace(/[,;:]?\s\S*$/, "") + " …"; };
   // de groep uit het adres (#kerndocumenten/<groep>); onbekend of leeg: de eerste
   function kdGroep() {
     const tabs = kdTabs(), gevraagd = location.hash.slice(1).split("?")[0].split("/")[1];

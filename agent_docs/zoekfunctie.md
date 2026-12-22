@@ -6,7 +6,7 @@
   amendementen, stukken (ook titels van bijlagen), Kameractiviteiten, toezeggingen, de agenda en kerndocumenten
   (zonder verborgen groepen). Vergaderingen linken naar de Agenda, toezeggingen naar `#toezeggingen`.
   Moties, amendementen, Kamerbrieven en Kamervragen linken (sinds 23 nov 2026) naar hun rij op de eigen lijstpagina,
-  opengeklapt (`?open=`; Kamervragen op de sleutel van de rij: de vraag, anders het eerste antwoord). Kerndocumenten nog naar de bron.
+  opengeklapt (`?open=`; Kamervragen op de sleutel van de rij: de vraag, anders het eerste antwoord). Kerndocumenten nog naar de bron, EU-wetten naar hun rij.
 - Sinds 19 nov 2026 ook de volledige tekst van moties en amendementen (veld `volledig`, gewicht 0,5, zonder de vaste zinnen
   "De Kamer," enz.). `data/tk/teksten.json` (1,3 MB) laadt pas bij de eerste zoekopdracht; tot dan zoekt de index zonder
   teksten en daarna wordt hij opnieuw gebouwd (`zoekIndex()` in zoekpagina.js). De zoektest leest de teksten wel.

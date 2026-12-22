@@ -5,7 +5,7 @@ Geldt naast de root `CLAUDE.md`. Selectie aanpassen gebeurt in `config.json`, no
 ## Sectoren (`config.json`, `sectoren`)
 
 - Zeven sectoren: `klimaat-energie`, `water-adaptatie`, `natuur-stikstof-landbouw`, `circulair-vervuiling`, `ruimte-mobiliteit`, `financien`, `europa`.
-- `europa` (sinds 7 dec 2026): alleen activiteiten van de commissie EU met Eurocommissaris Hoekstra en de Raad Algemene Zaken (deregulering, sinds 15 dec 2026); EU-documenten komen later.
+- `europa` (sinds 7 dec 2026): alleen activiteiten van de commissie EU met Eurocommissaris Hoekstra en de Raad Algemene Zaken (deregulering, sinds 15 dec 2026); EU-wetten staan op een eigen pagina (`europa.py`).
   Sectoren bepalen wat de pipeline ophaalt; de site gebruikt thema's (zie `assets/CLAUDE.md`).
 - Per sector:
 
@@ -195,6 +195,13 @@ Twee soorten items in één lijst: met `kamerstuk` (de consultatie bij een gevol
   (de kalender ruimt niet op: een Klimaatwet-fiche uit 2022 staat er nog als lopend).
 - `zelfde()` herkent hetzelfde besluit aan kenmerkende woorden in de titel. Zo hoort een voorhangbrief bij zijn ontwerp (`brieven`) en is er één rij.
 - Staat een ontwerp er toch dubbel of gaat het niet over milieubeleid: zet `kalender:<id>` in `data/niet-relevant.json`.
+
+## EU-wetten (`data/tk/europa.json`, stap 18, sinds 22 dec 2026, `europa.py`)
+
+- Bron: EUR-Lex (CELLAR, SPARQL, zonder sleutel) voor de CELEX-nummers van groep `eu` in `data/kerndocumenten.json`. Eén keer per dag (zo'n 30 seconden), of opnieuw als er wetten bij komen. Hoogstens 45 nummers per vraag.
+- `herzien`: voorstellen (CELEX met `PC`) sinds juni 2024 die een wet wijzigen en nog niet zijn aangenomen. Aangenomen blijkt uit een handeling in dezelfde procedure, of een die het voorstel vaststelt
+  (de methaanverordening hing niet aan de procedure). Een ingetrokken voorstel blijft staan.
+- `voorstellen`, `omzetting` en `nederland` (handelingen met Nederland in de titel sinds 2026) zijn alleen voor `controle.py`: `eu_wetgeving()` meldt wat in de lijst moet worden aangepast.
 
 ## Dinsdagen in de plenaire zaal (`data/tk/plenair.json`, stap 17, sinds 15 dec 2026)
 

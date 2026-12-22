@@ -206,7 +206,7 @@ ontbreekt; voetnoten in een kaartje bij het cijfer; vanaf 3 tussenkoppen een inh
   Onderaan "Mogelijk gerelateerd": Kamervragen die het Kamerstuknummer of de (citeer)titel noemen (nu nog geen enkele).
 - Geldende wetten: de kerndocumentgroep met `"pagina": "wetgeving"` (Wettelijk kader), via `wettenDef()`. Elke wet in de titel
   van een wetsvoorstel is vet (`wetDelen()`, `wetTitel()`): Nederlandse wetten linken naar die rij (`geldendeWet()`: op titel of `alias`),
-  EU-recht naar EUR-Lex (CELEX berekend uit soort en nummer; zonder nummer via `EU_NAMEN`). EU-recht staat niet op Geldende wetten.
+  EU-recht naar EUR-Lex (CELEX berekend uit soort en nummer; zonder nummer via `EU_NAMEN`). EU-recht staat niet op Geldende wetten maar op EU-wetgeving; "Gaat over" linkt daarheen als de wet er een rij heeft.
   Een nieuwe Nederlandse wet in een titel: rij toevoegen in `data/kerndocumenten.json` (groep `wet`), BWBR-nummer controleren.
 - "Gaat over" (`S.regels.verwijzingen()` kiest, `gaatOverHtml()` in kern.js tekent) staat bovenaan elke uitgeklapte tabelrij (`rijDetail()` in `tabel.js`, uit de tekst
   van de titelcel) en in de uitgeklapte Agenda. Naast wetten en EU-recht ook kerndocumenten
@@ -266,12 +266,12 @@ ontbreekt; voetnoten in een kaartje bij het cijfer; vanaf 3 tussenkoppen een inh
 ## Kerndocumenten (`#kerndocumenten/<groep>`)
 
 - Tabelpatroon (`kerndocDef()`/`kerndocumentenPagina()`), een pagina per groep (sinds 17 nov 2026): Kabinetsplannen, Begrotingen,
-  Rapporten, Rechtspraak, met het `label` van de groep als titel. Onbekende of lege groep: de eerste (`kdGroep()`).
+  Rapporten, EU-wetgeving, Rechtspraak, met het `label` van de groep als titel. Onbekende of lege groep: de eerste (`kdGroep()`).
   Een nieuwe groep in `data/kerndocumenten.json` moet ook in `KOLOMMEN` (tabel.js), anders staat ze niet in het menu.
 - Kolommen: Document, Soort, (op Begroting) Hoofdstuk, Uitgever, Onderwerp, Kenmerk, Datum. Per reeks één rij
   (nieuwste editie); eerdere edities, links en "Bekijk het origineel" in de uitgeklapte rij (`kdDetail()`). Begrotingen en
   jaarverslagen: een rij per hoofdstuk. Onderwerp per hoofdstuk: `HOOFDSTUK_TAGS` in `tags.js`.
-- Groepen met `"verborgen": true` (Europese Unie) staan nergens, ook niet op themapagina's of in zoeken
+- Groepen met `"verborgen": true` (nu geen) staan nergens, ook niet op themapagina's of in zoeken
   (`MRTags.kerndocumenten()` laat ze weg).
 - Links openen de pagina op tweedekamer.nl, nooit `downloads/document`:
   - Kamerstukken: `kamerstukken/detail?id=<zaak>&did=<D-nummer>` (zonder `id` geeft de Kamer "Pagina niet gevonden");
@@ -281,6 +281,16 @@ ontbreekt; voetnoten in een kaartje bij het cijfer; vanaf 3 tussenkoppen een inh
 - `data/kerndocumenten.json` (handmatig): titel, soort, uitgever, datum, url, officieel `kenmerk` (Kamerstuk, D-nummer,
   ECLI, BWBR of CELEX), `reeks` (bundelt edities), `tags` (slugs uit `TAGS`). `MRTags.kerndocumenten()` voegt het samen met
   `data/tk/begrotingen.json`.
+
+### EU-wetgeving (`#kerndocumenten/eu`, sinds 22 dec 2026)
+
+- `EU_DEF` en `euDetail()` in `kerndocumenten.js`; de regels in `regels.js`. 137 rijen uit `data/kerndocumenten.json` (groep `eu`, met de hand; velden in `_uitleg`), onder een kop per soort (`EU_GROEPEN`,
+  `def.groep` in `bindTabel()`), wat in Nederland nog loopt voorop (`euWetten()`). De link naar EUR-Lex volgt uit `celex[0]` (`EUR_LEX` in `tags.js`).
+- Nu in Nederland (`euStand()`): wetsvoorstellen zonder uitslag, ontwerpen en AMvB's die de EU-wet noemen (`euNoemt()`: nummer, titel, `alias` of afkorting) of in `bij` staan, plus `plan` en `standpunt` met de hand.
+  Niets gevonden: een streepje "Geen besluit bekend". Een `alias` telt ook voor "Gaat over" en "In de Kamer": kies geen woord dat iets anders kan betekenen ("derogatie", "landbouwhuisdieren").
+- EU-termijn (`euTermijn()`): rood is een verstreken datum met `omzetting: true` terwijl er nog een wetsvoorstel, ontwerp of AMvB loopt; anders de eerstvolgende datum, anders de laatste.
+- Wordt herzien (`euHerzien()`): `data/tk/europa.json`. In de uitgeklapte rij ook de vijf nieuwste stukken uit de Kamer die de wet noemen (`euInKamer()`).
+- Themapagina: één regel (`themaEu()` in app.js) met `kort` per wet, tot de regel vol is, en "en n meer" naar het tabblad; volgt de gekozen tags.
 
 ## Overzicht (`#overzicht`)
 

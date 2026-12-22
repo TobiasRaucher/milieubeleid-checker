@@ -125,7 +125,7 @@
   // shortcut: titels als "Goedkeuring van het Verdrag ..." blijven zonder vet
   const WET_RE = /([A-Z][^,()]*?)(?=,|(?<!-) en | in verband| ter | tot | ten | voor | om | met | teneinde | betreffende | houdende | inzake | vanwege |\s*\(|\s*$)/y, CITEER_RE = /\(([^()]*wet[^()]*)\)\s*$/i;
   // Nederlandse wetten linken naar Geldende wetten, EU-recht naar EUR-Lex; de rest van de titel linkt naar het wetsvoorstel (Tobias, 24 nov 2026)
-  const eurLex = (celex) => `https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:${celex}`;
+  const eurLex = MRTags.EUR_LEX;
   // EU-recht dat titels zonder nummer noemen
   const EU_NAMEN = [[/Nitraatrichtlijn/, "31991L0676"], [/Gasrichtlijn/, "32009L0073"], [/richtlijn milieuaansprakelijkheid/, "32004L0035"], [/Europese klimaatwet/, "32021R1119"],
     [/verordening ontbossingsvrije grondstoffen en producten/, "32023R1115"], [/herziening van de richtlijn luchtkwaliteit/, "32024L2881"], [/herziening van de Richtlijn industriële emissies/, "32024L1785"],
@@ -210,10 +210,39 @@
     return uit.sort((a, b) => a[0] - b[0]);
   }
 
+  /* ---------- EU-wetgeving (#kerndocumenten/eu) ---------- */
+  const EU_GROEPEN = [["Richtlijn", "Richtlijnen"], ["Verordening", "Verordeningen"], ["Voorstel", "Voorstellen"], ["Besluit", "Besluiten over Nederland"], ["Advies", "Aanbevelingen en adviezen aan Nederland"]];
+  const EU_STATUS = ["Wetsvoorstel in behandeling", "Wetsvoorstel in voorbereiding", "AMvB in voorbereiding", "Plan in voorbereiding", "Kabinetsstandpunt", ""];
+  // noemt een titel deze EU-wet: het nummer ("2024/1799", oud "91/676"), een andere naam (hele woorden) of de afkorting (precies zo geschreven).
+  // Wat een voorstel alleen meeneemt ("... en tot wijziging van Verordening ...") telt niet.
+  const EU_STAART = /,? (?:en )?tot (?:wijziging|intrekking|vervanging) van (?:de )?(?:richtlijn|verordening).*$/i;
+  function euNoemt(d) {
+    const veilig = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/['’]/g, "['’]").replace(/\s+/g, "\\s+");
+    const nummers = (d.celex || []).map((c) => /^3(\d{4})[A-Z](\d+)$/.exec(c)).filter(Boolean).flatMap(([, j, n]) => { const k = String(+n); return [`${j}/${k}`, `${k}/${j}`, ...(j < "2000" ? [`${j.slice(2)}/${k}`] : [])]; });
+    const naam = new RegExp(`(?<![\\wë])(?:${[d.titel.replace(/ \(.*$/, ""), ...(d.alias || [])].map(veilig).join("|")})(?![\\wë])`, "i");
+    const nr = nummers.length && new RegExp(`(?<![\\d/])(?:${nummers.join("|")})(?!\\d)`), afk = (d.afkorting || "").length >= 3 && new RegExp(`(?<![\\wë])${veilig(d.afkorting)}(?![\\wë])`);
+    return (titel) => { const t = (titel || "").replace(EU_STAART, ""); return naam.test(t) || !!(nr && nr.test(t)) || !!(afk && afk.test(t)); };
+  }
+  // "52025PC0981" -> "COM(2025) 981"
+  const comNummer = (celex) => celex.replace(/^5(\d{4})PC0*(\d+).*$/, "COM($1) $2");
+  // lopende voorstellen van de Commissie die deze wet wijzigen (europa: data/tk/europa.json), nieuwste eerst
+  const euHerzien = (d, europa) => [...new Map((d.celex || []).flatMap((c) => (europa?.herzien || {})[c] || []).map((v) => [v.celex, v])).values()].sort((a, b) => b.datum.localeCompare(a.datum));
+  // waarop een EU-wet te vinden is (tabel en zoekfunctie), met de nummers van de lopende voorstellen; "omnibus" bij een voorstel dat regels vereenvoudigt
+  const euZoektekst = (d, europa) => [d.titel, d.kort, d.afkorting, ...(d.alias || []), d.type, d.soort, d.kenmerk, d.verplicht, ...(d.termijnen || []).map((t) => t.tekst), ...(d.plan || []).map((p) => p.tekst),
+    ...euHerzien(d, europa).map((v) => `${comNummer(v.celex)}${/vereenvoudig|administratieve lasten/i.test(v.titel) ? " omnibus" : ""}`)].filter(Boolean).join(" ");
+  // de datum in de kolom EU-termijn: verstreken omzetting zolang er in Nederland nog een voorstel loopt (gemist), anders de eerstvolgende, anders de laatste
+  function euTermijn(d, open, vandaag) {
+    const t = [...(d.termijnen || [])].sort((a, b) => MRTags.sortKey(a.datum).localeCompare(MRTags.sortKey(b.datum))), voorbij = (x) => MRTags.sortKey(x.datum) < vandaag;
+    const gemist = open.some((o) => o.status !== "Plan in voorbereiding" && o.status !== "Kabinetsstandpunt") && t.find((x) => x.omzetting && voorbij(x));
+    return gemist ? { ...gemist, gemist: true } : t.find((x) => !voorbij(x)) || t.at(-1) || null;
+  }
+
   // "Gaat over" bij een titel: de wetten, het EU-recht en de kerndocumenten erin als rijen { tekst, adres, extern }, op volgorde in de titel.
   // reeksen: { wetten, docs } (kerndoc() in maak); zelf: het adres van de rij waar het in staat (geen link naar jezelf); elk adres één keer
   function verwijzingen(titel, reeksen, zelf) {
-    const t = (titel || "").replace(/\s+/g, " ").trim(), gehad = new Set(), wetten = wetDelen(t, reeksen.wetten);
+    const eu = new Map(reeksen.docs.filter((d) => d.groep === "eu").flatMap((d) => (d.celex || []).map((c) => [eurLex(c), `#kerndocumenten/eu?open=${encodeURIComponent(d.id)}`])).reverse());
+    const t = (titel || "").replace(/\s+/g, " ").trim(), gehad = new Set();
+    const wetten = wetDelen(t, reeksen.wetten).map(([i, n, adres, waar]) => (eu.has(adres) ? [i, n, eu.get(adres), "EU-wetgeving"] : [i, n, adres, waar]));
     return [...wetten, ...docDelen(t, reeksen.docs, wetten)].sort((a, b) => a[0] - b[0])
       .filter(([, , adres]) => adres && adres !== zelf && !gehad.has(adres) && gehad.add(adres))
       .map(([i, n, adres, waar]) => ({ tekst: t.slice(i, n), adres, extern: waar === "EUR-Lex" }));
@@ -518,6 +547,26 @@
       const reeksen = MRTags.kerndocReeksen(alle);
       return { alle, groepen, reeksen, verwijs: { wetten: reeksen.filter((d) => d.groep === "wet"), docs: reeksen.filter((d) => tabs.has(d.groep)) } };
     })();
+    // EU-wetgeving: wat er in Nederland nog loopt bij een EU-wet: { status, stap, datum, tekst, adres }. Afgeronde wetsvoorstellen tellen niet mee.
+    const _eu = new Map();
+    function euStand(d, vandaag) {
+      if (_eu.has(d.id)) return _eu.get(d.id);
+      const noemt = euNoemt(d), bij = new Set(d.bij || []);
+      const past = (x, nr) => bij.has(nr) || [x.titel, x.opschrift, x.onderwerp].some((t) => t && noemt(t));
+      const wet = (status) => (x) => ({ status, stap: wetStatus(x, vandaag), datum: x.gestartOp, tekst: /wet\b/i.test(x.citeertitel || "") ? x.citeertitel : x.titel, adres: `#wetgeving/${x.ontwerp ? x.id : x.dossiers[0]?.nummer}` });
+      const uit = [
+        ...zaken.filter((z) => /wetgeving/i.test(z.soort) && !AFGEDAAN.includes(wetStatus(z, vandaag)) && past(z, String(z.dossiers[0]?.nummer))).map(wet(EU_STATUS[0])),
+        ...ontwerpen("Wet").filter((x) => past(x, x.id)).map(wet(EU_STATUS[1])),
+        ...ontwerpen("Amvb").filter((x) => past(x, x.id)).map((x) => ({ status: EU_STATUS[2], stap: ontwerpFase(x, vandaag).toLowerCase().replace("raad van state", "Raad van State"), datum: x.datum, tekst: x.titel, adres: `#amvbs/${x.id}` })),
+        ...(d.plan || []).filter((p) => !p.datum || MRTags.sortKey(p.datum) >= vandaag).map((p) => ({ status: EU_STATUS[3], stap: "", datum: p.datum, tekst: p.tekst, adres: p.url, plan: p })),
+        ...(d.standpunt ? [{ status: EU_STATUS[4], stap: "", datum: d.standpunt.datum, tekst: d.standpunt.tekst, adres: d.standpunt.url, plan: d.standpunt }] : []),
+      ];
+      _eu.set(d.id, uit);
+      return uit;
+    }
+    // de EU-wetten op volgorde van de tabel: per soort, wat in Nederland nog loopt voorop, dan op naam
+    const euWetten = (vandaag) => kerndoc().reeksen.filter((d) => d.groep === "eu").sort((a, b) => EU_GROEPEN.findIndex(([s]) => s === a.soort) - EU_GROEPEN.findIndex(([s]) => s === b.soort)
+      || !euStand(a, vandaag).length - !euStand(b, vandaag).length || a.titel.localeCompare(b.titel, "nl"));
     const verwijzingenVan = (titel, zelf) => verwijzingen(titel, kerndoc().verwijs, zelf);
 
     let _sam = null;
@@ -709,7 +758,8 @@
     let voorhangRijen = null;
     // wetten ("Wet") en AMvB's ("Amvb") die het kabinet voorbereidt (data/tk/kalender.json), in de vorm van een zaak, zodat de tabellen ze gewoon tonen.
     // Voorhangbrieven over hetzelfde besluit horen erbij (nieuwste eerst) en zijn dan geen eigen rij
-    const ontwerpen = (soort) => (data.kalender || []).filter((x) => x.soort === soort).map((x) => {
+    const ontwerpen = (soort) => (_ontwerpen[soort] ||= maakOntwerpen(soort)).slice(), _ontwerpen = {};
+    const maakOntwerpen = (soort) => (data.kalender || []).filter((x) => x.soort === soort).map((x) => {
       const brieven = (data.stukken || []).filter((s) => x.brieven.includes(s.id)).sort((a, b) => b.datum.localeCompare(a.datum));
       const datum = [x.datum, brieven[0]?.datum].filter(Boolean).sort().at(-1) || null;
       return { ...x, ontwerp: true, nummer: x.id, soort: "Wetgeving", onderwerp: x.titel, indieners: [], dossiers: [], brieven, datum, gestartOp: datum };
@@ -724,7 +774,7 @@
       }).map((x) => ({ ...x, voorhang: true, onderwerp: (x.onderwerp || x.titel).replace(/^Voorhang\s+/i, "").replace(/^./, (c) => c.toUpperCase()) }));
     })();
 
-    return { wetStb, wetAdvies, wetActiviteiten, wetFase, wetFaseDatums, wetStatus, wetStappen, ingediendBij, motiesBij, stemStand, rijVan, dossiers, dossierHref, netBinnen, geschiedenis, samenvattingVan, kerndoc, verwijzingen: verwijzingenVan, tijdlijn, stemItems, komend, aangevraagd, overzichtAct, overzichtLink, tweeminuten, voorhang, ontwerpen };
+    return { wetStb, wetAdvies, wetActiviteiten, wetFase, wetFaseDatums, wetStatus, wetStappen, ingediendBij, motiesBij, stemStand, rijVan, dossiers, dossierHref, netBinnen, geschiedenis, samenvattingVan, kerndoc, verwijzingen: verwijzingenVan, tijdlijn, stemItems, komend, aangevraagd, overzichtAct, overzichtLink, tweeminuten, voorhang, ontwerpen, euStand, euWetten };
   }
 
   // De weken van de Agenda ([maandag, dagen], in volgorde) als koppen: opeenvolgende weken zonder items in hetzelfde reces zijn er samen één
@@ -745,5 +795,5 @@
     return reces.naam + (begin && eind ? ` ${dag(reces.van)} t/m ${dag(reces.tot)}` : begin ? ` vanaf ${dag(reces.van)}` : eind ? ` t/m ${dag(reces.tot)}` : "");
   }
 
-  return { maak, DICTUM, weekKoppen, recesNaam, amvbFase, ONTWERP_FASEN, VOORHANG_DAGEN, soortTekst, commissieWaarden, COMMISSIES_VAST, ENKELVOUD, vervaltAangehouden, naReces, recesOp, volgordeKey, opK, stemTabellen, kamerstukkenVan, plusDagen, tijdNL, actTijd, commissieNaam, tkActLink, tkPlenair, wetDelen, docDelen, verwijzingen, ANTWOORD_TERMIJN, dagenTot, VERVOLG, vervolgStand, TOEZEGGING_STATUS, toezeggingStand, vraagStand, zonderVoorletters, GEEN_ANTWOORD, isVraag, isBrief, vraagRijen, stukRij, WET_FASEN, WET_STAPPEN, AFGEDAAN };
+  return { maak, EU_GROEPEN, EU_STATUS, euNoemt, euTermijn, euHerzien, euZoektekst, comNummer, DICTUM, weekKoppen, recesNaam, amvbFase, ONTWERP_FASEN, VOORHANG_DAGEN, soortTekst, commissieWaarden, COMMISSIES_VAST, ENKELVOUD, vervaltAangehouden, naReces, recesOp, volgordeKey, opK, stemTabellen, kamerstukkenVan, plusDagen, tijdNL, actTijd, commissieNaam, tkActLink, tkPlenair, wetDelen, docDelen, verwijzingen, ANTWOORD_TERMIJN, dagenTot, VERVOLG, vervolgStand, TOEZEGGING_STATUS, toezeggingStand, vraagStand, zonderVoorletters, GEEN_ANTWOORD, isVraag, isBrief, vraagRijen, stukRij, WET_FASEN, WET_STAPPEN, AFGEDAAN };
 });

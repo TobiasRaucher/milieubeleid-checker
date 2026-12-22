@@ -220,7 +220,8 @@
     let rows = [];
     const n = def.kolommen.length;
     // lange lijsten krijgen een kop per maand, tenzij bijna elke rij een eigen maand heeft (Wetgeving)
-    const perMaand = alle.length >= 100 && alle.length >= 5 * uniek(alle.map((z) => (def.datum(z) || "").slice(0, 7))).length;
+    // def.groep(rij): de naam van de groep waar een rij onder staat, in plaats van de maand (EU-wetgeving); rijen() staat dan al op groep
+    const perMaand = !def.groep && alle.length >= 100 && alle.length >= 5 * uniek(alle.map((z) => (def.datum(z) || "").slice(0, 7))).length;
     const wisAlles = () => { st.q = ""; $("#wq").value = ""; for (const k of Object.keys(def.filters)) st[k] = []; toepassen(); };
     const w = { filters: def.filters, st, rijen: alle, past: (z, behalve) => tabelPast(def, st, z, behalve),
       zoek: (q) => { st.q = q; toepassen(); }, zet: (k, vs) => { st[k] = vs; toepassen(); }, wis: () => wisAlles() };
@@ -229,6 +230,7 @@
       const grens = st.richting === "desc" && def.datum ? grensIndex(rows.map(def.datum)) : -1;
       const maand = (z) => (z ? (def.datum(z) || "").slice(0, 7) : null);
       $("#mbody").innerHTML = rows.map((z, i) => (i === grens ? `<tr class="grens"><td colspan="${n}">${GRENS_LABEL}</td></tr>` : "")
+        + (def.groep && def.groep(z) !== (rows[i - 1] && def.groep(rows[i - 1])) ? `<tr class="maand"><th colspan="${n}" scope="rowgroup">${esc(def.groep(z))}</th></tr>` : "")
         + (perMaand && maand(z) !== maand(rows[i - 1]) ? `<tr class="maand"><th colspan="${n}" scope="rowgroup">${maand(z) ? esc(hoofd(fmtDatum(maand(z)))) : "Zonder datum"}</th></tr>` : "")
         + `<tr class="row" data-i="${i}">${def.kolommen.map((c) => tabelCel(def, c, z)).join("")}</tr>`).join("")
         || `<tr><td colspan="${n}" class="empty">${tabelGefilterd(def, st) ? nietsGevonden(`Geen ${def.eenheid} met deze filters`, st.q) : `Geen ${def.eenheid} gevonden`}</td></tr>`;
@@ -326,7 +328,7 @@
     { naam: "Vanuit het kabinet", paginas: [["kerndocumenten/kabinet", "Kabinetsplannen"], ["kerndocumenten/begroting", "Begrotingen"], ["brieven", "Kamerbrieven"], ["toezeggingen", "Toezeggingen"]] },
     { naam: "Vanuit de Kamer", paginas: [["vragen", "Kamervragen"], ["verzoeken", "Commissievragen"], ["initiatiefnotas", "Initiatiefnota's"]] },
     // Debatten en Gesprekken staan niet in het menu (Tobias, 12 dec 2026): #debatten en #gesprekken blijven bereikbaar tot ze in Agenda, Geweest opgaan
-    { naam: "Achtergrond en inbreng", paginas: [["kerndocumenten/rapporten", "Rapporten"], ["positionpapers", "Position papers"], ["kerndocumenten/rechtspraak", "Rechtspraak"], ["petities", "Petities"]] },
+    { naam: "Achtergrond en inbreng", paginas: [["kerndocumenten/rapporten", "Rapporten"], ["kerndocumenten/eu", "EU-wetgeving"], ["positionpapers", "Position papers"], ["kerndocumenten/rechtspraak", "Rechtspraak"], ["petities", "Petities"]] },
   ];
   const kolomVan = (sleutel) => KOLOMMEN.find((k) => k.paginas.some(([r]) => r === sleutel));
   // Een pagina van een kolom (KOLOMMEN): de titel is de naam van de kolom, de schakelaar met zijn pagina's als tabs staat op de titelrij. Alle tabs van de kolom staan er altijd, ook als ze leeg zijn;

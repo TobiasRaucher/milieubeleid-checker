@@ -33,6 +33,7 @@
     meta: ["data/tk/meta.json", {}],
     stemmingen: ["data/tk/stemmingen.json", {}],
     wetstukken: ["data/tk/wetstukken.json", {}],
+    europa: ["data/tk/europa.json", {}],
     ...Object.fromEntries(["zaken", "activiteiten", "stukken", "toezeggingen", "begrotingen", "verzoeken", "positionpapers", "verslagen", "initiatiefnotas", "amvbs", "petities", "plenair", "kalender"].map((n) => [n, [`data/tk/${n}.json`, []]])),
   };
   async function init() {
@@ -472,6 +473,16 @@
       <p>Een item krijgt een onderwerp als een van deze termen in de titel staat, ook als deel van een langer woord, of als het bij een Kamerstukdossier over dat onderwerp hoort.</p>
       ${tags.map(regel).join("")}</details>`;
   }
+  // de EU-wetten bij een thema of de gekozen tags in één regel onder de tags: wat in Nederland nog loopt voorop, tot de regel vol is
+  function themaEu(keuze, alle) {
+    const wetten = S.regels.euWetten(VANDAAG).filter((d) => S.TH.alle.kerndoc(d).some((t) => keuze.includes(t)));
+    if (!wetten.length) return "";
+    const loopt = (d) => !S.regels.euStand(d, VANDAAG).length, toon = [];
+    // shortcut: gemeten in tekens (13 px, 1200 px breed); meet de regel zelf als er een breedte bij komt
+    let tekens = 0;
+    for (const d of wetten.sort((a, b) => loopt(a) - loopt(b))) { tekens += d.kort.length + 4; if (tekens > 130) break; toon.push(d); }
+    return `<p class="wp-meta themaeu"><span>EU-wetgeving</span>${toon.map((d) => `<a href="${alle}&open=${encodeURIComponent(d.id)}">${esc(d.kort)}</a>`).join("")}${wetten.length > toon.length ? `<a href="${alle}">en ${nl(wetten.length - toon.length)} meer</a>` : ""}</p>`;
+  }
   function themaDetail(slug) {
     const t = THEMAS.find((x) => x.slug === slug);
     if (!t) return `<h1>Onderwerp niet gevonden</h1><p class="themas-intro">Er is geen onderwerp "${esc(slug)}". <a href="#onderwerpen">Naar alle onderwerpen</a></p>`;
@@ -487,7 +498,7 @@
     const heeft = (param, id) => delen.find((d) => d.param === param)?.def().rijen().some((r) => r.id === id);
     if (gevraagd === "kamervragen" && q.open && !heeft("kamervragen", q.open[0]) && heeft("verzoeken", q.open[0])) gevraagd = "verzoeken";
     // tot 22 dec 2026 stonden alle kerndocumenten samen onder Achtergrond
-    if (gevraagd === "kerndocumenten") gevraagd = delen.find((d) => /^(rapporten|kabinet|begroting|rechtspraak)$/.test(d.param) && (!q.open || heeft(d.param, q.open[0])))?.param || "";
+    if (gevraagd === "kerndocumenten") gevraagd = delen.find((d) => /^(rapporten|kabinet|begroting|rechtspraak|eu)$/.test(d.param) && (!q.open || heeft(d.param, q.open[0])))?.param || "";
     const actief = delen.find((d) => d.param === gevraagd) || null, groep = groepen.find((g) => g.delen.includes(actief)), tijdlijn = gevraagd === "tijdlijn";
     const href = (param) => { const v = themaVraag(param, keuze, slug); return `#onderwerpen/${esc(slug)}${v ? "?" + v : ""}`; };
     const schak = `<nav class="schakelaar" aria-label="Onderdelen van dit thema">
@@ -498,7 +509,7 @@
     const rij = tags.length > 1 ? `<div class="themarij" role="group" aria-label="Kies onderwerpen">${tags.map((x) => `<button type="button" class="chip" data-ktag="${esc(x.slug)}" aria-pressed="${gekozen.includes(x)}">${esc(x.label)}</button>`).join("")}</div>` : "";
     const kop = `${kruimel([["Onderwerpen", "#onderwerpen"]])}
       <h1>${esc(t.label)}</h1>
-      <p class="themas-intro">${esc(t.description)}</p>${themaTermen(gekozen.length ? gekozen : tags)}${rij}`;
+      <p class="themas-intro">${esc(t.description)}</p>${themaTermen(gekozen.length ? gekozen : tags)}${rij}${themaEu(keuze, href("eu"))}`;
     const naam = gekozen.length ? gekozen.map((x) => x.label).join(", ") : t.label;
     if (actief) {
       const basis = actief.def();
@@ -535,7 +546,7 @@
         <p>Deze site volgt het Nederlandse milieubeleid in de Tweede Kamer: van wetsvoorstellen, moties en stemmingen tot Kamerbrieven, Kamervragen, begrotingen en rapporten. Alle fracties krijgen evenveel ruimte en er staat geen eigen oordeel op.</p>
         <h3>Hoe het werkt</h3>
         <ul>
-          <li><b>Automatisch:</b> op werkdagen haalt een script overdag elk uur de nieuwste stukken, stemmingen en vergaderingen op uit de <a href="https://opendata.tweedekamer.nl">open data van de Tweede Kamer</a>. Stukken van de Eerste Kamer en het Staatsblad komen van <a href="https://www.officielebekendmakingen.nl">officielebekendmakingen.nl</a>, ontwerpen van wetten en AMvB's van de <a href="https://wetgevingskalender.overheid.nl">Wetgevingskalender</a> en <a href="https://www.internetconsultatie.nl">internetconsultatie.nl</a>. Vaste trefwoorden en Kamerstukdossiers bepalen wat over milieubeleid gaat; daardoor kan er iets ontbreken.</li>
+          <li><b>Automatisch:</b> op werkdagen haalt een script overdag elk uur de nieuwste stukken, stemmingen en vergaderingen op uit de <a href="https://opendata.tweedekamer.nl">open data van de Tweede Kamer</a>. Stukken van de Eerste Kamer en het Staatsblad komen van <a href="https://www.officielebekendmakingen.nl">officielebekendmakingen.nl</a>, ontwerpen van wetten en AMvB's van de <a href="https://wetgevingskalender.overheid.nl">Wetgevingskalender</a> en <a href="https://www.internetconsultatie.nl">internetconsultatie.nl</a>, en voorstellen om EU-wetten te wijzigen van <a href="https://eur-lex.europa.eu">EUR-Lex</a>. Vaste trefwoorden en Kamerstukdossiers bepalen wat over milieubeleid gaat; daardoor kan er iets ontbreken.</li>
           <li><b>Onderwerpen en dossiers:</b> een <a href="#onderwerpen">onderwerp</a> is een indeling van milieuradar zelf, ook op basis van trefwoorden en Kamerstukdossiers. Een <a href="#dossiers">dossier</a> is de officiële indeling van de Kamer.</li>
           <li><b>Met AI:</b> Claude vat een deel van de debatten samen, op basis van automatische transcripten van <a href="https://gehoord.de/beraadslagingen">gehoord.de</a>. Daar kunnen fouten in zitten: luister na via de links en citeer de Handelingen. Claude beoordeelt ook welke bijlagen bij Kamerbrieven als <a href="#kerndocumenten/rapporten">rapport</a> op de site komen en zoekt de mijlpalen op.</li>
           <li><b>Mijlpalen:</b> verwachte consultaties, besluiten en termijnen in de <a href="#agenda">agenda</a> zijn geen eigen voorspelling. Bij elke mijlpaal staat de bron.</li>

@@ -8,7 +8,7 @@ const lees = (p) => JSON.parse(fs.readFileSync(path.join(__dirname, "..", p), "u
 const D = {
   debatten: lees("data/debatten.json").debatten, zaken: lees("data/tk/zaken.json"),
   stukken: lees("data/tk/stukken.json"), verzoeken: lees("data/tk/verzoeken.json"), activiteiten: lees("data/tk/activiteiten.json"), agenda: lees("data/agenda.json").items, toezeggingen: lees("data/tk/toezeggingen.json"),
-  kerndocumenten: lees("data/kerndocumenten.json"), begrotingen: lees("data/tk/begrotingen.json"), rapporten: lees("data/rapporten.json"), kalender: lees("data/tk/kalender.json"), teksten: lees("data/tk/teksten.json"),
+  kerndocumenten: lees("data/kerndocumenten.json"), begrotingen: lees("data/tk/begrotingen.json"), rapporten: lees("data/rapporten.json"), kalender: lees("data/tk/kalender.json"), europa: lees("data/tk/europa.json"), teksten: lees("data/tk/teksten.json"),
   T: T.maak(lees("data/tags.json")),
 };
 const z = Z.maak(D, lees("data/zoeksynoniemen.json"));
@@ -18,6 +18,13 @@ const TESTS = [
   ["bonaire", "klimaatzaak bonaire", 2],
   // kerndocumenten
   ["kev", "klimaat- en energieverkenning", 3],
+  // EU-wetgeving: op naam, afkorting, andere naam en nummer
+  ["nitraatrichtlijn", "nitraatrichtlijn", 3],
+  ["red iii", "richtlijn hernieuwbare energie", 10],
+  ["ets2", "ets2", 5],
+  ["verpakkingenverordening", "verpakkingenverordening", 2],
+  ["just transition fund", "fonds voor een rechtvaardige transitie", 3],
+  ["2024/1799", "richtlijn recht op reparatie", 3],
   // rapporten (bijlagen bij Kamerbrieven, data/rapporten.json)
   ["ibo woningvoorraad", "eindrapport ibo energietransitie", 3],
   ["rli zorg voor water", "zorg voor water", 3],
@@ -107,9 +114,10 @@ for (const [q, test] of SOORT_TESTS) {
 const TH = T.tagsVoor(D.T, D);
 const getagd = D.zaken.find((x) => TH.zaak(x).length);
 // documentsoorten: één lijst (tags.js); daarbuiten alleen vergaderingen, eigen mijlpalen en toezeggingen
-const SOORTEN = ["Wetsvoorstel", "AMvB", "Amendement", "Motie", "Kabinetsplan", "Begroting", "Kamerbrief", "Kamervraag", "Commissievraag", "Rapport", "Wet", "Rechtspraak", "Schriftelijk overleg", "Dossier"];
+const SOORTEN = ["Wetsvoorstel", "AMvB", "Amendement", "Motie", "Kabinetsplan", "Begroting", "Kamerbrief", "Kamervraag", "Commissievraag", "Rapport", "Wet", "Rechtspraak", "EU-wetgeving", "Schriftelijk overleg", "Dossier"];
 const extra = [
   ["documentsoorten volgens de lijst", () => z.docs.filter((d) => !["agenda", "debatten", "toezeggingen"].includes(d.cat)).every((d) => SOORTEN.includes(d.soort.replace(/, Eerste Kamer$/, "")))],
+  ["EU-wet opent op de site; omnibus en COM-nummer vinden de wet die wordt herzien", () => { const eu = (v) => z.zoek(v).resultaten.filter((r) => r.doc.soort === "EU-wetgeving"); return eu("kaderrichtlijn water")[0]?.doc.link === "#kerndocumenten/eu?open=eu-krw" && eu("omnibus").length > 3 && eu("COM(2025) 986").length > 0; }],
   ["zoekresultaat heeft dezelfde onderwerpen als de site", () => { const r = z.zoek(getagd.nummer).resultaten.find((x) => x.doc.id === "zaak:" + getagd.nummer); return r && r.doc.tags.join() === TH.zaak(getagd).join(); }],
   ["Eerste Kamer-brief onder Kamerbrieven", () => { const x = D.stukken.find((s) => s.kamer); return z.zoek("kamerbrief " + x.id).resultaten.some((r) => r.doc.id === "stuk:" + x.id && r.doc.menu === "kamerbrieven"); }],
   ["pvv stikstof herkent PVV", () => z.zoek("pvv stikstof").wieOpties[0]?.k === "f:pvv"],

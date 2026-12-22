@@ -292,6 +292,24 @@ const data = { zaken: lees("data/tk/zaken.json"), activiteiten: lees("data/tk/ac
   is(celexVan("Wijziging van de Wet milieubeheer ter uitvoering van Verordening (EG) nr. 1907/2006, Verordening (EU) nr. 168/2013, richtlijn 2018/2002 en Richtlijn 98/70/EG"),
     ["#wetgeving/wetten?open=wm", "32006R1907", "32013R0168", "32018L2002", "31998L0070"], "wetDelen en CELEX");
 }
+// EU-wetgeving: welke titel een EU-wet noemt, de termijn in de tabel, lopende voorstellen, en de link in "Gaat over" naar de eigen rij
+{
+  const rep = { id: "eu-reparatie", groep: "eu", soort: "Richtlijn", titel: "Richtlijn recht op reparatie", alias: ["recht op reparatie"], celex: ["32024L1799"], tags: [],
+    termijnen: [{ datum: "2030-12-31", tekst: "doel" }, { datum: "2026-10-01", tekst: "tweede deel", omzetting: true }, { datum: "2026-07-31", tekst: "omzetting", omzetting: true }] };
+  const nitraat = R.euNoemt({ titel: "Nitraatrichtlijn (mest)", celex: ["31991L0676"], afkorting: "RED" });
+  is(["Uitvoering van richtlijn 91/676/EEG", "wijziging van de nitraatrichtlijn", "RED III", "red het klimaat", "Nitraatrichtlijnen", "Verordening (EU) 2024/1 en tot wijziging van Richtlijn 91/676/EEG", "Richtlijn 191/676"].map(nitraat),
+    [true, true, true, false, false, false, false], "euNoemt");
+  const wet = { status: "Wetsvoorstel in behandeling" }, plan = { status: "Plan in voorbereiding" };
+  is([[wet], [plan], []].map((open) => { const t = R.euTermijn(rep, open, "2026-12-22"); return [t.datum, !!t.gemist]; }), [["2026-07-31", true], ["2030-12-31", false], ["2030-12-31", false]], "euTermijn");
+  is([R.euTermijn(rep, [wet], "2026-07-31").gemist, R.euTermijn({}, [wet], "2026-07-31")], [undefined, null], "euTermijn: op de dag zelf niet gemist, zonder termijnen leeg");
+  const europa = { herzien: { "32024L1799": [{ celex: "52025PC0002", datum: "2025-01-01", titel: "Vereenvoudiging" }, { celex: "52026PC0100", datum: "2026-01-01", titel: "" }] } };
+  is([R.euHerzien(rep, europa).map((v) => R.comNummer(v.celex)), R.euHerzien({}, europa), /COM\(2025\) 2 omnibus/.test(R.euZoektekst(rep, europa))], [["COM(2026) 100", "COM(2025) 2"], [], true], "euHerzien en euZoektekst");
+  const zaak = (nummer, uitslag, onderwerp) => ({ nummer: "Z" + nummer, soort: "Wetgeving", uitslag, onderwerp, titel: onderwerp, gestartOp: "2026-01-01", besluiten: [], indieners: [], dossiers: [{ nummer }] });
+  const r = R.maak({ config: {}, stukken: [], activiteiten: [], stemmingen: {}, kalender: [], zaken: [zaak(1, "in behandeling", "Implementatie van richtlijn (EU) 2024/1799"), zaak(2, "verworpen", "Wet recht op reparatie"), zaak(3, "in behandeling", "Iets anders"), zaak(4, "in behandeling", "Nog iets")],
+    kerndocumenten: { groepen: [{ id: "eu", label: "EU-wetgeving" }], documenten: [{ ...rep, bij: ["4"], plan: [{ tekst: "Voorbij", datum: "2026-11" }, { tekst: "Komt nog", datum: "2027-Q1" }] }] } });
+  is(r.euStand(r.euWetten("2026-12-22")[0], "2026-12-22").map((o) => [o.status, o.adres || o.tekst]), [["Wetsvoorstel in behandeling", "#wetgeving/1"], ["Wetsvoorstel in behandeling", "#wetgeving/4"], ["Plan in voorbereiding", "Komt nog"]], "euStand");
+  is(r.verwijzingen("Uitvoering van richtlijn (EU) 2024/1799 en Richtlijn 2008/98/EG").map((x) => [x.adres.replace(/.*CELEX:/, ""), x.extern]), [["#kerndocumenten/eu?open=eu-reparatie", false], ["32008L0098", true]], "Gaat over: EU-wet op de site");
+}
 // Kamervragen: termijn van 21 dagen
 {
   const st = (r) => R.vraagStand({ antwoorden: [], uitstel: [], ...r }, "2026-12-02").status;
