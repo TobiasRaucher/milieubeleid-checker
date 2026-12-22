@@ -21,11 +21,11 @@ Een documentpagina staat in `PAGINAS` met `docPagina()`; daarmee is ook elk suba
 - Tabs: Overzicht, Agenda, Onderwerpen, Dossiers en Documenten (menu van vier kolommen met elk een kleine grijze kop en al zijn pagina's eronder, sinds 13 dec 2026; `KOLOMMEN` in tabel.js is de enige bron voor de menuregels en welke regel `aria-current` heeft; de menuregels worden daaruit getekend in `#docmenu`: Wetgevingsproces (Geldende wetten `#wetgeving/wetten`, Wetsvoorstellen `#wetgeving`, Amendementen, Moties, AMvB's `#amvbs`), Vanuit het kabinet (Kabinetsplannen, Begrotingen, Kamerbrieven), Vanuit de Kamer (Kamervragen, Commissievragen `#verzoeken`, Initiatiefnota's), Achtergrond en inbreng (Rapporten, Position papers, Rechtspraak, Petities `#petities`); elke pagina heeft de naam van zijn kolom als `h1` en de pagina's van die kolom als schakelaar op de titelrij (`kolomPagina()` in tabel.js; alle tabs van de kolom staan er altijd, ook lege (sinds 13 dec 2026), bij één pagina geen schakelaar; Debatten en Gesprekken hebben een gewone titel; `#feitelijk` gaat naar `#verzoeken?vorm=Feitelijke%20vragen` (Vorm is daar een filter: Commissieverzoek of Feitelijke vragen); Debatten en Gesprekken staan niet in het menu; het menu opent bij hover (na 100 ms), klik of pijl omlaag; elke routewissel sluit het), dan
   een zoekveld dat altijd zichtbaar is (`/` zet de cursor erin). "Bijgewerkt" (`#stamp`), de bronnen en "Over" staan onder elkaar in de footer (22 dec 2026).
 - Op alle documentpagina's is Documenten actief en heeft de menuregel `aria-current` (`route()`, `kdGroep()`).
-- Alle knoppen, filters, schakelaars en zoekvelden zijn 36 hoog met tekst 16 (`--h-klein`, sinds 22 dec 2026; DESIGN.md, "Controls"); er is één `.schakelaar`.
+- Alle knoppen, filters, schakelaars en zoekvelden zijn 36 hoog met tekst 16 (`--h-klein`, sinds 22 dec 2026; DESIGN.md, "Controls"); er is één `.schakelaar`; zijn bosgroene vlak glijdt naar de nieuwe keuze (`MutationObserver` op `#view` in app.js, 22 dec 2026: een schakelaar wordt herkend aan zijn naam en opties).
 - Elke AI-samenvatting (Agenda, Debatten) heeft `samStempel(d)` (kern.js) direct boven de tekst.
 - Tab-aanduiding glijdt mee (`.tab-glij`, `zetGlij()`). `--kop-h` wordt door app.js gezet (tabelkop blijft onder de kop staan).
 - Een klik op een tab begint bovenaan; terug/vooruit herstelt de scrollpositie. Knop "terug naar boven", laadskelet in
-  `index.html`, foutmelding als de data niet laadt. Lijsttitels (`.ltitel`) in inkt met onderstreping bij aanwijzen.
+  `index.html`, foutmelding als de data niet laadt. Een onbekend adres toont "Pagina niet gevonden" (`NIET_GEVONDEN` in app.js, 22 dec 2026). Lijsttitels (`.ltitel`) in inkt met onderstreping bij aanwijzen.
 
 ### Oude adressen (worden omgezet)
 
@@ -88,7 +88,7 @@ Filters, zoekterm en volgorde staan in de URL. Regels: DESIGN.md, "Tables".
   plus "+n", alles bij muis op de cel (`tagCel()`).
 - Elke pagina heeft precies een `h1` (de paginatitel; op Agenda en Zoeken alleen voor schermlezers).
 - Kolommen: titel eerst, Onderwerp vlak voor Kamerstuk/Datum. Een klik op de rij of de titel (`rijTitel()`, tekst) klapt de details uit
-  (sinds 23 nov 2026); de bron is een knop of link in de details (`mlinks()`, één bosgroene knop per rij). De uitklapknop
+  (sinds 23 nov 2026); de bron is een knop of link in de details (`mlinks()`, één bosgroene knop per rij; de andere links worden tweede knoppen met `alsKnop()`). Elke `detail()` eindigt met `mlinks()`: `bindTabel()` zet daar de kopieerknop bij. De uitklapknop
   (`button.uitklap` rechts in de titelcel, `c.titel`) is altijd zichtbaar. Alleen een wetsvoorstel heeft een titellink (eigen pagina).
 
 ## Moties en Amendementen (`#moties`, `#amendementen`)
@@ -102,7 +102,7 @@ Filters, zoekterm en volgorde staan in de URL. Regels: DESIGN.md, "Tables".
   "Geen onderwerp". Indiener telt alle indieners; GroenLinks-PvdA telt als PRO (`FRACTIE_ALIAS`).
 - Alleen Datum sorteert (pijltje rechts van het woord). Het zoekveld zoekt ook op Kamerstuknummer; elk woord moet voorkomen, in elke volgorde, zonder accenten (`bevatWoorden()` in `tags.js`, voor alle lijsten en Agenda, 22 dec 2026).
 - "Bekijk op tweedekamer.nl" in de details (`tkUrl`, via het D-nummer; zonder D-nummer een zoeklink op het zaaknummer).
-- Uitgeklapte rij (`motieDetail()`): indiendatum en indieners; de tekst; de stemming (`stemmingBlok()`: balk met voor groen en tegen rood, voor links en tegen rechts met zetels, fracties op alfabet, uit
+- Uitgeklapte rij (`motieDetail()`): indiendatum en indieners; de tekst links en rechts (`.md-raster`, vanaf 1080 breed; 22 dec 2026) de stemming (`stemmingBlok()`: balk met voor groen en tegen rood, voor links en tegen rechts met zetels, fracties op alfabet, uit
   `besluiten[].stemmen`; een fractie die voor én tegen stemde staat in beide met "(verdeeld)"; bij een hoofdelijke stemming telt elke regel als één zetel); "Hoort bij" (`hoortBij()`: wetsvoorstel op de site, "Ingediend bij" met link naar `#agenda/a-<nummer>` (bij een
   tweeminutendebat ook het commissiedebat); "Gestemd"/"Stemming gepland" met link naar de plenaire Stemmingen
   (`vergaderRegels()`), alle moties bij het Kamerstuk); links naar tweedekamer.nl en OpenTK; zaak- en documentnummer als stempel onderaan.
@@ -170,7 +170,7 @@ Rondetafelgesprekken, hoorzittingen, technische briefings en gesprekken (`GESPRE
 
 Knoppen "Bekijk het origineel", "Lees de brief", "Lees de vragen", "Lees het antwoord" (`docKnop()`) en documentlinks in lijsten
 (`docRegel()`, sinds 24 nov 2026: bijlagen, antwoorden, uitstel, eerdere edities, stukken van een wet; met het woord Download als link ernaast) openen een venster (`toonDocument()`): pdf met pdf.js, Word met docx-preview en JSZip (beide in `vendor/`, pas geladen bij openen),
-rechtstreeks uit het gegevensmagazijn (`Document/<docId>/resource`; CORS staat open, een iframe niet).
+rechtstreeks uit het gegevensmagazijn (`Document/<docId>/resource`; CORS staat open, een iframe niet). Tijdens het laden staat er een leeg A4-blad (`.dv-laden`).
 Word (sinds 24 nov 2026, `DOCX_OPTIES`, `docxVooraf()`, `wordGrafiek()`, `docxHerstel()`, `wordExtra()`): lettertype, grootte, vet, cursief, onderstreept en uitlijning
 uit het document. `docxVooraf()` haalt vóór het tekenen het eastAsia-lettertype weg (docx-preview gebruikt dat als gewoon lettertype) en
 vervangt grafieken door een merkteken; `wordGrafiek()` tekent die als svg (alleen lijngrafieken). `kopVooraf()` zet merktekens bij paginanummers en zwevende kaders (briefhoofd);
@@ -315,5 +315,5 @@ Zie `agent_docs/zoekfunctie.md`.
 ## Vaste adressen en delen (sinds 15 dec 2026)
 
 - Elke rij van een tabelpagina heeft een eigen pagina `#<tab>/<sleutel>` (`itemPagina()` via `kolomPagina()` in tabel.js; `itemHref(def, z)`, of `def.pagina` bij moties, amendementen, wetsvoorstellen en Kamervragen). Kerndocumenten en Geldende wetten niet (`geenPagina`).
-- "Kopieer link" (en "Delen" als de browser dat kent; `deelKnoppen()` in kern.js) rechts op de metaregel van een eigen pagina en onder elke uitgeklapte rij.
+- "Kopieer link" (en "Delen" als de browser dat kent; `deelKnoppen()` in kern.js) rechts op de metaregel van een eigen pagina en als laatste in de knoppenrij van een uitgeklapte rij: alleen een icoon, het woord schuift eruit bij aanwijzen of focus; `kopieer()` meldt het resultaat onder in beeld (`meld()`, 22 dec 2026).
 - Interne links (Net binnen, zoeken, Agenda) blijven de rij in de lijst openen (`?open=`; Tobias, 15 dec 2026). Geen uitlegzin per soort onder de titel (geprobeerd en weg, 15 dec 2026). CSV-export staat in de wacht.

@@ -234,13 +234,11 @@
       const aan = uit.wie && uit.wie.k === w.k;
       return `<button type="button" class="chip" data-zwie="${esc(w.k)}" aria-pressed="${aan}" title="Alleen items waarbij ${esc(w.label)} indiener, vragensteller of spreker is">Alleen ${esc(w.label)}${w.fractie ? ` <span class="n">${esc(w.fractie)}</span>` : ""}</button>`;
     }).join("");
+    const periodeOpen = !!el.querySelector(".facet[open]"); // blijft open na een keuze, zoals elk filter
     el.innerHTML = `
       <div class="zfilterrij">
         <div class="schakelaar" role="group" aria-label="Soort resultaat">
           ${ZOEK_CATS.map(([c, l]) => `<button type="button" data-zcat="${c}" aria-pressed="${cat === c}" ${!tel[c] && c ? "disabled" : ""}>${esc(l)} <span class="n">${nl(tel[c])}</span></button>`).join("")}
-        </div>
-        <div class="schakelaar" role="group" aria-label="Periode">
-          ${ZOEK_PERIODES.map(([p, l]) => `<button type="button" data-zperiode="${p}" aria-pressed="${periode === p}">${esc(l)}</button>`).join("")}
         </div>
       </div>
       <div class="zoekkop">
@@ -253,11 +251,15 @@
             ${los.length ? ` Zoek ook op ${los.map((x) => `<button type="button" class="linkknop" data-zzet='${esc(JSON.stringify({ q: x.q, cat: "" }))}'>${esc(x.q)}</button> (${nl(x.n)})`).join(" of ")}.` : ""}</p>
           ${wieChips ? `<div class="agendamodus" role="group" aria-label="Persoon of fractie">${wieChips}</div>` : ""}
         </div>
+        <details class="facet${periodeOpen ? " al-open" : ""}"${periodeOpen ? " open" : ""}>
+          <summary>${periode ? `<span class="facet-n">${esc(ZOEK_PERIODES.find(([p]) => p === periode)[1])}</span>` : "Periode"}</summary>
+          <div class="facet-menu rechts" role="radiogroup" aria-label="Periode">${ZOEK_PERIODES.map(([p, l]) => `<label><input type="radio" name="zperiode" value="${p}"${periode === p ? " checked" : ""}><span>${esc(l)}</span></label>`).join("")}</div>
+        </details>
       </div>
       ${lijst.length ? blokken : leeg()}`;
     const houdFocus = (sel) => { const b = $(sel); if (b) b.focus({ preventScroll: true }); };
     el.querySelectorAll("[data-zcat]").forEach((b) => b.addEventListener("click", (e) => { e.preventDefault(); zetZoek({ cat: b.dataset.zcat }); houdFocus(`button[data-zcat="${b.dataset.zcat}"]`); }));
-    el.querySelectorAll("[data-zperiode]").forEach((b) => b.addEventListener("click", () => { zetZoek({ periode: b.dataset.zperiode }); houdFocus(`[data-zperiode="${b.dataset.zperiode}"]`); }));
+    el.querySelector(".facet").addEventListener("change", (e) => { zetZoek({ periode: e.target.value }); houdFocus("[name=zperiode]:checked"); });
     el.querySelectorAll("[data-zwie]").forEach((b) => b.addEventListener("click", () => { const k = b.dataset.zwie; zetZoek({ wie: uit.wie && uit.wie.k === k ? "" : k }); houdFocus(`[data-zwie="${k}"]`); }));
     el.querySelectorAll("[data-zzet]").forEach((b) => b.addEventListener("click", () => { const w = JSON.parse(b.dataset.zzet); if (w.q != null) $("#zoekveld").value = w.q; zetZoek(w); }));
     const meer = $("#zmeer"); if (meer) meer.addEventListener("click", () => { S.zoekMax += 30; renderZoekResultaten(); });

@@ -10,7 +10,7 @@
     : esc(i.tijd || "") + (i.tijd && i.eind ? `<span class="tl-eind">–${esc(i.eind)}</span>` : "");
   const { dagNL, korteTitel, kamerstuk, tkUrl, motieHref, wetHref, AGENDA_TYPES, AGENDA_TYPE_GROEP, agendaType } = window.MRTags;
   const { plusDagen, weekKoppen, recesNaam, tijdNL, opK, commissieNaam, soortTekst, commissieWaarden, COMMISSIES_VAST } = window.MRRegels;
-  const { docRegel } = window.MRDocument;
+  const { alsKnop, docRegel } = window.MRDocument;
   const { nlSort, hashQuery, tabelStaat, tabelQuery, tabelPast, tabelGefilterd, werkbalk, tekenWerkbalk, bindWerkbalk, meldAantal, nietsGevonden } = window.MRTabel;
   // alleen de Agenda gebruikt deze
   let _stukId = null;
@@ -167,7 +167,7 @@
   const uitklapBlok = (id, toon, verberg, inhoud, cls = "") => {
     const open = samOpen.has(id);
     if (!open) _inhoud.set("b-" + id, inhoud);
-    return `<button type="button" class="toggle knop${cls}" aria-expanded="${open}" aria-controls="b-${esc(id)}"><span class="pijltje" aria-hidden="true"></span><span class="dicht">Toon ${toon}</span><span class="opn">Verberg ${verberg}</span></button>
+    return `<button type="button" class="toggle knop${cls}" aria-expanded="${open}" aria-controls="b-${esc(id)}"><span class="dicht">Toon ${toon}</span><span class="opn">Verberg ${verberg}</span><span class="pijltje" aria-hidden="true"></span></button>
       <div class="body-wrap"><div class="body" id="b-${esc(id)}">${open ? inhoud() : ""}</div></div>`;
   };
 
@@ -294,7 +294,7 @@
       const ppSec = ppSectie(ppLos(a));
       const zij = `${deelnemers ? `<section><h4>Deelnemers</h4><div class="deelnemers">${deelnemers}</div></section>` : ""}`;
       return `${!inhoud && !ppSec ? `<div class="deelnemers">${deelnemers}</div>` : zij ? `<div class="sam-raster"><div class="sam-hoofd">${inhoud}${ppSec}</div><div class="sam-zij">${zij}</div></div>` : `<div>${inhoud}${ppSec}</div>`}
-          <div class="uitvoet">${a.besluitenlijst ? docRegel(a.besluitenlijst, "Besluitenlijst") : ""}${verslagRegel(a)}${url ? extLink(url, "Bekijk op tweedekamer.nl") : ""}${a.zaal && commissieNaam(a) !== "Plenaire vergadering" ? `<span>Zaal: ${esc(a.zaal)}</span>` : ""}${transcript}</div>`;
+          <div class="uitvoet">${a.besluitenlijst ? docRegel(a.besluitenlijst, "Besluitenlijst") : ""}${verslagRegel(a)}${a.zaal && commissieNaam(a) !== "Plenaire vergadering" ? `<span>Zaal: ${esc(a.zaal)}</span>` : ""}${alsKnop(`${url ? extLink(url, "Bekijk op tweedekamer.nl") : ""}${transcript}`)}</div>`;
     }, " licht");
   }
 
@@ -393,7 +393,7 @@
         ${blok("Agendapunten", agendapunten)}
         ${blok("Deelnemers", deelnemers ? `<div class="deelnemers">${deelnemers}</div>` : "")}
         </div></div>
-        <div class="uitvoet">${verslagRegel({ Nummer: d.activiteit })}${url ? extLink(url, "Bekijk op tweedekamer.nl") : ""}${d.bron ? extLink(d.bron, "Transcript op gehoord.de") : ""}</div>`;
+        <div class="uitvoet">${verslagRegel({ Nummer: d.activiteit })}${alsKnop(`${url ? extLink(url, "Bekijk op tweedekamer.nl") : ""}${d.bron ? extLink(d.bron, "Transcript op gehoord.de") : ""}`)}</div>`;
   }
 
   // Wat elk soort item (i.soort, regels.js) op de Agenda doet; een nieuw soort is een regel hier:

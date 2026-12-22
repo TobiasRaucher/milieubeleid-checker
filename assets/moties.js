@@ -53,10 +53,9 @@
   // pagina: de kop van de pagina noemt indieners en datum al
   function motieDetail(z, pagina = false) {
     const eerste = eersteIndiener(z), door = [eerste, ...z.indieners.filter((i) => i !== eerste)].filter(Boolean).map(naamFractie);
+    // breed genoeg: de tekst links, de stemming en waar hij bij hoort rechts, zoals op de Agenda (Tobias, 22 dec 2026)
     return `${pagina ? "" : `<p>Ingediend ${fmtKort(z.gestartOp)}${door.length ? ` door ${opsomming(door)}` : ""}</p>`}
-      ${tekstBlok(z)}
-      ${stemmingBlok(z)}
-      ${hoortBij(z)}
+      <div class="md-raster"><div>${tekstBlok(z)}</div><div>${stemmingBlok(z)}${hoortBij(z)}</div></div>
       ${mlinks(docKnop({ ...z, id: z.document, titel: z.onderwerp, link: tkUrl(z) }, "Bekijk het origineel", ""), `${extLink(tkUrl(z), "Bekijk op tweedekamer.nl")}${extLink(z.link, "Bekijk op OpenTK")}`)}
       <p class="peil">Zaak ${esc(z.nummer)}${z.document ? ` · document ${esc(z.document)}` : ""}</p>`;
   }

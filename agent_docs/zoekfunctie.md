@@ -29,7 +29,7 @@ Alle keuzes staan in de URL: `#zoeken?q=…&cat=moties&periode=maand&wie=f:pvv`.
 - Volgorde: altijd nieuwste eerst (de keuze "Nieuwste eerst / Beste treffer" is weg, Tobias 18 nov 2026): bovenaan "Komt eraan" (geplande vergaderingen, agenda en geplande stemmingen over
   moties en amendementen zonder uitslag, eerstvolgende eerst, vijf zichtbaar; agenda zonder datum achteraan), daaronder
   "Eerder", per maand.
-- Filterrij: links een kaart met de soorten, rechts een kaart met de periode (Alle jaren, Deze Kamerperiode, Afgelopen maand).
+- Filterrij: een schakelaar met de soorten; daaronder, rechts van de telregel, het filter Periode (`details.facet` met één keuze; 22 dec 2026).
 - Periode: Alle jaren, Deze Kamerperiode (`config.startdatum`), Afgelopen maand; geldt alleen voor wat is geweest.
 - Namen: fracties en Kamerleden of bewindspersonen in de zoekvraag geven een knop "Alleen …" (indiener, vragensteller of
   spreker; GroenLinks-PvdA telt als PRO). Alleen een naam met die knop toont alles van die persoon of fractie.

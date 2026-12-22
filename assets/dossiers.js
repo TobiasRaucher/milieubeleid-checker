@@ -70,8 +70,7 @@
   function dossiersPagina(tijdlijn) {
     const nr = location.hash.slice(1).split("?")[0].split("/")[1];
     if (nr) return dossierPagina(decodeURIComponent(nr), tijdlijn);
-    return tabelPagina(DOSSIER_DEF, `<h1>Dossiers</h1><p>De mappen van de Kamer zelf: alle stukken over één plan of begroting onder één Kamerstuknummer. Zoek je alles over een onderwerp, kijk dan bij <a href="#onderwerpen">Onderwerpen</a>.</p>`, "Officiële Kamerstukdossiers met minstens één bestand op deze site.", "Zoek op titel of Kamerstuknummer", "", false,
-      `<p class="kaartvoet"><a class="knop licht" href="#wetgeving">Wetsvoorstellen</a><a class="knop licht" href="#vragen">Kamervragen (horen niet bij een dossier)</a></p>`);
+    return tabelPagina(DOSSIER_DEF, `<h1>Dossiers</h1><p>De mappen van de Kamer zelf: alle stukken over één plan of begroting onder één Kamerstuknummer. Zoek je alles over een onderwerp, kijk dan bij <a href="#onderwerpen">Onderwerpen</a>. <a href="#wetgeving">Wetsvoorstellen</a> en <a href="#vragen">Kamervragen</a> hebben een eigen pagina.</p>`, "Officiële Kamerstukdossiers met minstens één bestand op deze site.", "Zoek op titel of Kamerstuknummer");
   }
 
   window.MRDossiers = { THEMADELEN, dossiersPagina };

@@ -83,6 +83,24 @@
     }
   }
 
+  // Schakelaars: het bosgroene vlak glijdt van de vorige naar de nieuwe keuze, zoals in de kop (Tobias, 22 dec 2026). Elke schakelaar wordt na
+  // een keuze opnieuw getekend; daarom onthouden we per schakelaar (naam en opties) welke optie gekozen was, alleen zolang hij op de pagina staat.
+  let _gekozen = new Map();
+  new MutationObserver(() => {
+    const nu = new Map();
+    for (const s of document.querySelectorAll("#view .schakelaar")) {
+      const opties = [...s.children], i = opties.findIndex((o) => o.matches('[aria-current="page"], [aria-pressed="true"]'));
+      if (i < 0) continue;
+      const sleutel = [s.getAttribute("aria-label"), ...opties.map((o) => o.firstChild.textContent.trim())].join("|"), was = opties[_gekozen.get(sleutel)], naar = opties[i];
+      nu.set(sleutel, i);
+      if (!was || was === naar || minderBeweging()) continue;
+      const stijl = getComputedStyle(s), tijd = { duration: parseFloat(stijl.getPropertyValue("--d-lang")), easing: stijl.getPropertyValue("--ease") };
+      naar.animate({ transform: [`translate(${was.offsetLeft - naar.offsetLeft}px, ${was.offsetTop - naar.offsetTop}px)`, "none"], width: [`${was.offsetWidth}px`, `${naar.offsetWidth}px`] }, { ...tijd, pseudoElement: "::before" });
+      naar.animate({ color: [getComputedStyle(was).color, getComputedStyle(naar).color] }, tijd);
+    }
+    _gekozen = nu;
+  }).observe($("#view"), { childList: true, subtree: true });
+
   $("#docmenu").innerHTML = KOLOMMEN.map((k, i) => `<div class="tab-kolom" role="group" aria-labelledby="kol${i}"><p class="tab-groepkop" id="kol${i}">${esc(k.naam)}</p>${k.paginas.map(([r, t]) => `<a href="#${r}" data-sub="${r}">${esc(t)}</a>`).join("")}</div>`).join("");
 
   // Documenten-menu: open bij hover (CSS) of met klik, Enter, spatie of pijl omlaag; Escape, klik buiten of een keuze sluit het
@@ -199,22 +217,27 @@
     over: { view: over, titel: "Over" }, zoeken: { view: zoeken, titel: "Zoeken" },
     uitstoot: { view: uitstoot, titel: "Hoe staan we ervoor?", tab: "overzicht" },
   };
+  const NIET_GEVONDEN = { titel: "Pagina niet gevonden", view: () => `<h1>Pagina niet gevonden</h1>
+      <p>Dit adres bestaat niet op milieuradar. Zoek hierboven op een onderwerp of nummer, of begin bij het overzicht.</p>
+      <p><a class="knop" href="#overzicht">Naar het overzicht</a></p>` };
+  // "Naar de inhoud": alleen de focus, want #view is geen adres van een pagina
+  $(".skiplink").addEventListener("click", (e) => { e.preventDefault(); $("#view").focus(); });
   function route() {
     const pad = (location.hash || "#overzicht").slice(1).split("?")[0];
     const tab = pad.split("/")[0] || "overzicht";
     const oud = oudeRoute(tab, pad);
     if (oud) { history.replaceState(null, "", oud); route(); return; }
-    const pagina = PAGINAS[tab] || PAGINAS.overzicht, sub = pad.split("/")[1] || "";
+    const pagina = Object.hasOwn(PAGINAS, tab) ? PAGINAS[tab] : NIET_GEVONDEN, sub = pad.split("/")[1] || "";
     {
       // alle documentpagina's vallen onder het menu Documenten; de menuregel van de pagina krijgt aria-current
-      const navTab = PAGINAS[tab]?.doc ? "documenten" : PAGINAS[tab]?.tab || tab;
+      const navTab = pagina.doc ? "documenten" : pagina.tab || tab;
       const menuSub = tab === "kerndocumenten" ? `kerndocumenten/${kdGroep()}` : pad === "wetgeving/wetten" ? pad : tab;
       document.querySelectorAll("nav.tabs > a[data-tab], nav.tabs > .tab-menu").forEach((a) => a.classList.toggle("active", a.dataset.tab === navTab));
       document.querySelectorAll("nav.tabs > a[data-tab], nav.tabs .tab-lijst a[data-sub]").forEach((a) => {
         if (a.dataset.sub ? a.dataset.sub === menuSub : a.dataset.tab === navTab) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
       });
     }
-    const titel = typeof PAGINAS[tab]?.titel === "function" ? PAGINAS[tab].titel(sub) : PAGINAS[tab]?.titel;
+    const titel = typeof pagina.titel === "function" ? pagina.titel(sub) : pagina.titel;
     document.title = titel ? `${titel} · milieuradar` : "milieuradar";
     { const v = $("#zoekveld"); if (tab === "zoeken") { if (document.activeElement !== v) v.value = zoekVraag(); } else v.value = ""; }
     if (MENU.classList.contains("open")) zetMenu(false); // ook bij terug/vooruit of een getypt adres
@@ -372,8 +395,9 @@
     for (const rij of document.querySelectorAll(".ov-onder")) {
       const [b, k] = rij.querySelectorAll(":scope > section > .card > .list");
       if (!b || !k || !b.lastElementChild) continue;
-      const onder = b.lastElementChild.getBoundingClientRect().bottom;
-      while (k.children.length > 1 && k.lastElementChild.getBoundingClientRect().bottom > onder + 8) k.lastElementChild.remove();
+      // steeds opnieuw gemeten: een kortere pagina kan verschuiven terwijl er regels weggaan (22 dec 2026)
+      const onder = (l) => l.lastElementChild.getBoundingClientRect().bottom;
+      while (k.children.length > 1 && onder(k) > onder(b) + 8) k.lastElementChild.remove();
       while (k.children.length > 1 && k.lastElementChild.matches(".dagkop")) k.lastElementChild.remove(); // geen dagkop zonder regels eronder
     }
   }

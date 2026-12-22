@@ -261,7 +261,8 @@
       else {
         const d = document.createElement("tr"); d.className = "detail";
         const z = rows[+tr.dataset.i];
-        d.innerHTML = `<td colspan="${n}">${rijDetail(def, z)}${def.geenPagina ? "" : deelKnoppen(itemHref(def, z))}</td>`;
+        d.innerHTML = `<td colspan="${n}">${rijDetail(def, z)}</td>`;
+        if (!def.geenPagina) d.querySelector(".mlinks").insertAdjacentHTML("beforeend", deelKnoppen(itemHref(def, z)));
         tr.after(d);
         vulTeksten(d);
       }

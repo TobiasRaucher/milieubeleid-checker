@@ -21,7 +21,8 @@
     ? `<a class="doclees" href="${esc(d.link || DOC_URL(d.docId))}" aria-haspopup="dialog" ${docData(d)}>${esc(label)}</a>${na} <a class="download" href="${esc(downloadUrl(d))}" target="_blank" rel="noopener" aria-label="Download ${esc(d.titel || label)}">Download</a>`
     : `${extLink(d.link, label)}${na}`);
   // knoppenrij in de details: precies één bosgroene knop (stijl "" bij docKnop); zonder leesbaar document is dat de eerste link
-  const mlinks = (knoppen, links, cls = "") => `<div class="mlinks${cls}">${knoppen || links.replace("<a ", `<a class="knop" `)}${knoppen ? links : ""}</div>`;
+  const alsKnop = (links) => links.replaceAll("<a ", `<a class="knop licht" `); // de andere links zijn tweede knoppen (Tobias, 22 dec 2026)
+  const mlinks = (knoppen, links, cls = "") => `<div class="mlinks${cls}">${knoppen}${knoppen ? alsKnop(links) : alsKnop(links).replace("knop licht", "knop")}</div>`;
   let pdfjs = null, viewerToken = 0;
   async function pdfLib() {
     if (!pdfjs) {
@@ -358,8 +359,7 @@
     const body = $("#dv-body");
     $("#dv-titel").textContent = titel || "Document";
     $("#dv-meta").textContent = [bestand, dnr].filter(Boolean).join(" · ");
-    $("#dv-acties").innerHTML = `${dnr ? extLink(DOWNLOAD_URL(dnr), "Download") : extLink(DOC_URL(doc), "Download")}${link ? extLink(link, "Op tweedekamer.nl") : ""}`;
-    body.innerHTML = `<p class="dv-laden muted">Document laden</p>`;
+    $("#dv-acties").innerHTML = alsKnop(`${dnr ? extLink(DOWNLOAD_URL(dnr), "Download") : extLink(DOC_URL(doc), "Download")}${link ? extLink(link, "Op tweedekamer.nl") : ""}`);
     body.classList.remove("met-inhoud"); body.onscroll = body.onkeydown = null;
     document.documentElement.classList.add("dv-open");
     if (!dlg.open) {
@@ -368,6 +368,9 @@
       dlg.style.setProperty("--dv-oorsprong", `${Math.round(b.left + b.width / 2 - (vw - w) / 2)}px ${Math.round(b.top + b.height / 2 - 24)}px`);
       dlg.showModal();
     }
+    // omtrek van het eerste blad (A4) op de plek waar het komt, zodat er niets verspringt
+    const breed = Math.min(body.clientWidth - 48, 860);
+    body.innerHTML = `<div class="dv-paginas"><div class="dv-pagina dv-laden" role="status" style="--w:${breed}px;--h:${Math.round(breed * 297 / 210)}px">Document laden</div></div>`;
     body.focus({ preventScroll: true });
     const fout = () => { if (token === viewerToken) body.innerHTML = `<div class="dv-fout"><p>Het document kon hier niet worden getoond.</p><p>${extLink(dnr ? DOWNLOAD_URL(dnr) : DOC_URL(doc), "Download het bestand")}${link ? ` of ${extLink(link, "bekijk het op tweedekamer.nl")}` : ""}.</p></div>` };
     try {
@@ -392,7 +395,7 @@
       if (token !== viewerToken) { pdf.destroy(); return; }
       $("#dv-meta").textContent = [bestand, dnr, `${nl(pdf.numPages)} ${pdf.numPages === 1 ? "pagina" : "pagina's"}`].filter(Boolean).join(" · ");
       const eerste = await pdf.getPage(1);
-      const breed = Math.min(body.clientWidth - 48, 860), basis = eerste.getViewport({ scale: 1 });
+      const basis = eerste.getViewport({ scale: 1 });
       const schaal = breed / basis.width;
       body.innerHTML = `<div class="dv-paginas">${Array.from({ length: pdf.numPages }, (_, i) => `<div class="dv-pagina" data-p="${i + 1}" style="--w:${breed}px;--h:${Math.round(basis.height * schaal)}px" aria-label="Pagina ${i + 1}"></div>`).join("")}</div>`;
       const teken = async (el) => {
@@ -462,5 +465,5 @@
   const tekstBlok = (z) => (z.soort === "Motie" || z.soort === "Amendement"
     ? `<div class="mt-plek" data-tekst="${esc(z.nummer)}">${S.data.teksten ? tekstHtml(z) : `<p class="muted">Tekst laden</p>`}</div>` : "");
 
-  window.MRDocument = { docKnop, docRegel, mlinks, tekstBlok, vulTeksten };
+  window.MRDocument = { alsKnop, docKnop, docRegel, mlinks, tekstBlok, vulTeksten };
 })();
