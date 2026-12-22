@@ -179,11 +179,11 @@ nav.tabs:not(.glij) > a.active { background: var(--card); }
 .tab-lijst a:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 
 /* Zoeken in de kop: altijd zichtbaar, zoekt in de hele site */
-/* zoekveld met "Bijgewerkt" ernaast op twee regels, samen even hoog; het zoekveld vult de rest, zodat overal 24 tussen zit (Tobias, 16 dec 2026) */
+/* zoekveld met "Bijgewerkt" ernaast op twee regels; het zoekveld is even hoog als de tabs (36; Tobias, 22 dec 2026) en vult de rest, zodat overal 24 tussen zit (Tobias, 16 dec 2026) */
 .kopzoek { flex: 1; min-width: 0; display: flex; align-items: center; gap: 24px; }
 form.zoek { position: relative; flex: 1; min-width: 0; }
 .zoek-ico { position: absolute; left: 8px; top: 50%; width: 20px; height: 20px; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
-form.zoek input { width: 100%; height: 32px; font: inherit; font-size: var(--t-16); color: var(--ink); background: var(--card); border: 1px solid transparent; border-radius: var(--r-control); padding: 0 36px 0 32px; transition: background-color var(--d-kort) var(--ease), border-color var(--d-kort) var(--ease), box-shadow var(--d-kort) var(--ease); }
+form.zoek input { width: 100%; height: var(--h-klein); font: inherit; font-size: var(--t-16); color: var(--ink); background: var(--card); border: 1px solid transparent; border-radius: var(--r-control); padding: 0 36px 0 32px; transition: background-color var(--d-kort) var(--ease), border-color var(--d-kort) var(--ease), box-shadow var(--d-kort) var(--ease); }
 form.zoek input::placeholder { color: var(--muted); }
 form.zoek input:hover { border-color: var(--line); }
 form.zoek input:focus { outline: none; box-shadow: 0 0 0 2px var(--accent), 0 0 0 4px var(--card); }
