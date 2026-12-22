@@ -3,7 +3,7 @@
 (function () {
   "use strict";
   const { ANTWOORD_TERMIJN, GEEN_ANTWOORD, dagenTot, isBrief, vraagRijen: maakVraagRijen } = window.MRRegels;
-  const { S, VANDAAG, actVanNr, dossierRegel, esc, extLink, fmtKort, hoofd, ico, indienerKort, klein, lijstBlok, naamFractie, nl, onthoud, opsomming, ppBij, uniek, verslagVan } = window.MRKern;
+  const { S, VANDAAG, actVanNr, dossierRegel, esc, extLink, fmtKort, hoofd, ico, indienerKort, klein, lijstBlok, naamFractie, nl, onthoud, opsomming, ppBij, samStempel, uniek, verslagVan } = window.MRKern;
   const { docKnop, docRegel, mlinks } = window.MRDocument;
   const { fractie, stukSoort, typeNaam } = window.MRTags;
   const { fractieFilter, hashQuery, leegCel, nlSort, opVolgorde, statusPunt, tagFilter, tagKolom } = window.MRTabel;
@@ -160,7 +160,7 @@
   function debatDetail(a, extra = "", gesprek = false) {
     const d = samenvattingVan(a), gehoord = (S.data.gehoord[a.Nummer] || []), v = verslagVan(a);
     return `<p>${esc(soortNaam(a))} · ${fmtKort(a.Datum)}${commNaam(a) ? ` · ${esc(commNaam(a))}` : ""}</p>
-      ${d ? `<p>${esc(d.gist)}</p>` : gesprek ? "" : `<p class="muted">Nog niet samengevat.</p>`}
+      ${d ? `<div>${samStempel(d)}<p>${esc(d.gist)}</p></div>` : gesprek ? "" : `<p class="muted">Nog niet samengevat.</p>`}
       ${lijstBlok("Verslag", v ? [`<span class="datum">${fmtKort(v.datum)}</span> Gepubliceerd · ${docRegel({ ...v, titel: v.onderwerp }, "verslag")}`] : [])}
       ${extra}
       ${mlinks(`<a class="knop" href="#agenda/a-${esc(a.Nummer)}">${d ? "Lees de samenvatting" : "Bekijk op de Agenda"}</a>`,

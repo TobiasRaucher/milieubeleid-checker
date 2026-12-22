@@ -425,11 +425,11 @@
     if (gevraagd === "antwoorden") gevraagd = "kamervragen";
     const actief = tabs.find((tb) => tb.param === gevraagd) || null;
     const href = (param) => { const v = themaVraag(param, keuze, slug); return `#onderwerpen/${esc(slug)}${v ? "?" + v : ""}`; };
-    const schak = `<nav class="schakelaar klein" aria-label="Onderdelen van dit thema">
+    const schak = `<nav class="schakelaar" aria-label="Onderdelen van dit thema">
         <a href="${href("")}"${actief ? "" : ' aria-current="page"'}>Overzicht</a>
         ${tabs.map((tb) => `<a href="${href(tb.param)}"${tb === actief ? ' aria-current="page"' : ""}>${esc(tb.label)}</a>`).join("")}
       </nav>`;
-    const rij = tags.length > 1 ? `<div class="tchips themarij" role="group" aria-label="Kies onderwerpen">${tags.map((x) => `<button type="button" class="tchip" data-ktag="${esc(x.slug)}" aria-pressed="${gekozen.includes(x)}">${esc(x.label)}</button>`).join("")}</div>` : "";
+    const rij = tags.length > 1 ? `<div class="themarij" role="group" aria-label="Kies onderwerpen">${tags.map((x) => `<button type="button" class="chip" data-ktag="${esc(x.slug)}" aria-pressed="${gekozen.includes(x)}">${esc(x.label)}</button>`).join("")}</div>` : "";
     const kop = `${kruimel([["Onderwerpen", "#onderwerpen"]])}
       <h1>${esc(t.label)}</h1>
       <p class="themas-intro">${esc(t.description)}</p>${themaTermen(gekozen.length ? gekozen : tags)}${rij}`;

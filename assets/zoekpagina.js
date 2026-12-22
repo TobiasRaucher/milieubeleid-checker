@@ -233,10 +233,10 @@
     }).join("");
     el.innerHTML = `
       <div class="zfilterrij">
-        <div class="schakelaar klein" role="group" aria-label="Soort resultaat">
+        <div class="schakelaar" role="group" aria-label="Soort resultaat">
           ${ZOEK_CATS.map(([c, l]) => `<button type="button" data-zcat="${c}" aria-pressed="${cat === c}" ${!tel[c] && c ? "disabled" : ""}>${esc(l)} <span class="n">${nl(tel[c])}</span></button>`).join("")}
         </div>
-        <div class="schakelaar klein" role="group" aria-label="Periode">
+        <div class="schakelaar" role="group" aria-label="Periode">
           ${ZOEK_PERIODES.map(([p, l]) => `<button type="button" data-zperiode="${p}" aria-pressed="${periode === p}">${esc(l)}</button>`).join("")}
         </div>
       </div>

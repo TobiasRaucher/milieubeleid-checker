@@ -3,7 +3,7 @@
    De items komen uit MRRegels (S.regels.tijdlijn); filters zoals de tabellen (assets/tabel.js). Laadt na tabel.js. */
 (function () {
   "use strict";
-  const { S, $, esc, VANDAAG, MAANDEN_KORT, WEEKDAGEN, fmtDatum, fmtKort, dagKop, bronSpan, nl, hoofd, uitslagPill, soortTag, extLink, zaakVanNr, actVanNr, verslagVan, ppVanId, ppBij, minderBeweging, opsomming, telwoord, gaatOverHtml, stemStatus, tagChips, statusPill, onthoud, indienerKort, eersteIndiener, naamFractie, appreciatie, stukHref, dagKort } = window.MRKern;
+  const { S, $, esc, VANDAAG, MAANDEN_KORT, WEEKDAGEN, fmtDatum, fmtKort, dagKop, bronSpan, nl, hoofd, uitslagPill, soortTag, extLink, zaakVanNr, actVanNr, verslagVan, ppVanId, ppBij, minderBeweging, opsomming, telwoord, gaatOverHtml, stemStatus, tagChips, samStempel, statusPill, onthoud, indienerKort, eersteIndiener, naamFractie, appreciatie, stukHref, dagKort } = window.MRKern;
   // tijd van een agendaregel: een bereik "10:00–14:00"; een inbrengtermijn ("tot 14:00" in de regels) leest als "uiterlijk 14:00"
   const tijdTekst = (i) => (i.tijd || "").startsWith("tot ") ? "uiterlijk " + i.tijd.slice(4) : (i.tijd || "") + (i.tijd && i.eind ? "–" + i.eind : "");
   const tijdHtml = (i) => (i.tijd || "").startsWith("tot ") ? `<span class="tl-pre">uiterlijk</span> ${esc(i.tijd.slice(4))}`
@@ -365,6 +365,7 @@
       : (s.toezeggingen || []).length ? lijst(s.toezeggingen) : "") +
       ((s.doorgeleid || []).length ? `<div class="small muted">Doorgeleid:</div>${lijst(s.doorgeleid)}` : "");
     return uitklapBlok("d-" + d.id, "samenvatting", "samenvatting", `<div class="sam-raster"><div class="sam-hoofd">
+        ${samStempel(d)}
         ${d.video ? `<div class="links"><a href="${esc(d.video)}" target="_blank" rel="noopener">Terugkijken op Debat Direct</a></div>` : ""}
         ${blok("Aanzet", d.aanzet ? `<p>${esc(d.aanzet)}</p>` : "")}
         ${blok("Kern", `<p>${esc(d.gist)}</p>${(s.kern || []).length ? lijst(s.kern) : ""}`)}
@@ -377,7 +378,6 @@
         ${blok("Agendapunten", agendapunten)}
         ${blok("Deelnemers", deelnemers ? `<div class="deelnemers">${deelnemers}</div>` : "")}
         </div></div>
-        <div class="peil voetregel">${d.niveau === "kort" ? "Korte samenvatting" : "Samenvatting"} · ${esc(d.samengevatDoor)} · ${fmtKort(d.samengevatOp)} · op basis van het automatische transcript</div>
         <div class="uitvoet">${verslagRegel({ Nummer: d.activiteit })}${url ? extLink(url, "Bekijk op tweedekamer.nl") : ""}${d.bron ? extLink(d.bron, "Transcript op gehoord.de") : ""}</div>`);
   }
 
@@ -439,7 +439,7 @@
     if (!terug) dagLijst(VANDAAG); // vandaag staat er altijd
     // recessen (data/recessen.json): alleen in de weekkop, geen eigen rij (Tobias, 17 dec 2026); een week van een reces staat er ook zonder vergaderingen
     for (const r of recessen) if (terug ? r.van < VANDAAG && r.tot >= start : r.tot >= VANDAAG) {
-      for (let w = maandagVan(!terug && r.van < VANDAAG ? VANDAAG : r.van); w <= r.tot; w = plusDagen(w, 7)) week(w);
+      for (let w = maandagVan(!terug && r.van < VANDAAG ? VANDAAG : r.van); w <= (terug && r.tot > VANDAAG ? VANDAAG : r.tot); w = plusDagen(w, 7)) week(w); // Geweest: geen weken die nog moeten komen
     }
     const opDag = (m) => [...m].sort(([a], [b]) => (terug ? b.localeCompare(a) : a.localeCompare(b)));
     const LABEL = { [dezeWeek]: "Deze week", [plusDagen(dezeWeek, 7)]: "Volgende week", [plusDagen(dezeWeek, -7)]: "Vorige week" };

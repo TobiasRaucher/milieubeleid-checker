@@ -7,6 +7,8 @@ const RUIMTE = new Set([0, 1, 2, 4, 8, 16, 24, 32, 48, 64, 96, 128]); // schaal 
 // Bestaande uitzonderingen: plaats voor een icoon of uitlijning op een andere rand. Nieuwe alleen na overleg met Tobias.
 const UITZONDERING = [/^form\.zoek input$/, /^\.kopf \.facet > summary$/,
   /^ol\.agendapunten$/, /^\.motietabel \.uitklap$/]; // .uitklap: top 11 zet het midden van de knop (32) op de eerste titelregel (16 + 22/2 - 32/2)
+// 12 en 13 zonder eigen regelhoogte erven de 26 van de lopende tekst; alleen goed in een tabel (cellen zetten 22) en in svg
+const REGELHOOGTE_OK = /^table$|^\.mi-(as|astitel|eind|reflabel|kloof-label)$|^\.dv-grafiek text$/;
 const KLEUR_OK = /^#fff$/; // papier in de documentviewer, tekst op de skiplink
 
 function controleer(css) {
@@ -16,6 +18,7 @@ function controleer(css) {
     const keuze = m[1].trim();
     if (/^:root/.test(keuze)) continue; // hier staan de tokens zelf
     const regel = css.slice(0, m.index + m[1].length).split("\n").length;
+    if (/font-size:\s*var\(--t-1[23]\)/.test(m[2]) && !/line-height:/.test(m[2]) && !REGELHOOGTE_OK.test(keuze)) fouten.push(`regel ${regel}: ${keuze} mist line-height bij --t-12 of --t-13`);
     for (const d of m[2].matchAll(/([\w-]+)\s*:\s*([^;]+)/g)) {
       const [, e, w] = d, meld = (waarom) => fouten.push(`regel ${regel}: ${keuze} { ${e}: ${w.trim()} } ${waarom}`);
       if (/^font(-size)?$/.test(e) && /\d(px|rem|em)\b/.test(w)) meld("gebruik --t-*");
@@ -41,7 +44,7 @@ function controleer(css) {
 }
 
 // zelftest: elke soort fout wordt gevonden, en goede regels niet
-for (const r of ["font-size: 17px", "font-weight: 700", "color: #123456", "color: rgba(0, 0, 0, .5)", "border-radius: 9px", "padding: 10px", "top: 12px", "font-size: var(--t-18)", "font-size: var(--t-15); letter-spacing: var(--sp-18)"])
+for (const r of ["font-size: 17px", "font-weight: 700", "color: #123456", "color: rgba(0, 0, 0, .5)", "border-radius: 9px", "padding: 10px", "top: 12px", "font-size: var(--t-18)", "font-size: var(--t-15); letter-spacing: var(--sp-18)", "font-size: var(--t-13)"])
   if (controleer(`a { ${r} }`).length !== 1) throw new Error("zelftest mist: " + r);
 if (controleer("a { padding: 8px } }").length !== 1) throw new Error("zelftest mist: accolade te veel");
 if (controleer("a { padding: 8px 16px; font-size: var(--t-15); border-radius: 4px }").length) throw new Error("zelftest: valse melding");

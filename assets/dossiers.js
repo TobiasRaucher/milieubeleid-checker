@@ -56,7 +56,7 @@
     const kop = `${terug}
       <h1 class="wp-titel">${esc(d.titel)}</h1>
       <p class="wp-meta"><span>Kamerstuk <span class="mono">${esc(nr)}</span></span><span>laatste activiteit ${fmtKort(d.laatste)}</span>${bron(d)}${tagChips(S.TH.dossier(d))}${deelKnoppen(href(nr))}</p>`;
-    const schak = `<nav class="schakelaar klein" aria-label="Onderdelen van dit dossier">${tabs.map((o) => `<a href="${esc(href(nr, o.param))}"${o === actief ? ' aria-current="page"' : ""}>${esc(o.label)}</a>`).join("")}</nav>`;
+    const schak = `<nav class="schakelaar" aria-label="Onderdelen van dit dossier">${tabs.map((o) => `<a href="${esc(href(nr, o.param))}"${o === actief ? ' aria-current="page"' : ""}>${esc(o.label)}</a>`).join("")}</nav>`;
     return tabelPagina(def, kop, `${esc(actief.label)} bij Kamerstuk ${esc(nr)}; dezelfde tabel als op <a href="#${def.tab}">${esc(actief.alle)}</a>.`, "Zoeken", schak);
   }
   function dossiersPagina() {
