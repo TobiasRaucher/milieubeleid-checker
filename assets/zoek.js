@@ -432,7 +432,8 @@
       if (!tikfout) resultaten = resultaten.filter((r) => !r.zwak);
       if (naam) resultaten.sort((a, b) => b.doc.wie.includes(naam.k) - a.doc.wie.includes(naam.k));
       // precies een nummer (Kamerstuk van een wetsvoorstel, zaak of document): dat item voorop, als "exact" (Enter opent het)
-      const nr = String(q).trim().toUpperCase(), ex = exactDoc(nr);
+      // ook zoals de Kamer het schrijft: "Kamerstuk 37 052"
+      const nr = String(q).trim().toUpperCase().replace(/^KAMERSTUK\s+/, "").replace(/^(\d{2}) (\d{3})\b/, "$1$2"), ex = exactDoc(nr);
       if (ex) resultaten = [{ doc: ex, score: Infinity, termen: new Set([nr.toLowerCase()]), inTitel: false, zwak: false, exact: true }, ...resultaten.filter((r) => r.doc !== ex)];
       return { modus, frasen, typeFilter, wieOpties, wie, resultaten, tikfout };
     }

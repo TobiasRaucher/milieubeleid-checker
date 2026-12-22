@@ -44,6 +44,7 @@ Een documentpagina staat in `PAGINAS` met `docPagina()`; daarmee is ook elk suba
 - `MRTags.dossiers(data)` (in de site `S.regels.dossiers()`): elk Kamerstukdossier van een zaak of stuk, per nummer met toevoeging (`dossierNr()`; de Eerste
   Kamer schrijft `37020 XIV`, dat wordt `37020-XIV`). Een toevoeging is een eigen dossier. De titel van de Tweede Kamer gaat voor; alleen een begroting wordt ingekort (`dossierTitel()`).
 - `#dossiers`: alle dossiers behalve die van een wetsvoorstel (`wet: true`); `#dossiers/<nummer>` van een wetsvoorstel gaat naar `#wetgeving/<nummer>`.
+- `#dossiers/<nummer>` opent de Tijdlijn (sinds 22 dec 2026, zie Onderwerpen): wat het nummer noemt, met de vergaderingen die het op de agenda hadden (`dossierOpAgenda()`).
 - `#dossiers/<nummer>?type=<param>`: de bestaande tabellen (`ONDERDELEN`, ook van de themapagina), beperkt tot het dossier. Bestanden is precies de som van die tabellen (`tests/regelstest.js`).
 - De onderwerpen van een dossier komen uit zijn titel en nummer (`TH.dossier`), niet uit zijn bestanden.
 - `dossierRegel(d)` (kern.js) linkt een Kamerstuk in een uitgeklapte rij naar het dossier of het wetsvoorstel.
@@ -63,6 +64,8 @@ Een documentpagina staat in `PAGINAS` met `docPagina()`; daarmee is ook elk suba
 - `#onderwerpen/<thema>?type=<param>&onderwerp=<tag>,<tag>` (`themaDetail()`): het blok met termen per tag (`themaTermen()`, `leesbareTermen()`), een rij
   met de tags (`data-ktag`; niets gekozen is het hele thema; een thema met één tag heeft geen rij) en de schakelaar met Overzicht en de
   documentsoorten: dezelfde tabellen als op hun eigen pagina, zonder kolom Onderwerp (`themaDef()`).
+- Tijdlijn (`?type=tijdlijn`, sinds 22 dec 2026, ook op een dossier): `S.regels.geschiedenis(vandaag, { keuze, nr })` in `regels.js` kiest en ordent (alles van `netBinnen()`, plus gehouden vergaderingen,
+  wetstemmingen, commissieverzoeken en achtergronddocumenten), `tijdlijnPagina()` in `app.js` tekent met `NET_HTML`, 50 regels per keer. Niet te verwarren met `S.regels.tijdlijn()`: dat zijn de items van de Agenda.
 - Elke lijstpagina heeft het filter Onderwerp (`tagKolom()`, `tagFilter()`): de tags onder de naam van hun thema. Op Agenda alleen de tien thema's
   (15 dec 2026; `leesAF()` zet een tag in het adres om naar zijn thema).
   Een thema in het adres (`?onderwerp=energie-klimaat`) filtert het hele thema. Oude adressen (`#themas/...`, `?thema=`) gaan vanzelf over (`oudeRoute()`).
@@ -212,7 +215,7 @@ ontbreekt; voetnoten in een kaartje bij het cijfer; vanaf 3 tussenkoppen een inh
 - Eén tijdlijn per week en dag met geplande en gehouden Kameractiviteiten, samengevatte vergaderingen en eigen mijlpalen
   (`S.regels.tijdlijn()` in `regels.js`, `renderAgenda()` in `agenda.js`). Elk item heeft een `soort` (vergadering, inbreng, samenvatting, mijlpaal,
   vragenuur, plenair, plaatshouder, stemming, aanvraag); wat een soort doet (anker, voorbij, Eerstvolgend, uitklappen) staat in één tabel, `SOORTEN` in `agenda.js`.
-  Recessen (`data/recessen.json`) staan alleen als label in de weekkop, buiten filters en tellingen (geen eigen rij sinds 17 dec 2026). Komt eraan neemt de geplande items daaruit
+  Recessen (`data/recessen.json`) staan alleen als label in de weekkop, buiten filters en tellingen (geen eigen rij sinds 17 dec 2026); lege weken achter elkaar in hetzelfde reces zijn één weekkop (`weekKoppen()` in `regels.js`, 22 dec 2026). Komt eraan neemt de geplande items daaruit
   (`S.regels.komend()`), in dezelfde volgorde (`k`, `volgordeKey()`: zonder tijd achteraan de dag, een inbrengtermijn of stemming bij
   gelijke tijd eerst), zodat tijd, volgorde, inbrengtermijn ("tot 14:00") en dubbele mijlpalen overal hetzelfde zijn. De filters gebruiken
   dezelfde stand als de tabellen (`tabelStaat()`/`tabelQuery()`/`tabelPast()`), plus `terugblik`.

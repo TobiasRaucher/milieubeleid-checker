@@ -276,7 +276,7 @@
   // de titel zonder soort en zonder beginwoord over, de of het
   const kaal = (n) => n.replace(OV_SOORT, "").trim().replace(/^((over|de|het) )+/, "");
 
-  const FEED_ORDE = { Wetgeving: 0, Stemming: 1, Ingediend: 2, Stuk: 3 };
+  const FEED_ORDE = { Wetgeving: 0, Wetstemming: 1, Stemming: 2, Vergadering: 3, Ingediend: 4, Stuk: 5, Verzoek: 6, Achtergrond: 7 };
 
   function maak(data, TH) {
     const stemmingen = data.stemmingen || {}, activiteiten = data.activiteiten || [], zaken = data.zaken || [];
@@ -423,16 +423,19 @@
     // Net binnen: wat er net is gebeurd, nieuwste eerst. Alleen datums op de dag nauwkeurig en niet in de toekomst; geen tijden in de data,
     // dus binnen één dag Wetgeving, Stemming, Ingediend, Stuk. Ingediende moties en amendementen zonder stemming: één item per
     // vergadering (of dag) en soort (Tobias, 24 nov 2026). param: de lijstpagina (lijstHref); n: hoeveel het item telt. keuze: alleen deze tags of thema's.
-    function netBinnen(vandaag, keuze = []) {
-      const isDag = (d) => isDatum(d) && d <= vandaag, past = (th) => !keuze.length || th.some((x) => keuze.includes(x));
+    const opKeuze = (keuze) => (soort, x) => !keuze.length || TH.alle[soort](x).some((t) => keuze.includes(t));
+    const netBinnen = (vandaag, keuze = []) => gebeurd(vandaag, opKeuze(keuze));
+    // past(soort, x): hoort deze zaak of dit stuk erbij
+    function gebeurd(vandaag, past) {
+      const isDag = (d) => isDatum(d) && d <= vandaag;
       const lijst = (z) => (z.soort === "Amendement" ? "amendementen" : "moties");
       const items = [], ingediend = new Map(), gestemd = new Map();
       for (const z of zaken) {
         if (z.soort === "Wetgeving" || z.soort === "Initiatiefwetgeving") {
-          if (isDag(z.gestartOp) && past(TH.alle.zaak(z))) items.push({ soort: "Wetgeving", datum: z.gestartOp, param: "wetten", n: 1, zaak: z });
+          if (isDag(z.gestartOp) && past("zaak", z)) items.push({ soort: "Wetgeving", datum: z.gestartOp, param: "wetten", n: 1, zaak: z });
           continue;
         }
-        if ((z.soort !== "Motie" && z.soort !== "Amendement") || z.uitslag === "vervangen" || !past(TH.alle.zaak(z))) continue;
+        if ((z.soort !== "Motie" && z.soort !== "Amendement") || z.uitslag === "vervangen" || !past("zaak", z)) continue;
         if (z.stemtelling) { // per stemdag, vergadering en soort één item; zonder bekende vergadering elk apart
           if (!isDag(z.stemtelling.datum)) continue;
           const bij = ingediendBij(z), k = `${z.stemtelling.datum}|${bij?.act?.Nummer || bij?.tekst || z.nummer}|${z.soort}`;
@@ -445,8 +448,27 @@
         if (!ingediend.has(k)) { const g = { soort: "Ingediend", datum: z.gestartOp, param: lijst(z), n: 0, zaken: [], bij }; ingediend.set(k, g); items.push(g); }
         const g = ingediend.get(k); g.zaken.push(z); g.n++;
       }
-      for (const x of data.stukken || []) if (isDag(x.datum) && past(TH.alle.stuk(x))) items.push({ soort: "Stuk", datum: x.datum, param: rijVan(x)[0], n: 1, stuk: x });
-      return items.sort((a, b) => b.datum.localeCompare(a.datum) || FEED_ORDE[a.soort] - FEED_ORDE[b.soort]);
+      for (const x of data.stukken || []) if (isDag(x.datum) && past("stuk", x)) items.push({ soort: "Stuk", datum: x.datum, param: rijVan(x)[0], n: 1, stuk: x });
+      return items.sort(opFeed);
+    }
+    const opFeed = (a, b) => b.datum.localeCompare(a.datum) || FEED_ORDE[a.soort] - FEED_ORDE[b.soort];
+    // Tijdlijn van een thema (keuze: tags of thema's) of een Kamerstukdossier (nr): Net binnen zonder einde, plus wat daar niet in staat: gehouden
+    // vergaderingen (geen procedurevergaderingen), stemmingen over wetsvoorstellen, commissieverzoeken en achtergronddocumenten met alle edities
+    // (Tobias, 22 dec 2026). Een dossier heeft alleen wat zijn nummer noemt; bij een vergadering is dat de agenda (dossierOpAgenda).
+    function geschiedenis(vandaag, { keuze = [], nr = "" }) {
+      const [nummer, toevoeging] = nr.split(/-(.+)/), isDag = (d) => isDatum(d) && d <= vandaag;
+      const past = nr ? (_, x) => MRTags.inDossier(x, nr) : opKeuze(keuze);
+      const items = gebeurd(vandaag, past);
+      for (const i of tijdlijn().vast) {
+        if (i.gepland || !isDag(i.datum) || (i.soort !== "vergadering" && i.soort !== "samenvatting") || i.a?.Soort === "Procedurevergadering") continue;
+        if (nr ? i.a && dossierOpAgenda(kamerstukkenVan(i.a), { nummer, toevoeging }) : i.onderwerpen.some((t) => keuze.includes(t))) items.push({ soort: "Vergadering", datum: i.datum, vergadering: i });
+      }
+      for (const z of zaken) if (/wetgeving/i.test(z.soort) && isDag(z.stemtelling?.datum) && past("zaak", z)) items.push({ soort: "Wetstemming", datum: z.stemtelling.datum, zaak: z });
+      if (!nr) {
+        for (const v of data.verzoeken || []) if (isDag(v.datum) && past("verzoek", v)) items.push({ soort: "Verzoek", datum: v.datum, verzoek: v });
+        for (const rij of kerndoc().reeksen) for (const doc of [rij, ...(rij.eerder || [])]) if (isDag(doc.datum) && past("kerndoc", doc)) items.push({ soort: "Achtergrond", datum: doc.datum, doc, rij });
+      }
+      return items.sort(opFeed);
     }
 
     // de kerndocumenten (data/kerndocumenten.json plus begrotingen, rapporten en stukken): één keer; reeksen = de nieuwste editie per reeks.
@@ -656,8 +678,20 @@
       }).map((x) => ({ ...x, voorhang: true, onderwerp: (x.onderwerp || x.titel).replace(/^Voorhang\s+/i, "").replace(/^./, (c) => c.toUpperCase()) }));
     })();
 
-    return { wetStb, wetActiviteiten, wetFase, wetFaseDatums, wetStatus, wetStappen, ingediendBij, motiesBij, stemStand, rijVan, dossiers, dossierHref, netBinnen, samenvattingVan, kerndoc, verwijzingen: verwijzingenVan, tijdlijn, stemItems, komend, aangevraagd, overzichtAct, overzichtLink, tweeminuten, voorhang };
+    return { wetStb, wetActiviteiten, wetFase, wetFaseDatums, wetStatus, wetStappen, ingediendBij, motiesBij, stemStand, rijVan, dossiers, dossierHref, netBinnen, geschiedenis, samenvattingVan, kerndoc, verwijzingen: verwijzingenVan, tijdlijn, stemItems, komend, aangevraagd, overzichtAct, overzichtLink, tweeminuten, voorhang };
   }
 
-  return { maak, amvbFase, VOORHANG_DAGEN, soortTekst, commissieWaarden, COMMISSIES_VAST, ENKELVOUD, vervaltAangehouden, naReces, recesOp, volgordeKey, opK, stemTabellen, kamerstukkenVan, plusDagen, tijdNL, actTijd, commissieNaam, tkActLink, tkPlenair, wetDelen, docDelen, verwijzingen, ANTWOORD_TERMIJN, dagenTot, vraagStand, zonderVoorletters, GEEN_ANTWOORD, isVraag, isBrief, vraagRijen, stukRij, WET_FASEN, WET_STAPPEN, AFGEDAAN };
+  // De weken van de Agenda ([maandag, dagen], in volgorde) als koppen: opeenvolgende weken zonder items in hetzelfde reces zijn er samen één
+  // (Tobias, 22 dec 2026). weken: de maandagen, oudste eerst.
+  function weekKoppen(lijst, recessen) {
+    const uit = [];
+    for (const [w, dagen] of lijst) {
+      const reces = [0, 1, 2, 3, 4, 5, 6].map((k) => recesOp(plusDagen(w, k), recessen)).find(Boolean) || null, vorige = uit.at(-1);
+      if (reces && !dagen.size && vorige?.reces === reces && !vorige.dagen.size) vorige.weken = [...vorige.weken, w].sort();
+      else uit.push({ weken: [w], dagen, reces });
+    }
+    return uit;
+  }
+
+  return { maak, weekKoppen, amvbFase, VOORHANG_DAGEN, soortTekst, commissieWaarden, COMMISSIES_VAST, ENKELVOUD, vervaltAangehouden, naReces, recesOp, volgordeKey, opK, stemTabellen, kamerstukkenVan, plusDagen, tijdNL, actTijd, commissieNaam, tkActLink, tkPlenair, wetDelen, docDelen, verwijzingen, ANTWOORD_TERMIJN, dagenTot, vraagStand, zonderVoorletters, GEEN_ANTWOORD, isVraag, isBrief, vraagRijen, stukRij, WET_FASEN, WET_STAPPEN, AFGEDAAN };
 });

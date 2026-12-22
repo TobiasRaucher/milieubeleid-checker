@@ -9,7 +9,7 @@
   const tijdHtml = (i) => (i.tijd || "").startsWith("tot ") ? `<span class="tl-pre">uiterlijk</span> ${esc(i.tijd.slice(4))}`
     : esc(i.tijd || "") + (i.tijd && i.eind ? `<span class="tl-eind">–${esc(i.eind)}</span>` : "");
   const { dagNL, korteTitel, kamerstuk, tkUrl, motieHref, wetHref, AGENDA_TYPES, AGENDA_TYPE_GROEP, agendaType } = window.MRTags;
-  const { plusDagen, recesOp, tijdNL, opK, commissieNaam, soortTekst, commissieWaarden, COMMISSIES_VAST } = window.MRRegels;
+  const { plusDagen, weekKoppen, tijdNL, opK, commissieNaam, soortTekst, commissieWaarden, COMMISSIES_VAST } = window.MRRegels;
   const { docRegel } = window.MRDocument;
   const { nlSort, hashQuery, tabelStaat, tabelQuery, tabelPast, tabelGefilterd, werkbalk, tekenWerkbalk, bindWerkbalk, meldAantal } = window.MRTabel;
   // alleen de Agenda gebruikt deze
@@ -451,11 +451,11 @@
             <ul class="tl-lijst">${l.length ? l.sort(opK).map((i) => agendaRegel(i, nu, eerst)).join("") : `<li class="tl-item leeg muted">${afGefilterd() ? "Niets met deze filters vandaag" : "Geen vergaderingen vandaag"}</li>`}</ul>
           </div>`;
     };
-    return opDag(weken).map(([w, dagen]) => {
-      const eind = plusDagen(w, 6), reces = [0, 1, 2, 3, 4, 5, 6].map((k) => recesOp(plusDagen(w, k), recessen)).find(Boolean);
+    return weekKoppen(opDag(weken), recessen).map(({ weken: ws, dagen, reces }) => {
+      const w = ws[0], laatste = ws.at(-1), eind = plusDagen(laatste, 6), samen = ws.length > 1;
       const n = [...dagen.values()].reduce((s, l) => s + l.length, 0);
       return `<section class="tl-week ${w < dezeWeek ? "verleden" : ""}">
-        <h3 class="tl-weekkop">Week ${weekNr(w)}${LABEL[w] ? ` <span class="weeklabel">${LABEL[w]}</span>` : ""} <span class="muted">${dagMaand(w)} t/m ${dagMaand(eind)} ${eind.slice(0, 4)}</span>${reces ? ` <span class="muted small">${esc(reces.naam)}</span>` : ""}${n ? ` <span class="muted small">${n} ${n === 1 ? "item" : "items"}</span>` : ""}</h3>
+        <h3 class="tl-weekkop">Week ${weekNr(w)}${samen ? `${ws.length > 2 ? " t/m" : " en"} ${weekNr(laatste)}` : ""}${LABEL[w] && !samen ? ` <span class="weeklabel">${LABEL[w]}</span>` : ""} <span class="muted">${dagMaand(w)} t/m ${dagMaand(eind)} ${eind.slice(0, 4)}</span>${reces ? ` <span class="muted small">${esc(reces.naam)}</span>` : ""}${n ? ` <span class="muted small">${n} ${n === 1 ? "item" : "items"}</span>` : ""}</h3>
         ${opDag(dagen).map(dagHtml).join("")}
       </section>`;
     }).join("");

@@ -105,6 +105,28 @@ is(bij({ ...motie, gestartOp: "2026-12-01" }, [debat]), null, "niets bekend");
   is(ns.map((i) => i.zaken.map((z) => z.nummer)), [["S3"], ["S1", "S2"], ["S4"], ["S5"]], "netBinnen: stemmingen per dag en vergadering samen, zonder vergadering apart");
 }
 
+// Tijdlijn: Net binnen plus gehouden vergaderingen, wetstemmingen, verzoeken en alle edities van achtergronddocumenten; een dossier alleen op nummer
+{
+  const op = (x) => x.th || [], TH = Object.fromEntries(["zaak", "stuk", "act", "debat", "agenda", "verzoek", "kerndoc", "dossier"].map((k) => [k, op])), th = ["water"], d14 = [{ nummer: 37020, toevoeging: "XIV" }];
+  const act = (Nummer, x) => ({ Nummer, Soort: "Commissiedebat", Status: "Uitgevoerd", Datum: "2026-12-01T10:00:00+01:00", Onderwerp: "Water", th, ...x });
+  const r = R.maak({ stemmingen: {}, debatten: [], agenda: [], vandaag: "2026-12-10",
+    zaken: [{ nummer: "W1", soort: "Wetgeving", gestartOp: "2026-11-01", stemtelling: { datum: "2026-12-02" }, uitslag: "aangenomen", dossiers: [{ nummer: 37052 }], besluiten: [], th }],
+    activiteiten: [act("A1", { Onderwerp: "Begroting (37020-XIV)" }), act("A2", { Onderwerp: "Begroting (37020-XII)" }), act("A3", { Soort: "Procedurevergadering" }), act("A4", { Status: "Gepland", Datum: "2026-12-20T10:00:00+01:00" })],
+    stukken: [{ id: "D1", soort: "Brief regering", datum: "2026-12-03", dossiers: d14, th }, { id: "D2", soort: "Brief regering", datum: "2026-12-03", dossiers: [{ nummer: 37020, toevoeging: "XII" }] }],
+    verzoeken: [{ id: "V1", datum: "2026-12-04", th }],
+    kerndocumenten: { groepen: [{ id: "rapporten" }], documenten: [{ id: "k26", groep: "rapporten", reeks: "k", datum: "2026-09-01", titel: "K 2026", th }, { id: "k25", groep: "rapporten", reeks: "k", datum: "2025-09-01", titel: "K 2025", th }] } }, { ...TH, alle: TH });
+  const kort = (l) => l.map((i) => `${i.soort} ${i.vergadering?.a.Nummer || i.zaak?.nummer || i.stuk?.id || i.verzoek?.id || i.doc.id}`);
+  is(kort(r.geschiedenis("2026-12-10", { keuze: ["water"] })), ["Verzoek V1", "Stuk D1", "Wetstemming W1", "Vergadering A1", "Vergadering A2", "Wetgeving W1", "Achtergrond k26", "Achtergrond k25"], "tijdlijn van een thema");
+  is(kort(r.geschiedenis("2026-12-10", { nr: "37020-XIV" })), ["Stuk D1", "Vergadering A1"], "tijdlijn van een dossier: met toevoeging");
+}
+// Agenda: opeenvolgende lege weken in hetzelfde reces zijn één kop; een week met items of buiten het reces niet
+{
+  const reces = [{ naam: "Kerstreces", van: "2026-12-18", tot: "2027-01-11" }], leeg = new Map(), vol = new Map([["2027-01-12", [1]]]);
+  const weken = [["2026-12-21", new Map([["2026-12-22", []]])], ["2026-12-28", leeg], ["2027-01-04", leeg], ["2027-01-11", vol]];
+  is(R.weekKoppen(weken, reces).map((k) => k.weken), [["2026-12-21"], ["2026-12-28", "2027-01-04"], ["2027-01-11"]], "weekKoppen komend");
+  is(R.weekKoppen([...weken].reverse(), reces).map((k) => k.weken)[1], ["2026-12-28", "2027-01-04"], "weekKoppen geweest: oudste eerst");
+}
+
 // echte data: elke status bestaat
 const lees = (p) => JSON.parse(fs.readFileSync(path.join(__dirname, "..", p), "utf8"));
 const data = { zaken: lees("data/tk/zaken.json"), activiteiten: lees("data/tk/activiteiten.json"), wetstukken: lees("data/tk/wetstukken.json"), ...R.stemTabellen(lees("data/tk/stemmingen.json")) };

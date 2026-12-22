@@ -188,7 +188,7 @@
   const PAGINAS = {
     overzicht: { view: overzicht },
     onderwerpen: { view: onderwerpenPagina, eigenPad: true, titel: (sub) => (sub ? `${S.T.thema(sub)?.label || "Onderwerp niet gevonden"} · Onderwerpen` : "Onderwerpen") },
-    dossiers: { view: dossiersPagina, eigenPad: true, titel: (sub) => { const d = sub && S.regels.dossiers().get(decodeURIComponent(sub)); return sub ? `${d ? d.titel : "Dossier niet gevonden"} · Dossiers` : "Dossiers"; } },
+    dossiers: { view: () => dossiersPagina(tijdlijnPagina), eigenPad: true, titel: (sub) => { const d = sub && S.regels.dossiers().get(decodeURIComponent(sub)); return sub ? `${d ? d.titel : "Dossier niet gevonden"} · Dossiers` : "Dossiers"; } },
     agenda: { view: agenda, titel: "Agenda", eigenPad: true },
     wetgeving: docPagina(wetgeving, (sub) => (/^\d+$/.test(sub) ? `Kamerstuk ${sub} · Wetsvoorstellen` : sub === "wetten" ? "Geldende wetten" : "Wetsvoorstellen")),
     moties: docPagina(moties, (sub) => motieTitel(sub, "Moties")),
@@ -308,6 +308,12 @@
       const richting = isVraag(x) ? "aan " : /^Antwoord/.test(x.soort) ? "antwoord van " : x.soort === "Brief regering" ? "van " : "";
       return feedLi(stukSoort(x), datum, feedMeta(x.ministerie ? richting + minKort(x.ministerie) : "ministerie onbekend"), x.onderwerp || x.titel, stukHref(x, slug), staart);
     },
+    // de vier soorten hieronder staan alleen in de tijdlijn (S.regels.geschiedenis)
+    Vergadering: ({ vergadering: i, datum }, slug) => feedLi(i.type, datum, feedMeta(esc(i.commissie)), i.titel, `#agenda/${encodeURIComponent(i.id)}${slug ? `?onderwerp=${esc(slug)}` : ""}`, i.samHier ? "Met samenvatting" : ""),
+    Wetstemming: ({ zaak: z, datum }) => feedLi("Wetsvoorstel", datum, feedMeta(uitslagPill(z.uitslag)), z.titel || z.onderwerp, wetHref(z),
+      `<span class="mono">${esc(kamerstukLabel(z.dossiers))}</span>${z.stemtelling.voor + z.stemtelling.tegen ? ` <span class="nw">· Voor ${z.stemtelling.voor} / Tegen ${z.stemtelling.tegen}</span>` : ""}`),
+    Verzoek: ({ verzoek: v, datum }, slug) => feedLi("Commissievraag", datum, feedMeta(v.ministeries[0] ? `aan ${minKort(v.ministeries[0])}` : ""), MRTags.verzoekTitel(v), lijstHref("kamervragen", v.id, slug), ""),
+    Achtergrond: ({ doc: d, rij, datum }) => feedLi(MRTags.kerndocSoort(d), datum, feedMeta(esc(d.uitgever || "")), d.titel, `#kerndocumenten/${rij.groep}?open=${encodeURIComponent(rij.id)}`, ""),
     Wetgeving: ({ zaak: z, datum }) => feedLi("Wetsvoorstel", datum, feedMeta(wetVan(z)), z.titel || z.onderwerp, wetHref(z), `<span class="mono">${esc(kamerstukLabel(z.dossiers))}</span>`),
   };
   // slug en keuze: alleen items met dit thema of de gekozen tags (themapagina); zonder slug alles (voorpagina). De rode lijn staat boven het eerste item van vóór
@@ -327,6 +333,26 @@
     const meer = totaal ? `<li class="nognieuw"><button type="button" class="klapknop nogknop" aria-expanded="false">Nog ${nl(totaal)} nieuw sinds ${fmtDag(NIEUW_VANAF).toLowerCase()}: ${
       [...per].sort((a, b) => b[1] - a[1]).map(([param, n]) => aantal(param, n)).join(", ")}${ico("chevron")}</button></li>` : "";
     return zichtbaar + extra + meer || `<li class="empty">Nog niets binnen</li>`;
+  }
+  // Tijdlijn van een dossier of thema: alle soorten door elkaar, nieuwste eerst, in de regels van Net binnen (Tobias, 22 dec 2026).
+  // _tijdlijnTot: per adres hoeveel regels er staan, zodat terug na "Toon meer" op dezelfde plek uitkomt.
+  const TIJDLIJN_STAP = 50, _tijdlijnTot = new Map();
+  function tijdlijnPagina(kop, schak, filter, slug = "") {
+    const alle = S.regels.geschiedenis(VANDAAG, filter), adres = location.hash;
+    let tot = _tijdlijnTot.get(adres) || TIJDLIJN_STAP;
+    const regels = (van, tot) => alle.slice(van, tot).map((i, n) => (i.datum === alle[van + n - 1]?.datum ? "" : `<li class="dagkop">${dagKop(i.datum)}</li>`) + NET_HTML[i.soort](i, slug)).join("");
+    const over = () => `${nl(alle.length - tot)} over`;
+    return { html: `${kop}
+      <div class="werkbalk themaschak">${schak}</div>
+      <section class="zsectie" aria-label="Tijdlijn"><div class="card"><ul class="list dagen">${regels(0, tot) || `<li class="empty">Nog niets in deze tijdlijn</li>`}</ul>
+        ${alle.length > tot ? `<div class="kaartvoet"><button type="button" class="knop licht" id="tlmeer">Toon meer <span class="n">${over()}</span></button></div>` : ""}</div></section>`,
+      bind: () => $("#tlmeer")?.addEventListener("click", (e) => {
+        const knop = e.currentTarget, ul = $("#view .list.dagen"), laatste = ul.lastElementChild;
+        ul.insertAdjacentHTML("beforeend", regels(tot, tot += TIJDLIJN_STAP));
+        _tijdlijnTot.set(adres, tot);
+        if (alle.length > tot) knop.querySelector(".n").textContent = over(); else knop.parentElement.remove();
+        for (let li = laatste.nextElementSibling; li; li = li.nextElementSibling) { const t = li.querySelector(".ltitel"); if (t) { t.focus({ preventScroll: true }); break; } }
+      }) };
   }
   // Net binnen en Komt eraan naast elkaar, op de voorpagina en (slug: alleen dat thema) op een themapagina
   const ovOnder = (slug, id, voetBinnen, voetKomt, keuze) => `<div class="ov-onder${slug ? " thema-ov" : ""}">
@@ -423,10 +449,11 @@
     const tabs = ONDERDELEN.filter((tb) => themaDef(tb.def(), slug, tb.param, [slug]).rijen().length);
     let gevraagd = (q.type || [])[0] || "";
     if (gevraagd === "antwoorden") gevraagd = "kamervragen";
-    const actief = tabs.find((tb) => tb.param === gevraagd) || null;
+    const actief = tabs.find((tb) => tb.param === gevraagd) || null, tijdlijn = gevraagd === "tijdlijn";
     const href = (param) => { const v = themaVraag(param, keuze, slug); return `#onderwerpen/${esc(slug)}${v ? "?" + v : ""}`; };
     const schak = `<nav class="schakelaar" aria-label="Onderdelen van dit thema">
-        <a href="${href("")}"${actief ? "" : ' aria-current="page"'}>Overzicht</a>
+        <a href="${href("")}"${actief || tijdlijn ? "" : ' aria-current="page"'}>Overzicht</a>
+        <a href="${href("tijdlijn")}"${tijdlijn ? ' aria-current="page"' : ""}>Tijdlijn</a>
         ${tabs.map((tb) => `<a href="${href(tb.param)}"${tb === actief ? ' aria-current="page"' : ""}>${esc(tb.label)}</a>`).join("")}
       </nav>`;
     const rij = tags.length > 1 ? `<div class="themarij" role="group" aria-label="Kies onderwerpen">${tags.map((x) => `<button type="button" class="chip" data-ktag="${esc(x.slug)}" aria-pressed="${gekozen.includes(x)}">${esc(x.label)}</button>`).join("")}</div>` : "";
@@ -440,6 +467,7 @@
         `${esc(actief.label)} over ${esc(naam)}; dezelfde tabel als op <a href="#${basis.tab}?onderwerp=${keuze.join(",")}">${esc(actief.alle)}</a>.`,
         "Zoeken", schak); // kort: het veld is hier smal (Tobias, 27 nov 2026)
     }
+    if (tijdlijn) return tijdlijnPagina(kop, schak, { keuze }, slug);
     // Overzicht: Net binnen en Komt eraan, zoals op de voorpagina, alleen voor deze keuze
     const tabLink = (param, tekst) => (tabs.some((tb) => tb.param === param) ? `<a class="knop licht" href="${href(param)}">${tekst}</a>` : "");
     return `${kop}

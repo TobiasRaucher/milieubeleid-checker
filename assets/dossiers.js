@@ -39,7 +39,7 @@
       tagKolom((d, TH) => TH.dossier(d)),
       { kop: "Bestanden", cel: (d) => nl(d.aantal) },
       { kop: "Kamerstuk", tdCls: "kamerstuk mono", cel: (d) => esc(d.nr) },
-      { datum: true, kop: "Laatste activiteit" },
+      { datum: true, kop: "Laatste bestand" },
     ],
     detail: (d) => `${d.officieel !== d.titel ? `<p>${esc(d.officieel)}</p>` : ""}
         ${lijstBlok("In dit dossier", delen(d.nr).map((o) => `<a href="${esc(href(d.nr, o.param))}">${esc(o.label)}</a> (${nl(o.rijen.length)})`))}
@@ -48,20 +48,22 @@
   // tweedekamer.nl heeft geen pagina per dossier (15 dec 2026); officielebekendmakingen.nl wel
   const bron = (d) => extLink(OB_DOSSIER(d.nr), "Alle Kamerstukken op officielebekendmakingen.nl");
 
-  function dossierPagina(nr) {
+  // tijdlijn(kop, schak, filter): de pagina met de tijdlijn (app.js); zonder ?type= en met ?type=tijdlijn
+  function dossierPagina(nr, tijdlijn) {
     const d = S.regels.dossiers().get(nr), terug = kruimel([["Dossiers", "#dossiers"]]);
     if (!d) return `${terug}<h1>Dossier niet gevonden</h1><p>Van Kamerstuk ${esc(nr)} staan geen bestanden op deze site. ${extLink(OB_DOSSIER(nr), "Zoek het op officielebekendmakingen.nl")}</p>`;
-    const tabs = delen(nr), actief = tabs.find((o) => o.param === (hashQuery().type || [])[0]) || tabs[0];
-    const def = { ...actief.def, rijen: () => actief.rijen, adres: `dossiers/${encodeURIComponent(nr)}`, vast: `type=${actief.param}` };
+    const tabs = delen(nr), actief = tabs.find((o) => o.param === (hashQuery().type || [])[0]);
+    const def = actief && { ...actief.def, rijen: () => actief.rijen, adres: `dossiers/${encodeURIComponent(nr)}`, vast: `type=${actief.param}` };
     const kop = `${terug}
       <h1 class="wp-titel">${esc(d.titel)}</h1>
-      <p class="wp-meta"><span>Kamerstuk <span class="mono">${esc(nr)}</span></span><span>laatste activiteit ${fmtKort(d.laatste)}</span>${bron(d)}${tagChips(S.TH.dossier(d))}${deelKnoppen(href(nr))}</p>`;
-    const schak = `<nav class="schakelaar" aria-label="Onderdelen van dit dossier">${tabs.map((o) => `<a href="${esc(href(nr, o.param))}"${o === actief ? ' aria-current="page"' : ""}>${esc(o.label)}</a>`).join("")}</nav>`;
+      <p class="wp-meta"><span>Kamerstuk <span class="mono">${esc(nr)}</span></span><span>laatste bestand ${fmtKort(d.laatste)}</span>${bron(d)}${tagChips(S.TH.dossier(d))}${deelKnoppen(href(nr))}</p>`;
+    const schak = `<nav class="schakelaar" aria-label="Onderdelen van dit dossier"><a href="${esc(href(nr))}"${actief ? "" : ' aria-current="page"'}>Tijdlijn</a>${tabs.map((o) => `<a href="${esc(href(nr, o.param))}"${o === actief ? ' aria-current="page"' : ""}>${esc(o.label)}</a>`).join("")}</nav>`;
+    if (!actief) return tijdlijn(kop, schak, { nr });
     return tabelPagina(def, kop, `${esc(actief.label)} bij Kamerstuk ${esc(nr)}; dezelfde tabel als op <a href="#${def.tab}">${esc(actief.alle)}</a>.`, "Zoeken", schak);
   }
-  function dossiersPagina() {
+  function dossiersPagina(tijdlijn) {
     const nr = location.hash.slice(1).split("?")[0].split("/")[1];
-    if (nr) return dossierPagina(decodeURIComponent(nr));
+    if (nr) return dossierPagina(decodeURIComponent(nr), tijdlijn);
     return tabelPagina(DOSSIER_DEF, `<h1>Dossiers</h1><p>De mappen van de Kamer zelf: alle stukken over één plan of begroting onder één Kamerstuknummer. Zoek je alles over een onderwerp, kijk dan bij <a href="#onderwerpen">Onderwerpen</a>.</p>`, "Officiële Kamerstukdossiers met minstens één bestand op deze site.", "Zoek op titel of Kamerstuknummer", "", false,
       `<p class="kaartvoet"><a class="knop licht" href="#wetgeving">Wetsvoorstellen</a><a class="knop licht" href="#vragen">Kamervragen (horen niet bij een dossier)</a></p>`);
   }

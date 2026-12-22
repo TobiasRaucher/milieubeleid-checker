@@ -126,6 +126,7 @@ const extra = [
   // synoniemen tellen één keer: een stuk met kernenergie in de titel staat in de top 10
   // een exact nummer zet zijn item voorop: Kamerstuk van een wetsvoorstel, zaak, document
   ["Kamerstuk 37052 -> wetsvoorstel", () => { const r = z.zoek("37052").resultaten[0]; return r?.exact && r.doc.link === "#wetgeving/37052"; }],
+  ["\"Kamerstuk 37 052\" zoals de Kamer het schrijft", () => { const r = z.zoek("Kamerstuk 37 052").resultaten[0]; return r?.exact && r.doc.link === "#wetgeving/37052"; }],
   ["Kamerstuk 33576 -> dossier", () => { const r = z.zoek("33576").resultaten[0]; return r?.exact && r.doc.link === "#dossiers/33576"; }],
   ["21501-08 -> dossier", () => { const r = z.zoek("21501-08").resultaten[0]; return r?.exact && r.doc.titel === "Milieuraad"; }],
   ["dossier natuurbeleid: alleen dossiers", () => { const r = z.zoek("dossier natuurbeleid").resultaten; return r.length > 0 && r.every((x) => x.doc.soort === "Dossier"); }],

@@ -177,11 +177,14 @@
     };
     const ul = (l) => `<ul class="list zoeklijst">${l.map(item).join("")}</ul>`;
     let blokken = "", rest = lijst;
-    const komend = lijst.filter(isKomend).sort((a, b) => zoekWanneer(a.doc).localeCompare(zoekWanneer(b.doc)) || b.score - a.score);
+    // precies een nummer: dat item staat bovenaan, voor Komt eraan, en niet nog eens in de rest (Tobias, 22 dec 2026)
+    const exact = lijst.find((r) => r.exact);
+    if (exact) blokken += `<section class="zsectie" aria-labelledby="zexact"><h3 id="zexact" class="zkop">Precies dit nummer</h3><div class="card">${ul([exact])}</div></section>`;
+    const komend = lijst.filter((r) => r !== exact && isKomend(r)).sort((a, b) => zoekWanneer(a.doc).localeCompare(zoekWanneer(b.doc)) || b.score - a.score);
     // Komt eraan: wat vanaf vandaag gepland staat (agenda, vergaderingen, stemmingen), eerstvolgende eerst; agenda zonder datum achteraan.
     // Daarna de rest, nieuwste eerst (geen keuze voor "Beste treffer" meer, Tobias 18 nov 2026).
     const komendSet = new Set(komend);
-    rest = lijst.filter((r) => !komendSet.has(r)).sort((a, b) => (b.doc.datum || "").localeCompare(a.doc.datum || "") || b.score - a.score);
+    rest = lijst.filter((r) => r !== exact && !komendSet.has(r)).sort((a, b) => (b.doc.datum || "").localeCompare(a.doc.datum || "") || b.score - a.score);
     if (komend.length) {
       const toon = S.zoekKomendAlles ? komend : komend.slice(0, 5);
       blokken += `<section class="zsectie" aria-labelledby="zkomend"><h3 id="zkomend" class="zkop">Komt eraan <span class="n">${nl(komend.length)}</span></h3>
