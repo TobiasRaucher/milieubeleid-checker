@@ -125,6 +125,13 @@ Het toezeggingenregister van de Kamer, alleen bij gevolgde activiteiten plus de 
 koninklijke boodschap, voorstel van wet, memorie van toelichting, advies Raad van State, verslag, nota's, brieven. Met
 `docId`/`bestand` voor de documentweergave en `link` naar tweedekamer.nl. Moties en amendementen niet (die staan in `zaken.json`).
 
+## Raad van State (`dictum` in `wetstukken.json`, sinds 22 dec 2026, `raadvanstate.py`)
+
+- `dictum()` leest de vaste slotzin van het advies ("De Afdeling advisering van de Raad van State heeft ..."): `geen opmerkingen`, `opmerkingen`,
+  `niet, tenzij` of `niet`; `null` als die zin er niet staat (oudere adviezen, 10 van 132). Nooit raden: zonder zin toont de site alleen de link.
+- Elke pdf wordt één keer gelezen (`bij_wetten()`): het veld blijft staan op `docId`. Past `dictum()` aan, haal dan `dictum` uit `wetstukken.json` weg, zodat alles opnieuw wordt gelezen.
+- Het advies gaat over het ontwerp; het nader rapport (in dezelfde pdf) zegt wat het kabinet ermee deed.
+
 ## Eerste Kamer (sinds 23 nov 2026, `eerste_kamer()` in `eerstekamer.py`)
 
 De Eerste Kamer heeft geen OData zoals de Tweede Kamer; haar Kamerstukken komen uit de SRU-zoekdienst van

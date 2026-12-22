@@ -26,6 +26,7 @@ from pathlib import Path
 
 import bron
 import kamerstuk
+import raadvanstate
 import stukken
 import teksten
 import uitvoer
@@ -204,6 +205,7 @@ def main():
 
     # 10. Kamerstukken per gevolgd wetsvoorstel (Wetgeving, uitgeklapte rij), met de Eerste Kamer-stukken achteraan
     ws = stap("wetstukken", wetstukken, wet_nrs, vorig=lambda: wetstukken_vorig(False))
+    stap("adviezen Raad van State", raadvanstate.bij_wetten, ws, wetstukken_vorig(False))
     for nr, lijst in ek_wet.items():
         ws.setdefault(nr, []).extend(lijst)
     schrijf("wetstukken.json", ws)

@@ -2,7 +2,7 @@
    Laadt na kerndocumenten.js en moties.js. */
 (function () {
   "use strict";
-  const { AFGEDAAN, WET_FASEN, WET_STAPPEN, isVraag, tkPlenair } = window.MRRegels;
+  const { AFGEDAAN, DICTUM, WET_FASEN, WET_STAPPEN, isVraag, tkPlenair } = window.MRRegels;
   const { S, VANDAAG, deelKnoppen, detailKader, dagKort, esc, extLink, fmtKort, gaatOverHtml, hoofd, indienerKort, isVervangen, motiesEnAmendementen, naamFractie, nl, onderwerpKlein, opsomming, stemStatus, telwoord, termijn, tagChips, uitslagPill, wetNr, wetsvoorstellenTK, zaakVanNr } = window.MRKern;
   const { docKnop, docRegel, mlinks, vulTeksten } = window.MRDocument;
   const { kamerstukLabel, tkUrl, wetHref } = window.MRTags;
@@ -37,9 +37,17 @@
   // "Gaat over" (de wetten, het EU-recht en de kerndocumenten in een titel) staat bovenaan elke uitgeklapte rij: tabel.js tekent hem uit de rij
   // (kolom met `tekst`), op de wetspagina en in de uitgeklapte agenda staat hij hier en in agenda.js
   const wettenInTitel = (z) => gaatOverHtml(S.regels.verwijzingen(wetTekst(z)));
+  // Raad van State: kolom en filter (naam van het oordeel), en de regel op de pagina en in de uitgeklapte rij
+  const GEEN_ADVIES = "Geen advies bekend", ZONDER_OORDEEL = "Advies zonder vaste slotzin";
+  const adviesNaam = (z) => { const d = S.regels.wetAdvies(z); return !d ? GEEN_ADVIES : DICTUM[d.dictum]?.naam || ZONDER_OORDEEL; };
+  const adviesRegel = (z) => {
+    const d = S.regels.wetAdvies(z), o = d && DICTUM[d.dictum];
+    return o ? `<p>Raad van State over het ontwerp: <strong>${esc(o.zin(z.soort === "Initiatiefwetgeving"))}</strong>. Het voorstel kan daarna zijn aangepast.</p>` : "";
+  };
+  const adviesKnop = (z) => { const d = S.regels.wetAdvies(z); return d ? docKnop({ ...d, id: d.document }, "Lees het advies van de Raad van State", "licht") : ""; };
   const WET_DEF = {
     tab: "wetgeving", titel: "Wetsvoorstellen", hint: "Zoek op titel, nummer of indiener",
-    voet: "Wetsvoorstellen sinds 2019 over milieu, klimaat, energie, water, natuur en leefomgeving, rechtstreeks uit de open data van de Tweede Kamer.",
+    voet: "Wetsvoorstellen sinds 2019 over milieu, klimaat, energie, water, natuur en leefomgeving, rechtstreeks uit de open data van de Tweede Kamer. Advies is het oordeel van de Raad van State over het ontwerp; de tekst kan daarna zijn aangepast.",
     pagina: wetHref, eenheid: "wetsvoorstellen", knopLabel: "Details",
     rijen: () => wetsvoorstellenTK(),
     datum: (z) => z.gestartOp, sleutel: (z) => z.nummer,
@@ -47,11 +55,13 @@
     filters: {
       onderwerp: tagFilter((z, TH) => TH.zaak(z)),
       status: { label: "Status", waarden: (z) => [S.regels.wetStatus(z)], orde: opVolgorde(["schriftelijke ronde", "debat", "stemming Tweede Kamer", "Eerste Kamer", ...AFGEDAAN]), tekst: (v) => uitslagPill(v) },
-      soort: { label: "Ingediend door", waarden: (z) => [wetSoort(z)], orde: opVolgorde(["Regering", "Initiatiefwetsvoorstel"]), tekst: (v) => esc(v === "Regering" ? "Regering" : "Kamerleden (initiatief)") },
+      advies: { label: "Advies", waarden: (z) => [adviesNaam(z)], orde: opVolgorde([...Object.values(DICTUM).map((d) => d.naam), ZONDER_OORDEEL, GEEN_ADVIES]), tekst: (v) => esc(v) },
+      soort: { label: "Indiener", waarden: (z) => [wetSoort(z)], orde: opVolgorde(["Regering", "Initiatiefwetsvoorstel"]), tekst: (v) => esc(v === "Regering" ? "Regering" : "Kamerleden (initiatief)") },
     },
     kolommen: [
       { titel: true, kop: "Wetsvoorstel", thCls: "ond", tdCls: "ond", tekst: wetTekst, cel: (z) => wetTitel(z) },
       { filter: "status", tdCls: "uitslag", cel: (z) => uitslagPill(S.regels.wetStatus(z)) },
+      { filter: "advies", cel: (z) => { const n = adviesNaam(z); return n === GEEN_ADVIES || n === ZONDER_OORDEEL ? leegCel(n) : esc(n); } },
       { filter: "soort", tdCls: "indiener", cel: (z) => (z.soort === "Initiatiefwetgeving" ? indienerKort(z) : "Regering") },
       tagKolom((z, TH) => TH.zaak(z)),
       { kop: "Kamerstuk", thCls: "rechts", tdCls: "kamerstuk rechts mono", cel: (z) => esc(kamerstukLabel(z.dossiers)) },
@@ -63,7 +73,7 @@
       const ks = z.dossiers[0];
       return `<p>Zaak <span class="mono">${esc(z.nummer)}</span>${ks ? ` · Kamerstuk <span class="mono">${esc(kamerstukLabel(z.dossiers))}</span>` : ""} · ingediend ${fmtKort(z.gestartOp)}${door.length ? `, door ${opsomming(door)}` : ""}</p>
         ${faseBlok(z)}
-        ${mlinks("", `<a href="${wetHref(z)}">Alles over dit wetsvoorstel</a>${extLink(tkUrl(z), "Bekijk op tweedekamer.nl")}${extLink(z.link, "Bekijk op OpenTK")}`)}`;
+        ${mlinks("", `<a href="${wetHref(z)}">Alles over dit wetsvoorstel</a>${adviesKnop(z)}${extLink(tkUrl(z), "Bekijk op tweedekamer.nl")}${extLink(z.link, "Bekijk op OpenTK")}`)}`;
     },
   };
   function faseBlok(z) {
@@ -82,6 +92,7 @@
         <p class="wp-stapmeta"><span class="datum">${hoofd(dagKort(volgende.datum))}${volgende.tijd ? ` ${volgende.tijd}` : ""}</span>${volgende.wie ? `<span>${esc(volgende.wie)}</span>` : ""}${volgende.label || termijn("", volgende.datum)}</p></div>`
         : fase === 3 ? `<p>Aangenomen door de Tweede Kamer; nu bij de Eerste Kamer.</p>`
         : S.regels.wetStb(z) ? `<p>Aangenomen door de Eerste Kamer en gepubliceerd in het Staatsblad (${fmtKort(S.regels.wetStb(z).datum)}).</p>` : ""}
+      ${adviesRegel(z)}
     </div>`;
   }
 
@@ -146,7 +157,7 @@
       ${wettenInTitel(z)}
       ${stats}
       <div class="wp-fase">${faseBlok(z)}</div>
-      ${mlinks(voorstel ? docKnop({ ...voorstel, id: voorstel.document }, "Lees het wetsvoorstel", "") : "", `${extLink(tkUrl(z), "Bekijk op tweedekamer.nl")}${extLink(z.link, "Bekijk op OpenTK")}`, " wp-links")}
+      ${mlinks(voorstel ? docKnop({ ...voorstel, id: voorstel.document }, "Lees het wetsvoorstel", "") : "", `${adviesKnop(z)}${extLink(tkUrl(z), "Bekijk op tweedekamer.nl")}${extLink(z.link, "Bekijk op OpenTK")}`, " wp-links")}
       <h2>Wetgevingsproces</h2>
       ${[...jaren].map(([j, ds]) => `<section class="wtl-jaar"><h3 class="tl-weekkop">${j}<span class="muted">Kamerstuk ${esc(nr)} · ${WET_FASEN[S.regels.wetFase(z)]}</span></h3>
         <ol class="wtl">${ds.map(([d, xs]) => `<li><span class="datum">${fmtKort(d)}</span><ul>${xs.map((x) => `<li>${x.html}${x.gepland ? ` <span class="muted">(gepland)</span>` : ""}</li>`).join("")}</ul></li>`).join("")}</ol></section>`).join("")}

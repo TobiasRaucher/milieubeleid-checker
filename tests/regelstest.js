@@ -26,6 +26,10 @@ is(fase(wet({}), { stemmingen: { W1: "2026-11-17" } }), 2, "stemming");
 is(fase(wet({ uitslag: "aangenomen" })), 3, "Eerste Kamer");
 is(fase(wet({ uitslag: "aangenomen" }), { wetstukken: { 36000: [{ kamer: "Staatsblad" }] } }), 4, "Staatsblad");
 is(fase(wet({ uitslag: "verworpen" })), 4, "verworpen");
+// advies van de Raad van State over het voorstel zelf, niet over een nota van wijziging
+const advies = (...l) => R.maak({ zaken: [], activiteiten: [], stemmingen: {}, wetstukken: { 36000: l.map((titel, i) => ({ titel, soort: "Advies Afdeling advisering Raad van State en Nader rapport", document: `D${i}` })) } }).wetAdvies(wet({}))?.document || null;
+is([advies("Advies bij de Tweede nota van wijziging", "Advies"), advies("Advies bij de nota van wijziging"), advies()], ["D1", null, null], "wetAdvies");
+is([R.DICTUM["niet, tenzij"].zin(false), R.DICTUM["niet, tenzij"].zin(true)], ["bezwaren; niet indienen, tenzij het is aangepast", "bezwaren; niet in behandeling nemen, tenzij het is aangepast"], "DICTUM");
 // de balk op de wetspagina: een stap meer dan WET_FASEN (index = wetFase + 1)
 is(R.WET_STAPPEN.map((s) => s.naam), ["Kabinet", "Schriftelijke ronde", "Debat", "Stemming Tweede Kamer", "Eerste Kamer", "Staatsblad"], "WET_STAPPEN");
 is(R.WET_STAPPEN.every((s) => s.uitleg && !s.uitleg.includes("\u2014")), true, "WET_STAPPEN uitleg");

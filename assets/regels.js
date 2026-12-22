@@ -99,6 +99,14 @@
     { naam: "Eerste Kamer", uitleg: "De Eerste Kamer kan het voorstel alleen nog aannemen of verwerpen." },
     { naam: "Staatsblad", uitleg: "De wet wordt gepubliceerd en kan in werking treden." },
   ];
+  // het oordeel van de Raad van State (dictum in de data, uit de vaste slotzin van het advies; pipeline/raadvanstate.py), van licht naar zwaar.
+  // naam: kolom en filter; zin: op de pagina. Een initiatiefwetsvoorstel ligt al bij de Kamer: daar is het "niet in behandeling nemen"
+  const DICTUM = {
+    "geen opmerkingen": { naam: "Geen opmerkingen", zin: () => "geen opmerkingen" },
+    "opmerkingen": { naam: "Opmerkingen", zin: () => "opmerkingen; houd daar rekening mee" },
+    "niet, tenzij": { naam: "Niet, tenzij aangepast", zin: (initiatief) => `bezwaren; ${initiatief ? "niet in behandeling nemen" : "niet indienen"}, tenzij het is aangepast` },
+    "niet": { naam: "Niet indienen of behandelen", zin: (initiatief) => `bezwaren; ${initiatief ? "niet in behandeling nemen" : "niet indienen"}` },
+  };
   const AFGEDAAN = ["aangenomen", "verworpen", "ingetrokken", "vervallen"];
 
   // de wet waar het voorstel over gaat vet (Tobias, 23 nov 2026): elke wet na "wijziging van (de)", anders de citeertitel tussen haakjes aan het eind
@@ -288,6 +296,8 @@
       const bekend = new Set(act.map((a) => a.Nummer));
       return [...act, ...(z.debatten || []).filter((a) => !bekend.has(a.Nummer))];
     }, (z) => z.nummer);
+    // het advies van de Raad van State over het wetsvoorstel zelf (niet dat over een latere nota van wijziging), of null
+    const wetAdvies = (z) => ((data.wetstukken || {})[String(z.dossiers[0]?.nummer)] || []).find((d) => /^Advies Afdeling advisering/.test(d.soort || "") && !/nota van wijziging/i.test(d.titel || "")) || null;
     function wetFase(z) {
       // shortcut: een wet die de Eerste Kamer verwerpt, blijft in fase Eerste Kamer; pas aan als dat voorkomt
       if (z.uitslag === "aangenomen") return wetStb(z) ? 4 : 3;
@@ -678,7 +688,7 @@
       }).map((x) => ({ ...x, voorhang: true, onderwerp: (x.onderwerp || x.titel).replace(/^Voorhang\s+/i, "").replace(/^./, (c) => c.toUpperCase()) }));
     })();
 
-    return { wetStb, wetActiviteiten, wetFase, wetFaseDatums, wetStatus, wetStappen, ingediendBij, motiesBij, stemStand, rijVan, dossiers, dossierHref, netBinnen, geschiedenis, samenvattingVan, kerndoc, verwijzingen: verwijzingenVan, tijdlijn, stemItems, komend, aangevraagd, overzichtAct, overzichtLink, tweeminuten, voorhang };
+    return { wetStb, wetAdvies, wetActiviteiten, wetFase, wetFaseDatums, wetStatus, wetStappen, ingediendBij, motiesBij, stemStand, rijVan, dossiers, dossierHref, netBinnen, geschiedenis, samenvattingVan, kerndoc, verwijzingen: verwijzingenVan, tijdlijn, stemItems, komend, aangevraagd, overzichtAct, overzichtLink, tweeminuten, voorhang };
   }
 
   // De weken van de Agenda ([maandag, dagen], in volgorde) als koppen: opeenvolgende weken zonder items in hetzelfde reces zijn er samen één
@@ -699,5 +709,5 @@
     return reces.naam + (begin && eind ? ` ${dag(reces.van)} t/m ${dag(reces.tot)}` : begin ? ` vanaf ${dag(reces.van)}` : eind ? ` t/m ${dag(reces.tot)}` : "");
   }
 
-  return { maak, weekKoppen, recesNaam, amvbFase, VOORHANG_DAGEN, soortTekst, commissieWaarden, COMMISSIES_VAST, ENKELVOUD, vervaltAangehouden, naReces, recesOp, volgordeKey, opK, stemTabellen, kamerstukkenVan, plusDagen, tijdNL, actTijd, commissieNaam, tkActLink, tkPlenair, wetDelen, docDelen, verwijzingen, ANTWOORD_TERMIJN, dagenTot, vraagStand, zonderVoorletters, GEEN_ANTWOORD, isVraag, isBrief, vraagRijen, stukRij, WET_FASEN, WET_STAPPEN, AFGEDAAN };
+  return { maak, DICTUM, weekKoppen, recesNaam, amvbFase, VOORHANG_DAGEN, soortTekst, commissieWaarden, COMMISSIES_VAST, ENKELVOUD, vervaltAangehouden, naReces, recesOp, volgordeKey, opK, stemTabellen, kamerstukkenVan, plusDagen, tijdNL, actTijd, commissieNaam, tkActLink, tkPlenair, wetDelen, docDelen, verwijzingen, ANTWOORD_TERMIJN, dagenTot, vraagStand, zonderVoorletters, GEEN_ANTWOORD, isVraag, isBrief, vraagRijen, stukRij, WET_FASEN, WET_STAPPEN, AFGEDAAN };
 });

@@ -468,7 +468,7 @@ tbody tr.row:hover .ltitel.wet { color: var(--accent); }
 .motietabel td.uitslag, .motietabel td.datum, .motietabel td.kamerstuk { white-space: nowrap; }
 /* als blok, zodat de tekst op dezelfde basislijn staat als de andere cellen (een inline-flex neemt de basislijn van de lege stip) */
 .motietabel td.uitslag .status { display: flex; line-height: 22px; }
-.motietabel[data-tab="verzoeken"] .status { white-space: normal; } /* "Geen antwoord bekend" mag afbreken: zeven kolommen op 1280 */
+.motietabel:is([data-tab="verzoeken"], [data-tab="wetgeving"]) .status { white-space: normal; } /* "Geen antwoord bekend" en "Stemming Tweede Kamer" mogen afbreken: zeven kolommen op 1280 */
 /* ministeries en commissies hebben lange namen: die mogen afbreken, ook in een woord ("Ontwikkelings-samenwerking"), zodat elke tabel op 1280 past */
 .motietabel td.ministerie { white-space: normal; min-width: clamp(144px, 35vw - 304px, 200px); max-width: 360px; } /* 144 op 1280, 200 vanaf 1440 */
 .motietabel :is(td.ministerie, td.indiener) { hyphens: auto; hyphenate-limit-chars: 14 6 6; }

@@ -13,6 +13,7 @@ import bron  # noqa: E402
 import documenten  # noqa: E402
 import fetch_tk  # noqa: E402
 import kamerstuk  # noqa: E402
+import raadvanstate  # noqa: E402
 import selectie  # noqa: E402
 import stukken  # noqa: E402
 import teksten  # noqa: E402
@@ -345,6 +346,24 @@ documenten.sru = lambda q: [{"id": "stb-1", "titel": "Besluit van 1 mei 2026 tot
 _am = documenten.amvbs("2025-11-12", S)
 documenten.sru = _sru
 gelijk([(a["id"], a["sectoren"], a["besluit"], a["link"]) for a in _am], [("stb-1", ["klimaat"], "Besluit klimaat", "u1")], "AMvB's: selectie")
+
+# Raad van State: het oordeel uit de vaste slotzin; nooit raden; elk advies één keer lezen
+_rvs = "De Afdeling advisering van de Raad van State heeft "
+gelijk([raadvanstate.dictum(t) for t in [
+    _rvs + "geen opmerkingen bij het voorstel en adviseert het voorstel bij de Tweede Kamer der Staten- Generaal in te dienen.",
+    _rvs + "een aantal opmerkingen bij het voorstel en adviseert daarmee rekening te houden voordat het voorstel wordt ingediend.",
+    _rvs + "een aantal be- zwaren bij het voorstel en adviseert het voorstel niet bij de Tweede Kamer in te dienen, tenzij het is aangepast.",
+    _rvs + "ernstige bezwaren tegen het initiatiefvoorstel en adviseert om het voorstel niet in behandeling te nemen.",
+    _rvs + "geen opmerkingen bij het voorstel. Nieuw advies. " + _rvs + "een aantal opmerkingen bij het voorstel en adviseert daarmee rekening te houden.",
+    "De Afdeling geeft U in overweging het voorstel te zenden aan de Tweede Kamer, nadat met het vorenstaande rekening zal zijn gehouden."]],
+    ["geen opmerkingen", "opmerkingen", "niet, tenzij", "niet", None, None], "Raad van State: dictum")
+_adv = lambda i, **x: {"docId": i, "document": i, "soort": "Advies Afdeling advisering Raad van State en Nader rapport", **x}
+_ws, _gevraagd = {"1": [_adv("a"), _adv("b"), _adv("c"), {"soort": "Verslag", "docId": "v"}]}, []
+_oud = bron.ophalen, bron.tekst, bron.log
+bron.ophalen, bron.tekst, bron.log = (lambda u: _gevraagd.append(u) or (None if "/c/" in u else b"x")), (lambda d: _rvs + "geen opmerkingen bij het voorstel."), lambda *a: None
+raadvanstate.bij_wetten(_ws, {"1": [_adv("a", dictum=None)]})
+bron.ophalen, bron.tekst, bron.log = _oud
+gelijk(([d.get("dictum", "-") for d in _ws["1"]], len(_gevraagd)), ([None, "geen opmerkingen", "-", "-"], 2), "Raad van State: alleen nieuwe adviezen lezen")
 
 # petities: titel en organisatie uit het onderwerp
 gelijk([documenten.petitie_delen(t) for t in [

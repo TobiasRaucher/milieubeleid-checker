@@ -181,8 +181,10 @@ ontbreekt; voetnoten in een kaartje bij het cijfer; vanaf 3 tussenkoppen een inh
 ## Wetgeving (`#wetgeving`, `#wetgeving/wetten`, `#wetgeving/<Kamerstuk>`)
 
 - Schakelaar (sinds 17 nov 2026): Wetsvoorstellen en Geldende wetten, sinds 3 dec 2026 op een eigen rij onder de titel (`links` van `tabelPagina()` wordt `.kopschakelaar`, zoals de themapagina); het zoekveld blijft op de titelrij, even groot als overal. Van 23 nov tot 3 dec 2026 was hij de kop van de titelkolom.
-- Wetsvoorstellen: uit `zaken.json` (soort Wetgeving of Initiatiefwetgeving) als tabel: Wetsvoorstel, Status, Ingediend door,
+- Wetsvoorstellen: uit `zaken.json` (soort Wetgeving of Initiatiefwetgeving) als tabel: Wetsvoorstel, Status, Advies, Indiener,
   Onderwerp, Kamerstuk, Ingediend.
+- Advies (sinds 22 dec 2026): het oordeel van de Raad van State (`wetAdvies()` en `DICTUM` in regels.js; veld `dictum` in `wetstukken.json`), als kolom, filter
+  en regel onder de fasebalk (`adviesRegel()`). Alleen het advies over het voorstel zelf, niet over een nota van wijziging. Geen oordeel herkend: alleen de link.
 - Status (sinds 19 nov 2026): de fase zoals op tweedekamer.nl (Voorbereiding, Debat, Stemming, Eerste Kamer, Afgedaan), maar afgeleid uit
   onze besluiten, vergaderingen (`kamerstukkenVan()` plus `z.debatten` uit de pipeline) en stemmingen (`wetFase()`); afgedaan
   toont de uitslag. Ook in de zoekresultaten (`zoekStatus()`). Eerste Kamer (sinds 23 nov 2026): aangenomen door de Tweede
