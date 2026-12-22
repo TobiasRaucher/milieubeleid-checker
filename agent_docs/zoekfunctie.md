@@ -4,7 +4,7 @@
 
 - `zoek.js` bouwt in de browser een index (MiniSearch, `assets/vendor/`) over samenvattingen, wetsvoorstellen, moties en
   amendementen, stukken (ook titels van bijlagen), Kameractiviteiten, toezeggingen, de agenda en kerndocumenten
-  (zonder verborgen groepen). Vergaderingen en toezeggingen linken naar de Agenda.
+  (zonder verborgen groepen). Vergaderingen linken naar de Agenda, toezeggingen naar `#toezeggingen`.
   Moties, amendementen, Kamerbrieven en Kamervragen linken (sinds 23 nov 2026) naar hun rij op de eigen lijstpagina,
   opengeklapt (`?open=`; Kamervragen op de sleutel van de rij: de vraag, anders het eerste antwoord). Kerndocumenten nog naar de bron.
 - Sinds 19 nov 2026 ook de volledige tekst van moties en amendementen (veld `volledig`, gewicht 0,5, zonder de vaste zinnen
@@ -23,7 +23,7 @@ Alle keuzes staan in de URL: `#zoeken?q=…&cat=moties&periode=maand&wie=f:pvv`.
 
 - Soorten (`ZOEK_CATS`, sinds 17 nov 2026 gelijk aan het menu Documenten): Alles, Agenda, Wetgeving, Moties, Amendementen,
   Kamervragen, Kamerbrieven, Kerndocumenten. `zoek.js` zet die groep per document in `menu` (uit de soort in de data, niet uit
-  het label): vergaderingen en toezeggingen onder Agenda, moties en amendementen apart, Kamerbrieven (ook van de Eerste Kamer)
+  het label): vergaderingen en toezeggingen onder Agenda (een tiende soort past niet op één rij), moties en amendementen apart, Kamerbrieven (ook van de Eerste Kamer)
   en Kamervragen (met antwoorden en commissieverzoeken). `cat` blijft voor het gewicht en de soortwoorden.
 
 - Volgorde: altijd nieuwste eerst (de keuze "Nieuwste eerst / Beste treffer" is weg, Tobias 18 nov 2026): bovenaan "Komt eraan" (geplande vergaderingen, agenda en geplande stemmingen over
@@ -39,7 +39,7 @@ Alle keuzes staan in de URL: `#zoeken?q=…&cat=moties&periode=maand&wie=f:pvv`.
 - Geen resultaten: welk filter het veroorzaakt, "Bedoelde je …?" (dichtstbijzijnde bekende woorden), welke losse woorden wel
   iets opleveren, en de thema's. "Bedoelde je" staat ook in de telregel bij alleen gedeeltelijke of tikfouttreffers.
 - Minder dan tien treffers op meer woorden samen: de telregel biedt ook de losse woorden aan ("Zoek ook op ...", sinds 23 nov 2026).
-- Een toezegging leidt naar haar vergadering op de Agenda.
+- Een toezegging leidt naar haar rij op `#toezeggingen`; zonder onderwerp (niet op die pagina) naar haar vergadering op de Agenda.
 
 ## Zoekveld in de kop
 

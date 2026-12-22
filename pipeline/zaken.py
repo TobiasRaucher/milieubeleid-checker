@@ -330,6 +330,35 @@ def ingediend_bij(zaken_lijst, batch=15):
     log(f"== ingediend bij: {len(todo)} opgehaald, {sum(1 for z in zaken_lijst if z.get('ingediendBij'))} moties met een debat")
 
 
+def kies_vervolg(brieven, gestemd):
+    """De Kamerbrieven bij een aangenomen motie die na de dag van de stemming kwamen, oudste eerst. Een appreciatie is het oordeel over
+    de motie en telt niet. brieven: de zaken waarmee de Kamer de motie verbindt (GerelateerdVanuit)."""
+    uit = []
+    for b in brieven:
+        d = next(iter(sorted(b.get("Document") or [], key=lambda x: x.get("Soort") != "Brief regering")), {})
+        dag, titel = (d.get("Datum") or b.get("GestartOp") or "")[:10], " ".join((b.get("Onderwerp") or "").split())
+        if dag > gestemd and d.get("DocumentNummer") and "appreciatie" not in titel.lower():
+            uit.append({"id": d["DocumentNummer"], "datum": dag, "titel": titel,
+                        "link": f"https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id={b['Nummer']}&did={d['DocumentNummer']}"})
+    return sorted(uit, key=lambda x: (x["datum"], x["id"]))
+
+
+def vervolg(zaken_lijst, batch=15):  # meer geeft HTTP 400
+    """z['vervolg'] voor aangenomen moties: de Kamerbrieven van na de stemming (kies_vervolg). Elke run opnieuw: een brief kan altijd nog komen."""
+    todo = [z for z in zaken_lijst if z["soort"] == "Motie" and z["uitslag"] == "aangenomen" and (z["stemtelling"] or {}).get("datum")]
+    for i in range(0, len(todo), batch):
+        deel = todo[i:i + batch]
+        ids = " or ".join(f"Id eq {z['id']}" for z in deel)
+        rec = {r["Id"]: r["GerelateerdVanuit"] for r in odata("Zaak", {
+            "$filter": f"Verwijderd eq false and ({ids})", "$select": "Id",
+            "$expand": "GerelateerdVanuit($filter=Verwijderd eq false and Soort eq 'Brief regering';$select=Nummer,Onderwerp,GestartOp;"
+                       "$expand=Document($filter=Verwijderd eq false;$select=DocumentNummer,Datum,Soort))"})}
+        for z in deel:
+            if z["id"] in rec:
+                z["vervolg"] = kies_vervolg(rec[z["id"]], z["stemtelling"]["datum"])
+    log(f"== vervolg: {sum(1 for z in todo if z.get('vervolg'))} van {len(todo)} aangenomen moties met een Kamerbrief na de stemming")
+
+
 # "(t.v.v. 37020-XIV-83)" in het onderwerp van een gewijzigde motie: dossier, toevoeging (kan ontbreken) en volgnummer van het origineel
 TVV = re.compile(r"t\.v\.v\.\s*(\d+)-(?:([A-Za-z0-9]+)-)?(\d+)")
 

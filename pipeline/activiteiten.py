@@ -1,7 +1,7 @@
 """Kameractiviteiten uit de open data van de Kamer: debatten, inbrengtermijnen, procedurevergaderingen, stemmingen en de toezeggingen
 daarbij. Draait in fetch_tk.py; zie pipeline/CLAUDE.md."""
 import re
-from datetime import datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
 import kamerstuk
@@ -317,13 +317,70 @@ def normaliseer_activiteit(a):
     return out
 
 
+MAANDEN = "januari februari maart april mei juni juli augustus september oktober november december".split()
+_MND = "|".join(MAANDEN)
+_JAAR = r"(?:\s+(?:van\s+)?(?P<j>20\d\d|volgend jaar|komend jaar|dit jaar))?"
+# een termijn in de tekst van een toezegging: (patroon, laatste maand van die periode); groep "d" is de dag, "m" een maandnaam, "k" een kwartaal, "j" het jaar.
+# De volgorde telt: "de zomer" hoort niet nog eens te tellen in "voor de zomer"
+TERMIJNEN = [(re.compile(p.replace("JAAR", _JAAR), re.I), m) for p, m in [
+    (r"\b(?P<k>eerste|tweede|derde|vierde|laatste|[1-4]e)\s+kwartaalJAAR", None),
+    (r"\bq(?P<k>[1-4])\bJAAR", None),
+    (rf"\b(?:voor|vóór|in|begin|half|medio|eind|per|uiterlijk|tegen)\s+(?:de\s+(?:maand|loop van)\s+)?(?:(?:begin|eind|half|medio|(?P<d>\d{{1,2}}))\s+)?(?P<m>{_MND})\bJAAR", None),
+    (r"\b(?:voor|vóór)\s+(?:de|het)\s+zomer(?:reces)?\bJAAR", 7),
+    (r"\bna\s+(?:de|het)\s+zomer(?:reces)?\bJAAR", 9),
+    (r"\b(?:voor|vóór)\s+(?:de\s+)?(?:het\s+)?kerst(?:reces)?\bJAAR", 12),
+    (r"\bna\s+(?:de\s+)?(?:het\s+)?kerst(?:reces)?\bJAAR", 1),
+    (r"\b(?:in|dit|komend|volgend|het)\s+(?:het\s+)?voorjaar\bJAAR", 6),
+    (r"\b(?:in|deze|komende|volgende|de)\s+(?:de\s+)?zomer\bJAAR", 9),
+    (r"\b(?:in|dit|komend|volgend|het)\s+(?:het\s+|de\s+)?(?:najaar|herfst)\bJAAR", 12),
+    (r"\b(?:voor\s+(?:het\s+)?)?(?:eind(?:e)?|afloop)\s+(?:van\s+)?(?:het\s+|dit\s+)?(?:kalender)?(?:jaar\b|(?P<j>20\d\d|volgend jaar))", 12),
+    (r"\b(?:later|nog)\s+dit\s+jaar\b", 12),
+    (r"\b(?:medio|half)\s+(?P<j>20\d\d|volgend jaar)", 7),
+    (r"\beerste\s+helft\s+van\s+(?P<j>20\d\d|volgend jaar)", 6),
+    (r"\b(?:voor|vóór|voorafgaand\s+aan|bij|in)\s+(?:de\s+behandeling\s+van\s+)?de\s+voorjaarsnotaJAAR", 6),
+    (r"\b(?:voor|vóór|rond|bij|met|op|na)\s+prinsjesdagJAAR", 9),
+    (r"\b(?:rond|richting)\s+(?:(?:de|het)\s+)?zomer(?:reces)?\bJAAR", 9),
+    (r"\bbegin\s+(?P<j>20\d\d|volgend jaar|komend jaar)", 3),
+    (r"\b(?:binnen|over)\s+(?:circa\s+|ongeveer\s+)?(?P<n>een|één|twee|drie|vier|vijf|zes|acht|\d{1,2})\s+(?P<e>half\s+jaar|jaar|weken|week|maanden|maand)\b", None),
+]]
+_TEL = {"eerste": 1, "tweede": 2, "derde": 3, "vierde": 4, "laatste": 4, "een": 1, "één": 1, "twee": 2, "drie": 3, "vier": 4, "vijf": 5, "zes": 6, "acht": 8}
+
+
+def termijn(tekst, datum):
+    """De termijn in de tekst van een toezegging: (laatste dag JJJJ-MM-DD, de woorden) of (None, None). Het register geeft er zelf geen.
+    Altijd de laatste redelijke dag: "voor de zomer" is 31 juli, "na de zomer" 30 september, een maand of kwartaal de laatste dag.
+    Zonder jaartal: de eerste keer na de toezegging. Staan er meer in, dan telt de laatste. Vage woorden ("op korte termijn") geven niets."""
+    dag, uit, gehad = date.fromisoformat(datum), [], set()
+    for rx, maand in TERMIJNEN:
+        for m in rx.finditer(tekst):
+            if gehad & set(range(*m.span())):
+                continue
+            gehad |= set(range(*m.span()))
+            g = m.groupdict()
+            if g.get("n"):
+                n = _TEL.get(g["n"].lower()) or int(g["n"])
+                uit.append((dag + timedelta(days=n * {"w": 7, "m": 31, "h": 183, "j": 366}[g["e"][0].lower()]), m[0]))
+                continue
+            mnd = maand or (MAANDEN.index(g["m"].lower()) + 1 if g.get("m") else 3 * (_TEL.get(g["k"].lower()) or int(g["k"][0])))
+            j = (g.get("j") or "").lower()
+            volgend = j in ("volgend jaar", "komend jaar") or re.search(r"\bvolgend\s", m[0], re.I)
+            jaar = int(j) if j.isdigit() else dag.year + 1 if volgend else dag.year + (mnd < dag.month and j != "dit jaar")
+            eind = date(jaar + mnd // 12, mnd % 12 + 1, 1) - timedelta(days=1)
+            uit.append((eind.replace(day=min(int(g.get("d") or eind.day), eind.day)), m[0]))
+    if not uit:
+        return None, None
+    d, woorden = max(uit)
+    return d.isoformat(), " ".join(woorden.split())
+
+
 def toezeggingen(start, act_nummers):
     """Officiële toezeggingen (toezeggingenregister Tweede Kamer) bij gevolgde activiteiten."""
     cfg = CONFIG.get("toezeggingen", {})
     altijd = set(cfg.get("altijdMinisteries", ["Klimaat en Groene Groei"]))
     rec = odata("Toezegging", {"$filter": f"Verwijderd eq false and Aanmaakdatum ge {start}T00:00:00Z",
                                "$orderby": "Aanmaakdatum desc",
-                               "$expand": "KamerbriefNakoming($select=DocumentNummer,Datum,Onderwerp,Verwijderd)"}, max_pages=100)
+                               "$expand": "KamerbriefNakoming($select=DocumentNummer,Datum,Onderwerp,Verwijderd),"
+                                          "ToegezegdAan($expand=Persoon($select=Initialen,Tussenvoegsel,Achternaam),Fractie($select=Afkorting))"}, max_pages=100)
     uit = []
     for t in rec:
         if t.get("ActiviteitNummer") not in act_nummers and t.get("Ministerie") not in altijd:
@@ -331,10 +388,15 @@ def toezeggingen(start, act_nummers):
         naam = " ".join(x for x in [t.get("Initialen"), t.get("Tussenvoegsel"), t.get("Achternaam")] if x)
         naam = re.sub(r",?\s*\b(LLM|LL\.M\.|MSc|MA|MBA|BSc|BA|PhD|MPA|MPhil|MBA)\b\.?,?", "", naam).strip(" ,")
         nak = t.get("DatumNakoming") or ""
+        tekst, dag = (t.get("Tekst") or "").strip(), (t.get("Aanmaakdatum") or "")[:10]
+        uiterlijk, woorden = termijn(tekst, dag)
         uit.append({
-            "nummer": t.get("Nummer"), "tekst": (t.get("Tekst") or "").strip(), "status": t.get("Status"),
+            "nummer": t.get("Nummer"), "tekst": tekst, "status": t.get("Status"),
             "ministerie": t.get("Ministerie"), "bewindspersoon": naam, "functie": t.get("Functie"),
-            "activiteit": t.get("ActiviteitNummer"), "datum": (t.get("Aanmaakdatum") or "")[:10],
+            "activiteit": t.get("ActiviteitNummer"), "datum": dag,
+            "termijn": uiterlijk, "termijnTekst": woorden,
+            "aan": [{"naam": " ".join(x for x in [p.get("Initialen"), p.get("Tussenvoegsel"), p.get("Achternaam")] if x), "fractie": (a.get("Fractie") or {}).get("Afkorting")}
+                    for a in t.get("ToegezegdAan") or [] if (p := a.get("Persoon") or {})],
             "nakoming": None if nak.startswith("0001") else nak[:10], "gewijzigd": (t.get("GewijzigdOp") or "")[:10],
             # brief waarmee de toezegging volgens het register is nagekomen
             "brieven": [{"id": b["DocumentNummer"], "datum": (b.get("Datum") or "")[:10], "onderwerp": (b.get("Onderwerp") or "").strip()}

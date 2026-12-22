@@ -429,6 +429,7 @@
     const ds = dossierTekst;
     const onderwerpen = (a) => ((a && a.agendapunten) || []).map((ap) => ap.onderwerp);
     let actPerNr = null, stukPerZaak = null;
+    const act = (nr) => (actPerNr ||= new Map((data.activiteiten || []).map((a) => [a.Nummer, a]))).get(nr);
     const V = {
       zaak: onthoud((z) => T.voorstel(korteTitel(z), [], ds(z)), (z) => z.nummer),
       stuk: onthoud((x) => T.voorstel(stukTitel(x), [], ds(x)), (x) => x.id),
@@ -451,10 +452,17 @@
         const th = !r.alle.length && T.commissie && T.commissie(a.Voortouwafkorting);
         return th ? { tags: [], alle: [th] } : r;
       }, (a) => a.Nummer),
+      // een toezegging: de tekst, anders de titel van de vergadering. Een debat dat alleen over belastingen gaat ("Fiscaliteit") zegt niets: box 3 is geen
+      // milieubeleid. Zonder onderwerp staat ze niet op de pagina Toezeggingen
+      toezegging: onthoud((t) => {
+        const r = T.voorstel(t.tekst, []), a = r.alle.length ? null : act(t.activiteit);
+        if (!a) return r;
+        const n = T.voorstel(a.Onderwerp, []);
+        return n.tags.some((s) => s !== "begroting-en-belastingen") ? n : r;
+      }, (t) => t.nummer),
       // samenvatting van een debat (data/debatten.json)
       debat: onthoud((d) => {
-        actPerNr ||= new Map((data.activiteiten || []).map((a) => [a.Nummer, a]));
-        return T.voorstel(d.titel, onderwerpen(actPerNr.get(d.activiteit)));
+        return T.voorstel(d.titel, onderwerpen(act(d.activiteit)));
       }, (d) => d.id),
     };
     const maakTH = (veld) => { const TH = Object.fromEntries(Object.entries(V).map(([k, f]) => [k, (x) => f(x)[veld]])); TH.item = (x) => TH[x.vanThema](x.ref); return TH; };

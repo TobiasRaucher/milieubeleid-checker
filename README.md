@@ -12,7 +12,7 @@ Een neutraal, actueel overzicht van Nederlands milieubeleid in de Tweede Kamer: 
 - **Dossiers:** de officiële Kamerstukdossiers, elk met de stukken onder één Kamerstuknummer.
 - **Documenten**, in vier groepen:
   - *Wetgevingsproces:* geldende wetten, wetsvoorstellen (met een eigen pagina per voorstel), amendementen, moties, AMvB's;
-  - *Vanuit het kabinet:* kabinetsplannen, begrotingen, Kamerbrieven (ook aan de Eerste Kamer);
+  - *Vanuit het kabinet:* kabinetsplannen, begrotingen, Kamerbrieven (ook aan de Eerste Kamer), toezeggingen met hun termijn;
   - *Vanuit de Kamer:* Kamervragen, commissievragen, initiatiefnota's;
   - *Achtergrond en inbreng:* rapporten, position papers, rechtspraak, petities.
 - **Hoe staan we ervoor?:** de uitstoot van Nederland tegenover de doelen.

@@ -2,9 +2,10 @@
    voor het tabelpatroon (tabel.js) met zijn uitgeklapte rij. Laadt na tabel.js, document.js en wetgeving.js. */
 (function () {
   "use strict";
-  const { ANTWOORD_TERMIJN, GEEN_ANTWOORD, dagenTot, isBrief, vraagRijen: maakVraagRijen } = window.MRRegels;
+  const { ANTWOORD_TERMIJN, GEEN_ANTWOORD, TOEZEGGING_STATUS, dagenTot, toezeggingStand, isBrief, vraagRijen: maakVraagRijen } = window.MRRegels;
   const { S, VANDAAG, actVanNr, dossierRegel, esc, extLink, fmtKort, hoofd, ico, indienerKort, klein, lijstBlok, naamFractie, nl, onthoud, opsomming, ppBij, samStempel, uniek, verslagVan } = window.MRKern;
   const { docKnop, docRegel, mlinks } = window.MRDocument;
+  const { toezeggingBrieven } = window.MRAgenda;
   const { achternaam, fractie, stukSoort, typeNaam } = window.MRTags;
   const { fractieFilter, hashQuery, leegCel, nlSort, opVolgorde, statusPunt, tagFilter, tagKolom } = window.MRTabel;
   const { adviesFilter, adviesKolom, oordeelRegel, ontwerpDetail } = window.MRWetgeving;
@@ -348,7 +349,49 @@
   }
 
   // de pagina's van dit bestand; app.js zet ze in de router
-  const DEFS = [vraagDef("vragen"), vraagDef("verzoeken"), BRIEF_DEF, DEBAT_DEF, GESPREK_DEF, PP_DEF, INITIATIEFNOTA_DEF, AMVB_DEF, PETITIE_DEF];
+  /* ---------- Toezeggingen ---------- */
+  // Terug sinds 22 dec 2026 (Tobias): het register van de Kamer, met de termijn uit de tekst (termijn() in pipeline/activiteiten.py)
+  const tzStand = (t) => toezeggingStand(t, (S.data.toezeggingBrieven || {})[t.nummer], VANDAAG);
+  const TZ_KLEUR = { "Termijn verstreken": "openstaand", Openstaand: "openstaand", "Deels afgedaan": "openstaand", Afgedaan: "afgedaan" };
+  const tzTekst = (t) => t.tekst.replace(/\s+/g, " ");
+  // de tekst is soms een hele alinea: in de kolom en als paginatitel de eerste woorden, de rest staat in de rij
+  const tzKort = (t) => { const s = tzTekst(t); return s.length <= 160 ? s : s.slice(0, 161).replace(/[,;:]?\s\S*$/, "") + " …"; };
+  // de dag van de vergadering; de datum in het register is die van het invoeren, soms weken later
+  const tzDag = (t) => (actVanNr(t.activiteit)?.Datum || t.datum).slice(0, 10);
+  const tzAan = (t) => opsomming((t.aan || []).map(naamFractie));
+  const TOEZEGGING_DEF = {
+    tab: "toezeggingen", titel: "Toezeggingen", hint: "Zoek op onderwerp of naam",
+    voet: "Uit het toezeggingenregister van de Tweede Kamer. De termijn staat niet in het register: die is afgeleid uit de tekst, steeds de laatste dag die past (\"voor de zomer\" is 31 juli). Termijn verstreken: die dag is voorbij, de toezegging staat nog open en er is geen brief bekend. Het register loopt soms achter.",
+    eenheid: "toezeggingen", knopLabel: "Details",
+    rijen: () => (S.data.toezeggingen || []).filter((t) => S.TH.alle.toezegging(t).length),
+    datum: tzDag, sleutel: (t) => t.nummer,
+    verwijzing: (t) => `Toezegging ${t.nummer}, ${t.bewindspersoon} (${t.ministerie}), ${fmtKort(tzDag(t))}: "${tzTekst(t)}"${tzStand(t) === "Termijn verstreken" ? ` Termijn verstreken op ${fmtKort(t.termijn)}. Geen brief gevonden op ${fmtKort(VANDAAG)}.` : ` ${tzStand(t)}.`} ${location.origin}${location.pathname}#toezeggingen/${t.nummer}`,
+    zoektekst: (t) => `${t.nummer} ${t.tekst} ${t.bewindspersoon} ${t.ministerie} ${(t.aan || []).map((a) => `${a.naam} ${a.fractie || ""}`).join(" ")}`,
+    filters: {
+      onderwerp: tagFilter((t, TH) => TH.toezegging(t)),
+      status: { label: "Status", waarden: (t) => [tzStand(t)], orde: opVolgorde(TOEZEGGING_STATUS), tekst: (v) => statusPunt(v, TZ_KLEUR[v]) },
+      ministerie: { label: "Ministerie", waarden: (t) => [t.ministerie || ""], orde: opVolgorde([]), tekst: (v) => esc(v || "Onbekend") },
+    },
+    kolommen: [
+      { titel: true, kop: "Toezegging", thCls: "ond", tdCls: "ond", tekst: tzKort },
+      { filter: "status", tdCls: "uitslag", cel: (t) => statusPunt(tzStand(t), TZ_KLEUR[tzStand(t)]) },
+      { kop: "Termijn", tdCls: "datum", cel: (t) => (t.termijn ? `<span title="${esc(t.termijnTekst)}">${fmtKort(t.termijn)}</span>` : leegCel("Geen termijn in de tekst")) },
+      { filter: "ministerie", tdCls: "ministerie", cel: (t) => `${esc(t.ministerie || "Onbekend")}<span class="cel-staart">${esc(t.bewindspersoon)}</span>` },
+      tagKolom((t, TH) => TH.toezegging(t)),
+      { datum: true, kop: "Toegezegd" },
+    ],
+    detail: (t) => {
+      const a = actVanNr(t.activiteit), brieven = toezeggingBrieven(t);
+      return `<p>Toezegging <span class="mono">${esc(t.nummer)}</span> · ${fmtKort(tzDag(t))}, door ${esc(t.bewindspersoon)}${t.functie ? ` (${esc(klein(t.functie))})` : ""}${tzAan(t) ? `; aan ${tzAan(t)}` : ""}</p>
+        ${tzKort(t) === tzTekst(t) ? "" : `<p>${esc(t.tekst)}</p>`}
+        ${lijstBlok("Termijn", t.termijn ? [`"${esc(t.termijnTekst)}": uiterlijk ${fmtKort(t.termijn)}`] : [])}
+        ${a ? lijstBlok("Toegezegd in", [`<a href="#agenda/a-${esc(a.Nummer)}">${esc(typeNaam(a.Soort))}: ${esc(a.Onderwerp)}</a>`]) : ""}
+        <div class="mstemming"><p class="mtelling">Kamerbrief</p>${brieven || `<p class="muted">Geen brief gevonden, ${nl(dagenTot(tzDag(t), VANDAAG))} dagen na de toezegging</p>`}</div>
+        ${mlinks("", extLink(`https://www.tweedekamer.nl/kamerstukken/toezeggingen/detail?id=${encodeURIComponent(t.nummer)}`, "Bekijk op tweedekamer.nl"))}`;
+    },
+  };
+
+  const DEFS = [vraagDef("vragen"), vraagDef("verzoeken"), BRIEF_DEF, DEBAT_DEF, GESPREK_DEF, PP_DEF, INITIATIEFNOTA_DEF, AMVB_DEF, PETITIE_DEF, TOEZEGGING_DEF];
 
   window.MRDocumenten = { DEFS, vragenstellerKort, VRAAG_DEF, BRIEF_DEF, SO_SOORT, FV_SOORT, VRAAG_PAGINAS, vraagPaginaVoor };
 })();

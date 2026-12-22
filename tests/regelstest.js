@@ -483,6 +483,16 @@ for (const z of wetten) if (!toegestaan.has(M.wetStatus(z))) { fout++; console.l
   is(E.voor("Brief over de agenda", [], ["99999 Overleg"]), [], "onderwerp: geen treffer geeft []");
 }
 
+// vervolg op een aangenomen motie en de status van een toezegging
+{
+  const m = (dag, vervolg, uitslag = "aangenomen") => R.vervolgStand({ uitslag, vervolg, stemtelling: { datum: dag } }, "2026-12-22");
+  is([m("2026-06-25", []), m("2026-06-24", []), m("2026-09-24", []), m("2026-09-22", []), m("2026-01-10", [{ id: "x" }]), m("2026-01-10", [], "verworpen"), m("2026-01-10", undefined)],
+    ["Geen brief na 90 dagen", "Geen brief na 180 dagen", "", "Geen brief na 90 dagen", "Brief", "", ""], "vervolgStand");
+  const t = (status, termijn, brieven = [], eigen) => R.toezeggingStand({ status, termijn, brieven }, eigen, "2026-12-22");
+  is([t("Openstaand", "2026-12-21"), t("Openstaand", "2026-12-22"), t("Openstaand", null), t("Openstaand", "2026-07-31", [], ["2026D1"]), t("Openstaand", "2026-07-31", [{ id: "x" }]), t("Deels Afgedaan", "2026-07-31"), t("Afgedaan", "2026-07-31")],
+    ["Termijn verstreken", "Openstaand", "Openstaand", "Openstaand", "Openstaand", "Deels afgedaan", "Afgedaan"], "toezeggingStand");
+}
+
 // Kamerstukdossiers (MRTags.dossiers)
 {
   const t = (x) => T.dossierTitel(x);

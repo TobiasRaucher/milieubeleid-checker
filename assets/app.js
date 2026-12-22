@@ -185,7 +185,7 @@
     if (tab === "wetgeving" && pad.includes("/") && pad !== "wetgeving/wetten" && !/^wetgeving\/\d+$/.test(pad)) return "#wetgeving";
     // het dossier van een wetsvoorstel is de pagina van dat wetsvoorstel
     if (tab === "dossiers" && pad.includes("/")) { const d = S.regels.dossiers().get(decodeURIComponent(pad.split("/")[1])); if (d?.wet) return `#wetgeving/${d.nr.split("-")[0]}`; }
-    if (tab === "toezeggingen" || tab === "fracties") return "#agenda?terugblik=1";
+    if (tab === "fracties") return "#agenda?terugblik=1";
     // tot 15 dec 2026 heette Onderwerpen "Thema's", en het filter "thema"; de slugs van de thema's zijn gelijk gebleven
     if (tab === "themas") return "#onderwerpen" + location.hash.slice("#themas".length);
     if (hashQuery().thema) return location.hash.replace(/([?&])thema=/, "$1onderwerp=");

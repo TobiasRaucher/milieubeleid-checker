@@ -222,6 +222,20 @@
   // Kamervragen: het kabinet heeft 21 dagen om te antwoorden; r: {vraag, antwoorden, uitstel, datum} (een rij van vraagRijen())
   const ANTWOORD_TERMIJN = 21;
   const dagenTot = (van, tot) => Math.round((Date.parse(tot) - Date.parse(van)) / 864e5);
+  // aangenomen motie en de Kamerbrieven van na de stemming (z.vervolg, pipeline/zaken.py): "Brief", of na 90 en 180 dagen zonder brief; anders ""
+  const VERVOLG = ["Brief", "Geen brief na 90 dagen", "Geen brief na 180 dagen"];
+  function vervolgStand(z, vandaag) {
+    if (!z.vervolg || z.uitslag !== "aangenomen" || !z.stemtelling?.datum) return "";
+    const n = dagenTot(z.stemtelling.datum, vandaag);
+    return z.vervolg.length ? VERVOLG[0] : n > 180 ? VERVOLG[2] : n > 90 ? VERVOLG[1] : "";
+  }
+  // status van een toezegging: die van het register, en "Termijn verstreken" als de termijn uit de tekst voorbij is en er geen brief bekend is
+  // (in het register of, eigen, in data/toezeggingen.json; het register loopt achter)
+  const TOEZEGGING_STATUS = ["Termijn verstreken", "Openstaand", "Deels afgedaan", "Afgedaan"];
+  function toezeggingStand(t, eigen, vandaag) {
+    if (t.status !== "Openstaand") return t.status === "Deels Afgedaan" ? "Deels afgedaan" : t.status;
+    return t.termijn && t.termijn < vandaag && !(t.brieven || []).length && !(eigen || []).length ? "Termijn verstreken" : "Openstaand";
+  }
   function vraagStand(r, vandaag) {
     if (r.mondeling) return { dagen: null, status: "Beantwoord" }; // dezelfde dag mondeling in het vragenuur beantwoord
     const dagen = r.antwoorden.length || !r.datum ? null : dagenTot(r.datum, vandaag);
@@ -731,5 +745,5 @@
     return reces.naam + (begin && eind ? ` ${dag(reces.van)} t/m ${dag(reces.tot)}` : begin ? ` vanaf ${dag(reces.van)}` : eind ? ` t/m ${dag(reces.tot)}` : "");
   }
 
-  return { maak, DICTUM, weekKoppen, recesNaam, amvbFase, ONTWERP_FASEN, VOORHANG_DAGEN, soortTekst, commissieWaarden, COMMISSIES_VAST, ENKELVOUD, vervaltAangehouden, naReces, recesOp, volgordeKey, opK, stemTabellen, kamerstukkenVan, plusDagen, tijdNL, actTijd, commissieNaam, tkActLink, tkPlenair, wetDelen, docDelen, verwijzingen, ANTWOORD_TERMIJN, dagenTot, vraagStand, zonderVoorletters, GEEN_ANTWOORD, isVraag, isBrief, vraagRijen, stukRij, WET_FASEN, WET_STAPPEN, AFGEDAAN };
+  return { maak, DICTUM, weekKoppen, recesNaam, amvbFase, ONTWERP_FASEN, VOORHANG_DAGEN, soortTekst, commissieWaarden, COMMISSIES_VAST, ENKELVOUD, vervaltAangehouden, naReces, recesOp, volgordeKey, opK, stemTabellen, kamerstukkenVan, plusDagen, tijdNL, actTijd, commissieNaam, tkActLink, tkPlenair, wetDelen, docDelen, verwijzingen, ANTWOORD_TERMIJN, dagenTot, VERVOLG, vervolgStand, TOEZEGGING_STATUS, toezeggingStand, vraagStand, zonderVoorletters, GEEN_ANTWOORD, isVraag, isBrief, vraagRijen, stukRij, WET_FASEN, WET_STAPPEN, AFGEDAAN };
 });

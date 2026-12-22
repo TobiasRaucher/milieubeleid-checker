@@ -208,10 +208,11 @@
       });
     }
     for (const t of D.toezeggingen || []) {
+      const tags = TH && TH.toezegging(t), opPagina = !TH || TH.alle.toezegging(t).length > 0; // zonder onderwerp niet op de pagina Toezeggingen
       add({
-        id: "tz:" + t.nummer, cat: "toezeggingen", menu: "agenda", soort: "Toezegging", datum: t.datum, titel: t.tekst,
+        id: "tz:" + t.nummer, cat: "toezeggingen", menu: "agenda", tags, soort: "Toezegging", datum: t.datum, titel: t.tekst,
         tekst: j([t.ministerie && "ministerie van " + t.ministerie, t.status]), personen: j([t.bewindspersoon, t.functie]), wie: wieVan([t.bewindspersoon], []),
-        link: t.activiteit ? "#agenda/a-" + t.activiteit : "#agenda?terugblik=1", status: t.status,
+        link: opPagina ? "#toezeggingen?open=" + t.nummer : "#agenda/a-" + t.activiteit, status: t.status,
       });
     }
     for (const i of MRTags.eigenAgenda(D)) {

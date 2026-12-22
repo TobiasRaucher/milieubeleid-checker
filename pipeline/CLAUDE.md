@@ -99,13 +99,21 @@ Wat in `data/niet-relevant.json` staat (met de hand beoordeeld) is geen milieube
 ## Toezeggingen (`data/tk/toezeggingen.json`)
 
 Het toezeggingenregister van de Kamer, alleen bij gevolgde activiteiten plus de ministeries in
-`toezeggingen.altijdMinisteries`. De pagina is weg; de site toont ze in de samenvatting van de vergadering.
+`toezeggingen.altijdMinisteries`. De site toont ze op `#toezeggingen` en in de samenvatting van de vergadering.
+
+- `termijn` en `termijnTekst` (`termijn()` in `activiteiten.py`, 22 dec 2026): het register heeft geen termijn (`DatumNakoming` is de dag van nakomen), dus uit de tekst gelezen.
+  Altijd de laatste redelijke dag ("voor de zomer" is 31 juli, "na de zomer" 30 september); vage woorden geven niets. Een nieuwe formulering is een regel in `TERMIJNEN`
+  met een zin in `tests/pipelinetest.py`.
+- `aan`: het Kamerlid aan wie het is toegezegd (`ToegezegdAan`), bij ongeveer de helft ingevuld.
+- `datum` is de dag van invoeren in het register, soms weken na de vergadering; de site toont de dag van de vergadering.
 
 ## Debatten en vervangen amendementen (`zaken.json`, sinds 19 nov 2026)
 
 - `debatten` bij elk wetsvoorstel (`wet_debatten()`): plenaire debatten, wetgevings- en notaoverleggen met die zaak op de
   agenda, alle datums en commissies (`Nummer`, `Soort`, `Datum`, `Status`, `tkLink`). Voor de fase op Wetgeving; `activiteiten.json`
   heeft alleen de huidige Kamerperiode en de gevolgde commissies.
+- `vervolg` bij elke aangenomen motie (`vervolg()`, `kies_vervolg()`, 22 dec 2026): de Kamerbrieven die de Kamer aan de motie koppelt (`GerelateerdVanuit`), van na de dag van de
+  stemming, zonder appreciaties. `[]` is: geen brief. Elke run opnieuw gevraagd, 15 moties per verzoek (20 geeft HTTP 400). Steekproef: van 104 moties zonder brief werden er 8 toch ergens genoemd.
 - `ingediendBij` bij elke motie (`ingediend_bij()`, sinds 2 dec 2026): het debat waarbij de Kamer zelf de motie heeft
   ingediend, alleen uit agendapunten "Moties ingediend ..." (niet "Opnieuw aanhouden moties" of "Ingetrokken amendement"), in de vorm van
   een activiteit (`Nummer`, `Soort`, `Onderwerp`, `Datum`, `tkLink`); een gewijzigde motie heeft alleen een agendapunt bij Stemmingen,

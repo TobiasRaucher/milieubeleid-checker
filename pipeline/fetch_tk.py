@@ -38,7 +38,7 @@ from eerstekamer import eerste_kamer
 from selectie import CONFIG, Sectoren, regex
 from stukken import vraag_of_antwoord
 from uitvoer import FOUTEN, bewaar, schrijf, stap, vorige, vul_aan, vul_veld
-from zaken import breed_zoeken, ingediend_bij, markeer_vervangen, met_sector, normaliseer_zaak, wet_debatten, wetstukken, wetsvoorstellen, zaken
+from zaken import breed_zoeken, ingediend_bij, markeer_vervangen, met_sector, normaliseer_zaak, vervolg, wet_debatten, wetstukken, wetsvoorstellen, zaken
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -188,6 +188,7 @@ def main():
     log(f"== {markeer_vervangen(zaken_lijst)} amendementen vervangen door een gewijzigde versie")
     stap("debatten bij wetsvoorstellen", wet_debatten, zaken_lijst, vorig=lambda: vul_veld(zaken_lijst, "zaken.json", "id", "debatten"))
     stap("ingediend bij", ingediend_bij, zaken_lijst, vorig=lambda: vul_veld(zaken_lijst, "zaken.json", "id", "ingediendBij"))
+    stap("vervolg op moties", vervolg, zaken_lijst, vorig=lambda: vul_veld(zaken_lijst, "zaken.json", "id", "vervolg"))
     act_lijst = sorted(alle_act.values(), key=lambda a: a.get("Datum") or "", reverse=True)
     n = {"aantalZaken": schrijf("zaken.json", zaken_lijst), "aantalActiviteiten": schrijf("activiteiten.json", act_lijst)}
 

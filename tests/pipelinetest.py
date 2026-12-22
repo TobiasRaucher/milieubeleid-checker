@@ -549,5 +549,42 @@ gelijk(teksten._blokken(["De ondergetekende stelt voor:", "I", "In artikel 1 ver
        "_blokken: amendement met toelichting")
 gelijk(teksten._blokken(["Scan zonder opbouw"]), None, "_blokken: geen begin")
 
+# termijn van een toezegging: de laatste redelijke dag, uit zinnen van het register
+T = lambda tekst, datum="2026-04-07": activiteiten.termijn(tekst, datum)[0]
+for _tekst, _datum, _dag in [
+    ("De Kamer ontvangt voor de zomer een brief over groen gas.", "2026-05-26", "2026-07-31"),
+    ("Kort na de zomer wordt de Kamer geïnformeerd over de Batterijaanpak.", "2026-05-12", "2026-09-30"),
+    ("Voor de zomer van 2027 komt er een brief.", "2026-11-26", "2027-07-31"),
+    ("Informeert voor het zomerreces 2026 over de routes.", "2026-05-06", "2026-07-31"),
+    ("Rapporteert uiterlijk in het tweede kwartaal van 2026.", "2026-01-29", "2026-06-30"),
+    ("Een brief die in het eerste kwartaal aan de Kamer wordt gestuurd.", "2026-12-07", "2027-03-31"),
+    ("In Q1 2027 volgt een reactie.", "2026-11-19", "2027-03-31"),
+    ("In januari wordt de Kamer geïnformeerd.", "2025-12-02", "2026-01-31"),
+    ("In november dit jaar wordt geïnformeerd over het rapport.", "2026-10-16", "2026-11-30"),
+    ("Naar aanleiding van de analyses voor 1 oktober 2026 naar de Kamer.", "2026-07-02", "2026-10-01"),
+    ("In de droogtebrief die vóór de kerst komt.", "2026-11-26", "2026-12-31"),
+    ("Informeert de Kamer later dit jaar over Aramis.", "2026-10-02", "2026-12-31"),
+    ("Een voortgangsbrief vóór het einde van 2026.", "2026-10-02", "2026-12-31"),
+    ("Begin volgend jaar de Nationale Drinkwaterstrategie.", "2026-07-08", "2027-03-31"),
+    ("DE STAATSSECRETARIS ZAL DIT VOORJAAR DE KAMER INFORMEREN.", "2026-03-13", "2026-06-30"),
+    ("Medio 2026 informeert de minister de Kamer.", "2025-12-02", "2026-07-31"),
+    ("In de eerste helft van 2027 ontvangt de Kamer de agenda.", "2026-10-05", "2027-06-30"),
+    ("Voorafgaand aan de behandeling van de Voorjaarsnota 2027 een brief.", "2026-11-06", "2027-06-30"),
+    ("Zal de Kamer binnen een maand informeren.", "2026-04-21", "2026-05-22"),
+    ("Binnen een half jaar per brief informeren.", "2026-10-02", "2027-04-03"),
+    ("In juni een tussenstand en in december het eindrapport.", "2026-04-07", "2026-12-31"),
+    ("Stuurt op korte termijn een brief over de voorjaarsnota.", "2026-04-07", None),
+    ("Gaat in gesprek met de sector; mei te zijner tijd volgen.", "2026-04-07", None),
+]:
+    gelijk(T(_tekst, _datum), _dag, f"termijn: {_tekst}")
+gelijk(activiteiten.termijn("Kort na  de zomer volgt een brief.", "2026-05-12")[1], "na de zomer", "termijn: de woorden")
+
+# vervolg op een aangenomen motie: brieven van na de dag van de stemming, geen appreciatie
+_brief = lambda nr, dag, titel, soort="Brief regering": {"Nummer": nr, "Onderwerp": titel, "GestartOp": f"{dag}T00:00:00+02:00", "Document": [{"DocumentNummer": "D" + nr, "Datum": f"{dag}T00:00:00+02:00", "Soort": soort}]}
+gelijk([b["id"] for b in zaken.kies_vervolg([_brief("4", "2026-09-01", "Voortgang"), _brief("1", "2026-03-01", "Geannoteerde agenda"), _brief("2", "2026-03-03", "Reactie zelfde dag"),
+                                             _brief("3", "2026-03-10", "Appreciatie moties"), _brief("5", "2026-04-01", " Uitvoering  moties ")], "2026-03-03")],
+       ["D5", "D4"], "vervolg: na de stemming, oudste eerst")
+gelijk(zaken.kies_vervolg([{"Nummer": "9", "Onderwerp": "Zonder document", "GestartOp": "2026-05-01T00:00:00Z", "Document": []}], "2026-03-03"), [], "vervolg: zonder document")
+
 print("\n".join(fouten) if fouten else "pipelinetest: goed")
 sys.exit(1 if fouten else 0)

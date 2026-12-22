@@ -33,7 +33,7 @@ Een documentpagina staat in `PAGINAS` met `docPagina()`; daarmee is ook elk suba
 |---|---|
 | `#vergaderingen…` | `#agenda…` (filters blijven, zonder subpad met Terugblik) |
 | `#onderwerpen/<slug>?type=agenda`, `?type=vergaderingen` | `#agenda?onderwerp=<slug>` (Vergaderingen met `terugblik=1`) |
-| `#toezeggingen`, `#fracties` | `#agenda?terugblik=1` |
+| `#fracties` | `#agenda?terugblik=1` |
 | `#wetgeving/w-<id>` (oude dossierpagina) | `#wetgeving`; `#wetgeving/<Kamerstuknummer>` is de pagina per wetsvoorstel |
 | `#stukken` | `#vragen` |
 | `#documenten/<groep>…` | `#kerndocumenten/<groep>…` |
@@ -95,10 +95,12 @@ Filters, zoekterm en volgorde staan in de URL. Regels: DESIGN.md, "Tables".
 
 - Twee pagina's (sinds 17 nov 2026) met dezelfde tabel (`moties()`, `motieDef()`).
 - Kolommen: "Motie over..."/"Amendement over..." (titel met kleine beginletter, behalve afkortingen; een link naar de eigen pagina), Uitslag (met de stemverhouding
-  als staart, `uitslagCel()`), Appreciatie kabinet, Indiener, Onderwerp, Datum (met "gestemd" of "ingediend" eronder, `datumStaart` in de definitie). Geen kolom Kamerstuk (sinds 2 dec 2026).
+  als staart, `uitslagCel()`), Vervolg (alleen Moties), Appreciatie, Indiener, Onderwerp, Datum (met "gestemd" of "ingediend" eronder, `datumStaart` in de definitie). Geen kolom Kamerstuk (sinds 2 dec 2026).
 - Eigen pagina (`#moties/<zaak>`, `#amendementen/<zaak>`, `motiePagina()`, sinds 2 dec 2026): kop zoals bij een wetsvoorstel, dan `motieDetail(z, true)`.
   `MRTags.motieHref()` gaat daarheen (Net binnen, Agenda, zoeken). Een opengeklapte rij zet zijn sleutel in het adres (`?open=`, `tabel.js`).
-- Filters in de werkbalk: Onderwerp, Uitslag, Appreciatie kabinet en Indiener (meerdere keuzes). Een rij zonder onderwerp heet
+- Vervolg (22 dec 2026): "Brief" met de datum van de eerste, "Geen brief na 90 dagen" of "Geen brief na 180 dagen" (`vervolgStand()` in regels.js, op de dag van vandaag; het filter 90 bevat ook 180).
+  Schrijf nooit "niet uitgevoerd": dat zegt een ontbrekende brief niet. "Kopieer verwijzing" geeft bij zo'n motie ook de feiten mee (`motieVerwijzing()`), geen kant-en-klare Kamervraag (Tobias).
+- Filters in de werkbalk: Onderwerp, Uitslag, Vervolg, Appreciatie en Indiener (meerdere keuzes). Een rij zonder onderwerp heet
   "Geen onderwerp". Indiener telt alle indieners; GroenLinks-PvdA telt als PRO (`FRACTIE_ALIAS`).
 - Alleen Datum sorteert (pijltje rechts van het woord). Het zoekveld zoekt ook op Kamerstuknummer; elk woord moet voorkomen, in elke volgorde, zonder accenten (`bevatWoorden()` in `tags.js`, voor alle lijsten en Agenda, 22 dec 2026).
 - "Bekijk op tweedekamer.nl" in de details (`tkUrl`, via het D-nummer; zonder D-nummer een zoeklink op het zaaknummer).
@@ -314,6 +316,12 @@ Zie `agent_docs/zoekfunctie.md`.
 
 - Agenda (sinds 13 dec 2026): alle agendapunten, ook algemene (`puntenVan`); de noot van een punt (programma, sprekers, hoofdvraag) staat onder de titel (`nootHtml`, veld `noot` uit Agendapunt.Noot).
 - Agenda (sinds 13 dec 2026): position papers (`ppBij()` in `agenda.js`, ook van een verplaatste of geannuleerde keer van hetzelfde gesprek) staan alleen links: in de agendapunten als "Position paper T. Bouman d.d. 18 juni 2026" (link naar `#positionpapers`) plus "t.b.v. rondetafelgesprek ... d.d. ..." (`ppRegel()`); papers die bij geen agendapunt staan in een blok "Position papers" eronder (Tobias, 13 dec 2026). De knop zegt "Toon agenda en 6 position papers".
+
+## Toezeggingen (`#toezeggingen`, terug sinds 22 dec 2026)
+
+- `TOEZEGGING_DEF` in documenten.js. Status: `toezeggingStand()` in regels.js; "Termijn verstreken" alleen als de termijn voorbij is, het register "Openstaand" zegt en er geen brief is, ook niet
+  in `data/toezeggingen.json`. Termijn komt uit de tekst (`termijn`, de woorden als titel en in de rij).
+- Onderwerp: de tekst, anders de titel van de vergadering (`TH.toezegging()` in tags.js). Zonder onderwerp staat ze niet op de pagina (box 3 en dergelijke) en leidt zoeken naar de Agenda.
 
 ## Vaste adressen en delen (sinds 15 dec 2026)
 

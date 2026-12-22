@@ -2,8 +2,9 @@
    Laadt na tabel.js en document.js, voor wetgeving.js. */
 (function () {
   "use strict";
-  const { $, APPRECIATIES, deelKnoppen, detailKader, dossierRegel, lijstBlok, S, VANDAAG, appreciatie, dagKort, eersteIndiener, esc, extLink, fmtKort, hoofd, indienerKort, motiesEnAmendementen, vervangenDoor, eerdereVersies, versieLink, naamFractie, nl, onderwerpKlein, opsomming, stemStatus, tagChips, uitslagPill, wetNr, wetsvoorstellenTK, zaakVanNr } = window.MRKern;
+  const { $, APPRECIATIES, deelKnoppen, detailKader, dossierRegel, lijstBlok, S, VANDAAG, appreciatie, dagKort, eersteIndiener, esc, extLink, fmtKort, hoofd, indienerKort, motiesEnAmendementen, vervangenDoor, eerdereVersies, versieLink, naamFractie, nl, onderwerpKlein, opsomming, stemStatus, tagChips, telwoord, uitslagPill, wetNr, wetsvoorstellenTK, zaakVanNr } = window.MRKern;
   const { dagNL, kamerstuk, kamerstukLabel, korteTitel, motieHref, tkUrl, typeNaam, verwijzing, wetHref } = window.MRTags;
+  const { VERVOLG, dagenTot, vervolgStand } = window.MRRegels;
   const { docKnop, mlinks, tekstBlok, vulTeksten } = window.MRDocument;
   const { fractieFilter, kolomPagina, kruimel, leegCel, nlSort, opVolgorde, tagFilter, tagKolom } = window.MRTabel;
   /* ---------- Moties en amendementen ---------- */
@@ -12,12 +13,18 @@
   const motieDatum = (z) => z.stemtelling?.datum || z.gestartOp || "";
   // uitslag (of de stemmingsdatum) met daaronder de stemverhouding in zetels
   const uitslagCel = (z) => { const t = z.stemtelling, v = window.MRRegels.vervaltAangehouden(z, S.data.recessen?.recessen); const nw = vervangenDoor(z); return `${stemStatus(z.nummer, z.uitslag) || uitslagPill(z.uitslag)}${nw ? `<span class="cel-staart">door ${versieLink(nw)}</span>` : ""}${t && t.voor + t.tegen ? `<span class="cel-staart">Voor ${nl(t.voor)} / Tegen ${nl(t.tegen)}</span>` : ""}${v >= VANDAAG ? `<span class="cel-staart" title="Een aangehouden motie vervalt als er twaalf weken na het aanhouden niet over is gestemd (Reglement van Orde, art. 8.23); valt dat in een reces, dan de eerste dag erna">vervalt ${fmtKort(v)}</span>` : ""}`; };
+  // Kamerbrieven na de stemming (vervolgStand() in regels.js). Nooit "niet uitgevoerd": een motie kan zonder brief zijn uitgevoerd
+  const vervolgCel = (z) => { const v = vervolgStand(z, VANDAAG); return v ? `${esc(v)}${z.vervolg.length ? `<span class="cel-staart">${fmtKort(z.vervolg[0].datum)}${z.vervolg.length > 1 ? ` +${z.vervolg.length - 1}` : ""}</span>` : ""}` : leegCel(z.uitslag === "aangenomen" ? "Nog geen brief, minder dan 90 dagen na de stemming" : "Niet aangenomen"); };
+  const zonderBrief = (z) => /^Geen/.test(vervolgStand(z, VANDAAG));
+  // bij een motie zonder brief gaan de feiten mee, om zelf een vraag van te maken (Tobias, 22 dec 2026)
+  const motieVerwijzing = (z) => verwijzing(z) + (zonderBrief(z) ? `. Aangenomen ${fmtKort(z.stemtelling.datum)}. Geen vervolgbrief gevonden op ${fmtKort(VANDAAG)}. ${location.origin}${location.pathname}${motieHref(z)}` : "");
+  const VERVOLG_FILTER = { label: "Vervolg", csv: (z) => vervolgStand(z, VANDAAG), waarden: (z) => { const v = vervolgStand(z, VANDAAG); return !v ? [] : v === VERVOLG[2] ? VERVOLG.slice(1) : [v]; }, orde: opVolgorde(VERVOLG), tekst: (v) => esc(v) };
   const UITSLAG_ORDE = ["aangenomen", "in behandeling", "aangehouden", "verworpen", "ingetrokken", "vervallen", "vervangen"];
   function motieDef(tab) {
-    const soort = SOORT_VAN_TAB[tab];
+    const soort = SOORT_VAN_TAB[tab], metVervolg = tab === "moties";
     return {
       tab, titel: tab === "moties" ? "Moties" : "Amendementen", hint: "Zoek op onderwerp, Kamerlid of nummer",
-      voet: "Alle gegevens komen rechtstreeks uit de open data van de Tweede Kamer.",
+      voet: "Alle gegevens komen rechtstreeks uit de open data van de Tweede Kamer." + (metVervolg ? " Vervolg: Kamerbrieven van na de stemming die de Kamer aan de motie koppelt. Een motie kan ook zonder brief zijn uitgevoerd, en een brief bewijst niet dat ze is uitgevoerd." : ""),
       eenheid: tab, knopLabel: "Stemming per fractie", gedeeld: ["onderwerp", "uitslag", "appreciatie", "fractie"],
       rijen: () => motiesEnAmendementen().filter((z) => z.soort === soort),
       verborgen: { filter: "uitslag", waarde: "vervangen" },
@@ -27,13 +34,15 @@
       filters: {
         onderwerp: tagFilter((z, TH) => TH.zaak(z)),
         uitslag: { label: "Uitslag", waarden: (z) => [z.uitslag || "in behandeling"], orde: opVolgorde(UITSLAG_ORDE), tekst: (v) => uitslagPill(v) },
-        appreciatie: { label: "Appreciatie kabinet", waarden: (z) => [appreciatie(z)], orde: opVolgorde([...APPRECIATIES, ""]), tekst: (v) => esc(v || "Geen appreciatie") },
+        appreciatie: { label: "Appreciatie", waarden: (z) => [appreciatie(z)], orde: opVolgorde([...APPRECIATIES, ""]), tekst: (v) => esc(v || "Geen appreciatie") },
         fractie: fractieFilter("Indiener", (z) => z.indieners),
+        ...(metVervolg && { vervolg: VERVOLG_FILTER }),
       },
       kolommen: [
         // de titel gaat naar de eigen pagina van de motie (Tobias, 2 dec 2026); de rest van de rij klapt uit
         { titel: true, kop: `${soort} over...`, thCls: "ond", tdCls: "ond", tekst: (z) => hoofd(onderwerpKlein(z)), cel: (z) => `<a class="ltitel" href="${esc(motieHref(z))}">${esc(hoofd(onderwerpKlein(z)))}</a>` },
         { filter: "uitslag", tdCls: "uitslag", cel: uitslagCel },
+        ...(metVervolg ? [{ filter: "vervolg", tdCls: "vervolg", cel: vervolgCel }] : []),
         { filter: "appreciatie", tdCls: "appr", cel: (z) => { const a = appreciatie(z), ruw = (z.kabinetsappreciatie || "").trim(); return a ? esc(a) : leegCel(ruw || "Geen appreciatie"); } },
         { filter: "fractie", tdCls: "indiener", cel: indienerKort },
         tagKolom((z, TH) => TH.zaak(z)),
@@ -41,7 +50,7 @@
       ],
       // de datum is die van de stemming, anders van het indienen: de staart zegt welke
       datumStaart: (z) => (z.stemtelling?.datum ? "gestemd" : "ingediend"),
-      detail: motieDetail, pagina: motieHref, verwijzing,
+      detail: motieDetail, pagina: motieHref, verwijzing: motieVerwijzing,
     };
   }
   function moties() {
@@ -55,7 +64,7 @@
     const eerste = eersteIndiener(z), door = [eerste, ...z.indieners.filter((i) => i !== eerste)].filter(Boolean).map(naamFractie);
     // breed genoeg: de tekst links, de stemming en waar hij bij hoort rechts, zoals op de Agenda (Tobias, 22 dec 2026)
     return `${pagina ? "" : `<p>Ingediend ${fmtKort(z.gestartOp)}${door.length ? ` door ${opsomming(door)}` : ""}</p>`}
-      <div class="md-raster"><div>${tekstBlok(z)}</div><div>${stemmingBlok(z)}${hoortBij(z)}</div></div>
+      <div class="md-raster"><div>${tekstBlok(z)}</div><div>${stemmingBlok(z)}${hoortBij(z)}${vervolgBlok(z)}</div></div>
       ${mlinks(docKnop({ ...z, id: z.document, titel: z.onderwerp, link: tkUrl(z) }, "Bekijk het origineel", ""), `${extLink(tkUrl(z), "Bekijk op tweedekamer.nl")}${extLink(z.link, "Bekijk op OpenTK")}`)}
       <p class="peil">Zaak ${esc(z.nummer)}${z.document ? ` · document ${esc(z.document)}` : ""}</p>`;
   }
@@ -97,6 +106,10 @@
     ].filter(Boolean);
     return lijstBlok("Hoort bij", uit);
   }
+  // de Kamerbrieven na de stemming, of hoe lang er al geen is
+  const vervolgBlok = (z) => !z.vervolg || !z.stemtelling ? "" : z.vervolg.length
+    ? lijstBlok("Vervolg", z.vervolg.map((b) => `<span class="datum">${fmtKort(b.datum)}</span> ${(S.data.stukken || []).some((x) => x.id === b.id) ? `<a href="#brieven?open=${encodeURIComponent(b.id)}">${esc(b.titel)}</a>` : extLink(b.link, b.titel)}`))
+    : lijstBlok("Vervolg", [`<span class="muted">Geen vervolgbrief gevonden, ${telwoord(dagenTot(z.stemtelling.datum, VANDAAG), "dag", "dagen")} na de stemming</span>`]);
   // eigen pagina van een motie of amendement (#moties/<zaak>, Tobias 2 dec 2026): zelfde opbouw als de pagina van een wetsvoorstel
   function motiePagina(tab, nr) {
     const terug = kruimel([["Documenten"], [tab === "moties" ? "Moties" : "Amendementen", "#" + tab]]);
@@ -105,7 +118,7 @@
     const eerste = eersteIndiener(z), door = [eerste, ...z.indieners.filter((i) => i !== eerste)].filter(Boolean).map(naamFractie);
     return { html: `${terug}
       <h1 class="wp-titel">${esc(z.soort)} over ${esc(onderwerpKlein(z))}</h1>
-      <p class="wp-meta">${stemStatus(z.nummer, z.uitslag) || uitslagPill(z.uitslag)}${vervangenDoor(z) ? `<span>door ${versieLink(vervangenDoor(z))}</span>` : ""}<span>ingediend ${fmtKort(z.gestartOp)}</span>${door.length ? `<span>${opsomming(door)}</span>` : ""}${z.dossiers[0] ? `<span>Kamerstuk <span class="mono">${esc(kamerstukLabel(z.dossiers))}</span></span>` : ""}${tagChips(S.TH.zaak(z))}${deelKnoppen(motieHref(z), verwijzing(z))}</p>
+      <p class="wp-meta">${stemStatus(z.nummer, z.uitslag) || uitslagPill(z.uitslag)}${vervangenDoor(z) ? `<span>door ${versieLink(vervangenDoor(z))}</span>` : ""}<span>ingediend ${fmtKort(z.gestartOp)}</span>${door.length ? `<span>${opsomming(door)}</span>` : ""}${z.dossiers[0] ? `<span>Kamerstuk <span class="mono">${esc(kamerstukLabel(z.dossiers))}</span></span>` : ""}${tagChips(S.TH.zaak(z))}${deelKnoppen(motieHref(z), motieVerwijzing(z))}</p>
       <div class="mp-body">${detailKader(motieDetail(z, true))}</div>`, bind: () => vulTeksten($("#view")) };
   }
   // "Ingediend bij" (vergadering op de Agenda) en "Stemming" (plenaire Stemmingen op tweedekamer.nl)
