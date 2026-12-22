@@ -4,7 +4,7 @@
    tabelPagina(def, ...) geeft { html, bind } voor de router in app.js. Filters en zoekterm staan in de URL. Laadt na kern.js en document.js. */
 (function () {
   "use strict";
-  const { S, $, esc, nl, hoofd, ico, uniek, fmtKort, fmtDatum, grensIndex, GRENS_LABEL, tagChip, tagChips, gaatOverHtml, detailKader, deelKnoppen } = window.MRKern;
+  const { S, $, esc, nl, hoofd, ico, uniek, VANDAAG, fmtKort, fmtDatum, grensIndex, GRENS_LABEL, tagChip, tagChips, gaatOverHtml, detailKader, deelKnoppen, LIJST_LINK } = window.MRKern;
   const { vulTeksten } = window.MRDocument;
   const { fractie, bevatWoorden } = window.MRTags;
   const nlSort = new Intl.Collator("nl", { sensitivity: "base" });
@@ -34,7 +34,7 @@
   const tagKolom = (van) => ({ filter: "onderwerp", tdCls: "tags hide-sm", cel: (z) => { const l = van(z, S.TH); return l.length ? tagCel(l) : leegCel("Geen onderwerp"); } });
   // het menu toont elk thema als keuze (het hele thema; Tobias, 17 dec 2026) met zijn tags ingesprongen eronder; een thema met één tag
   // toont alleen het thema, tenzij die tag gekozen is (gekozen = aangevinkt of in het adres)
-  const onderwerpFilter = (tagsVan, alleVan) => ({ label: "Onderwerp", tags: tagsVan, waarden: (z) => (tagsVan(z).length ? alleVan(z) : [...alleVan(z), ""]),
+  const onderwerpFilter = (tagsVan, alleVan) => ({ label: "Onderwerp", tags: tagsVan, csv: (z) => tagsVan(z).map((id) => S.T.naam(id)).join(", "), waarden: (z) => (tagsVan(z).length ? alleVan(z) : [...alleVan(z), ""]),
     orde: (vs, tel, gekozen = []) => [...MRTags.THEMAS.map((t) => t.slug), ...S.T.lijst.map((t) => t.slug), ""].filter((v) => vs.has(v) && (!v || isThema(v) || gekozen.includes(v) || S.T.lijst.filter((t) => t.thema === S.T.thema(v).thema).length > 1)).sort((a, b) => plek(a) - plek(b)),
     tekst: (v) => esc(v ? S.T.naam(v) : "Geen onderwerp"), groep: (v) => (v ? S.T.naam(S.T.thema(v)?.thema) : "Overig"), kop: (v) => !!v && isThema(v) });
   const isThema = (v) => S.T.thema(v)?.thema === v;
@@ -171,7 +171,7 @@
     const onder = links && !opRij ? `<div class="kopschakelaar">${links}</div>` : "";
     return { html: `<div class="kopbalk"><div class="kop">${kop}</div>${naast}${onder}${werkbalk(zoekhint, st.q, "", false)}</div>
       ${boven}
-      <p class="small muted telregel tabeltel" id="wtel"></p>
+      <p class="small muted telregel tabeltel"><span id="wtel"></span>${LIJST_LINK}<button type="button" class="linkknop" id="wcsv">Download CSV</button></p>
       <div class="tablewrap"><table class="motietabel" data-tab="${def.tab}"><thead id="mkop">${tabelKoppen(def, st)}</thead><tbody id="mbody"></tbody></table></div>
       ${voet ? `<p class="small muted">${voet}</p>` : ""}`, bind: () => bindTabel(def, st) };
   }
@@ -196,10 +196,25 @@
     const naam = hoofd(def.kolommen.find((c) => c.titel).tekst(z)), th = def.filters.onderwerp ? def.filters.onderwerp.tags(z) : [];
     return { html: `${terug}
       <h1 class="wp-titel">${esc(naam)}</h1>
-      <p class="wp-meta">${def.datum(z) ? `<span>${fmtKort(def.datum(z))}</span>` : ""}${tagChips(th)}${deelKnoppen(itemHref(def, z))}</p>
+      <p class="wp-meta">${def.datum(z) ? `<span>${fmtKort(def.datum(z))}</span>` : ""}${tagChips(th)}${deelKnoppen(itemHref(def, z), def.verwijzing?.(z))}</p>
       <div class="mp-body">${rijDetail(def, z)}</div>`, bind: () => { document.title = `${naam} · milieuradar`; vulTeksten($("#view")); } };
   }
 
+  // de rijen als CSV, voor een spreadsheet: titel, elke kolom (een filterkolom met de woorden van het filter), datum, verwijzing en link
+  const plat = (html) => { const e = document.createElement("template"); e.innerHTML = html; return e.content.querySelector(".leeg") ? "" : e.content.textContent; };
+  // puntkomma's en een BOM: zo opent Excel in het Nederlands het goed. Een cel die met = + - @ begint krijgt een ' ervoor, anders leest Excel hem als formule
+  const csvCel = (v) => `"${String(v ?? "").replace(/\s+/g, " ").trim().replace(/^[=+\-@]/, "'$&").replace(/"/g, '""')}"`;
+  function tabelCsv(def, rows) {
+    const basis = location.origin + location.pathname;
+    const kolommen = [...def.kolommen.map((c) => {
+      const f = def.filters[c.filter];
+      if (c.datum) return [c.kop, (z) => (def.datum(z) || "").slice(0, 10)];
+      if (f) return [f.label, f.csv || ((z) => f.waarden(z).map((v) => plat(f.tekst(v))).join(", "))];
+      return [c.titel ? "Titel" : c.kop, c.titel ? (z) => hoofd(c.tekst(z)) : (z) => plat(c.cel(z))];
+    }), ...(def.verwijzing ? [["Verwijzing", def.verwijzing]] : []),
+    ["Link", (z) => basis + (def.geenPagina ? `#${def.tab}?open=${encodeURIComponent(def.sleutel(z))}` : itemHref(def, z))]];
+    return "\uFEFF" + [kolommen.map(([kop]) => kop), ...rows.map((z) => kolommen.map(([, van]) => van(z)))].map((r) => r.map(csvCel).join(";")).join("\r\n");
+  }
   function bindTabel(def, st) {
     const alle = def.rijen();
     let rows = [];
@@ -241,6 +256,13 @@
       document.querySelectorAll("#view .schakelaar a[data-tab]").forEach((a) => { a.href = `#${a.dataset.tab}${tabelQuery(def, st, def.gedeeld || ["onderwerp"])}`; });
     };
     bindWerkbalk(w);
+    $("#wcsv").addEventListener("click", () => {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([tabelCsv(def, rows)], { type: "text/csv;charset=utf-8" }));
+      a.download = `milieuradar-${(def.adres || def.tab).replace(/\W+/g, "-")}-${VANDAAG}.csv`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    });
 
     $("#mkop").addEventListener("click", (e) => {
       if (!e.target.closest("button[data-sort]")) return;
@@ -262,7 +284,7 @@
         const d = document.createElement("tr"); d.className = "detail";
         const z = rows[+tr.dataset.i];
         d.innerHTML = `<td colspan="${n}">${rijDetail(def, z)}</td>`;
-        if (!def.geenPagina) d.querySelector(".mlinks").insertAdjacentHTML("beforeend", deelKnoppen(itemHref(def, z)));
+        if (!def.geenPagina) d.querySelector(".mlinks").insertAdjacentHTML("beforeend", deelKnoppen(itemHref(def, z), def.verwijzing?.(z)));
         tr.after(d);
         vulTeksten(d);
       }
@@ -316,7 +338,7 @@
     if (!kol) return tabelPagina(def, paginaKop(def.titel), def.voet, def.hint, "", false, boven);
     return tabelPagina(def, paginaKop(kol.naam), def.voet, def.hint, kol.paginas.length > 1 ? schakelaar(kol.naam, kol.paginas, def.tab) : "", true, boven);
   }
-  const fractieFilter = (label, indieners) => ({ label, waarden: (z) => uniek(indieners(z).map((i) => fractie(i.fractie)).filter(Boolean)), orde: opVolgorde([]), tekst: (v) => esc(v) });
+  const fractieFilter = (label, indieners) => ({ label, csv: (z) => [...indieners(z)].sort((a, b) => (b.relatie === "Indiener") - (a.relatie === "Indiener")).map((i) => `${i.naam}${i.fractie ? ` (${i.fractie})` : ""}`).join(", "), waarden: (z) => uniek(indieners(z).map((i) => fractie(i.fractie)).filter(Boolean)), orde: opVolgorde([]), tekst: (v) => esc(v) });
 
   window.MRTabel = { nlSort, opVolgorde, leegCel, rijTitel, statusPunt, hashQuery, tagKolom, tagFilter, tagCel, tabelStaat, tabelQuery, tabelPast, tabelGefilterd,
     werkbalk, tekenWerkbalk, bindWerkbalk, meldAantal, nietsGevonden, tabelPagina, paginaKop, kruimel, itemHref, schakelaar, KOLOMMEN, kolomVan, kolomPagina, fractieFilter };

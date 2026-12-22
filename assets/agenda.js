@@ -3,7 +3,7 @@
    De items komen uit MRRegels (S.regels.tijdlijn); filters zoals de tabellen (assets/tabel.js). Laadt na tabel.js. */
 (function () {
   "use strict";
-  const { S, $, esc, VANDAAG, MAANDEN_KORT, WEEKDAGEN, fmtDatum, fmtKort, dagKop, bronSpan, nl, hoofd, uitslagPill, soortTag, extLink, zaakVanNr, actVanNr, verslagVan, ppVanId, ppBij, minderBeweging, opsomming, telwoord, gaatOverHtml, stemStatus, tagChips, samStempel, statusPill, onthoud, indienerKort, eersteIndiener, naamFractie, appreciatie, stukHref, dagKort } = window.MRKern;
+  const { S, $, LIJST_LINK, esc, VANDAAG, MAANDEN_KORT, WEEKDAGEN, fmtDatum, fmtKort, dagKop, bronSpan, nl, hoofd, uitslagPill, soortTag, extLink, zaakVanNr, actVanNr, verslagVan, ppVanId, ppBij, minderBeweging, opsomming, telwoord, gaatOverHtml, stemStatus, tagChips, samStempel, statusPill, onthoud, indienerKort, eersteIndiener, naamFractie, appreciatie, stukHref, dagKort } = window.MRKern;
   // tijd van een agendaregel: een bereik "10:00–14:00"; een inbrengtermijn ("tot 14:00" in de regels) leest als "uiterlijk 14:00"
   const tijdTekst = (i) => (i.tijd || "").startsWith("tot ") ? "uiterlijk " + i.tijd.slice(4) : (i.tijd || "") + (i.tijd && i.eind ? "–" + i.eind : "");
   const tijdHtml = (i) => (i.tijd || "").startsWith("tot ") ? `<span class="tl-pre">uiterlijk</span> ${esc(i.tijd.slice(4))}`
@@ -480,7 +480,7 @@
   // Aangevraagd: plenaire debatten die de Kamer heeft aangevraagd en nog niet heeft ingepland, nieuwste aanvraag eerst
   function aangevraagdHtml(items, totaal) {
     const termijnSpan = (i) => (!i.vervalt ? "" : i.vervalt >= VANDAAG ? `<span>vervalt ${fmtKort(i.vervalt)}, tenzij verlengd</span>` : `<span>12 weken voorbij, mogelijk verlengd</span>`);
-    return `<p class="small muted telregel tabeltel">${afGefilterd() ? `${nl(items.length)} van ${nl(totaal)}` : nl(items.length)} aangevraagde debatten zonder datum</p>
+    return `<p class="small muted telregel tabeltel">${afGefilterd() ? `${nl(items.length)} van ${nl(totaal)}` : nl(items.length)} aangevraagde debatten zonder datum${afGefilterd() ? LIJST_LINK : ""}</p>
         ${items.length ? `<ul class="list aanvragen">${items.map((i) => `<li><a class="ltitel" href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.titel)}</a><div class="regelmeta">${i.aangevraagd ? `<span class="datum">aangevraagd ${fmtKort(i.aangevraagd)}</span>` : ""}${soortTag(i.type)}${termijnSpan(i)}${tweeminutenSpan(i.a)}</div>${tagChips(i.tags, S.af.onderwerp)}</li>`).join("")}</ul>`
       : `<p class="empty">${afGefilterd() ? nietsHier() : "Geen aangevraagde debatten zonder datum"}</p>`}`;
   }
@@ -507,7 +507,7 @@
       const eerst = terug ? null : items.filter((i) => i.gepland && SOORTEN[i.soort].komt?.(i, nu)).sort(opK)[0];
       const commissie = S.af.commissie.length === 1 && commissieRegel(S.af.commissie[0]);
       el.innerHTML = `
-      ${afGefilterd() ? `<p class="small muted telregel">${nl(items.length)} ${items.length === 1 ? "item" : "items"} ${terug ? "sinds het begin van de Kamerperiode" : "vanaf vandaag"}${commissie ? `<br>${commissie}` : ""}</p>` : ""}
+      ${afGefilterd() ? `<p class="small muted telregel">${nl(items.length)} ${items.length === 1 ? "item" : "items"} ${terug ? "sinds het begin van de Kamerperiode" : "vanaf vandaag"}${LIJST_LINK}${commissie ? `<br>${commissie}` : ""}</p>` : ""}
       <div class="tijdlijn">${(items.length || !afGefilterd()) && tijdlijnHtml(items, terug, start, nu, eerst) || `<p class="empty">${afGefilterd() ? nietsHier() : "Niets in deze periode"}</p>`}</div>
       ${terug ? `<p class="small muted">Begin van de Kamerperiode (${fmtKort(start)})</p><a class="knop naar-ander" href="${esc(afUrl(""))}" data-modus="">Naar komende vergaderingen</a>` : zonderDagHtml(vaag.filter((i) => afPast(i)))}`;
     }

@@ -67,6 +67,7 @@
     chevron: '<path d="m6 9 6 6 6-6"/>', pijlop: '<path d="m5 12 7-7 7 7"/><path d="M12 19V5"/>', pijlneer: '<path d="M12 5v14"/><path d="m19 12-7 7-7-7"/>',
     pijlrechts: '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>', vink: '<path d="M20 6 9 17l-5-5"/>',
     kopieer: '<rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
+    citeer: '<path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/><path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/>',
     deel: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4"/><path d="m15.4 6.5-6.8 4"/>' };
   const ico = (n) => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${ICO[n]}</svg>`;
   async function load(path, fallback) {
@@ -218,13 +219,16 @@
   const onderwerpZin = (z) => hoofd(korteTitel(z).replace(/\s+/g, " "));
   const onderwerpKlein = (z) => klein(korteTitel(z).replace(/\s+/g, " "));
 
-  // Kopieer link en Delen (alleen als de browser delen kent): href is het vaste adres van het stuk (#moties/<zaak>)
-  const deelKnoppen = (href) => {
+  // Kopieer link, Kopieer verwijzing en Delen (alleen als de browser delen kent): href is het vaste adres van het stuk (#moties/<zaak>), verwijzing de tekst om te citeren
+  const deelKnoppen = (href, verwijzing = "") => {
     const url = esc(location.origin + location.pathname + href);
     // alleen het icoon; bij aanwijzen of focus schuift het woord eruit (Tobias, 22 dec 2026)
-    const knop = (doe, woord) => `<button type="button" class="knop licht schuif" data-deel="${doe}" data-url="${url}">${ico(doe)}<span class="schuif-woord"><span>${woord}</span></span></button>`;
-    return `<span class="deel">${knop("kopieer", "Kopieer link")}${navigator.share ? knop("deel", "Delen") : ""}</span>`;
+    const knop = (doe, woord) => `<button type="button" class="knop licht schuif" data-deel="${doe}" ${doe === "citeer" ? `data-tekst="${esc(verwijzing)}"` : `data-url="${url}"`}>${ico(doe)}<span class="schuif-woord"><span>${woord}</span></span></button>`;
+    return `<span class="deel">${knop("kopieer", "Kopieer link")}${verwijzing ? knop("citeer", "Kopieer verwijzing") : ""}${navigator.share ? knop("deel", "Delen") : ""}</span>`;
   };
+  // op de telregel boven een lijst: de link naar de lijst zoals hij nu gefilterd is, zonder de rijen die toevallig openstaan
+  const LIJST_LINK = `<button type="button" class="linkknop" data-deel="lijst">Kopieer link</button>`;
+  const lijstAdres = () => location.href.replace(/([?&])open=[^&]*&?/, "$1").replace(/[?&]$/, "");
   // melding onder in beeld; het vak staat er vanaf het begin, anders leest een schermlezer de eerste melding niet voor
   const MELDING = document.createElement("div");
   MELDING.className = "melding"; MELDING.setAttribute("role", "status");
@@ -237,22 +241,21 @@
     _meldingTimer = setTimeout(() => MELDING.classList.remove("aan"), ms);
   }
   async function kopieer(b) {
-    const url = b.dataset.url, icoon = (n) => { b.querySelector(".ico").outerHTML = ico(n); };
+    const doe = b.dataset.deel, tekst = b.dataset.tekst, url = b.dataset.url || lijstAdres(), icoon = (n) => { const i = b.querySelector(".ico"); if (i) i.outerHTML = ico(n); };
     try {
-      await navigator.clipboard.writeText(url); // zonder https of toestemming: een fout
-      icoon("vink"); setTimeout(() => icoon("kopieer"), 2000);
-      meld(`${ico("vink")}<span>Link gekopieerd naar het klembord</span>`, 3000);
+      await navigator.clipboard.writeText(tekst || url); // zonder https of toestemming: een fout
+      icoon("vink"); setTimeout(() => icoon(doe), 2000);
+      meld(`${ico("vink")}<span>${tekst ? "Verwijzing" : "Link"} gekopieerd naar het klembord</span>`, 3000);
     } catch (e) {
-      meld(`<span>Kopiëren lukte niet. <a href="${esc(url)}">Open de pagina</a> en kopieer het adres uit de adresbalk.</span>`, 10000);
+      meld(tekst ? `<span>Kopiëren lukte niet. Selecteer de tekst zelf: ${esc(tekst)}</span>` : `<span>Kopiëren lukte niet. <a href="${esc(url)}">Open de pagina</a> en kopieer het adres uit de adresbalk.</span>`, 10000);
     }
   }
   document.addEventListener("click", (e) => {
     const b = e.target.closest("[data-deel]");
     if (!b) return;
-    const url = b.dataset.url;
-    if (b.dataset.deel === "deel") navigator.share({ title: document.title, url }).catch(() => {}); // AbortError: gebruiker sloot het venster
+    if (b.dataset.deel === "deel") navigator.share({ title: document.title, url: b.dataset.url }).catch(() => {}); // AbortError: gebruiker sloot het venster
     else kopieer(b);
   });
 
-  window.MRKern = Object.assign(K, { deelKnoppen, dossierRegel, S, minKort, $, esc, MAANDEN_KORT, MAANDEN, VANDAAG, NIEUW_VANAF, grensIndex, termijn, WEEKDAGEN, GRENS_LABEL, fmtDatum, fmtKort, fmtDag, dagKop, bronSpan, fmtTijdstip, nl, hoofd, klein, ico, sortKey, load, uitslagPill, uniek, soortTag, extLink, zaakVanNr, actVanNr, verslagVan, ppVanId, ppBij, minderBeweging, opsomming, telwoord, gaatOverHtml, detailKader, lijstBlok, per, dagKort, stemStatus, tagChip, tagChips, opAgenda, samStempel, statusPill, onthoud, laadTeksten, motiesEnAmendementen, vervangenDoor, eerdereVersies, isVervangen, versieLink, eersteIndiener, naamFractie, indienerKort, APPRECIATIES, appreciatie, stukHref, wetsvoorstellenTK, wetNr, onderwerpZin, onderwerpKlein });
+  window.MRKern = Object.assign(K, { deelKnoppen, LIJST_LINK, dossierRegel, S, minKort, $, esc, MAANDEN_KORT, MAANDEN, VANDAAG, NIEUW_VANAF, grensIndex, termijn, WEEKDAGEN, GRENS_LABEL, fmtDatum, fmtKort, fmtDag, dagKop, bronSpan, fmtTijdstip, nl, hoofd, klein, ico, sortKey, load, uitslagPill, uniek, soortTag, extLink, zaakVanNr, actVanNr, verslagVan, ppVanId, ppBij, minderBeweging, opsomming, telwoord, gaatOverHtml, detailKader, lijstBlok, per, dagKort, stemStatus, tagChip, tagChips, opAgenda, samStempel, statusPill, onthoud, laadTeksten, motiesEnAmendementen, vervangenDoor, eerdereVersies, isVervangen, versieLink, eersteIndiener, naamFractie, indienerKort, APPRECIATIES, appreciatie, stukHref, wetsvoorstellenTK, wetNr, onderwerpZin, onderwerpKlein });
 })();

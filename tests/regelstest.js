@@ -13,6 +13,14 @@ is(T.korteTitel({ onderwerp: "Wijziging van de Energiewet" }), "Wijziging van de
 is(T.kamerstuk({ nummer: 21501, toevoeging: "33" }), "21501-33", "kamerstuk");
 is(["GroenLinks-PvdA", "gl-pvda", "Lid Omtzigt", "PVV (fractie)"].map(T.fractie), ["PRO", "PRO", "Omtzigt", "PVV"], "fractie");
 
+// verwijzing om te citeren
+{
+  const v = (soort, onderwerp, meer) => T.verwijzing({ soort, onderwerp, volgnummer: 7, dossiers: [{ nummer: 21501, toevoeging: "08" }], indieners: [{ naam: "A.B. van der Plas", relatie: "Indiener" }, { naam: "C. Flach", relatie: "Medeindiener" }], ...meer });
+  is([v("Motie", "Motie van het lid Huidekooper c.s. over pfas"), v("Motie", "Gewijzigde motie van de leden Van den Berg en Flach over kernenergie"), v("Amendement", "Amendement van het lid Inge van Dijk c.s. over de WBSO"), v("Motie", "Motie Van der Plas over x")],
+    ["Motie-Huidekooper c.s., Kamerstuk 21501-08, nr. 7", "Motie-Van den Berg/Flach, Kamerstuk 21501-08, nr. 7", "Amendement-Inge van Dijk c.s., Kamerstuk 21501-08, nr. 7", "Motie-van der Plas c.s., Kamerstuk 21501-08, nr. 7"], "verwijzing motie");
+  is([v("Wetgeving", "x", { titel: "Wijziging van de Wet milieubeheer (Wet schone lucht (WSL))" }), v("Wetgeving", "x", { titel: "Ontwerpwet", ontwerp: true })], ["Wet schone lucht (WSL), Kamerstuk 21501-08", "Ontwerpwet, ontwerp"], "verwijzing wetsvoorstel");
+}
+
 // zoekveld boven een lijst
 is(["natuur stikstof", "Kostic", " KOSTIĆ  ", "natuur water"].map((q) => T.bevatWoorden("Stikstof en natuur Kostić (PvdD)", q)), [true, true, true, false], "bevatWoorden");
 

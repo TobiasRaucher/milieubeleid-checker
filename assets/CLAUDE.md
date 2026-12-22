@@ -319,4 +319,8 @@ Zie `agent_docs/zoekfunctie.md`.
 
 - Elke rij van een tabelpagina heeft een eigen pagina `#<tab>/<sleutel>` (`itemPagina()` via `kolomPagina()` in tabel.js; `itemHref(def, z)`, of `def.pagina` bij moties, amendementen, wetsvoorstellen en Kamervragen). Kerndocumenten en Geldende wetten niet (`geenPagina`).
 - "Kopieer link" (en "Delen" als de browser dat kent; `deelKnoppen()` in kern.js) rechts op de metaregel van een eigen pagina en als laatste in de knoppenrij van een uitgeklapte rij: alleen een icoon, het woord schuift eruit bij aanwijzen of focus; `kopieer()` meldt het resultaat onder in beeld (`meld()`, 22 dec 2026).
-- Interne links (Net binnen, zoeken, Agenda) blijven de rij in de lijst openen (`?open=`; Tobias, 15 dec 2026). Geen uitlegzin per soort onder de titel (geprobeerd en weg, 15 dec 2026). CSV-export staat in de wacht.
+- Interne links (Net binnen, zoeken, Agenda) blijven de rij in de lijst openen (`?open=`; Tobias, 15 dec 2026). Geen uitlegzin per soort onder de titel (geprobeerd en weg, 15 dec 2026).
+- Boven elke tabel, achter het aantal (22 dec 2026): "Kopieer link" (`LIJST_LINK`: het adres met de filters, zonder `open=`; `lijstAdres()`) en "Download CSV" (`tabelCsv()` in tabel.js:
+  de rijen zoals gefilterd en gesorteerd, met de kolommen uit de definitie; een filter met `csv` geeft zijn eigen tekst, zoals alle indieners). Op Agenda alleen "Kopieer link", zodra er een filter aan staat.
+- "Kopieer verwijzing" (22 dec 2026): een definitie met `verwijzing(z)` krijgt de knop (`deelKnoppen(href, verwijzing)`). Moties, amendementen en wetsvoorstellen via `MRTags.verwijzing()`
+  ("Motie-Huidekooper c.s., Kamerstuk 21501-08, nr. 1070"; de namen komen uit de titel), brieven en vragen via `stukVerwijzing()` in documenten.js.

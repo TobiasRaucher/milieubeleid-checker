@@ -3,7 +3,7 @@
 (function () {
   "use strict";
   const { $, APPRECIATIES, deelKnoppen, detailKader, dossierRegel, lijstBlok, S, VANDAAG, appreciatie, dagKort, eersteIndiener, esc, extLink, fmtKort, hoofd, indienerKort, motiesEnAmendementen, vervangenDoor, eerdereVersies, versieLink, naamFractie, nl, onderwerpKlein, opsomming, stemStatus, tagChips, uitslagPill, wetNr, wetsvoorstellenTK, zaakVanNr } = window.MRKern;
-  const { dagNL, kamerstuk, kamerstukLabel, korteTitel, motieHref, tkUrl, typeNaam, wetHref } = window.MRTags;
+  const { dagNL, kamerstuk, kamerstukLabel, korteTitel, motieHref, tkUrl, typeNaam, verwijzing, wetHref } = window.MRTags;
   const { docKnop, mlinks, tekstBlok, vulTeksten } = window.MRDocument;
   const { fractieFilter, kolomPagina, kruimel, leegCel, nlSort, opVolgorde, tagFilter, tagKolom } = window.MRTabel;
   /* ---------- Moties en amendementen ---------- */
@@ -41,7 +41,7 @@
       ],
       // de datum is die van de stemming, anders van het indienen: de staart zegt welke
       datumStaart: (z) => (z.stemtelling?.datum ? "gestemd" : "ingediend"),
-      detail: motieDetail, pagina: motieHref,
+      detail: motieDetail, pagina: motieHref, verwijzing,
     };
   }
   function moties() {
@@ -105,7 +105,7 @@
     const eerste = eersteIndiener(z), door = [eerste, ...z.indieners.filter((i) => i !== eerste)].filter(Boolean).map(naamFractie);
     return { html: `${terug}
       <h1 class="wp-titel">${esc(z.soort)} over ${esc(onderwerpKlein(z))}</h1>
-      <p class="wp-meta">${stemStatus(z.nummer, z.uitslag) || uitslagPill(z.uitslag)}${vervangenDoor(z) ? `<span>door ${versieLink(vervangenDoor(z))}</span>` : ""}<span>ingediend ${fmtKort(z.gestartOp)}</span>${door.length ? `<span>${opsomming(door)}</span>` : ""}${z.dossiers[0] ? `<span>Kamerstuk <span class="mono">${esc(kamerstukLabel(z.dossiers))}</span></span>` : ""}${tagChips(S.TH.zaak(z))}${deelKnoppen(motieHref(z))}</p>
+      <p class="wp-meta">${stemStatus(z.nummer, z.uitslag) || uitslagPill(z.uitslag)}${vervangenDoor(z) ? `<span>door ${versieLink(vervangenDoor(z))}</span>` : ""}<span>ingediend ${fmtKort(z.gestartOp)}</span>${door.length ? `<span>${opsomming(door)}</span>` : ""}${z.dossiers[0] ? `<span>Kamerstuk <span class="mono">${esc(kamerstukLabel(z.dossiers))}</span></span>` : ""}${tagChips(S.TH.zaak(z))}${deelKnoppen(motieHref(z), verwijzing(z))}</p>
       <div class="mp-body">${detailKader(motieDetail(z, true))}</div>`, bind: () => vulTeksten($("#view")) };
   }
   // "Ingediend bij" (vergadering op de Agenda) en "Stemming" (plenaire Stemmingen op tweedekamer.nl)

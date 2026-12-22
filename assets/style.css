@@ -586,6 +586,7 @@ tr.detail.weg { animation: uitgang var(--d-kort) var(--ease) both; pointer-event
 /* pagina per wetsvoorstel (#wetgeving/<Kamerstuk>): kop, fase, links, dan de tijdlijn per dag (datum links, oudste boven) */
 .wp-titel { max-width: var(--leesbreedte); }
 .deel { display: inline-flex; gap: 8px; min-width: 192px; } /* plaats voor een uitgeschoven knop: anders springt hij aan het eind van een regel naar de volgende, onder de muis vandaan */
+.deel:has([data-deel="citeer"]) { min-width: 268px; } /* "Kopieer verwijzing" is langer */
 .mlinks .deel { width: 0; min-width: 0; } /* in een knoppenrij rechts ruimte genoeg: telt niet mee voor de regel, dus springt nooit naar een volgende */
 .wp-meta .deel { justify-content: flex-end; margin-left: auto; } /* rechts op de regel onder de titel */
 /* knop met alleen een icoon; het woord schuift eruit bij aanwijzen of focus, en blijft leesbaar voor een schermlezer. Uitzondering op "geen breedte animeren", zie DESIGN.md. */
@@ -823,6 +824,7 @@ ul.stukken .stukstem { margin-bottom: 2px; }
 .list.zook, ul.zook { list-style: none; margin: 8px 0 0; padding: 0; font-size: var(--t-13); line-height: 20px; }
 ul.zook li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; padding: 2px 0; border: 0; }
 .telregel .linkknop { padding: 0; }
+:is(.tabeltel, #agendawrap .telregel) .linkknop { margin-left: 16px; } /* Kopieer link en Download CSV achter het aantal */
 .zleeg { text-align: left; }
 .zleeg p { margin: 0 0 16px; }
 .zleeg .filters { margin: 0; }

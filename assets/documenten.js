@@ -5,7 +5,7 @@
   const { ANTWOORD_TERMIJN, GEEN_ANTWOORD, dagenTot, isBrief, vraagRijen: maakVraagRijen } = window.MRRegels;
   const { S, VANDAAG, actVanNr, dossierRegel, esc, extLink, fmtKort, hoofd, ico, indienerKort, klein, lijstBlok, naamFractie, nl, onthoud, opsomming, ppBij, samStempel, uniek, verslagVan } = window.MRKern;
   const { docKnop, docRegel, mlinks } = window.MRDocument;
-  const { fractie, stukSoort, typeNaam } = window.MRTags;
+  const { achternaam, fractie, stukSoort, typeNaam } = window.MRTags;
   const { fractieFilter, hashQuery, leegCel, nlSort, opVolgorde, statusPunt, tagFilter, tagKolom } = window.MRTabel;
   const { adviesFilter, adviesKolom, oordeelRegel, ontwerpDetail } = window.MRWetgeving;
   /* ---------- Vragen & Brieven ---------- */
@@ -38,6 +38,8 @@
     const lijst = stukken.flatMap((x) => (x.bijlagen || []).map((b) => ({ ...b, link: x.link || b.link }))).sort((a, b) => isBeslisnota(b) - isBeslisnota(a));
     return lijstBlok(lijst.length === 1 ? "Bijlage" : `Bijlagen (${lijst.length})`, lijst.map((b) => `${metRapport(b) ? `<span class="badge rapport">Rapport:</span> ` : ""}${docRegel(b, b.titel, b.bestand ? ` <span class="muted mono">${esc(b.bestand)}</span>` : "")}`));
   };
+  // verwijzing om te citeren: met het Kamerstuknummer als het stuk er een heeft ("27625-760"), anders met het zaak- of documentnummer
+  const stukVerwijzing = (wat, x) => { const m = /^(.+)-([^-]+)$/.exec(x.kamerstuk || ""); return `${wat}, ${fmtKort(x.datum)}, ${m ? `Kamerstuk ${m[1]}, nr. ${m[2]}` : x.zaak ? `zaak ${x.zaak}` : `document ${x.id}`}`; };
   function verzoekDetail(v) {
     // een gekoppelde brief: de rij op Kamerbrieven als die er is, anders tweedekamer.nl
     const antw = v.antwoorden.map((a) => {
@@ -69,6 +71,7 @@
   }
   const VRAAG_DEF = {
     tab: "vragen", pagina: (r) => `#${VRAAG_PAGINA_VAN[vraagSoort(r)]}/${encodeURIComponent(r.id)}`, eenheid: "Vragen en antwoorden", knopLabel: "Vraag en antwoord",
+    verwijzing: (r) => stukVerwijzing(`${r.indieners.length ? `Kamervragen van ${opsomming(r.indieners.map((i) => `${achternaam(i.naam)}${i.fractie ? ` (${i.fractie})` : ""}`))}` : vraagSoort(r)} "${hoofd(r.titel)}"`, r),
     rijen: vraagRijen, datum: (r) => r.datum, sleutel: (r) => r.id,
     zoektekst: (r) => `${r.titel} ${r.zaak || ""} ${r.kamerstuk || ""} ${r.indieners.map((i) => `${i.naam} ${i.fractie || ""}`).join(" ")} ${r.verzoek ? `${r.id} ${r.verzoek.commissie} ${r.verzoek.gerichtAan.join(" ")} ` : ""}${r.ministeries.join(" ")} ${[r.vraag, ...r.antwoorden].filter(Boolean).map((x) => `${x.id} ${x.ondertekenaar || ""} ${x.onderwerp || ""}`).join(" ")} ${r.dossiers.map((d) => `${d.nummer} ${d.titel || ""}`).join(" ")}`,
     filters: {
@@ -111,7 +114,7 @@
   const BRIEF_DEF = {
     tab: "brieven", titel: "Kamerbrieven", hint: "Zoek op onderwerp of Kamerstuk",
     voet: "Kamerbrieven van ministeries over milieu, klimaat, energie, water, natuur en leefomgeving.",
-    eenheid: "Kamerbrieven", knopLabel: "Details",
+    eenheid: "Kamerbrieven", knopLabel: "Details", verwijzing: (x) => stukVerwijzing(`Kamerbrief "${hoofd(overKlein(x.onderwerp || x.titel))}"`, x),
     rijen: () => stukkenInSector().filter(isBrief),
     datum: (x) => x.datum, sleutel: (x) => x.id,
     zoektekst: (x) => `${x.onderwerp} ${x.titel} ${x.ondertekenaar || ""} ${x.ministerie || ""} ${x.kamerstuk || ""} ${x.id} ${(x.dossiers || []).map((d) => `${d.nummer} ${d.titel || ""}`).join(" ")} ${(x.bijlagen || []).map((b) => `${b.id} ${b.titel}`).join(" ")}`,

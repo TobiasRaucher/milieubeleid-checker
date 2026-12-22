@@ -500,6 +500,16 @@
   // achternaam met tussenvoegsel, zoals in de tabellen: "J.P. (Jimmy) Dijk" -> "Dijk", "A. de Jong" -> "de Jong"
   const achternaam = (n) => String(n || "").replace(/^(?:[A-ZÀ-Ýa-z]{1,3}\.)+\s*(?:\([^)]*\)\s*)?/, "");
 
+  // verwijzing om te citeren, zoals ministeries die schrijven: "Motie-Huidekooper c.s., Kamerstuk 21501-08, nr. 1070"; twee indieners in de titel: "Motie-Flach/Jumelet".
+  // De namen komen uit de titel ("van het lid X c.s."), want de lijst met indieners noemt ook iedereen die alleen meetekende
+  function verwijzing(z) {
+    const d = (z.dossiers || [])[0], stuk = d ? `Kamerstuk ${kamerstuk(d)}` : `zaak ${z.nummer}`;
+    if (!/^(Motie|Amendement)$/.test(z.soort)) return `${z.citeertitel || (/\(((?:[^()]|\([^()]*\))*?wet(?:[^()]|\([^()]*\))*)\)\s*$/i.exec(z.titel || "") || [])[1] || String(z.titel || z.onderwerp).trim()}, ${z.ontwerp ? "ontwerp" : stuk}`;
+    const m = /\b(?:motie|amendement) van (?:het lid|de leden) (.+?)( c\.s\.)? (?:over|houdende|inzake|ter|tot|voor|waarmee|dat|om) /i.exec(z.onderwerp || ""), eerste = (z.indieners || []).find((i) => i.relatie === "Indiener") || (z.indieners || [])[0];
+    const namen = m ? m[1].split(/, | en /).join("/") : eerste ? achternaam(eerste.naam) : "onbekend", cs = m ? m[2] : z.indieners?.length > 1;
+    return `${z.soort}-${namen}${cs ? " c.s." : ""}, ${stuk}, nr. ${z.volgnummer}`;
+  }
+
   // officiële pagina op tweedekamer.nl: motie of amendement via het D-nummer (tkLink uit de pipeline), een wetsvoorstel via
   // zijn Kamerstuknummer, anders zoeken op het zaaknummer. OpenTK (z.link) staat alleen nog als tweede link in de details.
   function tkUrl(z) {
@@ -509,5 +519,5 @@
     return `https://www.tweedekamer.nl/zoeken?q=${encodeURIComponent(z.nummer)}`;
   }
 
-  return { THEMAS, TAGS, SOORTEN, maak, tkUrl, kerndocumenten, kerndocReeksen, metRapport, norm, bevatWoorden, agendaSleutel, bronItems, tagsVoor, sortKey, onthoud, samenvattingPerActiviteit, eigenAgenda, begrotingsMomenten, lijstHref, onderwerpHref, motieHref, wetHref, achternaam, korteTitel, stukTitel, stukSoort, kerndocSoort, kamerstukLabel, verzoekTitel, typeNaam, AGENDA_TYPES, AGENDA_TYPE_GROEP, agendaType, kamerstuk, dossierNr, dossierTitel, dossiers, inDossier, OB_DOSSIER, fractie, isDebat, dagNL };
+  return { THEMAS, TAGS, SOORTEN, maak, tkUrl, kerndocumenten, kerndocReeksen, metRapport, norm, bevatWoorden, agendaSleutel, bronItems, tagsVoor, sortKey, onthoud, samenvattingPerActiviteit, eigenAgenda, begrotingsMomenten, lijstHref, onderwerpHref, motieHref, wetHref, achternaam, verwijzing, korteTitel, stukTitel, stukSoort, kerndocSoort, kamerstukLabel, verzoekTitel, typeNaam, AGENDA_TYPES, AGENDA_TYPE_GROEP, agendaType, kamerstuk, dossierNr, dossierTitel, dossiers, inDossier, OB_DOSSIER, fractie, isDebat, dagNL };
 });

@@ -5,7 +5,7 @@
   const { AFGEDAAN, DICTUM, WET_FASEN, WET_STAPPEN, isVraag, tkPlenair } = window.MRRegels;
   const { S, VANDAAG, deelKnoppen, detailKader, dagKort, esc, extLink, fmtKort, gaatOverHtml, hoofd, indienerKort, isVervangen, lijstBlok, motiesEnAmendementen, naamFractie, nl, onderwerpKlein, opsomming, stemStatus, telwoord, termijn, tagChips, uitslagPill, wetNr, wetsvoorstellenTK, zaakVanNr } = window.MRKern;
   const { docKnop, docRegel, mlinks, vulTeksten } = window.MRDocument;
-  const { kamerstukLabel, tkUrl, wetHref } = window.MRTags;
+  const { kamerstukLabel, tkUrl, verwijzing, wetHref } = window.MRTags;
   const { kdData, kdDetail } = window.MRKerndocumenten;
   const { kolomPagina, kruimel, leegCel, opVolgorde, tagFilter, tagKolom } = window.MRTabel;
   const { motieDetail } = window.MRMoties;
@@ -64,7 +64,7 @@
   const WET_DEF = {
     tab: "wetgeving", titel: "Wetsvoorstellen", hint: "Zoek op titel, nummer of indiener",
     voet: "Wetsvoorstellen sinds 2019 over milieu, klimaat, energie, water, natuur en leefomgeving, uit de open data van de Tweede Kamer, en ontwerpen die het kabinet nog voorbereidt, uit de Wetgevingskalender en van internetconsultatie.nl. De datum is de dag van indiening, bij een ontwerp de laatste stap. Advies is het oordeel van de Raad van State over het ontwerp; de tekst kan daarna zijn aangepast.",
-    pagina: (z) => (z.ontwerp ? `#wetgeving/${z.id}` : wetHref(z)), eenheid: "wetsvoorstellen", knopLabel: "Details",
+    pagina: (z) => (z.ontwerp ? `#wetgeving/${z.id}` : wetHref(z)), verwijzing, eenheid: "wetsvoorstellen", knopLabel: "Details",
     rijen: () => [...S.regels.ontwerpen("Wet"), ...wetsvoorstellenTK()],
     datum: (z) => z.gestartOp, sleutel: (z) => z.nummer,
     zoektekst: (z) => `${z.titel} ${z.opschrift || z.onderwerp} ${z.citeertitel || ""} ${z.nummer} ${kamerstukLabel(z.dossiers)} ${z.indieners.map((i) => i.naam).join(" ")}`,
@@ -170,7 +170,7 @@
     const stats = `<div class="stats vier wp-stats">${cijfer(wetStappen(z).filter((x) => x.soort === "stuk").length, "Kamerstuk", "Kamerstukken")}${cijfer(mea.length - am, "motie", "moties", `#moties?q=${nr}`)}${cijfer(am, "amendement", "amendementen", `#amendementen?q=${nr}`)}${cijfer(vragen.length, "Kamervraag", "Kamervragen")}</div>`;
     return `${terug}
       <h1 class="wp-titel">${wetTitel(z, "")}</h1>
-      <p class="wp-meta"><span>Kamerstuk <span class="mono">${esc(kamerstukLabel(z.dossiers))}</span></span><span>ingediend ${fmtKort(z.gestartOp)}</span><span>${esc(door)}</span>${tagChips(S.TH.zaak(z))}${deelKnoppen(wetHref(z))}</p>
+      <p class="wp-meta"><span>Kamerstuk <span class="mono">${esc(kamerstukLabel(z.dossiers))}</span></span><span>ingediend ${fmtKort(z.gestartOp)}</span><span>${esc(door)}</span>${tagChips(S.TH.zaak(z))}${deelKnoppen(wetHref(z), verwijzing(z))}</p>
       ${wettenInTitel(z)}
       ${stats}
       <div class="wp-fase">${faseBlok(z)}</div>
