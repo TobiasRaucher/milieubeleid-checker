@@ -1,5 +1,5 @@
 {
- "_uitleg": "Items die wel door de selectie komen maar niet over milieubeleid gaan (met de hand beoordeeld); fetch_tk.py laat ze weg. Sleutels: zaak:<zaaknummer>, stuk:<documentnummer>, verzoek:<documentnummer>, kalender:<id uit data/tk/kalender.json>, eu:<CELEX> (handeling over Nederland die niet op EU-wetgeving hoort) en eu:<CELEX>:<datum> (geen omzettingsdatum), alleen voor controle.py.",
+ "_uitleg": "Items die wel door de selectie komen maar niet over milieubeleid gaan (met de hand beoordeeld); fetch_tk.py laat ze weg. Sleutels: zaak:<zaaknummer>, stuk:<documentnummer>, verzoek:<documentnummer>, debat:<activiteitnummer>, kalender:<id uit data/tk/kalender.json>, eu:<CELEX> (handeling over Nederland die niet op EU-wetgeving hoort) en eu:<CELEX>:<datum> (geen omzettingsdatum), alleen voor controle.py.",
  "sleutels": [
   "debat:2025A06617",
   "eu:32024L0825:2026-09-27",

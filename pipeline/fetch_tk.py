@@ -190,7 +190,7 @@ def main():
     stap("debatten bij wetsvoorstellen", wet_debatten, zaken_lijst, vorig=lambda: vul_veld(zaken_lijst, "zaken.json", "id", "debatten"))
     stap("ingediend bij", ingediend_bij, zaken_lijst, vorig=lambda: vul_veld(zaken_lijst, "zaken.json", "id", "ingediendBij"))
     stap("vervolg op moties", vervolg, zaken_lijst, vorig=lambda: vul_veld(zaken_lijst, "zaken.json", "id", "vervolg"))
-    act_lijst = sorted(alle_act.values(), key=lambda a: a.get("Datum") or "", reverse=True)
+    act_lijst = sorted((a for a in alle_act.values() if f"debat:{a.get('Nummer')}" not in weg), key=lambda a: a.get("Datum") or "", reverse=True)
     n = {"aantalZaken": schrijf("zaken.json", zaken_lijst), "aantalActiviteiten": schrijf("activiteiten.json", act_lijst)}
 
     # 9. Eerste Kamer: brieven en verslagen bij de stukken, Eerste Kamer-fase bij de wetsvoorstellen

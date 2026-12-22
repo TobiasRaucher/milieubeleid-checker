@@ -122,7 +122,7 @@
   };
   // dezelfde filterstand als de tabellen (assets/tabel.js), plus Terugblik
   const AGENDA_DEF = { filters: AGENDA_FILTERS, zoektekst: (i) => `${i.titel} ${i.commissie} ${i.type}` };
-  // drie weergaven (sinds 12 dec 2026): Komend, Aangevraagd (plenaire debatten zonder datum, ?aangevraagd=1) en Geweest (?terugblik=1)
+  // drie weergaven (sinds 12 dec 2026): Komend, Aangevraagd (vergaderingen zonder datum, ?aangevraagd=1) en Geweest (?terugblik=1)
   function leesAF() {
     const q = hashQuery();
     S.af = { ...tabelStaat(AGENDA_DEF), terug: (q.terugblik || [])[0] === "1", aan: (q.aangevraagd || [])[0] === "1" && (q.terugblik || [])[0] !== "1" };
@@ -478,12 +478,14 @@
     }).join("");
   }
   const nietsHier = () => nietsGevonden("Niets met deze filters", S.af.q);
-  // Aangevraagd: plenaire debatten die de Kamer heeft aangevraagd en nog niet heeft ingepland, nieuwste aanvraag eerst
+  // Aangevraagd: plenaire debatten die de Kamer heeft aangevraagd en nog niet heeft ingepland, nieuwste aanvraag eerst; daaronder de commissievergaderingen zonder datum
   function aangevraagdHtml(items, totaal) {
     const termijnSpan = (i) => (!i.vervalt ? "" : i.vervalt >= VANDAAG ? `<span>vervalt ${fmtKort(i.vervalt)}, tenzij verlengd</span>` : `<span>12 weken voorbij, mogelijk verlengd</span>`);
-    return `<p class="small muted telregel tabeltel">${afGefilterd() ? `${nl(items.length)} van ${nl(totaal)}` : nl(items.length)} aangevraagde debatten zonder datum${afGefilterd() ? LIJST_LINK : ""}</p>
-        ${items.length ? `<ul class="list aanvragen">${items.map((i) => `<li><a class="ltitel" href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.titel)}</a><div class="regelmeta">${i.aangevraagd ? `<span class="datum">aangevraagd ${fmtKort(i.aangevraagd)}</span>` : ""}${soortTag(i.type)}${termijnSpan(i)}${tweeminutenSpan(i.a)}</div>${tagChips(i.tags, S.af.onderwerp)}</li>`).join("")}</ul>`
-      : `<p class="empty">${afGefilterd() ? nietsHier() : "Geen aangevraagde debatten zonder datum"}</p>`}`;
+    const plenair = (i) => i.a.Voortouwafkorting === "TK";
+    const groep = (naam, l) => (l.length ? `<h3 class="groepkop">${naam}</h3><ul class="list aanvragen">${l.map((i) => `<li><a class="ltitel" href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.titel)}</a><div class="regelmeta">${i.aangevraagd ? `<span class="datum">aangevraagd ${fmtKort(i.aangevraagd)}</span>` : ""}${plenair(i) ? soortTag(i.type) : soortEnWie(i, soortTag(i.type))}${termijnSpan(i)}${tweeminutenSpan(i.a)}</div>${tagChips(i.tags, S.af.onderwerp)}</li>`).join("")}</ul>` : "");
+    return `<p class="small muted telregel tabeltel">${afGefilterd() ? `${nl(items.length)} van ${nl(totaal)}` : nl(items.length)} vergaderingen zonder datum${afGefilterd() ? LIJST_LINK : ""}</p>
+        ${items.length ? groep("Plenaire debatten", items.filter(plenair)) + groep("Commissievergaderingen", items.filter((i) => !plenair(i)))
+      : `<p class="empty">${afGefilterd() ? nietsHier() : "Geen vergaderingen zonder datum"}</p>`}`;
   }
   const zonderDagHtml = (items) => (items.length ? `<h3 class="groepkop">Mijlpalen zonder vaste dag</h3><ul class="list">${items.map((i) => `<li>${i.url ? `<a class="ltitel" href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.titel)}</a>` : `<span class="ltitel">${esc(i.titel)}</span>`}<div class="regelmeta"><span class="datum">${fmtDatum(i.datum)}</span>${soortTag(i.type)}${bronSpan(i)}</div>${tagChips(i.tags, S.af.onderwerp)}</li>`).join("")}</ul>` : "");
 

@@ -705,20 +705,22 @@
       const actNr = new Map(activiteiten.map((a) => [a.Nummer, a]));
       return { cd: tmdNaarCd.get(nummer) || null, tmds: (cdNaarTmd.get(nummer) || []).map((n) => actNr.get(n)).filter(Boolean) };
     }
-    // Aangevraagde plenaire debatten zonder datum (sinds 12 dec 2026; plan "Meer Kamerprocessen"): de Kamer zet ze op de lijst bij de
+    // Aangevraagd: plenaire debatten zonder datum (sinds 12 dec 2026; plan "Meer Kamerprocessen"): de Kamer zet ze op de lijst bij de
     // Regeling van werkzaamheden (datum in Noot). Een dertigleden- of meerderheidsdebat vervalt na 12 weken, tenzij verlengd (Reglement van Orde, art. 12.8);
     // valt dat in een reces, dan de eerste dag erna. Tweeminutendebatten vervallen niet. Zelfde vorm als de items van tijdlijn() (voor de filters).
     const MND = ["januari", "februari", "maart", "april", "mei", "juni", "juli", "augustus", "september", "oktober", "november", "december"];
     const recessen = data.recessen?.recessen || [];
+    // Ook commissievergaderingen zonder datum (22 dec 2026, Tobias), behalve als dezelfde vergadering al met datum is ingepland (de Kamer laat de oude regel staan).
     function aangevraagd() {
-      return (data.activiteiten || []).filter((a) => !a.Datum && a.Status === "Gepland" && (a.Soort || "").startsWith("Plenair debat") && /Regeling van werkzaamheden/i.test(a.Noot || ""))
+      const sleutel = (a) => `${a.Soort} ${norm(a.Onderwerp)}`, ingepland = new Set(activiteiten.filter((a) => a.Datum && a.Status === "Gepland").map(sleutel));
+      return activiteiten.filter((a) => !a.Datum && a.Status === "Gepland" && ((a.Soort || "").startsWith("Plenair debat") ? /Regeling van werkzaamheden/i.test(a.Noot || "") : !ingepland.has(sleutel(a))))
         .map((a) => {
           const m = /van (\d{1,2}) ([a-z]+) (\d{4})/i.exec(String(a.Noot).replace(/<[^>]+>/g, ""));
           const dag = m && MND.includes(m[2].toLowerCase()) ? `${m[3]}-${String(MND.indexOf(m[2].toLowerCase()) + 1).padStart(2, "0")}-${m[1].padStart(2, "0")}` : "";
           const vervalt = dag && /dertigleden|\(debat\)/.test(a.Soort) ? naReces(plusDagen(dag, 84), recessen) : "";
           return { id: "a-" + a.Nummer, soort: "aanvraag", aangevraagd: dag, vervalt, type: typeNaam(a.Soort), titel: a.Onderwerp, commissie: commissieNaam(a),
             ministerie: a.ministeries || [], tags: TH.act(a), onderwerpen: TH.alle.act(a), a, gepland: true, url: tkActLink(a) };
-        }).sort((x, y) => y.aangevraagd.localeCompare(x.aangevraagd));
+        }).sort((x, y) => y.aangevraagd.localeCompare(x.aangevraagd) || x.commissie.localeCompare(y.commissie) || x.titel.localeCompare(y.titel));
     }
     // De activiteit bij een regel van een overzicht (soort, titel; met datum en tijd, of zonder datum een geplande), of null.
     // Alleen bij precies één treffer; nooit op tijd alleen raden (anders linkt "Wet open overheid" aan een Energieraad).
