@@ -1,6 +1,6 @@
 {
-  "_uitleg": "Eigen mijlpalen: consultaties, besluiten, beleid dat koers zet en wettelijke termijnen die aan de regel in CLAUDE.md (\"Eigen mijlpalen\") voldoen. Geplande Kameractiviteiten komen automatisch uit data/tk/activiteiten.json en horen hier niet. Verplicht: datum (JJJJ-MM-DD, JJJJ-MM, JJJJ-Qn of JJJJ-voorjaar), type, titel, bron (soort stuk, bv. \"Kamerbrief\"), brondatum, url (de pagina van het stuk op tweedekamer.nl) en citaat (de zin uit de bron); zonder bron toont de site het item niet. Optioneel: zoek (woorden; een nieuwere brief met zo'n woord in titel of onderwerp meldt controle.py), kamerstuk (bv. \"37052\": ook op de pagina van dat wetsvoorstel en voor controle.py), gecontroleerd (JJJJ-MM-DD: na nalezen van een nieuwere brief). Een vage datum verdwijnt van de site zodra de periode voorbij is.",
-  "bijgewerkt": "2026-12-09T12:30:00Z",
+  "_uitleg": "Eigen mijlpalen: consultaties, besluiten, beleid dat koers zet en wettelijke termijnen die aan de regel in CLAUDE.md (\"Eigen mijlpalen\") voldoen. Geplande Kameractiviteiten komen automatisch uit data/tk/activiteiten.json en horen hier niet. Verplicht: datum (JJJJ-MM-DD, JJJJ-MM, JJJJ-Qn of JJJJ-voorjaar), type, titel, bron (soort stuk, bv. \"Kamerbrief\"), brondatum, url (de pagina van het stuk op tweedekamer.nl) en citaat (de zin uit de bron); zonder bron toont de site het item niet. Optioneel: zoek (woorden; een nieuwere brief met zo'n woord in titel of onderwerp meldt controle.py), kamerstuk (bv. \"37052\": ook op de pagina van dat wetsvoorstel en voor controle.py), gecontroleerd (JJJJ-MM-DD: na nalezen van een nieuwere brief). behaald (woorden; staan ze allemaal in de titel van een brief of Voorjaarsnota van na brondatum, dan verdwijnt de mijlpaal vanzelf van de site). Een vage datum verdwijnt van de site zodra de periode voorbij is.",
+  "bijgewerkt": "2026-12-22T13:18:00Z",
   "items": [
     {
       "datum": "2027-Q1",
@@ -11,6 +11,10 @@
       "brondatum": "2026-12-04",
       "url": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z27509&did=2026D63717",
       "citaat": "Het kabinet streeft ernaar een ontwerp van het wetsvoorstel in het eerste kwartaal van 2027 openbaar te maken in het kader van de internetconsultatie.",
+      "behaald": [
+        "klimaatwet",
+        "consultatie"
+      ],
       "zoek": [
         "Bonaire",
         "Klimaatwet"
@@ -33,20 +37,6 @@
       "gecontroleerd": "2026-12-09"
     },
     {
-      "datum": "2026-12",
-      "type": "Beleid",
-      "titel": "Vaststelling Nationale Klimaatadaptatiestrategie (NAS)",
-      "sector": "water-adaptatie",
-      "bron": "Kamerbrief",
-      "brondatum": "2026-11-23",
-      "url": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z25943&did=2026D60057",
-      "citaat": "De NAS zal eind dit jaar worden vastgesteld.",
-      "zoek": [
-        "adaptatiestrategie"
-      ],
-      "gecontroleerd": "2026-12-09"
-    },
-    {
       "datum": "2027-voorjaar",
       "type": "Besluit",
       "titel": "Voorjaarsbesluitvorming: zo nodig aanvullende klimaatmaatregelen",
@@ -55,6 +45,10 @@
       "brondatum": "2026-09-15",
       "url": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z18884&did=2026D43479",
       "citaat": "Bij de voorjaarsbesluitvorming van 2027 neemt het kabinet indien nodig aanvullende maatregelen om de klimaatdoelen te halen.",
+      "behaald": [
+        "voorjaarsnota",
+        "2027"
+      ],
       "zoek": [
         "voorjaarsbesluitvorming"
       ],

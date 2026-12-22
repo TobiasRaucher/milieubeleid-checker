@@ -265,12 +265,21 @@
   // eigen mijlpalen (data/agenda.json) die niet al als Kameractiviteit (gepland of uitgevoerd) of samenvatting op die dag staan
   // (agendaSleutel); één regel voor Agenda, thema's, zoeken en agenda.ics. Alleen met bron (url en brondatum), en een vage
   // datum ("2027-Q1") verdwijnt zodra die periode voorbij is: liever niets dan een verouderde verwachting (Tobias, 9 dec 2026).
+  // Behaald (Tobias, 22 dec 2026): staan alle woorden uit "behaald" in de titel van een brief of begrotingsstuk van na de bron, dan
+  // verdwijnt de mijlpaal. Een ontwerp, uitstel of reactie op een verzoek telt niet.
   // data.vandaag alleen voor de tests.
+  const NIET_BEHAALD = /\b(ontwerp|concept)|uitstel|uitgesteld|vertraging|verzoek/i;
+  function isBehaald(i, data) {
+    return !!(i.behaald || []).length && [...(data.stukken || []).filter((s) => /^Brief/.test(s.soort)), ...(data.begrotingen || [])].some((s) => {
+      const t = `${s.titel || ""} ${s.onderwerp || ""}`.toLowerCase();
+      return s.datum > i.brondatum && !NIET_BEHAALD.test(s.onderwerp || s.titel || "") && i.behaald.every((w) => t.includes(w.toLowerCase()));
+    });
+  }
   function eigenAgenda(data) {
     const vandaag = data.vandaag || dagNL(new Date());
     const bekend = new Set([...(data.activiteiten || []).filter((a) => a.Datum && (a.Status === "Gepland" || a.Status === "Uitgevoerd")).map((a) => agendaSleutel(dagNL(a.Datum), a.Onderwerp)),
       ...(data.debatten || []).map((d) => agendaSleutel(d.datum, d.titel))]);
-    const uit = (data.agenda || []).filter((i) => i.url && i.brondatum && !bekend.has(agendaSleutel(i.datum, i.titel))
+    const uit = (data.agenda || []).filter((i) => i.url && i.brondatum && !isBehaald(i, data) && !bekend.has(agendaSleutel(i.datum, i.titel))
       && (/^\d{4}-\d{2}-\d{2}$/.test(i.datum || "") || sortKey(i.datum) >= vandaag));
     // plus het eerstvolgende wettelijke begrotingsmoment (Comptabiliteitswet 2016): bron is de wet, dus geen brondatum
     const bm = begrotingsMijlpaal(data, vandaag);

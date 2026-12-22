@@ -31,7 +31,7 @@ const plusUur = (iso, n) => new Date(Date.parse(iso) + n * 36e5).toISOString();
 const dagPlus = (dag, n) => { const d = new Date(dag + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
 
 function main() {
-  const data = { activiteiten: lees("data/tk/activiteiten.json"), agenda: lees("data/agenda.json").items || [], debatten: lees("data/debatten.json").debatten || [] };
+  const data = { activiteiten: lees("data/tk/activiteiten.json"), agenda: lees("data/agenda.json").items || [], stukken: lees("data/tk/stukken.json"), begrotingen: lees("data/tk/begrotingen.json"), debatten: lees("data/debatten.json").debatten || [] };
   const samenvatting = T.samenvattingPerActiviteit(data.debatten);
   const nu = new Date(), vanaf = new Date(nu - 60 * 864e5), stempel = utc(nu.toISOString());
   const r = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//milieuradar//Agenda//NL", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",

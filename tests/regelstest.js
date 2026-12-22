@@ -169,6 +169,13 @@ const data = { zaken: lees("data/tk/zaken.json"), activiteiten: lees("data/tk/ac
   const agenda = [{ datum: "2026-Q3", titel: "Q3", ...bron }, { datum: "2026-11", titel: "Nov", ...bron }, { datum: "2026-12", titel: "Dec", ...bron },
     { datum: "2026-11-20", titel: "Vast", ...bron }, { datum: "2027-Q1", titel: "Zonder bron" }, { datum: "2027-Q1", titel: "Zonder brondatum", url: "https://x" }];
   is(T.eigenAgenda({ agenda, vandaag: "2026-12-09" }).filter((i) => !i.artikel).map((i) => i.titel), ["Dec", "Vast"], "mijlpaal: bron verplicht, voorbije periode weg");
+  // behaald: een brief van na de bron met alle woorden in de titel haalt de mijlpaal weg; ontwerp, uitstel of een oudere brief niet
+  const nas = { datum: "2026-12", titel: "NAS", behaald: ["klimaatadaptatiestrategie"], ...bron };
+  const over = (onderwerp, datum = "2026-12-18", soort = "Brief regering") => T.eigenAgenda({ agenda: [nas], stukken: [{ soort, datum, onderwerp }], vandaag: "2026-12-22" }).some((i) => i.titel === "NAS");
+  is([over("Nationale Klimaatadaptatiestrategie"), over("Ontwerp-Nationale Klimaatadaptatiestrategie 2026"), over("Uitstel Nationale Klimaatadaptatiestrategie"),
+    over("Nationale Klimaatadaptatiestrategie", "2026-10-01"), over("Nationale Klimaatadaptatiestrategie", "2026-12-18", "Schriftelijke vragen")], [false, true, true, true, true], "mijlpaal: behaald verdwijnt");
+  const vj = { datum: "2027-voorjaar", titel: "VJ", behaald: ["voorjaarsnota", "2027"], ...bron };
+  is(T.eigenAgenda({ agenda: [vj], begrotingen: [{ soort: "voorjaarsnota", jaar: 2027, titel: "Voorjaarsnota 2027", datum: "2027-04-16", document: "D" }], vandaag: "2027-04-20" }).some((i) => i.titel === "VJ"), false, "mijlpaal: behaald door begrotingsstuk");
 // begrotingscyclus: van Prinsjesdag tot Prinsjesdag, datums uit de stukken of uit de Comptabiliteitswet 2016
 {
   const b = (soort, jaar, datum) => ({ soort, jaar, datum, document: "D" + soort + jaar });

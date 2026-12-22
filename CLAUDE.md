@@ -147,6 +147,9 @@ Een mijlpaal is een verwachting van het kabinet met bron, geen eigen voorspellin
 
 Niet: Kamerdebatten en stemmingen (komen vanzelf), voortgangsbrieven, verzamelbrieven, antwoorden op Kamervragen, rapporten zonder besluit
 (de KEV en dergelijke zijn kerndocumenten), toezeggingen om een brief te sturen. Hoogstens zo'n tien open mijlpalen.
+Behaald (Tobias, 22 dec 2026): de mijlpaal verdwijnt vanzelf, zonder mail. Geef elke mijlpaal zonder wettelijke termijn daarom `behaald`: woorden die
+allemaal in de titel van de verwachte brief of het begrotingsstuk staan (`isBehaald()` in `tags.js`; ontwerp, uitstel en reacties op verzoeken tellen niet).
+Haal een behaalde mijlpaal bij het bijwerken ook uit `data/agenda.json`; bij uitstel: nieuwe datum, bron en citaat.
 De site toont "volgens Kamerbrief van 4 dec 2026" met het citaat bij aanwijzen, verbergt items zonder bron en een vage datum zodra
 die periode voorbij is (`eigenAgenda()` in `tags.js`). `controle.py` meldt items zonder bron, een nieuwere brief over hetzelfde
 (`zoek`, `kamerstuk`) en een bron die langer dan 120 dagen niet is gecontroleerd; zet na nalezen `gecontroleerd`.
