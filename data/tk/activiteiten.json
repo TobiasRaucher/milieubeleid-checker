@@ -5951,7 +5951,7 @@
     "link": null
    },
    {
-    "volgorde": 22,
+    "volgorde": 14,
     "onderwerp": "Afronding Aanbesteding Uitvoerder Exportkredietverzekeringen (EKV)",
     "noot": null,
     "zaken": [
@@ -7192,7 +7192,7 @@
     "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z28839&did=2026D67076"
    },
    {
-    "volgorde": 14,
+    "volgorde": 15,
     "onderwerp": "Toekenning aanvraag Sociaal Klimaatfonds",
     "noot": null,
     "zaken": [
@@ -9490,6 +9490,20 @@
     "voorstel": false,
     "stukken": [],
     "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z26845&did=2026D62181"
+   },
+   {
+    "volgorde": 18,
+    "onderwerp": "Informeren over voorgenomen subsidieverlenging",
+    "noot": null,
+    "zaken": [
+     "2026Z27633"
+    ],
+    "besluiten": [
+     "Voor kennisgeving aangenomen."
+    ],
+    "voorstel": false,
+    "stukken": [],
+    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z27633&did=2026D64050"
    },
    {
     "volgorde": 19,
@@ -122227,6 +122241,51 @@
   "deelnemers": [],
   "zaal": null,
   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A08339",
+  "sectoren": [
+   "ruimte-mobiliteit"
+  ]
+ },
+ {
+  "Id": "0e6213bb-dd5d-418f-b385-3ac20d30da32",
+  "Nummer": "2026A09763",
+  "Soort": "Notaoverleg",
+  "Onderwerp": "Initiatiefnota van het lid Kröger over een isolatie-offensief",
+  "Datum": null,
+  "Aanvangstijd": null,
+  "Eindtijd": null,
+  "Locatie": null,
+  "Status": "Gepland",
+  "Voortouwnaam": "vaste commissie voor Volkshuisvesting en Ruimtelijke Ordening",
+  "Voortouwafkorting": "VRO",
+  "Besloten": false,
+  "Noot": null,
+  "agendapunten": [
+   {
+    "volgorde": 1,
+    "onderwerp": "Initiatiefnota van het lid Kröger over een isolatie-offensief",
+    "noot": null,
+    "stukken": [
+     {
+      "kamerstuk": null,
+      "soort": "Brief commissie aan bewindspersoon",
+      "datum": "2025-04-23",
+      "onderwerp": "Verzoek om een kabinetsreactie op de initiatiefnota van het lid Kröger over een isolatie-offensief ",
+      "ondertekenaar": "A.C.W. de Vos",
+      "functie": "griffier",
+      "zaak": "2025Z07371",
+      "document": "2025D18566",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025Z07371&did=2025D18566"
+     }
+    ]
+   }
+  ],
+  "agendaGewijzigd": "2026-12-22",
+  "bewindspersonen": [],
+  "ministeries": [],
+  "voorzitter": null,
+  "deelnemers": [],
+  "zaal": null,
+  "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A09763",
   "sectoren": [
    "ruimte-mobiliteit"
   ]

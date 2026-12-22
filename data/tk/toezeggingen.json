@@ -327,15 +327,21 @@
  {
   "nummer": "TZ202612-061",
   "tekst": "De Kamer wordt voorafgaand aan het tweeminutendebat Slagvaardige overheid en regeldruk geïnformeerd over de nog onbeantwoorde vragen die volgen uit dit commissiedebat.",
-  "status": "Openstaand",
+  "status": "Afgedaan",
   "ministerie": "Binnenlandse Zaken en Koninkrijksrelaties",
   "bewindspersoon": "E. van der Burg",
   "functie": "Staatssecretaris van Binnenlandse Zaken - Koninkrijksrelaties en Slagvaardige Overheid",
   "activiteit": "2026A07735",
   "datum": "2026-12-07",
-  "nakoming": null,
-  "gewijzigd": "2026-12-07",
-  "brieven": []
+  "nakoming": "2026-12-15",
+  "gewijzigd": "2026-12-22",
+  "brieven": [
+   {
+    "id": "2026D66321",
+    "datum": "2026-12-15",
+    "onderwerp": "Antwoorden op resterende vragen die zijn gesteld tijdens het commissiedebat Slagvaardige overheid van 1 december 2026"
+   }
+  ]
  },
  {
   "nummer": "TZ202612-060",
