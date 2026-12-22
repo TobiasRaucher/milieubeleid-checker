@@ -4451,14 +4451,49 @@
    {
     "volgorde": 1,
     "onderwerp": "Nationale Klimaatadaptatiestrategie (NAS) ",
-    "noot": "Nog te ontvangen",
-    "stukken": []
+    "noot": null,
+    "stukken": [
+     {
+      "kamerstuk": null,
+      "soort": "Brief regering",
+      "datum": "2026-12-18",
+      "onderwerp": "Nationale Klimaatadaptatiestrategie",
+      "ondertekenaar": "V.P.G. Karremans",
+      "functie": "minister van Infrastructuur en Waterstaat",
+      "zaak": "2026Z29147",
+      "document": "2026D67968",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z29147&did=2026D67968"
+     }
+    ]
    },
    {
     "volgorde": 2,
-    "onderwerp": "EU-klimaatadaptatiepakket",
-    "noot": "Nog te ontvangen",
-    "stukken": []
+    "onderwerp": "BNC-fiches EU-klimaatadaptatiepakket",
+    "noot": null,
+    "stukken": [
+     {
+      "kamerstuk": null,
+      "soort": "Brief regering",
+      "datum": "2026-12-18",
+      "onderwerp": "Fiche: Mededeling EU Raamwerk voor klimaatbestendigheid",
+      "ondertekenaar": "T.B.W. Berendsen",
+      "functie": "minister van Buitenlandse Zaken",
+      "zaak": "2026Z29237",
+      "document": "2026D68299",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z29237&did=2026D68299"
+     },
+     {
+      "kamerstuk": null,
+      "soort": "Brief regering",
+      "datum": "2026-12-18",
+      "onderwerp": "Fiche: EU klimaatbestendigheidswet",
+      "ondertekenaar": "T.B.W. Berendsen",
+      "functie": "minister van Buitenlandse Zaken",
+      "zaak": "2026Z29236",
+      "document": "2026D68297",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z29236&did=2026D68297"
+     }
+    ]
    },
    {
     "volgorde": 3,
@@ -4521,7 +4556,7 @@
     ]
    }
   ],
-  "agendaGewijzigd": "2026-12-17",
+  "agendaGewijzigd": "2026-12-22",
   "bewindspersonen": [
    {
     "naam": "V.P.G. Karremans",
@@ -4533,6 +4568,7 @@
    }
   ],
   "ministeries": [
+   "Buitenlandse Zaken",
    "Infrastructuur en Waterstaat",
    "Volkshuisvesting en Ruimtelijke Ordening"
   ],
@@ -5886,7 +5922,7 @@
   "puntenTotaal": 15,
   "bewindspersonen": [],
   "voorzitter": null,
-  "agendaGewijzigd": "2026-12-18",
+  "agendaGewijzigd": "2026-12-22",
   "deelnemers": [],
   "zaal": null,
   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A05839",
@@ -6036,6 +6072,16 @@
   "agendapunten": [
    {
     "volgorde": 1,
+    "onderwerp": "Regeling van werkzaamheden",
+    "noot": "Verzoeken voor de commissie-RvW kunnen tot uiterlijk 16.00 uur op de werkdag voor de dag van de procedurevergadering worden aangemeld bij de griffier.",
+    "zaken": [],
+    "besluiten": [],
+    "voorstel": true,
+    "stukken": [],
+    "link": null
+   },
+   {
+    "volgorde": 2,
     "onderwerp": "Brievenlijst particulieren",
     "noot": null,
     "zaken": [],
@@ -6045,7 +6091,7 @@
     "link": null
    },
    {
-    "volgorde": 2,
+    "volgorde": 3,
     "onderwerp": "Brievenlijst organisaties",
     "noot": null,
     "zaken": [],
@@ -6055,7 +6101,7 @@
     "link": null
    },
    {
-    "volgorde": 4,
+    "volgorde": 5,
     "onderwerp": "Voorhang ontwerpbesluit tot wijziging van het Besluit kwaliteit leefomgeving, het Besluit activiteiten leefomgeving, het Besluit bouwwerken leefomgeving en het Omgevingsbesluit in verband met aanvullende regels voor externe veiligheid (Verzamelbesluit Omgevingswet IenW externe veiligheid)",
     "noot": null,
     "zaken": [
@@ -6067,7 +6113,7 @@
     "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z28816&did=2026D66950"
    },
    {
-    "volgorde": 15,
+    "volgorde": 16,
     "onderwerp": "Antwoorden op vragen over het derde advies van de Expertgroep Gezondheid IJmond (Kamerstuk 28089-377)",
     "noot": null,
     "zaken": [
@@ -6079,7 +6125,7 @@
     "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z28516&did=2026D66196"
    },
    {
-    "volgorde": 17,
+    "volgorde": 18,
     "onderwerp": "Rapport drinkwaterkwaliteit 2025",
     "noot": null,
     "zaken": [
@@ -6089,18 +6135,6 @@
     "voorstel": true,
     "stukken": [],
     "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z29219&did=2026D68237"
-   },
-   {
-    "volgorde": 18,
-    "onderwerp": "Nationale Klimaatadaptatiestrategie",
-    "noot": null,
-    "zaken": [
-     "2026Z29147"
-    ],
-    "besluiten": [],
-    "voorstel": true,
-    "stukken": [],
-    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z29147&did=2026D67968"
    },
    {
     "volgorde": 20,
@@ -6127,7 +6161,19 @@
     "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z29310&did=2026D68475"
    },
    {
-    "volgorde": 22,
+    "volgorde": 23,
+    "onderwerp": "Nationale Klimaatadaptatiestrategie",
+    "noot": null,
+    "zaken": [
+     "2026Z29147"
+    ],
+    "besluiten": [],
+    "voorstel": true,
+    "stukken": [],
+    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z29147&did=2026D67968"
+   },
+   {
+    "volgorde": 24,
     "onderwerp": "Fiche: Mededeling EU Raamwerk voor klimaatbestendigheid",
     "noot": null,
     "zaken": [
@@ -6139,7 +6185,7 @@
     "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z29237&did=2026D68299"
    },
    {
-    "volgorde": 23,
+    "volgorde": 25,
     "onderwerp": "Fiche: EU klimaatbestendigheidswet",
     "noot": null,
     "zaken": [
@@ -6151,7 +6197,7 @@
     "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z29236&did=2026D68297"
    },
    {
-    "volgorde": 24,
+    "volgorde": 26,
     "onderwerp": "Appreciatie van de motie van het lid Van der Plas over stijging van de vrachttarieven gelijktrekken met de indexatie onder de huidige Waddenveerconcessie (Kamerstuk 37020-A-31)",
     "noot": null,
     "zaken": [
@@ -6161,9 +6207,59 @@
     "voorstel": true,
     "stukken": [],
     "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z28615&did=2026D66433"
+   },
+   {
+    "volgorde": 27,
+    "onderwerp": "Kennisagenda, EU-prioriteiten en rapporteurs",
+    "noot": "Voorstel: Ter informatie.\nNoot: De kennisagenda voor het jaar 2027 wordt vastgesteld in de strategische procedurevergadering op 17 februari 2027.\nKennisagenda 2026:\n1. Strategische keuzes bereikbaarheid\n- voorbereidingsgroep: Peter de Groot (VVD), De Hoop (PRO) en Grinwis (CU)\n2. Woningbouw en mobiliteit\n- rapporteurs: Van Leijen (D66) en De Hoop (PRO)\n3. Geurhinder\n- voorbereidingsgroep: Bikkers (VVD), Kostić (PvdD) en Wiersma (BBB)\n4. Hoogwaterbeschermingsprogramma\n- voorbereidingsgroep: Schutz (VVD) en Boelsma-Hoekstra (CDA)\n5. Herziening MIRT-systematiek en afwegingskader strategische bereikbaarheid\n- voorbereidingsgroep: Van Leijen (D66) en De Hoop (PRO)\n6. Gratis openbaar vervoer\n- voorbereidingsgroep: Huidekooper (D66) en De Hoop (PRO)\n7. Militaire mobiliteit\n- rapporteurs: Peter de Groot (VVD) en De Hoop (PRO)\n8. Industrie en omwonenden\n- voorbereidingsgroep: Huidekooper/Vellinga-Beemsterboer (D66), Zalinyan (PRO) en Kostić (PvdD)\n9. Toekomstperspectief luchtvaart in Nederland\n- voorbereidingsgroep: Kröger (PRO), Zwinkels (CDA) en Kostić (PvdD)\n10. (Afgerond) Beoordeling effecten EU-voorstel Milieuomnibus\n- voorbereidingsgroep: Bikkers (VVD), Zalinyan (PRO) en Kostić (PvdD)\n11. Maatregelen voor de Kaderrichtlijn Water\n- voorbereidingsgroep: Vellinga-Beemsterboer (D66), Schutz (VVD) en Kostić (PvdD)\nWetgeving:\n- Begrotingen en Jaarverslagen\n- rapporteurs: Schutz (VVD) en De Hoop (PRO)\n- (Afgerond) Wet marktordening voorzieningen verzorgingsplaatsen\n- voorbereidingsgroep: Bikkers (VVD) en Heutink (Groep Markuszower)\nGrote projecten:\n- European Rail Traffic Management System (ERTMS)\n- rapporteur: Heutink (Groep Markuszower)\n- Programma Hoogfrequent Spoorvervoer (PHS)\n- rapporteur: Schutz (VVD)\n- Hoogwaterbeschermingsprogramma 2 (HWBP2)\nEuropese prioriteiten 2026:\n- REACH-herziening: gerichte wijzigingen van regelgeving onder Verordening (EG) nr. 1907/2006 inzake de registratie, beoordeling en autorisatie van chemische stoffen (verwacht: 2026)\n- rapporteurs: Kostić (PvdD) en Zalinyan (PRO)\nEU-rapporteurschappen\n- Herziening Kaderrichtlijn Water\n- Rapporteur: Vellinga-Beemsterboer (D66)\n- Wetgevend voorstel voor klimaatadaptatie\n- Rapporteur: Zalinyan (PRO)\n- Multimodale digitale mobiliteitsdiensten en spoorticketing (MDMS)\n- Rapporteur: Schutz (VVD)",
+    "zaken": [],
+    "besluiten": [],
+    "voorstel": true,
+    "stukken": [],
+    "link": null
+   },
+   {
+    "volgorde": 28,
+    "onderwerp": "Geplande commissieactiviteiten",
+    "noot": "Voorstel: Ter informatie.\nProcedurevergaderingenProcedurevergaderingen t/m juli 2027\nwo 17-02-2027 11.30 - 13.00 Strategische procedurevergadering Infrastructuur en Waterstaat\nOverigdo 21-01-2027 14.00 - 16.15 Rondetafelgesprek EU-pakket Klimaatweerbaarheid*wo 27-01-2027 14.00 - 17.00 Commissiedebat Duurzaam vervoer (3u, 4m)\nma 08-02-2027 15.00 - 20.00 Notaoverleg Klimaatadaptatie (5u incl. dinerpauze, spreektijden naar fractiegrootte - zie convocatie)*\nwo 10-02-2027 10.00 - 13.00 Commissiedebat Maritiem (3u, 4m)\nwo 03-03-2027 13.00 - 16.00 Commissiedebat Wadden (3u, 4m)\ndi 09-03-2027 16.30 - 19.30 Commissiedebat Milieuraad 12 maart 2027 (3u, 4m)\nwo 10-03-2027 13.00 - 16.00 Commissiedebat Leefomgeving (3u, 4m)\nma 22-03-2027 13.30 - 17.00 Werkbezoek Veiligheid Schiphol (o.v.b.)*\nwo 24-03-2027 13.00 - 16.00 Commissiedebat Strategische keuzes bereikbaarheid (3u, 4m)*\nwo 14-04-2027 13.00 - 17.00 Commissiedebat Luchtvaart (4u, 5m)\ndo 22-04-2027 13.00 - 16.00 Commissiedebat Openbaar vervoer en taxi (3u, 4m)\ndi 27-04-2027 - vr 30-04-2027 Werkbezoek Militaire mobiliteit aan Polen en Zweden*\nwo 12-05-2027 13.00 - 17.00 Commissiedebat Externe veiligheid (4u, 5m)\nwo 19-05-2027 13.00 - 17.00 Commissiedebat Verkeersveiligheid (4u, 5m)\ndi 25-05-2027 16.30 - 19.30 Commissiedebat Transportraad op 3 juni 2027 (3u, 4m)*\nwo 26-05-2027 13.00 - 17.00 Commissiedebat Spoor (4u, 5m)*\nwo 02-06-2027 14.00 - 17.00 Commissiedebat Milieuraad 15 juni 2027 (3u, 4m)*\ndo 03-06-2027 10.00 - 13.00 Commissiedebat Spoorveiligheid en ERTMS (3u, 4m)*\nwo 16-06-2027 13.00 - 17.00 Commissiedebat Water (5u, 5m)*\ndo 24-06-2027 13.00 - 16.00 Wetgevingsoverleg Jaarverslagen Infrastructuur en Waterstaat (3u, spreektijd volgt)*\nwo 30-06-2027 12.30 - 17.30 Commissiedebat MIRT (5u, 5m)*\n*Ten behoeve van deze activiteit zal een stafnotitie/reader/wetgevingsrapport/EU-signalering worden verspreid.",
+    "zaken": [],
+    "besluiten": [],
+    "voorstel": true,
+    "stukken": [],
+    "link": null
+   },
+   {
+    "volgorde": 29,
+    "onderwerp": "Ongeplande commissieactiviteiten",
+    "noot": "Voorstel: Ter informatie.\nNoot: Dit betreft activiteiten waartoe de commissie reeds heeft besloten, maar waarvoor nog geen datum is gepland.\nCommissiedebatten/notaoverleggen/wetgevingsoverleggen\n- Commissiedebat Verduurzaming luchtvaart (9 brieven, uitgesteld tot kort na kerstreces)\nOverige commissieactiviteiten\n- Technische briefing door het RIVM en de GGD over geurhinder van de veehouderij\n- Technische briefing Alternatieve openbaarvervoersstructuren (februari/maart 2027)\n- Rondetafelgesprek Alternatieve openbaarvervoersstructuren (februari/maart 2027; vbg Schutz en De Hoop)\n- Rondetafelgesprek Geurhinder in de veehouderij (na ontvangst ontwerpbesluit tot wijziging van het Besluit kwaliteit leefomgeving; vbg: Kostić en Bikkers)\n- Gesprek met eurocommissaris Tzitzikostas\n- Werkbezoek Onderhoudsopgave infrastructuur (voorjaar 2027; vbg Boelsma-Hoekstra en Van der Plas)\nIndien u ter voorbereiding op een gepland of ongepland commissiedebat extra informatie wenst, kunt u dat bij dit agendapunt aangeven.\nDe staf kan bijvoorbeeld een technische briefing van een externe partij of een stafbriefing organiseren of een stafnotitie opstellen.\nN.b. Een technische briefing zal georganiseerd worden als de commissie hiermee instemt én indien minimaal vier leden zich aanmelden. Aanmelding is niet vrijblijvend; leden die onverhoopt verhinderd zijn dienen voor vervanging te zorgen.",
+    "zaken": [],
+    "besluiten": [],
+    "voorstel": true,
+    "stukken": [],
+    "link": null
+   },
+   {
+    "volgorde": 30,
+    "onderwerp": "Ongeplande plenaire debatten",
+    "noot": "Voorstel: Ter informatie.\nMeerderheidsdebatten:7. Debat over droogte in Nederland en de voorbereiding daarop voor de toekomst (Bromet) (minister I&W, minister LVVN, minister VRO)\n21. Debat over de jaarwisseling (Van der Plas) (minister J&V, minister VWS, minister I&W)\nDertigledendebatten:\n11. Dertigledendebat over de kwaliteit van het zwemwater (Kostić) (minister I&W)\n14. Dertigledendebat over de sabotage op het spoor (Kostić) (minister J&V, staatssecretaris I&W)\n18. Dertigledendebat over de keuzes rondom Tata Steel (Kostić) (minister K&GG, staatssecretaris I&W)\n35. Dertigledendebat over de toekomst van de gemeente Moerdijk (Van Houwelingen) (minister-president, minister K&GG, minister I&W)\n36. Dertigledendebat over Staalslakken (Kostić) (staatssecretaris I&W)\n49. Dertigledendebat over onderzoek van de NVWA naar asbest in speelgoed (Dijk) (staatssecretaris I&W, minister VWS)\nTweeminutendebatten:\n- Tweeminutendebat Spoorgoederenvervoer (CD 1/10)\n- Tweeminutendebat Leefomgeving (CD 6/10)\n- Tweeminutendebat Wadden (CD 8/10)\n- Tweeminutendebat Vergunningverlening, toezicht en handhaving (VTH-stelsel) (CD 19/11)\n- Tweeminutendebat Spoor (CD 3/12)\n- Tweeminutendebat Spoorveiligheid en ERTMS (CD 9/12)\n- Tweeminutendebat Verkeersveiligheid (CD 16/12)",
+    "zaken": [],
+    "besluiten": [],
+    "voorstel": true,
+    "stukken": [],
+    "link": null
+   },
+   {
+    "volgorde": 31,
+    "onderwerp": "Stand van zaken aanhangige wetgeving (uitgezonderd begrotingswetten)",
+    "noot": "Voorstel: Ter informatie.\n1. Wet sturing en verantwoording ProRail B.V., ingediend op 14/02/2020 (35396)De commissie heeft verslag en twee keer nader verslag uitgebracht. Er zijn drie nota's van wijziging ingediend. Het wetsvoorstel is evenwel meermaals controversieel verklaard. Op 25 maart 2026 is het voorstel (opnieuw) aangemeld voor plenaire behandeling. Op 22 april 2026 besloot de commissie op verzoek van de regering om de behandeling (opnieuw) aan te houden in afwachting van kabinetsberaad.\n2. Initiatiefwetsvoorstel lid Kröger wijziging Wet luchtvaart inzake verbod op nachtvluchten, ingediend op 14/03/2022 (36056)Advies Raad van State uitgebracht op 24 augustus 2022; in afwachting van het nader rapport.\n3. Regels over de aanleg, het beheer, de toegang tot spoorwegen en tot dienstvoorzieningen, en het veilige gebruik van spoorwegen (Spoorwegwet 20..) (36807)\nHet wetsvoorstel is op 1 juli 2026 aangemeld voor plenaire behandeling. Er zijn twee nota's van wijziging ingediend.\n4. Wijziging van de Wet havenstaatcontrole in verband met de implementatie van Richtlijn (EU) 2024/3099 van het Europees Parlement en de Raad van27 november 2024 tot wijziging van Richtlijn 2009/16/EG betreffende havenstaatcontrole (PbEU L 2024/3099) (37091)\nIngediend op 7 december 2026. Inbrengdatum voor het verslag vastgesteld op woensdag 27 januari 2027.",
+    "zaken": [],
+    "besluiten": [],
+    "voorstel": true,
+    "stukken": [],
+    "link": null
    }
   ],
-  "puntenTotaal": 24,
+  "puntenTotaal": 30,
   "bewindspersonen": [],
   "voorzitter": null,
   "agendaGewijzigd": "2026-12-22",
@@ -6831,7 +6927,7 @@
   "puntenTotaal": 32,
   "bewindspersonen": [],
   "voorzitter": null,
-  "agendaGewijzigd": "2026-12-18",
+  "agendaGewijzigd": "2026-12-22",
   "deelnemers": [],
   "zaal": null,
   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A07977",
