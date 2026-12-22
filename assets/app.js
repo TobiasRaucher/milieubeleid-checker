@@ -504,19 +504,19 @@
 
   function over() {
     const m = S.data.meta;
-    return `<h1>Over MilieuRadar</h1>
+    return `<h1>Over milieuradar</h1>
       <div class="card tekstkaart">
-        <p>MilieuRadar volgt Nederlands milieubeleid in het parlement: wetsvoorstellen, moties en amendementen met de stemming per fractie, de agenda van de Kamer met samenvattingen van debatten, Kamervragen met de antwoorden, en Kamerbrieven. Alle fracties krijgen evenveel ruimte.</p>
+        <p>Deze site volgt het Nederlandse milieubeleid in de Tweede Kamer: van wetsvoorstellen, moties en stemmingen tot Kamerbrieven, Kamervragen, begrotingen en rapporten. Alle fracties krijgen evenveel ruimte en er staat geen eigen oordeel op.</p>
         <h3>Hoe het werkt</h3>
         <ul>
-          <li><b>Automatisch:</b> een script haalt moties, amendementen, stemmingen, activiteiten, Kamerbrieven, Kamervragen en de antwoorden daarop, uitstelberichten en verzoeken van Kamercommissies op uit de <a href="https://opendata.tweedekamer.nl">open data van de Tweede Kamer</a>. Daar komt geen AI aan te pas.</li>
-          <li><b>Samenvattingen:</b> debatten worden door Claude samengevat op basis van automatische transcripten van <a href="https://gehoord.de/beraadslagingen">gehoord.de</a>. Die transcripten zijn niet door mensen gecorrigeerd en sprekers kunnen er soms een paar seconden naast zitten. Gebruik de links om na te luisteren en citeer de Handelingen.</li>
-          <li><b>Toezeggingen</b> bij een samengevatte vergadering komen uit het toezeggingenregister van de Tweede Kamer; als de vergadering daar nog niet in staat, uit de samenvatting.</li>
-          <li><b>Onderwerpen</b>: tien vaste thema's met daaronder 38 onderwerpen (zie <a href="#onderwerpen">Onderwerpen</a>). Een item krijgt een onderwerp op basis van trefwoorden in de titel of de agendapunten en van het Kamerstukdossier; daar komt geen AI aan te pas. Wat nergens bij past, blijft zonder onderwerp. Moties worden aan een vergadering gekoppeld als de datum en het Kamerstukdossier overeenkomen; bij twijfel niet.</li>
-          <li><b>Privacy:</b> de site gebruikt geen cookies of tracking.</li>
+          <li><b>Automatisch:</b> op werkdagen haalt een script overdag elk uur de nieuwste stukken, stemmingen en vergaderingen op uit de <a href="https://opendata.tweedekamer.nl">open data van de Tweede Kamer</a>. Stukken van de Eerste Kamer en het Staatsblad komen van <a href="https://www.officielebekendmakingen.nl">officielebekendmakingen.nl</a>. Vaste trefwoorden en Kamerstukdossiers bepalen wat over milieubeleid gaat; daardoor kan er iets ontbreken.</li>
+          <li><b>Onderwerpen en dossiers:</b> een <a href="#onderwerpen">onderwerp</a> is een indeling van milieuradar zelf, ook op basis van trefwoorden en Kamerstukdossiers. Een <a href="#dossiers">dossier</a> is de officiële indeling van de Kamer.</li>
+          <li><b>Met AI:</b> Claude vat een deel van de debatten samen, op basis van automatische transcripten van <a href="https://gehoord.de/beraadslagingen">gehoord.de</a>. Daar kunnen fouten in zitten: luister na via de links en citeer de Handelingen. Claude beoordeelt ook welke bijlagen bij Kamerbrieven als <a href="#kerndocumenten/rapporten">rapport</a> op de site komen en zoekt de mijlpalen op.</li>
+          <li><b>Mijlpalen:</b> verwachte consultaties, besluiten en termijnen in de <a href="#agenda">agenda</a> zijn geen eigen voorspelling. Bij elke mijlpaal staat de bron.</li>
+          <li><b>Privacy:</b> de site gebruikt geen cookies of tracking. Het lettertype wordt geladen van Google Fonts.</li>
         </ul>
         <h3>Status</h3>
-        <dl class="facts"><dt>Kamerdata</dt><dd>${m.bijgewerkt ? fmtDatum(m.bijgewerkt) : "nog niet opgehaald"} (${m.aantalZaken ?? 0} zaken, ${m.aantalActiviteiten ?? 0} activiteiten, ${m.aantalStukken ?? 0} brieven, vragen en antwoorden)</dd>
+        <dl class="facts"><dt>Kamerdata</dt><dd>${m.bijgewerkt ? fmtDatum(m.bijgewerkt) : "nog niet opgehaald"} (${nl(m.aantalZaken ?? 0)} wetsvoorstellen, moties en amendementen, ${nl(m.aantalActiviteiten ?? 0)} vergaderingen en andere activiteiten, ${nl(m.aantalStukken ?? 0)} brieven, vragen en antwoorden)</dd>
         <dt>Periode</dt><dd>vanaf ${fmtDatum(S.data.config.startdatum)}</dd>
         ${m.fouten?.length ? `<dt>Meldingen</dt><dd>${m.fouten.map(esc).join("<br>")}</dd>` : ""}</dl>
       </div>`;
