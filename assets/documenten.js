@@ -1,5 +1,5 @@
 /* MilieuRadar: Documentpagina's: Kamervragen, Commissievragen, Kamerbrieven, Debatten, Gesprekken, Position papers, AMvB's, Petities en Initiatiefnota's, elk een definitie
-   voor het tabelpatroon (tabel.js) met zijn uitgeklapte rij. Laadt na tabel.js en document.js. */
+   voor het tabelpatroon (tabel.js) met zijn uitgeklapte rij. Laadt na tabel.js, document.js en wetgeving.js. */
 (function () {
   "use strict";
   const { ANTWOORD_TERMIJN, GEEN_ANTWOORD, dagenTot, isBrief, vraagRijen: maakVraagRijen } = window.MRRegels;
@@ -7,6 +7,7 @@
   const { docKnop, docRegel, mlinks } = window.MRDocument;
   const { fractie, stukSoort, typeNaam } = window.MRTags;
   const { fractieFilter, hashQuery, leegCel, nlSort, opVolgorde, statusPunt, tagFilter, tagKolom } = window.MRTabel;
+  const { adviesFilter, adviesKolom, oordeelRegel, ontwerpDetail } = window.MRWetgeving;
   /* ---------- Vragen & Brieven ---------- */
   // Kamerbrieven, Kamervragen en antwoorden daarop (data/tk/stukken.json). Een vraag en haar antwoord delen het zaaknummer
   // en staan samen in één rij van de tabel Kamervragen. Antwoordtermijn: drie weken (Reglement van Orde).
@@ -233,30 +234,34 @@
   };
   // AMvB's (#amvbs, sinds 12 dec 2026; deur Wetgeving): vastgestelde AMvB's uit het Staatsblad (data/tk/amvbs.json) en
   // ontwerpen die het kabinet in voorhang naar de Kamer stuurt (Kamerbrieven; sinds 13 dec 2026). Bij een voorhang kan de Kamer meestal vier weken reageren.
-  const { plusDagen, amvbFase: amvbFaseOp, VOORHANG_DAGEN } = window.MRRegels;
+  // Ontwerpen uit de Wetgevingskalender en van internetconsultatie.nl staan er sinds 22 dec 2026 bij (S.regels.ontwerpen("Amvb")).
+  const { plusDagen, amvbFase: amvbFaseOp, ONTWERP_FASEN, VOORHANG_DAGEN } = window.MRRegels;
   const amvbFase = (x) => amvbFaseOp(x, VANDAAG);
   const AMVB_DEF = {
     tab: "amvbs", titel: "AMvB's", hint: "Zoek op onderwerp of besluit",
-    voet: "Algemene maatregelen van bestuur over milieu, klimaat, energie, water, natuur en leefomgeving: ontwerpen in voorhang bij de Kamer en vastgestelde besluiten uit het Staatsblad.",
+    voet: "Algemene maatregelen van bestuur over milieu, klimaat, energie, water, natuur en leefomgeving: ontwerpen die het kabinet voorbereidt (Wetgevingskalender en internetconsultatie.nl), ontwerpen in voorhang bij de Kamer en vastgestelde besluiten uit het Staatsblad. De datum is bij een ontwerp de laatste stap. Advies is het oordeel van de Raad van State over het ontwerp; het wordt openbaar als het besluit er is, en de tekst kan daarna zijn aangepast.",
     eenheid: "AMvB's", knopLabel: "Details",
-    rijen: () => [...S.regels.voorhang(), ...(S.data.amvbs || [])],
+    rijen: () => [...S.regels.ontwerpen("Amvb"), ...S.regels.voorhang(), ...(S.data.amvbs || [])],
     datum: (x) => x.datum, sleutel: (x) => (x.voorhang ? `v-${x.id}` : x.id),
-    zoektekst: (x) => `${x.titel || ""} ${x.onderwerp || ""} ${x.besluit || ""} ${x.id}`,
+    zoektekst: (x) => `${x.titel || ""} ${x.onderwerp || ""} ${x.besluit || ""} ${x.opschrift || ""} ${x.id}`,
     filters: {
       onderwerp: tagFilter((x, TH) => TH.stuk(x)),
-      fase: { label: "Fase", waarden: (x) => [amvbFase(x)], orde: opVolgorde(["In voorhang", "Voorhang voorbij", "Vastgesteld"]), tekst: (v) => esc(v) },
+      fase: { label: "Fase", waarden: (x) => [amvbFase(x)], orde: opVolgorde([...ONTWERP_FASEN, "Vastgesteld"]), tekst: (v) => esc(v) },
+      advies: adviesFilter((x) => x.advies),
     },
     kolommen: [
       { titel: true, kop: "Besluit over...", thCls: "ond", tdCls: "ond", tekst: (x) => x.onderwerp },
       { filter: "fase", tdCls: "uitslag", cel: (x) => esc(amvbFase(x)) },
+      adviesKolom((x) => x.advies),
       tagKolom((x, TH) => TH.stuk(x)),
       { datum: true, kop: "Datum" },
     ],
-    detail: (x) => x.voorhang ? `<p>Brief regering · ${fmtKort(x.datum)}</p>
+    detail: (x) => x.ontwerp ? ontwerpDetail(x) : x.voorhang ? `<p>Brief regering · ${fmtKort(x.datum)}</p>
         <p>Bij een voorhang kan de Kamer meestal vier weken reageren voordat het kabinet het besluit vaststelt: tot rond ${fmtKort(plusDagen(x.datum, VOORHANG_DAGEN))}.</p>
         ${mlinks(docKnop({ ...x, titel: x.onderwerp }, "Lees de brief", ""), extLink(x.link, "Bekijk op tweedekamer.nl"))}` : `<p>Staatsblad <span class="mono">${esc(x.id)}</span> · gepubliceerd ${fmtKort(x.datum)}</p>
         <p>${esc(x.titel)}</p>
-        ${mlinks("", x.link ? extLink(x.link, "Bekijk op officielebekendmakingen.nl") : "")}`,
+        ${oordeelRegel(x.advies, "niet vaststellen", "besluit")}
+        ${mlinks("", `${x.link ? extLink(x.link, "Bekijk op officielebekendmakingen.nl") : ""}${x.advies ? extLink(x.advies.link, "Lees het advies van de Raad van State") : ""}`)}`,
   };
   // Petities (#petities, sinds 12 dec 2026; deur Inbreng van buiten): petities die aan een commissie zijn aangeboden (data/tk/petities.json).
   const petitieCommissie = (x) => commissieNaam({ Voortouwnaam: x.commissie, Voortouwafkorting: x.commissie ? "-" : null });

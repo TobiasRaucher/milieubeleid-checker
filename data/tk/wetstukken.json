@@ -49,7 +49,8 @@
    "docId": "b1c8c350-b16a-4965-a1b2-29064bdc1dac",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2016Z16372&did=2017D02673",
-   "dictum": null
+   "dictum": null,
+   "adviesnummer": "W14.16.0284/IV"
   },
   {
    "volgnummer": 6,
@@ -110,7 +111,8 @@
    "docId": "fe797574-4faf-49eb-a139-e8e5ebba18a6",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2016Z16372&did=2018D47621",
-   "dictum": null
+   "dictum": null,
+   "adviesnummer": "W18.18.0174/IV"
   },
   {
    "volgnummer": 12,
@@ -335,7 +337,8 @@
    "docId": "10bcc645-4f3a-4a8f-9e77-e651eb9fa8bf",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2019Z01958&did=2019D04374",
-   "dictum": null
+   "dictum": null,
+   "adviesnummer": "W04.18.0067/I"
   },
   {
    "volgnummer": 5,
@@ -644,7 +647,8 @@
    "docId": "884b9df7-66fe-4e97-a4d3-6918bb2684fa",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2019Z05404&did=2019D11239",
-   "dictum": null
+   "dictum": null,
+   "adviesnummer": "W18.18.0317/IV"
   },
   {
    "volgnummer": 5,
@@ -831,7 +835,8 @@
    "docId": "54c79d46-231c-44b7-9891-e0d8a68841ed",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2019Z07584&did=2019D15501",
-   "dictum": null
+   "dictum": null,
+   "adviesnummer": "W18.18.0380/IV"
   },
   {
    "volgnummer": 5,
@@ -978,7 +983,8 @@
    "docId": "3a4294c7-ca7d-45ba-8eea-25b85eb17862",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2019Z09396&did=2019D19232",
-   "dictum": null
+   "dictum": null,
+   "adviesnummer": "W06.18.0383/III"
   },
   {
    "volgnummer": 5,
@@ -1151,7 +1157,8 @@
    "docId": "f7804711-4543-400c-9052-d65c708a030e",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2019Z10458&did=2019D21588",
-   "dictum": "opmerkingen"
+   "dictum": "opmerkingen",
+   "adviesnummer": "W11.19.0114/IV"
   },
   {
    "volgnummer": 6,
@@ -1368,7 +1375,8 @@
    "docId": "239a15e4-6269-4cab-9027-74422823a92e",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2019Z10934&did=2019D22586",
-   "dictum": "opmerkingen"
+   "dictum": "opmerkingen",
+   "adviesnummer": "W12.19.0024/III"
   },
   {
    "volgnummer": 5,
@@ -1437,7 +1445,8 @@
    "docId": "c2041177-4236-4720-a83b-14a9e55f20fe",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2019Z11071&did=2019D22866",
-   "dictum": "opmerkingen"
+   "dictum": "opmerkingen",
+   "adviesnummer": "W06.19.0043/III"
   },
   {
    "volgnummer": 5,
@@ -1730,7 +1739,8 @@
    "docId": "64ec7c3e-5431-4cec-be6e-12a2b4fa08a1",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2019Z14708&did=2019D30087",
-   "dictum": "niet"
+   "dictum": "niet",
+   "adviesnummer": "W18.18.0064/IV"
   },
   {
    "volgnummer": 6,
@@ -1843,7 +1853,8 @@
    "docId": "bbc12fd3-8467-4feb-8044-98f39087b6c6",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2019Z14776&did=2019D30254",
-   "dictum": "opmerkingen"
+   "dictum": "opmerkingen",
+   "adviesnummer": "W18.18.0384/IV"
   },
   {
    "volgnummer": 5,
@@ -2008,7 +2019,8 @@
    "docId": "68b80631-2c4c-423f-8c17-fa31aea2567a",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2019Z16206&did=2019D33625",
-   "dictum": "geen opmerkingen"
+   "dictum": "geen opmerkingen",
+   "adviesnummer": "W17.19.0160/IV"
   },
   {
    "volgnummer": 5,
@@ -2305,7 +2317,8 @@
    "docId": "e224bec7-3fa1-4f10-9cfe-b8e3e29ed4ba",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2019Z16948&did=2019D35170",
-   "dictum": "geen opmerkingen"
+   "dictum": "geen opmerkingen",
+   "adviesnummer": "W18.19.0199/IV"
   },
   {
    "volgnummer": 5,
@@ -2454,7 +2467,8 @@
    "docId": "02fd8046-94dd-4256-85a5-52eba5a4cfd0",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2019Z18399&did=2019D38312",
-   "dictum": "geen opmerkingen"
+   "dictum": "geen opmerkingen",
+   "adviesnummer": "W18.19.0210/IV"
   },
   {
    "volgnummer": 5,
@@ -2603,7 +2617,8 @@
    "docId": "041810e4-6516-4f6a-8aad-9647717e0fe6",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2019Z17354&did=2019D36104",
-   "dictum": "opmerkingen"
+   "dictum": "opmerkingen",
+   "adviesnummer": "W06.19.0278/III"
   },
   {
    "volgnummer": 5,
@@ -2764,7 +2779,8 @@
    "docId": "893dcfb6-e8f6-4131-ac7c-a5a09db7df2f",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2019Z21311&did=2019D44386",
-   "dictum": "opmerkingen"
+   "dictum": "opmerkingen",
+   "adviesnummer": "W18.19.0158/IV"
   },
   {
    "volgnummer": 5,
@@ -2877,7 +2893,8 @@
    "docId": "54f1ea8f-ca87-4770-8a61-522e00ce4812",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2019Z21719&did=2019D47612",
-   "dictum": "niet, tenzij"
+   "dictum": "niet, tenzij",
+   "adviesnummer": "W11.19.0358/IV"
   },
   {
    "volgnummer": 5,
@@ -2970,7 +2987,8 @@
    "docId": "d2f40b53-9d67-430b-90cf-962e3c8b0a04",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2019Z23246&did=2019D48108",
-   "dictum": "opmerkingen"
+   "dictum": "opmerkingen",
+   "adviesnummer": "W11.19.0355/IV"
   },
   {
    "volgnummer": 5,
@@ -3207,7 +3225,8 @@
    "docId": "3386a25d-39d3-4682-803a-261cac064544",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020Z02521&did=2020D05267",
-   "dictum": "geen opmerkingen"
+   "dictum": "geen opmerkingen",
+   "adviesnummer": "W16.19.0376/II"
   },
   {
    "volgnummer": 5,
@@ -3286,7 +3305,8 @@
    "docId": "3b060023-f599-4af0-962e-b1255ba1cbd8",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020Z02522&did=2020D05279",
-   "dictum": "geen opmerkingen"
+   "dictum": "geen opmerkingen",
+   "adviesnummer": "W17.19.0359/IV"
   },
   {
    "volgnummer": 5,
@@ -3365,7 +3385,8 @@
    "docId": "ef426c3e-ac4f-4783-a99d-d867398830da",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020Z04562&did=2020D09589",
-   "dictum": "niet, tenzij"
+   "dictum": "niet, tenzij",
+   "adviesnummer": "W18.19.0175/IV"
   },
   {
    "volgnummer": 5,
@@ -3454,7 +3475,8 @@
    "docId": "eca05845-69bc-4ec2-a672-2d0a0677065b",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020Z06494&did=2020D13836",
-   "dictum": "geen opmerkingen"
+   "dictum": "geen opmerkingen",
+   "adviesnummer": "W18.19.0432/IV"
   },
   {
    "volgnummer": 5,
@@ -3561,7 +3583,8 @@
    "docId": "6f381d17-8b99-461a-b5f8-09d7b9612f1a",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020Z07207&did=2020D38703",
-   "dictum": "niet, tenzij"
+   "dictum": "niet, tenzij",
+   "adviesnummer": "W11.20.0121/IV"
   },
   {
    "volgnummer": 5,
@@ -3654,7 +3677,8 @@
    "docId": "18b0d5ea-2d9c-4c32-b512-2d133d96d612",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020Z08442&did=2020D18067",
-   "dictum": "opmerkingen"
+   "dictum": "opmerkingen",
+   "adviesnummer": "W18.20.0123/IV"
   },
   {
    "volgnummer": 5,
@@ -3905,7 +3929,8 @@
    "docId": "e6343aee-f162-4184-ac31-2c637b3ce8c4",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020Z08961&did=2020D19191",
-   "dictum": "opmerkingen"
+   "dictum": "opmerkingen",
+   "adviesnummer": "W18.19.0209/IV"
   },
   {
    "volgnummer": 5,
@@ -4032,7 +4057,8 @@
    "docId": "0fce48f0-b99f-4457-b39c-953cc19d0a35",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020Z09384&did=2020D20204",
-   "dictum": "geen opmerkingen"
+   "dictum": "geen opmerkingen",
+   "adviesnummer": "W17.20.0083/IV"
   },
   {
    "volgnummer": 5,
@@ -4111,7 +4137,8 @@
    "docId": "5db07bba-6c00-422a-b500-08a427040f63",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020Z13691&did=2020D28968",
-   "dictum": "niet, tenzij"
+   "dictum": "niet, tenzij",
+   "adviesnummer": "W17.19.0170/IV"
   },
   {
    "volgnummer": 5,
@@ -4174,7 +4201,8 @@
    "docId": "b82e9503-c6b3-45e6-a3dc-958c535a8cb6",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020Z14083&did=2020D29932",
-   "dictum": "opmerkingen"
+   "dictum": "opmerkingen",
+   "adviesnummer": "W18.19.0379/IV"
   },
   {
    "volgnummer": 5,
@@ -4347,7 +4375,8 @@
    "docId": "ea20e9dd-5c75-401a-a612-c1bbc4b522e2",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020Z16404&did=2020D35453",
-   "dictum": "opmerkingen"
+   "dictum": "opmerkingen",
+   "adviesnummer": "W06.20.0323/III"
   },
   {
    "volgnummer": 5,
@@ -4486,7 +4515,8 @@
    "docId": "3f197465-0898-4985-b1c2-536f05520f62",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020Z16414&did=2020D35503",
-   "dictum": "geen opmerkingen"
+   "dictum": "geen opmerkingen",
+   "adviesnummer": "W18.20.0296/IV"
   },
   {
    "volgnummer": 5,
@@ -4589,7 +4619,8 @@
    "docId": "7c02c8b5-9b50-4afa-b4e0-3b67853bec33",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020Z18293&did=2020D39526",
-   "dictum": "opmerkingen"
+   "dictum": "opmerkingen",
+   "adviesnummer": "W18.20.0112/IV"
   },
   {
    "volgnummer": 5,
@@ -4824,7 +4855,8 @@
    "docId": "a85ca508-52eb-4e37-b791-d531399ee68a",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020Z18712&did=2020D40471",
-   "dictum": "niet, tenzij"
+   "dictum": "niet, tenzij",
+   "adviesnummer": "W11.20.0257/IV"
   },
   {
    "volgnummer": 5,
@@ -5321,7 +5353,8 @@
    "docId": "2711b2e6-c4d2-41ab-97d5-416a21af56c8",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020Z18867&did=2020D40825",
-   "dictum": "niet, tenzij"
+   "dictum": "niet, tenzij",
+   "adviesnummer": "W18.20.0043/IV"
   },
   {
    "volgnummer": 5,
@@ -5786,7 +5819,8 @@
    "docId": "c0490e86-e692-46f6-90eb-50d49e8cb0d4",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020Z20857&did=2020D44634",
-   "dictum": "opmerkingen"
+   "dictum": "opmerkingen",
+   "adviesnummer": "W17.20.0203/IV"
   },
   {
    "volgnummer": 5,
@@ -5949,7 +5983,8 @@
    "docId": "91992b80-9250-4572-afd9-1066cdf59bee",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020Z20957&did=2020D44855",
-   "dictum": "geen opmerkingen"
+   "dictum": "geen opmerkingen",
+   "adviesnummer": "W17.20.0200/IV"
   },
   {
    "volgnummer": 5,
@@ -6028,7 +6063,8 @@
    "docId": "f8518512-301d-47b5-9fb9-b8d150d0388f",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020Z22334&did=2020D47412",
-   "dictum": "geen opmerkingen"
+   "dictum": "geen opmerkingen",
+   "adviesnummer": "W11.20.0263/IV"
   },
   {
    "volgnummer": "A",
@@ -6087,7 +6123,8 @@
    "docId": "5a2043a4-682f-479a-8422-e0611e5de893",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020Z22479&did=2020D47696",
-   "dictum": "geen opmerkingen"
+   "dictum": "geen opmerkingen",
+   "adviesnummer": "W06.20.0417/III"
   },
   {
    "volgnummer": 5,
@@ -6186,7 +6223,8 @@
    "docId": "309354e2-60d4-4d8b-9af1-4a5e9be15a6b",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020Z24364&did=2020D51159",
-   "dictum": "opmerkingen"
+   "dictum": "opmerkingen",
+   "adviesnummer": "W18.20.0338/IV"
   },
   {
    "volgnummer": 5,
@@ -6573,7 +6611,8 @@
    "docId": "4e9de2f2-ea73-49a3-881a-b0f719a8d675",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020Z24760&did=2020D51948",
-   "dictum": "geen opmerkingen"
+   "dictum": "geen opmerkingen",
+   "adviesnummer": "W07.20.0383/II"
   },
   {
    "volgnummer": 5,
@@ -6652,7 +6691,8 @@
    "docId": "b22bd852-565b-4280-9437-26086890e1d2",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2020Z25872&did=2020D54389",
-   "dictum": "geen opmerkingen"
+   "dictum": "geen opmerkingen",
+   "adviesnummer": "W18.20.0411/IV"
   },
   {
    "volgnummer": 5,
@@ -6731,7 +6771,8 @@
    "docId": "933b0bb3-e66c-4592-af53-02a70b1ce2b5",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2021Z03934&did=2021D08576",
-   "dictum": "geen opmerkingen"
+   "dictum": "geen opmerkingen",
+   "adviesnummer": "W17.20.0381/IV"
   },
   {
    "volgnummer": 5,
@@ -6800,7 +6841,8 @@
    "docId": "44f978dd-b3f8-4c52-aa47-3bee2d4caf7c",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2021Z04303&did=2021D09431",
-   "dictum": "opmerkingen"
+   "dictum": "opmerkingen",
+   "adviesnummer": "W17.20.0430/IV"
   },
   {
    "volgnummer": 5,
@@ -7003,7 +7045,8 @@
    "docId": "7b7c49f9-4916-44de-be40-d7c8216bcfaa",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2021Z04305&did=2021D09441",
-   "dictum": "geen opmerkingen"
+   "dictum": "geen opmerkingen",
+   "adviesnummer": "W17.20.0410/IV"
   },
   {
    "volgnummer": 5,
@@ -7122,7 +7165,8 @@
    "docId": "fe675c97-22f9-46f4-8110-10a73d6fc5a4",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2021Z04465&did=2022D44605",
-   "dictum": "niet, tenzij"
+   "dictum": "niet, tenzij",
+   "adviesnummer": "W02.21.0072/II"
   },
   {
    "volgnummer": 9,
@@ -7295,7 +7339,8 @@
    "docId": "b910d341-b71a-4dd3-a570-63d9f84bb5ac",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2021Z04657&did=2021D10221",
-   "dictum": "geen opmerkingen"
+   "dictum": "geen opmerkingen",
+   "adviesnummer": "W18.20.0444/IV"
   },
   {
    "volgnummer": 5,
@@ -7394,7 +7439,8 @@
    "docId": "164bcbda-a843-4ce5-9a9d-451688e259bc",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2021Z06761&did=2021D14959",
-   "dictum": "geen opmerkingen"
+   "dictum": "geen opmerkingen",
+   "adviesnummer": "W18.20.0488/IV"
   },
   {
    "volgnummer": 5,
@@ -7517,7 +7563,8 @@
    "docId": "72aa7e0b-281e-4196-a9ab-953a3e1ace29",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2021Z07024&did=2021D15510",
-   "dictum": "geen opmerkingen"
+   "dictum": "geen opmerkingen",
+   "adviesnummer": "W17.21.0012/IV"
   },
   {
    "volgnummer": 5,
@@ -7626,7 +7673,8 @@
    "docId": "007505f0-350c-45cf-af91-5ce51edc8189",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2021Z12505&did=2021D26874",
-   "dictum": "geen opmerkingen"
+   "dictum": "geen opmerkingen",
+   "adviesnummer": "W17.21.0077/IV"
   },
   {
    "volgnummer": 5,
@@ -7705,7 +7753,8 @@
    "docId": "98a94f10-205f-451b-ab68-e95c29a50d96",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2021Z13703&did=2021D29187",
-   "dictum": "geen opmerkingen"
+   "dictum": "geen opmerkingen",
+   "adviesnummer": "W17.21.0100/IV"
   },
   {
    "volgnummer": 5,
@@ -7784,7 +7833,8 @@
    "docId": "6cd22373-bdfa-48ec-a4cd-b1031047a835",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2021Z13788&did=2021D29363",
-   "dictum": "opmerkingen"
+   "dictum": "opmerkingen",
+   "adviesnummer": "W18.21.0033/IV"
   },
   {
    "volgnummer": 5,
@@ -7881,7 +7931,8 @@
    "docId": "1a167187-6a7a-4916-9a79-562651792ff7",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2021Z15584&did=2021D33398",
-   "dictum": "opmerkingen"
+   "dictum": "opmerkingen",
+   "adviesnummer": "W17.20.2019/IV"
   },
   {
    "volgnummer": 5,
@@ -8038,7 +8089,8 @@
    "docId": "4a285d11-83c7-4cb3-aeae-b28957556e5e",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2021Z18558&did=2021D39947",
-   "dictum": "niet, tenzij"
+   "dictum": "niet, tenzij",
+   "adviesnummer": "W11.20.0279/IV"
   },
   {
    "volgnummer": 5,
@@ -8201,7 +8253,8 @@
    "docId": "79f92ea9-a2ac-47a4-adac-e43687e9d965",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2021Z18990&did=2022D37058",
-   "dictum": "niet"
+   "dictum": "niet",
+   "adviesnummer": "W18.21.0324/IV"
   },
   {
    "volgnummer": 5,
@@ -8294,7 +8347,8 @@
    "docId": "05ef2e2c-269f-4ebc-a873-605f297c815a",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2021Z24131&did=2021D51226",
-   "dictum": "opmerkingen"
+   "dictum": "opmerkingen",
+   "adviesnummer": "W11.21.0157/IV"
   },
   {
    "volgnummer": 5,
@@ -8373,7 +8427,8 @@
    "docId": "9a4bcf7a-3b0e-416d-b91e-a03d7063cfcc",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2022Z03479&did=2022D13554",
-   "dictum": null
+   "dictum": null,
+   "adviesnummer": "W06.22.0026/III"
   },
   {
    "volgnummer": 5,
@@ -8426,7 +8481,8 @@
    "docId": "55c8780c-1911-4de2-85d8-192ca923ee14",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2022Z04260&did=2022D08726",
-   "dictum": "opmerkingen"
+   "dictum": "opmerkingen",
+   "adviesnummer": "W17.21.0176/IV"
   },
   {
    "volgnummer": 5,
@@ -8553,7 +8609,8 @@
    "docId": "51ddbd77-daea-4e82-ac71-7133c5c57e46",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2022Z07474&did=2022D15084",
-   "dictum": "niet, tenzij"
+   "dictum": "niet, tenzij",
+   "adviesnummer": "W11.21.0091/IV"
   },
   {
    "volgnummer": 5,
@@ -8616,7 +8673,8 @@
    "docId": "8fcd059b-3a52-4bf1-ac54-3ffad8722273",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2022Z08764&did=2022D17713",
-   "dictum": "niet, tenzij"
+   "dictum": "niet, tenzij",
+   "adviesnummer": "W04.21.0345/I"
   },
   {
    "volgnummer": 6,
@@ -8915,7 +8973,8 @@
    "docId": "119ce202-141d-44a6-95b4-35a23c8b24d9",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2022Z14804&did=2022D30465",
-   "dictum": "opmerkingen"
+   "dictum": "opmerkingen",
+   "adviesnummer": "W17.22.0021/IV"
   },
   {
    "volgnummer": 5,
@@ -9042,7 +9101,8 @@
    "docId": "3472aba9-95a1-4c9a-892f-727c9e1da0bb",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2022Z14805&did=2022D30474",
-   "dictum": "opmerkingen"
+   "dictum": "opmerkingen",
+   "adviesnummer": "W18.22.0045/IV"
   },
   {
    "volgnummer": 5,
@@ -9191,7 +9251,8 @@
    "docId": "ca372628-e3b7-4bc9-ba63-ef38d9a03af7",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2022Z17298&did=2022D36460",
-   "dictum": "geen opmerkingen"
+   "dictum": "geen opmerkingen",
+   "adviesnummer": "W18.22.0131/IV"
   },
   {
    "volgnummer": 5,
@@ -9316,7 +9377,8 @@
    "docId": "906954a3-8232-4717-be91-9e6cf12157d7",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2022Z17307&did=2022D36522",
-   "dictum": "geen opmerkingen"
+   "dictum": "geen opmerkingen",
+   "adviesnummer": "W06.22.0150/III"
   },
   {
    "volgnummer": 5,
@@ -9441,7 +9503,8 @@
    "docId": "1d8937bd-aaf5-4946-ba99-e2074f4a0a6e",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2022Z17306&did=2022D36509",
-   "dictum": "opmerkingen"
+   "dictum": "opmerkingen",
+   "adviesnummer": "W06.22.0151/III"
   },
   {
    "volgnummer": 5,
@@ -9544,7 +9607,8 @@
    "docId": "6857c3b5-fcea-433e-baf6-6f9a808b4ff1",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2022Z25132&did=2022D54037",
-   "dictum": "opmerkingen"
+   "dictum": "opmerkingen",
+   "adviesnummer": "W18.22.0130/IV"
   },
   {
    "volgnummer": 5,
@@ -9717,7 +9781,8 @@
    "docId": "6e6bc7d2-7f11-4cd1-ad8c-f223a6af72f5",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2022Z25315&did=2022D54401",
-   "dictum": "opmerkingen"
+   "dictum": "opmerkingen",
+   "adviesnummer": "W11.22.0139/IV"
   },
   {
    "volgnummer": 5,
@@ -9880,7 +9945,8 @@
    "docId": "32bab2ca-fac4-41f6-9673-cc7eb242c985",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2023Z01276&did=2023D02957",
-   "dictum": "geen opmerkingen"
+   "dictum": "geen opmerkingen",
+   "adviesnummer": "W17.22.00208/IV"
   },
   {
    "volgnummer": 5,
@@ -9959,7 +10025,8 @@
    "docId": "9755c4c8-34ea-43da-b8cc-02fdb029f9aa",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2023Z03780&did=2023D08850",
-   "dictum": "opmerkingen"
+   "dictum": "opmerkingen",
+   "adviesnummer": "W17.22.0020/IV"
   },
   {
    "volgnummer": 5,
@@ -10032,7 +10099,8 @@
    "docId": "bc70a52f-9cb3-4fef-897e-4eba92933162",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2023Z04189&did=2024D07445",
-   "dictum": "niet, tenzij"
+   "dictum": "niet, tenzij",
+   "adviesnummer": "W18.23.00058/IV"
   },
   {
    "volgnummer": 5,
@@ -10095,7 +10163,8 @@
    "docId": "03e08c44-441c-4044-a827-f6872fe3fbe3",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2023Z04723&did=2023D11221",
-   "dictum": "geen opmerkingen"
+   "dictum": "geen opmerkingen",
+   "adviesnummer": "W02.22.00204/II"
   },
   {
    "volgnummer": 5,
@@ -10174,7 +10243,8 @@
    "docId": "0329c535-c52f-4dba-9285-87c54b5cf62a",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2023Z05257&did=2023D12373",
-   "dictum": "geen opmerkingen"
+   "dictum": "geen opmerkingen",
+   "adviesnummer": "W17.22.00209/IV"
   },
   {
    "volgnummer": 5,
@@ -10245,7 +10315,8 @@
    "docId": "b746ad98-06a6-4ff7-b6c0-0d197c61ddc8",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2023Z09327&did=2023D22360",
-   "dictum": "geen opmerkingen"
+   "dictum": "geen opmerkingen",
+   "adviesnummer": "W04.23.00022/I"
   },
   {
    "volgnummer": 5,
@@ -10324,7 +10395,8 @@
    "docId": "4a2b710f-fa97-47a2-b64e-ff4f8b023af1",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2023Z10229&did=2023D24603",
-   "dictum": "geen opmerkingen"
+   "dictum": "geen opmerkingen",
+   "adviesnummer": "W17.23.00037/IV"
   },
   {
    "volgnummer": 5,
@@ -10427,7 +10499,8 @@
    "docId": "3e911e9e-9424-4122-852c-e623b671651f",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2023Z10598&did=2023D25439",
-   "dictum": "niet, tenzij"
+   "dictum": "niet, tenzij",
+   "adviesnummer": "W18.22.0119/IV"
   },
   {
    "volgnummer": 5,
@@ -10784,7 +10857,8 @@
    "docId": "7ff01c88-8b80-442d-80d2-786de63ec416",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2023Z12468&did=2023D29638",
-   "dictum": "opmerkingen"
+   "dictum": "opmerkingen",
+   "adviesnummer": "W04.22.0128/I"
   },
   {
    "volgnummer": 5,
@@ -10995,7 +11069,8 @@
    "docId": "9b83ea97-ad83-4b21-b2df-f02e8a02d40b",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2023Z14698&did=2023D35500",
-   "dictum": "geen opmerkingen"
+   "dictum": "geen opmerkingen",
+   "adviesnummer": "W18.23.00186/IV"
   },
   {
    "volgnummer": 5,
@@ -11110,7 +11185,8 @@
    "docId": "18201f56-e3d4-4e21-88a9-4f2d8359336a",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2023Z14851&did=2023D35888",
-   "dictum": "opmerkingen"
+   "dictum": "opmerkingen",
+   "adviesnummer": "W17.23.00083/IV"
   },
   {
    "volgnummer": 5,
@@ -11301,7 +11377,8 @@
    "docId": "57b5c9c2-ed14-4834-b460-2c8f14ff56cd",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2023Z15475&did=2023D37687",
-   "dictum": "geen opmerkingen"
+   "dictum": "geen opmerkingen",
+   "adviesnummer": "W06.23.00265/III"
   },
   {
    "volgnummer": 5,
@@ -11430,7 +11507,8 @@
    "docId": "0827e83a-044c-4d8d-8eaa-11492722cc6c",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2023Z15483&did=2023D37744",
-   "dictum": "geen opmerkingen"
+   "dictum": "geen opmerkingen",
+   "adviesnummer": "W06.23.00266/III"
   },
   {
    "volgnummer": 5,
@@ -11533,7 +11611,8 @@
    "docId": "a672cac1-4cd6-40dd-846d-6ca7d465d36e",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2023Z16629&did=2023D40445",
-   "dictum": "niet, tenzij"
+   "dictum": "niet, tenzij",
+   "adviesnummer": "W18.21.0181/IV"
   },
   {
    "volgnummer": 5,
@@ -11724,7 +11803,8 @@
    "docId": "85340981-8020-49a3-8560-b8e74c9c1294",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2023Z17507&did=2023D42455",
-   "dictum": "geen opmerkingen"
+   "dictum": "geen opmerkingen",
+   "adviesnummer": "W17.23.00187/IV"
   },
   {
    "volgnummer": 5,
@@ -11803,7 +11883,8 @@
    "docId": "6dd2f223-252b-4e9a-ae2f-1bb0d35bcd95",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2023Z18072&did=2023D43647",
-   "dictum": "opmerkingen"
+   "dictum": "opmerkingen",
+   "adviesnummer": "W18.23.00147/IV"
   },
   {
    "volgnummer": 5,
@@ -11934,7 +12015,8 @@
    "docId": "7e5f94d5-8942-4493-b7cb-67bc19f56844",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2024Z00421&did=2024D01059",
-   "dictum": "geen opmerkingen"
+   "dictum": "geen opmerkingen",
+   "adviesnummer": null
   },
   {
    "volgnummer": 5,
@@ -12013,7 +12095,8 @@
    "docId": "6dddf67b-101e-40d9-8a26-42f59088724d",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2024Z04180&did=2024D09725",
-   "dictum": "geen opmerkingen"
+   "dictum": "geen opmerkingen",
+   "adviesnummer": "W11.23.00387/IV"
   },
   {
    "volgnummer": 5,
@@ -12140,7 +12223,8 @@
    "docId": "646aa947-1559-479a-8927-bd7c11d6f9f5",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2024Z07336&did=2024D16836",
-   "dictum": "geen opmerkingen"
+   "dictum": "geen opmerkingen",
+   "adviesnummer": "W04.23.00364/I"
   },
   {
    "volgnummer": 5,
@@ -12211,7 +12295,8 @@
    "docId": "6f6acb12-54b0-475d-b9e6-b56dcb058872",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2024Z09210&did=2025D44088",
-   "dictum": "niet, tenzij"
+   "dictum": "niet, tenzij",
+   "adviesnummer": "W11.24.00120/IV"
   },
   {
    "volgnummer": 5,
@@ -12354,7 +12439,8 @@
    "docId": "7e9c7613-8522-4c9c-a304-37d28f475cfe",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2024Z09604&did=2024D22697",
-   "dictum": "opmerkingen"
+   "dictum": "opmerkingen",
+   "adviesnummer": "W17.23.00222/IV"
   },
   {
    "volgnummer": 5,
@@ -12441,7 +12527,8 @@
    "docId": "f4844882-bc4b-49a0-9699-02b145ad14e6",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2024Z10891&did=2024D25836",
-   "dictum": "niet, tenzij"
+   "dictum": "niet, tenzij",
+   "adviesnummer": "W18.23.00339/IV"
   },
   {
    "volgnummer": 5,
@@ -12804,7 +12891,8 @@
    "docId": "748d0ec1-ca9a-438a-b509-ba747894a186",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2024Z11386&did=2024D27228",
-   "dictum": "geen opmerkingen"
+   "dictum": "geen opmerkingen",
+   "adviesnummer": "W17.24.00087/IV"
   },
   {
    "volgnummer": 5,
@@ -12883,7 +12971,8 @@
    "docId": "81c23bbb-53a7-433f-88f9-b4d61cb7b045",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2024Z13820&did=2024D33922",
-   "dictum": "geen opmerkingen"
+   "dictum": "geen opmerkingen",
+   "adviesnummer": "W06.24.00132/III"
   },
   {
    "volgnummer": 5,
@@ -12980,7 +13069,8 @@
    "docId": "196fc114-b3a7-454c-8bfd-01dacee7a440",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2024Z14035&did=2024D34471",
-   "dictum": "niet, tenzij"
+   "dictum": "niet, tenzij",
+   "adviesnummer": "W11.24.00166/IV"
   },
   {
    "volgnummer": 6,
@@ -13237,7 +13327,8 @@
    "docId": "b90ad8df-1bb0-4df6-8d57-8ff25cca01aa",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2024Z15302&did=2024D37303",
-   "dictum": "geen opmerkingen"
+   "dictum": "geen opmerkingen",
+   "adviesnummer": "W17.24.00083/IV"
   },
   {
    "volgnummer": 5,
@@ -13358,7 +13449,8 @@
    "docId": "e652c25f-6394-43a6-b059-17702f3dbaf8",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2024Z17511&did=2024D42198",
-   "dictum": "geen opmerkingen"
+   "dictum": "geen opmerkingen",
+   "adviesnummer": "W17.24.00169/IV"
   },
   {
    "volgnummer": 5,
@@ -13463,7 +13555,8 @@
    "docId": "44e36143-2bed-4e60-94a7-5278e59ab10b",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2024Z18588&did=2024D44375",
-   "dictum": "geen opmerkingen"
+   "dictum": "geen opmerkingen",
+   "adviesnummer": "W17.24.00125/IV"
   },
   {
    "volgnummer": 5,
@@ -13560,7 +13653,8 @@
    "docId": "4622bf66-146d-4172-85ce-4c576875fbaa",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025Z00251&did=2025D00744",
-   "dictum": "geen opmerkingen"
+   "dictum": "geen opmerkingen",
+   "adviesnummer": "W06.24.00139/III"
   },
   {
    "volgnummer": 5,
@@ -13661,7 +13755,8 @@
    "docId": "00961557-fae3-42ac-bb38-59eade5e58cd",
    "bestand": "DOCX",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z24907&did=2026D57503",
-   "dictum": "niet, tenzij"
+   "dictum": "niet, tenzij",
+   "adviesnummer": "W06.26.00092/III"
   }
  ],
  "36750": [
@@ -13736,7 +13831,8 @@
    "docId": "e28d367b-7d78-4149-8f73-d23863db04c6",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025Z10611&did=2025D24352",
-   "dictum": "niet, tenzij"
+   "dictum": "niet, tenzij",
+   "adviesnummer": "W11.25.00025/IV"
   },
   {
    "volgnummer": 5,
@@ -13909,7 +14005,8 @@
    "docId": "9f2eb8d7-f51b-40c4-af24-61b0c87a1752",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025Z11485&did=2025D26399",
-   "dictum": "opmerkingen"
+   "dictum": "opmerkingen",
+   "adviesnummer": "W17.24.00167/IV"
   },
   {
    "volgnummer": 5,
@@ -14048,7 +14145,8 @@
    "docId": "d7ccacc3-f1cf-4e1f-99bb-4bce43454c08",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025Z13517&did=2025D30605",
-   "dictum": "opmerkingen"
+   "dictum": "opmerkingen",
+   "adviesnummer": "W19.25.00036/IV"
   },
   {
    "volgnummer": 5,
@@ -14127,7 +14225,8 @@
    "docId": "71a6f2eb-f7b0-4a14-880b-502edcfd2429",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025Z15215&did=2025D35193",
-   "dictum": "geen opmerkingen"
+   "dictum": "geen opmerkingen",
+   "adviesnummer": "W17.25.00015/IV"
   },
   {
    "volgnummer": 5,
@@ -14206,7 +14305,8 @@
    "docId": "c62ac48a-1df3-4c31-92e5-52bc246d936a",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025Z15716&did=2025D36372",
-   "dictum": "geen opmerkingen"
+   "dictum": "geen opmerkingen",
+   "adviesnummer": "W17.25.00096/IV"
   },
   {
    "volgnummer": 5,
@@ -14285,7 +14385,8 @@
    "docId": "13c3f095-50cc-45c5-8312-6a0031aaddf6",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025Z16924&did=2025D39303",
-   "dictum": "opmerkingen"
+   "dictum": "opmerkingen",
+   "adviesnummer": "W06.25.00229/III"
   },
   {
    "volgnummer": 5,
@@ -14840,7 +14941,8 @@
    "docId": "a2b0b860-620c-4838-a159-aef8c085d5f0",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025Z16934&did=2025D39336",
-   "dictum": "opmerkingen"
+   "dictum": "opmerkingen",
+   "adviesnummer": "W06.25.00226/III"
   },
   {
    "volgnummer": 7,
@@ -14959,7 +15061,8 @@
    "docId": "0841faac-b8c4-446d-a54c-07df47531623",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025Z16943&did=2025D39373",
-   "dictum": "niet, tenzij"
+   "dictum": "niet, tenzij",
+   "adviesnummer": "W06.25.00223/III"
   },
   {
    "volgnummer": 5,
@@ -15046,7 +15149,8 @@
    "docId": "fec034e4-1bc8-48ab-8d76-e88851479cfd",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025Z17949&did=2025D41848",
-   "dictum": "geen opmerkingen"
+   "dictum": "geen opmerkingen",
+   "adviesnummer": "W04.25.00143/I"
   },
   {
    "volgnummer": 5,
@@ -15123,7 +15227,8 @@
    "docId": "244bf455-fed1-4a65-86d3-8122075fc8fc",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025Z18975&did=2025D44224",
-   "dictum": "niet, tenzij"
+   "dictum": "niet, tenzij",
+   "adviesnummer": "W04.24.00359/I"
   },
   {
    "volgnummer": 5,
@@ -15294,7 +15399,8 @@
    "docId": "97932720-57c7-43ef-b8a3-cd2cceec1ca3",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025Z19292&did=2025D45049",
-   "dictum": "geen opmerkingen"
+   "dictum": "geen opmerkingen",
+   "adviesnummer": "W12.25.00162/III"
   },
   {
    "volgnummer": 5,
@@ -15451,7 +15557,8 @@
    "docId": "cea9b86f-c20a-4d6d-9e3f-84073302cd94",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025Z19456&did=2025D45554",
-   "dictum": "opmerkingen"
+   "dictum": "opmerkingen",
+   "adviesnummer": "W19.25.00113/IV"
   },
   {
    "volgnummer": 5,
@@ -15590,7 +15697,8 @@
    "docId": "230bcadf-43e5-4863-bdd0-ed3bff349db9",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025Z20888&did=2025D49264",
-   "dictum": "opmerkingen"
+   "dictum": "opmerkingen",
+   "adviesnummer": "W17.25.00175/IV"
   },
   {
    "volgnummer": 5,
@@ -15677,7 +15785,8 @@
    "docId": "c4e0d2af-8206-4fff-a96c-2a6b3c66d841",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025Z21209&did=2025D50154",
-   "dictum": "opmerkingen"
+   "dictum": "opmerkingen",
+   "adviesnummer": "W17.25.00092/IV"
   },
   {
    "volgnummer": 5,
@@ -15792,7 +15901,8 @@
    "docId": "87c062b3-630e-44d2-914c-e645e438ccc4",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025Z21679&did=2025D51283",
-   "dictum": "opmerkingen"
+   "dictum": "opmerkingen",
+   "adviesnummer": "W19.25.00135/IV"
   },
   {
    "volgnummer": 5,
@@ -15907,7 +16017,8 @@
    "docId": "1901fd9a-d350-4615-8547-d258a8bae1a4",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025Z22644&did=2025D53842",
-   "dictum": "geen opmerkingen"
+   "dictum": "geen opmerkingen",
+   "adviesnummer": "W19.25.00185/IV"
   },
   {
    "volgnummer": 5,
@@ -16018,7 +16129,8 @@
    "docId": "4d0a36e4-63e5-4223-8f4e-bbd426e349d8",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025Z22646&did=2025D53849",
-   "dictum": "geen opmerkingen"
+   "dictum": "geen opmerkingen",
+   "adviesnummer": "W18.25.00202/IV"
   },
   {
    "volgnummer": 5,
@@ -16097,7 +16209,8 @@
    "docId": "5124eb2e-086a-4a28-baba-411853cff7bd",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025Z22734&did=2025D54100",
-   "dictum": "opmerkingen"
+   "dictum": "opmerkingen",
+   "adviesnummer": "W16.25.00193/II"
   },
   {
    "volgnummer": 5,
@@ -16198,7 +16311,8 @@
    "docId": "fdfa787f-3196-46f7-8e18-8f448fc3fc27",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z00282&did=2026D00686",
-   "dictum": "geen opmerkingen"
+   "dictum": "geen opmerkingen",
+   "adviesnummer": "W17.25.00199/IV"
   },
   {
    "volgnummer": 5,
@@ -16269,7 +16383,8 @@
    "docId": "b47fd37d-aa52-402e-aedd-35e452dc40c0",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z00285&did=2026D00696",
-   "dictum": "opmerkingen"
+   "dictum": "opmerkingen",
+   "adviesnummer": "W17.25.00091/IV"
   },
   {
    "volgnummer": 5,
@@ -16376,7 +16491,8 @@
    "docId": "4a0b0d24-a2ca-47d9-8b37-20f4fc2154ea",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z03446&did=2026D07801",
-   "dictum": "opmerkingen"
+   "dictum": "opmerkingen",
+   "adviesnummer": "W19.25.00184/IV"
   },
   {
    "volgnummer": 5,
@@ -16439,7 +16555,8 @@
    "docId": "0e2b6073-9fe0-42ab-b7e6-daa4e335503d",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z03557&did=2026D08101",
-   "dictum": null
+   "dictum": null,
+   "adviesnummer": "W11.25.00340/IV"
   },
   {
    "volgnummer": 5,
@@ -16536,7 +16653,8 @@
    "docId": "ff4797fb-38dd-45ad-a080-c37cb48c54a9",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z09131&did=2026D20455",
-   "dictum": "opmerkingen"
+   "dictum": "opmerkingen",
+   "adviesnummer": "W19.25.00154/IV"
   },
   {
    "volgnummer": 5,
@@ -16609,7 +16727,8 @@
    "docId": "c66cfe8f-1206-4b83-8a1d-6dbd3cc76b7b",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z10595&did=2026D23931",
-   "dictum": "opmerkingen"
+   "dictum": "opmerkingen",
+   "adviesnummer": "W19.25.0036/IV"
   },
   {
    "volgnummer": 5,
@@ -16836,7 +16955,8 @@
    "docId": "d45c86db-be9b-4ed1-a938-b01cffcd1ce0",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z14222&did=2026D31894",
-   "dictum": null
+   "dictum": null,
+   "adviesnummer": null
   },
   {
    "volgnummer": 5,
@@ -16899,7 +17019,8 @@
    "docId": "f5dc712b-f81f-455d-a802-2213f9f0ff74",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z14605&did=2026D32664",
-   "dictum": "opmerkingen"
+   "dictum": "opmerkingen",
+   "adviesnummer": "W19.26.00046/IV"
   },
   {
    "volgnummer": 5,
@@ -16962,7 +17083,8 @@
    "docId": "f0f12143-5bc6-42ca-bb9e-ea16074db06b",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z15076&did=2026D33937",
-   "dictum": "geen opmerkingen"
+   "dictum": "geen opmerkingen",
+   "adviesnummer": "W19.25.00370/IV"
   },
   {
    "volgnummer": 5,
@@ -17015,7 +17137,8 @@
    "docId": "ccf010b5-8d5f-4263-b938-5f56152f3404",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z15860&did=2026D35648",
-   "dictum": "geen opmerkingen"
+   "dictum": "geen opmerkingen",
+   "adviesnummer": "W18.26.00049/IV"
   },
   {
    "volgnummer": 5,
@@ -17086,7 +17209,8 @@
    "docId": "74edb493-70d4-4e70-8a30-96170e2b7c16",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z15891&did=2026D35786",
-   "dictum": "opmerkingen"
+   "dictum": "opmerkingen",
+   "adviesnummer": "W19.25.00218/IV"
   },
   {
    "volgnummer": 5,
@@ -17139,7 +17263,8 @@
    "docId": "c3c4a3b1-d765-4dd6-92b7-017082e62ab1",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z16135&did=2026D36605",
-   "dictum": "geen opmerkingen"
+   "dictum": "geen opmerkingen",
+   "adviesnummer": "W18.26.00091/IV"
   },
   {
    "volgnummer": 5,
@@ -17202,7 +17327,8 @@
    "docId": "a8562670-d3e0-41b8-a370-1ad7f217c115",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z16354&did=2026D37093",
-   "dictum": "opmerkingen"
+   "dictum": "opmerkingen",
+   "adviesnummer": "W17.25.00352/IV"
   },
   {
    "volgnummer": 5,
@@ -17255,7 +17381,8 @@
    "docId": "88ce9431-7234-418d-88ec-f5520dc80b82",
    "bestand": "PDF",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z18819&did=2026D43299",
-   "dictum": "opmerkingen"
+   "dictum": "opmerkingen",
+   "adviesnummer": "W06.26.00261/III"
   },
   {
    "volgnummer": 5,
@@ -17356,7 +17483,8 @@
    "docId": "57c75869-8f55-4555-93b6-956a5f024b6c",
    "bestand": "DOCX",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z18819&did=2026D50334",
-   "dictum": "opmerkingen"
+   "dictum": "opmerkingen",
+   "adviesnummer": "W06.26.00314/III"
   },
   {
    "volgnummer": 25,
@@ -17677,7 +17805,8 @@
    "docId": "8af36c69-21df-419c-ad1f-474c8bb69ba9",
    "bestand": "DOCX",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z23070&did=2026D53209",
-   "dictum": "geen opmerkingen"
+   "dictum": "geen opmerkingen",
+   "adviesnummer": "W19.26.00229/IV"
   },
   {
    "volgnummer": 5,
@@ -17730,7 +17859,8 @@
    "docId": "d7da3f65-9b71-43e6-b17a-a78c1e77673e",
    "bestand": "DOCX",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z23895&did=2026D55164",
-   "dictum": "niet, tenzij"
+   "dictum": "niet, tenzij",
+   "adviesnummer": "W11.25.00316/IV"
   },
   {
    "volgnummer": 5,
@@ -17791,7 +17921,8 @@
    "docId": "645270c6-0a6f-4509-8f77-686db016d0cd",
    "bestand": "DOCX",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z25952&did=2026D60119",
-   "dictum": "opmerkingen"
+   "dictum": "opmerkingen",
+   "adviesnummer": "W04.26.00297/I"
   },
   {
    "volgnummer": 5,
@@ -17834,7 +17965,8 @@
    "docId": "784fd077-866e-4e43-b9bd-2f76609404da",
    "bestand": "DOCX",
    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z25988&did=2026D60250",
-   "dictum": null
+   "dictum": null,
+   "adviesnummer": "W19.26.00295/IV"
   },
   {
    "volgnummer": 5,

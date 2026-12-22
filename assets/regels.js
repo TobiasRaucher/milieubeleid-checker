@@ -40,7 +40,18 @@
   const tkActLink = (a) => a.tkLink || `https://berthub.eu/tkconv/activiteit.html?nummer=${a.Nummer}`;
   // AMvB in voorhang (pagina AMvB's): de Kamer kan meestal vier weken reageren; de fase volgt uit de datum van de brief
   const VOORHANG_DAGEN = 28;
-  const amvbFase = (x, vandaag) => (!x.voorhang ? "Vastgesteld" : plusDagen(x.datum, VOORHANG_DAGEN) >= vandaag ? "In voorhang" : "Voorhang voorbij");
+  const amvbFase = (x, vandaag) => (x.ontwerp ? ontwerpFase(x, vandaag) : !x.voorhang ? "Vastgesteld" : plusDagen(x.datum, VOORHANG_DAGEN) >= vandaag ? "In voorhang" : "Voorhang voorbij");
+  // fase van een ontwerp (MRRegels.maak().ontwerpen()). Zonder einddatum telt een consultatie acht weken als open; een ontwerp uit de feed van
+  // internetconsultatie.nl (zonder kalender) is open zolang het in de feed staat
+  const ONTWERP_FASEN = ["In consultatie", "In voorbereiding", "In voorhang", "Voorhang voorbij", "Bij Raad van State", "Advies uitgebracht"], CONSULTATIE_DAGEN = 56;
+  function ontwerpFase(x, vandaag) {
+    const s = x.stappen;
+    if (s.advies) return "Advies uitgebracht";
+    if (s.bijRvS) return "Bij Raad van State";
+    if (x.brieven.length) return amvbFase({ voorhang: true, datum: x.brieven[0].datum }, vandaag);
+    const eind = s.eind || (s.start ? plusDagen(s.start, CONSULTATIE_DAGEN) : x.kalender ? "" : vandaag);
+    return (s.start || "") <= vandaag && eind >= vandaag ? "In consultatie" : "In voorbereiding";
+  }
 
   // de meta onder een agendaregel (Tobias, 13 dec 2026): soort in het enkelvoud, en de waarden van het filter Commissie
   const ENKELVOUD = { "Plenaire debatten": "Plenair debat", Tweeminutendebatten: "Tweeminutendebat", Dertigledendebatten: "Dertigledendebat", Wetsbehandelingen: "Wetsbehandeling" };
@@ -100,12 +111,13 @@
     { naam: "Staatsblad", uitleg: "De wet wordt gepubliceerd en kan in werking treden." },
   ];
   // het oordeel van de Raad van State (dictum in de data, uit de vaste slotzin van het advies; pipeline/raadvanstate.py), van licht naar zwaar.
-  // naam: kolom en filter; zin: op de pagina. Een initiatiefwetsvoorstel ligt al bij de Kamer: daar is het "niet in behandeling nemen"
+  // naam: kolom en filter; zin: op de pagina.
+  // wat: wat de Raad afraadt ("niet indienen", bij een initiatiefwetsvoorstel "niet in behandeling nemen", bij een AMvB "niet vaststellen")
   const DICTUM = {
     "geen opmerkingen": { naam: "Geen opmerkingen", zin: () => "geen opmerkingen" },
     "opmerkingen": { naam: "Opmerkingen", zin: () => "opmerkingen; houd daar rekening mee" },
-    "niet, tenzij": { naam: "Niet, tenzij aangepast", zin: (initiatief) => `bezwaren; ${initiatief ? "niet in behandeling nemen" : "niet indienen"}, tenzij het is aangepast` },
-    "niet": { naam: "Niet indienen of behandelen", zin: (initiatief) => `bezwaren; ${initiatief ? "niet in behandeling nemen" : "niet indienen"}` },
+    "niet, tenzij": { naam: "Niet, tenzij aangepast", zin: (wat) => `bezwaren; ${wat}, tenzij het is aangepast` },
+    "niet": { naam: "Afgeraden", zin: (wat) => `bezwaren; ${wat}` },
   };
   const AFGEDAAN = ["aangenomen", "verworpen", "ingetrokken", "vervallen"];
 
@@ -322,7 +334,9 @@
     let _acts = null;
     function wetStappen(z, vandaag) {
       const nr = z.dossiers[0]?.nummer, stukken = (data.wetstukken || {})[String(nr)] || [];
+      const ic = (data.kalender || []).find((x) => nr && x.kamerstuk === String(nr));
       const s = stukken.length ? [] : [{ datum: z.gestartOp, soort: "ingediend", tekst: "Wetsvoorstel ingediend." }];
+      if (ic) s.push({ datum: ic.stappen.start, soort: "consultatie", tekst: "Internetconsultatie", eind: ic.stappen.eind, link: ic.link });
       for (const d of stukken) s.push({ datum: d.datum, soort: d.kamer === "Staatsblad" ? "staatsblad" : d.kamer === "Eerste Kamer" ? "eerstekamer" : "stuk", tekst: d.titel, stuk: d, kenmerk: `${nr}-${d.volgnummer}` });
       for (const b of z.besluiten) {
         const t = STAP_TEKST[b.soort] || (b.tekst || "").trim();
@@ -343,7 +357,7 @@
         .sort((a, b) => a.datum.localeCompare(b.datum));
     }
     // "Eerste Kamer" is een naam en houdt zijn hoofdletters
-    const wetStatus = (z) => { const f = wetFase(z); return f === 4 ? z.uitslag : f === 3 ? WET_FASEN[3] : WET_FASEN[f][0].toLowerCase() + WET_FASEN[f].slice(1); };
+    const wetStatus = (z, vandaag) => { if (z.ontwerp) return ontwerpFase(z, vandaag).replace(/^./, (c) => c.toLowerCase()); const f = wetFase(z); return f === 4 ? z.uitslag : f === 3 ? WET_FASEN[3] : WET_FASEN[f][0].toLowerCase() + WET_FASEN[f].slice(1); };
 
     // Waar een motie of amendement is ingediend. Zegt de Kamer het zelf (z.ingediendBij uit de pipeline, ook alleen als tekst),
     // dan geldt dat. Anders (met de toevoeging van het dossier erbij: alle begrotingen zijn 37020):
@@ -679,16 +693,24 @@
     // Kamerbrieven met een ontwerp in voorhang (woorden uit config.json, "voorhang"); een brief telt één keer per onderwerp en dag
     // (dezelfde brief staat soms onder twee Kamerstukken)
     let voorhangRijen = null;
+    // wetten ("Wet") en AMvB's ("Amvb") die het kabinet voorbereidt (data/tk/kalender.json), in de vorm van een zaak, zodat de tabellen ze gewoon tonen.
+    // Voorhangbrieven over hetzelfde besluit horen erbij (nieuwste eerst) en zijn dan geen eigen rij
+    const ontwerpen = (soort) => (data.kalender || []).filter((x) => x.soort === soort).map((x) => {
+      const brieven = (data.stukken || []).filter((s) => x.brieven.includes(s.id)).sort((a, b) => b.datum.localeCompare(a.datum));
+      const datum = [x.datum, brieven[0]?.datum].filter(Boolean).sort().at(-1) || null;
+      return { ...x, ontwerp: true, nummer: x.id, soort: "Wetgeving", onderwerp: x.titel, indieners: [], dossiers: [], brieven, datum, gestartOp: datum };
+    });
+    const bijOntwerp = new Set((data.kalender || []).flatMap((x) => x.brieven || []));
     const voorhang = () => voorhangRijen ||= (() => {
       const { woorden = [], niet = [] } = (data.config || {}).voorhang || {}, ja = new RegExp(woorden.join("|"), "i"), nee = new RegExp(niet.join("|"), "i"), gezien = new Set();
       return (data.stukken || []).filter((x) => {
         const t = `${x.onderwerp || ""} ${x.titel || ""}`, k = `${x.onderwerp}|${x.datum}`;
-        if (x.soort !== "Brief regering" || !woorden.length || !ja.test(t) || (niet.length && nee.test(t)) || gezien.has(k)) return false;
+        if (x.soort !== "Brief regering" || !woorden.length || !ja.test(t) || (niet.length && nee.test(t)) || bijOntwerp.has(x.id) || gezien.has(k)) return false;
         gezien.add(k); return true;
       }).map((x) => ({ ...x, voorhang: true, onderwerp: (x.onderwerp || x.titel).replace(/^Voorhang\s+/i, "").replace(/^./, (c) => c.toUpperCase()) }));
     })();
 
-    return { wetStb, wetAdvies, wetActiviteiten, wetFase, wetFaseDatums, wetStatus, wetStappen, ingediendBij, motiesBij, stemStand, rijVan, dossiers, dossierHref, netBinnen, geschiedenis, samenvattingVan, kerndoc, verwijzingen: verwijzingenVan, tijdlijn, stemItems, komend, aangevraagd, overzichtAct, overzichtLink, tweeminuten, voorhang };
+    return { wetStb, wetAdvies, wetActiviteiten, wetFase, wetFaseDatums, wetStatus, wetStappen, ingediendBij, motiesBij, stemStand, rijVan, dossiers, dossierHref, netBinnen, geschiedenis, samenvattingVan, kerndoc, verwijzingen: verwijzingenVan, tijdlijn, stemItems, komend, aangevraagd, overzichtAct, overzichtLink, tweeminuten, voorhang, ontwerpen };
   }
 
   // De weken van de Agenda ([maandag, dagen], in volgorde) als koppen: opeenvolgende weken zonder items in hetzelfde reces zijn er samen één
@@ -709,5 +731,5 @@
     return reces.naam + (begin && eind ? ` ${dag(reces.van)} t/m ${dag(reces.tot)}` : begin ? ` vanaf ${dag(reces.van)}` : eind ? ` t/m ${dag(reces.tot)}` : "");
   }
 
-  return { maak, DICTUM, weekKoppen, recesNaam, amvbFase, VOORHANG_DAGEN, soortTekst, commissieWaarden, COMMISSIES_VAST, ENKELVOUD, vervaltAangehouden, naReces, recesOp, volgordeKey, opK, stemTabellen, kamerstukkenVan, plusDagen, tijdNL, actTijd, commissieNaam, tkActLink, tkPlenair, wetDelen, docDelen, verwijzingen, ANTWOORD_TERMIJN, dagenTot, vraagStand, zonderVoorletters, GEEN_ANTWOORD, isVraag, isBrief, vraagRijen, stukRij, WET_FASEN, WET_STAPPEN, AFGEDAAN };
+  return { maak, DICTUM, weekKoppen, recesNaam, amvbFase, ONTWERP_FASEN, VOORHANG_DAGEN, soortTekst, commissieWaarden, COMMISSIES_VAST, ENKELVOUD, vervaltAangehouden, naReces, recesOp, volgordeKey, opK, stemTabellen, kamerstukkenVan, plusDagen, tijdNL, actTijd, commissieNaam, tkActLink, tkPlenair, wetDelen, docDelen, verwijzingen, ANTWOORD_TERMIJN, dagenTot, vraagStand, zonderVoorletters, GEEN_ANTWOORD, isVraag, isBrief, vraagRijen, stukRij, WET_FASEN, WET_STAPPEN, AFGEDAAN };
 });

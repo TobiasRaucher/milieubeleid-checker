@@ -125,11 +125,14 @@ Het toezeggingenregister van de Kamer, alleen bij gevolgde activiteiten plus de 
 koninklijke boodschap, voorstel van wet, memorie van toelichting, advies Raad van State, verslag, nota's, brieven. Met
 `docId`/`bestand` voor de documentweergave en `link` naar tweedekamer.nl. Moties en amendementen niet (die staan in `zaken.json`).
 
-## Raad van State (`dictum` in `wetstukken.json`, sinds 22 dec 2026, `raadvanstate.py`)
+## Raad van State (sinds 22 dec 2026, `raadvanstate.py`)
 
 - `dictum()` leest de vaste slotzin van het advies ("De Afdeling advisering van de Raad van State heeft ..."): `geen opmerkingen`, `opmerkingen`,
   `niet, tenzij` of `niet`; `null` als die zin er niet staat (oudere adviezen, 10 van 132). Nooit raden: zonder zin toont de site alleen de link.
-- Elke pdf wordt één keer gelezen (`bij_wetten()`): het veld blijft staan op `docId`. Past `dictum()` aan, haal dan `dictum` uit `wetstukken.json` weg, zodat alles opnieuw wordt gelezen.
+- Wetsvoorstellen: velden `dictum` en `adviesnummer` (W-nummer) in `wetstukken.json`. Elke pdf wordt één keer gelezen (`bij_wetten()`): de velden blijven staan op `docId`.
+- AMvB's: veld `advies` (`dictum`, `datum`, `link`) in `amvbs.json`, uit de Staatscourant (`bij_amvbs()`). Dat advies verschijnt daar pas als het besluit er is. Koppelen alleen op KetenID of op het
+  volledige onderwerp in de titel van het advies; twee adviezen met een ander oordeel geven niets. `adviescheck.json` onthoudt de gelezen adviezen (de site laadt het niet).
+- Past `dictum()` aan: haal dan `adviesnummer` uit `wetstukken.json` en gooi `adviescheck.json` weg, zodat alles opnieuw wordt gelezen.
 - Het advies gaat over het ontwerp; het nader rapport (in dezelfde pdf) zegt wat het kabinet ermee deed.
 
 ## Eerste Kamer (sinds 23 nov 2026, `eerste_kamer()` in `eerstekamer.py`)
@@ -170,6 +173,20 @@ Elk met het hoofddocument (memorie van toelichting of jaarverslag) met `zaak`, `
 ## AMvB's (`data/tk/amvbs.json`, stap 15, sinds 12 dec 2026)
 
 - `amvbs()`: Staatsblad via `sru()` (`w.publicatienaam==Staatsblad AND dt.date>=<startdatum>`), alleen titels die met "Besluit van" beginnen (geen wetten of koninklijke besluiten) en met een sectortrefwoord in de titel. Velden: `id` (bv. `stb-2026-401`), `datum`, `titel`, `onderwerp` en `besluit` (`amvb_delen()`: wat na "houdende" of "tot" komt, zonder KetenID; de eerste gewijzigde Besluit-naam), `sectoren`, `link`.
+
+## Wetgevingskalender en internetconsultaties (`data/tk/kalender.json`, stap 15b, sinds 22 dec 2026, `kalender.py`)
+
+Twee soorten items in één lijst: met `kamerstuk` (de consultatie bij een gevolgd wetsvoorstel) en zonder (ontwerpen van wetten en AMvB's, `soort` Wet of Amvb).
+- Bron 1: de Wetgevingskalender (CC-0, SRU `zoekservice.overheid.nl`, `x-connection=wgk`). `index()` haalt alle wetten en AMvB's sinds 2019 op, `fiches()` leest alleen de fiches met een nieuwe
+  wijzigingsdatum; `kalendercheck.json` onthoudt de rest (eerste keer zo'n 1.800 bestanden, twee minuten; de site laadt het niet). Ministeriële regelingen doen niet mee.
+- Bron 2: de RSS-feed van internetconsultatie.nl, omdat de kalender open consultaties weken te laat of niet noemt. Alleen de feed: `robots.txt` sluit de rest van de site uit. De feed geeft geen datums;
+  de site zegt dat dan ook en noemt nooit een zelfbedachte einddatum.
+- Koppelen aan een wetsvoorstel (`fiche_bij_wet()`): Kamerstuknummer, anders adviesnummer, anders exacte titel (111 van 137).
+- Een ontwerp telt met een sectortrefwoord in titel of opschrift, een onderwerp "Natuur en milieu" in de kalender, of een woord uit `kalender.trefwoorden` in `config.json`.
+- Weg gaat wat al bij de Kamer of in het Staatsblad staat (mijlpaal, KetenID, titel; bij een AMvB ook een openbaar advies in de Staatscourant) en wat twee jaar geen mijlpaal had
+  (de kalender ruimt niet op: een Klimaatwet-fiche uit 2022 staat er nog als lopend).
+- `zelfde()` herkent hetzelfde besluit aan kenmerkende woorden in de titel. Zo hoort een voorhangbrief bij zijn ontwerp (`brieven`) en is er één rij.
+- Staat een ontwerp er toch dubbel of gaat het niet over milieubeleid: zet `kalender:<id>` in `data/niet-relevant.json`.
 
 ## Dinsdagen in de plenaire zaal (`data/tk/plenair.json`, stap 17, sinds 15 dec 2026)
 

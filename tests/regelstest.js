@@ -29,7 +29,7 @@ is(fase(wet({ uitslag: "verworpen" })), 4, "verworpen");
 // advies van de Raad van State over het voorstel zelf, niet over een nota van wijziging
 const advies = (...l) => R.maak({ zaken: [], activiteiten: [], stemmingen: {}, wetstukken: { 36000: l.map((titel, i) => ({ titel, soort: "Advies Afdeling advisering Raad van State en Nader rapport", document: `D${i}` })) } }).wetAdvies(wet({}))?.document || null;
 is([advies("Advies bij de Tweede nota van wijziging", "Advies"), advies("Advies bij de nota van wijziging"), advies()], ["D1", null, null], "wetAdvies");
-is([R.DICTUM["niet, tenzij"].zin(false), R.DICTUM["niet, tenzij"].zin(true)], ["bezwaren; niet indienen, tenzij het is aangepast", "bezwaren; niet in behandeling nemen, tenzij het is aangepast"], "DICTUM");
+is([R.DICTUM["niet, tenzij"].zin("niet indienen"), R.DICTUM.niet.zin("niet vaststellen")], ["bezwaren; niet indienen, tenzij het is aangepast", "bezwaren; niet vaststellen"], "DICTUM");
 // de balk op de wetspagina: een stap meer dan WET_FASEN (index = wetFase + 1)
 is(R.WET_STAPPEN.map((s) => s.naam), ["Kabinet", "Schriftelijke ronde", "Debat", "Stemming Tweede Kamer", "Eerste Kamer", "Staatsblad"], "WET_STAPPEN");
 is(R.WET_STAPPEN.every((s) => s.uitleg && !s.uitleg.includes("\u2014")), true, "WET_STAPPEN uitleg");
@@ -388,6 +388,18 @@ is(R.vervaltAangehouden({ uitslag: "aangenomen", besluiten: [] }), "", "niet aan
   is(v("Een titel zonder verwijzing"), [], "verwijzingen: niets");
 }
 
+// ontwerpen uit de Wetgevingskalender: fase, de voorhangbrief erbij in plaats van een eigen rij, en de consultatie als stap bij een wetsvoorstel
+{
+  const fase = (stappen, rest = {}, vandaag = "2026-12-22") => R.amvbFase({ ontwerp: true, kalender: "u", brieven: [], stappen, ...rest }, vandaag);
+  is([fase({ start: "2026-12-01", eind: "2026-12-22" }), fase({ start: "2026-12-01", eind: "2026-12-21" }), fase({ start: "2027-01-05" }), fase({ start: "2026-12-01" }), fase({ start: "2026-10-01" }), fase({}), fase({}, { kalender: null }),
+    fase({ start: "2026-12-01", eind: "2027-01-01", bijRvS: "2026-12-20" }), fase({ bijRvS: "2026-01-01", advies: "2026-02-01" }), fase({ eind: "2026-01-01" }, { brieven: [{ datum: "2026-12-10" }] })],
+  ["In consultatie", "In voorbereiding", "In voorbereiding", "In consultatie", "In voorbereiding", "In voorbereiding", "In consultatie", "Bij Raad van State", "Advies uitgebracht", "In voorhang"], "fase van een ontwerp");
+  const config = { voorhang: { woorden: ["voorhang"], niet: [] } }, brief = (id, datum) => ({ id, datum, soort: "Brief regering", onderwerp: `Voorhang ${id}` });
+  const r = R.maak({ config, stukken: [brief("A", "2026-12-10"), brief("B", "2026-12-11")], zaken: [], activiteiten: [], stemmingen: {}, kalender: [
+    { id: "WGK1", soort: "Amvb", titel: "Besluit A", stappen: { eind: "2026-01-01" }, datum: "2026-01-01", brieven: ["A"] }, { id: "WGK2", kamerstuk: "36000", stappen: { start: "2025-01-01", eind: "2025-02-01" }, link: "u" }] });
+  is([r.ontwerpen("Amvb").map((x) => [x.id, x.datum, x.brieven.length]), r.ontwerpen("Wet"), r.voorhang().map((x) => x.id)], [[["WGK1", "2026-12-10", 1]], [], ["B"]], "ontwerpen en voorhang");
+  is(r.wetStappen(wet({ gestartOp: "2026-01-01", besluiten: [] }), "2026-12-22").map((x) => [x.datum, x.soort, x.eind]), [["2025-01-01", "consultatie", "2025-02-01"], ["2026-01-01", "ingediend", undefined]], "consultatie bij een wetsvoorstel");
+}
 // AMvB in voorhang: brieven uit config.json ("voorhang"), een per onderwerp en dag, het voorvoegsel "Voorhang " weg
 {
   const config = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "pipeline/config.json"), "utf8"));

@@ -72,13 +72,14 @@ het GitHub-issue met label `controle` bij; bij een alarm wordt de run rood en st
 | `pipeline/stukken.py` | Kamerbrieven, Kamervragen, bijlagen en rapporten, uitstel, commissieverzoeken, begrotingsstukken; draait in `fetch_tk.py` | |
 | `pipeline/documenten.py` | Position papers, verslagen, initiatiefnota's, AMvB's, petities en plenaire dinsdagen; draait in `fetch_tk.py` | |
 | `pipeline/eerstekamer.py` | Eerste Kamer-stukken en Staatsblad via officielebekendmakingen.nl (SRU); draait in `fetch_tk.py` | |
-| `pipeline/raadvanstate.py` | Het oordeel (dictum) van de Raad van State uit de slotzin van het advies; draait in `fetch_tk.py` | |
+| `pipeline/raadvanstate.py` | Het oordeel (dictum) van de Raad van State uit de slotzin van het advies, bij wetsvoorstellen en AMvB's; draait in `fetch_tk.py` | |
+| `pipeline/kalender.py` | Internetconsultaties en ontwerpen van wetten en AMvB's (Wetgevingskalender en de feed van internetconsultatie.nl); draait in `fetch_tk.py` | |
 | `pipeline/selectie.py` | `CONFIG` (config.json), de sectoren daaruit (`Sectoren`: dossier, trefwoord, `schoon()`) en `ministerie_uit_functie()`; zonder netwerk | |
 | `pipeline/teksten.py` | Teksten van moties en amendementen (draait in `fetch_tk.py`) | script |
 | `pipeline/bron.py` | Ophalen bij de bronnen (OData, SRU, documenten) met één beleid voor opnieuw proberen; tekst uit pdf en Word; `tk_link`, `bestandssoort`, `noot_tekst` | |
 | `pipeline/kamerstuk.py` | Kamerstuknummers (`label`, `sleutels`, `is_wet`) | |
 | `pipeline/config.json` | Sectoren, trefwoorden, dossiers, in- en uitsluitingen | Claude/Tobias |
-| `data/tk/*.json` | `activiteiten`, `zaken`, `stukken`, `stemmingen`, `teksten`, `toezeggingen`, `begrotingen`, `wetstukken`, `verzoeken`, `rapportcheck`, `positionpapers`, `verslagen`, `initiatiefnotas`, `amvbs`, `petities`, `plenair` (de dinsdagen: vragenuur, stemmingen, regeling van werkzaamheden, met video op Debat Direct), `meta` | alleen script |
+| `data/tk/*.json` | `activiteiten`, `zaken`, `stukken`, `stemmingen`, `teksten`, `toezeggingen`, `begrotingen`, `wetstukken`, `verzoeken`, `rapportcheck`, `positionpapers`, `verslagen`, `initiatiefnotas`, `amvbs`, `petities`, `kalender` (ontwerpen en consultaties), `kalendercheck` en `adviescheck` (geheugen van de pipeline), `plenair` (de dinsdagen: vragenuur, stemmingen, regeling van werkzaamheden, met video op Debat Direct), `meta` | alleen script |
 | `data/debatten.json` | Samenvattingen van debatten | Claude |
 | `data/recessen.json` | Recessen van de Kamer (van en tot met; Agenda en vervaldatum van aangehouden moties en aangevraagde debatten) | Claude |
 | `data/agenda.json` | Eigen mijlpalen met bron en citaat (zie "Eigen mijlpalen") | Claude |
@@ -123,7 +124,7 @@ Bij "werk de checker bij" (of "werk MilieuRadar bij"):
    zekere koppelingen (de brief noemt de toezegging of het debat en levert precies wat is toegezegd) in `data/toezeggingen.json`;
    een aankondiging of gedeeltelijk antwoord telt niet.
    Onderwerpen gaan vanzelf (`data/tags.json`); geen review per item. Gaat een item niet over milieubeleid: zet zijn sleutel in
-   `data/niet-relevant.json`. Mist een onderwerp vaak: pas een regel in `data/tags.json` aan en draai `node tests/regelstest.js`.
+   `data/niet-relevant.json`. Kijk ook of er in `data/tk/kalender.json` nieuwe ontwerpen staan die er niet horen of al als wetsvoorstel of AMvB op de site staan (sleutel `kalender:<id>`). Mist een onderwerp vaak: pas een regel in `data/tags.json` aan en draai `node tests/regelstest.js`.
 4. Eigen mijlpalen (zie "Eigen mijlpalen"): werk de meldingen onder "Mijlpalen" in het issue af en draai
    `python3 pipeline/mijlpaalkandidaten.py <datum van bijgewerkt in data/agenda.json>`; zet alleen wat aan de regel voldoet in `data/agenda.json`.
    - Publiceert de Kamer nieuwe recesdata (tweedekamer.nl/debat_en_vergadering/recessen): zet ze in `data/recessen.json`.

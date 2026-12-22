@@ -33,7 +33,7 @@
     meta: ["data/tk/meta.json", {}],
     stemmingen: ["data/tk/stemmingen.json", {}],
     wetstukken: ["data/tk/wetstukken.json", {}],
-    ...Object.fromEntries(["zaken", "activiteiten", "stukken", "toezeggingen", "begrotingen", "verzoeken", "positionpapers", "verslagen", "initiatiefnotas", "amvbs", "petities", "plenair"].map((n) => [n, [`data/tk/${n}.json`, []]])),
+    ...Object.fromEntries(["zaken", "activiteiten", "stukken", "toezeggingen", "begrotingen", "verzoeken", "positionpapers", "verslagen", "initiatiefnotas", "amvbs", "petities", "plenair", "kalender"].map((n) => [n, [`data/tk/${n}.json`, []]])),
   };
   async function init() {
     // shortcut: alle data in één keer (17 dec 2026: ~14 MB, ~1,9 MB met gzip, alles parsen ~40 ms); per pagina laden pas
@@ -535,7 +535,7 @@
         <p>Deze site volgt het Nederlandse milieubeleid in de Tweede Kamer: van wetsvoorstellen, moties en stemmingen tot Kamerbrieven, Kamervragen, begrotingen en rapporten. Alle fracties krijgen evenveel ruimte en er staat geen eigen oordeel op.</p>
         <h3>Hoe het werkt</h3>
         <ul>
-          <li><b>Automatisch:</b> op werkdagen haalt een script overdag elk uur de nieuwste stukken, stemmingen en vergaderingen op uit de <a href="https://opendata.tweedekamer.nl">open data van de Tweede Kamer</a>. Stukken van de Eerste Kamer en het Staatsblad komen van <a href="https://www.officielebekendmakingen.nl">officielebekendmakingen.nl</a>. Vaste trefwoorden en Kamerstukdossiers bepalen wat over milieubeleid gaat; daardoor kan er iets ontbreken.</li>
+          <li><b>Automatisch:</b> op werkdagen haalt een script overdag elk uur de nieuwste stukken, stemmingen en vergaderingen op uit de <a href="https://opendata.tweedekamer.nl">open data van de Tweede Kamer</a>. Stukken van de Eerste Kamer en het Staatsblad komen van <a href="https://www.officielebekendmakingen.nl">officielebekendmakingen.nl</a>, ontwerpen van wetten en AMvB's van de <a href="https://wetgevingskalender.overheid.nl">Wetgevingskalender</a> en <a href="https://www.internetconsultatie.nl">internetconsultatie.nl</a>. Vaste trefwoorden en Kamerstukdossiers bepalen wat over milieubeleid gaat; daardoor kan er iets ontbreken.</li>
           <li><b>Onderwerpen en dossiers:</b> een <a href="#onderwerpen">onderwerp</a> is een indeling van milieuradar zelf, ook op basis van trefwoorden en Kamerstukdossiers. Een <a href="#dossiers">dossier</a> is de officiële indeling van de Kamer.</li>
           <li><b>Met AI:</b> Claude vat een deel van de debatten samen, op basis van automatische transcripten van <a href="https://gehoord.de/beraadslagingen">gehoord.de</a>. Daar kunnen fouten in zitten: luister na via de links en citeer de Handelingen. Claude beoordeelt ook welke bijlagen bij Kamerbrieven als <a href="#kerndocumenten/rapporten">rapport</a> op de site komen en zoekt de mijlpalen op.</li>
           <li><b>Mijlpalen:</b> verwachte consultaties, besluiten en termijnen in de <a href="#agenda">agenda</a> zijn geen eigen voorspelling. Bij elke mijlpaal staat de bron.</li>

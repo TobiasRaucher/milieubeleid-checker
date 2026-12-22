@@ -25,6 +25,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import bron
+import kalender
 import kamerstuk
 import raadvanstate
 import stukken
@@ -220,7 +221,13 @@ def main():
     # 14. initiatiefnota's (data/tk/initiatiefnotas.json; zonder items blijft het bestand weg of staan zoals het was)
     n["aantalInitiatiefnotas"] = bewaar("initiatiefnotas.json", "initiatiefnota's", initiatiefnotas, start, act_lijst)
     # 15. AMvB's uit het Staatsblad (data/tk/amvbs.json)
-    n["aantalAmvbs"] = bewaar("amvbs.json", "AMvB's", amvbs, start, sect)
+    amvb_lijst = stap("AMvB's", amvbs, start, sect, vorig=lambda: vorige("amvbs.json"))
+    stap("adviezen bij AMvB's", raadvanstate.bij_amvbs, amvb_lijst, start, uitvoer.OUT / "adviescheck.json",
+         vorig=lambda: vul_veld(amvb_lijst, "amvbs.json", "id", "advies"))
+    n["aantalAmvbs"] = schrijf("amvbs.json", amvb_lijst)
+    # 15b. internetconsultaties en ontwerpen van wetten en AMvB's (data/tk/kalender.json; kalendercheck.json onthoudt de gelezen fiches)
+    n["aantalKalender"] = bewaar("kalender.json", "Wetgevingskalender", kalender.kalender, zaken_lijst, ws, stuk_lijst,
+                                 {w for a in dict(vorige("adviescheck.json")).values() for w in a["nummers"]}, sect, weg, uitvoer.OUT / "kalendercheck.json")
     # 16. petitie-aanbiedingen (data/tk/petities.json)
     n["aantalPetities"] = bewaar("petities.json", "petities", petities, start)
     # 17. de dinsdagen in de plenaire zaal (data/tk/plenair.json); oud: de video's van de vorige run
@@ -234,7 +241,7 @@ def main():
         "uitgesloten": uitgesloten,
         "teksten": teksten_telling,
         "fouten": FOUTEN,
-        "bron": "Tweede Kamer open data (gegevensmagazijn.tweedekamer.nl); Eerste Kamer en Staatsblad via officielebekendmakingen.nl",
+        "bron": "Tweede Kamer open data (gegevensmagazijn.tweedekamer.nl); Eerste Kamer en Staatsblad via officielebekendmakingen.nl; ontwerpen via de Wetgevingskalender en internetconsultatie.nl",
     })
     log(f"Klaar: {len(zaken_lijst)} zaken, {len(act_lijst)} activiteiten, {len(FOUTEN)} fouten")
 

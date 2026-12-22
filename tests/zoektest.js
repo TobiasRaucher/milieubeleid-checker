@@ -8,7 +8,7 @@ const lees = (p) => JSON.parse(fs.readFileSync(path.join(__dirname, "..", p), "u
 const D = {
   debatten: lees("data/debatten.json").debatten, zaken: lees("data/tk/zaken.json"),
   stukken: lees("data/tk/stukken.json"), verzoeken: lees("data/tk/verzoeken.json"), activiteiten: lees("data/tk/activiteiten.json"), agenda: lees("data/agenda.json").items, toezeggingen: lees("data/tk/toezeggingen.json"),
-  kerndocumenten: lees("data/kerndocumenten.json"), begrotingen: lees("data/tk/begrotingen.json"), rapporten: lees("data/rapporten.json"), teksten: lees("data/tk/teksten.json"),
+  kerndocumenten: lees("data/kerndocumenten.json"), begrotingen: lees("data/tk/begrotingen.json"), rapporten: lees("data/rapporten.json"), kalender: lees("data/tk/kalender.json"), teksten: lees("data/tk/teksten.json"),
   T: T.maak(lees("data/tags.json")),
 };
 const z = Z.maak(D, lees("data/zoeksynoniemen.json"));
@@ -107,7 +107,7 @@ for (const [q, test] of SOORT_TESTS) {
 const TH = T.tagsVoor(D.T, D);
 const getagd = D.zaken.find((x) => TH.zaak(x).length);
 // documentsoorten: één lijst (tags.js); daarbuiten alleen vergaderingen, eigen mijlpalen en toezeggingen
-const SOORTEN = ["Wetsvoorstel", "Amendement", "Motie", "Kabinetsplan", "Begroting", "Kamerbrief", "Kamervraag", "Commissievraag", "Rapport", "Wet", "Rechtspraak", "Schriftelijk overleg", "Dossier"];
+const SOORTEN = ["Wetsvoorstel", "AMvB", "Amendement", "Motie", "Kabinetsplan", "Begroting", "Kamerbrief", "Kamervraag", "Commissievraag", "Rapport", "Wet", "Rechtspraak", "Schriftelijk overleg", "Dossier"];
 const extra = [
   ["documentsoorten volgens de lijst", () => z.docs.filter((d) => !["agenda", "debatten", "toezeggingen"].includes(d.cat)).every((d) => SOORTEN.includes(d.soort.replace(/, Eerste Kamer$/, "")))],
   ["zoekresultaat heeft dezelfde onderwerpen als de site", () => { const r = z.zoek(getagd.nummer).resultaten.find((x) => x.doc.id === "zaak:" + getagd.nummer); return r && r.doc.tags.join() === TH.zaak(getagd).join(); }],
@@ -125,6 +125,7 @@ const extra = [
   ["tikfout in één woord blijft werken", () => z.zoek("stiksof water").resultaten.length > 0],
   // synoniemen tellen één keer: een stuk met kernenergie in de titel staat in de top 10
   // een exact nummer zet zijn item voorop: Kamerstuk van een wetsvoorstel, zaak, document
+  ["ontwerp uit de Wetgevingskalender", () => D.kalender.filter((x) => !x.kamerstuk).slice(0, 5).every((x) => z.zoek(x.id).resultaten[0]?.doc.link === `#${x.soort === "Wet" ? "wetgeving" : "amvbs"}/${x.id}`)],
   ["Kamerstuk 37052 -> wetsvoorstel", () => { const r = z.zoek("37052").resultaten[0]; return r?.exact && r.doc.link === "#wetgeving/37052"; }],
   ["\"Kamerstuk 37 052\" zoals de Kamer het schrijft", () => { const r = z.zoek("Kamerstuk 37 052").resultaten[0]; return r?.exact && r.doc.link === "#wetgeving/37052"; }],
   ["Kamerstuk 33576 -> dossier", () => { const r = z.zoek("33576").resultaten[0]; return r?.exact && r.doc.link === "#dossiers/33576"; }],

@@ -830,6 +830,10 @@
     "woorden": ["voorhang", "ontwerp[- ]?besluit", "ontwerp-amvb", "ontwerpregeling"],
     "niet": ["kennisgeving overslaan", "verslag van"]
   },
+  "kalender": {
+    "_uitleg": "Ontwerpen van wetten en AMvB's uit de Wetgevingskalender en de feed van internetconsultatie.nl (pipeline/kalender.py). Een ontwerp telt met een trefwoord van een sector, met een onderwerp 'Natuur en milieu' in de kalender, of met een van deze woorden (reguliere uitdrukkingen, hoofdletterongevoelig) in titel of opschrift.",
+    "trefwoorden": ["omgevingsbesluit", "activiteitenbesluit", "besluit (activiteiten|bouwwerken|kwaliteit) leefomgeving", "verzamelwet ienw"]
+  },
   "toezeggingen": {
     "_uitleg": "Toezeggingen uit het toezeggingenregister van de Tweede Kamer. Een toezegging komt in de checker als ze bij een gevolgde activiteit hoort, of als ze van een van deze ministeries is.",
     "altijdMinisteries": [

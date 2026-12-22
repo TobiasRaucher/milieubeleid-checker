@@ -1,7 +1,15 @@
 {
- "_uitleg": "Items die wel door de selectie komen maar niet over milieubeleid gaan (met de hand beoordeeld); fetch_tk.py laat ze weg. Sleutels: zaak:<zaaknummer>, stuk:<documentnummer>, verzoek:<documentnummer>.",
+ "_uitleg": "Items die wel door de selectie komen maar niet over milieubeleid gaan (met de hand beoordeeld); fetch_tk.py laat ze weg. Sleutels: zaak:<zaaknummer>, stuk:<documentnummer>, verzoek:<documentnummer>, kalender:<id uit data/tk/kalender.json>.",
  "sleutels": [
   "debat:2025A06617",
+  "kalender:WGK013002",
+  "kalender:WGK013094",
+  "kalender:WGK025515",
+  "kalender:WGK027032",
+  "kalender:WGK027143",
+  "kalender:WGK028387",
+  "kalender:WGK029111",
+  "kalender:ic-huurcommissiecn2026",
   "stuk:2025D46913",
   "stuk:2025D47267",
   "stuk:2025D49772",

@@ -169,6 +169,12 @@
         extern: isWet && !z.dossiers?.[0], uitslag: z.uitslag, tags: TH && TH.zaak(z),
       });
     }
+    // ontwerpen van wetten en AMvB's (data/tk/kalender.json): hun eigen pagina bij Wetsvoorstellen of AMvB's
+    for (const x of D.kalender || []) if (!x.kamerstuk) add({
+      id: "ontwerp:" + x.id, cat: "wetgeving", menu: "wetgeving", soort: x.soort === "Wet" ? "Wetsvoorstel" : "AMvB", ontwerp: x.soort, nummer: x.id, datum: x.datum, titel: x.titel, sectoren: x.sectoren,
+      tekst: j([x.opschrift, x.id, x.ministerie && "ministerie van " + x.ministerie]), ministerie: x.ministerie, consultatie: !!(x.link || x.stappen.start || x.stappen.eind),
+      link: `#${x.soort === "Wet" ? "wetgeving" : "amvbs"}/${x.id}`, extern: false,
+    });
     // de rij van een stuk op Kamerbrieven of Kamervragen (een vraag en haar antwoorden delen één rij)
     const rij = MRRegels.stukRij(D.stukken || []);
     for (const x of D.stukken || []) {
@@ -250,6 +256,7 @@
     [["rondetafelgesprek", "rondetafelgesprekken", "rondetafel"], "rondetafelgesprekken", (d) => /Rondetafel/.test(d.soort)],
     [["debat", "debatten", "vergadering", "vergaderingen"], "vergaderingen", (d) => d.cat === "debatten"],
     [["wetsvoorstel", "wetsvoorstellen"], "wetsvoorstellen", (d) => /^Wetsvoorstel/.test(d.soort)],
+    [["internetconsultatie", "internetconsultaties", "consultatie", "consultaties"], "internetconsultaties", (d) => d.consultatie],
     [["dossier", "dossiers"], "dossiers", (d) => d.cat === "dossiers"],
     [["agenda"], "agenda", (d) => d.cat === "agenda"],
     [["toezegging", "toezeggingen"], "toezeggingen", (d) => d.cat === "toezeggingen"],

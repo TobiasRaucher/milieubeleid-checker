@@ -292,7 +292,7 @@ a.tag:hover { text-decoration: underline; text-underline-offset: 3px; }
 .status .dot { width: 8px; height: 8px; border-radius: 50%; flex: none; background: var(--card); box-shadow: inset 0 0 0 2px var(--muted); } /* ingetrokken, vervallen: open stip (de lichte grijze haalde 2,3:1) */
 .status.aangenomen .dot, .status.afgedaan .dot { background: var(--good); box-shadow: none; }
 .status.aangehouden .dot, .status.in-behandeling .dot, .status.openstaand .dot,
-.status.schriftelijke-ronde .dot, .status.debat .dot, .status.stemming-Tweede-Kamer .dot { background: var(--warning); box-shadow: none; }
+.status:is(.in-consultatie, .in-voorbereiding, .bij-Raad-van-State, .advies-uitgebracht) .dot, .status.schriftelijke-ronde .dot, .status.debat .dot, .status.stemming-Tweede-Kamer .dot { background: var(--warning); box-shadow: none; }
 .status.verworpen .dot { background: var(--bad); box-shadow: none; }
 .status.uit-samenvatting { color: var(--muted); }
 /* label: een woord met betekenis naast een titel (samenvatting, eerstvolgend, kort). Tekst, geen vlak. */
@@ -586,9 +586,10 @@ tr.detail.weg { animation: uitgang var(--d-kort) var(--ease) both; pointer-event
 /* pagina per wetsvoorstel (#wetgeving/<Kamerstuk>): kop, fase, links, dan de tijdlijn per dag (datum links, oudste boven) */
 .wp-titel { max-width: var(--leesbreedte); }
 .deel { display: inline-flex; gap: 8px; min-width: 192px; } /* plaats voor een uitgeschoven knop: anders springt hij aan het eind van een regel naar de volgende, onder de muis vandaan */
+.mlinks .deel { width: 0; min-width: 0; } /* in een knoppenrij rechts ruimte genoeg: telt niet mee voor de regel, dus springt nooit naar een volgende */
 .wp-meta .deel { justify-content: flex-end; margin-left: auto; } /* rechts op de regel onder de titel */
 /* knop met alleen een icoon; het woord schuift eruit bij aanwijzen of focus, en blijft leesbaar voor een schermlezer. Uitzondering op "geen breedte animeren", zie DESIGN.md. */
-.knop.schuif { gap: 0; min-width: var(--h-klein); padding: 0 8px; }
+.knop.schuif { flex: none; gap: 0; min-width: var(--h-klein); padding: 0 8px; }
 .schuif-woord { display: grid; grid-template-columns: 0fr; white-space: nowrap; opacity: 0; transition: grid-template-columns var(--d-menu) var(--ease), opacity var(--d-menu) var(--ease); }
 .schuif-woord > span { min-width: 0; overflow: hidden; text-indent: 8px; }
 .knop.schuif:is(:hover, :focus-visible) .schuif-woord { grid-template-columns: 1fr; opacity: 1; }
