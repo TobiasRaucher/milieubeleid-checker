@@ -372,7 +372,9 @@
     const breed = Math.min(body.clientWidth - 48, 860);
     body.innerHTML = `<div class="dv-paginas"><div class="dv-pagina dv-laden" role="status" style="--w:${breed}px;--h:${Math.round(breed * 297 / 210)}px">Document laden</div></div>`;
     body.focus({ preventScroll: true });
-    const fout = () => { if (token === viewerToken) body.innerHTML = `<div class="dv-fout"><p>Het document kon hier niet worden getoond.</p><p>${extLink(dnr ? DOWNLOAD_URL(dnr) : DOC_URL(doc), "Download het bestand")}${link ? ` of ${extLink(link, "bekijk het op tweedekamer.nl")}` : ""}.</p></div>` };
+    const fout = (melding) => { if (token === viewerToken) body.innerHTML = `<div class="dv-fout" role="status"><p>${melding}</p><p>${extLink(dnr ? DOWNLOAD_URL(dnr) : DOC_URL(doc), "Download het bestand")}${link ? ` of ${extLink(link, "bekijk het op tweedekamer.nl")}` : ""}.</p></div>` };
+    // de server van de Kamer geeft bij een storing geen fout maar helemaal geen antwoord; komt het document alsnog, dan vervangt het de melding
+    const wacht = setTimeout(() => fout("De documentserver van de Tweede Kamer reageert nu traag of niet."), 8000);
     try {
       if (bestand === "DOCX") {
         if (!window.JSZip) await laadScript("assets/vendor/jszip.min.js");
@@ -419,7 +421,9 @@
       dlg.addEventListener("close", () => { io.disconnect(); pdf.destroy(); }, { once: true });
     } catch (e) {
       console.warn("Document niet getoond:", e);
-      fout();
+      fout("Het document kon hier niet worden getoond.");
+    } finally {
+      clearTimeout(wacht);
     }
   }
   document.addEventListener("click", (e) => {

@@ -173,6 +173,7 @@ Rondetafelgesprekken, hoorzittingen, technische briefings en gesprekken (`GESPRE
 Knoppen "Bekijk het origineel", "Lees de brief", "Lees de vragen", "Lees het antwoord" (`docKnop()`) en documentlinks in lijsten
 (`docRegel()`, sinds 24 nov 2026: bijlagen, antwoorden, uitstel, eerdere edities, stukken van een wet; met het woord Download als link ernaast) openen een venster (`toonDocument()`): pdf met pdf.js, Word met docx-preview en JSZip (beide in `vendor/`, pas geladen bij openen),
 rechtstreeks uit het gegevensmagazijn (`Document/<docId>/resource`; CORS staat open, een iframe niet). Tijdens het laden staat er een leeg A4-blad (`.dv-laden`).
+Die server geeft bij een storing geen antwoord (22 dec 2026): na 8 seconden staat er een melding met downloadlink naar tweedekamer.nl (die werkt dan nog, maar heeft geen CORS); komt het document alsnog, dan vervangt het de melding.
 Word (sinds 24 nov 2026, `DOCX_OPTIES`, `docxVooraf()`, `wordGrafiek()`, `docxHerstel()`, `wordExtra()`): lettertype, grootte, vet, cursief, onderstreept en uitlijning
 uit het document. `docxVooraf()` haalt vóór het tekenen het eastAsia-lettertype weg (docx-preview gebruikt dat als gewoon lettertype) en
 vervangt grafieken door een merkteken; `wordGrafiek()` tekent die als svg (alleen lijngrafieken). `kopVooraf()` zet merktekens bij paginanummers en zwevende kaders (briefhoofd);
