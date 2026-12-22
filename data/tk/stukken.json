@@ -1,5 +1,34 @@
 [
  {
+  "id": "2026D68580",
+  "docId": "9c9e7208-6f05-4363-9d4e-149753342119",
+  "bestand": "DOCX",
+  "soort": "Schriftelijke vragen",
+  "datum": "2026-12-22",
+  "titel": null,
+  "onderwerp": "Het bericht 'Woningkopers Lisse mogen niet klagen over Schiphol en bollenteelt'",
+  "zaak": "2026Z29336",
+  "ministerie": "Infrastructuur en Waterstaat",
+  "ondertekenaar": "A.W.H. Bertram",
+  "functie": "staatssecretaris van Infrastructuur en Waterstaat",
+  "kamerstuk": null,
+  "dossiers": [],
+  "sectoren": [
+   "ruimte-mobiliteit"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/kamervragen/detail?id=2026Z29336&did=2026D68580",
+  "ministeries": [
+   "Infrastructuur en Waterstaat"
+  ],
+  "indieners": [
+   {
+    "naam": "A. Zalinyan",
+    "fractie": "PRO",
+    "relatie": "Eerste ondertekenaar"
+   }
+  ]
+ },
+ {
   "id": "2026D68564",
   "docId": "e3cca1f4-9e6b-468e-a496-ff0e01002228",
   "bestand": "DOCX",
@@ -3894,14 +3923,20 @@
   "bestand": "DOCX",
   "soort": "Brief regering",
   "datum": "2026-12-07",
-  "titel": null,
+  "titel": "Natuurbeleid",
   "onderwerp": "Rapport Doelbereik stikstofgevoelige natuur beschermd onder de Vogel- en Habitatrichtlijn",
   "zaak": "2026Z27674",
   "ministerie": "Landbouw, Visserij, Voedselzekerheid en Natuur",
   "ondertekenaar": "J. van Essen",
   "functie": "minister van Landbouw, Visserij, Voedselzekerheid en Natuur",
-  "kamerstuk": null,
-  "dossiers": [],
+  "kamerstuk": "33576-587",
+  "dossiers": [
+   {
+    "nummer": 33576,
+    "toevoeging": null,
+    "titel": "Natuurbeleid"
+   }
+  ],
   "sectoren": [
    "natuur-stikstof-landbouw"
   ],
@@ -4872,7 +4907,7 @@
  {
   "id": "2026D62901",
   "docId": "1fec327c-2480-48dd-9da5-5e02ee45cf40",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "soort": "Antwoord schriftelijke vragen",
   "datum": "2026-12-02",
   "titel": null,
