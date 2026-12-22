@@ -2,7 +2,7 @@
    en opzoeken van zaken. Gebruikt door app.js en de paginabestanden (tabel.js, agenda.js, zoekpagina.js, document.js, moties.js, wetgeving.js, documenten.js, kerndocumenten.js); laadt na tags.js. */
 (function () {
   "use strict";
-  const { dagNL, sortKey, achternaam, lijstHref, onderwerpHref, onthoud, korteTitel, kamerstuk, dossierTitel } = window.MRTags;
+  const { dagNL, sortKey, achternaam, lijstHref, onderwerpHref, onthoud, korteTitel, kamerstuk, dossierTitel, typeNaam } = window.MRTags;
   // data, T (tags en thema's), TH (tags per item) en regels (MRRegels.maak) worden in init() van app.js gezet
   const S = { data: null, T: null, TH: null, regels: null, zoekMax: 30, zoekKomendAlles: false };
   const $ = (sel, el = document) => el.querySelector(sel);
@@ -67,8 +67,7 @@
     chevron: '<path d="m6 9 6 6 6-6"/>', pijlop: '<path d="m5 12 7-7 7 7"/><path d="M12 19V5"/>', pijlneer: '<path d="M12 5v14"/><path d="m19 12-7 7-7-7"/>',
     pijlrechts: '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>', vink: '<path d="M20 6 9 17l-5-5"/>',
     kopieer: '<rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
-    citeer: '<path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/><path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/>',
-    deel: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4"/><path d="m15.4 6.5-6.8 4"/>' };
+    citeer: '<path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/><path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/>' };
   const ico = (n) => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${ICO[n]}</svg>`;
   async function load(path, fallback) {
     try {
@@ -219,13 +218,17 @@
   const onderwerpZin = (z) => hoofd(korteTitel(z).replace(/\s+/g, " "));
   const onderwerpKlein = (z) => klein(korteTitel(z).replace(/\s+/g, " "));
 
-  // Kopieer link, Kopieer verwijzing en Delen (alleen als de browser delen kent): href is het vaste adres van het stuk (#moties/<zaak>), verwijzing de tekst om te citeren
-  const deelKnoppen = (href, verwijzing = "") => {
-    const url = esc(location.origin + location.pathname + href);
-    // alleen het icoon; bij aanwijzen of focus schuift het woord eruit (Tobias, 22 dec 2026)
-    const knop = (doe, woord) => `<button type="button" class="knop licht schuif" data-deel="${doe}" ${doe === "citeer" ? `data-tekst="${esc(verwijzing)}"` : `data-url="${url}"`}>${ico(doe)}<span class="schuif-woord"><span>${woord}</span></span></button>`;
-    return `<span class="deel">${knop("kopieer", "Kopieer link")}${verwijzing ? knop("citeer", "Kopieer verwijzing") : ""}${navigator.share ? knop("deel", "Delen") : ""}</span>`;
-  };
+  // "Commissiedebat: Klimaat", maar "Tweeminutendebat Kernenergie" niet dubbel
+  const vergaderNaam = (a) => { const t = typeNaam(a.Soort), o = String(a.Onderwerp || "").trim(); return o && !o.toLowerCase().startsWith(t.toLowerCase()) ? `${t}: ${o}` : o || t; };
+  const vergaderVerwijzing = (a) => `${vergaderNaam(a)}, ${fmtKort(dagNL(new Date(a.Datum)))}, activiteit ${a.Nummer}`;
+
+  // Kopieer verwijzing en Kopieer link, altijd met het woord erbij (Tobias, 22 dec 2026): href is het vaste adres van het stuk (#moties/<zaak>), verwijzing de tekst om te citeren
+  const deelKnop = (doe, woord, data) => `<button type="button" class="knop licht" data-deel="${doe}" ${data}>${ico(doe)}<span>${woord}</span></button>`;
+  const citeerKnop = (verwijzing) => deelKnop("citeer", "Kopieer verwijzing", `data-tekst="${esc(verwijzing)}"`);
+  const deelKnoppen = (href, verwijzing) => `<span class="deel">${citeerKnop(verwijzing)}${deelKnop("kopieer", "Kopieer link", `data-url="${esc(location.origin + location.pathname + href)}"`)}</span>`;
+  // mlinks() (document.js) laat in de knoppenrij een plek open voor die twee: na de knoppen van MilieuRadar, voor de andere links
+  const DEEL_PLEK = "<!--deel-->";
+  const metDeel = (html, href, verwijzing) => html.replace(DEEL_PLEK, () => deelKnoppen(href, verwijzing));
   // op de telregel boven een lijst: de link naar de lijst zoals hij nu gefilterd is, zonder de rijen die toevallig openstaan
   const LIJST_LINK = `<button type="button" class="linkknop" data-deel="lijst">Kopieer link</button>`;
   const lijstAdres = () => location.href.replace(/([?&])open=[^&]*&?/, "$1").replace(/[?&]$/, "");
@@ -235,6 +238,8 @@
   document.body.append(MELDING);
   let _meldingTimer = null;
   function meld(html, ms) {
+    const laag = document.querySelector("dialog[open]") || document.body; // een open documentvenster ligt boven de pagina
+    if (MELDING.parentNode !== laag) laag.append(MELDING);
     MELDING.innerHTML = html;
     MELDING.classList.add("aan");
     clearTimeout(_meldingTimer);
@@ -252,10 +257,8 @@
   }
   document.addEventListener("click", (e) => {
     const b = e.target.closest("[data-deel]");
-    if (!b) return;
-    if (b.dataset.deel === "deel") navigator.share({ title: document.title, url: b.dataset.url }).catch(() => {}); // AbortError: gebruiker sloot het venster
-    else kopieer(b);
+    if (b) kopieer(b);
   });
 
-  window.MRKern = Object.assign(K, { deelKnoppen, LIJST_LINK, dossierRegel, S, minKort, $, esc, MAANDEN_KORT, MAANDEN, VANDAAG, NIEUW_VANAF, grensIndex, termijn, WEEKDAGEN, GRENS_LABEL, fmtDatum, fmtKort, fmtDag, dagKop, bronSpan, fmtTijdstip, nl, hoofd, klein, ico, sortKey, load, uitslagPill, uniek, soortTag, extLink, zaakVanNr, actVanNr, verslagVan, ppVanId, ppBij, minderBeweging, opsomming, telwoord, gaatOverHtml, detailKader, lijstBlok, per, dagKort, stemStatus, tagChip, tagChips, opAgenda, samStempel, statusPill, onthoud, laadTeksten, motiesEnAmendementen, vervangenDoor, eerdereVersies, isVervangen, versieLink, eersteIndiener, naamFractie, indienerKort, APPRECIATIES, appreciatie, stukHref, wetsvoorstellenTK, wetNr, onderwerpZin, onderwerpKlein });
+  window.MRKern = Object.assign(K, { deelKnoppen, citeerKnop, DEEL_PLEK, metDeel, vergaderNaam, vergaderVerwijzing, LIJST_LINK, dossierRegel, S, minKort, $, esc, MAANDEN_KORT, MAANDEN, VANDAAG, NIEUW_VANAF, grensIndex, termijn, WEEKDAGEN, GRENS_LABEL, fmtDatum, fmtKort, fmtDag, dagKop, bronSpan, fmtTijdstip, nl, hoofd, klein, ico, sortKey, load, uitslagPill, uniek, soortTag, extLink, zaakVanNr, actVanNr, verslagVan, ppVanId, ppBij, minderBeweging, opsomming, telwoord, gaatOverHtml, detailKader, lijstBlok, per, dagKort, stemStatus, tagChip, tagChips, opAgenda, samStempel, statusPill, onthoud, laadTeksten, motiesEnAmendementen, vervangenDoor, eerdereVersies, isVervangen, versieLink, eersteIndiener, naamFractie, indienerKort, APPRECIATIES, appreciatie, stukHref, wetsvoorstellenTK, wetNr, onderwerpZin, onderwerpKlein });
 })();

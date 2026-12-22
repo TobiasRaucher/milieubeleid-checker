@@ -3,7 +3,7 @@
    De items komen uit MRRegels (S.regels.tijdlijn); filters zoals de tabellen (assets/tabel.js). Laadt na tabel.js. */
 (function () {
   "use strict";
-  const { S, $, LIJST_LINK, esc, VANDAAG, MAANDEN_KORT, WEEKDAGEN, fmtDatum, fmtKort, dagKop, bronSpan, nl, hoofd, uitslagPill, soortTag, extLink, zaakVanNr, actVanNr, verslagVan, ppVanId, ppBij, minderBeweging, opsomming, telwoord, gaatOverHtml, stemStatus, tagChips, samStempel, statusPill, onthoud, indienerKort, eersteIndiener, naamFractie, appreciatie, stukHref, dagKort } = window.MRKern;
+  const { S, $, LIJST_LINK, esc, VANDAAG, MAANDEN_KORT, WEEKDAGEN, fmtDatum, fmtKort, dagKop, bronSpan, nl, hoofd, uitslagPill, soortTag, extLink, zaakVanNr, actVanNr, verslagVan, ppVanId, ppBij, minderBeweging, opsomming, telwoord, gaatOverHtml, stemStatus, tagChips, samStempel, statusPill, onthoud, indienerKort, eersteIndiener, naamFractie, appreciatie, stukHref, dagKort, deelKnoppen, vergaderVerwijzing } = window.MRKern;
   // tijd van een agendaregel: een bereik "10:00–14:00"; een inbrengtermijn ("tot 14:00" in de regels) leest als "uiterlijk 14:00"
   const tijdTekst = (i) => (i.tijd || "").startsWith("tot ") ? "uiterlijk " + i.tijd.slice(4) : (i.tijd || "") + (i.tijd && i.eind ? "–" + i.eind : "");
   const tijdHtml = (i) => (i.tijd || "").startsWith("tot ") ? `<span class="tl-pre">uiterlijk</span> ${esc(i.tijd.slice(4))}`
@@ -263,6 +263,7 @@
     if (!ids.length && a.Datum && dagNL(new Date(a.Datum)) === VANDAAG && !a.Besloten && !/^Inbreng/.test(a.Soort)) return extLink("https://gehoord.de/beraadslagingen", "Debatten van vandaag op gehoord.de");
     return ids.map((g, i) => extLink(`https://gehoord.de/beraadslagingen/${g}`, `Transcript op gehoord.de${ids.length > 1 ? `, deel ${i + 1}` : ""}`)).join("");
   };
+  const vergaderKnoppen = (a) => (a.Nummer ? deelKnoppen(`#agenda/a-${encodeURIComponent(a.Nummer)}`, vergaderVerwijzing(a)) : "");
   // officieel verslag (data/tk/verslagen.json), net als de besluitenlijst een regel in de voet
   const verslagRegel = (a) => {
     const v = verslagVan(a);
@@ -294,7 +295,7 @@
       const ppSec = ppSectie(ppLos(a));
       const zij = `${deelnemers ? `<section><h4>Deelnemers</h4><div class="deelnemers">${deelnemers}</div></section>` : ""}`;
       return `${!inhoud && !ppSec ? `<div class="deelnemers">${deelnemers}</div>` : zij ? `<div class="sam-raster"><div class="sam-hoofd">${inhoud}${ppSec}</div><div class="sam-zij">${zij}</div></div>` : `<div>${inhoud}${ppSec}</div>`}
-          <div class="uitvoet">${a.besluitenlijst ? docRegel(a.besluitenlijst, "Besluitenlijst") : ""}${verslagRegel(a)}${a.zaal && commissieNaam(a) !== "Plenaire vergadering" ? `<span>Zaal: ${esc(a.zaal)}</span>` : ""}${alsKnop(`${url ? extLink(url, "Bekijk op tweedekamer.nl") : ""}${transcript}`)}</div>`;
+          <div class="uitvoet">${a.besluitenlijst ? docRegel(a.besluitenlijst, "Besluitenlijst") : ""}${verslagRegel(a)}${a.zaal && commissieNaam(a) !== "Plenaire vergadering" ? `<span>Zaal: ${esc(a.zaal)}</span>` : ""}${vergaderKnoppen(a)}${alsKnop(`${url ? extLink(url, "Op tweedekamer.nl") : ""}${transcript}`)}</div>`;
     }, " licht");
   }
 
@@ -393,7 +394,7 @@
         ${blok("Agendapunten", agendapunten)}
         ${blok("Deelnemers", deelnemers ? `<div class="deelnemers">${deelnemers}</div>` : "")}
         </div></div>
-        <div class="uitvoet">${verslagRegel({ Nummer: d.activiteit })}${alsKnop(`${url ? extLink(url, "Bekijk op tweedekamer.nl") : ""}${d.bron ? extLink(d.bron, "Transcript op gehoord.de") : ""}`)}</div>`;
+        <div class="uitvoet">${verslagRegel({ Nummer: d.activiteit })}${vergaderKnoppen(a)}${alsKnop(`${url ? extLink(url, "Op tweedekamer.nl") : ""}${d.bron ? extLink(d.bron, "Transcript op gehoord.de") : ""}`)}</div>`;
   }
 
   // Wat elk soort item (i.soort, regels.js) op de Agenda doet; een nieuw soort is een regel hier:

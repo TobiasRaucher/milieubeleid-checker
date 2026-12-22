@@ -35,7 +35,7 @@
   }).filter((o) => o.rijen.length);
 
   const DOSSIER_DEF = {
-    tab: "dossiers", eenheid: "dossiers", knopLabel: "Details", pagina: (d) => href(d.nr),
+    tab: "dossiers", eenheid: "dossiers", knopLabel: "Details", pagina: (d) => href(d.nr), verwijzing: (d) => `${d.titel}, Kamerstuk ${d.nr}`,
     rijen: () => [...S.regels.dossiers().values()].filter((d) => !d.wet),
     datum: (d) => d.laatste, sleutel: (d) => d.nr,
     zoektekst: (d) => `${d.titel} ${d.officieel} ${d.nr}`,
@@ -62,7 +62,7 @@
     const def = actief && { ...actief.def, rijen: () => actief.rijen, adres: `dossiers/${encodeURIComponent(nr)}`, vast: `type=${actief.param}` };
     const kop = `${terug}
       <h1 class="wp-titel">${esc(d.titel)}</h1>
-      <p class="wp-meta"><span>Kamerstuk <span class="mono">${esc(nr)}</span></span><span>laatste bestand ${fmtKort(d.laatste)}</span>${bron(d)}${tagChips(S.TH.dossier(d))}${deelKnoppen(href(nr))}</p>`;
+      <p class="wp-meta"><span>Kamerstuk <span class="mono">${esc(nr)}</span></span><span>laatste bestand ${fmtKort(d.laatste)}</span>${bron(d)}${tagChips(S.TH.dossier(d))}${deelKnoppen(href(nr), DOSSIER_DEF.verwijzing(d))}</p>`;
     const schak = `<nav class="schakelaar" aria-label="Onderdelen van dit dossier"><a href="${esc(href(nr))}"${actief ? "" : ' aria-current="page"'}>Tijdlijn</a>${tabs.map((o) => `<a href="${esc(href(nr, o.param))}"${o === actief ? ' aria-current="page"' : ""}>${esc(o.label)}</a>`).join("")}</nav>`;
     if (!actief) return tijdlijn(kop, schak, { nr });
     return tabelPagina(def, kop, `${esc(actief.label)} bij Kamerstuk ${esc(nr)}; dezelfde tabel als op <a href="#${def.tab}">${esc(actief.alle)}</a>.`, "Zoeken", schak);

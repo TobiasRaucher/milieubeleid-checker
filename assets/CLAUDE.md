@@ -88,7 +88,7 @@ Filters, zoekterm en volgorde staan in de URL. Regels: DESIGN.md, "Tables".
   plus "+n", alles bij muis op de cel (`tagCel()`).
 - Elke pagina heeft precies een `h1` (de paginatitel; op Agenda en Zoeken alleen voor schermlezers).
 - Kolommen: titel eerst, Onderwerp vlak voor Kamerstuk/Datum. Een klik op de rij of de titel (`rijTitel()`, tekst) klapt de details uit
-  (sinds 23 nov 2026); de bron is een knop of link in de details (`mlinks()`, één bosgroene knop per rij; de andere links worden tweede knoppen met `alsKnop()`). Elke `detail()` eindigt met `mlinks()`: `bindTabel()` zet daar de kopieerknop bij. De uitklapknop
+  (sinds 23 nov 2026); de bron is een knop of link in de details (`mlinks()`, één bosgroene knop per rij; de andere links worden tweede knoppen met `alsKnop()`). Elke `detail()` gebruikt `mlinks()`: `rijDetail()` zet daar de kopieerknoppen in (`metDeel()`). De uitklapknop
   (`button.uitklap` rechts in de titelcel, `c.titel`) is altijd zichtbaar. Alleen een wetsvoorstel heeft een titellink (eigen pagina).
 
 ## Moties en Amendementen (`#moties`, `#amendementen`)
@@ -99,15 +99,15 @@ Filters, zoekterm en volgorde staan in de URL. Regels: DESIGN.md, "Tables".
 - Eigen pagina (`#moties/<zaak>`, `#amendementen/<zaak>`, `motiePagina()`, sinds 2 dec 2026): kop zoals bij een wetsvoorstel, dan `motieDetail(z, true)`.
   `MRTags.motieHref()` gaat daarheen (Net binnen, Agenda, zoeken). Een opengeklapte rij zet zijn sleutel in het adres (`?open=`, `tabel.js`).
 - Vervolg (22 dec 2026): "Brief" met de datum van de eerste, "Geen brief na 90 dagen" of "Geen brief na 180 dagen" (`vervolgStand()` in regels.js, op de dag van vandaag; het filter 90 bevat ook 180).
-  Schrijf nooit "niet uitgevoerd": dat zegt een ontbrekende brief niet. "Kopieer verwijzing" geeft bij zo'n motie ook de feiten mee (`motieVerwijzing()`), geen kant-en-klare Kamervraag (Tobias).
+  Schrijf nooit "niet uitgevoerd": dat zegt een ontbrekende brief niet. De verwijzing noemt het ontbreken van een brief niet meer (Tobias, 22 dec 2026).
 - Filters in de werkbalk: Onderwerp, Uitslag, Vervolg, Appreciatie en Indiener (meerdere keuzes). Een rij zonder onderwerp heet
   "Geen onderwerp". Indiener telt alle indieners; GroenLinks-PvdA telt als PRO (`FRACTIE_ALIAS`).
 - Alleen Datum sorteert (pijltje rechts van het woord). Het zoekveld zoekt ook op Kamerstuknummer; elk woord moet voorkomen, in elke volgorde, zonder accenten (`bevatWoorden()` in `tags.js`, voor alle lijsten en Agenda, 22 dec 2026).
-- "Bekijk op tweedekamer.nl" in de details (`tkUrl`, via het D-nummer; zonder D-nummer een zoeklink op het zaaknummer).
-- Uitgeklapte rij (`motieDetail()`): indiendatum en indieners; de tekst links en rechts (`.md-raster`, vanaf 1080 breed; 22 dec 2026) de stemming (`stemmingBlok()`: balk met voor groen en tegen rood, voor links en tegen rechts met zetels, fracties op alfabet, uit
+- "Op tweedekamer.nl" in de details (`tkUrl`, via het D-nummer; zonder D-nummer een zoeklink op het zaaknummer).
+- Uitgeklapte rij (`motieDetail()`): indiendatum en indieners; links (`.md-raster`, vanaf 1080 breed; 22 dec 2026) de tekst, de knoppen, "Vervolg" en "Hoort bij", rechts alleen de stemming (`stemmingBlok()`: balk met voor groen en tegen rood, voor links en tegen rechts met zetels, fracties op alfabet, uit
   `besluiten[].stemmen`; een fractie die voor én tegen stemde staat in beide met "(verdeeld)"; bij een hoofdelijke stemming telt elke regel als één zetel); "Hoort bij" (`hoortBij()`: wetsvoorstel op de site, "Ingediend bij" met link naar `#agenda/a-<nummer>` (bij een
-  tweeminutendebat ook het commissiedebat); "Gestemd"/"Stemming gepland" met link naar de plenaire Stemmingen
-  (`vergaderRegels()`), alle moties bij het Kamerstuk); links naar tweedekamer.nl en OpenTK; zaak- en documentnummer als stempel onderaan.
+  tweeminutendebat ook het commissiedebat); "Stemming gepland" met link naar de plenaire Stemmingen
+  (`vergaderRegels()`), alle moties bij het Kamerstuk); zaak- en documentnummer als stempel onderaan.
 - Zonder uitslag heet het "Nog niet gestemd" (`uitslagPill()`, grijze stip; tot 2 dec 2026 "In behandeling").
 - Tekst (`tekstBlok()`/`tekstHtml()`): overwegingen in ink-2, het besluitende deel in inkt; bij een amendement eerst de
   Toelichting, de wijziging ingeklapt. `data/tk/teksten.json` wordt pas geladen als iemand een rij openklapt.
@@ -195,10 +195,10 @@ ontbreekt; voetnoten in een kaartje bij het cijfer; vanaf 3 tussenkoppen een inh
   onze besluiten, vergaderingen (`kamerstukkenVan()` plus `z.debatten` uit de pipeline) en stemmingen (`wetFase()`); afgedaan
   toont de uitslag. Ook in de zoekresultaten (`zoekStatus()`). Eerste Kamer (sinds 23 nov 2026): aangenomen door de Tweede
   Kamer en nog niet in het Staatsblad (`wetStb()`); de Eerste Kamer-stukken en de Staatsblad-publicatie staan in de tijdlijn.
-  Uitgeklapte rij: kenmerken, fasebalk met zes stappen (`WET_STAPPEN` in regels.js; index = `wetFase()` + 1; de tabelstatus `WET_FASEN` heeft dezelfde namen), "Volgende stap" (`faseBlok()`), links "Alles over dit wetsvoorstel", tweedekamer.nl, OpenTK.
+  Uitgeklapte rij: kenmerken, fasebalk met zes stappen (`WET_STAPPEN` in regels.js; index = `wetFase()` + 1; de tabelstatus `WET_FASEN` heeft dezelfde namen), "Volgende stap" (`faseBlok()`), links "Alles over dit wetsvoorstel" en tweedekamer.nl.
 - Pagina per wetsvoorstel (`#wetgeving/<Kamerstuk>`, `wetPagina()`, sinds 19 nov 2026, ontworpen met Tobias): de titel in de
   tabel, Net binnen en de zoekresultaten gaan erheen. Kop (titel, Kamerstuk, ingediend, indiener, thema's), fase, links naar
-  tweedekamer.nl en OpenTK, dan het Wetgevingsproces als tijdlijn per dag, oudste boven, per jaar onder een kop die blijft staan (met Kamerstuk en fase):
+  tweedekamer.nl, dan het Wetgevingsproces als tijdlijn per dag, oudste boven, per jaar onder een kop die blijft staan (met Kamerstuk en fase):
   - stappen in gewone taal (`wetStappen()` met `STAP_WEG`, `STAP_TEKST` in `regels.js`; `stapHtml()` tekent ze) en vergaderingen (`wetActiviteiten()`);
   - Kamerstukken uit `data/tk/wetstukken.json` (titel naar tweedekamer.nl, nummer `37052-3`, Lees);
   - moties en amendementen per stemdag (of indiendag zonder stemming) als één blok (`stemBlokken()`); een regel klapt open
@@ -213,7 +213,7 @@ ontbreekt; voetnoten in een kaartje bij het cijfer; vanaf 3 tussenkoppen een inh
   van de titelcel) en in de uitgeklapte Agenda. Naast wetten en EU-recht ook kerndocumenten
   en rapporten (`MRRegels.docDelen()`): volledige titel zonder jaar (minstens 12 tekens) of een afkorting van één woord in hoofdletters (niet `WKR`),
   naar `#kerndocumenten/<groep>?open=<id>`; een link naar de rij zelf wordt weggelaten.
-- Links via het Kamerstuknummer (`MRTags.tkUrl`); OpenTK alleen als tweede link in de details.
+- Links via het Kamerstuknummer (`MRTags.tkUrl`); geen links naar OpenTK (Tobias, 22 dec 2026).
 
 ## Agenda (`#agenda`)
 
@@ -337,10 +337,11 @@ Zie `agent_docs/zoekfunctie.md`.
 
 ## Vaste adressen en delen (sinds 15 dec 2026)
 
-- Elke rij van een tabelpagina heeft een eigen pagina `#<tab>/<sleutel>` (`itemPagina()` via `kolomPagina()` in tabel.js; `itemHref(def, z)`, of `def.pagina` bij moties, amendementen, wetsvoorstellen en Kamervragen). Kerndocumenten en Geldende wetten niet (`geenPagina`).
-- "Kopieer link" (en "Delen" als de browser dat kent; `deelKnoppen()` in kern.js) rechts op de metaregel van een eigen pagina en als laatste in de knoppenrij van een uitgeklapte rij: alleen een icoon, het woord schuift eruit bij aanwijzen of focus; `kopieer()` meldt het resultaat onder in beeld (`meld()`, 22 dec 2026).
+- Elke rij van een tabelpagina heeft een eigen pagina `#<tab>/<sleutel>` (`itemPagina()` via `kolomPagina()` in tabel.js; `itemHref(def, z)`, of `def.pagina` bij moties, amendementen, wetsvoorstellen en Kamervragen). Kerndocumenten, EU-wetgeving en Geldende wetten niet (`geenPagina`): hun vaste adres is de lijst met die rij open.
+- "Kopieer verwijzing" en "Kopieer link" (`deelKnoppen()` in kern.js, altijd met woorden; 22 dec 2026) staan in elke knoppenrij, na de eigen knoppen en voor de links naar andere sites: `mlinks()` laat er een plek voor open (`DEEL_PLEK`), `metDeel()` vult die. Op Agenda in de voet van een uitgeklapte vergadering, bij een dossier op de metaregel. `kopieer()` meldt het resultaat onder in beeld (`meld()`). Geen knop "Delen" (Tobias).
 - Interne links (Net binnen, zoeken, Agenda) blijven de rij in de lijst openen (`?open=`; Tobias, 15 dec 2026). Geen uitlegzin per soort onder de titel (geprobeerd en weg, 15 dec 2026).
 - Boven elke tabel, achter het aantal (22 dec 2026): "Kopieer link" (`LIJST_LINK`: het adres met de filters, zonder `open=`; `lijstAdres()`) en "Download CSV" (`tabelCsv()` in tabel.js:
   de rijen zoals gefilterd en gesorteerd, met de kolommen uit de definitie; een filter met `csv` geeft zijn eigen tekst, zoals alle indieners). Op Agenda alleen "Kopieer link", zodra er een filter aan staat.
-- "Kopieer verwijzing" (22 dec 2026): een definitie met `verwijzing(z)` krijgt de knop (`deelKnoppen(href, verwijzing)`). Moties, amendementen en wetsvoorstellen via `MRTags.verwijzing()`
-  ("Motie-Huidekooper c.s., Kamerstuk 21501-08, nr. 1070"; de namen komen uit de titel), brieven en vragen via `stukVerwijzing()` in documenten.js.
+- Elke definitie heeft `verwijzing(z)`, altijd wie of wat, titel, datum, officieel nummer en verder niets (22 dec 2026); een nieuwe tabel ook (de CSV en de knop gebruiken hem). Moties, amendementen, wetsvoorstellen en ontwerpen via `MRTags.verwijzing()`
+  ("Motie-Huidekooper c.s., Kamerstuk 21501-08, nr. 1070"; de namen komen uit de titel), kerndocumenten, wetten, uitspraken en EU-wetten via `MRTags.kdVerwijzing()`, brieven, vragen en antwoorden via `stukVerwijzing()` en `stukCitaat()` in documenten.js, vergaderingen via `vergaderVerwijzing()` in kern.js.
+  Het documentvenster heeft de knop ook: `verwijzing` in het object voor `docKnop()`/`docRegel()` (bijlagen, antwoorden, adviezen, eerdere edities), anders die van de rij, anders titel en documentnummer.

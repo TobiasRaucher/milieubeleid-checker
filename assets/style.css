@@ -557,10 +557,11 @@ tr.detail.weg { animation: uitgang var(--d-kort) var(--ease) both; pointer-event
 /* uitgeklapte rij: kenmerken, stemming (verhouding en fracties), links; drie groepen, alleen neutrale tinten */
 .mdetail { display: grid; gap: 24px; font-size: var(--t-16); line-height: 26px; color: var(--muted); } /* lopende tekst (15), zoals de rij zelf (Tobias, 19 nov 2026) */
 .mdetail p { margin: 0; }
-/* motie of amendement: tekst links, stemming en Hoort bij rechts, als het blok er breed genoeg voor is (niet op de pagina van een wetsvoorstel) */
+/* motie of amendement: tekst met knoppen, Vervolg en Hoort bij links, de stemming rechts, als het blok er breed genoeg voor is (niet op de pagina van een wetsvoorstel) */
 .mdetail:has(> .md-raster) { container-type: inline-size; }
 .md-raster, .md-raster > div { display: grid; gap: 24px; align-content: start; }
-@container (min-width: 1080px) { .md-raster { grid-template-columns: minmax(0, var(--leesbreedte)) minmax(0, 1fr); column-gap: 48px; } }
+@container (min-width: 1080px) { .md-raster { grid-template-columns: minmax(0, var(--leesbreedte)) minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 48px; } .md-raster > :nth-child(2) { grid-area: 1 / 2 / span 2; } }
+.md-raster .mlinks { padding: 0 0 24px; border-top: 0; border-bottom: 1px solid var(--line); } /* de lijn onder de knoppen: ze horen bij de tekst */
 .mdetail .peil { margin-bottom: 8px; }
 .mstemming { display: grid; gap: 8px; }
 .mtelling { color: var(--ink); font-weight: 500; font-variant-numeric: tabular-nums; }
@@ -586,15 +587,8 @@ tr.detail.weg { animation: uitgang var(--d-kort) var(--ease) both; pointer-event
 .wf-datum { display: block; font-size: var(--t-13); line-height: 18px; font-weight: 400; color: var(--muted); font-variant-numeric: tabular-nums; } /* dag onder een fase (A4, 3 dec 2026) */
 /* pagina per wetsvoorstel (#wetgeving/<Kamerstuk>): kop, fase, links, dan de tijdlijn per dag (datum links, oudste boven) */
 .wp-titel { max-width: var(--leesbreedte); }
-.deel { display: inline-flex; gap: 8px; min-width: 192px; } /* plaats voor een uitgeschoven knop: anders springt hij aan het eind van een regel naar de volgende, onder de muis vandaan */
-.deel:has([data-deel="citeer"]) { min-width: 268px; } /* "Kopieer verwijzing" is langer */
-.mlinks .deel { width: 0; min-width: 0; } /* in een knoppenrij rechts ruimte genoeg: telt niet mee voor de regel, dus springt nooit naar een volgende */
-.wp-meta .deel { justify-content: flex-end; margin-left: auto; } /* rechts op de regel onder de titel */
-/* knop met alleen een icoon; het woord schuift eruit bij aanwijzen of focus, en blijft leesbaar voor een schermlezer. Uitzondering op "geen breedte animeren", zie DESIGN.md. */
-.knop.schuif { flex: none; gap: 0; min-width: var(--h-klein); padding: 0 8px; }
-.schuif-woord { display: grid; grid-template-columns: 0fr; white-space: nowrap; opacity: 0; transition: grid-template-columns var(--d-menu) var(--ease), opacity var(--d-menu) var(--ease); }
-.schuif-woord > span { min-width: 0; overflow: hidden; text-indent: 8px; }
-.knop.schuif:is(:hover, :focus-visible) .schuif-woord { grid-template-columns: 1fr; opacity: 1; }
+.deel { display: inline-flex; flex-wrap: wrap; gap: 8px; }
+.wp-meta .deel { margin-left: auto; } /* rechts op de regel onder de titel */
 /* melding na kopiëren: onder in beeld, in het midden */
 .melding { position: fixed; left: 50%; bottom: var(--s-24); z-index: 50; display: flex; align-items: center; gap: 8px; padding: 8px 16px; background: var(--card); color: var(--ink); border: 1px solid var(--line); border-radius: var(--r-card); box-shadow: var(--schaduw-3); font-size: var(--t-16); line-height: 24px; opacity: 0; visibility: hidden; transform: translate(-50%, 8px); transition: opacity var(--d-menu) var(--ease), transform var(--d-menu) var(--ease), visibility 0s linear var(--d-menu); }
 .melding.aan { opacity: 1; visibility: visible; transform: translate(-50%, 0); transition-delay: 0s; }
@@ -652,11 +646,11 @@ dialog.docview::backdrop { background: rgba(14, 20, 17, 0); transition: backgrou
 dialog.docview[open]::backdrop { background: rgba(14, 20, 17, 0.32); }
 /* binnenkomen en weggaan langs dezelfde weg: uit de knop waarop is geklikt (--dv-oorsprong, app.js) */
 @starting-style { dialog.docview[open] { opacity: 0; transform: scale(0.96); } dialog.docview[open]::backdrop { background: rgba(14, 20, 17, 0); } }
-.dv-kop { display: flex; align-items: flex-start; gap: 24px; padding: 16px 16px 16px 24px; border-bottom: 1px solid var(--line); }
-.dv-kopt { flex: 1; min-width: 0; }
+.dv-kop { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px 24px; padding: 16px 16px 16px 24px; border-bottom: 1px solid var(--line); }
+.dv-kopt { flex: 1; min-width: calc(100% - var(--h-klein) - 24px); } /* naast de titel alleen Sluiten; de andere knoppen staan eronder (Tobias, 22 dec 2026) */
 .dv-meta { margin: 0 0 1px; font-family: var(--font-mono); font-size: var(--t-12); line-height: 16px; color: var(--muted); }
 .dv-kop h2 { margin: 0; font-size: var(--t-20); line-height: 28px; font-weight: 500; letter-spacing: var(--sp-20); }
-.dv-acties { display: flex; gap: 8px; white-space: nowrap; }
+.dv-acties { order: 1; display: flex; gap: 8px; white-space: nowrap; }
 .dv-sluit { flex: none; display: inline-flex; align-items: center; justify-content: center; width: var(--h-klein); height: var(--h-klein); border: 0; border-radius: var(--r-control); background: none; color: var(--muted); cursor: pointer; transition: background-color var(--d-kort) var(--ease), transform var(--d-kort) var(--ease); }
 .dv-sluit:hover { box-shadow: inset 0 0 0 1px var(--accent); color: var(--accent); }
 .dv-body { flex: 1; overflow: auto; padding: 24px; outline: none; }
@@ -989,7 +983,6 @@ details.thematermen > p.termen { color: var(--ink); }
   .naarboven, .naarboven.zichtbaar { transform: none; transition: opacity var(--d-kort) var(--ease), visibility 0s; }
   dialog.docview, dialog.docview[open] { transform: none !important; }
   .facet-menu, .facet[open] > .facet-menu { transform: none !important; }
-  .schuif-woord { transition: none; }
   .melding { transform: translate(-50%, 0); }
   #view.binnenkomst, tr.detail { animation: vervaag var(--d-kort) ease both !important; animation-duration: var(--d-kort) !important; }
   tr.detail.weg { animation: uitgang var(--d-kort) ease both !important; }

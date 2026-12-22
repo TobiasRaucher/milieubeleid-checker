@@ -3,10 +3,10 @@
 (function () {
   "use strict";
   const { ANTWOORD_TERMIJN, GEEN_ANTWOORD, TOEZEGGING_STATUS, dagenTot, toezeggingStand, isBrief, vraagRijen: maakVraagRijen } = window.MRRegels;
-  const { S, VANDAAG, actVanNr, dossierRegel, esc, extLink, fmtKort, hoofd, ico, indienerKort, klein, lijstBlok, naamFractie, nl, onthoud, opsomming, ppBij, samStempel, uniek, verslagVan } = window.MRKern;
+  const { S, VANDAAG, actVanNr, dossierRegel, esc, extLink, fmtKort, hoofd, ico, indienerKort, klein, lijstBlok, naamFractie, nl, onthoud, opsomming, ppBij, samStempel, uniek, vergaderVerwijzing, verslagVan } = window.MRKern;
   const { docKnop, docRegel, mlinks } = window.MRDocument;
   const { toezeggingBrieven } = window.MRAgenda;
-  const { achternaam, fractie, stukSoort, typeNaam } = window.MRTags;
+  const { achternaam, fractie, stukSoort, typeNaam, verwijzing } = window.MRTags;
   const { fractieFilter, hashQuery, leegCel, nlSort, opVolgorde, statusPunt, tagFilter, tagKolom } = window.MRTabel;
   const { adviesFilter, adviesKolom, oordeelRegel, ontwerpDetail } = window.MRWetgeving;
   /* ---------- Vragen & Brieven ---------- */
@@ -35,12 +35,16 @@
   const metRapport = (b) => window.MRTags.metRapport(b, S.data.rapporten);
   // beslisnota's staan altijd bovenaan (Tobias, 24 nov 2026); in het venster gaat "Op tweedekamer.nl" naar de brief of het antwoord (link)
   const isBeslisnota = (b) => /beslisnota/i.test(b.titel);
-  const bijlagenBlok = (stukken) => {
-    const lijst = stukken.flatMap((x) => (x.bijlagen || []).map((b) => ({ ...b, link: x.link || b.link }))).sort((a, b) => isBeslisnota(b) - isBeslisnota(a));
-    return lijstBlok(lijst.length === 1 ? "Bijlage" : `Bijlagen (${lijst.length})`, lijst.map((b) => `${metRapport(b) ? `<span class="badge rapport">Rapport:</span> ` : ""}${docRegel(b, b.titel, b.bestand ? ` <span class="muted mono">${esc(b.bestand)}</span>` : "")}`));
-  };
   // verwijzing om te citeren: met het Kamerstuknummer als het stuk er een heeft ("27625-760"), anders met het zaak- of documentnummer
   const stukVerwijzing = (wat, x) => { const m = /^(.+)-([^-]+)$/.exec(x.kamerstuk || ""); return `${wat}, ${fmtKort(x.datum)}, ${m ? `Kamerstuk ${m[1]}, nr. ${m[2]}` : x.zaak ? `zaak ${x.zaak}` : `document ${x.id}`}`; };
+  const stukCitaat = (x) => {
+    const titel = hoofd(overKlein(x.onderwerp || x.titel)), antwoord = /^Antwoord/.test(x.soort);
+    return stukVerwijzing(antwoord && /^Antwoord/.test(titel) ? titel : `${isBrief(x) ? "Kamerbrief" : antwoord ? "Antwoord op Kamervragen" : stukSoort(x)} "${titel}"`, x);
+  };
+  const bijlagenBlok = (stukken) => {
+    const lijst = stukken.flatMap((x) => (x.bijlagen || []).map((b) => ({ ...b, link: x.link || b.link, verwijzing: `"${b.titel}", bijlage bij ${stukCitaat(x)}` }))).sort((a, b) => isBeslisnota(b) - isBeslisnota(a));
+    return lijstBlok(lijst.length === 1 ? "Bijlage" : `Bijlagen (${lijst.length})`, lijst.map((b) => `${metRapport(b) ? `<span class="badge rapport">Rapport:</span> ` : ""}${docRegel(b, b.titel, b.bestand ? ` <span class="muted mono">${esc(b.bestand)}</span>` : "")}`));
+  };
   function verzoekDetail(v) {
     // een gekoppelde brief: de rij op Kamerbrieven als die er is, anders tweedekamer.nl
     const antw = v.antwoorden.map((a) => {
@@ -51,14 +55,14 @@
       <div class="mstemming"><p class="mtelling">${antw.length ? "Kamerbrief met antwoord" : GEEN_ANTWOORD}</p>
         ${antw.length ? `<ul class="mstappen">${antw.join("")}</ul>` : ""}
         <p class="muted">De koppeling tussen verzoek en Kamerbrief komt van de Tweede Kamer en is niet volledig. Voor een verzoek geldt geen vaste antwoordtermijn.</p></div>
-      ${mlinks(docKnop({ ...v, titel: v.onderwerp }, "Lees het verzoek", ""), extLink(v.link, "Bekijk op tweedekamer.nl"))}`;
+      ${mlinks(docKnop({ ...v, titel: v.onderwerp }, "Lees het verzoek", ""), extLink(v.link, "Op tweedekamer.nl"))}`;
   }
   // feitelijke vragen of schriftelijk overleg: één stuk met de vragen van de fracties en de antwoorden van het kabinet
   function verslagDetail(x) {
     const ds = x.dossiers || [];
     return `<p>Document <span class="mono">${esc(x.id)}</span> · ${fmtKort(x.datum)}${x.ondertekenaar ? `; antwoorden van ${esc(x.ondertekenaar)}${x.functie ? ` (${esc(x.functie)})` : ""}` : ""}</p>
       ${lijstBlok("Kamerstuk", ds.map((d) => dossierRegel(d)))}
-      ${mlinks(docKnop({ ...x, titel: x.onderwerp || x.titel }, "Lees vragen en antwoorden", ""), extLink(x.link, "Bekijk op tweedekamer.nl"))}
+      ${mlinks(docKnop({ ...x, titel: x.onderwerp || x.titel }, "Lees vragen en antwoorden", ""), extLink(x.link, "Op tweedekamer.nl"))}
       ${bijlagenBlok([x])}`;
   }
   // mondelinge vraag (vragenuur): geen schriftelijk antwoord; terugkijken op gehoord.de als dat bekend is (data/gehoord.json, vragenuur)
@@ -72,7 +76,7 @@
   }
   const VRAAG_DEF = {
     tab: "vragen", pagina: (r) => `#${VRAAG_PAGINA_VAN[vraagSoort(r)]}/${encodeURIComponent(r.id)}`, eenheid: "Vragen en antwoorden", knopLabel: "Vraag en antwoord",
-    verwijzing: (r) => stukVerwijzing(`${r.indieners.length ? `Kamervragen van ${opsomming(r.indieners.map((i) => `${achternaam(i.naam)}${i.fractie ? ` (${i.fractie})` : ""}`))}` : vraagSoort(r)} "${hoofd(r.titel)}"`, r),
+    verwijzing: (r) => stukVerwijzing(`${r.indieners.length ? `Kamervragen van ${opsomming(r.indieners.map((i) => `${achternaam(i.naam)}${i.fractie ? ` (${i.fractie})` : ""}`))}` : vraagSoort(r)} "${hoofd(r.titel.trim())}"`, r),
     rijen: vraagRijen, datum: (r) => r.datum, sleutel: (r) => r.id,
     zoektekst: (r) => `${r.titel} ${r.zaak || ""} ${r.kamerstuk || ""} ${r.indieners.map((i) => `${i.naam} ${i.fractie || ""}`).join(" ")} ${r.verzoek ? `${r.id} ${r.verzoek.commissie} ${r.verzoek.gerichtAan.join(" ")} ` : ""}${r.ministeries.join(" ")} ${[r.vraag, ...r.antwoorden].filter(Boolean).map((x) => `${x.id} ${x.ondertekenaar || ""} ${x.onderwerp || ""}`).join(" ")} ${r.dossiers.map((d) => `${d.nummer} ${d.titel || ""}`).join(" ")}`,
     filters: {
@@ -100,8 +104,8 @@
       const aan = v ? (v.ministeries || []).length ? v.ministeries : [v.ministerie].filter(Boolean) : [];
       if (r.mondeling) return mondelingDetail(r, door, aan);
       // het antwoord is de hoofdknop; zonder antwoord zijn dat de vragen
-      const antwKnop = r.antwoorden.map((a, i) => docKnop({ ...a, titel: a.onderwerp || r.titel }, r.antwoorden.length > 1 ? `Lees antwoord ${i + 1}` : "Lees het antwoord", i ? "licht" : "")).join("");
-      const antw = r.antwoorden.map((a) => `<li><span class="datum">${fmtKort(a.datum)}</span> ${a.soort.includes("nader") ? "Nader antwoord" : "Beantwoord"}${a.ondertekenaar ? ` door ${esc(a.ondertekenaar)}${a.functie ? ` (${esc(a.functie)})` : ""}` : ""}${v && a.datum && v.datum ? `, na ${nl(dagenTot(v.datum, a.datum))} dagen` : ""} · ${docRegel({ ...a, titel: a.onderwerp || r.titel }, "antwoord")}${a.kamerstuk ? ` · <span class="mono">${esc(a.kamerstuk)}</span>` : ""}</li>`);
+      const antwKnop = r.antwoorden.map((a, i) => docKnop({ ...a, titel: a.onderwerp || r.titel, verwijzing: stukCitaat(a) }, r.antwoorden.length > 1 ? `Lees antwoord ${i + 1}` : "Lees het antwoord", i ? "licht" : "")).join("");
+      const antw = r.antwoorden.map((a) => `<li><span class="datum">${fmtKort(a.datum)}</span> ${a.soort.includes("nader") ? "Nader antwoord" : "Beantwoord"}${a.ondertekenaar ? ` door ${esc(a.ondertekenaar)}${a.functie ? ` (${esc(a.functie)})` : ""}` : ""}${v && a.datum && v.datum ? `, na ${nl(dagenTot(v.datum, a.datum))} dagen` : ""} · ${docRegel({ ...a, titel: a.onderwerp || r.titel, verwijzing: stukCitaat(a) }, "antwoord")}${a.kamerstuk ? ` · <span class="mono">${esc(a.kamerstuk)}</span>` : ""}</li>`);
       // uitgestelde beantwoording staat vóór het antwoord, ook als dat er al is
       const uitstel = r.uitstel.map((u) => `<li><span class="datum">${fmtKort(u.datum)}</span> Uitstel gemeld · ${docRegel({ ...u, titel: `Uitstel: ${r.titel}` }, "mededeling")}</li>`);
       return `<p>Zaak <span class="mono">${esc(r.zaak || "onbekend")}</span>${v ? ` · document <span class="mono">${esc(v.id)}</span> · gesteld ${fmtKort(v.datum)}` : ""}${door.length ? `, door ${opsomming(door)}` : ""}${aan.length ? `; gericht aan ${opsomming(aan.map(esc))}` : ""}</p>
@@ -115,7 +119,7 @@
   const BRIEF_DEF = {
     tab: "brieven", titel: "Kamerbrieven", hint: "Zoek op onderwerp of Kamerstuk",
     voet: "Kamerbrieven van ministeries over milieu, klimaat, energie, water, natuur en leefomgeving.",
-    eenheid: "Kamerbrieven", knopLabel: "Details", verwijzing: (x) => stukVerwijzing(`Kamerbrief "${hoofd(overKlein(x.onderwerp || x.titel))}"`, x),
+    eenheid: "Kamerbrieven", knopLabel: "Details", verwijzing: stukCitaat,
     rijen: () => stukkenInSector().filter(isBrief),
     datum: (x) => x.datum, sleutel: (x) => x.id,
     zoektekst: (x) => `${x.onderwerp} ${x.titel} ${x.ondertekenaar || ""} ${x.ministerie || ""} ${x.kamerstuk || ""} ${x.id} ${(x.dossiers || []).map((d) => `${d.nummer} ${d.titel || ""}`).join(" ")} ${(x.bijlagen || []).map((b) => `${b.id} ${b.titel}`).join(" ")}`,
@@ -141,7 +145,7 @@
         ${lijstBlok("Kamerstuk", ds.map((d) => dossierRegel(d)))}
         ${lijstBlok("Op verzoek van", verz.map((v) => `<span class="datum">${fmtKort(v.datum)}</span> Commissie ${esc(commissieKort(v))}: <a href="#vragen?open=${encodeURIComponent(v.id)}">${esc(window.MRTags.verzoekTitel(v))}</a>`))}
         ${lijstBlok("Besluit commissie", (x.besluiten || []).map((b) => `<span class="datum">${fmtKort(b.datum)}</span> <a href="#agenda/a-${encodeURIComponent(b.activiteit)}">Procedurevergadering ${esc(b.commissie)}</a>: ${b.teksten.map(esc).join(" ")}`))}
-        ${mlinks(docKnop({ ...x, titel: x.onderwerp || x.titel }, "Lees de brief", ""), extLink(x.link, x.kamer ? "Bekijk op officielebekendmakingen.nl" : "Bekijk op tweedekamer.nl"))}
+        ${mlinks(docKnop({ ...x, titel: x.onderwerp || x.titel }, "Lees de brief", ""), extLink(x.link, x.kamer ? "Op officielebekendmakingen.nl" : "Op tweedekamer.nl"))}
         ${bijlagenBlok([x])}`;
     },
   };
@@ -170,12 +174,12 @@
       ${extra}
       ${mlinks(`<a class="knop" href="#agenda/a-${esc(a.Nummer)}">${d ? "Lees de samenvatting" : "Bekijk op de Agenda"}</a>`,
         [...(d?.bron ? [extLink(d.bron, "Transcript op gehoord.de")] : gehoord.map((g, i) => extLink(`https://gehoord.de/beraadslagingen/${g}`, `Transcript op gehoord.de${gehoord.length > 1 ? `, deel ${i + 1}` : ""}`))),
-          extLink(a.tkLink, "Bekijk op tweedekamer.nl")].join(""))}`;
+          extLink(a.tkLink, "Op tweedekamer.nl")].join(""))}`;
   }
   const DEBAT_DEF = {
     tab: "debatten", titel: "Debatten", hint: "Zoek op onderwerp, commissie of bewindspersoon",
     voet: "Gehouden debatten en schriftelijk overleg van de gevolgde commissies, met de samenvatting als die er is.",
-    eenheid: "debatten", knopLabel: "Details",
+    eenheid: "debatten", knopLabel: "Details", verwijzing: (a) => (a.so ? stukCitaat(a.so) : vergaderVerwijzing(a)),
     rijen: debatRijen,
     datum: (a) => a.Datum, sleutel: (a) => a.Nummer,
     zoektekst: (a) => `${a.Onderwerp} ${soortNaam(a)} ${a.Voortouwnaam || ""} ${a.so?.ministerie || ""} ${a.Nummer} ${(a.bewindspersonen || []).map((b) => b.naam || b).join(" ")} ${samenvattingVan(a)?.gist || ""}`,
@@ -212,7 +216,7 @@
   const PP_DEF = {
     tab: "positionpapers", titel: "Position papers", hint: "Zoek op organisatie of gesprek",
     voet: "Inbreng van organisaties en deskundigen bij rondetafelgesprekken, hoorzittingen en briefings van de gevolgde commissies.",
-    eenheid: "position papers", knopLabel: "Details",
+    eenheid: "position papers", knopLabel: "Details", verwijzing: (x) => `${x.organisatie || x.persoon}, position paper, ${fmtKort(x.datum)}, document ${x.id}`,
     rijen: () => S.data.positionpapers || [],
     datum: (x) => x.datum, sleutel: (x) => x.id,
     zoektekst: (x) => `${x.organisatie || ""} ${x.persoon || ""} ${x.onderwerp} ${ppGesprek(x).Onderwerp || ""} ${x.id}`,
@@ -233,7 +237,7 @@
       return `<p>Document <span class="mono">${esc(x.id)}</span> · ${fmtKort(x.datum)}${x.organisatie && x.persoon ? ` · ingediend door ${esc(x.persoon)}` : !x.organisatie ? " · op persoonlijke titel" : ""}</p>
         <p>${esc(x.onderwerp)}</p>
         ${lijstBlok("Bij", a.Nummer ? [actRegel(a)] : [])}
-        ${mlinks(docKnop({ ...x, titel: x.onderwerp }, "Lees het position paper", ""), extLink(x.link, "Bekijk op tweedekamer.nl"))}`;
+        ${mlinks(docKnop({ ...x, titel: x.onderwerp }, "Lees het position paper", ""), extLink(x.link, "Op tweedekamer.nl"))}`;
     },
   };
   // AMvB's (#amvbs, sinds 12 dec 2026; deur Wetgeving): vastgestelde AMvB's uit het Staatsblad (data/tk/amvbs.json) en
@@ -245,6 +249,8 @@
     tab: "amvbs", titel: "AMvB's", hint: "Zoek op onderwerp of besluit",
     voet: "Algemene maatregelen van bestuur over milieu, klimaat, energie, water, natuur en leefomgeving: ontwerpen die het kabinet voorbereidt (Wetgevingskalender en internetconsultatie.nl), ontwerpen in voorhang bij de Kamer en vastgestelde besluiten uit het Staatsblad. De datum is bij een ontwerp de laatste stap. Advies is het oordeel van de Raad van State over het ontwerp; het wordt openbaar als het besluit er is, en de tekst kan daarna zijn aangepast.",
     eenheid: "AMvB's", knopLabel: "Details",
+    // Staatsblad: "stb-2026-493" is Stb. 2026, 493; een bijlage of rectificatie ("stb-2026-396-b4") heeft het nummer van het besluit
+    verwijzing: (x) => (x.ontwerp ? verwijzing(x) : x.voorhang ? stukCitaat(x) : `${x.titel}, ${x.id.replace(/^stb-(\d+)-(\d+).*$/, "Stb. $1, $2")}`),
     rijen: () => [...S.regels.ontwerpen("Amvb"), ...S.regels.voorhang(), ...(S.data.amvbs || [])],
     datum: (x) => x.datum, sleutel: (x) => (x.voorhang ? `v-${x.id}` : x.id),
     zoektekst: (x) => `${x.titel || ""} ${x.onderwerp || ""} ${x.besluit || ""} ${x.opschrift || ""} ${x.id}`,
@@ -262,17 +268,17 @@
     ],
     detail: (x) => x.ontwerp ? ontwerpDetail(x) : x.voorhang ? `<p>Brief regering · ${fmtKort(x.datum)}</p>
         <p>Bij een voorhang kan de Kamer meestal vier weken reageren voordat het kabinet het besluit vaststelt: tot rond ${fmtKort(plusDagen(x.datum, VOORHANG_DAGEN))}.</p>
-        ${mlinks(docKnop({ ...x, titel: x.onderwerp }, "Lees de brief", ""), extLink(x.link, "Bekijk op tweedekamer.nl"))}` : `<p>Staatsblad <span class="mono">${esc(x.id)}</span> · gepubliceerd ${fmtKort(x.datum)}</p>
+        ${mlinks(docKnop({ ...x, titel: x.onderwerp }, "Lees de brief", ""), extLink(x.link, "Op tweedekamer.nl"))}` : `<p>Staatsblad <span class="mono">${esc(x.id)}</span> · gepubliceerd ${fmtKort(x.datum)}</p>
         <p>${esc(x.titel)}</p>
         ${oordeelRegel(x.advies, "niet vaststellen", "besluit")}
-        ${mlinks("", `${x.link ? extLink(x.link, "Bekijk op officielebekendmakingen.nl") : ""}${x.advies ? extLink(x.advies.link, "Lees het advies van de Raad van State") : ""}`)}`,
+        ${mlinks("", `${x.link ? extLink(x.link, "Op officielebekendmakingen.nl") : ""}${x.advies ? extLink(x.advies.link, "Lees het advies van de Raad van State") : ""}`)}`,
   };
   // Petities (#petities, sinds 12 dec 2026; deur Inbreng van buiten): petities die aan een commissie zijn aangeboden (data/tk/petities.json).
   const petitieCommissie = (x) => commissieNaam({ Voortouwnaam: x.commissie, Voortouwafkorting: x.commissie ? "-" : null });
   const PETITIE_DEF = {
     tab: "petities", titel: "Petities", hint: "Zoek op petitie of organisatie",
     voet: "Petities die organisaties en burgers aan een commissie van de Tweede Kamer aanbieden.",
-    eenheid: "petities", knopLabel: "Details",
+    eenheid: "petities", knopLabel: "Details", verwijzing: (x) => `${x.organisatie ? `${x.organisatie}, petitie` : "Petitie"} "${hoofd(x.titel)}", ${fmtKort(x.datum)}, activiteit ${x.id}`,
     rijen: () => S.data.petities || [],
     datum: (x) => x.datum, sleutel: (x) => x.id,
     zoektekst: (x) => `${x.titel} ${x.organisatie || ""} ${x.onderwerp} ${x.id}`,
@@ -289,14 +295,14 @@
     ],
     detail: (x) => `<p>Petitie-aanbieding · ${fmtKort(x.datum)}${x.commissie ? ` · ${esc(x.commissie)}` : ""}</p>
         <p>${esc(x.onderwerp)}</p>
-        ${mlinks("", extLink(x.link, "Bekijk op tweedekamer.nl"))}`,
+        ${mlinks("", extLink(x.link, "Op tweedekamer.nl"))}`,
   };
   // Initiatiefnota's (#initiatiefnotas, sinds 12 dec 2026; menu Brieven en plannen): voorstellen van Kamerleden voor beleid,
   // besproken in een notaoverleg (data/tk/initiatiefnotas.json). Het bestand ontbreekt zolang er geen over onze onderwerpen zijn.
   const INITIATIEFNOTA_DEF = {
     tab: "initiatiefnotas", titel: "Initiatiefnota's", hint: "Zoek op onderwerp of Kamerlid",
     voet: "Initiatiefnota's: voorstellen voor beleid van Kamerleden, besproken in een notaoverleg.",
-    eenheid: "initiatiefnota's", knopLabel: "Details",
+    eenheid: "initiatiefnota's", knopLabel: "Details", verwijzing: (x) => stukVerwijzing(`Initiatiefnota "${hoofd(x.onderwerp)}"`, { ...x, zaak: x.id }),
     rijen: () => S.data.initiatiefnotas || [],
     datum: (x) => x.datum, sleutel: (x) => x.id,
     zoektekst: (x) => `${x.onderwerp} ${x.kamerstuk || ""} ${x.id} ${x.indieners.map((i) => `${i.naam} ${i.fractie || ""}`).join(" ")}`,
@@ -316,7 +322,7 @@
       return `<p>Zaak <span class="mono">${esc(x.id)}</span> · ingediend ${fmtKort(x.datum)}${x.indieners.length ? ` door ${x.indieners.map(naamFractie).join(", ")}` : ""}</p>
         ${lijstBlok("Kamerstuk", (x.dossiers || []).slice(0, 1).map(dossierRegel))}
         ${lijstBlok("Behandeling", acts.map(actRegel))}
-        ${mlinks(x.document ? docKnop({ ...x.document, titel: x.onderwerp }, "Lees de initiatiefnota", "") : "", extLink(x.link, "Bekijk op tweedekamer.nl"))}`;
+        ${mlinks(x.document ? docKnop({ ...x.document, titel: x.onderwerp }, "Lees de initiatiefnota", "") : "", extLink(x.link, "Op tweedekamer.nl"))}`;
     },
   };
   // De vier soorten vragen hebben sinds 12 dec 2026 elk een eigen pagina (Tobias): één tabeldefinitie (VRAAG_DEF), per pagina alleen die soort.
@@ -365,7 +371,7 @@
     eenheid: "toezeggingen", knopLabel: "Details",
     rijen: () => (S.data.toezeggingen || []).filter((t) => S.TH.alle.toezegging(t).length),
     datum: tzDag, sleutel: (t) => t.nummer,
-    verwijzing: (t) => `Toezegging ${t.nummer}, ${t.bewindspersoon} (${t.ministerie}), ${fmtKort(tzDag(t))}: "${tzTekst(t)}"${tzStand(t) === "Termijn verstreken" ? ` Termijn verstreken op ${fmtKort(t.termijn)}. Geen brief gevonden op ${fmtKort(VANDAAG)}.` : ` ${tzStand(t)}.`} ${location.origin}${location.pathname}#toezeggingen/${t.nummer}`,
+    verwijzing: (t) => `Toezegging ${t.nummer}, ${t.bewindspersoon} (${t.ministerie}), ${fmtKort(tzDag(t))}: "${tzTekst(t)}"`,
     zoektekst: (t) => `${t.nummer} ${t.tekst} ${t.bewindspersoon} ${t.ministerie} ${(t.aan || []).map((a) => `${a.naam} ${a.fractie || ""}`).join(" ")}`,
     filters: {
       onderwerp: tagFilter((t, TH) => TH.toezegging(t)),
@@ -387,7 +393,7 @@
         ${lijstBlok("Termijn", t.termijn ? [`"${esc(t.termijnTekst)}": uiterlijk ${fmtKort(t.termijn)}`] : [])}
         ${a ? lijstBlok("Toegezegd in", [`<a href="#agenda/a-${esc(a.Nummer)}">${esc(typeNaam(a.Soort))}: ${esc(a.Onderwerp)}</a>`]) : ""}
         <div class="mstemming"><p class="mtelling">Kamerbrief</p>${brieven || `<p class="muted">Geen brief gevonden, ${nl(dagenTot(tzDag(t), VANDAAG))} dagen na de toezegging</p>`}</div>
-        ${mlinks("", extLink(`https://www.tweedekamer.nl/kamerstukken/toezeggingen/detail?id=${encodeURIComponent(t.nummer)}`, "Bekijk op tweedekamer.nl"))}`;
+        ${mlinks("", extLink(`https://www.tweedekamer.nl/kamerstukken/toezeggingen/detail?id=${encodeURIComponent(t.nummer)}`, "Op tweedekamer.nl"))}`;
     },
   };
 

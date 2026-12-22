@@ -25,7 +25,8 @@
   const kdTabs = () => kdData().groepen.filter((g) => !g.pagina);
   // "Kamerstuk 37020 XII" -> "37020-XII"; andere kenmerken (ECLI, BWBR, documentnummer) zoals ze zijn
   const kdKenmerk = (k) => String(k || "").replace(/^Kamerstuk /, "").replace(/^(\d+) ([A-Z]+)$/, "$1-$2");
-  const kdBron = (url) => { try { const h = new URL(url).hostname.replace(/^www\./, ""); return h === "tweedekamer.nl" ? "Bekijk op tweedekamer.nl" : `Bekijk op ${h}`; } catch (e) { return "Bekijk het document"; } };
+  const kdBron = (url) => { try { const h = new URL(url).hostname.replace(/^www\./, ""); return h === "tweedekamer.nl" ? "Op tweedekamer.nl" : `Op ${h}`; } catch (e) { return "Bekijk het document"; } };
+  const kdVerwijzing = (d) => window.MRTags.kdVerwijzing(d, d.datum && fmtKort(d.datum));
   function kerndocDef(groep) {
     if (groep === "eu") return EU_DEF;
     const K = kdData();
@@ -54,7 +55,7 @@
     ];
     return {
       tab: groep ? `kerndocumenten/${groep}` : "kerndocumenten", titel: groepLabel.get(groep) || "Kerndocumenten", hint: "Zoek op titel, uitgever of kenmerk",
-      geenPagina: true, eenheid: "kerndocumenten", knopLabel: "Details",
+      geenPagina: true, verwijzing: kdVerwijzing, eenheid: "kerndocumenten", knopLabel: "Details",
       rijen: () => K.reeksen.filter((d) => (groep ? d.groep === groep : K.groepen.some((g) => g.id === d.groep))),
       datum: (d) => d.datum, sleutel: (d) => d.id,
       zoektekst: (d) => [d.titel, d.afkorting, d.uitgever, d.kenmerk, kdKenmerk(d.kenmerk), d.soort, d.document, d.documentSoort, d.hoofdstuk, K.hoofdstukNaam.get(d.hoofdstuk), ...(d.eerder || []).map((e) => e.titel)].filter(Boolean).join(" "),
@@ -66,7 +67,7 @@
     const kenm = [d.kenmerk ? (/^Kamerstuk /.test(d.kenmerk) ? `Kamerstuk <span class="mono">${esc(kdKenmerk(d.kenmerk))}</span>` : `<span class="mono">${esc(d.kenmerk)}</span>`) : "", d.document && d.document !== d.kenmerk ? `document <span class="mono">${esc(d.document)}</span>` : "",
       d.documentSoort ? esc(d.documentSoort.toLowerCase()) : "", d.datum ? `verschenen ${fmtKort(d.datum)}` : "", d.uitgever ? esc(d.uitgever) : ""].filter(Boolean);
     const eerder = d.eerder || [];
-    const ed = (e) => `${e.datum ? `<span class="datum">${fmtKort(e.datum)}</span> ` : ""}${docRegel({ ...e, id: e.document, link: e.url }, e.titel, e.kenmerk ? ` <span class="muted mono">${esc(kdKenmerk(e.kenmerk))}</span>` : "")}`;
+    const ed = (e) => `${e.datum ? `<span class="datum">${fmtKort(e.datum)}</span> ` : ""}${docRegel({ ...e, id: e.document, link: e.url, verwijzing: kdVerwijzing({ uitgever: d.uitgever, groep: d.groep, ...e }) }, e.titel, e.kenmerk ? ` <span class="muted mono">${esc(kdKenmerk(e.kenmerk))}</span>` : "")}`;
     return `${kenm.length ? `<p>${kenm.join(" · ")}</p>` : ""}
       ${lijstBlok("Bij Kamerbrief", d.brief ? [`${extLink(d.brief.link, d.brief.titel)} <span class="muted mono">${esc(d.brief.id)}</span>`] : [])}
       ${lijstBlok(eerder.length === 1 ? "Eerdere editie" : `Eerdere edities (${nl(eerder.length)})`, eerder.map(ed))}
@@ -87,7 +88,7 @@
   const EU_DEF = {
     tab: "kerndocumenten/eu", titel: "EU-wetgeving", hint: "Zoek op naam of nummer",
     voet: "EU-wetten over milieu waar Nederland zich aan moet houden, met de hand gekozen; bij besluiten en adviezen alleen die over Nederland. Een richtlijn zet Nederland om in eigen regels, een verordening geldt direct. Nu in Nederland: wetsvoorstellen, AMvB's en plannen die nog lopen en die de EU-wet in hun titel noemen of er met de hand aan zijn gekoppeld. Een rode EU-termijn is verstreken terwijl het Nederlandse voorstel nog loopt. Wordt herzien: voorstellen van de Europese Commissie die nog niet zijn aangenomen, uit EUR-Lex.",
-    geenPagina: true, eenheid: "EU-wetten", knopLabel: "Details", gedeeld: ["onderwerp"],
+    geenPagina: true, verwijzing: kdVerwijzing, eenheid: "EU-wetten", knopLabel: "Details", gedeeld: ["onderwerp"],
     rijen: () => S.regels.euWetten(VANDAAG), groep: (d) => EU_GROEPEN[euGroep(d)][1],
     datum: () => "", sleutel: (d) => d.id, // zonder datum laat tabelVolgorde de volgorde van euWetten() staan
     zoektekst: (d) => euZoektekst(d, S.data.europa),
@@ -138,7 +139,7 @@
       ${lijstBlok("Kamerbrief", (d.bronnen || []).map((b) => `${dag(b.datum)}${extLink(b.url, b.tekst)}`))}
       ${lijstBlok("Wordt herzien", herzien(d).map((v) => `${dag(v.datum)}${extLink(EUR_LEX(v.celex), comNummer(v.celex))} <span class="muted">${esc(euVoorstelTitel(v.titel))}</span>`))}
       ${lijstBlok("In de Kamer", kamer.slice(0, 5).map(([datum, soort, tekst, adres]) => `${dag(datum)}${esc(soort)}: <a href="${esc(adres)}">${esc(kort(hoofd(tekst)))}</a>`))}
-      ${mlinks(kamer.length ? `<a class="knop" href="#zoeken?q=${encodeURIComponent(d.titel.replace(/ \(.*$/, ""))}">Zoek in heel milieuradar</a>` : "", extLink(d.url, d.celex ? "Bekijk op EUR-Lex" : kdBron(d.url)))}`;
+      ${mlinks(kamer.length ? `<a class="knop" href="#zoeken?q=${encodeURIComponent(d.titel.replace(/ \(.*$/, ""))}">Zoek in heel milieuradar</a>` : "", extLink(d.url, d.celex ? "Op EUR-Lex" : kdBron(d.url)))}`;
   }
   // de officiële titel zonder "Voorstel voor een RICHTLIJN VAN HET EUROPEES PARLEMENT EN DE RAAD"
   const euVoorstelTitel = (t) => { const s = (t || "").replace(/^Voorstel voor (?:een )?(?:richtlijn|verordening|besluit) van (?:het europees parlement en )?(?:van )?de raad\s*/i, ""); return s.length <= 200 ? s : s.slice(0, 201).replace(/[,;:]?\s\S*$/, "") + " …"; };
@@ -173,5 +174,5 @@
       ${debatten.length ? `<p class="small muted">Begrotingsbehandelingen: ${debatten.map((d) => `<a href="#agenda/a-${esc(d.nummer)}">${esc(d.naam)}</a> ${kort(d.datum, true)}`).join(", ")}</p>` : ""}`;
   }
 
-  window.MRKerndocumenten = { kdData, kerndocDef, kdDetail, kdGroep, kerndocumentenPagina };
+  window.MRKerndocumenten = { kdData, kdVerwijzing, kerndocDef, kdDetail, kdGroep, kerndocumentenPagina };
 })();

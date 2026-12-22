@@ -4,7 +4,7 @@
    amendementen in een uitgeklapte rij (tekstBlok(), vulTeksten(); data/tk/teksten.json). */
 (function () {
   "use strict";
-  const { S, $, esc, nl, fmtKort, ico, extLink, laadTeksten, zaakVanNr } = window.MRKern;
+  const { S, $, esc, nl, fmtKort, ico, extLink, citeerKnop, DEEL_PLEK, laadTeksten, zaakVanNr } = window.MRKern;
 
   // Documentweergave: pdf (pdf.js) en Word (docx-preview) rechtstreeks uit de open data van de Kamer.
   // Het gegevensmagazijn staat ophalen vanaf elke site toe (CORS), maar niet tonen in een iframe.
@@ -14,7 +14,7 @@
   const LEESBAAR = new Set(["PDF", "DOCX"]);
   // knop die het document opent; d: {docId, bestand, id (D-nummer), titel, link}
   const leesbaar = (d) => !!(d && d.docId && LEESBAAR.has(d.bestand));
-  const docData = (d) => `data-doc="${esc(d.docId)}" data-bestand="${esc(d.bestand)}" data-dnr="${esc(d.id || d.document || "")}" data-titel="${esc(d.titel || "")}" data-link="${esc(d.link || "")}"`;
+  const docData = (d) => `data-doc="${esc(d.docId)}" data-bestand="${esc(d.bestand)}" data-dnr="${esc(d.id || d.document || "")}" data-titel="${esc(d.titel || "")}" data-link="${esc(d.link || "")}"${d.verwijzing ? ` data-verwijzing="${esc(d.verwijzing)}"` : ""}`;
   const docKnop = (d, label, stijl) => (leesbaar(d) ? `<button type="button" class="doclees knop ${stijl}" ${docData(d)}>${esc(label)}</button>` : "");
   // document in een lijst: de link opent het venster, het woord Download erachter slaat het bestand op; zonder leesbaar document een gewone link
   const docRegel = (d, label, na = "") => (leesbaar(d)
@@ -22,7 +22,8 @@
     : `${extLink(d.link, label)}${na}`);
   // knoppenrij in de details: precies één bosgroene knop (stijl "" bij docKnop); zonder leesbaar document is dat de eerste link
   const alsKnop = (links) => links.replaceAll("<a ", `<a class="knop licht" `); // de andere links zijn tweede knoppen (Tobias, 22 dec 2026)
-  const mlinks = (knoppen, links, cls = "") => `<div class="mlinks${cls}">${knoppen}${knoppen ? alsKnop(links) : alsKnop(links).replace("knop licht", "knop")}</div>`;
+  // tussen de eigen knoppen en de andere links komen Kopieer verwijzing en Kopieer link (metDeel() in kern.js)
+  const mlinks = (knoppen, links, cls = "") => `<div class="mlinks${cls}">${knoppen ? `${knoppen}${DEEL_PLEK}${alsKnop(links)}` : alsKnop(links).replace("knop licht", "knop").replace(/<\/a>|$/, (a) => a + DEEL_PLEK)}</div>`;
   let pdfjs = null, viewerToken = 0;
   async function pdfLib() {
     if (!pdfjs) {
@@ -355,11 +356,13 @@
   }
   async function toonDocument(k) {
     const dlg = viewer(), token = ++viewerToken;
-    const { doc, bestand, dnr, titel, link } = k.dataset;
+    const { doc, bestand, dnr, titel, link, verwijzing } = k.dataset;
+    // een knop in de rij van het stuk zelf citeert zoals die rij; een ander document heeft zijn eigen verwijzing, of titel en nummer
+    const citaat = verwijzing || k.closest(".mlinks")?.querySelector('[data-deel="citeer"]')?.dataset.tekst || `"${titel || "Document"}"${dnr ? `, document ${dnr}` : ""}`;
     const body = $("#dv-body");
     $("#dv-titel").textContent = titel || "Document";
     $("#dv-meta").textContent = [bestand, dnr].filter(Boolean).join(" · ");
-    $("#dv-acties").innerHTML = alsKnop(`${dnr ? extLink(DOWNLOAD_URL(dnr), "Download") : extLink(DOC_URL(doc), "Download")}${link ? extLink(link, "Op tweedekamer.nl") : ""}`);
+    $("#dv-acties").innerHTML = alsKnop(`${dnr ? extLink(DOWNLOAD_URL(dnr), "Download") : extLink(DOC_URL(doc), "Download")}${link ? extLink(link, "Op tweedekamer.nl") : ""}`) + citeerKnop(citaat);
     body.classList.remove("met-inhoud"); body.onscroll = body.onkeydown = null;
     document.documentElement.classList.add("dv-open");
     if (!dlg.open) {

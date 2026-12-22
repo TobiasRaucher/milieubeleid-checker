@@ -200,6 +200,7 @@ die periode voorbij is (`eigenAgenda()` in `tags.js`). `controle.py` meldt items
 - Het label "Nieuw" op `#onderwerpen` (sinds 23 nov 2026).
 - De knop "Eerdere vergaderingen" op Agenda (sinds 23 nov 2026).
 - De labels "Sluit over n dagen", "Stemming vandaag" en "Gesloten" op Agenda en in Komt eraan (sinds 24 nov 2026).
+- De knoppen "Delen" en "Bekijk op OpenTK", en kopieerknoppen met alleen een icoon (22 dec 2026).
 - De knop "Agenda inklappen" (en "Samenvatting", "Lijst inklappen") onderaan een uitgeklapte regel, en de 38 onderwerpen in het filter Onderwerp op Agenda: daar alleen de tien thema's (15 dec 2026).
 - EU buiten de pagina EU-wetgeving en de regel op de themapagina's (Tobias, 22 dec 2026): geen EU-kolom op Wetsvoorstellen, geen EU-consultaties of -termijnen op Agenda, geen primair EU-recht, geen uitleg bij de groepsnamen.
 

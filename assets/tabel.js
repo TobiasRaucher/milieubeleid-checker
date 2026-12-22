@@ -4,7 +4,7 @@
    tabelPagina(def, ...) geeft { html, bind } voor de router in app.js. Filters en zoekterm staan in de URL. Laadt na kern.js en document.js. */
 (function () {
   "use strict";
-  const { S, $, esc, nl, hoofd, ico, uniek, VANDAAG, fmtKort, fmtDatum, grensIndex, GRENS_LABEL, tagChip, tagChips, gaatOverHtml, detailKader, deelKnoppen, LIJST_LINK } = window.MRKern;
+  const { S, $, esc, nl, hoofd, ico, uniek, VANDAAG, fmtKort, fmtDatum, grensIndex, GRENS_LABEL, tagChip, tagChips, gaatOverHtml, detailKader, metDeel, LIJST_LINK } = window.MRKern;
   const { vulTeksten } = window.MRDocument;
   const { fractie, bevatWoorden } = window.MRTags;
   const nlSort = new Intl.Collator("nl", { sensitivity: "base" });
@@ -184,20 +184,21 @@
     </nav>`;
 
   // vast adres van een rij: de eigen pagina (moties, wetsvoorstellen) of #<tab>/<sleutel>; op een themapagina nog steeds dat van de echte lijst
-  const itemHref = (def, z) => (def.pagina ? def.pagina(z) : `#${def.tab}/${encodeURIComponent(def.sleutel(z))}`);
+  // (zonder eigen pagina: de lijst met die rij open)
+  const itemHref = (def, z) => (def.pagina ? def.pagina(z) : `#${def.tab}${def.geenPagina ? "?open=" : "/"}${encodeURIComponent(def.sleutel(z))}`);
   // de details van een rij met "Gaat over" bovenaan (wetten, EU-recht, kerndocumenten in de titel), uit de platte titel van de rij (`tekst` van de titelkolom)
   function rijDetail(def, z) {
     const kol = def.kolommen.find((c) => c.titel), go = gaatOverHtml(S.regels.verwijzingen(hoofd(kol.tekst(z)), `#${def.tab}?open=${encodeURIComponent(def.sleutel(z))}`));
-    return detailKader(go + def.detail(z));
+    return metDeel(detailKader(go + def.detail(z)), itemHref(def, z), def.verwijzing(z));
   }
-  // eigen pagina van een rij (#<tab>/<sleutel>) voor wie de site niet kent: titel, datum, thema's, wat het is, delen, de details
+  // eigen pagina van een rij (#<tab>/<sleutel>) voor wie de site niet kent: titel, datum, thema's, wat het is, de details
   function itemPagina(def, id) {
     const terug = kruimel([["Documenten"], [def.titel, "#" + def.tab]]), z = def.rijen().find((x) => String(def.sleutel(x)) === id);
     if (!z) return `${terug}<h1>Niet gevonden</h1><p>Dit stuk staat niet tussen de ${esc(def.eenheid)} op deze site.</p>`;
     const naam = hoofd(def.kolommen.find((c) => c.titel).tekst(z)), th = def.filters.onderwerp ? def.filters.onderwerp.tags(z) : [];
     return { html: `${terug}
       <h1 class="wp-titel">${esc(naam)}</h1>
-      <p class="wp-meta">${def.datum(z) ? `<span>${fmtKort(def.datum(z))}</span>` : ""}${tagChips(th)}${deelKnoppen(itemHref(def, z), def.verwijzing?.(z))}</p>
+      <p class="wp-meta">${def.datum(z) ? `<span>${fmtKort(def.datum(z))}</span>` : ""}${tagChips(th)}</p>
       <div class="mp-body">${rijDetail(def, z)}</div>`, bind: () => { document.title = `${naam} · milieuradar`; vulTeksten($("#view")); } };
   }
 
@@ -212,8 +213,7 @@
       if (c.datum) return [c.kop, (z) => (def.datum(z) || "").slice(0, 10)];
       if (f) return [f.label, f.csv || ((z) => f.waarden(z).map((v) => plat(f.tekst(v))).join(", "))];
       return [c.titel ? "Titel" : c.kop, c.csv || (c.titel ? (z) => hoofd(c.tekst(z)) : (z) => plat(c.cel(z)))];
-    }), ...(def.verwijzing ? [["Verwijzing", def.verwijzing]] : []),
-    ["Link", (z) => basis + (def.geenPagina ? `#${def.tab}?open=${encodeURIComponent(def.sleutel(z))}` : itemHref(def, z))]];
+    }), ["Verwijzing", def.verwijzing], ["Link", (z) => basis + itemHref(def, z)]];
     return "\uFEFF" + [kolommen.map(([kop]) => kop), ...rows.map((z) => kolommen.map(([, van]) => van(z)))].map((r) => r.map(csvCel).join(";")).join("\r\n");
   }
   function bindTabel(def, st) {
@@ -287,7 +287,6 @@
         const d = document.createElement("tr"); d.className = "detail";
         const z = rows[+tr.dataset.i];
         d.innerHTML = `<td colspan="${n}">${rijDetail(def, z)}</td>`;
-        if (!def.geenPagina) d.querySelector(".mlinks").insertAdjacentHTML("beforeend", deelKnoppen(itemHref(def, z), def.verwijzing?.(z)));
         tr.after(d);
         vulTeksten(d);
       }

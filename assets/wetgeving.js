@@ -3,10 +3,10 @@
 (function () {
   "use strict";
   const { AFGEDAAN, DICTUM, WET_FASEN, WET_STAPPEN, isVraag, tkPlenair } = window.MRRegels;
-  const { S, VANDAAG, deelKnoppen, detailKader, dagKort, esc, extLink, fmtKort, gaatOverHtml, hoofd, indienerKort, isVervangen, lijstBlok, motiesEnAmendementen, naamFractie, nl, onderwerpKlein, opsomming, stemStatus, telwoord, termijn, tagChips, uitslagPill, wetNr, wetsvoorstellenTK, zaakVanNr } = window.MRKern;
+  const { S, VANDAAG, detailKader, dagKort, esc, extLink, fmtKort, gaatOverHtml, hoofd, indienerKort, isVervangen, lijstBlok, metDeel, motiesEnAmendementen, naamFractie, nl, onderwerpKlein, opsomming, stemStatus, telwoord, termijn, tagChips, uitslagPill, wetNr, wetsvoorstellenTK, zaakVanNr } = window.MRKern;
   const { docKnop, docRegel, mlinks, vulTeksten } = window.MRDocument;
   const { kamerstukLabel, tkUrl, verwijzing, wetHref } = window.MRTags;
-  const { kdData, kdDetail } = window.MRKerndocumenten;
+  const { kdData, kdDetail, kdVerwijzing } = window.MRKerndocumenten;
   const { kolomPagina, kruimel, leegCel, opVolgorde, tagFilter, tagKolom } = window.MRTabel;
   const { motieDetail } = window.MRMoties;
   /* ---------- Wetgeving ---------- */
@@ -47,7 +47,7 @@
   const adviesKolom = (van) => ({ filter: "advies", cel: (z) => { const n = adviesNaam(van(z), z); return [GEEN_ADVIES, NIET_OPENBAAR, ZONDER_OORDEEL].includes(n) ? leegCel(n) : esc(n); } });
   const oordeelRegel = (d, wat, ding) => (DICTUM[d?.dictum] ? `<p>Raad van State over het ontwerp: <strong>${esc(DICTUM[d.dictum].zin(wat))}</strong>. Het ${ding} kan daarna zijn aangepast.</p>` : "");
   const adviesRegel = (z) => oordeelRegel(S.regels.wetAdvies(z), z.soort === "Initiatiefwetgeving" ? "niet in behandeling nemen" : "niet indienen", "voorstel");
-  const adviesKnop = (z) => { const d = S.regels.wetAdvies(z); return d ? docKnop({ ...d, id: d.document }, "Lees het advies van de Raad van State", "licht") : ""; };
+  const adviesKnop = (z) => { const d = S.regels.wetAdvies(z); return d ? docKnop({ ...d, id: d.document, verwijzing: `Advies van de Raad van State bij ${verwijzing(z)}, ${fmtKort(d.datum)}` }, "Lees het advies van de Raad van State", "licht") : ""; };
   // uitgeklapte rij en eigen pagina van een ontwerp (S.regels.ontwerpen()): wat het is, het verloop tot nu toe, de bronnen; ook voor AMvB's
   function ontwerpDetail(x) {
     const s = x.stappen, stap = (d, t) => (d ? [[d, t]] : []);
@@ -59,7 +59,7 @@
       ${x.opschrift && x.opschrift !== x.titel ? `<p>${esc(hoofd(x.opschrift))}</p>` : ""}
       ${x.kalender ? "" : "<p>Open voor reacties op internetconsultatie.nl; daar staat ook tot wanneer.</p>"}
       ${lijstBlok("Verloop", verloop.map(([d, t]) => `<span class="datum">${fmtKort(d)}</span> ${t}`))}
-      ${mlinks("", `${x.link ? extLink(x.link, "Bekijk de internetconsultatie") : ""}${x.kalender ? extLink(x.kalender, "Bekijk op wetgevingskalender.overheid.nl") : ""}`)}`;
+      ${mlinks("", `${x.link ? extLink(x.link, "Bekijk de internetconsultatie") : ""}${x.kalender ? extLink(x.kalender, "Op wetgevingskalender.overheid.nl") : ""}`)}`;
   }
   const WET_DEF = {
     tab: "wetgeving", titel: "Wetsvoorstellen", hint: "Zoek op titel, nummer of indiener",
@@ -90,7 +90,7 @@
       const ks = z.dossiers[0];
       return `<p>Zaak <span class="mono">${esc(z.nummer)}</span>${ks ? ` · Kamerstuk <span class="mono">${esc(kamerstukLabel(z.dossiers))}</span>` : ""} · ingediend ${fmtKort(z.gestartOp)}${door.length ? `, door ${opsomming(door)}` : ""}</p>
         ${faseBlok(z)}
-        ${mlinks("", `<a href="${wetHref(z)}">Alles over dit wetsvoorstel</a>${adviesKnop(z)}${extLink(tkUrl(z), "Bekijk op tweedekamer.nl")}${extLink(z.link, "Bekijk op OpenTK")}`)}`;
+        ${mlinks(`<a class="knop" href="${wetHref(z)}">Alles over dit wetsvoorstel</a>${adviesKnop(z)}`, extLink(tkUrl(z), "Op tweedekamer.nl"))}`;
     },
   };
   function faseBlok(z) {
@@ -170,11 +170,11 @@
     const stats = `<div class="stats vier wp-stats">${cijfer(wetStappen(z).filter((x) => x.soort === "stuk").length, "Kamerstuk", "Kamerstukken")}${cijfer(mea.length - am, "motie", "moties", `#moties?q=${nr}`)}${cijfer(am, "amendement", "amendementen", `#amendementen?q=${nr}`)}${cijfer(vragen.length, "Kamervraag", "Kamervragen")}</div>`;
     return `${terug}
       <h1 class="wp-titel">${wetTitel(z, "")}</h1>
-      <p class="wp-meta"><span>Kamerstuk <span class="mono">${esc(kamerstukLabel(z.dossiers))}</span></span><span>ingediend ${fmtKort(z.gestartOp)}</span><span>${esc(door)}</span>${tagChips(S.TH.zaak(z))}${deelKnoppen(wetHref(z), verwijzing(z))}</p>
+      <p class="wp-meta"><span>Kamerstuk <span class="mono">${esc(kamerstukLabel(z.dossiers))}</span></span><span>ingediend ${fmtKort(z.gestartOp)}</span><span>${esc(door)}</span>${tagChips(S.TH.zaak(z))}</p>
       ${wettenInTitel(z)}
       ${stats}
       <div class="wp-fase">${faseBlok(z)}</div>
-      ${mlinks(voorstel ? docKnop({ ...voorstel, id: voorstel.document }, "Lees het wetsvoorstel", "") : "", `${adviesKnop(z)}${extLink(tkUrl(z), "Bekijk op tweedekamer.nl")}${extLink(z.link, "Bekijk op OpenTK")}`, " wp-links")}
+      ${metDeel(mlinks(`${voorstel ? docKnop({ ...voorstel, id: voorstel.document }, "Lees het wetsvoorstel", "") : ""}${adviesKnop(z)}`, extLink(tkUrl(z), "Op tweedekamer.nl"), " wp-links"), wetHref(z), verwijzing(z))}
       <h2>Wetgevingsproces</h2>
       ${[...jaren].map(([j, ds]) => `<section class="wtl-jaar"><h3 class="tl-weekkop">${j}<span class="muted">Kamerstuk ${esc(nr)} · ${WET_FASEN[S.regels.wetFase(z)]}</span></h3>
         <ol class="wtl">${ds.map(([d, xs]) => `<li><span class="datum">${fmtKort(d)}</span><ul>${xs.map((x) => `<li>${x.html}${x.gepland ? ` <span class="muted">(gepland)</span>` : ""}</li>`).join("")}</ul></li>`).join("")}</ol></section>`).join("")}
@@ -187,7 +187,7 @@
     return {
       tab: "wetgeving/wetten", titel: "Geldende wetten", hint: "Zoek op naam of BWBR-nummer",
       voet: "Geldende wetten die het kader vormen voor het milieubeleid; de knop in een uitgeklapte wet opent de geldende tekst op wetten.overheid.nl.",
-      geenPagina: true, eenheid: "wetten", knopLabel: "Details", gedeeld: ["onderwerp"],
+      geenPagina: true, verwijzing: kdVerwijzing, eenheid: "wetten", knopLabel: "Details", gedeeld: ["onderwerp"],
       // op alfabet (Tobias, 26 nov 2026): zonder datum laat tabelVolgorde deze volgorde staan
       rijen: () => K.reeksen.filter((d) => groepen.has(d.groep)).sort((a, b) => a.titel.localeCompare(b.titel, "nl")),
       datum: () => "", sleutel: (d) => d.id,

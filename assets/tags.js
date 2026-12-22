@@ -513,14 +513,24 @@
   // De namen komen uit de titel ("van het lid X c.s."), want de lijst met indieners noemt ook iedereen die alleen meetekende
   function verwijzing(z) {
     const d = (z.dossiers || [])[0], stuk = d ? `Kamerstuk ${kamerstuk(d)}` : `zaak ${z.nummer}`;
-    if (!/^(Motie|Amendement)$/.test(z.soort)) return `${z.citeertitel || (/\(((?:[^()]|\([^()]*\))*?wet(?:[^()]|\([^()]*\))*)\)\s*$/i.exec(z.titel || "") || [])[1] || String(z.titel || z.onderwerp).trim()}, ${z.ontwerp ? "ontwerp" : stuk}`;
+    if (!/^(Motie|Amendement)$/.test(z.soort)) {
+      const titel = String((z.ontwerp && z.opschrift) || z.titel || z.onderwerp).trim(); // de titel van een ontwerp kan zijn ingekort ("…"), het opschrift niet
+      return `${z.citeertitel || (/\(((?:[^()]|\([^()]*\))*?wet(?:[^()]|\([^()]*\))*)\)\s*$/i.exec(titel) || [])[1] || titel.replace(/^./, (c) => c.toUpperCase())}, ${z.ontwerp ? "ontwerp" : stuk}`;
+    }
     const m = /\b(?:motie|amendement) van (?:het lid|de leden) (.+?)( c\.s\.)? (?:over|houdende|inzake|ter|tot|voor|waarmee|dat|om) /i.exec(z.onderwerp || ""), eerste = (z.indieners || []).find((i) => i.relatie === "Indiener") || (z.indieners || [])[0];
     const namen = m ? m[1].split(/, | en /).join("/") : eerste ? achternaam(eerste.naam) : "onbekend", cs = m ? m[2] : z.indieners?.length > 1;
     return `${z.soort}-${namen}${cs ? " c.s." : ""}, ${stuk}, nr. ${z.volgnummer}`;
   }
 
+  // hetzelfde voor een kerndocument, geldende wet, EU-wet of uitspraak; dag is de datum in woorden ("14 sep 2026")
+  function kdVerwijzing(d, dag) {
+    const k = d.kenmerk || d.document || "", nr = k.replace(/^(Kamerstuk \d+) ([A-Z]+)$/, "$1-$2").replace(/^\d{4}D\d+$/, "document $&");
+    const delen = d.groep === "rechtspraak" ? [d.uitgever, dag, `${nr} (${d.titel})`] : d.groep === "wet" || d.groep === "eu" ? [d.titel, nr] : [d.uitgever, `"${d.titel}"`, dag, nr];
+    return delen.filter(Boolean).join(", ");
+  }
+
   // officiële pagina op tweedekamer.nl: motie of amendement via het D-nummer (tkLink uit de pipeline), een wetsvoorstel via
-  // zijn Kamerstuknummer, anders zoeken op het zaaknummer. OpenTK (z.link) staat alleen nog als tweede link in de details.
+  // zijn Kamerstuknummer, anders zoeken op het zaaknummer. 
   function tkUrl(z) {
     if (z.tkLink) return z.tkLink;
     const d = (z.dossiers || [])[0];
@@ -528,5 +538,5 @@
     return `https://www.tweedekamer.nl/zoeken?q=${encodeURIComponent(z.nummer)}`;
   }
 
-  return { THEMAS, TAGS, SOORTEN, maak, tkUrl, kerndocumenten, kerndocReeksen, metRapport, norm, bevatWoorden, agendaSleutel, bronItems, tagsVoor, sortKey, onthoud, samenvattingPerActiviteit, eigenAgenda, begrotingsMomenten, lijstHref, onderwerpHref, motieHref, wetHref, achternaam, verwijzing, korteTitel, stukTitel, stukSoort, kerndocSoort, kamerstukLabel, verzoekTitel, typeNaam, AGENDA_TYPES, AGENDA_TYPE_GROEP, agendaType, kamerstuk, dossierNr, dossierTitel, dossiers, inDossier, OB_DOSSIER, EUR_LEX, fractie, isDebat, dagNL };
+  return { kdVerwijzing, THEMAS, TAGS, SOORTEN, maak, tkUrl, kerndocumenten, kerndocReeksen, metRapport, norm, bevatWoorden, agendaSleutel, bronItems, tagsVoor, sortKey, onthoud, samenvattingPerActiviteit, eigenAgenda, begrotingsMomenten, lijstHref, onderwerpHref, motieHref, wetHref, achternaam, verwijzing, korteTitel, stukTitel, stukSoort, kerndocSoort, kamerstukLabel, verzoekTitel, typeNaam, AGENDA_TYPES, AGENDA_TYPE_GROEP, agendaType, kamerstuk, dossierNr, dossierTitel, dossiers, inDossier, OB_DOSSIER, EUR_LEX, fractie, isDebat, dagNL };
 });

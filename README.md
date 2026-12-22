@@ -116,7 +116,7 @@ Alle commando's en tests staan in `CLAUDE.md`.
 | [PBL](https://www.pbl.nl/over-het-pbl/copyright) | KEV en ERL | CC BY 4.0, bronvermelding |
 | [RIVM](https://www.rivm.nl/disclaimer-copyright) | Doelbereik | Hergebruik met naam, titel en jaar |
 | [gehoord.de](https://gehoord.de) | Transcripten voor samenvattingen, links om terug te kijken | Geen licentie; openbaar volgens de site; geen officieel verslag |
-| tweedekamer.nl, OpenTK, wetten.overheid.nl, rijksfinancien.nl, EUR-Lex | Alleen links | |
+| tweedekamer.nl, wetten.overheid.nl, rijksfinancien.nl, EUR-Lex | Alleen links | |
 
 - Position papers, petities en bijlagen van derden (bijvoorbeeld rapporten van adviesbureaus) vallen niet onder CC0: de rechten liggen bij de makers. De site kopieert ze niet, maar toont ze vanaf de server van de Kamer.
 - Bibliotheken in `assets/vendor/`: MiniSearch (MIT), pdf.js en docx-preview (Apache 2.0), JSZip (MIT of GPLv3); de licentieregels staan in de bestanden.
