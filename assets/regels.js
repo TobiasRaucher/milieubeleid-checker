@@ -211,7 +211,9 @@
   }
 
   /* ---------- EU-wetgeving (#kerndocumenten/eu) ---------- */
-  const EU_GROEPEN = [["Richtlijn", "Richtlijnen"], ["Verordening", "Verordeningen"], ["Voorstel", "Voorstellen"], ["Besluit", "Besluiten over Nederland"], ["Advies", "Aanbevelingen en adviezen aan Nederland"]];
+  // de knoppen op de pagina en de koppen op een themapagina, in deze volgorde (Tobias, 22 dec 2026): [naam in het adres, label]
+  const EU_GROEPEN = [["Verordening", "Verordeningen"], ["Richtlijn", "Richtlijnen"], ["Voorstel", "Voorstellen"], ["Besluit", "Besluiten en adviezen"]];
+  const euGroep = (d) => EU_GROEPEN.findIndex(([s]) => s === (d.soort === "Advies" ? "Besluit" : d.soort));
   const EU_STATUS = ["Wetsvoorstel in behandeling", "Wetsvoorstel in voorbereiding", "AMvB in voorbereiding", "Plan in voorbereiding", "Kabinetsstandpunt", ""];
   // noemt een titel deze EU-wet: het nummer ("2024/1799", oud "91/676"), een andere naam (hele woorden) of de afkorting (precies zo geschreven).
   // Wat een voorstel alleen meeneemt ("... en tot wijziging van Verordening ...") telt niet.
@@ -565,7 +567,7 @@
       return uit;
     }
     // de EU-wetten op volgorde van de tabel: per soort, wat in Nederland nog loopt voorop, dan op naam
-    const euWetten = (vandaag) => kerndoc().reeksen.filter((d) => d.groep === "eu").sort((a, b) => EU_GROEPEN.findIndex(([s]) => s === a.soort) - EU_GROEPEN.findIndex(([s]) => s === b.soort)
+    const euWetten = (vandaag) => kerndoc().reeksen.filter((d) => d.groep === "eu").sort((a, b) => euGroep(a) - euGroep(b)
       || !euStand(a, vandaag).length - !euStand(b, vandaag).length || a.titel.localeCompare(b.titel, "nl"));
     const verwijzingenVan = (titel, zelf) => verwijzingen(titel, kerndoc().verwijs, zelf);
 
@@ -795,5 +797,5 @@
     return reces.naam + (begin && eind ? ` ${dag(reces.van)} t/m ${dag(reces.tot)}` : begin ? ` vanaf ${dag(reces.van)}` : eind ? ` t/m ${dag(reces.tot)}` : "");
   }
 
-  return { maak, EU_GROEPEN, EU_STATUS, euNoemt, euTermijn, euHerzien, euZoektekst, comNummer, DICTUM, weekKoppen, recesNaam, amvbFase, ONTWERP_FASEN, VOORHANG_DAGEN, soortTekst, commissieWaarden, COMMISSIES_VAST, ENKELVOUD, vervaltAangehouden, naReces, recesOp, volgordeKey, opK, stemTabellen, kamerstukkenVan, plusDagen, tijdNL, actTijd, commissieNaam, tkActLink, tkPlenair, wetDelen, docDelen, verwijzingen, ANTWOORD_TERMIJN, dagenTot, VERVOLG, vervolgStand, TOEZEGGING_STATUS, toezeggingStand, vraagStand, zonderVoorletters, GEEN_ANTWOORD, isVraag, isBrief, vraagRijen, stukRij, WET_FASEN, WET_STAPPEN, AFGEDAAN };
+  return { maak, EU_GROEPEN, euGroep, EU_STATUS, euNoemt, euTermijn, euHerzien, euZoektekst, comNummer, DICTUM, weekKoppen, recesNaam, amvbFase, ONTWERP_FASEN, VOORHANG_DAGEN, soortTekst, commissieWaarden, COMMISSIES_VAST, ENKELVOUD, vervaltAangehouden, naReces, recesOp, volgordeKey, opK, stemTabellen, kamerstukkenVan, plusDagen, tijdNL, actTijd, commissieNaam, tkActLink, tkPlenair, wetDelen, docDelen, verwijzingen, ANTWOORD_TERMIJN, dagenTot, VERVOLG, vervolgStand, TOEZEGGING_STATUS, toezeggingStand, vraagStand, zonderVoorletters, GEEN_ANTWOORD, isVraag, isBrief, vraagRijen, stukRij, WET_FASEN, WET_STAPPEN, AFGEDAAN };
 });

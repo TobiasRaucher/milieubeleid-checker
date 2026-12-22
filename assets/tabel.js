@@ -168,7 +168,8 @@
     const st = tabelStaat(def);
     const naast = links && opRij ? `<div class="kopnaast">${links}</div>` : "";
     // schakelaar op een eigen rij (themapagina): de schakelaar links en het zoekveld rechts op die rij (Tobias, 11 dec 2026)
-    const onder = links && !opRij ? `<div class="kopschakelaar">${links}</div>` : "";
+    // def.soorten: een tweede schakelaar op die plek, onder die van de titelrij (EU-wetgeving)
+    const rij2 = links && !opRij ? links : def.soorten, onder = rij2 ? `<div class="kopschakelaar">${rij2}</div>` : "";
     return { html: `<div class="kopbalk"><div class="kop">${kop}</div>${naast}${onder}${werkbalk(zoekhint, st.q, "", false)}</div>
       ${boven}
       <p class="small muted telregel tabeltel"><span id="wtel"></span>${LIJST_LINK}<button type="button" class="linkknop" id="wcsv">Download CSV</button></p>
@@ -210,7 +211,7 @@
       const f = def.filters[c.filter];
       if (c.datum) return [c.kop, (z) => (def.datum(z) || "").slice(0, 10)];
       if (f) return [f.label, f.csv || ((z) => f.waarden(z).map((v) => plat(f.tekst(v))).join(", "))];
-      return [c.titel ? "Titel" : c.kop, c.titel ? (z) => hoofd(c.tekst(z)) : (z) => plat(c.cel(z))];
+      return [c.titel ? "Titel" : c.kop, c.csv || (c.titel ? (z) => hoofd(c.tekst(z)) : (z) => plat(c.cel(z)))];
     }), ...(def.verwijzing ? [["Verwijzing", def.verwijzing]] : []),
     ["Link", (z) => basis + (def.geenPagina ? `#${def.tab}?open=${encodeURIComponent(def.sleutel(z))}` : itemHref(def, z))]];
     return "\uFEFF" + [kolommen.map(([kop]) => kop), ...rows.map((z) => kolommen.map(([, van]) => van(z)))].map((r) => r.map(csvCel).join(";")).join("\r\n");
@@ -220,7 +221,7 @@
     let rows = [];
     const n = def.kolommen.length;
     // lange lijsten krijgen een kop per maand, tenzij bijna elke rij een eigen maand heeft (Wetgeving)
-    // def.groep(rij): de naam van de groep waar een rij onder staat, in plaats van de maand (EU-wetgeving); rijen() staat dan al op groep
+    // def.groep(rij): de naam van de groep waar een rij onder staat, in plaats van de maand (EU-wetgeving op een themapagina); rijen() staat dan al op groep
     const perMaand = !def.groep && alle.length >= 100 && alle.length >= 5 * uniek(alle.map((z) => (def.datum(z) || "").slice(0, 7))).length;
     const wisAlles = () => { st.q = ""; $("#wq").value = ""; for (const k of Object.keys(def.filters)) st[k] = []; toepassen(); };
     const w = { filters: def.filters, st, rijen: alle, past: (z, behalve) => tabelPast(def, st, z, behalve),
@@ -255,7 +256,7 @@
       $("#wtel").textContent = rows.length === totaal ? `${nl(totaal)} ${eenheid}` : `${nl(rows.length)} van ${nl(totaal)} ${eenheid}`;
       schrijfAdres();
       // de schakelaar van een kolom (KOLOMMEN) neemt de gedeelde filters mee naar de andere tab (standaard alleen onderwerp)
-      document.querySelectorAll("#view .schakelaar a[data-tab]").forEach((a) => { a.href = `#${a.dataset.tab}${tabelQuery(def, st, def.gedeeld || ["onderwerp"])}`; });
+      document.querySelectorAll("#view .schakelaar a[data-tab]").forEach((a) => { const q = tabelQuery(def, st, def.gedeeld || ["onderwerp"]); a.href = `#${a.dataset.tab}${a.dataset.tab.includes("?") ? q.replace("?", "&") : q}`; });
     };
     bindWerkbalk(w);
     $("#wcsv").addEventListener("click", () => {

@@ -308,6 +308,7 @@ const data = { zaken: lees("data/tk/zaken.json"), activiteiten: lees("data/tk/ac
   const r = R.maak({ config: {}, stukken: [], activiteiten: [], stemmingen: {}, kalender: [], zaken: [zaak(1, "in behandeling", "Implementatie van richtlijn (EU) 2024/1799"), zaak(2, "verworpen", "Wet recht op reparatie"), zaak(3, "in behandeling", "Iets anders"), zaak(4, "in behandeling", "Nog iets")],
     kerndocumenten: { groepen: [{ id: "eu", label: "EU-wetgeving" }], documenten: [{ ...rep, bij: ["4"], plan: [{ tekst: "Voorbij", datum: "2026-11" }, { tekst: "Komt nog", datum: "2027-Q1" }] }] } });
   is(r.euStand(r.euWetten("2026-12-22")[0], "2026-12-22").map((o) => [o.status, o.adres || o.tekst]), [["Wetsvoorstel in behandeling", "#wetgeving/1"], ["Wetsvoorstel in behandeling", "#wetgeving/4"], ["Plan in voorbereiding", "Komt nog"]], "euStand");
+  is(["Verordening", "Richtlijn", "Voorstel", "Besluit", "Advies"].map((soort) => R.euGroep({ soort })), [0, 1, 2, 3, 3], "euGroep: elke soort heeft een pagina");
   is(r.verwijzingen("Uitvoering van richtlijn (EU) 2024/1799 en Richtlijn 2008/98/EG").map((x) => [x.adres.replace(/.*CELEX:/, ""), x.extern]), [["#kerndocumenten/eu?open=eu-reparatie", false], ["32008L0098", true]], "Gaat over: EU-wet op de site");
 }
 // Kamervragen: termijn van 21 dagen

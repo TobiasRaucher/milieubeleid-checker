@@ -285,8 +285,9 @@ ontbreekt; voetnoten in een kaartje bij het cijfer; vanaf 3 tussenkoppen een inh
 
 ### EU-wetgeving (`#kerndocumenten/eu`, sinds 22 dec 2026)
 
-- `EU_DEF` en `euDetail()` in `kerndocumenten.js`; de regels in `regels.js`. 137 rijen uit `data/kerndocumenten.json` (groep `eu`, met de hand; velden in `_uitleg`), onder een kop per soort (`EU_GROEPEN`,
-  `def.groep` in `bindTabel()`), wat in Nederland nog loopt voorop (`euWetten()`). De link naar EUR-Lex volgt uit `celex[0]` (`EUR_LEX` in `tags.js`).
+- `EU_DEF` en `euDetail()` in `kerndocumenten.js`; de regels in `regels.js`. 137 rijen uit `data/kerndocumenten.json` (groep `eu`, met de hand; velden in `_uitleg`), een pagina per soort (`euPagina()`, Tobias, 22 dec 2026):
+  Verordeningen, Richtlijnen, Voorstellen, Besluiten en adviezen (`EU_GROEPEN`, `euGroep()`), met een tweede schakelaar op de rij van het zoekveld (`def.soorten`). De soort staat in het adres (`?soort=Richtlijn`, Verordeningen zonder);
+  een link `#kerndocumenten/eu?open=<id>` kiest zelf de soort van die wet. Op een themapagina staan ze samen, onder een kop per soort (`def.groep` in `bindTabel()`). Wat in Nederland nog loopt staat voorop (`euWetten()`). De link naar EUR-Lex volgt uit `celex[0]` (`EUR_LEX` in `tags.js`).
 - Nu in Nederland (`euStand()`): wetsvoorstellen zonder uitslag, ontwerpen en AMvB's die de EU-wet noemen (`euNoemt()`: nummer, titel, `alias` of afkorting) of in `bij` staan, plus `plan` en `standpunt` met de hand.
   Niets gevonden: een streepje "Geen besluit bekend". Een `alias` telt ook voor "Gaat over" en "In de Kamer": kies geen woord dat iets anders kan betekenen ("derogatie", "landbouwhuisdieren").
 - EU-termijn (`euTermijn()`): rood is een verstreken datum met `omzetting: true` terwijl er nog een wetsvoorstel, ontwerp of AMvB loopt; anders de eerstvolgende datum, anders de laatste.
