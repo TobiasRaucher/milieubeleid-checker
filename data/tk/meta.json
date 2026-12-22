@@ -1,6 +1,6 @@
 {
- "bijgewerkt": "2026-12-22T07:19:24+00:00",
- "status": "gedeeltelijk",
+ "bijgewerkt": "2026-12-22T08:22:45+00:00",
+ "status": "ok",
  "aantalZaken": 1755,
  "aantalActiviteiten": 842,
  "aantalStukken": 2154,
@@ -20,8 +20,6 @@
   "ob": 1502,
   "pdf": 116
  },
- "fouten": [
-  "dossier 34534: Mislukt na 4 pogingen: https://gegevensmagazijn.tweedekamer.nl/OData/v4/2.0/Zaak?$filter=Verwijderd%20eq%20false%20and%20(Soort%20eq%20'Wetgeving'%20or%20Soort%20eq%20'Initiatiefwetgeving'%20or%20Soort%20eq%20'Motie'%20or%20Soort%20eq%20'Amendement')%20and%20(Kamerstukdossier/any(k:%20k/Nummer%20eq%2034534)%20and%20((Soort%20eq%20'Wetgeving'%20or%20Soort%20eq%20'Initiatiefwetgeving')%20or%20GestartOp%20ge%202025-11-12T00:00:00Z))&$expand=Document($filter%3DVerwijderd%20eq%20false%3B$select%3DId,DocumentNummer,Soort,Datum,Volgnummer,ContentType),ZaakActor($filter%3DVerwijderd%20eq%20false),Kamerstukdossier($select%3DNummer,Toevoeging,Titel),Besluit($filter%3DVerwijderd%20eq%20false%3B$expand%3DStemming($filter%3DVerwijderd%20eq%20false),Agendapunt($select%3DId%3B$expand%3DActiviteit($select%3DDatum,Soort,Onderwerp)))"
- ],
+ "fouten": [],
  "bron": "Tweede Kamer open data (gegevensmagazijn.tweedekamer.nl); Eerste Kamer en Staatsblad via officielebekendmakingen.nl"
 }
