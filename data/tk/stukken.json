@@ -3590,14 +3590,20 @@
   "bestand": "DOCX",
   "soort": "Brief regering",
   "datum": "2026-12-07",
-  "titel": null,
+  "titel": "Doen waar Nederland goed in is - Strategie voor Buitenlandse Handel en Ontwikkelingssamenwerking",
   "onderwerp": "IOB-evaluatie Nederlandse programma’s op drinkwater, sanitaire voorzieningen en hygiëne (WASH-beleid)",
   "zaak": "2026Z27705",
   "ministerie": "Buitenlandse Handel en Ontwikkelingssamenwerking",
   "ondertekenaar": "S.W. Sjoerdsma",
   "functie": "minister van Buitenlandse Handel en Ontwikkelingssamenwerking",
-  "kamerstuk": null,
-  "dossiers": [],
+  "kamerstuk": "36180-262",
+  "dossiers": [
+   {
+    "nummer": 36180,
+    "toevoeging": null,
+    "titel": "Doen waar Nederland goed in is - Strategie voor Buitenlandse Handel en Ontwikkelingssamenwerking"
+   }
+  ],
   "sectoren": [
    "water-adaptatie"
   ],
@@ -3966,6 +3972,77 @@
     "teksten": [
      "Agenderen voor het commissiedebat Stikstof en mestbeleid op 10 maart 2027."
     ]
+   }
+  ]
+ },
+ {
+  "id": "2026D64171",
+  "docId": "1720fb15-607a-4367-90fe-e2244361f858",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-07",
+  "titel": "Kabinetsaanpak Klimaatbeleid",
+  "onderwerp": "Afsluiting programmatische aanpak Duurzaamheid en Gezondheid bij VWS",
+  "zaak": "2026Z27687",
+  "ministerie": "Langdurige Zorg, Jeugd en Sport",
+  "ondertekenaar": "W.R.C. Sterk",
+  "functie": "minister van Langdurige Zorg, Jeugd en Sport",
+  "kamerstuk": "32813-1604",
+  "dossiers": [
+   {
+    "nummer": 32813,
+    "toevoeging": null,
+    "titel": "Kabinetsaanpak Klimaatbeleid"
+   }
+  ],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z27687&did=2026D64171",
+  "bijlagen": [
+   {
+    "id": "2026D64177",
+    "titel": "Beslisnota bij Kamerbrief over afsluiting programmatische aanpak Duurzaamheid en Gezondheid bij VWS",
+    "bestand": "PDF",
+    "docId": "fe08e839-4d31-466b-973e-ebfd57f836b2",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D64177"
+   },
+   {
+    "id": "2026D64176",
+    "titel": "Kansen voor meer herbruikbare hulpmiddelen in de zorg Analyse van opschalingsrichtingen voor wasserij en steri",
+    "bestand": "PDF",
+    "docId": "2be2fabf-2fd3-4c3a-9b4f-98723d580209",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D64176",
+    "rapport": true
+   },
+   {
+    "id": "2026D64175",
+    "titel": "Monitor Duurzaamheid en Gezondheid",
+    "bestand": "PDF",
+    "docId": "bb38d42a-e67c-4c4a-976f-5273a83be418",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D64175",
+    "rapport": true
+   },
+   {
+    "id": "2026D64173",
+    "titel": "Eindbeeld – VWS Uitvoeringsprogramma verduurzaming publieke zorg en welzijn 20242026",
+    "bestand": "PDF",
+    "docId": "b56c8f1e-8088-4138-91da-42b61ac65e92",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D64173"
+   },
+   {
+    "id": "2026D64172",
+    "titel": "Resultaten Programma Duurzaamheid en Gezondheid",
+    "bestand": "PDF",
+    "docId": "f8acd3d9-551b-4f76-8c5e-4bac7be3a901",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D64172"
+   },
+   {
+    "id": "2026D64174",
+    "titel": "Succesverhalen Zo verduurzaamt de Green Deal de zorgsector",
+    "bestand": "PDF",
+    "docId": "cf5088a2-dfe6-48b8-81f3-fa2f7742900e",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D64174"
    }
   ]
  },
