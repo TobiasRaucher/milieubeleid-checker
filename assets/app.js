@@ -2,7 +2,7 @@
 (function () {
   "use strict";
   // gedeelde bouwstenen (assets/kern.js)
-  const { S, $, esc, VANDAAG, NIEUW_VANAF, GRENS_LABEL, fmtDatum, fmtKort, fmtDag, dagKop, fmtTijdstip, nl, hoofd, ico, load, uitslagPill, uniek, soortTag, zaakVanNr, minderBeweging, telwoord, dagKort, minKort, onthoud, indienerKort, stukHref } = window.MRKern;
+  const { S, $, esc, VANDAAG, NIEUW_VANAF, GRENS_LABEL, fmtDatum, fmtKort, fmtDag, dagKop, fmtTijdstip, nl, hoofd, ico, load, uitslagPill, uniek, soortTag, soortKol, zaakVanNr, minderBeweging, telwoord, dagKort, minKort, onthoud, indienerKort, stukHref } = window.MRKern;
   // gedeelde regels (assets/tags.js): ook gebruikt door de zoekfunctie en de scripts in pipeline/
   const { THEMAS, lijstHref, motieHref, wetHref, korteTitel, stukSoort, kamerstukLabel } = window.MRTags;
   // regels over wetsvoorstellen, moties en vergaderingen (assets/regels.js); de functies met data worden in init() gezet
@@ -278,13 +278,13 @@
   // de lijstpagina's van Net binnen, enkelvoud en meervoud
   const LIJST_NAAM = { moties: ["motie", "moties"], amendementen: ["amendement", "amendementen"], kamervragen: ["Kamervraag", "Kamervragen"], kamerbrieven: ["Kamerbrief", "Kamerbrieven"], wetten: ["wetsvoorstel", "wetsvoorstellen"], debatten: ["verslag van schriftelijk overleg", "verslagen van schriftelijk overleg"] };
   const aantal = (param, n) => telwoord(n, ...LIJST_NAAM[param]);
-  // Eén regelpatroon op de hele site (Tobias, 11 dec 2026, UI-plan batch 4): de titel; daaronder datum, soort en context; eventueel een staart (indieners, stemuitslag, Kamerstuk).
-  function feedLi(soort, datum, meta, titel, href, staart) {
-    return `<li><a class="ltitel" href="${esc(href)}">${esc(zonderVoorletters(titel))}</a><div class="regelmeta"><span class="datum">${fmtKort(datum)}</span>${soortTag(soort)}${meta}</div>${staart ? `<div class="regel-staart">${staart}</div>` : ""}</li>`;
+  // Eén regelpatroon op de hele site: links de soort in een vaste kolom (Tobias, 22 dec 2026), rechts de titel met eronder datum en context (ministerie, indieners, stemuitslag, Kamerstuk).
+  function feedLi(soort, datum, meta, titel, href) {
+    return `<li>${soortKol(soortTag(soort))}<a class="ltitel" href="${esc(href)}">${esc(zonderVoorletters(titel))}</a><div class="regelmeta"><span class="datum">${fmtKort(datum)}</span>${meta}</div></li>`;
   }
   // een regel die uitklapt: de titel is de knop (pijltje rechts, zoals de uitklapknop in tabellen); body-wrap is de accordeon van de Agenda
-  function klapLi(datum, meta, titel, body) {
-    return `<li class="klap"><button type="button" class="ltitel klapknop" aria-expanded="false">${esc(titel)}${ico("chevron")}</button><div class="regelmeta"><span class="datum">${fmtKort(datum)}</span>${meta}</div><div class="body-wrap"><div class="body">${body}</div></div></li>`;
+  function klapLi(param, datum, meta, titel, body) {
+    return `<li class="klap">${soortKol(soortTag(hoofd(LIJST_NAAM[param][1]), `#${param}`))}<button type="button" class="ltitel klapknop" aria-expanded="false">${esc(titel)}${ico("chevron")}</button><div class="regelmeta"><span class="datum">${fmtKort(datum)}</span>${meta}</div><div class="body-wrap"><div class="body">${body}</div></div></li>`;
   }
   document.addEventListener("click", (e) => {
     const k = e.target.closest(".klapknop");
@@ -294,6 +294,8 @@
     if (nog && !open) k.scrollIntoView({ block: "nearest" }); // de lijst wordt korter: de knop blijft in beeld
   });
   const feedMeta = (html) => (html ? `<span>${html}</span>` : "");
+  const telling = (t) => feedMeta(t.voor + t.tegen ? `Voor ${t.voor} / Tegen ${t.tegen}` : "");
+  const kamerstukMeta = (z) => feedMeta(`<span class="mono">${esc(kamerstukLabel(z.dossiers))}</span>`);
   // de eerstvolgende stemming van een groep moties of amendementen, als die nog moet komen (JJJJ-MM-DD); anders NIET_GESTEMD zolang er nog een zonder uitslag is
   const stemmingOp = (zaken) => {
     const standen = zaken.map((z) => S.regels.stemStand(z, VANDAAG));
@@ -317,33 +319,31 @@
       if (n > 1) {
         const per = new Map();
         for (const z of zaken) per.set(z.uitslag, (per.get(z.uitslag) || 0) + 1);
-        return klapLi(datum, feedMeta(esc(ingediendNaam(samen))), `Gestemd over ${aantal(param, n)}: ${[...per].sort((a, b) => b[1] - a[1]).map(([u, k]) => `${nl(k)} ${u}`).join(", ")}`, motieBlok(zaken, param, slug, "", true));
+        return klapLi(param, datum, feedMeta(esc(ingediendNaam(samen))), `Gestemd over ${aantal(param, n)}: ${[...per].sort((a, b) => b[1] - a[1]).map(([u, k]) => `${nl(k)} ${u}`).join(", ")}`, motieBlok(zaken, param, slug, "", true));
       }
       const z = zaken[0], t = z.stemtelling, bij = ingediendNaam(S.regels.ingediendBij(z));
-      return feedLi(z.soort, datum, feedMeta(uitslagPill(z.uitslag)), onderwerpZin(z), motieHref(z, slug),
-        `<span class="nw">${indienerKort(z)}</span>${t.voor + t.tegen ? ` <span class="nw">· Voor ${t.voor} / Tegen ${t.tegen}</span>` : ""}${bij ? `<div>Ingediend bij ${esc(bij)}</div>` : ""}`);
+      return feedLi(z.soort, datum, feedMeta(uitslagPill(z.uitslag)) + telling(t) + feedMeta(indienerKort(z)) + feedMeta(bij && `Ingediend bij ${esc(bij)}`), onderwerpZin(z), motieHref(z, slug));
     },
     // klapt uit tot de moties of amendementen zelf (Tobias, 2 dec 2026); onderaan de link naar precies die rijen in de tabel
-    // zonder soort (staat in de titel) en zonder stemdag of "nog niet gestemd" per motie als dat al in de kop staat (Tobias, 16 dec 2026);
+    // zonder stemdag of "nog niet gestemd" per motie als dat al in de kop staat (Tobias, 16 dec 2026);
     // met de eerstvolgende stemming zolang die nog moet komen (Tobias, 11 dec 2026)
-    Ingediend: ({ zaken, bij, datum, param, n }, slug) => klapLi(datum, feedMeta(esc(ingediendNaam(bij))) + feedMeta(standTekst(stemmingOp(zaken))), `${aantal(param, n)} ingediend`, motieBlok(zaken, param, slug, stemmingOp(zaken))),
-    // brieven en antwoorden: welke bewindspersoon (Tobias, 16 dec 2026). Kamervragen: aan welk ministerie, en als staart wie ze stelde (achternaam en fractie, zoals in de tabel)
+    Ingediend: ({ zaken, bij, datum, param, n }, slug) => klapLi(param, datum, feedMeta(esc(ingediendNaam(bij))) + feedMeta(standTekst(stemmingOp(zaken))), `${aantal(param, n)} ingediend`, motieBlok(zaken, param, slug, stemmingOp(zaken))),
+    // brieven en antwoorden: welke bewindspersoon (Tobias, 16 dec 2026). Kamervragen: aan welk ministerie, en wie ze stelde (achternaam en fractie, zoals in de tabel)
     Stuk: ({ stuk: x, datum }, slug) => {
-      const dossier = (x.dossiers || [])[0];
-      const staart = isVraag(x) ? `<span class="nw">${vragenstellerKort({ indieners: x.indieners || [] })}</span>`
-        : [x.ondertekenaar && `<span class="nw">${esc((x.functie || "").split(" ")[0])} ${esc(MRTags.achternaam(x.ondertekenaar))}</span>`,
-          dossier && `<span class="mono">${esc(x.kamerstuk || dossier.nummer)}</span> ${esc(dossier.titel || "")}`].filter(Boolean).join(" · ");
+      const dossier = (x.dossiers || [])[0], antwoord = /^Antwoord/.test(x.soort);
+      const wie = isVraag(x) ? feedMeta(vragenstellerKort({ indieners: x.indieners || [] }))
+        : feedMeta(x.ondertekenaar && `${esc((x.functie || "").split(" ")[0])} ${esc(MRTags.achternaam(x.ondertekenaar))}`)
+          + feedMeta(dossier && `<span class="mono">${esc(x.kamerstuk || dossier.nummer)}</span> ${esc(dossier.titel || "")}`);
       // Kamervragen "aan KGG", Kamerbrieven en antwoorden "van KGG" (Tobias, 11 dec 2026)
-      const richting = isVraag(x) ? "aan " : /^Antwoord/.test(x.soort) ? "antwoord van " : x.soort === "Brief regering" ? "van " : "";
-      return feedLi(stukSoort(x), datum, feedMeta(x.ministerie ? richting + minKort(x.ministerie) : "ministerie onbekend"), x.onderwerp || x.titel, stukHref(x, slug), staart);
+      const richting = isVraag(x) ? "aan " : antwoord || x.soort === "Brief regering" ? "van " : "";
+      return feedLi(antwoord ? "Antwoord" : stukSoort(x), datum, feedMeta(x.ministerie ? richting + minKort(x.ministerie) : "ministerie onbekend") + wie, x.onderwerp || x.titel, stukHref(x, slug));
     },
     // de vier soorten hieronder staan alleen in de tijdlijn (S.regels.geschiedenis)
-    Vergadering: ({ vergadering: i, datum }, slug) => feedLi(i.type, datum, feedMeta(esc(i.commissie)), i.titel, `#agenda/${encodeURIComponent(i.id)}${slug ? `?onderwerp=${esc(slug)}` : ""}`, i.samHier ? "Met samenvatting" : ""),
-    Wetstemming: ({ zaak: z, datum }) => feedLi("Wetsvoorstel", datum, feedMeta(uitslagPill(z.uitslag)), z.titel || z.onderwerp, wetHref(z),
-      `<span class="mono">${esc(kamerstukLabel(z.dossiers))}</span>${z.stemtelling.voor + z.stemtelling.tegen ? ` <span class="nw">· Voor ${z.stemtelling.voor} / Tegen ${z.stemtelling.tegen}</span>` : ""}`),
-    Verzoek: ({ verzoek: v, datum }, slug) => feedLi("Commissievraag", datum, feedMeta(v.ministeries[0] ? `aan ${minKort(v.ministeries[0])}` : ""), MRTags.verzoekTitel(v), lijstHref("kamervragen", v.id, slug), ""),
-    Achtergrond: ({ doc: d, rij, datum }) => feedLi(MRTags.kerndocSoort(d), datum, feedMeta(esc(d.uitgever || "")), d.titel, `#kerndocumenten/${rij.groep}?open=${encodeURIComponent(rij.id)}`, ""),
-    Wetgeving: ({ zaak: z, datum }) => feedLi("Wetsvoorstel", datum, feedMeta(wetVan(z)), z.titel || z.onderwerp, wetHref(z), `<span class="mono">${esc(kamerstukLabel(z.dossiers))}</span>`),
+    Vergadering: ({ vergadering: i, datum }, slug) => feedLi(i.type, datum, feedMeta(esc(i.commissie)) + feedMeta(i.samHier && "Met samenvatting"), i.titel, `#agenda/${encodeURIComponent(i.id)}${slug ? `?onderwerp=${esc(slug)}` : ""}`),
+    Wetstemming: ({ zaak: z, datum }) => feedLi("Wetsvoorstel", datum, feedMeta(uitslagPill(z.uitslag)) + telling(z.stemtelling) + kamerstukMeta(z), z.titel || z.onderwerp, wetHref(z)),
+    Verzoek: ({ verzoek: v, datum }, slug) => feedLi("Commissievraag", datum, feedMeta(v.ministeries[0] ? `aan ${minKort(v.ministeries[0])}` : ""), MRTags.verzoekTitel(v), lijstHref("kamervragen", v.id, slug)),
+    Achtergrond: ({ doc: d, rij, datum }) => feedLi(MRTags.kerndocSoort(d), datum, feedMeta(esc(d.uitgever || "")), d.titel, `#kerndocumenten/${rij.groep}?open=${encodeURIComponent(rij.id)}`),
+    Wetgeving: ({ zaak: z, datum }) => feedLi("Wetsvoorstel", datum, feedMeta(wetVan(z)) + kamerstukMeta(z), z.titel || z.onderwerp, wetHref(z)),
   };
   // slug en keuze: alleen items met dit thema of de gekozen tags (themapagina); zonder slug alles (voorpagina). De rode lijn staat boven het eerste item van vóór
   // NIEUW_VANAF; wat daarna nog nieuw is maar na de eerste tien valt, telt de laatste regel op per lijstpagina (Tobias, 2 dec 2026)
@@ -424,12 +424,13 @@
   // Overzicht: onder elkaar de naam, met ernaast de onderwerpen die eronder vallen, elk een link (Tobias, 22 dec 2026); geen tellingen (14 nov 2026)
   const themaKaart = (t) => {
     const tags = S.T.lijst.filter((x) => x.thema === t.slug);
-    return `<li><h2><a href="${esc(MRTags.onderwerpHref(t.slug))}">${esc(t.label)}</a></h2>${tags.length > 1 ? `<div class="thematags">${tags.map((x) => `<a href="${esc(MRTags.onderwerpHref(x.slug))}">${esc(x.label)}</a>`).join("")}</div>` : ""}</li>`;
+    return `<li><h2><a href="${esc(MRTags.onderwerpHref(t.slug))}">${esc(t.label)}</a></h2>${tags.length > 1 ? `<div class="thematags">${tags.map((x) => `<a href="${esc(MRTags.onderwerpHref(x.slug))}">${esc(x.label)}</a>`).join("")}</div>` : `<div class="thematags muted">–</div>`}</li>`;
   };
   function onderwerpenPagina() {
     const sub = (location.hash || "").slice(1).split("?")[0].split("/")[1];
     return sub ? themaDetail(decodeURIComponent(sub)) : `<h1>Onderwerpen</h1>
       <p>Alles wat de Kamer doet over een onderwerp, uit alle dossiers samen. Zoek je de stukken onder één Kamerstuknummer, kijk dan bij <a href="#dossiers">Dossiers</a>.</p>
+      <div class="themakop"><span>Thema</span><span>Specifieke onderwerpen</span></div>
       <ul class="themalijst">${THEMAS.map(themaKaart).join("")}</ul>`;
   }
   // Themapagina: een rij met de tags van het thema (niets gekozen: het hele thema), een schakelaar met Overzicht (Net binnen en Komt eraan),

@@ -2,14 +2,15 @@
    app.js gebruikt zoeken(), renderZoekResultaten(), bindZoekveld() en zoekVraag(). */
 (function () {
   "use strict";
-  const { S, $, esc, nl, hoofd, fmtKort, sortKey, dagKort, MAANDEN, VANDAAG, soortTag, uitslagPill, statusPill, zaakVanNr, laadTeksten } = window.MRKern;
+  const { S, $, esc, nl, hoofd, fmtKort, sortKey, dagKort, MAANDEN, VANDAAG, soortTag, soortKol, uitslagPill, statusPill, zaakVanNr, laadTeksten } = window.MRKern;
   const { plusDagen } = window.MRRegels;
   const { THEMAS, agendaType } = window.MRTags;
   const { tagCel } = window.MRTabel; // één onderwerp plus "+n", zoals in de tabellen (UI-plan batch 4)
   // Zoekresultaat: vergaderingen naar de Agenda op dat type (geweest: Terugblik), documenten naar hun lijstpagina
+  const NIET_SAM = / \(niet samengevat\)$/;
   const zoekSoortTag = (d) => (["agenda", "debatten"].includes(d.cat)
-    ? soortTag(d.soort, "#agenda?" + new URLSearchParams([["type", agendaType(d.soort.replace(/ \(niet samengevat\)$/, ""))], ["terugblik", d.cat === "debatten" ? "1" : ""]].filter(([, v]) => v)).toString().replace(/\+/g, "%20"))
-    : soortTag(d.soort));
+    ? soortTag(d.soort.replace(NIET_SAM, ""), "#agenda?" + new URLSearchParams([["type", agendaType(d.soort.replace(NIET_SAM, ""))], ["terugblik", d.cat === "debatten" ? "1" : ""]].filter(([, v]) => v)).toString().replace(/\+/g, "%20"))
+    : soortTag(d.antwoord ? "Antwoord" : d.soort));
   // De index (assets/zoek.js) wordt pas gebouwd bij de eerste zoekopdracht.
   // Alles wat de resultaten bepaalt staat in de URL: #zoeken?q=…&cat=moties&periode=maand&wie=f:pvv
   let _zoek = null;
@@ -97,7 +98,7 @@
       if (q.length < 2) { sluit(); return; }
       const Z = zoekIndex(), uit = Z.zoek(q), res = voegSamen(uit.resultaten);
       opties = res.slice(0, 6).map(({ doc: d, termen }) => ({ href: d.link, extern: d.extern,
-        html: `<span class="zsug-meta"><span class="tag">${esc(d.soort.replace(/ \(niet samengevat\)$/, ""))}</span>${zoekDatum(d)}</span><span class="zsug-titel">${Z.markeer(d.titel, termen, esc)}</span>` }));
+        html: `<span class="zsug-meta"><span class="tag">${esc(d.soort.replace(NIET_SAM, ""))}</span>${zoekDatum(d)}</span><span class="zsug-titel">${Z.markeer(d.titel, termen, esc)}</span>` }));
       opties.push({ href: "#zoeken?q=" + encodeURIComponent(q), alle: true,
         html: res.length ? `Toon alle ${nl(res.length)} resultaten voor <b>${esc(q)}</b>` : `Geen directe treffers voor <b>${esc(q)}</b>; open de zoekpagina voor suggesties` });
       lijst.innerHTML = opties.map((o, i) => `<div role="option" id="zsug-${i}" class="zsug-optie${o.alle ? " zsug-alle" : ""}" aria-selected="false" data-i="${i}">${o.html}</div>`).join("");
@@ -167,9 +168,9 @@
     const item = ({ doc: d, termen, ook }) => {
       const link = d.extern ? `href="${esc(d.link)}" target="_blank" rel="noopener"` : `href="${esc(d.link)}"`;
       const stem = stemOp(d);
-      return `<li>
+      return `<li>${soortKol(zoekSoortTag(d))}
         <a class="ztitel" ${link}>${Z.markeer(d.titel, termen, esc)}${d.extern ? `<span class="sr-only"> (opent nieuwe pagina)</span>` : ""}</a>
-        <div class="zmeta">${zoekDatum(d)}${zoekSoortTag(d)}${d.antwoord ? "<span>Antwoord</span>" : ""}${d.uitslag || d.ontwerp ? uitslagPill(zoekStatus(d)) : ""}${d.cat === "toezeggingen" ? statusPill(d.status) : ""}${d.niveau === "kort" ? `<span class="badge stil">Kort</span>` : ""}${stem >= VANDAAG ? `<span>Stemming ${esc(dagKort(stem))}</span>` : ""}${d.indiener ? `<span>${esc(d.indiener)}</span>` : ""}${ook && ook.length && d.kamerstuk ? `<span>Kamerstuk ${esc(d.kamerstuk)}</span>` : ""}${d.ministerie ? `<span>${esc(d.ministerie)}</span>` : ""}</div>
+        <div class="zmeta">${zoekDatum(d)}${NIET_SAM.test(d.soort) ? "<span>Niet samengevat</span>" : ""}${d.uitslag || d.ontwerp ? uitslagPill(zoekStatus(d)) : ""}${d.cat === "toezeggingen" ? statusPill(d.status) : ""}${d.niveau === "kort" ? `<span class="badge stil">Kort</span>` : ""}${stem >= VANDAAG ? `<span>Stemming ${esc(dagKort(stem))}</span>` : ""}${d.indiener ? `<span>${esc(d.indiener)}</span>` : ""}${ook && ook.length && d.kamerstuk ? `<span>Kamerstuk ${esc(d.kamerstuk)}</span>` : ""}${d.ministerie ? `<span>${esc(d.ministerie)}</span>` : ""}</div>
         <div class="zfrag">${Z.fragment(d, termen, esc)}</div>
         ${ook && ook.length ? `<ul class="zook">${ook.map(({ doc: o }) => `<li><span class="muted">Ook:</span> <a href="${esc(o.link)}"${o.extern ? ` target="_blank" rel="noopener"` : ""}>${esc(o.soort)}${o.indiener ? ` ${esc(o.indiener)}` : ""}${o.kamerstuk ? `, Kamerstuk ${esc(o.kamerstuk)}` : ""}${o.extern ? `<span class="sr-only"> (opent nieuwe pagina)</span>` : ""}</a>${o.uitslag ? uitslagPill(zoekStatus(o)) : ""}${o.datum ? `<span class="datum">${fmtKort(o.datum)}</span>` : ""}</li>`).join("")}</ul>` : ""}
         ${d.tags && d.tags.length ? `<div class="ztags">${tagCel(d.tags)}</div>` : ""}

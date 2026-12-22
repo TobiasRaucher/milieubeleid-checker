@@ -4,7 +4,7 @@
    tabelPagina(def, ...) geeft { html, bind } voor de router in app.js. Filters en zoekterm staan in de URL. Laadt na kern.js en document.js. */
 (function () {
   "use strict";
-  const { S, $, esc, nl, hoofd, ico, uniek, VANDAAG, fmtKort, fmtDatum, grensIndex, GRENS_LABEL, tagChip, tagChips, gaatOverHtml, detailKader, metDeel, LIJST_LINK } = window.MRKern;
+  const { S, $, esc, nl, hoofd, ico, uniek, VANDAAG, fmtKort, fmtDatum, grensIndex, GRENS_LABEL, tagChip, tagChips, gaatOverHtml, detailKader, metDeel, LIJST_LINK, download } = window.MRKern;
   const { vulTeksten } = window.MRDocument;
   const { fractie, bevatWoorden } = window.MRTags;
   const nlSort = new Intl.Collator("nl", { sensitivity: "base" });
@@ -259,13 +259,7 @@
       document.querySelectorAll("#view .schakelaar a[data-tab]").forEach((a) => { const q = tabelQuery(def, st, def.gedeeld || ["onderwerp"]); a.href = `#${a.dataset.tab}${a.dataset.tab.includes("?") ? q.replace("?", "&") : q}`; });
     };
     bindWerkbalk(w);
-    $("#wcsv").addEventListener("click", () => {
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(new Blob([tabelCsv(def, rows)], { type: "text/csv;charset=utf-8" }));
-      a.download = `milieuradar-${(def.adres || def.tab).replace(/\W+/g, "-")}-${VANDAAG}.csv`;
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-    });
+    $("#wcsv").addEventListener("click", () => download(`milieuradar-${(def.adres || def.tab).replace(/\W+/g, "-")}-${VANDAAG}.csv`, tabelCsv(def, rows), "text/csv"));
 
     $("#mkop").addEventListener("click", (e) => {
       if (!e.target.closest("button[data-sort]")) return;

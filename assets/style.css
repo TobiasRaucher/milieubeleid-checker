@@ -419,8 +419,15 @@ button.tchip[aria-pressed="true"] { background: var(--accent); border-color: var
 .list li { padding: 16px 0; border-top: 1px solid var(--line); }
 .list li:first-child { border-top: 0; padding-top: 0; }
 .list li:last-child { padding-bottom: 0; }
-.list li > .tchips { margin-top: 0; }
-/* Regels (DESIGN.md, "Rows"): kopregel met soort, datum en context in ink-2; de titel op een eigen regel; eventueel een staart */
+.list li > .tchips { margin-top: 2px; }
+/* de soort in een vaste kolom links, ook op de Agenda (Tobias, 22 dec 2026): zo zie je in een lijst met verschillende soorten meteen wat iets is */
+.list > li:has(> .soortkol) { display: grid; grid-template-columns: 176px minmax(0, 1fr); grid-template-rows: repeat(5, auto) 1fr; column-gap: var(--s-16); align-items: baseline; }
+.list > li:has(> .soortkol) > * { grid-column: 2; }
+.list > li > .soortkol { grid-column: 1; grid-row: 1 / 7; }
+.list > li > a:is(.ltitel, .ztitel) { justify-self: start; }
+.soortkol .tag { font-size: var(--t-16); line-height: 24px; font-weight: 600; color: var(--accent); white-space: normal; }
+.soortkol > span:not(.tag) { display: block; font-size: var(--t-13); line-height: 18px; color: var(--muted); }
+/* Regels (DESIGN.md, "Rows"): de titel op een eigen regel, eronder datum en context */
 .regelmeta, .zmeta, .tl-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; font-size: var(--t-13); line-height: 18px; color: var(--muted); } /* 13 muted onder een titel van 15/500 (C7, 3 dec 2026; was 14 ink-2) */
 .regelmeta, .zmeta { margin-top: 2px; } /* onder de titel (één regelpatroon: titel, dan datum, soort en context; Tobias, 11 dec 2026) */
 /* een themalabel (24) maakt de metaregel (22) niet hoger */
@@ -431,7 +438,7 @@ button.tchip[aria-pressed="true"] { background: var(--accent); border-color: var
 :is(.tl-meta, .aanvragen .regelmeta) > span > a:not([class]) { color: inherit; }
 :is(.tl-meta, .aanvragen .regelmeta) > span > a:not([class]):hover { color: var(--ink); }
 .regel-staart { margin-top: 2px; font-size: var(--t-13); line-height: 18px; color: var(--muted); }
-.regel-staart .mono { font-size: var(--t-12); line-height: 16px; }
+.regelmeta .mono { font-size: var(--t-12); line-height: 16px; }
 
 .tablewrap { position: relative; overflow-x: auto; background: var(--card); border-bottom: 1px solid var(--line); }
 table { width: 100%; border-collapse: collapse; font-size: var(--t-13); }
@@ -769,13 +776,13 @@ ul.stukken .stukstem { margin-bottom: 2px; }
    (--dagkol = dagkolom + gap 16 - marge 16; Tobias, 23 nov 2026) */
 .tl-lijst > .tl-item { position: relative; padding-top: 16px; padding-bottom: 16px; }
 .tl-lijst > .tl-item + .tl-item::before { content: ""; position: absolute; top: 0; left: calc(-1 * var(--dagkol)); right: var(--s-16); border-top: 1px solid var(--line); }
-/* regel: tijd (met Eerstvolgend) | inhoud | rechts de uitklapknop en Live; de uitgeklapte inhoud over de volle breedte */
-.tl-item { display: grid; grid-template-columns: 128px minmax(0, 1fr) auto; grid-template-rows: auto auto 1fr; column-gap: var(--s-16); padding: var(--s-8) var(--s-16); margin: 0 calc(-1 * var(--s-16)); }
-.tl-item > .tl-tijd, .tl-item > .tl-inhoud { grid-row: 1 / 4; align-self: baseline; } /* titel 15 op de basislijn van de tijd 18 (3 dec 2026) */
+/* regel: tijd (met Eerstvolgend) | soort | inhoud | rechts de uitklapknop en Live; de uitgeklapte inhoud over de volle breedte */
+.tl-item { display: grid; grid-template-columns: 128px 176px minmax(0, 1fr) auto; grid-template-rows: auto auto 1fr; column-gap: var(--s-16); padding: var(--s-8) var(--s-16); margin: 0 calc(-1 * var(--s-16)); }
+.tl-item > :is(.tl-tijd, .soortkol, .tl-inhoud) { grid-row: 1 / 4; align-self: baseline; } /* titel 15 op de basislijn van de tijd 18 (3 dec 2026) */
 /* de uitklapknop verticaal in het midden van de regel; met Live (alleen vandaag) staat de link eronder */
-.tl-item > .toggle { grid-column: 3; grid-row: 1 / 4; align-self: center; justify-self: end; justify-content: space-between; min-width: 312px; margin-top: 0; } /* alle knoppen even breed, zodat de randen en pijltjes onder elkaar staan: past om "Toon agenda en 10 position papers" */
+.tl-item > .toggle { grid-column: 4; grid-row: 1 / 4; align-self: center; justify-self: end; justify-content: space-between; min-width: 312px; margin-top: 0; } /* alle knoppen even breed, zodat de randen en pijltjes onder elkaar staan: past om "Toon agenda en 10 position papers" */
 .tl-item:has(> .tl-live) > .toggle { grid-row: 1 / 3; align-self: start; }
-.tl-item > .tl-live { grid-column: 3; grid-row: 3; align-self: end; justify-self: end; padding-top: 4px; }
+.tl-item > .tl-live { grid-column: 4; grid-row: 3; align-self: end; justify-self: end; padding-top: 4px; }
 .tl-item > .body-wrap { grid-column: 1 / -1; grid-row: 4; }
 .tl-item.debat:is(:hover, .open) { box-shadow: inset 4px 0 var(--accent); }
 .tl-item.leeg { display: block; }
@@ -819,7 +826,10 @@ ul.stukken .stukstem { margin-bottom: 2px; }
 .list.zook, ul.zook { list-style: none; margin: 8px 0 0; padding: 0; font-size: var(--t-13); line-height: 20px; }
 ul.zook li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; padding: 2px 0; border: 0; }
 .telregel .linkknop { padding: 0; }
-:is(.tabeltel, #agendawrap .telregel) .linkknop { margin-left: 16px; } /* Kopieer link en Download CSV achter het aantal */
+.agendatel { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; }
+.agendatel p { margin: 0; }
+.agendatel p + p { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+.tabeltel .linkknop { margin-left: 16px; } /* Kopieer link en Download CSV achter het aantal */
 .zleeg { text-align: left; }
 .zleeg p { margin: 0 0 16px; }
 .zleeg .filters { margin: 0; }
@@ -843,8 +853,11 @@ ul.zook li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px;
 .themarij { display: flex; flex-wrap: wrap; gap: var(--s-8); margin-top: var(--ruimte-kop); }
 .themas-intro { max-width: var(--leesbreedte); text-wrap: pretty; }
 /* de tien thema's onder elkaar, elk met zijn onderwerpen ernaast (Tobias, 22 dec 2026; 5 x 2 namen tot dan) */
-.themalijst { list-style: none; margin: var(--ruimte-kop) 0 0; padding: 0; }
-.themalijst > li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); column-gap: var(--s-32); align-items: baseline; padding: var(--s-16) 0; border-top: 1px solid var(--line); }
+.themakop, .themalijst > li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); column-gap: var(--s-32); align-items: baseline; }
+.themakop { margin-top: var(--ruimte-kop); padding: var(--s-8) 0; box-shadow: inset 0 -2px var(--accent); font-size: var(--t-16); line-height: 24px; font-weight: 600; color: var(--ink); } /* als een tabelkop (Tobias, 22 dec 2026) */
+.themalijst { list-style: none; margin: 0; padding: 0; }
+.themalijst > li { padding: var(--s-16) 0; }
+.themalijst > li + li { border-top: 1px solid var(--line); }
 .themalijst h2 { margin: 0; font-size: var(--t-20); line-height: 28px; letter-spacing: var(--sp-20); font-weight: 500; }
 .themalijst a { text-decoration: none; color: var(--ink); }
 .thematags { display: flex; flex-wrap: wrap; gap: var(--s-4) var(--s-24); font-size: var(--t-16); line-height: 24px; }

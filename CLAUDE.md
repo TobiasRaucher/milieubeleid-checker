@@ -98,6 +98,7 @@ het GitHub-issue met label `controle` bij; bij een alarm wordt de run rood en st
 | `assets/agenda.js` | Agenda `#agenda` en Komt eraan (`window.MRAgenda`) | |
 | `assets/zoekpagina.js` | Zoekpagina `#zoeken` en het zoekveld met suggesties | |
 | `assets/regels.js` | AMvB in voorhang (`voorhang()`, `amvbFase()`; woorden in `config.json`), indeling van de Agenda (`soortTekst()`, `commissieWaarden()`), fase en stappen van een wetsvoorstel, moties bij vergaderingen, samenvatting bij een vergadering, items van de Agenda en Komt eraan (één volgorde) met de plenaire stemmingen, rijen van Kamervragen en hun termijn, wetten en EU-recht in titels (`MRRegels.maak(data, TH)`; ook in node: tests, `maak_ics.js`) | |
+| `assets/ics.js` | De Agenda als agendabestand (.ics): "Download agenda" (`window.MRIcs`) en `data/agenda.ics` (`maak_ics.js`) | |
 | `assets/kerndocumenten.js` | Pagina Kerndocumenten en EU-wetgeving (`window.MRKerndocumenten`: `kdData`, `kerndocDef`, `kdDetail`, `EU_DEF`, `euDetail`, `begrotingscyclus`) | |
 | `assets/moties.js` | Pagina's Moties en Amendementen (`window.MRMoties`: `motieDef`, `motieDetail`, `motiePagina`) | |
 | `assets/wetgeving.js` | Pagina's Wetsvoorstellen, Geldende wetten en de pagina per wetsvoorstel (`window.MRWetgeving`) | |

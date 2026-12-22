@@ -93,9 +93,11 @@
 
 
   // De soort vooraan een regel (DESIGN.md, "Rows"): een link naar zijn lijstpagina als die bestaat, anders gewone tekst.
-  const SOORT_PAGINA = { Dossier: "#dossiers", Kamerbrief: "#brieven", Kamervraag: "#vragen", Commissievraag: "#verzoeken", "Schriftelijk overleg": "#debatten?soort=Schriftelijk%20overleg", Motie: "#moties", Amendement: "#amendementen", Wetsvoorstel: "#wetgeving", Stemmingen: "#moties",
+  const SOORT_PAGINA = { Dossier: "#dossiers", Kamerbrief: "#brieven", Kamervraag: "#vragen", Antwoord: "#vragen", Commissievraag: "#verzoeken", "Schriftelijk overleg": "#debatten?soort=Schriftelijk%20overleg", Motie: "#moties", Amendement: "#amendementen", Wetsvoorstel: "#wetgeving", Stemmingen: "#moties",
     Wet: "#wetgeving/wetten", Kabinetsplan: "#kerndocumenten/kabinet", Begroting: "#kerndocumenten/begroting", Rapport: "#kerndocumenten/rapporten", Rechtspraak: "#kerndocumenten/rechtspraak", "EU-wetgeving": "#kerndocumenten/eu" };
   const soortTag = (soort, href = SOORT_PAGINA[soort]) => (href ? `<a class="tag" href="${esc(href)}">${esc(soort)}</a>` : `<span class="tag">${esc(soort)}</span>`);
+  // de soort in een vaste kolom links van een regel met verschillende soorten, met de tijd eronder (Tobias, 22 dec 2026)
+  const soortKol = (tag, tijd = "") => `<div class="soortkol">${tag}${tijd ? `<span>${esc(tijd)}</span>` : ""}</div>`;
 
   // opzoektabel op sleutel, onthouden op de lijst zelf: wordt de data opnieuw geladen, dan is het een andere lijst en bouwt hij opnieuw
   const _per = new WeakMap(), LEEG = new Map();
@@ -245,6 +247,13 @@
     clearTimeout(_meldingTimer);
     _meldingTimer = setTimeout(() => MELDING.classList.remove("aan"), ms);
   }
+  function download(naam, tekst, type) {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([tekst], { type: `${type};charset=utf-8` }));
+    a.download = naam;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  }
   async function kopieer(b) {
     const doe = b.dataset.deel, tekst = b.dataset.tekst, url = b.dataset.url || lijstAdres(), icoon = (n) => { const i = b.querySelector(".ico"); if (i) i.outerHTML = ico(n); };
     try {
@@ -260,5 +269,5 @@
     if (b) kopieer(b);
   });
 
-  window.MRKern = Object.assign(K, { deelKnoppen, citeerKnop, DEEL_PLEK, metDeel, vergaderNaam, vergaderVerwijzing, LIJST_LINK, dossierRegel, S, minKort, $, esc, MAANDEN_KORT, MAANDEN, VANDAAG, NIEUW_VANAF, grensIndex, termijn, WEEKDAGEN, GRENS_LABEL, fmtDatum, fmtKort, fmtDag, dagKop, bronSpan, fmtTijdstip, nl, hoofd, klein, ico, sortKey, load, uitslagPill, uniek, soortTag, extLink, zaakVanNr, actVanNr, verslagVan, ppVanId, ppBij, minderBeweging, opsomming, telwoord, gaatOverHtml, detailKader, lijstBlok, per, dagKort, stemStatus, tagChip, tagChips, opAgenda, samStempel, statusPill, onthoud, laadTeksten, motiesEnAmendementen, vervangenDoor, eerdereVersies, isVervangen, versieLink, eersteIndiener, naamFractie, indienerKort, APPRECIATIES, appreciatie, stukHref, wetsvoorstellenTK, wetNr, onderwerpZin, onderwerpKlein });
+  window.MRKern = Object.assign(K, { soortKol, meld, download, deelKnoppen, citeerKnop, DEEL_PLEK, metDeel, vergaderNaam, vergaderVerwijzing, LIJST_LINK, dossierRegel, S, minKort, $, esc, MAANDEN_KORT, MAANDEN, VANDAAG, NIEUW_VANAF, grensIndex, termijn, WEEKDAGEN, GRENS_LABEL, fmtDatum, fmtKort, fmtDag, dagKop, bronSpan, fmtTijdstip, nl, hoofd, klein, ico, sortKey, load, uitslagPill, uniek, soortTag, extLink, zaakVanNr, actVanNr, verslagVan, ppVanId, ppBij, minderBeweging, opsomming, telwoord, gaatOverHtml, detailKader, lijstBlok, per, dagKort, stemStatus, tagChip, tagChips, opAgenda, samStempel, statusPill, onthoud, laadTeksten, motiesEnAmendementen, vervangenDoor, eerdereVersies, isVervangen, versieLink, eersteIndiener, naamFractie, indienerKort, APPRECIATIES, appreciatie, stukHref, wetsvoorstellenTK, wetNr, onderwerpZin, onderwerpKlein });
 })();

@@ -60,7 +60,7 @@ Een documentpagina staat in `PAGINAS` met `docPagina()`; daarmee is ook elk suba
 - `MRTags.tagsVoor(T, data)` geeft `TH.zaak`, `TH.stuk`, `TH.act`, ... : de tags die een rij toont. `TH.alle.zaak` enz. geeft tags en thema's:
   daarop kiezen de themapagina's, de filters en de noscript-lijst. Een procedurevergadering heeft de tags van de brieven op haar agenda.
 - Alle items komen uit `MRTags.bronItems`.
-- `#onderwerpen`: een ondertitel met link naar Dossiers (en op `#dossiers` andersom; 17 dec 2026), dan de tien thema's onder elkaar met hun onderwerpen als links ernaast (`.themalijst`; 22 dec 2026; geen telling en geen "Nieuw": geprobeerd en weg, 23 nov 2026).
+- `#onderwerpen`: een ondertitel met link naar Dossiers (en op `#dossiers` andersom; 17 dec 2026), dan de tien thema's onder elkaar met hun onderwerpen als links ernaast (`.themalijst` met de kop `.themakop`; een thema zonder losse onderwerpen toont "–"; 22 dec 2026; geen telling en geen "Nieuw": geprobeerd en weg, 23 nov 2026).
 - `#onderwerpen/<thema>?type=<param>&onderwerp=<tag>,<tag>` (`themaDetail()`): het blok met termen per tag (`themaTermen()`, `leesbareTermen()`), een rij
   met de tags (`data-ktag`; niets gekozen is het hele thema; een thema met één tag heeft geen rij) en de schakelaar met Overzicht, Tijdlijn en de
   vier groepen van het menu Documenten, met bij een groep een tweede schakelaar met zijn documentsoorten (22 dec 2026): dezelfde tabellen als op hun eigen pagina, zonder kolom Onderwerp (`themaDef()`).
@@ -217,7 +217,7 @@ ontbreekt; voetnoten in een kaartje bij het cijfer; vanaf 3 tussenkoppen een inh
 
 ## Agenda (`#agenda`)
 
-- Filters sinds 13 dec 2026: Type (twee groepen via `groep` in de filterdefinitie en `AGENDA_TYPE_GROEP`; Interpellatie telt als Spoeddebat), Commissie (`commissieWaarden()` in `regels.js`: "Plenair" plus de voortouwcommissie; vaste volgorde `COMMISSIES_VAST`; de enkelvoudige soortnaam is `soortTekst()`) en Onderwerp. Het filter Ministerie is weg (het veld `ministerie` blijft op de items). Bij precies één gekozen commissie staat onder de telregel de volgende procedurevergadering en het mailadres (`COMMISSIE_MAIL`, Groene11 7.3), bij Plenair een verwijzing naar de plenaire agenda.
+- Filters sinds 13 dec 2026: Type (twee groepen via `groep` in de filterdefinitie en `AGENDA_TYPE_GROEP`; Interpellatie telt als Spoeddebat), Commissie (`commissieWaarden()` in `regels.js`: "Plenair" plus de voortouwcommissie; vaste volgorde `COMMISSIES_VAST`; de enkelvoudige soortnaam is `soortTekst()`) en Onderwerp. Het filter Ministerie is weg (het veld `ministerie` blijft op de items). Bij precies één gekozen commissie staat rechts op de telregel de volgende procedurevergadering en het mailadres (`COMMISSIE_MAIL`, Groene11 7.3), bij Plenair een verwijzing naar de plenaire agenda.
 
 - Het filter Type op Agenda heeft vijftien vaste opties (`AGENDA_TYPES`, ook bij aantal 0; Vragenuur komt uit de mondelinge vragen in `data.stukken`, per vraag een regel in `tijdlijn()`); `agendaType(type)` in `tags.js` zet een type om naar zijn optie ("" voor eigen mijlpalen); de tag toont het echte type.
 - Eén tijdlijn per week en dag met geplande en gehouden Kameractiviteiten, samengevatte vergaderingen en eigen mijlpalen
@@ -319,8 +319,8 @@ ontbreekt; voetnoten in een kaartje bij het cijfer; vanaf 3 tussenkoppen een inh
 - Rode lijn (sinds 20 nov 2026): in Net binnen en in elke tabel met Datum aflopend staat boven het eerste item van vóór de
   vorige werkdag (op maandag: vrijdag) een eigen scheidingsregel (`li.grens` of `tr.grens`, geen `.row`) met een 2px `--alarm`-lijn over de
   hele breedte en de labels uit `GRENS_LABEL` (`NIEUW_VANAF`, `grensIndex()`); geen lijn als er niets nieuws is.
-- Elk item volgt de regelopbouw (DESIGN.md, Rules, Typography 6): soort (link naar de lijstpagina; `soortTag()`), datum en context; de
-  titel op een eigen regel; een staart met indiener zonder voorletters, Voor/Tegen of Kamerstuk. Voorletters in titels weg (`zonderVoorletters`).
+- Elk item volgt de regelopbouw (DESIGN.md, Rules, Typography 6): links de soort in een vaste kolom (`soortKol(soortTag())`, 22 dec 2026; een antwoord op Kamervragen heet daar "Antwoord"), rechts de
+  titel met eronder één regel: datum, ministerie, indiener zonder voorletters, Voor/Tegen of Kamerstuk. Voorletters in titels weg (`zonderVoorletters`).
 
 ## Zoeken
 
@@ -341,7 +341,8 @@ Zie `agent_docs/zoekfunctie.md`.
 - "Kopieer verwijzing" en "Kopieer link" (`deelKnoppen()` in kern.js, altijd met woorden; 22 dec 2026) staan in elke knoppenrij, na de eigen knoppen en voor de links naar andere sites: `mlinks()` laat er een plek voor open (`DEEL_PLEK`), `metDeel()` vult die. Op Agenda in de voet van een uitgeklapte vergadering, bij een dossier op de metaregel. `kopieer()` meldt het resultaat onder in beeld (`meld()`). Geen knop "Delen" (Tobias).
 - Interne links (Net binnen, zoeken, Agenda) blijven de rij in de lijst openen (`?open=`; Tobias, 15 dec 2026). Geen uitlegzin per soort onder de titel (geprobeerd en weg, 15 dec 2026).
 - Boven elke tabel, achter het aantal (22 dec 2026): "Kopieer link" (`LIJST_LINK`: het adres met de filters, zonder `open=`; `lijstAdres()`) en "Download CSV" (`tabelCsv()` in tabel.js:
-  de rijen zoals gefilterd en gesorteerd, met de kolommen uit de definitie; een filter met `csv` geeft zijn eigen tekst, zoals alle indieners). Op Agenda alleen "Kopieer link", zodra er een filter aan staat.
+  de rijen zoals gefilterd en gesorteerd, met de kolommen uit de definitie; een filter met `csv` geeft zijn eigen tekst, zoals alle indieners). Op Agenda altijd "Kopieer link" en op Komend "Download agenda" (22 dec 2026):
+  een .ics-bestand van precies de getoonde items (`MRIcs` in `ics.js`, ook gebruikt door `pipeline/maak_ics.js`), zonder dinsdagen die de Kamer nog niet heeft gepubliceerd en zonder mijlpalen zonder vaste dag. Alleen een download: geen abonneerlink (Bewust weg).
 - Elke definitie heeft `verwijzing(z)`, altijd wie of wat, titel, datum, officieel nummer en verder niets (22 dec 2026); een nieuwe tabel ook (de CSV en de knop gebruiken hem). Moties, amendementen, wetsvoorstellen en ontwerpen via `MRTags.verwijzing()`
   ("Motie-Huidekooper c.s., Kamerstuk 21501-08, nr. 1070"; de namen komen uit de titel), kerndocumenten, wetten, uitspraken en EU-wetten via `MRTags.kdVerwijzing()`, brieven, vragen en antwoorden via `stukVerwijzing()` en `stukCitaat()` in documenten.js, vergaderingen via `vergaderVerwijzing()` in kern.js.
   Het documentvenster heeft de knop ook: `verwijzing` in het object voor `docKnop()`/`docRegel()` (bijlagen, antwoorden, adviezen, eerdere edities), anders die van de rij, anders titel en documentnummer.

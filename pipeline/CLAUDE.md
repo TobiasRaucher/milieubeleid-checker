@@ -216,7 +216,7 @@ Twee soorten items in één lijst: met `kamerstuk` (de consultatie bij een gevol
 
 ## Overige scripts
 
-- `maak_ics.js`: `data/agenda.ics` met geplande en recente activiteiten plus mijlpalen met vaste datum, met de regels van de site (`tags.js`, `regels.js`); inbrengtermijnen
+- `maak_ics.js`: `data/agenda.ics` met geplande en recente activiteiten plus mijlpalen met vaste datum, met de regels van de site (`tags.js`, `regels.js`) en de opmaak van `assets/ics.js` (ook voor "Download agenda"); inbrengtermijnen
   als hele dag. De abonneerknop is weg, de feed blijft voor bestaande abonnementen.
 - `noscript.js`: thema's en hun onderwerpen met tellingen in het `<noscript>`-blok van `index.html`; met `--zonder` alleen het aantal items zonder onderwerp.
 - `mijlpaalkandidaten.py`: zinnen in Kamerbrieven met een moment ("eerste kwartaal van 2027", "voor de zomer") en een stap

@@ -345,6 +345,21 @@ const data = { zaken: lees("data/tk/zaken.json"), activiteiten: lees("data/tk/ac
   is([r.status, r.mondeling, r.dagen], ["Beantwoord", true, null], "mondelinge vraag");
 }
 
+// agendabestand (assets/ics.js): tijden in winter- en zomertijd, inbreng als hele dag, dubbele naam weg, regels van hoogstens 75 bytes
+{
+  const ICS = require("../assets/ics.js"), uit = (x) => ICS.kalender([x], new Date("2026-12-22T10:00:00Z")).replace(/\r\n /g, "");
+  const heeft = (tekst, ...delen) => delen.filter((d) => !tekst.includes(d));
+  is(heeft(uit(ICS.item({ id: "p-2027-01-12", soort: "plenair", datum: "2027-01-12", tijd: "14:00", eind: "16:00", type: "Plenaire vergadering", titel: "Vragenuur, stemmingen" })),
+    "UID:p-2027-01-12@milieuradar\r\nDTSTAMP:20261222T100000Z\r\n", "DTSTART:20270112T130000Z", "DTEND:20270112T150000Z", "SUMMARY:Plenaire vergadering: Vragenuur\\, stemmingen"), [], "ics: wintertijd");
+  is(heeft(uit(ICS.item({ id: "s-2027-07-01", soort: "stemming", datum: "2027-07-01", tijd: "23:30", type: "Stemmingen", titel: "2 moties" })), "DTSTART:20270701T213000Z", "DTEND:20270701T223000Z"), [], "ics: zomertijd, zonder eind een uur");
+  is(heeft(uit(ICS.item({ id: "s-2027-07-02", soort: "stemming", datum: "2027-07-02", tijd: "", type: "Stemmingen", titel: "1 motie" })), "DTSTART;VALUE=DATE:20270702", "DTEND;VALUE=DATE:20270703"), [], "ics: zonder tijd een hele dag");
+  is(ICS.item({ id: "p-2027-01-19", soort: "plaatshouder", datum: "2027-01-19", tijd: "14:00" }), null, "ics: ongepubliceerde dinsdag niet");
+  const a = { Nummer: "A1", Soort: "Procedurevergadering", Onderwerp: "Procedurevergadering commissie Klimaat en Groene Groei", Datum: "2027-01-19T17:00:00+01:00", Eindtijd: "2027-01-19T17:30:00+01:00", Voortouwnaam: "vaste commissie voor Klimaat en Groene Groei", agendapunten: [{ onderwerp: "Één lang agendapunt over geïntegreerde coördinatie, met veel meer dan vijfenzeventig bytes" }] };
+  is(heeft(uit(ICS.item({ a })), "SUMMARY:Procedurevergadering commissie", "DTSTART:20270119T160000Z", "DTEND:20270119T163000Z"), [], "ics: activiteit");
+  is(ICS.kalender([ICS.item({ a })]).split("\r\n").filter((r) => Buffer.byteLength(r) > 75), [], "ics: gevouwen");
+  is(heeft(uit(ICS.activiteit({ ...a, Soort: "Inbreng schriftelijk overleg" })), "DTSTART;VALUE=DATE:20270119", "Uiterlijk 17:00\\n"), [], "ics: inbrengtermijn");
+}
+
 // vergaderingen zonder datum; bij plenaire debatten: aanvraagdatum uit de Noot, 12 weken voor dertigleden- en meerderheidsdebatten
 {
   const act = (n, soort, noot, x = {}) => ({ Nummer: n, Soort: soort, Status: "Gepland", Voortouwafkorting: "TK", Onderwerp: n, Noot: noot, ...x });
