@@ -248,6 +248,7 @@ h3.groepkop { display: flex; align-items: center; gap: 8px; margin: 48px 0 16px;
 .kaartvoet { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 16px; }
 /* voet van een kaart: haarlijn over de volle breedte, 8 rondom de knoppen (Tobias, 24 nov 2026) */
 .card > .kaartvoet { margin: var(--s-24) calc(-1 * var(--kaart-pad)) calc(-1 * var(--kaart-pad)); padding: var(--s-8); border-top: 1px solid var(--line); }
+.ov-onder .kaartvoet .knop.licht { font-size: var(--t-13); line-height: 20px; } /* even groot als "Alle documenten:"; zo past de voet op één regel (Tobias, 22 dec 2026) */
 .note { border: 1px solid var(--line); border-radius: var(--r-card); padding: 16px 16px; font-size: var(--t-13); line-height: 20px; color: var(--ink); margin: 16px 0; text-wrap: pretty; }
 .empty { font-size: var(--t-16); line-height: 26px; color: var(--muted); padding: var(--kaart-pad); text-align: center; text-wrap: pretty; }
 main.wrap { width: 100%; } /* body is een kolom: zonder breedte krimpt main door margin: auto */
@@ -506,7 +507,8 @@ tbody tr.row:hover .ltitel:not(.wet) { color: var(--accent); text-decoration: un
 .list li.nognieuw { display: flex; justify-content: flex-end; margin: var(--s-16) calc(-1 * var(--kaart-pad)) 0; padding: var(--s-8) var(--kaart-pad) 0; border-top: 1px solid var(--line); }
 /* rechts uitgelijnd, pijltje rechts zoals de andere uitklapregels; klapt de verborgen rest van de lijst uit (3 dec 2026) */
 .nogknop { display: inline-flex; align-items: center; gap: var(--s-8); padding: 0; border: 0; background: none; font: inherit; font-size: var(--t-13); line-height: 18px; color: var(--muted); cursor: pointer; }
-.list:not(.alles) > li[data-extra] { display: none; }
+.list:not(.alles) > li[data-extra], .list:not(.alles) .nogknop .opn, .list.alles .nogknop .dicht { display: none; }
+.nogknop { scroll-margin-top: calc(var(--kop-h, 64px) + 16px); }
 tbody tr.grens > td, .list li.grens { padding: 8px 0 0; border-top: 0; color: var(--alarm-tekst); font-size: var(--t-13); line-height: 16px; }
 .list li.grens { margin: 0 calc(-1 * var(--kaart-pad)); }
 /* "↑ Nieuw sinds ..." boven de lijn, "Eerder ↓" eronder */

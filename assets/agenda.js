@@ -393,7 +393,7 @@
   };
   const SOORTEN = {
     vergadering,
-    inbreng: { ...vergadering, komt: null },
+    inbreng: vergadering, // de deadline telt ook als Eerstvolgend (Tobias, 22 dec 2026)
     samenvatting: { uitklap: (i) => samenvattingBlok(i.sam, i.url) },
     mijlpaal: {},
     vragenuur: { anker: (i) => i.id, uitklap: vragenBlok },

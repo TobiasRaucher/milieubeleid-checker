@@ -262,7 +262,10 @@
   }
   document.addEventListener("click", (e) => {
     const k = e.target.closest(".klapknop");
-    if (k) k.setAttribute("aria-expanded", String(k.closest("li.klap, ul.list").classList.toggle(k.matches(".nogknop") ? "alles" : "open")));
+    if (!k) return;
+    const nog = k.matches(".nogknop"), open = k.closest("li.klap, ul.list").classList.toggle(nog ? "alles" : "open");
+    k.setAttribute("aria-expanded", String(open));
+    if (nog && !open) k.scrollIntoView({ block: "nearest" }); // de lijst wordt korter: de knop blijft in beeld
   });
   const feedMeta = (html) => (html ? `<span>${html}</span>` : "");
   // de eerstvolgende stemming van een groep moties of amendementen, als die nog moet komen (JJJJ-MM-DD); anders NIET_GESTEMD zolang er nog een zonder uitslag is
@@ -330,8 +333,8 @@
     const dag = (i, x = "") => { if (i.datum === vorige) return ""; vorige = i.datum; return `<li class="dagkop"${x}>${dagKop(i.datum)}</li>`; };
     const zichtbaar = items.map((i, n) => (oud > 0 && n === oud ? `<li class="grens" role="separator">${GRENS_LABEL}</li>` : "") + dag(i) + NET_HTML[i.soort](i, slug)).join("");
     const extra = rest.map((i) => dag(i, " data-extra") + NET_HTML[i.soort](i, slug).replace(/^<li/, "<li data-extra")).join("");
-    const meer = totaal ? `<li class="nognieuw"><button type="button" class="klapknop nogknop" aria-expanded="false">Nog ${nl(totaal)} nieuw sinds ${fmtDag(NIEUW_VANAF).toLowerCase()}: ${
-      [...per].sort((a, b) => b[1] - a[1]).map(([param, n]) => aantal(param, n)).join(", ")}${ico("chevron")}</button></li>` : "";
+    const meer = totaal ? `<li class="nognieuw"><button type="button" class="klapknop nogknop" aria-expanded="false"><span class="dicht">Nog ${nl(totaal)} nieuw sinds ${fmtDag(NIEUW_VANAF).toLowerCase()}: ${
+      [...per].sort((a, b) => b[1] - a[1]).map(([param, n]) => aantal(param, n)).join(", ")}</span><span class="opn">Inklappen</span>${ico("chevron")}</button></li>` : "";
     return zichtbaar + extra + meer || `<li class="empty">Nog niets binnen</li>`;
   }
   // Tijdlijn van een dossier of thema: alle soorten door elkaar, nieuwste eerst, in de regels van Net binnen (Tobias, 22 dec 2026).
