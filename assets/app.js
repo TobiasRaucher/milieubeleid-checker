@@ -10,63 +10,54 @@
   const { zoeken, bindZoekveld, zoekVraag } = window.MRZoekpagina;
   const { agenda, komtEraan, motieItems, NIET_GESTEMD } = window.MRAgenda;
   // pagina's per familie (assets/moties.js, wetgeving.js, documenten.js, kerndocumenten.js) en de gedeelde tabelhelpers (assets/tabel.js)
-  const { FV_SOORT, SO_SOORT, VRAAG_PAGINAS, amvbsPagina, debattenPagina, gesprekkenPagina, initiatiefnotasPagina, petitiesPagina, positionpapersPagina, vraagPaginaVoor, vragenBrieven, vragenstellerKort } = window.MRDocumenten;
+  const { DEFS, FV_SOORT, SO_SOORT, VRAAG_PAGINAS, vraagPaginaVoor, vragenstellerKort } = window.MRDocumenten;
   const { wetgeving } = window.MRWetgeving;
-  const { KOLOMMEN, hashQuery, kruimel, tabelPagina } = window.MRTabel;
+  const { KOLOMMEN, hashQuery, kolomPagina, kruimel, tabelPagina } = window.MRTabel;
   const { ingediendNaam, moties } = window.MRMoties;
   const { kdGroep, kerndocumentenPagina } = window.MRKerndocumenten;
   const { onderwerpZin } = window.MRKern;
   const { ONDERDELEN, dossiersPagina } = window.MRDossiers;
   // S.TH en S.regels worden pas in init() gezet: definities die bij het laden worden gemaakt (WET_DEF in wetgeving.js, BRIEF_DEF in documenten.js) lezen ze daarom in een pijlfunctie
+  // S.data.<naam>: het bestand, en wat geldt als het niet laadt
+  const BRONNEN = {
+    config: ["pipeline/config.json", { sectoren: {} }],
+    debatten: ["data/debatten.json", { debatten: [] }],
+    agenda: ["data/agenda.json", { items: [] }],
+    synoniemen: ["data/zoeksynoniemen.json", { groepen: [] }],
+    tagregels: ["data/tags.json", { tags: {} }],
+    kerndocumenten: ["data/kerndocumenten.json", {}],
+    rapporten: ["data/rapporten.json", {}],
+    gehoord: ["data/gehoord.json", { debatten: {}, vragenuur: {} }],
+    toezeggingBrieven: ["data/toezeggingen.json", { brieven: {} }],
+    recessen: ["data/recessen.json", { recessen: [] }],
+    meta: ["data/tk/meta.json", {}],
+    stemmingen: ["data/tk/stemmingen.json", {}],
+    wetstukken: ["data/tk/wetstukken.json", {}],
+    ...Object.fromEntries(["zaken", "activiteiten", "stukken", "toezeggingen", "begrotingen", "verzoeken", "positionpapers", "verslagen", "initiatiefnotas", "amvbs", "petities", "plenair"].map((n) => [n, [`data/tk/${n}.json`, []]])),
+  };
   async function init() {
     // shortcut: alle data in één keer (17 dec 2026: ~14 MB, ~1,9 MB met gzip, alles parsen ~40 ms); per pagina laden pas
     // als de data flink groeit of de eerste weergave merkbaar traag wordt (audit .impeccable/audit/, P2 "All data loads up front")
-    const [config, debatten, agenda, zaken, activiteiten, meta, stukken, synoniemen, tagregels, toezeggingenData, stemmingen, kerndocumenten, begrotingen, wetstukken, rapporten, verzoeken, gehoord, toezeggingBrieven, positionpapers, verslagen, initiatiefnotas, amvbs, petities, recessen, plenair] = await Promise.all([
-      load("pipeline/config.json", { sectoren: {} }),
-      load("data/debatten.json", { debatten: [] }),
-      load("data/agenda.json", { items: [] }),
-      load("data/tk/zaken.json", []),
-      load("data/tk/activiteiten.json", []),
-      load("data/tk/meta.json", {}),
-      load("data/tk/stukken.json", []),
-      load("data/zoeksynoniemen.json", { groepen: [] }),
-      load("data/tags.json", { tags: {} }),
-      load("data/tk/toezeggingen.json", []),
-      load("data/tk/stemmingen.json", {}),
-      load("data/kerndocumenten.json", {}),
-      load("data/tk/begrotingen.json", []),
-      load("data/tk/wetstukken.json", {}),
-      load("data/rapporten.json", {}),
-      load("data/tk/verzoeken.json", []),
-      load("data/gehoord.json", { debatten: {}, vragenuur: {} }),
-      load("data/toezeggingen.json", { brieven: {} }),
-      load("data/tk/positionpapers.json", []),
-      load("data/tk/verslagen.json", []),
-      load("data/tk/initiatiefnotas.json", []),
-      load("data/tk/amvbs.json", []),
-      load("data/tk/petities.json", []),
-      load("data/recessen.json", { recessen: [] }),
-      load("data/tk/plenair.json", []),
-    ]);
-    S.data = { config, debatten: debatten.debatten, agenda: agenda.items, zaken, activiteiten, meta, stukken, synoniemen, tagregels, toezeggingen: toezeggingenData, ...window.MRRegels.stemTabellen(stemmingen), kerndocumenten, begrotingen, wetstukken, rapporten, verzoeken, gehoord: gehoord.debatten, vragenuur: gehoord.vragenuur || {}, toezeggingBrieven: toezeggingBrieven.brieven, positionpapers, verslagen, initiatiefnotas, amvbs, petities, recessen, plenair };
-    if (!zaken.length && !activiteiten.length && !debatten.debatten.length) {
+    const d = Object.fromEntries(await Promise.all(Object.entries(BRONNEN).map(async ([k, [pad, leeg]]) => [k, await load(pad, leeg)])));
+    const { debatten, agenda, stemmingen, gehoord, toezeggingBrieven } = d;
+    // de lijsten uit hun bestand gehaald; de rest staat in S.data zoals in het bestand
+    S.data = { ...d, ...window.MRRegels.stemTabellen(stemmingen), debatten: debatten.debatten, agenda: agenda.items, gehoord: gehoord.debatten, vragenuur: gehoord.vragenuur || {}, toezeggingBrieven: toezeggingBrieven.brieven };
+    if (!d.zaken.length && !d.activiteiten.length && !debatten.debatten.length) {
       $("#stamp").textContent = "";
       $("#view").innerHTML = `<div class="card empty laadfout"><h2>De gegevens konden niet worden geladen</h2><p>Controleer je verbinding en probeer het opnieuw.</p><button type="button" class="knop" onclick="location.reload()">Opnieuw proberen</button></div>`;
       return;
     }
-    S.T = window.MRTags.maak(tagregels);
+    S.T = window.MRTags.maak(d.tagregels);
     S.TH = window.MRTags.tagsVoor(S.T, S.data);
     S.regels = window.MRRegels.maak(S.data, S.TH);
     // meest recente moment waarop data of samenvattingen zijn bijgewerkt
-    const stempels = [meta.bijgewerkt, debatten.bijgewerkt, agenda.bijgewerkt, kerndocumenten.bijgewerkt, rapporten.bijgewerkt, gehoord.bijgewerkt, toezeggingBrieven.bijgewerkt, recessen.bijgewerkt].filter(Boolean).map((t) => new Date(t)).filter((d) => !isNaN(d));
+    const stempels = Object.values(d).map((x) => x.bijgewerkt).filter(Boolean).map((t) => new Date(t)).filter((d) => !isNaN(d));
     $("#stamp").textContent = stempels.length ? `Bijgewerkt\n${fmtTijdstip(new Date(Math.max(...stempels)))}` : "Bijgewerkt\nonbekend";
     bindZoekveld();
     window.addEventListener("hashchange", route);
     route();
   }
 
-
-  // randeffect onder de kop: alleen als er inhoud onder schuift
 
   /* ---------- Kop: glijdende tab-aanduiding, hoogte van de kop, randvervaging ---------- */
   const NAV = $("nav.tabs");
@@ -153,7 +144,7 @@
 
   let _overzichtGezien = false;
   let _vorigeTab = null, _vorigPad = null, _hashNu = null, _hashVoor = null; // _hashVoor: waar "Alle …" naar terug kan
-  // Oude adressen: Vergaderingen (ook #debatten), Toezeggingen en Per fractie zijn opgegaan in de Agenda; wetsdossiers bestaan niet meer;
+  // Oude adressen: Vergaderingen, Toezeggingen en Per fractie zijn opgegaan in de Agenda; wetsdossiers bestaan niet meer;
   // Stukken heet sinds 13 nov 2026 Vragen & Brieven (#vragen en #brieven); Kerndocumenten staan sinds 17 nov 2026 op #kerndocumenten/<groep>.
   function oudeRoute(tab, pad) {
     if (tab === "stukken") return "#vragen";
@@ -193,15 +184,18 @@
   // de pagina's: wat ze tekent, de titel in het tabblad (tekst, of een functie van het deel na de tab), of ze onder het menu
   // Documenten valt, en of het deel na de tab bij de pagina zelf hoort (eigenPad); anders springt #<tab>/<id> naar dat element
   const motieTitel = (sub, lijst) => { const z = sub && zaakVanNr(decodeURIComponent(sub)); return z ? `${hoofd(korteTitel(z))} · ${lijst}` : lijst; };
+  const docPagina = (view, titel) => ({ view, titel, doc: true, eigenPad: true });
   const PAGINAS = {
     overzicht: { view: overzicht },
     onderwerpen: { view: onderwerpenPagina, eigenPad: true, titel: (sub) => (sub ? `${S.T.thema(sub)?.label || "Onderwerp niet gevonden"} · Onderwerpen` : "Onderwerpen") },
     dossiers: { view: dossiersPagina, eigenPad: true, titel: (sub) => { const d = sub && S.regels.dossiers().get(decodeURIComponent(sub)); return sub ? `${d ? d.titel : "Dossier niet gevonden"} · Dossiers` : "Dossiers"; } },
     agenda: { view: agenda, titel: "Agenda", eigenPad: true },
-    wetgeving: { view: wetgeving, titel: (sub) => (/^\d+$/.test(sub) ? `Kamerstuk ${sub} · Wetsvoorstellen` : sub === "wetten" ? "Geldende wetten" : "Wetsvoorstellen"), doc: true, eigenPad: true }, moties: { view: moties, titel: (sub) => motieTitel(sub, "Moties"), doc: true, eigenPad: true },
-    amendementen: { view: moties, titel: (sub) => motieTitel(sub, "Amendementen"), doc: true, eigenPad: true },
-    vragen: { view: vragenBrieven, titel: "Kamervragen", doc: true, eigenPad: true }, verzoeken: { view: vragenBrieven, titel: "Commissievragen", doc: true, eigenPad: true },
-    brieven: { view: vragenBrieven, titel: "Kamerbrieven", doc: true, eigenPad: true }, debatten: { view: debattenPagina, titel: "Debatten", doc: true, eigenPad: true }, gesprekken: { view: gesprekkenPagina, titel: "Gesprekken en briefings", doc: true, eigenPad: true }, positionpapers: { view: positionpapersPagina, titel: "Position papers", doc: true, eigenPad: true }, initiatiefnotas: { view: initiatiefnotasPagina, titel: "Initiatiefnota's", doc: true, eigenPad: true }, amvbs: { view: amvbsPagina, titel: "AMvB's", doc: true, eigenPad: true }, petities: { view: petitiesPagina, titel: "Petities", doc: true, eigenPad: true }, kerndocumenten: { view: kerndocumentenPagina, titel: "Kerndocumenten", doc: true, eigenPad: true },
+    wetgeving: docPagina(wetgeving, (sub) => (/^\d+$/.test(sub) ? `Kamerstuk ${sub} · Wetsvoorstellen` : sub === "wetten" ? "Geldende wetten" : "Wetsvoorstellen")),
+    moties: docPagina(moties, (sub) => motieTitel(sub, "Moties")),
+    amendementen: docPagina(moties, (sub) => motieTitel(sub, "Amendementen")),
+    kerndocumenten: docPagina(kerndocumentenPagina, "Kerndocumenten"),
+    // één tabel zonder eigen paginafunctie: de definitie zegt alles (documenten.js)
+    ...Object.fromEntries(DEFS.map((def) => [def.tab, docPagina(() => kolomPagina(def), def.titel)])),
     over: { view: over, titel: "Over" }, zoeken: { view: zoeken, titel: "Zoeken" },
     uitstoot: { view: uitstoot, titel: "Hoe staan we ervoor?", tab: "overzicht" },
   };
@@ -233,9 +227,10 @@
     if (tab === "overzicht" && !_overzichtGezien) { _overzichtGezien = true; if (!eerste) { const w = $(".wm-radar"); w.replaceWith(w.cloneNode(true)); } }
     _vorigeTab = tab;
     zetKopHoogte(); zetGlij(!eerste);
-    // Onderwerpen: overzicht en detail zijn aparte pagina's binnen dezelfde tab, dus ook daartussen bovenaan beginnen (of herstellen bij terug/vooruit)
-    const themaWissel = ["onderwerpen", "dossiers", "wetgeving", "moties", "amendementen", "brieven", "vragen", "verzoeken", "debatten", "gesprekken", "positionpapers", "amvbs", "petities", "initiatiefnotas"].includes(tab) && pad !== _vorigPad && !eerste;
-    if ((tabGewisseld && !eerste && !pad.includes("/")) || themaWissel) {
+    // lijst en detail zijn aparte pagina's binnen dezelfde tab, dus ook daartussen bovenaan beginnen (of herstellen bij terug/vooruit);
+    // de Agenda niet: daar springt #agenda/<id> zelf naar die vergadering
+    const andereSub = pagina.eigenPad && tab !== "agenda" && pad !== _vorigPad && !eerste;
+    if ((tabGewisseld && !eerste && !pad.includes("/")) || andereSub) {
       const bewaard = _klik ? null : _scrollBij.get(location.hash || "#overzicht");
       if (bewaard != null) setTimeout(() => window.scrollTo(0, bewaard), 0);
       else window.scrollTo(0, 0);

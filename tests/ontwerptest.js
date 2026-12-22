@@ -5,7 +5,7 @@ const lees = (f) => fs.readFileSync(path.join(__dirname, "..", f), "utf8");
 
 const RUIMTE = new Set([0, 1, 2, 4, 8, 16, 24, 32, 48, 64, 96, 128]); // schaal van 8 (4 binnen kleine onderdelen); 1 en 2 alleen als bijstelling (3 dec 2026)
 // Bestaande uitzonderingen: plaats voor een icoon of uitlijning op een andere rand. Nieuwe alleen na overleg met Tobias.
-const UITZONDERING = [/^form\.zoek input$/, /^\.filters select$/, /^\.kopf \.facet > summary$/,
+const UITZONDERING = [/^form\.zoek input$/, /^\.kopf \.facet > summary$/,
   /^ol\.agendapunten$/, /^\.motietabel \.uitklap$/]; // .uitklap: top 11 zet het midden van de knop (32) op de eerste titelregel (16 + 22/2 - 32/2)
 const KLEUR_OK = /^#fff$/; // papier in de documentviewer, tekst op de skiplink
 
@@ -32,6 +32,9 @@ function controleer(css) {
         for (const p of w.match(/[\d.]+px/g) || []) if (!RUIMTE.has(parseFloat(p))) meld("niet op het raster");
     }
   }
+  // een accolade te veel of te weinig: de browser laat dan stil de volgende regel weg
+  const kaal = css.replace(/"[^"]*"/g, "");
+  if (kaal.split("{").length !== kaal.split("}").length) fouten.push("accolades niet in balans");
   // 18 en groter heeft altijd zijn letterafstand (eenmaal per selector; een kleinere stand in @media hoeft niet opnieuw)
   for (const [keuze, regel] of groot) if (!spatie.has(keuze)) fouten.push(`regel ${regel}: ${keuze} mist letter-spacing: var(--sp-*)`);
   return fouten;
@@ -40,6 +43,7 @@ function controleer(css) {
 // zelftest: elke soort fout wordt gevonden, en goede regels niet
 for (const r of ["font-size: 17px", "font-weight: 700", "color: #123456", "color: rgba(0, 0, 0, .5)", "border-radius: 9px", "padding: 10px", "top: 12px", "font-size: var(--t-18)", "font-size: var(--t-15); letter-spacing: var(--sp-18)"])
   if (controleer(`a { ${r} }`).length !== 1) throw new Error("zelftest mist: " + r);
+if (controleer("a { padding: 8px } }").length !== 1) throw new Error("zelftest mist: accolade te veel");
 if (controleer("a { padding: 8px 16px; font-size: var(--t-15); border-radius: 4px }").length) throw new Error("zelftest: valse melding");
 
 const fouten = controleer(lees("assets/style.css"));

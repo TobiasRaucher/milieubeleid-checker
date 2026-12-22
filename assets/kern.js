@@ -118,8 +118,11 @@
   const opsomming = (xs) => (xs.length > 1 ? `${xs.slice(0, -1).join(", ")} en ${xs[xs.length - 1]}` : xs.join(""));
   // "1 motie", "4 moties"
   const telwoord = (n, een, meer) => `${nl(n)} ${n === 1 ? een : meer}`;
+  // de uitgeklapte inhoud van een rij: het kader, en een blok daarin met een kopje en een lijst (regels: html per regel); zonder regels geen blok
+  const detailKader = (html) => `<div class="mdetail">${html}</div>`;
+  const lijstBlok = (kop, regels, cls = "") => (regels.length ? `<div class="mstemming${cls}"><p class="mtelling">${kop}</p><ul class="mstappen">${regels.map((r) => `<li>${r}</li>`).join("")}</ul></div>` : "");
   // "Gaat over:" met de rijen van S.regels.verwijzingen (wetten, EU-recht, kerndocumenten in een titel); leeg als er geen zijn
-  const gaatOverHtml = (rijen) => (rijen.length ? `<div class="mstemming gaatover"><p class="mtelling">Gaat over:</p><ul class="mstappen">${rijen.map((r) => `<li>${r.extern ? extLink(r.adres, r.tekst) : `<a href="${esc(r.adres)}">${esc(r.tekst)}</a>`}</li>`).join("")}</ul></div>` : "");
+  const gaatOverHtml = (rijen) => lijstBlok("Gaat over:", rijen.map((r) => (r.extern ? extLink(r.adres, r.tekst) : `<a href="${esc(r.adres)}">${esc(r.tekst)}</a>`)), " gaatover");
   // "di 17 nov"
   const dagKort = (dag) => `${WEEKDAGEN[new Date(dag + "T12:00:00").getDay()].slice(0, 2).toLowerCase()} ${+dag.slice(8)} ${MAANDEN_KORT[+dag.slice(5, 7) - 1]}`;
   // ministeries voluit, ook in de grijze regel (Tobias, 11 dec 2026: geen afkortingen die niet iedereen kent)
@@ -224,5 +227,5 @@
     else navigator.clipboard.writeText(url).then(() => { b.textContent = "Link gekopieerd"; setTimeout(() => { b.textContent = "Kopieer link"; }, 2000); }).catch(() => {});
   });
 
-  window.MRKern = Object.assign(K, { deelKnoppen, dossierRegel, S, minKort, $, esc, MAANDEN_KORT, MAANDEN, VANDAAG, NIEUW_VANAF, grensIndex, termijn, WEEKDAGEN, GRENS_LABEL, fmtDatum, fmtKort, fmtDag, dagKop, bronSpan, fmtTijdstip, nl, hoofd, klein, ico, sortKey, load, uitslagPill, uniek, soortTag, extLink, zaakVanNr, actVanNr, verslagVan, ppVanId, ppBij, minderBeweging, opsomming, telwoord, gaatOverHtml, per, dagKort, stemStatus, tagChip, tagChips, opAgenda, statusPill, onthoud, laadTeksten, motiesEnAmendementen, vervangenDoor, eerdereVersies, isVervangen, versieLink, eersteIndiener, naamFractie, indienerKort, APPRECIATIES, appreciatie, stukHref, wetsvoorstellenTK, wetNr, onderwerpZin, onderwerpKlein });
+  window.MRKern = Object.assign(K, { deelKnoppen, dossierRegel, S, minKort, $, esc, MAANDEN_KORT, MAANDEN, VANDAAG, NIEUW_VANAF, grensIndex, termijn, WEEKDAGEN, GRENS_LABEL, fmtDatum, fmtKort, fmtDag, dagKop, bronSpan, fmtTijdstip, nl, hoofd, klein, ico, sortKey, load, uitslagPill, uniek, soortTag, extLink, zaakVanNr, actVanNr, verslagVan, ppVanId, ppBij, minderBeweging, opsomming, telwoord, gaatOverHtml, detailKader, lijstBlok, per, dagKort, stemStatus, tagChip, tagChips, opAgenda, statusPill, onthoud, laadTeksten, motiesEnAmendementen, vervangenDoor, eerdereVersies, isVervangen, versieLink, eersteIndiener, naamFractie, indienerKort, APPRECIATIES, appreciatie, stukHref, wetsvoorstellenTK, wetNr, onderwerpZin, onderwerpKlein });
 })();

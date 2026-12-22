@@ -45,7 +45,7 @@
   // de meta onder een agendaregel (Tobias, 13 dec 2026): soort in het enkelvoud, en de waarden van het filter Commissie
   const ENKELVOUD = { "Plenaire debatten": "Plenair debat", Tweeminutendebatten: "Tweeminutendebat", Dertigledendebatten: "Dertigledendebat", Wetsbehandelingen: "Wetsbehandeling" };
   // de naam uit het filter Type (enkelvoud); NO/WGO houdt de eigen naam (Notaoverleg of Wetgevingsoverleg)
-  const soortTekst = (i) => { if (i.eigen || i.stem || i.vragenuur || i.plenair) return i.type; const t = agendaType(i.type); return ENKELVOUD[t] || (t && !t.includes("NO/WGO") ? t : i.type); };
+  const soortTekst = (i) => { const t = agendaType(i.type); return ENKELVOUD[t] || (t && !t.includes("NO/WGO") ? t : i.type); };
   // filter Commissie (13 dec 2026, Tobias; bron: Groene11 "Hoe werkt de Tweede Kamer", H2.1): "Plenair" voor wat in de zaal gebeurt,
   // plus de voortouwcommissie (ook bij een plenaire wetsbehandeling); de vier milieucommissies altijd, in de volgorde van het handboek
   const COMMISSIES_VAST = ["Plenair", "Landbouw, Visserij, Voedselzekerheid en Natuur", "Klimaat en Groene Groei", "Infrastructuur en Waterstaat", "Volkshuisvesting en Ruimtelijke Ordening"];
@@ -498,7 +498,7 @@
         return { id: "p-" + p.datum, datum: p.datum, k: volgordeKey(p.datum, tijd), tijd, eind: eind > tijd ? eind : "", type: "Plenaire vergadering", types: ["Vragenuur", "Stemmingen"].filter((t) => soorten.includes(t)),
           titel: plenTitel(soorten), commissie: "Plenaire vergadering", ministerie: [...new Set(vragen.map((x) => x.ministerie).filter(Boolean))],
           tags: [...new Set([...vragen.flatMap((x) => TH.stuk(x)), ...zk.flatMap((z) => TH.zaak(z))])], onderwerpen: [...new Set([...vragen.flatMap((x) => TH.alle.stuk(x)), ...zk.flatMap((z) => TH.alle.zaak(z))])],
-          gepland: p.datum >= vandaag && rondes.some((r) => r.status === "Gepland"), delen, plenair: true, url: "" };
+          gepland: p.datum >= vandaag && rondes.some((r) => r.status === "Gepland"), delen, soort: "plenair", url: "" };
       });
       const laatste = acts.map((a) => dagNL(new Date(a.Datum))).sort().pop() || "";
       let dag = vandaag;
@@ -506,11 +506,14 @@
       for (; dag <= laatste; dag = plusDagen(dag, 7)) {
         if (plenairDagen.has(dag) || recesOp(dag, data.recessen?.recessen)) continue;
         uit.push({ id: "p-" + dag, datum: dag, k: volgordeKey(dag, "14:00"), tijd: "14:00", eind: "", type: "Plenaire vergadering", types: ["Vragenuur", "Stemmingen"], titel: plenTitel(PLEN_VOLGORDE),
-          commissie: "Plenaire vergadering", ministerie: [], tags: [], onderwerpen: [], gepland: true, delen: [], plenair: true, plaatshouder: true, url: "" });
+          commissie: "Plenaire vergadering", ministerie: [], tags: [], onderwerpen: [], gepland: true, delen: [], soort: "plaatshouder", url: "" });
       }
       return uit;
     }
     let _ti = null;
+    // De items van de Agenda. `soort` zegt wat het is; wat een soort doet (anker, voorbij, uitklappen) staat in SOORTEN in agenda.js:
+    // vergadering en inbreng (met de activiteit in `a`), samenvatting (zonder activiteit), mijlpaal (data/agenda.json), vragenuur, plenair (een dinsdag),
+    // plaatshouder (een dinsdag die de Kamer nog niet heeft gepubliceerd), stemming (stemItems) en aanvraag (aangevraagd). `type` is de tekst op de site.
     function tijdlijn() {
       if (_ti) return _ti;
       const acts = (data.activiteiten || []).filter((a) => a.Datum && (a.Status === "Gepland" || a.Status === "Uitgevoerd"));
@@ -528,17 +531,17 @@
         // eindtijd onder de begintijd, zodat je ziet wat tegelijk loopt (Tobias, 23 nov 2026); niet bij een inbrengtermijn
         const eind = !inbreng && tijd && a.Eindtijd && dagNL(new Date(a.Eindtijd)) === dagNL(new Date(a.Datum)) ? tijdNL(a.Eindtijd) : "";
         const datum = dagNL(new Date(a.Datum));
-        return { id: hier ? "d-" + sam.id : "a-" + a.Nummer, datum, k: volgordeKey(datum, tijd, inbreng), tijd: actTijd(a), eind: eind > tijd ? eind : "", inbreng,
+        return { id: hier ? "d-" + sam.id : "a-" + a.Nummer, datum, k: volgordeKey(datum, tijd, inbreng), tijd: actTijd(a), eind: eind > tijd ? eind : "", soort: inbreng ? "inbreng" : "vergadering",
           type: typeNaam(a.Soort), titel: a.Onderwerp, commissie: commissieNaam(a), ministerie: [...new Set([...ministeriesVan(a), ...((sam && sam.ministeries) || [])])],
           a, sam, samHier: hier, gepland: a.Status === "Gepland", tags: sam ? TH.debat(sam) : TH.act(a), onderwerpen: sam ? TH.alle.debat(sam) : TH.alle.act(a), url: tkActLink(a) };
       });
       for (const d of data.debatten || []) {
         if (getoond.has(d.id) || !isDatum(d.datum)) continue;
-        items.push({ id: "d-" + d.id, datum: d.datum, k: volgordeKey(d.datum), tijd: "", type: typeNaam(d.type), titel: d.titel, commissie: d.commissie || "",
+        items.push({ id: "d-" + d.id, soort: "samenvatting", datum: d.datum, k: volgordeKey(d.datum), tijd: "", type: typeNaam(d.type), titel: d.titel, commissie: d.commissie || "",
           ministerie: d.ministeries || [], sam: d, samHier: true, gepland: false, tags: TH.debat(d), onderwerpen: TH.alle.debat(d), url: d.tkLink || "" });
       }
       const eigen = eigenAgenda(data).map((i) => ({
-        id: "", datum: i.datum, k: volgordeKey(sortKey(i.datum), i.tijd), tijd: i.tijd || "", type: i.type || "Mijlpaal", titel: i.titel, eigen: true, url: i.url, bron: i.bron, brondatum: i.brondatum, artikel: i.artikel, citaat: i.citaat,
+        id: "", datum: i.datum, k: volgordeKey(sortKey(i.datum), i.tijd), tijd: i.tijd || "", type: i.type || "Mijlpaal", titel: i.titel, soort: "mijlpaal", url: i.url, bron: i.bron, brondatum: i.brondatum, artikel: i.artikel, citaat: i.citaat,
         commissie: "", ministerie: [], tags: TH.agenda(i), onderwerpen: TH.alle.agenda(i), gepland: true }));
       // vragenuur: elke dinsdag om 14:00, één regel per dag met de mondelinge vragen over milieu eronder (de activiteit Vragenuur zelf
       // haalt de pipeline niet op: die gaat niet per onderwerp)
@@ -554,7 +557,7 @@
         const n = vragen.length;
         items.push({ id: "v-" + datum, datum, k: volgordeKey(datum, "14:00"), tijd: "14:00", type: "Vragenuur", titel: n === 1 ? vragen[0].onderwerp || vragen[0].titel : `${n} mondelinge vragen`,
           commissie: "Plenaire vergadering", ministerie: [...new Set(vragen.map((x) => x.ministerie).filter(Boolean))], tags: [...new Set(vragen.flatMap((x) => TH.stuk(x)))], onderwerpen: [...new Set(vragen.flatMap((x) => TH.alle.stuk(x)))],
-          gepland: datum >= vandaag, vragen, vragenuur: true, url: "" });
+          gepland: datum >= vandaag, vragen, soort: "vragenuur", url: "" });
       }
       items.push(...plenairItems(vandaag, perDag, acts));
       return (_ti = { vast: [...items, ...eigen.filter((i) => isDatum(i.datum))].sort(opK), vaag: eigen.filter((i) => !isDatum(i.datum)).sort(opK) });
@@ -583,7 +586,7 @@
       const deel = (n, een, meer) => (n ? `${n.toLocaleString("nl-NL")} ${n === 1 ? een : meer}` : "");
       return [...perDag].sort((a, b) => a[0].localeCompare(b[0])).map(([dag, t]) => ({ id: "s-" + dag, datum: dag, k: volgordeKey(dag, t.tijd, true), tijd: t.tijd,
         type: "Stemmingen", titel: [deel(t.m, "motie", "moties"), deel(t.a, "amendement", "amendementen")].filter(Boolean).join(" en "), zaken: t.zaken,
-        commissie: "Plenaire vergadering", ministerie: [], tags: [...t.tags], onderwerpen: [...t.onderwerpen], gepland: !geweest, stem: true }));
+        commissie: "Plenaire vergadering", ministerie: [], tags: [...t.tags], onderwerpen: [...t.onderwerpen], gepland: !geweest, soort: "stemming" }));
     }
     // het commissiedebat van een tweeminutendebat en de tweeminutendebatten van een commissiedebat (als activiteiten)
     function tweeminuten(nummer) {
@@ -602,7 +605,7 @@
           const m = /van (\d{1,2}) ([a-z]+) (\d{4})/i.exec(String(a.Noot).replace(/<[^>]+>/g, ""));
           const dag = m && MND.includes(m[2].toLowerCase()) ? `${m[3]}-${String(MND.indexOf(m[2].toLowerCase()) + 1).padStart(2, "0")}-${m[1].padStart(2, "0")}` : "";
           const vervalt = dag && /dertigleden|\(debat\)/.test(a.Soort) ? naReces(plusDagen(dag, 84), recessen) : "";
-          return { id: "a-" + a.Nummer, aangevraagd: dag, vervalt, type: typeNaam(a.Soort), titel: a.Onderwerp, commissie: commissieNaam(a),
+          return { id: "a-" + a.Nummer, soort: "aanvraag", aangevraagd: dag, vervalt, type: typeNaam(a.Soort), titel: a.Onderwerp, commissie: commissieNaam(a),
             ministerie: a.ministeries || [], tags: TH.act(a), onderwerpen: TH.alle.act(a), a, gepland: true, url: tkActLink(a) };
         }).sort((x, y) => y.aangevraagd.localeCompare(x.aangevraagd));
     }
@@ -638,7 +641,7 @@
       const { vast, vaag } = tijdlijn();
       let plen = false; // van de plenaire dinsdagen alleen de eerstvolgende gepubliceerde, geen plaatshouders
       return [...vast.filter((i) => i.gepland && i.datum >= vandaag && i.a?.Soort !== "Procedurevergadering"), ...vaag, ...stemItems(vandaag, keuze).slice(0, 1)]
-        .filter((i) => !keuze.length || i.onderwerpen.some((x) => keuze.includes(x))).filter((i) => !i.plenair || (!i.plaatshouder && !plen && (plen = true))).sort(opK);
+        .filter((i) => !keuze.length || i.onderwerpen.some((x) => keuze.includes(x))).filter((i) => i.soort !== "plaatshouder" && (i.soort !== "plenair" || (!plen && (plen = true)))).sort(opK);
     }
 
     // Kamerbrieven met een ontwerp in voorhang (woorden uit config.json, "voorhang"); een brief telt één keer per onderwerp en dag

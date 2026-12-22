@@ -1,9 +1,10 @@
 /* MilieuRadar: het tabelpatroon van de lijstpagina's (DESIGN.md, "Tables") en de werkbalk met zoekveld en filters, ook op Agenda.
-   Een pagina is een definitie: { tab, rijen(), filters, kolommen, datum, sleutel, zoektekst, detail, knopLabel, eenheid, gedeeld }.
+   Een pagina is een definitie: { tab, titel, voet, hint, rijen(), filters, kolommen, datum, sleutel, zoektekst, detail, knopLabel, eenheid, gedeeld };
+   tab is het adres, titel, voet en hint zijn de paginatitel, de regel onder de tabel en de tekst in het zoekveld, detail geeft de inhoud van de uitgeklapte rij.
    tabelPagina(def, ...) geeft { html, bind } voor de router in app.js. Filters en zoekterm staan in de URL. Laadt na kern.js en document.js. */
 (function () {
   "use strict";
-  const { S, $, esc, nl, hoofd, ico, uniek, fmtKort, fmtDatum, grensIndex, GRENS_LABEL, tagChip, tagChips, gaatOverHtml, deelKnoppen } = window.MRKern;
+  const { S, $, esc, nl, hoofd, ico, uniek, fmtKort, fmtDatum, grensIndex, GRENS_LABEL, tagChip, tagChips, gaatOverHtml, detailKader, deelKnoppen } = window.MRKern;
   const { vulTeksten } = window.MRDocument;
   const { fractie } = window.MRTags;
   const nlSort = new Intl.Collator("nl", { sensitivity: "base" });
@@ -179,12 +180,11 @@
   // de details van een rij met "Gaat over" bovenaan (wetten, EU-recht, kerndocumenten in de titel), uit de platte titel van de rij (`tekst` van de titelkolom)
   function rijDetail(def, z) {
     const kol = def.kolommen.find((c) => c.titel), go = gaatOverHtml(S.regels.verwijzingen(hoofd(kol.tekst(z)), `#${def.tab}?open=${encodeURIComponent(def.sleutel(z))}`));
-    const html = def.detail(z);
-    return /^\s*<div class="mdetail">/.test(html) ? html.replace(/^(\s*<div class="mdetail">)/, (m) => m + go) : go + html;
+    return detailKader(go + def.detail(z));
   }
   // eigen pagina van een rij (#<tab>/<sleutel>) voor wie de site niet kent: titel, datum, thema's, wat het is, delen, de details
-  function itemPagina(def, titel, tab, id) {
-    const terug = kruimel([["Documenten"], [titel, "#" + tab]]), z = def.rijen().find((x) => String(def.sleutel(x)) === id);
+  function itemPagina(def, id) {
+    const terug = kruimel([["Documenten"], [def.titel, "#" + def.tab]]), z = def.rijen().find((x) => String(def.sleutel(x)) === id);
     if (!z) return `${terug}<h1>Niet gevonden</h1><p>Dit stuk staat niet tussen de ${esc(def.eenheid)} op deze site.</p>`;
     const naam = hoofd(def.kolommen.find((c) => c.titel).tekst(z)), th = def.filters.onderwerp ? def.filters.onderwerp.tags(z) : [];
     return { html: `${terug}
@@ -301,12 +301,12 @@
   const kolomVan = (sleutel) => KOLOMMEN.find((k) => k.paginas.some(([r]) => r === sleutel));
   // Een pagina van een kolom (KOLOMMEN): de titel is de naam van de kolom, de schakelaar met zijn pagina's als tabs staat op de titelrij. Alle tabs van de kolom staan er altijd, ook als ze leeg zijn;
   // heeft de kolom één pagina, dan geen schakelaar. Zonder kolom (Debatten, Gesprekken): gewone titel.
-  function kolomPagina(sleutel, def, titel, voet, hint, boven = "") {
+  function kolomPagina(def, boven = "") {
     const [pt, pid] = location.hash.slice(1).split("?")[0].split("/");
-    if (pid && pt === def.tab && !def.geenPagina) return itemPagina(def, titel, def.tab, decodeURIComponent(pid));
-    const kol = kolomVan(sleutel);
-    if (!kol) return tabelPagina(def, paginaKop(titel), voet, hint, "", false, boven);
-    return tabelPagina(def, paginaKop(kol.naam), voet, hint, kol.paginas.length > 1 ? schakelaar(kol.naam, kol.paginas, sleutel) : "", true, boven);
+    if (pid && pt === def.tab && !def.geenPagina) return itemPagina(def, decodeURIComponent(pid));
+    const kol = kolomVan(def.tab);
+    if (!kol) return tabelPagina(def, paginaKop(def.titel), def.voet, def.hint, "", false, boven);
+    return tabelPagina(def, paginaKop(kol.naam), def.voet, def.hint, kol.paginas.length > 1 ? schakelaar(kol.naam, kol.paginas, def.tab) : "", true, boven);
   }
   const fractieFilter = (label, indieners) => ({ label, waarden: (z) => uniek(indieners(z).map((i) => fractie(i.fractie)).filter(Boolean)), orde: opVolgorde([]), tekst: (v) => esc(v) });
 

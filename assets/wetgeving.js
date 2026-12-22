@@ -3,7 +3,7 @@
 (function () {
   "use strict";
   const { AFGEDAAN, WET_FASEN, WET_STAPPEN, isVraag, tkPlenair } = window.MRRegels;
-  const { S, VANDAAG, deelKnoppen, dagKort, esc, extLink, fmtKort, gaatOverHtml, hoofd, indienerKort, isVervangen, motiesEnAmendementen, naamFractie, nl, onderwerpKlein, opsomming, stemStatus, telwoord, termijn, tagChips, uitslagPill, wetNr, wetsvoorstellenTK, zaakVanNr } = window.MRKern;
+  const { S, VANDAAG, deelKnoppen, detailKader, dagKort, esc, extLink, fmtKort, gaatOverHtml, hoofd, indienerKort, isVervangen, motiesEnAmendementen, naamFractie, nl, onderwerpKlein, opsomming, stemStatus, telwoord, termijn, tagChips, uitslagPill, wetNr, wetsvoorstellenTK, zaakVanNr } = window.MRKern;
   const { docKnop, docRegel, mlinks, vulTeksten } = window.MRDocument;
   const { kamerstukLabel, tkUrl, wetHref } = window.MRTags;
   const { kdData, kdDetail } = window.MRKerndocumenten;
@@ -38,7 +38,9 @@
   // (kolom met `tekst`), op de wetspagina en in de uitgeklapte agenda staat hij hier en in agenda.js
   const wettenInTitel = (z) => gaatOverHtml(S.regels.verwijzingen(wetTekst(z)));
   const WET_DEF = {
-    tab: "wetgeving", pagina: wetHref, eenheid: "wetsvoorstellen", knopLabel: "Details",
+    tab: "wetgeving", titel: "Wetsvoorstellen", hint: "Zoek op titel, nummer of indiener",
+    voet: "Wetsvoorstellen sinds 2019 over milieu, klimaat, energie, water, natuur en leefomgeving, rechtstreeks uit de open data van de Tweede Kamer.",
+    pagina: wetHref, eenheid: "wetsvoorstellen", knopLabel: "Details",
     rijen: () => wetsvoorstellenTK(),
     datum: (z) => z.gestartOp, sleutel: (z) => z.nummer,
     zoektekst: (z) => `${z.titel} ${z.onderwerp} ${z.citeertitel || ""} ${z.nummer} ${kamerstukLabel(z.dossiers)} ${z.indieners.map((i) => i.naam).join(" ")}`,
@@ -59,11 +61,9 @@
     detail: (z) => {
       const door = z.indieners.map(naamFractie);
       const ks = z.dossiers[0];
-      return `<div class="mdetail">
-        <p>Zaak <span class="mono">${esc(z.nummer)}</span>${ks ? ` · Kamerstuk <span class="mono">${esc(kamerstukLabel(z.dossiers))}</span>` : ""} · ingediend ${fmtKort(z.gestartOp)}${door.length ? `, door ${opsomming(door)}` : ""}</p>
+      return `<p>Zaak <span class="mono">${esc(z.nummer)}</span>${ks ? ` · Kamerstuk <span class="mono">${esc(kamerstukLabel(z.dossiers))}</span>` : ""} · ingediend ${fmtKort(z.gestartOp)}${door.length ? `, door ${opsomming(door)}` : ""}</p>
         ${faseBlok(z)}
-        ${mlinks("", `<a href="${wetHref(z)}">Alles over dit wetsvoorstel</a>${extLink(tkUrl(z), "Bekijk op tweedekamer.nl")}${extLink(z.link, "Bekijk op OpenTK")}`)}
-      </div>`;
+        ${mlinks("", `<a href="${wetHref(z)}">Alles over dit wetsvoorstel</a>${extLink(tkUrl(z), "Bekijk op tweedekamer.nl")}${extLink(z.link, "Bekijk op OpenTK")}`)}`;
     },
   };
   function faseBlok(z) {
@@ -112,7 +112,7 @@
     if (!z) return;
     d.dataset.klaar = "1";
     const plek = d.querySelector(".wtl-detail");
-    plek.innerHTML = motieDetail(z);
+    plek.innerHTML = detailKader(motieDetail(z));
     vulTeksten(plek);
   }, true);
   function wetPagina(nr) {
@@ -157,7 +157,9 @@
   function wettenDef() {
     const K = kdData(), groepen = new Set(K.groepen.filter((g) => g.pagina === "wetgeving").map((g) => g.id));
     return {
-      tab: "wetgeving/wetten", geenPagina: true, eenheid: "wetten", knopLabel: "Details", gedeeld: ["onderwerp"],
+      tab: "wetgeving/wetten", titel: "Geldende wetten", hint: "Zoek op naam of BWBR-nummer",
+      voet: "Geldende wetten die het kader vormen voor het milieubeleid; de knop in een uitgeklapte wet opent de geldende tekst op wetten.overheid.nl.",
+      geenPagina: true, eenheid: "wetten", knopLabel: "Details", gedeeld: ["onderwerp"],
       // op alfabet (Tobias, 26 nov 2026): zonder datum laat tabelVolgorde deze volgorde staan
       rijen: () => K.reeksen.filter((d) => groepen.has(d.groep)).sort((a, b) => a.titel.localeCompare(b.titel, "nl")),
       datum: () => "", sleutel: (d) => d.id,
@@ -174,12 +176,8 @@
   function wetgeving() {
     const los = /^wetgeving\/(\d+)$/.exec(location.hash.slice(1).split("?")[0]);
     if (los) return wetPagina(los[1]);
-    if (location.hash.slice(1).split("?")[0] === "wetgeving/wetten") return kolomPagina("wetgeving/wetten", wettenDef(), "Geldende wetten",
-      "Geldende wetten die het kader vormen voor het milieubeleid; de knop in een uitgeklapte wet opent de geldende tekst op wetten.overheid.nl.",
-      "Zoek op naam of BWBR-nummer");
-    return kolomPagina("wetgeving", WET_DEF, "Wetsvoorstellen",
-      "Wetsvoorstellen sinds 2019 over milieu, klimaat, energie, water, natuur en leefomgeving, rechtstreeks uit de open data van de Tweede Kamer.",
-      "Zoek op titel, nummer of indiener");
+    if (location.hash.slice(1).split("?")[0] === "wetgeving/wetten") return kolomPagina(wettenDef());
+    return kolomPagina(WET_DEF);
   }
 
 

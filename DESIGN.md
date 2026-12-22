@@ -67,7 +67,7 @@ White carries the page, black is text and lines, forest is heads, action and "he
 
 ### Spacing
 
-8-point scale (since 3 Dec 2026, Tobias; replaces the 4px grid with 12, 20 and 40): **4, 8, 16, 24, 32, 48, 64, 96, 128**. 4 only inside small controls (chip gaps, segment padding, meta line gaps); 1px and 2px only as baseline nudges. `node tests/ontwerptest.js` refuses anything else in a margin, padding, gap, position (`top`, `right`, `bottom`, `left`, `inset`) or `scroll-margin`, and any `rgba()` colour outside `:root` (transparent, `::backdrop` and `::selection` excepted; since 3 Dec 2026). The few optical exceptions are listed in the test with their reason. Tokens `--s-4` … `--s-128` in `assets/style.css`, plus roles that say what the space is for:
+8-point scale (since 3 Dec 2026, Tobias; replaces the 4px grid with 12, 20 and 40): **4, 8, 16, 24, 32, 48, 64, 96**. 4 only inside small controls (chip gaps, segment padding, meta line gaps); 1px and 2px only as baseline nudges. `node tests/ontwerptest.js` refuses anything else in a margin, padding, gap, position (`top`, `right`, `bottom`, `left`, `inset`) or `scroll-margin`, and any `rgba()` colour outside `:root` (transparent, `::backdrop` and `::selection` excepted; since 3 Dec 2026). The few optical exceptions are listed in the test with their reason. Tokens `--s-4` … `--s-96` in `assets/style.css`, plus roles that say what the space is for:
 
 | Role | Token | Value | Where |
 | --- | --- | --- | --- |
@@ -147,7 +147,7 @@ One corner on the whole site: **8** (Tobias, 11 Dec 2026, UI plan batch 10; unti
 
 | Element | Token | Radius |
 | --- | --- | --- |
-| Every box: tag, button, field, select, chip, switcher frame, card, menu, panel, dialog | `--r-control` (`--r-tag`, `--r-card`, `--r-panel` are the same 8) | 8 |
+| Every box: tag, button, field, select, chip, switcher frame, card, menu, panel, dialog | `--r-control` (`--r-tag`, `--r-card` are the same 8) | 8 |
 | Something inside a frame with 4 padding: the chosen option of a switcher, a row in a filter menu or search suggestions; keycaps and `code` | `--r-binnen` (8 − 4) | 4 |
 | Document sheets in the viewer (paper) | | 2 |
 | Dots | | 50% |
@@ -356,7 +356,7 @@ What did not survive the swap, and must stay: the Kamer-native material itself (
 
 ### Known duplication (to dedupe later)
 
-- Four list-item renderers each build their own meta row: `stukLi`, `agendaLi`, `themaRegel`, the zoek item. They share the `.regelmeta`/`.zmeta` style, but the markup is still written five times. `feedLi` (Net binnen) is deliberately different: one flowing line (`.feed`).
+- Three list-item renderers build their own meta row: `agendaLi` (agenda.js), `NET_HTML` (Net binnen, app.js) and the zoek item (zoekpagina.js). They share the `.regelmeta`/`.zmeta` style. A list in an expanded table row is not duplicated any more: always `lijstBlok(kop, regels)` (kern.js).
 
 
 ## AMvB page (since 13 Dec 2026)

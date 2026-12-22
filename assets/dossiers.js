@@ -3,7 +3,7 @@
    op Wetgeving. Laadt na documenten.js, voor app.js; ONDERDELEN is ook de schakelaar van de themapagina's. */
 (function () {
   "use strict";
-  const { S, deelKnoppen, esc, extLink, fmtKort, nl, tagChips } = window.MRKern;
+  const { S, deelKnoppen, esc, extLink, fmtKort, lijstBlok, nl, tagChips } = window.MRKern;
   const { mlinks } = window.MRDocument;
   const { OB_DOSSIER, inDossier } = window.MRTags;
   const { hashQuery, kruimel, tabelPagina, tagFilter, tagKolom } = window.MRTabel;
@@ -41,11 +41,9 @@
       { kop: "Kamerstuk", tdCls: "kamerstuk mono", cel: (d) => esc(d.nr) },
       { datum: true, kop: "Laatste activiteit" },
     ],
-    detail: (d) => `<div class="mdetail">
-        ${d.officieel !== d.titel ? `<p>${esc(d.officieel)}</p>` : ""}
-        <div class="mstemming"><p class="mtelling">In dit dossier</p><ul class="mstappen">${delen(d.nr).map((o) => `<li><a href="${esc(href(d.nr, o.param))}">${esc(o.label)}</a> (${nl(o.rijen.length)})</li>`).join("")}</ul></div>
-        ${mlinks(`<a class="knop" href="${esc(href(d.nr))}">Bekijk het dossier</a>`, bron(d))}
-      </div>`,
+    detail: (d) => `${d.officieel !== d.titel ? `<p>${esc(d.officieel)}</p>` : ""}
+        ${lijstBlok("In dit dossier", delen(d.nr).map((o) => `<a href="${esc(href(d.nr, o.param))}">${esc(o.label)}</a> (${nl(o.rijen.length)})`))}
+        ${mlinks(`<a class="knop" href="${esc(href(d.nr))}">Bekijk het dossier</a>`, bron(d))}`,
   };
   // tweedekamer.nl heeft geen pagina per dossier (15 dec 2026); officielebekendmakingen.nl wel
   const bron = (d) => extLink(OB_DOSSIER(d.nr), "Alle Kamerstukken op officielebekendmakingen.nl");

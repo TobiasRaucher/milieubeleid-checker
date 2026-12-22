@@ -2,7 +2,7 @@
 
 Geldt naast de root `CLAUDE.md` en `DESIGN.md` (lees die eerst bij elke wijziging aan het uiterlijk).
 Alleen desktop. Functies staan per paginafamilie (zie hieronder); `app.js` heeft het laden van de data, de router (`PAGINAS`, `route()`, `oudeRoute()`), kop en menu, Overzicht, Onderwerpen en Over. Regels zonder DOM (fase van een wetsvoorstel,
-de stappen `wetStappen()`, waar een motie is ingediend `ingediendBij()` en de moties bij een vergadering `motiesBij()`, waar een motie staat in de stemming `stemStand()`, Net binnen `netBinnen()`, `samenvattingVan()`, Op de Agenda staan recessen alleen als label in de weekkop (geen eigen rij sinds 17 dec 2026), uit `data/recessen.json` (buiten filters en tellingen; ook voor de vervaldatum in `regels.js`). de items van Agenda `tijdlijn()` (met één Vragenuur-regel per dag, `v-<datum>`) en `stemItems()`, `tweeminuten(nummer)` (commissiedebat en tweeminutendebat), Komt eraan
+de stappen `wetStappen()`, waar een motie is ingediend `ingediendBij()` en de moties bij een vergadering `motiesBij()`, waar een motie staat in de stemming `stemStand()`, Net binnen `netBinnen()`, `samenvattingVan()`, de items van Agenda `tijdlijn()` (met één Vragenuur-regel per dag, `v-<datum>`) en `stemItems()`, `tweeminuten(nummer)` (commissiedebat en tweeminutendebat), Komt eraan
 `komend()`, wetten en EU-recht in een titel `wetDelen()`, de rijen van Kamervragen `vraagRijen()` met hun termijn `vraagStand()` en
 de rij van een stuk `stukRij()`) staan in `regels.js` en worden getest met `node tests/regelstest.js`; gedeelde
 helpers (`korteTitel`, `kamerstuk`, `fractie`, `typeNaam`, `stukSoort`, `agendaSleutel`, `eigenAgenda`, `samenvattingPerActiviteit`,
@@ -11,8 +11,10 @@ op activiteitnummer bij een vergadering; zonder nummer staat ze los op de Agenda
 `S` met `S.T`, `S.TH` en `S.regels`, `esc`, datums, `uitslagPill`, `stemStatus`, `tagChips`, `zaakVanNr`, `stukHref`,
 `laadTeksten`, indieners (`indienerKort`, `naamFractie`) en appreciatie van moties, `naar()`) staan in `kern.js` (`window.MRKern`). Het tabelpatroon en de werkbalk
 staan in `tabel.js`, de Agenda en Komt eraan in `agenda.js` (inbrengtermijnen staan in de tijdlijn op de dag van de deadline), de documentweergave en de tekst van moties in `document.js`,
-de zoekpagina in `zoekpagina.js`. Pagina's per familie (elk een IIFE die `window.MR…` zet; laadvolgorde in `index.html`, vóór `app.js`): `kerndocumenten.js` (`MRKerndocumenten`: `kdData`, `kdTabs`, `kerndocDef`, `kdDetail`, `kdGroep`, `kerndocumentenPagina`, `begrotingscyclus`), `moties.js` (`MRMoties`: Moties en Amendementen, `motieDef`, `motieDetail`, `motiePagina`, `vergaderRegels`; apart omdat de pagina van een wetsvoorstel `motieDetail` gebruikt), `wetgeving.js` (`MRWetgeving`: `WET_DEF`, `wettenDef`, `wetgeving`, `wetPagina`, `faseBlok`, `stemBlokken`, `stapHtml`, `wetStappen`, `wetTitel`) en `documenten.js` (`MRDocumenten`: Kamervragen, Commissievragen, Kamerbrieven, Debatten, Gesprekken, Position papers, AMvB's, Petities en Initiatiefnota's). Wat twee families gebruiken staat in `kern.js` (`wetsvoorstellenTK`, `wetNr`, `onderwerpZin`, `onderwerpKlein`) of `tabel.js` (`KOLOMMEN`, `kolomVan`, `kolomPagina`, `fractieFilter`). Ministeries van een Kameractiviteit komen uit de pipeline (`ministeries`).
+de zoekpagina in `zoekpagina.js`. Pagina's per familie (elk een IIFE die `window.MR…` zet; laadvolgorde in `index.html`, vóór `app.js`): `kerndocumenten.js` (`MRKerndocumenten`: `kdData`, `kdTabs`, `kerndocDef`, `kdDetail`, `kdGroep`, `kerndocumentenPagina`, `begrotingscyclus`), `moties.js` (`MRMoties`: Moties en Amendementen, `motieDef`, `motieDetail`, `motiePagina`, `vergaderRegels`; apart omdat de pagina van een wetsvoorstel `motieDetail` gebruikt), `wetgeving.js` (`MRWetgeving`: `WET_DEF`, `wettenDef`, `wetgeving`, `wetPagina`, `faseBlok`, `stemBlokken`, `stapHtml`, `wetStappen`, `wetTitel`) en `documenten.js` (`MRDocumenten`: Kamervragen, Commissievragen, Kamerbrieven, Debatten, Gesprekken, Position papers, AMvB's, Petities en Initiatiefnota's; `DEFS` is de lijst van hun definities, waaruit `app.js` de routes maakt). Wat twee families gebruiken staat in `kern.js` (`wetsvoorstellenTK`, `wetNr`, `onderwerpZin`, `onderwerpKlein`) of `tabel.js` (`KOLOMMEN`, `kolomVan`, `kolomPagina`, `fractieFilter`). Ministeries van een Kameractiviteit komen uit de pipeline (`ministeries`).
 Een pagina geeft html terug, of `{ html, bind }` als er na het tekenen nog iets moet gebeuren (`route()` roept `bind` aan).
+De databestanden die de site laadt staan in `BRONNEN` (`app.js`), elk met wat geldt als het niet laadt; een nieuw bestand is een regel daar en komt in `S.data.<naam>`.
+Een documentpagina staat in `PAGINAS` met `docPagina()`; daarmee is ook elk subadres een eigen pagina voor de scrollpositie (terug herstelt hem, ook tussen `#kerndocumenten/<groep>`).
 
 ## Kop en navigatie (sinds 17 nov 2026)
 
@@ -28,7 +30,7 @@ Een pagina geeft html terug, of `{ html, bind }` als er na het tekenen nog iets 
 
 | Oud | Nieuw |
 |---|---|
-| `#vergaderingen…`, `#debatten…` | `#agenda…` (filters blijven, zonder subpad met Terugblik) |
+| `#vergaderingen…` | `#agenda…` (filters blijven, zonder subpad met Terugblik) |
 | `#onderwerpen/<slug>?type=agenda`, `?type=vergaderingen` | `#agenda?onderwerp=<slug>` (Vergaderingen met `terugblik=1`) |
 | `#toezeggingen`, `#fracties` | `#agenda?terugblik=1` |
 | `#wetgeving/w-<id>` (oude dossierpagina) | `#wetgeving`; `#wetgeving/<Kamerstuknummer>` is de pagina per wetsvoorstel |
@@ -70,6 +72,8 @@ Een pagina geeft html terug, of `{ html, bind }` als er na het tekenen nog iets 
 Wetgeving, Moties, Amendementen, Kamervragen, Kamerbrieven en Kerndocumenten gebruiken `tabelPagina()`/`bindTabel()` (`tabel.js`) met
 een definitie per pagina: `WET_DEF`, `wettenDef()`, `motieDef()`, `VRAAG_DEF`, `BRIEF_DEF`, `kerndocDef()`, `themaDef()` (de definities staan in de bestanden van hun familie; `themaDef()` in app.js).
 Filters, zoekterm en volgorde staan in de URL. Regels: DESIGN.md, "Tables".
+- Een definitie bevat alles van de pagina: `tab` (het adres), `titel`, `voet` (regel onder de tabel), `hint` (tekst in het zoekveld), kolommen, filters en `detail(z)`.
+  `kolomPagina(def)` tekent haar. `detail()` geeft alleen de inhoud; `rijDetail()` zet het kader (`detailKader()`) en "Gaat over" eromheen. Een kopje met een lijst is `lijstBlok(kop, regels)` (kern.js).
 - Titel en zoekveld op één rij, geen ondertitel (sinds 23 nov 2026). Filters zitten in de kolomkoppen (sinds 23 nov 2026):
   `tabelKoppen()` zet `th.kopf[data-f]`, `tekenWerkbalk()` vult daar de `details.facet` (met trechter); op Agenda staan ze
   in de werkbalk (`#wfacetten`, `werkbalk(…, metFacetten)`). Actieve filters als chips onder de titelrij
@@ -77,7 +81,7 @@ Filters, zoekterm en volgorde staan in de URL. Regels: DESIGN.md, "Tables".
   menu blijft staan. Alleen Datum sorteert.
 - Na zoeken of filteren meldt een verborgen statusregel het aantal resultaten aan schermlezers (`meldAantal()`, ook op Agenda).
 - Lange tabellen (vanaf 100 rijen, gemiddeld 5 per maand) krijgen een kop per maand (`tr.maand`, `perMaand` in `bindTabel()`); themacel: hooguit twee
-  plus "+n", alles bij muis op de cel (`themaCel()`).
+  plus "+n", alles bij muis op de cel (`tagCel()`).
 - Elke pagina heeft precies een `h1` (de paginatitel; op Agenda en Zoeken alleen voor schermlezers).
 - Kolommen: titel eerst, Onderwerp vlak voor Kamerstuk/Datum. Een klik op de rij of de titel (`rijTitel()`, tekst) klapt de details uit
   (sinds 23 nov 2026); de bron is een knop of link in de details (`mlinks()`, één bosgroene knop per rij). De uitklapknop
@@ -193,8 +197,8 @@ ontbreekt; voetnoten in een kaartje bij het cijfer; vanaf 3 tussenkoppen een inh
   van een wetsvoorstel is vet (`wetDelen()`, `wetTitel()`): Nederlandse wetten linken naar die rij (`geldendeWet()`: op titel of `alias`),
   EU-recht naar EUR-Lex (CELEX berekend uit soort en nummer; zonder nummer via `EU_NAMEN`). EU-recht staat niet op Geldende wetten.
   Een nieuwe Nederlandse wet in een titel: rij toevoegen in `data/kerndocumenten.json` (groep `wet`), BWBR-nummer controleren.
-- "Gaat over" (`gaatOver()` in kern.js, `window.MRKern.gaatOver`) staat bovenaan elke uitgeklapte tabelrij (`bindTabel` in `tabel.js` zet hem uit de tekst
-  van de titelcel; een detail met al een "Gaat over" krijgt hem niet dubbel) en in de uitgeklapte Agenda. Naast wetten en EU-recht ook kerndocumenten
+- "Gaat over" (`S.regels.verwijzingen()` kiest, `gaatOverHtml()` in kern.js tekent) staat bovenaan elke uitgeklapte tabelrij (`rijDetail()` in `tabel.js`, uit de tekst
+  van de titelcel) en in de uitgeklapte Agenda. Naast wetten en EU-recht ook kerndocumenten
   en rapporten (`MRRegels.docDelen()`): volledige titel zonder jaar (minstens 12 tekens) of een afkorting van één woord in hoofdletters (niet `WKR`),
   naar `#kerndocumenten/<groep>?open=<id>`; een link naar de rij zelf wordt weggelaten.
 - Links via het Kamerstuknummer (`MRTags.tkUrl`); OpenTK alleen als tweede link in de details.
@@ -205,7 +209,9 @@ ontbreekt; voetnoten in een kaartje bij het cijfer; vanaf 3 tussenkoppen een inh
 
 - Het filter Type op Agenda heeft vijftien vaste opties (`AGENDA_TYPES`, ook bij aantal 0; Vragenuur komt uit de mondelinge vragen in `data.stukken`, per vraag een regel in `tijdlijn()`); `agendaType(type)` in `tags.js` zet een type om naar zijn optie ("" voor eigen mijlpalen); de tag toont het echte type.
 - Eén tijdlijn per week en dag met geplande en gehouden Kameractiviteiten, samengevatte vergaderingen en eigen mijlpalen
-  (`S.regels.tijdlijn()` in `regels.js`, `renderAgenda()` in `agenda.js`). Komt eraan neemt de geplande items daaruit
+  (`S.regels.tijdlijn()` in `regels.js`, `renderAgenda()` in `agenda.js`). Elk item heeft een `soort` (vergadering, inbreng, samenvatting, mijlpaal,
+  vragenuur, plenair, plaatshouder, stemming, aanvraag); wat een soort doet (anker, voorbij, Eerstvolgend, uitklappen) staat in één tabel, `SOORTEN` in `agenda.js`.
+  Recessen (`data/recessen.json`) staan alleen als label in de weekkop, buiten filters en tellingen (geen eigen rij sinds 17 dec 2026). Komt eraan neemt de geplande items daaruit
   (`S.regels.komend()`), in dezelfde volgorde (`k`, `volgordeKey()`: zonder tijd achteraan de dag, een inbrengtermijn of stemming bij
   gelijke tijd eerst), zodat tijd, volgorde, inbrengtermijn ("tot 14:00") en dubbele mijlpalen overal hetzelfde zijn. De filters gebruiken
   dezelfde stand als de tabellen (`tabelStaat()`/`tabelQuery()`/`tabelPast()`), plus `terugblik`.
@@ -221,7 +227,7 @@ ontbreekt; voetnoten in een kaartje bij het cijfer; vanaf 3 tussenkoppen een inh
   met alle moties per dossier (`stemBlok()`, `#agenda/s-<datum>`).
 - Dinsdag (sinds 15 dec 2026): vragenuur, stemmingen en regeling van werkzaamheden zijn één regel `p-<datum>` uit `data/tk/plenair.json` (`tijdlijn()`, `plenairBlok()`,
   lijsten via `stemLijst()` en `vragenLijst()`); `stemItems()` slaat die dagen over, `#agenda/s-<datum>` en `#agenda/v-<datum>` openen `p-<datum>`. Elke komende dinsdag
-  buiten een reces die nog niet is gepubliceerd krijgt een plaatshouder (`plaatshouder: true`), niet in Komt eraan. Het filter Type leest `i.types`.
+  buiten een reces die nog niet is gepubliceerd krijgt een plaatshouder (soort `plaatshouder`), niet in Komt eraan. Het filter Type leest `i.types`.
 - Termijnen (`termijn()`) staan sinds 24 nov 2026 alleen nog in "Volgende stap" (`faseBlok()`), niet op Agenda en in Komt eraan.
 - De titel van een regel die uitklapt is tekst en klapt uit; de link naar tweedekamer.nl staat in de inhoud.
 - Werkbalk: zoekveld (titel, commissie, type) en filters Type, Commissie en Onderwerp (`AGENDA_FILTERS`; meerdere
@@ -250,7 +256,7 @@ ontbreekt; voetnoten in een kaartje bij het cijfer; vanaf 3 tussenkoppen een inh
 
 - Tabelpatroon (`kerndocDef()`/`kerndocumentenPagina()`), een pagina per groep (sinds 17 nov 2026): Kabinetsplannen, Begrotingen,
   Rapporten, Rechtspraak, met het `label` van de groep als titel. Onbekende of lege groep: de eerste (`kdGroep()`).
-  De menuregels in `index.html` staan vast: een nieuwe groep in `data/kerndocumenten.json` moet daar ook bij.
+  Een nieuwe groep in `data/kerndocumenten.json` moet ook in `KOLOMMEN` (tabel.js), anders staat ze niet in het menu.
 - Kolommen: Document, Soort, (op Begroting) Hoofdstuk, Uitgever, Onderwerp, Kenmerk, Datum. Per reeks één rij
   (nieuwste editie); eerdere edities, links en "Bekijk het origineel" in de uitgeklapte rij (`kdDetail()`). Begrotingen en
   jaarverslagen: een rij per hoofdstuk. Onderwerp per hoofdstuk: `HOOFDSTUK_TAGS` in `tags.js`.

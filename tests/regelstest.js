@@ -207,9 +207,9 @@ const data = { zaken: lees("data/tk/zaken.json"), activiteiten: lees("data/tk/ac
   const basis = { activiteiten: acts, debatten: [], agenda: [], zaken, stemmingen, vandaag: "2026-12-15", recessen: { recessen: [{ van: "2026-12-26", tot: "2027-01-08", naam: "Kerstreces" }] },
     stukken: [vraag("V1", "2026-12-08"), vraag("V2", "2026-12-15"), vraag("V3", "2026-12-01")] };
   const M = R.maak({ ...basis, plenair }, { ...TH, alle: TH });
-  const vast = M.tijdlijn().vast, per = Object.fromEntries(vast.filter((i) => i.plenair).map((i) => [i.datum, i]));
-  is(vast.filter((i) => i.plenair).map((i) => i.id), ["p-2026-12-08", "p-2026-12-15", "p-2026-12-22", "p-2027-01-12", "p-2027-01-19"], "plenair: één item per dinsdag, plaatshouders op vrije dinsdagen (niet in reces, niet na de laatste activiteit)");
-  is(vast.filter((i) => i.vragenuur).map((i) => i.id), ["v-2026-12-01"], "plenair: geen los Vragenuur op een dag uit plenair.json; een dinsdag die ontbreekt houdt de oude regel");
+  const vast = M.tijdlijn().vast, per = Object.fromEntries(vast.filter((i) => /^(plenair|plaatshouder)$/.test(i.soort)).map((i) => [i.datum, i]));
+  is(vast.filter((i) => /^(plenair|plaatshouder)$/.test(i.soort)).map((i) => i.id), ["p-2026-12-08", "p-2026-12-15", "p-2026-12-22", "p-2027-01-12", "p-2027-01-19"], "plenair: één item per dinsdag, plaatshouders op vrije dinsdagen (niet in reces, niet na de laatste activiteit)");
+  is(vast.filter((i) => i.soort === "vragenuur").map((i) => i.id), ["v-2026-12-01"], "plenair: geen los Vragenuur op een dag uit plenair.json; een dinsdag die ontbreekt houdt de oude regel");
   const d15 = per["2026-12-15"];
   is([d15.titel, d15.type, d15.types, d15.tijd, d15.eind, d15.gepland, d15.commissie], ["Vragenuur, stemmingen en regeling van werkzaamheden", "Plenaire vergadering", ["Vragenuur", "Stemmingen"], "14:00", "16:00", true, "Plenaire vergadering"], "plenair: titel, types en eind (een late stemming rekt de regel niet op)");
   is(d15.delen.find((d) => d.soort === "Vragenuur").vragen.map((x) => x.id), ["V2"], "plenair: Vragenuur krijgt zijn vragen");
@@ -219,20 +219,20 @@ const data = { zaken: lees("data/tk/zaken.json"), activiteiten: lees("data/tk/ac
   is([d8.delen.map((d) => d.soort), d8.delen[1].rondes.map((r) => r.tijd), d8.delen[1].aantal, d8.delen[1].zaken.map((z) => z.nummer), d8.gepland, d8.eind], [["Vragenuur", "Stemmingen"], ["12:00", "22:00"], 3, ["M1", "M2"], false, "15:00"], "plenair: twee rondes stemmingen zijn één onderdeel; geweest");
   is([d8.tags, d8.onderwerpen.length > 0], [["t", "z"], true], "plenair: tags van vragen en zaken samen");
   const p = per["2027-01-12"];
-  is([p.plaatshouder, p.tijd, p.eind, p.delen, p.tags, p.gepland, p.types, p.titel], [true, "14:00", "", [], [], true, ["Vragenuur", "Stemmingen"], "Vragenuur, stemmingen en regeling van werkzaamheden"], "plaatshouder: vorm");
+  is([p.soort, p.tijd, p.eind, p.delen, p.tags, p.gepland, p.types, p.titel], ["plaatshouder", "14:00", "", [], [], true, ["Vragenuur", "Stemmingen"], "Vragenuur, stemmingen en regeling van werkzaamheden"], "plaatshouder: vorm");
   is(["2026-12-29", "2027-01-05"].some((d) => per[d]), false, "geen plaatshouder in een reces");
-  is(R.maak({ ...basis, plenair: [...plenair, { datum: "2026-12-29", delen: [deel("Vragenuur", "14:00", "15:00", "Gepland")] }] }, { ...TH, alle: TH }).tijdlijn().vast.some((i) => i.id === "p-2026-12-29" && !i.plaatshouder), true, "een gepubliceerde dinsdag in een reces blijft staan");
+  is(R.maak({ ...basis, plenair: [...plenair, { datum: "2026-12-29", delen: [deel("Vragenuur", "14:00", "15:00", "Gepland")] }] }, { ...TH, alle: TH }).tijdlijn().vast.some((i) => i.id === "p-2026-12-29" && i.soort === "plenair"), true, "een gepubliceerde dinsdag in een reces blijft staan");
   // stemmingen: een donderdag blijft los; dagen uit plenair.json niet; een dinsdag die ontbreekt houdt zijn stemmingsregel
   is(M.stemItems("2026-12-15", [], { geweest: true }).map((i) => i.id), ["s-2026-12-10"], "stemItems Geweest: donderdag los, dinsdag in plenair.json niet");
   is(M.stemItems("2026-12-15").map((i) => i.id), ["s-2027-01-12"], "stemItems Komend: alleen een dag die plenair.json mist");
   // Komt eraan: de eerstvolgende gepubliceerde dinsdag één keer, geen plaatshouders
-  is(M.komend("2026-12-15").filter((i) => i.plenair).map((i) => i.id), ["p-2026-12-15"], "Komt eraan: één plenaire dag, geen plaatshouder");
-  is(M.komend("2026-12-16").filter((i) => i.plenair).map((i) => i.id), ["p-2026-12-22"], "Komt eraan: de eerstvolgende gepubliceerde dag");
+  is(M.komend("2026-12-15").filter((i) => /^(plenair|plaatshouder)$/.test(i.soort)).map((i) => i.id), ["p-2026-12-15"], "Komt eraan: één plenaire dag, geen plaatshouder");
+  is(M.komend("2026-12-16").filter((i) => /^(plenair|plaatshouder)$/.test(i.soort)).map((i) => i.id), ["p-2026-12-22"], "Komt eraan: de eerstvolgende gepubliceerde dag");
   // zonder plenair.json: geen plaatshouders en de oude regels
   const half = R.maak({ ...basis, plenair: [{ datum: "2026-12-08", delen: [deel("Regeling van werkzaamheden", "15:30", "16:00", "Uitgevoerd")] }] }, { ...TH, alle: TH });
   is([half.stemItems("2026-12-15", [], { geweest: true }).some((i) => i.id === "s-2026-12-08"), half.tijdlijn().vast.some((i) => i.id === "v-2026-12-08")], [true, true], "plenair zonder stemmingen of vragenuur: die dag houdt zijn eigen regels");
   const leeg = R.maak({ ...basis, plenair: [] }, { ...TH, alle: TH }).tijdlijn().vast;
-  is([leeg.some((i) => i.plenair), leeg.filter((i) => i.vragenuur).length], [false, 3], "plenair.json leeg: geen plaatshouders, oude Vragenuur-regels");
+  is([leeg.some((i) => /^(plenair|plaatshouder)$/.test(i.soort)), leeg.filter((i) => i.soort === "vragenuur").length], [false, 3], "plenair.json leeg: geen plaatshouders, oude Vragenuur-regels");
   // filters: Type via types, Commissie via commissieWaarden
   is([R.commissieWaarden(d15), R.soortTekst(d15)], [["Plenair"], "Plenaire vergadering"], "plenair: Commissie en soortTekst");
 }
@@ -371,7 +371,7 @@ is(R.vervaltAangehouden({ uitslag: "aangenomen", besluiten: [] }), "", "niet aan
   is(R.soortTekst({ type: "Tweeminutendebat" }), "Tweeminutendebat", "soortTekst meervoud naar enkelvoud");
   is(R.soortTekst({ type: "Plenair debat (wetgeving)" }), "Wetsbehandeling", "soortTekst wetsbehandeling");
   is([R.soortTekst({ type: "Notaoverleg" }), R.soortTekst({ type: "Wetgevingsoverleg" })], ["Notaoverleg", "Wetgevingsoverleg"], "soortTekst NO/WGO houdt eigen naam");
-  is(R.soortTekst({ type: "Mijlpaal", eigen: true }), "Mijlpaal", "soortTekst eigen mijlpaal");
+  is(R.soortTekst({ type: "Mijlpaal", soort: "mijlpaal" }), "Mijlpaal", "soortTekst eigen mijlpaal");
 }
 
 const M = R.maak(data, {}), toegestaan = new Set([...R.WET_FASEN.slice(0, 3).map((f) => f[0].toLowerCase() + f.slice(1)), "Eerste Kamer", ...R.AFGEDAAN]);

@@ -67,11 +67,10 @@
   --r-tag: 8px;                  /* labels */
   --r-control: 8px;              /* knoppen, velden, keuzelijsten */
   --r-card: 8px;                 /* kaarten, menu's, schakelaars */
-  --r-panel: 8px;                /* panelen */
   --r-binnen: calc(var(--r-control) - var(--s-4)); /* gekozen optie in een schakelaar, regel in een menu met 4 ruimte; toetsen */
 
-  /* Ruimte: één schaal van 8 (4 alleen binnen kleine onderdelen; 1 en 2 alleen als bijstelling): 4 8 16 24 32 48 64 96 128 (3 dec 2026) */
-  --s-4: 4px; --s-8: 8px; --s-16: 16px; --s-24: 24px; --s-32: 32px; --s-48: 48px; --s-64: 64px; --s-96: 96px; --s-128: 128px;
+  /* Ruimte: één schaal van 8 (4 alleen binnen kleine onderdelen; 1 en 2 alleen als bijstelling): 4 8 16 24 32 48 64 96 (3 dec 2026) */
+  --s-4: 4px; --s-8: 8px; --s-16: 16px; --s-24: 24px; --s-32: 32px; --s-48: 48px; --s-64: 64px; --s-96: 96px;
   /* Rollen: wat bij elkaar hoort staat dicht, losse blokken staan ver uit elkaar */
   --ruimte-kop: var(--s-16);     /* kop tot zijn inhoud */
   --ruimte-blok: var(--s-48);    /* tussen blokken op een pagina; boven een sectiekop */
@@ -237,7 +236,6 @@ h3.groepkop { display: flex; align-items: center; gap: 8px; margin: 48px 0 16px;
 .mi-mini:hover .mi-mini-pijl { background: var(--accent); color: var(--card); }
 .mi-nu { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 2 4; }
 .mi-sectie { margin-top: var(--ruimte-kop); }
-/* Net binnen: één doorlopende regel per item (soort in accent, datum, status of ministerie, titel, stille staart) */
 
 .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--r-card); padding: var(--kaart-pad); transition: border-color var(--d-kort) var(--ease); }
 /* een kaart met een kop: licht opgetild met gelaagde schaduw; de kop staat in de kaart met een bosgroene lijn eronder, zoals de tabelkop (3 dec 2026) */
@@ -263,7 +261,6 @@ footer a { color: var(--muted); }
 
 /* ===================== Kerncijfers: één strook, cellen met haarlijnen ===================== */
 .stats { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); margin-top: 16px; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-card); overflow: hidden; }
-.stats.drie { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .stats.vier { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .wp-stats { max-width: var(--leesbreedte); }
 .stat { display: block; padding: 16px 24px; text-decoration: none; color: inherit; border-left: 1px solid var(--line); transition: background-color var(--d-kort) var(--ease); }
@@ -277,7 +274,6 @@ a.stat:hover .lbl { color: var(--ink); text-decoration: underline; }
   .stat:nth-child(3n + 1) { border-left: 0; }
   .stat:nth-child(n + 4) { border-top: 1px solid var(--line); }
 }
-}
 
 /* Bronstempel: het vaste kenmerk. Bron · plek · peildatum, overal in hetzelfde formaat. */
 .peil { display: block; font-size: var(--t-12); line-height: 16px; color: var(--muted); letter-spacing: 0; }
@@ -287,7 +283,6 @@ a.stat:hover .lbl { color: var(--ink); text-decoration: underline; }
 /* ===================== Kleine labels ===================== */
 /* tag: soort document of vergadering. Altijd hetzelfde: dunne rand, geen vlak. */
 .tag { display: inline-block; font-size: var(--t-13); line-height: 20px; color: var(--muted); box-shadow: inset 0 0 0 1px var(--line); border-radius: var(--r-tag); padding: 0 8px; white-space: nowrap; }
-.tag.zonder { color: var(--muted); }
 /* status: stip plus woord, geen kader */
 .status { display: inline-flex; align-items: baseline; gap: 8px; font-size: var(--t-13); font-weight: 500; color: var(--ink); white-space: nowrap; }
 .status .dot { width: 8px; height: 8px; border-radius: 50%; flex: none; background: var(--card); box-shadow: inset 0 0 0 2px var(--muted); } /* ingetrokken, vervallen: open stip (de lichte grijze haalde 2,3:1) */
@@ -303,7 +298,6 @@ a.stat:hover .lbl { color: var(--ink); text-decoration: underline; }
 .badge.stil { color: var(--muted); font-weight: 400; }
 .badge.rapport { font-size: var(--t-16); } /* even groot als de bijlage erachter */
 /* themalabels */
-.kaartlabels { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; margin: 4px 0 8px; }
 .tchips { display: inline-flex; flex-wrap: wrap; gap: 4px; }
 .tchip { display: inline-flex; align-items: center; gap: 8px; font: inherit; font-size: var(--t-13); line-height: 22px; color: var(--muted); background: transparent; border: 1px solid var(--line); border-radius: var(--r-tag); padding: 0 8px; }
 a.tchip { text-decoration: none; }
@@ -333,14 +327,8 @@ button.tchip[aria-pressed="true"] { background: var(--accent); border-color: var
 .linkknop:hover { color: var(--accent); text-decoration-color: currentColor; }
 .uitvoet { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 24px; margin-top: 8px; font-size: var(--t-13); }
 
-/* velden en keuzelijsten: één stijl voor alle filters */
+/* rij keuzechips (Zoeken zonder resultaat) */
 .filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 16px 0 8px; }
-.filters .label { color: var(--muted); font-size: var(--t-13); }
-.veld, .filters input[type=search], .filters select { font: inherit; font-size: var(--t-13); color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: var(--r-control); padding: 0 16px; min-height: var(--h-14); box-shadow: var(--schaduw-1); transition: border-color var(--d-kort) var(--ease), box-shadow var(--d-kort) var(--ease); }
-.filters input[type=search] { min-width: 220px; flex: 1 1 220px; }
-.filters select { -webkit-appearance: none; appearance: none; padding-right: 32px; text-overflow: ellipsis; cursor: pointer; background: var(--card) var(--chevron) no-repeat right 12px center / 16px; }
-.filters select:hover, .filters input[type=search]:hover { border-color: var(--line-sterk); }
-.filters select:focus-visible, .filters input[type=search]:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
 
 /* werkbalk boven elke lijst: zoekveld (filtert deze lijst), dan de filters; actieve filters eronder */
 /* Werkbalk op elke pagina, maten van Agenda (Tobias, 18 nov 2026): schakelaar links, filters en zoekveld rechts (zoekveld uiterst rechts); filters en zoekveld 30 hoog (--h-15) */
@@ -429,7 +417,6 @@ button.tchip[aria-pressed="true"] { background: var(--accent); border-color: var
 .schakelaar a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 /* kleine schakelaar (themapagina): zelfde vorm, 15px, met het aantal in stille cijfers */
 .schakelaar.klein { flex-wrap: wrap; }
-/* themapagina: de kleine schakelaar, met daaronder de werkbalk of (Vergaderingen, Agenda) het eigen zoekveld */
 
 /* ===================== Lijsten en tabellen ===================== */
 .list { list-style: none; margin: 0; padding: 0; }
@@ -565,8 +552,6 @@ tr.detail.weg { animation: uitgang var(--d-kort) var(--ease) both; pointer-event
 .mstemming { display: grid; gap: 8px; }
 .mtelling { color: var(--ink); font-weight: 500; font-variant-numeric: tabular-nums; }
 .gaatover > .mtelling { margin: 0; } /* label direct boven de lijst, geen losse alinea (13 dec 2026) */
-.mstemmen { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 32px; }
-.mstemmen .k { color: var(--ink); font-weight: 500; }
 /* lijstje in een uitgeklapte rij: laatste stappen (Wetgeving), antwoorden (Kamervragen), Kamerstuk (Kamerbrieven) */
 /* stemming: de verhouding in zetels als balk (voor groen, tegen rood; Tobias, 15 dec 2026), dan twee kolommen: voor links, tegen rechts */
 .stembalk { display: flex; gap: 2px; max-width: 640px; height: 4px; }
@@ -700,8 +685,6 @@ dialog.docview[open]::backdrop { background: rgba(14, 20, 17, 0.32); }
   .tablewrap { overflow: visible; }
 }
 
-/* stem-balk: voor in inkt, tegen in een neutrale stap */
-
 dl.facts { display: grid; grid-template-columns: max-content 1fr; gap: 4px 24px; margin: 16px 0 0; font-size: var(--t-13); }
 dl.facts dt { color: var(--muted); }
 dl.facts dd { margin: 0; max-width: var(--leesbreedte); }
@@ -823,8 +806,8 @@ ul.zook .status { font-size: var(--t-13); }
 .telregel .linkknop { padding: 0; }
 .zleeg { text-align: left; }
 .zleeg p { margin: 0 0 16px; }
-.zleeg .chip { margin: 0 4px 4px 0; }
 .zleeg .filters { margin: 0; }
+.zleeg .chip { margin: 0 4px 4px 0; }
 /* suggesties onder het zoekveld in de kop (combobox) */
 .zsug { position: absolute; top: calc(100% + var(--s-8)); right: 0; z-index: 40; width: 460px; max-width: calc(100vw - 24px); max-height: 70vh; overflow: auto; padding: 4px; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-card); /* 12 = regel 8 + ruimte 4 */ box-shadow: var(--schaduw-3); transform-origin: top right; animation: menu-in var(--d-menu) var(--ease) both; }
 .zsug[hidden] { display: none; }
@@ -922,8 +905,6 @@ details.thematermen > p.termen { color: var(--ink); }
 .mi-reflabel, .mi-kloof-label, .mi-eind { paint-order: stroke; stroke: var(--card); stroke-width: 4px; stroke-linejoin: round; }
 
 /* Wat Nederland uitstoot: de hoofdgrafiek van Overzicht, met de doelen uit de Klimaatwet en de stikstofwet */
-/* kop boven een kaart, zoals Net binnen en Komt eraan (sinds 16 nov 2026) */
-/* kop wit op bosgroen (Tobias, 24 nov 2026) */
 /* wet en jaar kiezen: zelfde schakelaar, 36 per keuze, 8 van de rand (Tobias, 24 nov 2026) */
 .mi-wetten button { display: inline-flex; align-items: center; min-height: var(--h-15); padding: 0 var(--s-16); border: 0; border-radius: var(--r-control); background: transparent; font: inherit; font-size: var(--t-16); line-height: 24px; font-weight: 500; color: var(--muted); cursor: pointer; transition: background-color var(--d-kort) var(--ease), color var(--d-kort) var(--ease), box-shadow var(--d-kort) var(--ease), transform var(--d-kort) var(--ease); }
 .mi-wetten button:hover:not([aria-pressed="true"]) { color: var(--ink); box-shadow: inset 0 0 0 1px var(--line-sterk); }

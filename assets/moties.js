@@ -2,7 +2,7 @@
    Laadt na tabel.js en document.js, voor wetgeving.js. */
 (function () {
   "use strict";
-  const { $, APPRECIATIES, deelKnoppen, dossierRegel, S, VANDAAG, appreciatie, dagKort, eersteIndiener, esc, extLink, fmtKort, hoofd, indienerKort, motiesEnAmendementen, vervangenDoor, eerdereVersies, versieLink, naamFractie, nl, onderwerpKlein, opsomming, stemStatus, tagChips, uitslagPill, wetNr, wetsvoorstellenTK, zaakVanNr } = window.MRKern;
+  const { $, APPRECIATIES, deelKnoppen, detailKader, dossierRegel, lijstBlok, S, VANDAAG, appreciatie, dagKort, eersteIndiener, esc, extLink, fmtKort, hoofd, indienerKort, motiesEnAmendementen, vervangenDoor, eerdereVersies, versieLink, naamFractie, nl, onderwerpKlein, opsomming, stemStatus, tagChips, uitslagPill, wetNr, wetsvoorstellenTK, zaakVanNr } = window.MRKern;
   const { dagNL, kamerstuk, kamerstukLabel, korteTitel, motieHref, tkUrl, typeNaam, wetHref } = window.MRTags;
   const { docKnop, mlinks, tekstBlok, vulTeksten } = window.MRDocument;
   const { fractieFilter, kolomPagina, kruimel, leegCel, nlSort, opVolgorde, tagFilter, tagKolom } = window.MRTabel;
@@ -16,7 +16,9 @@
   function motieDef(tab) {
     const soort = SOORT_VAN_TAB[tab];
     return {
-      tab, eenheid: tab, knopLabel: "Stemming per fractie", gedeeld: ["onderwerp", "uitslag", "appreciatie", "fractie"],
+      tab, titel: tab === "moties" ? "Moties" : "Amendementen", hint: "Zoek op onderwerp, Kamerlid of Kamerstuknummer",
+      voet: "Alle gegevens komen rechtstreeks uit de open data van de Tweede Kamer.",
+      eenheid: tab, knopLabel: "Stemming per fractie", gedeeld: ["onderwerp", "uitslag", "appreciatie", "fractie"],
       rijen: () => motiesEnAmendementen().filter((z) => z.soort === soort),
       verborgen: { filter: "uitslag", waarde: "vervangen" },
       datum: motieDatum, sleutel: (z) => z.nummer,
@@ -45,22 +47,18 @@
   function moties() {
     const [t, nr] = location.hash.slice(1).split("?")[0].split("/"), tab = t === "amendementen" ? "amendementen" : "moties";
     if (nr) return motiePagina(tab, decodeURIComponent(nr));
-    return kolomPagina(tab, motieDef(tab), tab === "moties" ? "Moties" : "Amendementen",
-      "Alle gegevens komen rechtstreeks uit de open data van de Tweede Kamer.",
-      "Zoek op onderwerp, Kamerlid of Kamerstuknummer");
+    return kolomPagina(motieDef(tab));
   }
   // Uitgeklapte rij en eigen pagina: eerst wie en wanneer, dan de tekst, de stemming, waar hij bij hoort en de links; de kenmerken als stempel onderaan.
   // pagina: de kop van de pagina noemt indieners en datum al
   function motieDetail(z, pagina = false) {
     const eerste = eersteIndiener(z), door = [eerste, ...z.indieners.filter((i) => i !== eerste)].filter(Boolean).map(naamFractie);
-    return `<div class="mdetail">
-      ${pagina ? "" : `<p>Ingediend ${fmtKort(z.gestartOp)}${door.length ? ` door ${opsomming(door)}` : ""}</p>`}
+    return `${pagina ? "" : `<p>Ingediend ${fmtKort(z.gestartOp)}${door.length ? ` door ${opsomming(door)}` : ""}</p>`}
       ${tekstBlok(z)}
       ${stemmingBlok(z)}
       ${hoortBij(z)}
       ${mlinks(docKnop({ ...z, id: z.document, titel: z.onderwerp, link: tkUrl(z) }, "Bekijk het origineel", ""), `${extLink(tkUrl(z), "Bekijk op tweedekamer.nl")}${extLink(z.link, "Bekijk op OpenTK")}`)}
-      <p class="peil">Zaak ${esc(z.nummer)}${z.document ? ` · document ${esc(z.document)}` : ""}</p>
-    </div>`;
+      <p class="peil">Zaak ${esc(z.nummer)}${z.document ? ` · document ${esc(z.document)}` : ""}</p>`;
   }
   // stemverhouding in zetels met een balk (voor groen, tegen rood), dan twee kolommen: voor links, tegen rechts, fracties op alfabet (gelijk gewicht)
   function stemmingBlok(z) {
@@ -98,7 +96,7 @@
       eerdereVersies(z).length ? `Eerdere versies: ${eerdereVersies(z).map(versieLink).join(", ")}` : "",
       ks ? `<a href="#${lijst}?q=${encodeURIComponent(ks)}">Alle ${lijst} bij Kamerstuk ${esc(ks)}</a>` : "",
     ].filter(Boolean);
-    return uit.length ? `<div class="mstemming"><p class="mtelling">Hoort bij</p><ul class="mstappen">${uit.map((x) => `<li>${x}</li>`).join("")}</ul></div>` : "";
+    return lijstBlok("Hoort bij", uit);
   }
   // eigen pagina van een motie of amendement (#moties/<zaak>, Tobias 2 dec 2026): zelfde opbouw als de pagina van een wetsvoorstel
   function motiePagina(tab, nr) {
@@ -109,7 +107,7 @@
     return { html: `${terug}
       <h1 class="wp-titel">${esc(z.soort)} over ${esc(onderwerpKlein(z))}</h1>
       <p class="wp-meta">${stemStatus(z.nummer, z.uitslag) || uitslagPill(z.uitslag)}${vervangenDoor(z) ? `<span>door ${versieLink(vervangenDoor(z))}</span>` : ""}<span>ingediend ${fmtKort(z.gestartOp)}</span>${door.length ? `<span>${opsomming(door)}</span>` : ""}${z.dossiers[0] ? `<span>Kamerstuk <span class="mono">${esc(kamerstukLabel(z.dossiers))}</span></span>` : ""}${tagChips(S.TH.zaak(z))}${deelKnoppen(motieHref(z))}</p>
-      <div class="mp-body">${motieDetail(z, true)}</div>`, bind: () => vulTeksten($("#view")) };
+      <div class="mp-body">${detailKader(motieDetail(z, true))}</div>`, bind: () => vulTeksten($("#view")) };
   }
   // "Ingediend bij" (vergadering op de Agenda) en "Stemming" (plenaire Stemmingen op tweedekamer.nl)
   // "Commissiedebat: Klimaat", maar "Tweeminutendebat Kernenergie" niet dubbel

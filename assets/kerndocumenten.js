@@ -2,7 +2,7 @@
    Laadt na tabel.js en document.js, voor wetgeving.js. */
 (function () {
   "use strict";
-  const { S, esc, extLink, fmtKort, nl, onthoud } = window.MRKern;
+  const { S, esc, extLink, fmtKort, lijstBlok, nl, onthoud } = window.MRKern;
   const { docKnop, docRegel, mlinks } = window.MRDocument;
   const { kolomPagina, leegCel, opVolgorde, tagFilter, tagKolom } = window.MRTabel;
   /* ---------- Kerndocumenten (#documenten) ----------
@@ -50,7 +50,8 @@
       { datum: true, kop: "Datum" },
     ];
     return {
-      tab: groep ? `kerndocumenten/${groep}` : "kerndocumenten", geenPagina: true, eenheid: "kerndocumenten", knopLabel: "Details",
+      tab: groep ? `kerndocumenten/${groep}` : "kerndocumenten", titel: groepLabel.get(groep) || "Kerndocumenten", hint: "Zoek op titel, afkorting, uitgever of kenmerk",
+      geenPagina: true, eenheid: "kerndocumenten", knopLabel: "Details",
       rijen: () => K.reeksen.filter((d) => (groep ? d.groep === groep : K.groepen.some((g) => g.id === d.groep))),
       datum: (d) => d.datum, sleutel: (d) => d.id,
       zoektekst: (d) => [d.titel, d.afkorting, d.uitgever, d.kenmerk, kdKenmerk(d.kenmerk), d.soort, d.document, d.documentSoort, d.hoofdstuk, K.hoofdstukNaam.get(d.hoofdstuk), ...(d.eerder || []).map((e) => e.titel)].filter(Boolean).join(" "),
@@ -62,13 +63,11 @@
     const kenm = [d.kenmerk ? (/^Kamerstuk /.test(d.kenmerk) ? `Kamerstuk <span class="mono">${esc(kdKenmerk(d.kenmerk))}</span>` : `<span class="mono">${esc(d.kenmerk)}</span>`) : "", d.document && d.document !== d.kenmerk ? `document <span class="mono">${esc(d.document)}</span>` : "",
       d.documentSoort ? esc(d.documentSoort.toLowerCase()) : "", d.datum ? `verschenen ${fmtKort(d.datum)}` : "", d.uitgever ? esc(d.uitgever) : ""].filter(Boolean);
     const eerder = d.eerder || [];
-    const ed = (e) => `<li>${e.datum ? `<span class="datum">${fmtKort(e.datum)}</span> ` : ""}${docRegel({ ...e, id: e.document, link: e.url }, e.titel, e.kenmerk ? ` <span class="muted mono">${esc(kdKenmerk(e.kenmerk))}</span>` : "")}</li>`;
-    return `<div class="mdetail">
-      ${kenm.length ? `<p>${kenm.join(" · ")}</p>` : ""}
-      ${d.brief ? `<div class="mstemming"><p class="mtelling">Bij Kamerbrief</p><ul class="mstappen"><li>${extLink(d.brief.link, d.brief.titel)} <span class="muted mono">${esc(d.brief.id)}</span></li></ul></div>` : ""}
-      ${eerder.length ? `<div class="mstemming"><p class="mtelling">${eerder.length === 1 ? "Eerdere editie" : `Eerdere edities (${nl(eerder.length)})`}</p><ul class="mstappen">${eerder.map(ed).join("")}</ul></div>` : ""}
-      ${mlinks(docKnop({ ...d, id: d.document, link: d.url }, "Bekijk het origineel", ""), `${extLink(d.url, kdBron(d.url))}${(d.links || []).map((l) => extLink(l.url, l.tekst)).join("")}`)}
-    </div>`;
+    const ed = (e) => `${e.datum ? `<span class="datum">${fmtKort(e.datum)}</span> ` : ""}${docRegel({ ...e, id: e.document, link: e.url }, e.titel, e.kenmerk ? ` <span class="muted mono">${esc(kdKenmerk(e.kenmerk))}</span>` : "")}`;
+    return `${kenm.length ? `<p>${kenm.join(" · ")}</p>` : ""}
+      ${lijstBlok("Bij Kamerbrief", d.brief ? [`${extLink(d.brief.link, d.brief.titel)} <span class="muted mono">${esc(d.brief.id)}</span>`] : [])}
+      ${lijstBlok(eerder.length === 1 ? "Eerdere editie" : `Eerdere edities (${nl(eerder.length)})`, eerder.map(ed))}
+      ${mlinks(docKnop({ ...d, id: d.document, link: d.url }, "Bekijk het origineel", ""), `${extLink(d.url, kdBron(d.url))}${(d.links || []).map((l) => extLink(l.url, l.tekst)).join("")}`)}`;
   }
   // de groep uit het adres (#kerndocumenten/<groep>); onbekend of leeg: de eerste
   function kdGroep() {
@@ -77,8 +76,8 @@
   }
   // elke groep is een eigen pagina (menu Documenten); de titel is de naam van de groep, zonder ondertitel (Tobias, 23 nov 2026)
   function kerndocumentenPagina() {
-    const groep = kdGroep(), g = kdTabs().find((x) => x.id === groep) || {};
-    return kolomPagina(`kerndocumenten/${groep}`, kerndocDef(groep), g.label || "Kerndocumenten", "", "Zoek op titel, afkorting, uitgever of kenmerk", groep === "begroting" ? begrotingscyclus() : "");
+    const groep = kdGroep();
+    return kolomPagina(kerndocDef(groep), groep === "begroting" ? begrotingscyclus() : "");
   }
   // Begrotingen: de begrotingscyclus (MRTags.begrotingsMomenten) als de vijf stappen van de wetsfase, met het volgende moment eronder
   function begrotingscyclus() {
