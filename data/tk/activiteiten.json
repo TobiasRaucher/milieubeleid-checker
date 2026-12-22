@@ -120515,53 +120515,6 @@
   ]
  },
  {
-  "Id": "bbc2b740-aab9-49ad-8ae4-ba8a2214b043",
-  "Nummer": "2025A06617",
-  "Soort": "Commissiedebat",
-  "Onderwerp": "Overige controversieel verklaarde zaken ",
-  "Datum": null,
-  "Aanvangstijd": null,
-  "Eindtijd": null,
-  "Locatie": null,
-  "Status": "Gepland",
-  "Voortouwnaam": "vaste commissie voor Klimaat en Groene Groei",
-  "Voortouwafkorting": "K&GG",
-  "Besloten": false,
-  "Noot": null,
-  "agendapunten": [
-   {
-    "volgorde": 1,
-    "onderwerp": "Stand van zaken gebruik diepe ondergrond Waddenzee",
-    "noot": null,
-    "stukken": [
-     {
-      "kamerstuk": "29684-296",
-      "soort": "Brief regering",
-      "datum": "2025-09-04",
-      "onderwerp": "Stand van zaken gebruik diepe ondergrond Waddenzee",
-      "ondertekenaar": "S.T.M. Hermans",
-      "functie": "minister van Klimaat en Groene Groei",
-      "zaak": "2025Z16151",
-      "document": "2025D37281",
-      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025Z16151&did=2025D37281"
-     }
-    ]
-   }
-  ],
-  "agendaGewijzigd": "2025-10-01",
-  "bewindspersonen": [],
-  "ministeries": [
-   "Klimaat en Groene Groei"
-  ],
-  "voorzitter": null,
-  "deelnemers": [],
-  "zaal": null,
-  "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2025A06617",
-  "sectoren": [
-   "klimaat-energie"
-  ]
- },
- {
   "Id": "86d63f68-7ecc-47ec-9075-c3e08304aa7e",
   "Nummer": "2026A00909",
   "Soort": "Commissiedebat",
