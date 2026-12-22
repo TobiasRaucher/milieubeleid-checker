@@ -1475,14 +1475,20 @@
   "bestand": "DOCX",
   "soort": "Brief regering",
   "datum": "2026-12-16",
-  "titel": null,
+  "titel": "Omgevingsrecht",
   "onderwerp": "Voorhang ontwerpbesluit tot wijziging van het Besluit kwaliteit leefomgeving, het Besluit activiteiten leefomgeving, het Besluit bouwwerken leefomgeving en het Omgevingsbesluit in verband met aanvullende regels voor externe veiligheid (Verzamelbesluit Omgevingswet IenW externe veiligheid)",
   "zaak": "2026Z28816",
   "ministerie": "Infrastructuur en Waterstaat",
   "ondertekenaar": "A.W.H. Bertram",
   "functie": "staatssecretaris van Infrastructuur en Waterstaat",
-  "kamerstuk": null,
-  "dossiers": [],
+  "kamerstuk": "33118-349",
+  "dossiers": [
+   {
+    "nummer": 33118,
+    "toevoeging": null,
+    "titel": "Omgevingsrecht"
+   }
+  ],
   "sectoren": [
    "circulair-vervuiling",
    "ruimte-mobiliteit"
@@ -3635,14 +3641,20 @@
   "bestand": "DOCX",
   "soort": "Brief regering",
   "datum": "2026-12-07",
-  "titel": null,
+  "titel": "Innovatiebeleid",
   "onderwerp": "Voortgang Agrifood Innovatieagenda",
   "zaak": "2026Z27624",
   "ministerie": "Landbouw, Visserij, Voedselzekerheid en Natuur",
   "ondertekenaar": "S.P.A. Erkens",
   "functie": "staatssecretaris van Landbouw, Visserij, Voedselzekerheid en Natuur",
-  "kamerstuk": null,
-  "dossiers": [],
+  "kamerstuk": "33009-197",
+  "dossiers": [
+   {
+    "nummer": 33009,
+    "toevoeging": null,
+    "titel": "Innovatiebeleid"
+   }
+  ],
   "sectoren": [
    "natuur-stikstof-landbouw"
   ],
