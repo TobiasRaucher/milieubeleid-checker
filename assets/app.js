@@ -117,7 +117,7 @@
     document.documentElement.style.setProperty("--kop-h", (vast ? k.offsetHeight : 0) + "px");
   }
   let _rsz = null;
-  window.addEventListener("resize", () => { clearTimeout(_rsz); _rsz = setTimeout(() => { zetKopHoogte(); zetGlij(false); if (window.MRMilieu) MRMilieu.herteken(); }, 80); });
+  window.addEventListener("resize", () => { zetGlij(false); clearTimeout(_rsz); _rsz = setTimeout(() => { zetKopHoogte(); if (window.MRMilieu) MRMilieu.herteken(); }, 80); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { zetKopHoogte(); zetGlij(false); });
 
   // Terug naar boven: verschijnt pas na flink scrollen

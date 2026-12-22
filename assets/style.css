@@ -151,7 +151,7 @@ header.top .wrap { display: flex; align-items: center; align-content: center; ga
 .wm-radar path:nth-child(3) { animation-delay: 720ms; }
 /* smallere schermen: alleen het beeldmerk (het heeft een eigen aria-label) */
 @media (max-width: 1399px) { .woordmerk { display: none; } }
-@media (max-width: 959px) { header.top .wrap { flex-wrap: wrap; } }
+@media (max-width: 959px) { header.top .wrap { flex-wrap: wrap; padding-top: 8px; padding-bottom: 8px; } }
 
 /* Hoofdnavigatie: zelfde ronding als het zoekveld; tabs 36 hoog, zoals het zoekveld */
 nav.tabs { position: relative; display: flex; flex: none; gap: 4px; border-radius: var(--r-control); overflow: visible; }
@@ -166,6 +166,7 @@ nav.tabs:not(.glij) > a.active { background: var(--card); }
 .tab-menu { position: static; } /* het menu hangt onder de tabbalk (nav.tabs) met zijn linkerrand op de eerste tab: vier kolommen zijn te breed om op Documenten te beginnen (13 dec 2026) */
 .tab-knop .chev { vertical-align: 0; color: inherit; transition: transform var(--d-lang) var(--ease); }
 .tab-lijst { position: absolute; z-index: 2; top: calc(100% + 8px); left: 0; width: max-content; display: grid; grid-template-columns: repeat(4, max-content); gap: 8px 16px; align-items: start; padding: 8px; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-card); box-shadow: var(--schaduw-3); transform-origin: top left; opacity: 0; visibility: hidden; transform: translateY(-4px) scale(0.98); transition: opacity var(--d-kort) var(--ease), transform var(--d-kort) var(--ease), visibility 0s linear var(--d-kort); }
+@media (max-width: 959px) { .tab-lijst { grid-template-columns: repeat(2, max-content); } } /* vier kolommen (817) passen dan niet, en ook een dicht menu maakt de pagina breder (22 dec 2026) */
 .tab-lijst::before { content: ""; position: absolute; left: 0; right: 0; top: -16px; height: 16px; } /* brug: hover valt niet weg tussen knop en menu */
 .tab-menu:is(:hover:not(.dicht), .open) .tab-lijst, .tab-lijst:focus-within { opacity: 1; visibility: visible; transform: none; transition: opacity var(--d-kort) var(--ease), transform var(--d-kort) var(--ease), visibility 0s; }
 .tab-menu:is(:hover:not(.dicht), .open) .chev { transform: rotate(180deg); }
@@ -181,6 +182,7 @@ nav.tabs:not(.glij) > a.active { background: var(--card); }
 /* Zoeken in de kop: altijd zichtbaar, zoekt in de hele site */
 /* het zoekveld is even hoog als de tabs (36) en vult de rest van de balk; "Bijgewerkt" staat in de voet (Tobias, 22 dec 2026) */
 form.zoek { position: relative; flex: 1; min-width: 0; }
+@media (max-width: 959px) { form.zoek { flex-basis: 240px; } } /* past er geen 240 meer naast de tabs, dan een eigen regel */
 .zoek-ico { position: absolute; left: 8px; top: 50%; width: 20px; height: 20px; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
 form.zoek input { width: 100%; height: var(--h-klein); font: inherit; font-size: var(--t-16); color: var(--ink); background: var(--card); border: 1px solid transparent; border-radius: var(--r-control); padding: 0 36px 0 32px; transition: background-color var(--d-kort) var(--ease), border-color var(--d-kort) var(--ease), box-shadow var(--d-kort) var(--ease); }
 form.zoek input::placeholder { color: var(--muted); }
@@ -481,6 +483,18 @@ td.tags:hover > .tchips:has(~ .talle), .ztags:hover > .tchips:has(~ .talle), tr:
 tr.maand > th { position: sticky; top: calc(var(--kop-h, 0px) + var(--h-control) - 1px); z-index: 1; background: var(--card); box-shadow: inset 0 -1px var(--ink); color: var(--ink); font-size: var(--t-16); font-weight: 600; line-height: 26px; }
 .motietabel tr.maand > th { padding: 8px 16px; }
 @media (max-width: 1279px) { .motietabel tr.maand > th { padding: 8px; } }
+/* venster op halve breedte of ingezoomd: elke tabel past zonder zijwaarts schuiven (Tobias, 22 dec 2026); onder 1060 zonder kolom Onderwerp */
+@media (max-width: 1199px) {
+  .motietabel td.ond { min-width: 208px; hyphens: auto; overflow-wrap: anywhere; } /* één lang woord hield de kolom op 331 */
+  .motietabel[data-tab] th.ond { width: auto; } /* een percentage houdt de titelkolom breder dan er plaats is */
+  .motietabel td.ministerie { min-width: 112px; }
+  .motietabel td.tags { width: auto; }
+  .motietabel td.tags .tchip, .motietabel td.uitslag .status { white-space: normal; }
+}
+@media (max-width: 1059px) {
+  .motietabel :is(td.tags, th[data-f="onderwerp"]) { display: none; }
+  .tablewrap thead, tr.maand > th { position: static; } /* schuift de tabel in haar eigen kader, dan zou vastplakken de kop omlaag duwen */
+}
 tr.grens + tr.maand > th { border-top: 0; }
 /* kolomkop als knop: de tekst begint op dezelfde lijn als de inhoud eronder */
 .motietabel thead th { padding-top: 0; padding-bottom: 2px; /* de bosgroene lijn */ height: var(--h-control); vertical-align: middle; }
@@ -666,7 +680,7 @@ dialog.docview[open]::backdrop { background: rgba(14, 20, 17, 0.32); }
 .textLayer > :not(.markedContent), .textLayer .markedContent span:not(.markedContent) { z-index: 1; }
 .textLayer span.markedContent { top: 0; height: 0; }
 .textLayer ::selection { background: rgba(0, 69, 42, 0.18); }
-@media (min-width: 1200px) {
+@media (min-width: 1060px) {
   /* zichtbaar, zodat een filtermenu in de kop buiten een korte tabel mag vallen; smaller schuift de tabel in haar eigen kader, nooit de pagina */
   .tablewrap { overflow: visible; }
 }
