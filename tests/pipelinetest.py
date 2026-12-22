@@ -8,6 +8,7 @@ import urllib.error
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "pipeline"))
+import activiteiten  # noqa: E402
 import bron  # noqa: E402
 import documenten  # noqa: E402
 import fetch_tk  # noqa: E402
@@ -15,6 +16,8 @@ import kamerstuk  # noqa: E402
 import selectie  # noqa: E402
 import stukken  # noqa: E402
 import teksten  # noqa: E402
+import uitvoer  # noqa: E402
+import zaken  # noqa: E402
 
 fouten = []
 
@@ -37,7 +40,7 @@ cfg = {"sectoren": {
     "water": {"actief": True, "trefwoorden": ["water"], "kamerstukdossiers": []},
     "uit": {"actief": False, "trefwoorden": ["alles"], "kamerstukdossiers": []}},
     "stukken": {"bredeDossiers": ["21501-33"]}}
-S, St = fetch_tk.Sectoren(cfg), fetch_tk.Sectoren(cfg, stukken=True)
+S, St = selectie.Sectoren(cfg), selectie.Sectoren(cfg, stukken=True)
 gelijk(S.op_dossier({"36169"}), ["klimaat"], "vast dossier")
 gelijk(S.op_dossier({"21501", "21501-33"}), [], "breed dossier zonder trefwoord")
 gelijk(S.voor({"21501-33"}, "over water en klimaat"), ["klimaat", "water"], "trefwoord, volgorde van config")
@@ -46,24 +49,24 @@ gelijk(S.op_dossier({"32813"}), [], "stukDossier telt niet bij zaken")
 gelijk(S.met_ministeries([], ["Klimaat en Groene Groei"], {"Klimaat": "klimaat", "Water": "onbekend"}), ["klimaat"], "altijdMinisteries")
 
 # uitslag: het laatste besluit met een uitkomst telt
-gelijk(fetch_tk.uitslag([{"tekst": "Aangehouden.", "datum": "2026-10-01"}, {"tekst": "Verworpen.", "datum": "2026-11-17"}]), "verworpen", "uitslag")
-gelijk(fetch_tk.uitslag([]), "in behandeling", "geen uitslag")
+gelijk(zaken.uitslag([{"tekst": "Aangehouden.", "datum": "2026-10-01"}, {"tekst": "Verworpen.", "datum": "2026-11-17"}]), "verworpen", "uitslag")
+gelijk(zaken.uitslag([]), "in behandeling", "geen uitslag")
 
 # stemming: de eerstvolgende geplande gaat voor, anders de laatst gehouden
 v = "2026-11-20"
-gelijk([fetch_tk.stemming_gaat_voor(d, o, v) for d, o in [("2026-11-10", None), ("2026-11-25", "2026-11-10"), ("2026-11-24", "2026-11-25"),
+gelijk([activiteiten.stemming_gaat_voor(d, o, v) for d, o in [("2026-11-10", None), ("2026-11-25", "2026-11-10"), ("2026-11-24", "2026-11-25"),
         ("2026-11-12", "2026-11-10"), ("2026-11-12", "2026-11-25")]], [True, True, True, True, False], "stemming_gaat_voor")
 
 # wetsvoorstel: uitgesloten Kamerstuk nooit, vast dossier of voortouw wel, anders een trefwoord in de titel
 wet = lambda nr, titel="", voortouw=None: {"Kamerstukdossier": [{"Nummer": nr}], "Titel": titel, "ZaakActor": [{"ActorAfkorting": voortouw}]}
-kies = lambda z: fetch_tk.kies_wet(z, S, {"99999"}, {}, {"KGG": "water"}, None)
+kies = lambda z: zaken.kies_wet(z, S, {"99999"}, {}, {"KGG": "water"}, None)
 gelijk([kies(wet(36169)), kies(wet(99999, "klimaat")), kies(wet(1, "", "KGG")), kies(wet(2, "over klimaat")), kies(wet(3, "over belasting"))],
        [["klimaat"], [], ["water"], ["klimaat"], []], "kies_wet")
 
 # een zaak die via twee sectoren binnenkomt, krijgt beide (ook via een zoekterm)
 alle = {}
-fetch_tk.met_sector(alle, {"id": "a", "sectoren": ["klimaat"]}, "klimaat")
-fetch_tk.met_sector(alle, {"id": "a", "sectoren": ["water"], "zoekterm": "x"}, "water")
+zaken.met_sector(alle, {"id": "a", "sectoren": ["klimaat"]}, "klimaat")
+zaken.met_sector(alle, {"id": "a", "sectoren": ["water"], "zoekterm": "x"}, "water")
 gelijk(alle, {"a": {"id": "a", "sectoren": ["klimaat", "water"]}}, "met_sector")
 
 # Kamerbrieven en -vragen
@@ -138,10 +141,9 @@ vr = [{"soort": "Schriftelijke vragen", "zaak": "Z1"}, {"soort": "Brief regering
 stukken.voeg_uitstel_toe(vr, {"Z1": [{"datum": "2026-11-01"}]})
 gelijk(["uitstel" in x for x in vr], [True, False], "uitstel alleen bij de vraag")
 gelijk(fetch_tk.alleen_gevolgd({"Z1": "2026-12-01", "Z2": "2026-12-02"}, [{"nummer": "Z1"}]), {"Z1": "2026-12-01"}, "stemmingen van gevolgde zaken")
-gelijk(fetch_tk.alleen_gevolgd(None, []), None, "stemmingen mislukt")
 
 # bij welk debat een motie is ingediend: het debat gaat voor Stemmingen; alleen Stemmingen geeft de tekst; niets geeft None
-K = fetch_tk.kies_ingediend_bij
+K = zaken.kies_ingediend_bij
 ap = lambda o, soort=None, d="2026-11-26T10:00:00Z", nr="A1": {"Onderwerp": o, "Activiteit": {"Nummer": nr, "Soort": soort, "Onderwerp": "X ", "Datum": d} if soort else None}
 gelijk(K([ap("Moties ingediend bij de Vaststelling van", "Stemmingen", "2026-12-01T10:00:00Z", "A9"), ap("Moties ingediend tijdens het debat", "Plenair debat (wetgeving)")]),
        {"Nummer": "A1", "Soort": "Plenair debat (wetgeving)", "Onderwerp": "X", "Datum": "2026-11-26T10:00:00Z",
@@ -151,14 +153,14 @@ gelijk([K([]), K([ap("Moties ingediend tijdens het debat")])], [None, None], "in
 # alleen agendapunten "Moties ingediend ...": een amendement dat is ingetrokken of een aangehouden motie bij de Regeling niet
 gelijk(K([ap("Ingetrokken amendement", "Plenair debat (wetgeving)"), ap("Opnieuw aanhouden moties", "Regeling van werkzaamheden")]), None, "ingediend bij: ander agendapunt")
 # gewijzigde motie: het origineel uit "(t.v.v. ...)", met of zonder toevoeging
-gelijk([fetch_tk.TVV.search(t).groups() for t in ("over x (t.v.v. 37020-XIV-83)", "over y (t.v.v. 29383-412) ")], [("37020", "XIV", "83"), ("29383", None, "412")], "t.v.v.")
-gelijk(fetch_tk.tk_link("A1", False), "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=A1", "tk_link commissie")
+gelijk([zaken.TVV.search(t).groups() for t in ("over x (t.v.v. 37020-XIV-83)", "over y (t.v.v. 29383-412) ")], [("37020", "XIV", "83"), ("29383", None, "412")], "t.v.v.")
+gelijk(bron.tk_link("A1", False), "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=A1", "tk_link commissie")
 
 # status uit het onderwerp: de Kamer past de titel eerder aan dan de Status
-gelijk([fetch_tk.act_status({"Status": "Gepland", "Onderwerp": o}) for o in (
+gelijk([activiteiten.act_status({"Status": "Gepland", "Onderwerp": o}) for o in (
     "Verduurzaming Industrie (VERPLAATST NAAR 13 januari 2027 vanwege plenair debat)", "Mestbeleid  TOT NADER ORDER UITGESTELD",
     "Externe veiligheid - omgezet in een schriftelijk overleg", "GEANNULEERD - Aanwijzen van Natura 2000-gebied", "Kernenergie ")]
-    + [fetch_tk.act_status({"Status": "Uitgevoerd", "Onderwerp": "Wadden - verplaatst naar 8 oktober 2026"})],
+    + [activiteiten.act_status({"Status": "Uitgevoerd", "Onderwerp": "Wadden - verplaatst naar 8 oktober 2026"})],
     ["Verplaatst", "Verplaatst", "Geannuleerd", "Geannuleerd", "Gepland", "Uitgevoerd"], "act_status")
 
 # relevantiepoort: wat niet relevant is gaat eruit, een vraag met haar antwoord samen
@@ -172,20 +174,10 @@ gelijk(S.schoon("Motie van het lid Klimaat over water"), "water", "schoon zonder
 # schrijf(): een lege lijst laat het bestand staan en telt wat erin staat
 import tempfile  # noqa: E402
 with tempfile.TemporaryDirectory() as d:
-    fetch_tk.OUT = Path(d)
-    gelijk([fetch_tk.schrijf("x.json", [1, 2]), fetch_tk.schrijf("x.json", []), fetch_tk.schrijf("y.json", [])], [2, 2, 0], "schrijf telt het bestand")
-    gelijk(fetch_tk.bewaar("x.json", "kapot", lambda: 1 / 0), 2, "bewaar: mislukte stap laat het bestand staan")
-    fetch_tk.FOUTEN.clear()
-    # een mislukte sector houdt zijn zaken en activiteiten van de vorige run; die van andere sectoren komen niet terug
-    (Path(d) / "zaken.json").write_text('[{"id": "z1", "sectoren": ["klimaat"]}, {"id": "z2", "sectoren": ["water"]}]', encoding="utf-8")
-    (Path(d) / "activiteiten.json").write_text('[{"Id": "a1", "sectoren": ["klimaat"]}]', encoding="utf-8")
-    _zk_oud, _act_oud = fetch_tk.zaken, fetch_tk.activiteiten
-    fetch_tk.zaken = fetch_tk.activiteiten = lambda *a: 1 / 0
-    _az, _aa = {}, {}
-    fetch_tk.zaken_van_sector("klimaat", {"naam": "Klimaat", "kamerstukdossiers": [], "zoektermen": ["x"], "commissies": []}, S, "2026-01-01", _az, _aa)
-    fetch_tk.zaken, fetch_tk.activiteiten = _zk_oud, _act_oud
-    gelijk((sorted(_az), sorted(_aa), len(fetch_tk.FOUTEN)), (["z1"], ["a1"], 2), "mislukte sector: vorige data blijft")
-    fetch_tk.FOUTEN.clear()
+    uitvoer.OUT = Path(d)
+    gelijk([uitvoer.schrijf("x.json", [1, 2]), uitvoer.schrijf("x.json", []), uitvoer.schrijf("y.json", [])], [2, 2, 0], "schrijf telt het bestand")
+    gelijk(uitvoer.bewaar("x.json", "kapot", lambda: 1 / 0), 2, "bewaar: mislukte stap laat het bestand staan")
+    uitvoer.FOUTEN.clear()
     # teksten: een run met fouten gooit de teksten van ontbrekende zaken niet weg; een goede run wel
     T = fetch_tk.teksten
     T.OUT = Path(d) / "teksten.json"
@@ -194,6 +186,93 @@ with tempfile.TemporaryDirectory() as d:
     gelijk(json.loads(T.OUT.read_text(encoding="utf-8")), {"M1": {"bron": "ob"}}, "teksten: bewaard bij fouten")
     T.bijwerken([])
     gelijk(json.loads(T.OUT.read_text(encoding="utf-8")), {}, "teksten: opgeschoond zonder fouten")
+
+# een hele run waarin steeds één stap mislukt: elk bestand blijft gelijk aan dat van een run zonder fouten (22 dec 2026)
+def _wet(nr, dossier):
+    return {"id": nr, "nummer": nr, "soort": "Wetgeving", "titel": nr, "onderwerp": nr, "gestartOp": "2026-10-01", "uitslag": "aangenomen", "besluiten": [],
+            "dossiers": [{"nummer": dossier, "toevoeging": None, "titel": nr}], "sectoren": ["klimaat-energie"]}
+
+
+def _act(nr, soort="Commissiedebat"):
+    return {"Id": nr, "Nummer": nr, "Soort": soort, "Onderwerp": nr, "Datum": "2026-10-0" + nr[-1], "agendapunten": [], "sectoren": ["klimaat-energie"]}
+
+
+def _nep_wetten(az, sect):
+    az["W2"] = _wet("W2", 222)
+    return {"222"}
+
+
+def _nep_inbreng(az, aa, start):
+    aa["I3"] = _act("I3", "Inbreng verslag")
+
+
+def _nep_debatten(lijst):
+    for z in lijst:
+        z["debatten"] = [{"Nummer": "P1"}]
+
+
+def _nep_ingediend(lijst):
+    for z in lijst:
+        z["ingediendBij"] = {"Nummer": "P1"}
+
+
+def _nep_rapporten(lijst, pad):
+    pad.write_text("{}", encoding="utf-8")
+
+
+_ek = {"kamer": "Eerste Kamer", "soort": "Brief regering", "zaak": None, "datum": "2026-10-03"}
+_pv8 = dict(_act("V4", "Procedurevergadering"), Voortouwafkorting="KGG",
+            agendapunten=[{"voorstel": False, "besluiten": ["Behandelen."], "zaken": ["Z1"]}])
+_nep = {
+    "zaken": lambda f: [{"Id": "M1", "Nummer": "M1", "Soort": "Motie", "Onderwerp": "klimaat", "GestartOp": "2026-10-02"}],
+    "activiteiten": lambda *a: [_act("A1")],
+    "wetsvoorstellen": _nep_wetten, "breed_zoeken": lambda *a: None, "inbreng_bij_wetten": _nep_inbreng,
+    "toezeggingen": lambda *a: [{"nummer": "T1"}], "stemmingen": lambda *a: {"M1": {"datum": "2026-10-06"}},
+    "procedurevergaderingen": lambda *a: [json.loads(json.dumps(_pv8))], "wet_debatten": _nep_debatten, "ingediend_bij": _nep_ingediend,
+    "eerste_kamer": lambda *a: ([dict(_ek, id="E1")], {"222": [dict(_ek, id="E2"), dict(_ek, id="S1", kamer="Staatsblad")]}),
+    "wetstukken": lambda *a: {"222": [{"volgnummer": 1, "document": "D1"}]},
+    **{n: (lambda *a, n=n: [{"id": n}]) for n in ("position_papers", "verslagen", "initiatiefnotas", "amvbs", "petities", "plenaire_dinsdagen")},
+}
+_nep_stukken = {
+    "stukken": lambda *a: [{"id": "D1", "zaak": "Z1", "soort": "Schriftelijke vragen", "datum": "2026-10-02", "sectoren": []}],
+    "uitstellen": lambda *a: {"Z1": [{"datum": "2026-10-20"}]}, "commissieverzoeken": lambda *a: [{"id": "C1", "zaak": "Z5"}],
+    "begrotingsstukken": lambda *a: [{"id": "B1"}], "rapporten_uit_inhoud": _nep_rapporten,
+}
+
+
+def _run(kapot=None):
+    """main() in een map met de data van een goede run; kapot: de functie die mislukt. Geeft de bestanden (zonder meta.json) en het aantal fouten."""
+    def stuk(*a):
+        raise RuntimeError("geen antwoord")
+    for doel, nep in ((fetch_tk, _nep), (stukken, _nep_stukken), (teksten, {"bijwerken": lambda *a: {}})):
+        for n, f in nep.items():
+            setattr(doel, n, stuk if n == kapot else f)
+    uitvoer.FOUTEN.clear()
+    fetch_tk.main()
+    n = len(uitvoer.FOUTEN)
+    uitvoer.FOUTEN.clear()
+    return {p.name: json.loads(p.read_text(encoding="utf-8")) for p in sorted(uitvoer.OUT.glob("*.json")) if p.name != "meta.json"}, n
+
+
+_echt = [(doel, n, getattr(doel, n)) for doel, nep in ((fetch_tk, _nep), (stukken, _nep_stukken), (teksten, {"bijwerken": 0})) for n in nep]
+_log, bron.log = bron.log, lambda *a: None
+fetch_tk.log = uitvoer.log = bron.log
+with tempfile.TemporaryDirectory() as d:
+    uitvoer.OUT = Path(d)
+    _goed, _n = _run()
+    gelijk((_n, [z["id"] for z in _goed["zaken.json"]], sorted(a["Id"] for a in _goed["activiteiten.json"]), len(_goed["wetstukken.json"]["222"]),
+            [("besluiten" in x, "uitstel" in x) for x in _goed["stukken.json"] if x["id"] == "D1"]),
+           (0, ["M1", "W2"], ["A1", "I3", "V4"], 3, [(True, True)]), "hele run zonder fouten")
+    for _k in [*_nep, *_nep_stukken]:
+        for _p in uitvoer.OUT.glob("*.json"):
+            _p.unlink()
+        _run()
+        _uit, _n = _run(_k)
+        gelijk([n for n in _goed if _uit.get(n) != _goed[n]], [], f"mislukte stap {_k}: data van de vorige run blijft")
+        gelijk(_n > 0, True, f"mislukte stap {_k}: staat in fouten")
+for _doel, _n, _f in _echt:
+    setattr(_doel, _n, _f)
+bron.log = fetch_tk.log = uitvoer.log = _log
 
 # position papers: organisatie en gesprek uit de titel, op dag en woorden (documenten.pp_koppel)
 _pd = {"2026-03-04": [{"Nummer": "A1", "Soort": "Rondetafelgesprek", "Onderwerp": "Verduurzaming gebouwde omgeving"}, {"Nummer": "A2", "Soort": "Gesprek", "Onderwerp": "Kennismaking Rathenau"}],
@@ -302,23 +381,23 @@ gelijk(documenten.per_dag_van([{"Soort": "Hoorzitting", "Datum": "2026-03-11T10:
 # inbreng bij gevolgde wetsvoorstellen van een andere commissie
 _ib = lambda soort, *nrs: {"Soort": soort, "Agendapunt": [{"Zaak": [{"Nummer": n} for n in nrs]}]}
 _wet = {"2026Z1": ["ruimte-mobiliteit"], "2026Z2": ["klimaat-energie"]}
-gelijk(fetch_tk.inbreng_sectoren(_ib("Inbreng verslag", "2026Z1"), _wet), ["ruimte-mobiliteit"], "inbreng: gevolgde wet")
-gelijk(fetch_tk.inbreng_sectoren(_ib("Inbreng verslag", "2026Z1", "2026Z2", "X"), _wet), ["klimaat-energie", "ruimte-mobiliteit"], "inbreng: twee wetten")
-gelijk(fetch_tk.inbreng_sectoren(_ib("Inbreng verslag", "X"), _wet), [], "inbreng: wet niet gevolgd")
-gelijk(fetch_tk.inbreng_sectoren(_ib("Commissiedebat", "2026Z1"), _wet), [], "inbreng: geen inbreng")
-gelijk(fetch_tk.inbreng_sectoren({"Soort": "Inbreng verslag"}, _wet), [], "inbreng: zonder agendapunten")
+gelijk(activiteiten.inbreng_sectoren(_ib("Inbreng verslag", "2026Z1"), _wet), ["ruimte-mobiliteit"], "inbreng: gevolgde wet")
+gelijk(activiteiten.inbreng_sectoren(_ib("Inbreng verslag", "2026Z1", "2026Z2", "X"), _wet), ["klimaat-energie", "ruimte-mobiliteit"], "inbreng: twee wetten")
+gelijk(activiteiten.inbreng_sectoren(_ib("Inbreng verslag", "X"), _wet), [], "inbreng: wet niet gevolgd")
+gelijk(activiteiten.inbreng_sectoren(_ib("Commissiedebat", "2026Z1"), _wet), [], "inbreng: geen inbreng")
+gelijk(activiteiten.inbreng_sectoren({"Soort": "Inbreng verslag"}, _wet), [], "inbreng: zonder agendapunten")
 
 # komende procedurevergaderingen van brede commissies
 _pv = lambda c, d: {"Voortouwafkorting": c, "Datum": d}
 _kc = {"komendAltijd": ["LVVN", "I&W"]}
-gelijk([fetch_tk.komende_pv(_pv("LVVN", "2027-01-13T09:00:00Z"), _kc, "2026-12-15"), fetch_tk.komende_pv(_pv("LVVN", "2026-12-15T09:00:00Z"), _kc, "2026-12-15"),
-        fetch_tk.komende_pv(_pv("LVVN", "2026-12-10T09:00:00Z"), _kc, "2026-12-15"), fetch_tk.komende_pv(_pv("FIN", "2027-01-13T09:00:00Z"), _kc, "2026-12-15"),
-        fetch_tk.komende_pv(_pv("LVVN", None), _kc, "2026-12-15"), fetch_tk.komende_pv(_pv("LVVN", "2027-01-13"), {}, "2026-12-15")],
+gelijk([activiteiten.komende_pv(_pv("LVVN", "2027-01-13T09:00:00Z"), _kc, "2026-12-15"), activiteiten.komende_pv(_pv("LVVN", "2026-12-15T09:00:00Z"), _kc, "2026-12-15"),
+        activiteiten.komende_pv(_pv("LVVN", "2026-12-10T09:00:00Z"), _kc, "2026-12-15"), activiteiten.komende_pv(_pv("FIN", "2027-01-13T09:00:00Z"), _kc, "2026-12-15"),
+        activiteiten.komende_pv(_pv("LVVN", None), _kc, "2026-12-15"), activiteiten.komende_pv(_pv("LVVN", "2027-01-13"), {}, "2026-12-15")],
        [True, True, False, False, False, False], "komende_pv")
 
 # algemene punten van een procedurevergadering: blijven altijd, ook met een zaak, maar houden een vergadering niet vast
-AP = fetch_tk.algemeen_punt
-_rx = fetch_tk.regex(fetch_tk.CONFIG["procedurevergaderingen"]["algemenePunten"])
+AP = activiteiten.algemeen_punt
+_rx = selectie.regex(selectie.CONFIG["procedurevergaderingen"]["algemenePunten"])
 _zv = [{"Soort": "Verzoek bij commissie-regeling van werkzaamheden"}]
 gelijk([AP({"Onderwerp": "Overig", "Zaak": _zv}, _rx), AP({"Onderwerp": "Commissie-regeling van werkzaamheden"}, _rx),
         AP({"Onderwerp": "Verzoeken voor de regeling van werkzaamheden"}, _rx),
@@ -329,11 +408,11 @@ _ap = lambda v, o, *zaken: {"Volgorde": v, "Onderwerp": o, "Zaak": [dict(z) for 
 _zk = lambda n, soort="Brief", docs=(): {"Nummer": n, "Soort": soort, "Document": list(docs)}
 _pva = lambda nr, *punten: {"Id": nr, "Nummer": nr, "Soort": "Procedurevergadering", "Voortouwafkorting": "BiZa", "Datum": "2026-12-01T10:00:00Z", "Status": "Uitgevoerd", "Agendapunt": list(punten)}
 _alg = _ap(1, "Commissie-regeling van werkzaamheden", {**_zk("Z1", "Verzoek bij commissie-regeling van werkzaamheden"), "Document": [{"DocumentNummer": "2026D1", "Soort": "Brief", "Datum": "2026-12-01"}]})
-_oud_odata = fetch_tk.odata
-fetch_tk.odata = lambda naam, params, max_pages=None: [_pva("A1", _alg, _ap(2, "Begrotingsstaten Defensie", _zk("Z2"))),
+_oud_odata = activiteiten.odata
+activiteiten.odata = lambda naam, params, max_pages=None: [_pva("A1", _alg, _ap(2, "Begrotingsstaten Defensie", _zk("Z2"))),
                                                        _pva("A2", _alg, _ap(2, "Begrotingsstaten Defensie", _zk("Z2")), _ap(3, "Verzoek over zaak Z3", _zk("Z3")))]
-_pv = fetch_tk.procedurevergaderingen({"BiZa": ["ruimte-mobiliteit"]}, "2026-09-01", {"Z3"}, S)
-fetch_tk.odata = _oud_odata
+_pv = activiteiten.procedurevergaderingen({"BiZa": ["ruimte-mobiliteit"]}, "2026-09-01", {"Z3"}, S)
+activiteiten.odata = _oud_odata
 gelijk([(a["Nummer"], [p["volgorde"] for p in a["agendapunten"]]) for a in _pv], [("A2", [1, 2, 3])], "procedurevergadering: alleen algemene punten valt weg, met een gevolgde zaak blijft alles")
 gelijk(_pv[0]["agendapunten"][0]["link"], "https://www.tweedekamer.nl/kamerstukken/detail?id=Z1&did=2026D1", "punt met link")
 gelijk(_pv[0]["agendapunten"][1]["link"], None, "punt zonder documenten: geen link")
@@ -341,7 +420,7 @@ gelijk(all(p["stukken"] == [] for p in _pv[0]["agendapunten"]), True, "punten vu
 
 # kies_doc: de brief gaat voor; anders het nieuwste stuk dat geen bijlage is; anders None
 _d = lambda n, soort, datum: {"DocumentNummer": n, "Soort": soort, "Datum": datum}
-gelijk([(fetch_tk.kies_doc(x) or {}).get("DocumentNummer") for x in (
+gelijk([(activiteiten.kies_doc(x) or {}).get("DocumentNummer") for x in (
     [_d("a", "Bijlage", "2026-12-03"), _d("b", "Brief regering", "2026-12-01"), _d("c", "Brief commissie", "2026-12-02")],
     [_d("a", "Bijlage", "2026-12-03"), _d("b", "Motie", "2026-12-01"), _d("c", "Nota", "2026-12-02")],
     [_d("a", "Bijlage", "2026-12-03")], [])], ["b", "c", "a", None], "kies_doc")
@@ -377,7 +456,7 @@ _am = lambda nr, toev, vnr, ond="", uitslag="in behandeling": {"nummer": nr, "so
                                                               "uitslag": uitslag, "dossiers": [{"nummer": 36800, "toevoeging": toev}]}
 _ams = [_am("XII-13", "XII", 13, uitslag="aangenomen"), _am("XXIII-13", "XXIII", 13), _am("XXIII-20", "XXIII", 20, "Gewijzigd amendement ter vervanging van nr. 13"),
         _am("XXIII-21", "XXIII", 21, "ter vervanging van nr. 99")]
-gelijk(fetch_tk.markeer_vervangen(_ams), 1, "markeer_vervangen: aantal")
+gelijk(zaken.markeer_vervangen(_ams), 1, "markeer_vervangen: aantal")
 gelijk([(z["nummer"], z["uitslag"], z.get("vervangt")) for z in _ams],
        [("XII-13", "aangenomen", None), ("XXIII-13", "vervangen", None), ("XXIII-20", "in behandeling", "XXIII-13"), ("XXIII-21", "in behandeling", None)],
        "markeer_vervangen: toevoeging telt, ander hoofdstuk niet")

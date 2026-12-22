@@ -66,9 +66,12 @@ het GitHub-issue met label `controle` bij; bij een alarm wordt de run rood en st
 
 | Pad | Wat | Wie schrijft |
 |---|---|---|
-| `pipeline/fetch_tk.py` | Haalt activiteiten, zaken, stemmingen en toezeggingen op en schrijft alle bestanden in `data/tk/` | script |
+| `pipeline/fetch_tk.py` | De run: volgorde van de stappen en de relevantiepoort; schrijft alle bestanden in `data/tk/` | script |
+| `pipeline/uitvoer.py` | Schrijven en herstellen: `stap()`, `vul_aan()`, `vul_veld()`, `schrijf()`, `bewaar()`; een mislukte stap houdt de data van de vorige run | |
+| `pipeline/zaken.py` | Wetsvoorstellen, moties en amendementen, waar een motie is ingediend, Kamerstukken per wet; draait in `fetch_tk.py` | |
+| `pipeline/activiteiten.py` | Activiteiten, procedurevergaderingen, inbrengtermijnen, stemmingen, toezeggingen; draait in `fetch_tk.py` | |
 | `pipeline/stukken.py` | Kamerbrieven, Kamervragen, bijlagen en rapporten, uitstel, commissieverzoeken, begrotingsstukken; draait in `fetch_tk.py` | |
-| `pipeline/documenten.py` | Position papers, verslagen, initiatiefnota's, AMvB's, petities en plenaire dinsdagen; draait in `fetch_tk.py` (`bewaar()`: een mislukte stap laat het bestand staan) | |
+| `pipeline/documenten.py` | Position papers, verslagen, initiatiefnota's, AMvB's, petities en plenaire dinsdagen; draait in `fetch_tk.py` | |
 | `pipeline/eerstekamer.py` | Eerste Kamer-stukken en Staatsblad via officielebekendmakingen.nl (SRU); draait in `fetch_tk.py` | |
 | `pipeline/selectie.py` | `CONFIG` (config.json), de sectoren daaruit (`Sectoren`: dossier, trefwoord, `schoon()`) en `ministerie_uit_functie()`; zonder netwerk | |
 | `pipeline/teksten.py` | Teksten van moties en amendementen (draait in `fetch_tk.py`) | script |

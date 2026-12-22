@@ -10,8 +10,9 @@ import re
 import sys
 from concurrent.futures import ThreadPoolExecutor
 
-import fetch_tk
 import bron
+import uitvoer
+from bron import log
 
 MAAND = "januari februari maart april mei juni juli augustus september oktober november december".split()
 BELOOFD = re.compile(r"toezeg|toegezegd|zegde\b[^.]{0,200}\btoe\b", re.I)
@@ -21,15 +22,15 @@ def tekst(stuk):
     try:
         return bron.tekst(bron.ophalen(bron.RESOURCE.format(stuk["docId"]))).replace("–", "-")  # TZ202604–084 komt ook voor
     except Exception as e:
-        fetch_tk.log(f"  {stuk['id']}: niet gelezen ({e})")
+        log(f"  {stuk['id']}: niet gelezen ({e})")
         return ""
 
 
 def main():
     vanaf = sys.argv[1] if len(sys.argv) > 1 else "0000"
-    lees = lambda p: json.loads((fetch_tk.OUT / p).read_text(encoding="utf-8"))
+    lees = lambda p: json.loads((uitvoer.OUT / p).read_text(encoding="utf-8"))
     dag = {a["Nummer"]: (a.get("Datum") or "")[:10] for a in lees("activiteiten.json")}
-    bekend = json.loads((fetch_tk.OUT.parent / "toezeggingen.json").read_text(encoding="utf-8"))["brieven"]
+    bekend = json.loads((uitvoer.OUT.parent / "toezeggingen.json").read_text(encoding="utf-8"))["brieven"]
     open_tz = [t for t in lees("toezeggingen.json") if t["status"] == "Openstaand" and t["nummer"] not in bekend]
     brieven = [s for s in lees("stukken.json") if s["soort"].startswith("Brief") and s.get("docId") and s["datum"] >= vanaf]
     with ThreadPoolExecutor(8) as pool:

@@ -25,7 +25,7 @@ Geldt naast de root `CLAUDE.md`. Selectie aanpassen gebeurt in `config.json`, no
   `ruimte-mobiliteit`. Die commissies halen alleen activiteiten met een trefwoord binnen, maar ook petities (`petities()`) en procedurevergaderingen met een gevolgde zaak.
 - Inbrengtermijnen bij wetsvoorstellen (sinds 15 dec 2026, `inbreng_bij_wetten()`, na stap 4): de Inbreng-activiteiten van elke commissie met een
   agendapunt over een gevolgd wetsvoorstel komen er ook in (anders ontbreekt de inbreng bij een niet-gevolgde commissie, bv. BZK), met de sectoren van de wet.
-- Soorten activiteiten: `ACTIVITEIT_SOORTEN` in `fetch_tk.py`, inclusief inbrengtermijnen
+- Soorten activiteiten: `ACTIVITEIT_SOORTEN` in `activiteiten.py`, inclusief inbrengtermijnen
   (Inbreng schriftelijk overleg, Inbreng verslag, Inbreng feitelijke vragen).
 - Een stuk bij een agendapunt (`_stuk()`) heeft `zaak` en `document` (sinds 2 dec 2026): de Agenda vindt er de motie of de brief op de site mee.
 - De link naar een activiteit op tweedekamer.nl komt overal uit `tk_link()`.
@@ -33,8 +33,9 @@ Geldt naast de root `CLAUDE.md`. Selectie aanpassen gebeurt in `config.json`, no
   (`ministerie_uit_functie()`: "minister van X" wordt X, de minister-president Algemene Zaken, wie geen bewindspersoon is niets;
   "minister voor X" is een portefeuille en wordt het ministerie uit `portefeuilles` in `config.json`).
   De site leest dit veld (filter Ministerie op Agenda).
-- `meta.json` telt wat na de run in de bestanden staat (`schrijf()` geeft dat aantal): mislukt een stap, dan blijft de vorige
-  data staan, telt die mee en staat de fout in `fouten`.
+- Mislukt een stap (`uitvoer.py`), dan gaat de run verder met wat de vorige run voor die stap had, en staat de fout in `fouten` van `meta.json`.
+  Een nieuwe stap gaat door `stap(naam, fn, …, vorig=…)` of `bewaar()`; `tests/pipelinetest.py` laat elke stap een keer mislukken. Wat de Kamer intussen
+  introk, verdwijnt bij de eerstvolgende run zonder fout. `meta.json` telt wat na de run in de bestanden staat (`schrijf()` geeft dat aantal).
 
 ## Wetsvoorstellen, moties en amendementen (sinds 13 nov 2026)
 

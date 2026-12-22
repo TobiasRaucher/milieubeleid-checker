@@ -11,7 +11,7 @@ import re
 import sys
 from concurrent.futures import ThreadPoolExecutor
 
-import fetch_tk
+import uitvoer
 from toezeggingbrieven import tekst
 
 MAAND = "januari|februari|maart|april|mei|juni|juli|augustus|september|oktober|november|december"
@@ -30,8 +30,8 @@ def zinnen(t):
 
 def main():
     vanaf = sys.argv[1] if len(sys.argv) > 1 else "0000"
-    lees = lambda p: json.loads((fetch_tk.OUT / p).read_text(encoding="utf-8"))
-    al = {i.get("url") for i in json.loads((fetch_tk.OUT.parent / "agenda.json").read_text(encoding="utf-8"))["items"]}
+    lees = lambda p: json.loads((uitvoer.OUT / p).read_text(encoding="utf-8"))
+    al = {i.get("url") for i in json.loads((uitvoer.OUT.parent / "agenda.json").read_text(encoding="utf-8"))["items"]}
     brieven = [s for s in lees("stukken.json") if s["soort"].startswith("Brief") and s.get("docId") and s["datum"] >= vanaf and s.get("link") not in al]
     with ThreadPoolExecutor(8) as pool:
         for s, t in zip(brieven, pool.map(tekst, brieven)):
