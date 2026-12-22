@@ -73,7 +73,7 @@
   --ruimte-kop: var(--s-16);     /* kop tot zijn inhoud */
   --ruimte-blok: var(--s-48);    /* tussen blokken op een pagina; boven een sectiekop */
   --ruimte-boven: var(--s-48);   /* kopbalk tot de paginatitel */
-  --ruimte-onder: var(--s-96);   /* laatste inhoud tot de voet */
+  --ruimte-onder: var(--s-48);   /* laatste inhoud tot de voet, gelijk aan de ruimte tussen blokken (Tobias, 22 dec 2026; was 96) */
   --kaart-pad: var(--s-24);      /* binnenkant van een kaart */
   --breedte: 1440px;             /* maximale breedte van de pagina, marges inbegrepen (1720 tot 3 dec 2026) */
   --marge: clamp(32px, round(down, 3.5vw, 16px), 64px); /* ruimte links en rechts: 32 tot 1371, 48 tot 1828, dan 64 */

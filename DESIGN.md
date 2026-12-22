@@ -71,7 +71,7 @@ White carries the page, black is text and lines, forest is heads, action and "he
 | Heading to its content | `--ruimte-kop` | 16 | `h1` to what follows, `h2` to its content, headline to intro; a toolbar or its active filters to the table, timeline, cards or tiles under it (every page, since 3 Dec 2026) |
 | Between blocks on a page | `--ruimte-blok` | 48 | above an `h2`, intro to the Overzicht cards |
 | Header bar to the first thing on a page | `--ruimte-boven` | 48 | page title, back link, Agenda and search toolbars, Overzicht headline, the loading skeleton and the load error |
-| Last content to the footer | `--ruimte-onder` | 96 | `main` bottom padding |
+| Last content to the footer | `--ruimte-onder` | 48 (since 22 Dec 2026, Tobias; was 96) | `main` bottom padding |
 | Inside a card | `--kaart-pad` | 24 | card padding, theme tiles, empty states; card head, footer and the red "nieuw" lines bleed to the edge by the same amount |
 
 Proximity is the rule behind the table: what belongs together (meta and title, headline and intro, a head and its rows) is 4 to 16 apart; distinct blocks are 48 to 64 apart, so the page reads without extra dividers. A heading always has more space above than below.
@@ -189,7 +189,7 @@ The standard list (3 Dec 2026, Tobias; it replaces the old Do and Don't list). E
 ### Margins
 
 1. Every margin, padding, gap, position and `scroll-margin` is on the 8-point scale (4 only inside small controls; 1 and 2 only as baseline nudges) and comes from a token. No inline `style=""`; add a class. `node tests/ontwerptest.js` enforces both.
-2. Use the role tokens, not raw sizes: 48 from the header bar to the first thing on a page (`--ruimte-boven`); 16 from a heading, toolbar or active filters to what it heads (`--ruimte-kop`); 48 between blocks; 96 to the footer; 24 inside a card (`--kaart-pad`).
+2. Use the role tokens, not raw sizes: 48 from the header bar to the first thing on a page (`--ruimte-boven`); 16 from a heading, toolbar or active filters to what it heads (`--ruimte-kop`); 48 between blocks and to the footer; 24 inside a card (`--kaart-pad`).
 3. Proximity: what belongs together is 4 to 16 apart, distinct blocks 48 to 64. A heading has more space above than below. White space separates blocks, a `--line` hairline separates content and links inside one card, never a fill.
 4. Equal things get equal sizes on every page: every page title 48 below the bar, every toolbar 16 above its content, every card padded 24, every list row 16 above and below, every control of one kind the same height.
 5. Bleeds (card head, card footer, the red new line, `li.nognieuw`) use the negative of `--kaart-pad`, never a fixed number. A control against the edge of a bar is 8 from every side it touches.
