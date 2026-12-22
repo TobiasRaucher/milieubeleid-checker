@@ -256,6 +256,8 @@ h3.groepkop { display: flex; align-items: center; gap: 8px; margin: 48px 0 16px;
 main.wrap { width: 100%; } /* body is een kolom: zonder breedte krimpt main door margin: auto */
 footer { margin-top: auto; color: var(--muted); font-size: var(--t-13); line-height: 18px; padding: var(--s-32) 0 var(--s-48); border-top: 1px solid var(--line); }
 footer a { color: var(--muted); }
+body > footer p { margin: 0; }
+body > footer p + p { margin-top: var(--s-8); }
 
 /* ===================== Kerncijfers: één strook, cellen met haarlijnen ===================== */
 .stats { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); margin-top: 16px; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-card); overflow: hidden; }

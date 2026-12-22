@@ -52,7 +52,7 @@
     S.regels = window.MRRegels.maak(S.data, S.TH);
     // meest recente moment waarop data of samenvattingen zijn bijgewerkt
     const stempels = Object.values(d).map((x) => x.bijgewerkt).filter(Boolean).map((t) => new Date(t)).filter((d) => !isNaN(d));
-    $("#stamp").textContent = stempels.length ? `Bijgewerkt: ${fmtTijdstip(new Date(Math.max(...stempels)))}.` : "";
+    $("#stamp").textContent = stempels.length ? `Bijgewerkt: ${fmtTijdstip(new Date(Math.max(...stempels)))}` : "";
     bindZoekveld();
     window.addEventListener("hashchange", route);
     route();
