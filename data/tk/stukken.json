@@ -3067,6 +3067,51 @@
   ]
  },
  {
+  "id": "2026D63711",
+  "docId": "7711fd47-59ef-498e-91a5-1b6c1e05a863",
+  "bestand": "DOCX",
+  "soort": "Verslag houdende een lijst van vragen en antwoorden",
+  "datum": "2026-12-08",
+  "titel": "Wijziging van de begrotingsstaten van het Ministerie van Klimaat en Groene Groei (XXIII) voor het jaar 2026 (wijziging samenhangende met de Najaarsnota)",
+  "onderwerp": "Vragen en antwoorden over wijziging van de begrotingsstaten van het Ministerie van Klimaat en Groene Groei (XXIII) voor het jaar 2026 (wijziging samenhangende met de Najaarsnota)",
+  "zaak": "2026Z24386",
+  "ministerie": "Klimaat en Groene Groei",
+  "ondertekenaar": "S. van Veldhoven-van der Meer",
+  "functie": "minister van Klimaat en Groene Groei",
+  "kamerstuk": "37060-XXIII-3",
+  "dossiers": [
+   {
+    "nummer": 37060,
+    "toevoeging": "XXIII",
+    "titel": "Wijziging van de begrotingsstaten van het Ministerie van Klimaat en Groene Groei (XXIII) voor het jaar 2026 (wijziging samenhangende met de Najaarsnota)"
+   }
+  ],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z24386&did=2026D63711",
+  "bijlagen": [
+   {
+    "id": "2026D63712",
+    "titel": "Beslisnota bij verslag houdende een lijst en antwoorden van vragen inzake wijziging van de begrotingsstaten van het Ministerie van Klimaat en Groene Groei (XXIII) voor het jaar 2026 (wijziging samenhangende met de Najaarsnota) (Kamerstuk 37060-XXIII)",
+    "bestand": "PDF",
+    "docId": "19e570da-3cfb-42ea-a4f2-e4d423a0c1e5",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D63712"
+   }
+  ],
+  "besluiten": [
+   {
+    "datum": "2026-12-08",
+    "activiteit": "2026A04786",
+    "commissie": "K&GG",
+    "teksten": [
+     "Betrekken bij de verdere behandeling van het wetsvoorstel (debat over de najaarsnota 2026 op 9 december).",
+     "Inbrengdatum feitelijke vragen t.b.v. het verslag centraal vastgesteld op 1 december 2026."
+    ]
+   }
+  ]
+ },
+ {
   "id": "2026D64599",
   "docId": "9c30b6d9-b0af-41cd-af31-51f88b1d16ea",
   "bestand": "DOCX",
@@ -3623,6 +3668,51 @@
   ]
  },
  {
+  "id": "2026D63906",
+  "docId": "da7abcd6-002c-43cd-ad25-84a9ea3184a1",
+  "bestand": "DOCX",
+  "soort": "Verslag houdende een lijst van vragen en antwoorden",
+  "datum": "2026-12-07",
+  "titel": "Wijziging van de begrotingsstaten van het Ministerie van Landbouw, Visserij, Voedselzekerheid en Natuur (XIV) en het Diergezondheidsfonds (F) voor het jaar 2026 (wijziging samenhangende met de Najaarsnota)",
+  "onderwerp": "Vragen en antwoorden over wijziging van de begrotingsstaten van het Ministerie van Landbouw, Visserij, Voedselzekerheid en Natuur (XIV) en het Diergezondheidsfonds (F) voor het jaar 2026 (wijziging samenhangende met de Najaarsnota)",
+  "zaak": "2026Z24394",
+  "ministerie": "Landbouw, Visserij, Voedselzekerheid en Natuur",
+  "ondertekenaar": "J. van Essen",
+  "functie": "minister van Landbouw, Visserij, Voedselzekerheid en Natuur",
+  "kamerstuk": "37060-XIV-3",
+  "dossiers": [
+   {
+    "nummer": 37060,
+    "toevoeging": "XIV",
+    "titel": "Wijziging van de begrotingsstaten van het Ministerie van Landbouw, Visserij, Voedselzekerheid en Natuur (XIV) en het Diergezondheidsfonds (F) voor het jaar 2026 (wijziging samenhangende met de Najaarsnota)"
+   }
+  ],
+  "sectoren": [
+   "natuur-stikstof-landbouw"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z24394&did=2026D63906",
+  "bijlagen": [
+   {
+    "id": "2026D63907",
+    "titel": "Beslisnota bij Verslag houdende een lijst van vragen en antwoorden inzake wijziging van de begrotingsstaten van het Ministerie van Landbouw, Visserij, Voedselzekerheid en Natuur (XIV) en het Diergezondheidsfonds (F) voor het jaar 2026 (wijziging samenhangende met de Najaarsnota) (Kamerstuk 37060-XIV)",
+    "bestand": "PDF",
+    "docId": "82c91770-7051-4b13-b5f9-9a5a5542579a",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D63907"
+   }
+  ],
+  "besluiten": [
+   {
+    "datum": "2026-12-16",
+    "activiteit": "2026A04232",
+    "commissie": "LVVN",
+    "teksten": [
+     "Reeds betrokken bij de behandeling van het plenaire debat over de Najaarsnota op 9 december 2026.",
+     "Reeds betrokken bij het plenaire debat over de Najaarsnota op 9 december 2026."
+    ]
+   }
+  ]
+ },
+ {
   "id": "2026D63859",
   "docId": "9826d41f-6369-41a8-aca6-92de3f60025b",
   "bestand": "DOCX",
@@ -3888,51 +3978,6 @@
     "commissie": "LVVN",
     "teksten": [
      "Agenderen voor het commissiedebat Natuur op 10 juni 2027."
-    ]
-   }
-  ]
- },
- {
-  "id": "2026D63711",
-  "docId": "7711fd47-59ef-498e-91a5-1b6c1e05a863",
-  "bestand": "DOCX",
-  "soort": "Verslag houdende een lijst van vragen en antwoorden",
-  "datum": "2026-12-04",
-  "titel": "Wijziging van de begrotingsstaten van het Ministerie van Klimaat en Groene Groei (XXIII) voor het jaar 2026 (wijziging samenhangende met de Najaarsnota)",
-  "onderwerp": "Vragen en antwoorden over wijziging van de begrotingsstaten van het Ministerie van Klimaat en Groene Groei (XXIII) voor het jaar 2026 (wijziging samenhangende met de Najaarsnota)",
-  "zaak": "2026Z24386",
-  "ministerie": "Klimaat en Groene Groei",
-  "ondertekenaar": "S. van Veldhoven-van der Meer",
-  "functie": "minister van Klimaat en Groene Groei",
-  "kamerstuk": "37060-XXIII-3",
-  "dossiers": [
-   {
-    "nummer": 37060,
-    "toevoeging": "XXIII",
-    "titel": "Wijziging van de begrotingsstaten van het Ministerie van Klimaat en Groene Groei (XXIII) voor het jaar 2026 (wijziging samenhangende met de Najaarsnota)"
-   }
-  ],
-  "sectoren": [
-   "klimaat-energie"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z24386&did=2026D63711",
-  "bijlagen": [
-   {
-    "id": "2026D63712",
-    "titel": "Beslisnota bij verslag houdende een lijst en antwoorden van vragen inzake wijziging van de begrotingsstaten van het Ministerie van Klimaat en Groene Groei (XXIII) voor het jaar 2026 (wijziging samenhangende met de Najaarsnota) (Kamerstuk 37060-XXIII)",
-    "bestand": "PDF",
-    "docId": "19e570da-3cfb-42ea-a4f2-e4d423a0c1e5",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D63712"
-   }
-  ],
-  "besluiten": [
-   {
-    "datum": "2026-12-08",
-    "activiteit": "2026A04786",
-    "commissie": "K&GG",
-    "teksten": [
-     "Betrekken bij de verdere behandeling van het wetsvoorstel (debat over de najaarsnota 2026 op 9 december).",
-     "Inbrengdatum feitelijke vragen t.b.v. het verslag centraal vastgesteld op 1 december 2026."
     ]
    }
   ]
