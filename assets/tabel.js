@@ -109,9 +109,14 @@
     ae.innerHTML = chips.length ? `${chips.join("")}<button type="button" class="linkknop" data-wis>Alles wissen</button>` : "";
     ae.hidden = !chips.length;
     // een menu dat open bleef bij opnieuw tekenen komt niet opnieuw binnen; daarna mag het weer vervagen bij sluiten
+    menuKant(fe);
     const ao = fe.querySelector(".al-open");
     if (ao) requestAnimationFrame(() => requestAnimationFrame(() => ao.classList.remove("al-open")));
     if (focusId && document.getElementById(focusId)) document.getElementById(focusId).focus({ preventScroll: true });
+  }
+  // een filtermenu dat rechts buiten het venster valt, opent naar links; anders kan de pagina opzij schuiven
+  function menuKant(fe) {
+    fe.querySelectorAll("details[open] > .facet-menu").forEach((m) => m.classList.toggle("rechts", m.parentElement.getBoundingClientRect().left + m.offsetWidth > document.documentElement.clientWidth));
   }
   function bindWerkbalk(w) {
     const fe = $("#wfacetten") || $("#mkop"), ae = $("#wactief"), veld = $("#wq");
@@ -119,6 +124,7 @@
     // één menu tegelijk open
     fe.addEventListener("toggle", (e) => {
       if (e.target.open) fe.querySelectorAll("details[open]").forEach((d) => { if (d !== e.target) d.open = false; });
+      menuKant(fe);
     }, true);
     // een dubbelklik op een regel zet het vinkje niet aan en meteen weer uit
     fe.addEventListener("click", (e) => { if (e.detail > 1 && e.target.closest(".facet-menu label")) e.preventDefault(); });

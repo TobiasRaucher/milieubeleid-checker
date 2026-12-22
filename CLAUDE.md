@@ -127,7 +127,7 @@ Bij "werk de checker bij" (of "werk MilieuRadar bij"):
    `python3 pipeline/mijlpaalkandidaten.py <datum van bijgewerkt in data/agenda.json>`; zet alleen wat aan de regel voldoet in `data/agenda.json`.
    - Publiceert de Kamer nieuwe recesdata (tweedekamer.nl/debat_en_vergadering/recessen): zet ze in `data/recessen.json`.
    - Zet bij elke wijziging `bijgewerkt` bovenin het gewijzigde bestand (ISO, UTC, bv. `2026-11-12T15:49:00Z`).
-     De kop van de site toont het nieuwste tijdstip van alle bestanden in Nederlandse tijd.
+     De voet van de site toont het nieuwste tijdstip van alle bestanden in Nederlandse tijd.
    - Nieuwe editie van een kerndocument (Prinsjesdag: Troonrede, KEN, KEV, MEV, Deltaprogramma; Voorjaarsnota;
      Verantwoordingsdag: Monitor Brede Welvaart): item toevoegen aan `data/kerndocumenten.json` met dezelfde `reeks`.
      Begrotingsstukken niet: die haalt `fetch_tk.py` zelf op.

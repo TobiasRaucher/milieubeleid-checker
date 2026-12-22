@@ -107,7 +107,7 @@ b, strong { font-weight: 600; }
 /* 12 en 13 zetten altijd hun eigen regelhoogte: anders erven ze de 26 van de lopende tekst (tests/ontwerptest.js) */
 .small { font-size: var(--t-13); line-height: 20px; }
 /* mono alleen voor bronstempels, assen, Kamerstuk- en zaaknummers en meetwaarden; datums en tijden in DM Sans met vaste cijferbreedte */
-.mono, .peil, .stamp, .mi-as, .mi-eind, .mi-reflabel { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.mono, .peil, .mi-as, .mi-eind, .mi-reflabel { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
 .datum, td.nw, .n, .tl-tijd, .facet-n { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .nw { white-space: nowrap; }
 
@@ -149,7 +149,7 @@ header.top .wrap { display: flex; align-items: center; align-content: center; ga
 .wm-radar path { fill: none; stroke: var(--card); stroke-width: 2; stroke-linecap: round; vector-effect: non-scaling-stroke; opacity: 0; transform-origin: 0 0; animation: wm-boog 1000ms linear 200ms; }
 .wm-radar path:nth-child(2) { animation-delay: 460ms; }
 .wm-radar path:nth-child(3) { animation-delay: 720ms; }
-/* smallere schermen: alleen het beeldmerk (het heeft een eigen aria-label) en de stempel op twee regels */
+/* smallere schermen: alleen het beeldmerk (het heeft een eigen aria-label) */
 @media (max-width: 1399px) { .woordmerk { display: none; } }
 @media (max-width: 959px) { header.top .wrap { flex-wrap: wrap; } }
 
@@ -179,8 +179,7 @@ nav.tabs:not(.glij) > a.active { background: var(--card); }
 .tab-lijst a:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 
 /* Zoeken in de kop: altijd zichtbaar, zoekt in de hele site */
-/* zoekveld met "Bijgewerkt" ernaast op twee regels; het zoekveld is even hoog als de tabs (36; Tobias, 22 dec 2026) en vult de rest, zodat overal 24 tussen zit (Tobias, 16 dec 2026) */
-.kopzoek { flex: 1; min-width: 0; display: flex; align-items: center; gap: 24px; }
+/* het zoekveld is even hoog als de tabs (36) en vult de rest van de balk; "Bijgewerkt" staat in de voet (Tobias, 22 dec 2026) */
 form.zoek { position: relative; flex: 1; min-width: 0; }
 .zoek-ico { position: absolute; left: 8px; top: 50%; width: 20px; height: 20px; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
 form.zoek input { width: 100%; height: var(--h-klein); font: inherit; font-size: var(--t-16); color: var(--ink); background: var(--card); border: 1px solid transparent; border-radius: var(--r-control); padding: 0 36px 0 32px; transition: background-color var(--d-kort) var(--ease), border-color var(--d-kort) var(--ease), box-shadow var(--d-kort) var(--ease); }
@@ -190,7 +189,6 @@ form.zoek input:focus { outline: none; box-shadow: 0 0 0 2px var(--accent), 0 0 
 form.zoek input::-webkit-search-cancel-button { cursor: pointer; }
 .zoek-toets { position: absolute; right: var(--s-8); top: 50%; transform: translateY(-50%); font-family: var(--font-mono); font-size: var(--t-13); line-height: 22px; padding-top: 2px; min-width: 24px; text-align: center; color: var(--muted); background: var(--card); border: 1px solid var(--line); border-radius: var(--r-binnen); pointer-events: none; transition: opacity var(--d-kort) var(--ease); }
 form.zoek input:focus ~ .zoek-toets, form.zoek input:not(:placeholder-shown) ~ .zoek-toets { opacity: 0; }
-header.top .stamp { color: var(--card); font-size: var(--t-12); line-height: 16px; text-align: right; white-space: pre; min-width: 17ch; /* plek voor de langste datum: het zoekveld verspringt niet bij het laden */ }
 
 /* ===================== Pagina-opbouw en koppen ===================== */
 main, main.wrap { padding-bottom: var(--ruimte-onder); } /* main.wrap: .wrap zet de padding anders op 0 en dan raakt de laatste kaart de voet */
@@ -373,7 +371,7 @@ button.tchip[aria-pressed="true"] { background: var(--accent); border-color: var
 .facet-n { color: inherit; font-size: var(--t-16); font-weight: 500; }
 .facet::details-content { transition: content-visibility var(--d-kort) allow-discrete; } /* blijft zichtbaar tijdens het vervagen bij sluiten */
 .facet-menu { opacity: 0; transform: translateY(-4px) scale(0.98); transition: opacity var(--d-kort) var(--ease), transform var(--d-kort) var(--ease); position: absolute; z-index: 20; top: calc(100% + 4px); left: 0; min-width: 320px; max-width: min(520px, 90vw); max-height: 480px; overflow: auto; padding: 4px; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-card); /* 12 = regel 8 + ruimte 4 */ box-shadow: var(--schaduw-3); transform-origin: top left; }
-.facet-menu.rechts { transform-origin: top right; }
+.facet-menu.rechts { left: auto; right: 0; transform-origin: top right; } /* past het menu rechts niet in het venster (menuKant() in tabel.js) */
 /* Agenda: lange namen van commissies en vergadersoorten op één regel (Tobias, 13 dec 2026) */
 #wfacetten .facet:is([data-f="commissie"], [data-f="type"]) > .facet-menu { width: max-content; max-width: min(640px, 90vw); }
 .facet[open] > .facet-menu { opacity: 1; transform: none; transition-duration: var(--d-menu); }
@@ -455,6 +453,12 @@ tbody tr.row:hover .ltitel.wet { color: var(--accent); }
 .motietabel th.ond { padding-right: 4px; }
 .motietabel td.ond { position: relative; min-width: 288px; padding-right: 48px; }
 .motietabel td.ond .ltitel { font-weight: 500; }
+@media (max-width: 1279px) { /* tot 1200 past de breedste tabel (zeven kolommen) nog in het venster (22 dec 2026) */
+  .motietabel :is(th, td):not(td.ond, th.kopf, tr.grens > td) { padding-left: 8px; padding-right: 8px; }
+  .motietabel td.ond { padding-left: 8px; }
+  .motietabel thead th.kopf { padding-right: 8px; }
+  .kopf .facet > summary { padding-left: 7px; }
+}
 .motietabel td.uitslag, .motietabel td.datum, .motietabel td.kamerstuk { white-space: nowrap; }
 /* als blok, zodat de tekst op dezelfde basislijn staat als de andere cellen (een inline-flex neemt de basislijn van de lege stip) */
 .motietabel td.uitslag .status { display: flex; line-height: 22px; }
@@ -475,6 +479,7 @@ td.tags:hover > .talle, .ztags:hover > .talle, tr:has(.uitklap:focus-visible) .t
 td.tags:hover > .tchips:has(~ .talle), .ztags:hover > .tchips:has(~ .talle), tr:has(.uitklap:focus-visible) .tchips:has(~ .talle) { visibility: hidden; }
 tr.maand > th { position: sticky; top: calc(var(--kop-h, 0px) + var(--h-control) - 1px); z-index: 1; background: var(--card); box-shadow: inset 0 -1px var(--ink); color: var(--ink); font-size: var(--t-16); font-weight: 600; line-height: 26px; }
 .motietabel tr.maand > th { padding: 8px 16px; }
+@media (max-width: 1279px) { .motietabel tr.maand > th { padding: 8px; } }
 tr.grens + tr.maand > th { border-top: 0; }
 /* kolomkop als knop: de tekst begint op dezelfde lijn als de inhoud eronder */
 .motietabel thead th { padding-top: 0; padding-bottom: 2px; /* de bosgroene lijn */ height: var(--h-control); vertical-align: middle; }
@@ -659,8 +664,8 @@ dialog.docview[open]::backdrop { background: rgba(14, 20, 17, 0.32); }
 .textLayer > :not(.markedContent), .textLayer .markedContent span:not(.markedContent) { z-index: 1; }
 .textLayer span.markedContent { top: 0; height: 0; }
 .textLayer ::selection { background: rgba(0, 69, 42, 0.18); }
-@media (min-width: 901px) {
-  /* zichtbaar, zodat een filtermenu in de kop buiten een korte tabel mag vallen */
+@media (min-width: 1200px) {
+  /* zichtbaar, zodat een filtermenu in de kop buiten een korte tabel mag vallen; smaller schuift de tabel in haar eigen kader, nooit de pagina */
   .tablewrap { overflow: visible; }
 }
 
