@@ -3186,7 +3186,7 @@
     "noot": null,
     "stukken": [
      {
-      "kamerstuk": null,
+      "kamerstuk": "30015-155",
       "soort": "Brief regering",
       "datum": "2026-12-08",
       "onderwerp": "Koers “gezonde bodems”: Naar een gezonde bodem in Nederland",
@@ -7298,12 +7298,24 @@
     "voorstel": true,
     "stukken": [],
     "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z28823&did=2026D66977"
+   },
+   {
+    "volgorde": 23,
+    "onderwerp": "Verzoek bij commissie-regeling van werkzaamheden d.d. 14-01-2027",
+    "noot": null,
+    "zaken": [
+     "2026Z29374"
+    ],
+    "besluiten": [],
+    "voorstel": true,
+    "stukken": [],
+    "link": null
    }
   ],
-  "puntenTotaal": 20,
+  "puntenTotaal": 22,
   "bewindspersonen": [],
   "voorzitter": null,
-  "agendaGewijzigd": "2026-12-22",
+  "agendaGewijzigd": "2026-12-23",
   "deelnemers": [],
   "zaal": null,
   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A06964",
@@ -10286,6 +10298,20 @@
     "voorstel": false,
     "stukken": [],
     "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z27948&did=2026D64756"
+   },
+   {
+    "volgorde": 46,
+    "onderwerp": "Verzamelbrief omgevingsveiligheid 2026",
+    "noot": null,
+    "zaken": [
+     "2026Z27859"
+    ],
+    "besluiten": [
+     "Desgewenst betrokken bij de inbreng schriftelijk overleg Externe veiligheid op donderdag 10 december 2026."
+    ],
+    "voorstel": false,
+    "stukken": [],
+    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z27859&did=2026D64608"
    },
    {
     "volgorde": 57,
