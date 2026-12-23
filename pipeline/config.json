@@ -266,7 +266,10 @@
         "\\bCCS\\b|\\bafvang",
         "\\bBonaire",
         "\\bgasproject",
-        "\\bgroen gas"
+        "\\bgroen gas",
+        "\\bwindturbine",
+        "\\bRED[- ]?III\\b",
+        "\\bZEH Energy|\\bEPZ\\b"
       ]
     },
     "water-adaptatie": {
@@ -351,7 +354,8 @@
         "\\brivier(en|gebied)",
         "(?-i:\\bMaas(vlakte|dal|plas)?\\b(?! en)|\\bRijn\\b)",
         "\\bwolkbreuk",
-        "\\bwaterschappen\\b"
+        "\\bwaterschappen\\b",
+        "\\bmariene strategie|\\bKRM\\b|\\bOSPAR|\\boceaan(verdrag|circulatie|observatie)"
       ],
       "activiteitTrefwoorden": [
         "\\bwater",
@@ -464,7 +468,12 @@
         "\\bvoedselzekerheid",
         "\\bagrifood",
         "\\bvisserij|\\bvisgebied",
-        "\\bgroene braak"
+        "\\bgroene braak",
+        "\\bontbossing",
+        "\\bpaling\\b",
+        "\\brivierkreeft",
+        "\\btuinbouwbeleid",
+        "\\bvoedselverspilling|\\bvoedselvoorra"
       ],
       "activiteitTrefwoorden": [
         "\\bstikstof",
@@ -586,7 +595,11 @@
         "\\bgevaarlijke stoffen",
         "\\bschadelijke stoffen|\\bgiftige stof",
         "\\bstaalslak",
-        "\\bIJmond"
+        "\\bIJmond",
+        "\\bindustriële emissies|\\bemissiegegevens",
+        "\\bomgevingsveiligheid",
+        "\\bChemelot|\\bgeitenhouderij|\\bindustrie en omwonenden",
+        "\\bSelibon"
       ],
       "activiteitTrefwoorden": [
         "\\bcirculair",
@@ -669,7 +682,9 @@
         "\\bvrachtwagenheffing",
         "\\bluchtvaart", "\\bvliegbelasting|\\bvliegtaks",
         "\\bConnect.?NL\\b",
-        "\\bNPLV\\b|\\bleefbaarheid en veiligheid"
+        "\\bNPLV\\b|\\bleefbaarheid en veiligheid",
+        "\\bduurzaam vervoer",
+        "\\bRli\\b"
       ],
       "activiteitTrefwoorden": [
         "\\bleefbaarheid en veiligheid",

@@ -55,6 +55,16 @@ gelijk(St.op_dossier({"32813"}), ["klimaat"], "stukDossier telt bij stukken")
 gelijk(S.op_dossier({"32813"}), [], "stukDossier telt niet bij zaken")
 gelijk(S.met_ministeries([], ["Klimaat en Groene Groei"], {"Klimaat": "klimaat", "Water": "onbekend"}), ["klimaat"], "altijdMinisteries")
 
+# trefwoorden in config.json: brieven die er tot 23 dec 2026 niet op stonden, en titels die er niet in horen
+_sc = selectie.Sectoren(selectie.CONFIG)
+for _titel, _wel in {
+    "Implementatie Richtlijn Industriële Emissies (Rie)": True, "Kabinetsreactie op het Rli-rapport Grond voor verbetering": True,
+    "RED-III: Verlenging brandstoftransitieverplichting": True, "Mariene Strategie Deel 2: KRM Monitoringprogramma 2026": True,
+    "Onderhandelaarsakkoord overname ZEH Energy": True, "Verzamelbrief omgevingsveiligheid 2026": True, "Stand van zaken Selibon": True,
+    "Het bericht dat omwonenden van het azc in Lochem 1.000 euro krijgen": False, "Verzamelbrief dierenwelzijn": False,
+}.items():
+    gelijk(bool(_sc.op_trefwoord(_sc.schoon(_titel))), _wel, f"trefwoord: {_titel}")
+
 # uitslag: het laatste besluit met een uitkomst telt
 gelijk(zaken.uitslag([{"tekst": "Aangehouden.", "datum": "2026-10-01"}, {"tekst": "Verworpen.", "datum": "2026-11-17"}]), "verworpen", "uitslag")
 gelijk(zaken.uitslag([]), "in behandeling", "geen uitslag")
