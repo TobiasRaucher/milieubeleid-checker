@@ -2974,6 +2974,35 @@
   "link": "https://zoek.officielebekendmakingen.nl/kst-1284849.html"
  },
  {
+  "id": "2026D64793",
+  "docId": "e9b1359b-49dc-4095-9517-65562d7cb128",
+  "bestand": "PDF",
+  "soort": "Antwoord schriftelijke vragen",
+  "datum": "2026-12-09",
+  "titel": null,
+  "onderwerp": "Antwoord op vragen van het lid Van der Plas over het storten van stenen door Greenpeace in visgebieden",
+  "zaak": "2026Z24615",
+  "ministerie": "Landbouw, Visserij, Voedselzekerheid en Natuur",
+  "ondertekenaar": "S.P.A. Erkens",
+  "functie": "staatssecretaris van Landbouw, Visserij, Voedselzekerheid en Natuur",
+  "kamerstuk": null,
+  "dossiers": [],
+  "sectoren": [
+   "natuur-stikstof-landbouw"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/kamervragen/detail?id=2026Z24615&did=2026D64793",
+  "bijlagen": [
+   {
+    "id": "2026D64794",
+    "titel": "Beslisnota bij Antwoord op vragen van het lid Van der Plas over het storten van stenen door Greenpeace in visgebieden",
+    "bestand": "PDF",
+    "docId": "061aeaea-c31a-4ea6-8bd2-d39686dffd71",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D64794"
+   }
+  ],
+  "publicatie": "ah-tk-20262027-862"
+ },
+ {
   "id": "2026D64756",
   "docId": "e3b0503d-1b42-4924-a809-bedd530f5a9d",
   "bestand": "DOCX",
@@ -3053,34 +3082,6 @@
   ],
   "publicatie": "kv-tk-2026Z27984",
   "volledig": true
- },
- {
-  "id": "2026D64793",
-  "docId": "e9b1359b-49dc-4095-9517-65562d7cb128",
-  "bestand": "DOCX",
-  "soort": "Antwoord schriftelijke vragen",
-  "datum": "2026-12-09",
-  "titel": null,
-  "onderwerp": "Antwoord op vragen van het lid Van der Plas over het storten van stenen door Greenpeace in visgebieden",
-  "zaak": "2026Z24615",
-  "ministerie": "Landbouw, Visserij, Voedselzekerheid en Natuur",
-  "ondertekenaar": "S.P.A. Erkens",
-  "functie": "staatssecretaris van Landbouw, Visserij, Voedselzekerheid en Natuur",
-  "kamerstuk": null,
-  "dossiers": [],
-  "sectoren": [
-   "natuur-stikstof-landbouw"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/kamervragen/detail?id=2026Z24615&did=2026D64793",
-  "bijlagen": [
-   {
-    "id": "2026D64794",
-    "titel": "Beslisnota bij Antwoord op vragen van het lid Van der Plas over het storten van stenen door Greenpeace in visgebieden",
-    "bestand": "PDF",
-    "docId": "061aeaea-c31a-4ea6-8bd2-d39686dffd71",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D64794"
-   }
-  ]
  },
  {
   "id": "2026D64876",

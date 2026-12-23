@@ -481,27 +481,10 @@
   "link": null
  },
  {
-  "id": "ic-solta",
-  "soort": "Regeling",
-  "titel": "Subsidieregeling Opschaling Lage Temperatuur Aardwarmte",
-  "opschrift": null,
-  "ministerie": "Economische Zaken en Klimaat",
-  "stappen": {
-   "start": "2026-12-20",
-   "eind": "2027-01-25"
-  },
-  "datum": "2026-12-20",
-  "adviezen": [],
-  "brieven": [],
-  "sectoren": [],
-  "link": "https://www.internetconsultatie.nl/solta",
-  "kalender": null
- },
- {
   "id": "ic-epbdiv",
   "soort": "Wet",
-  "titel": "Wet implementatie EPBD IV",
-  "opschrift": "Wijziging van Boek 5 en Boek 7 van het Burgerlijk Wetboek en de Omgevingswet in verband met het invoeren van een notificatieregeling voor laadpunten, het opnemen van een initiatiefrecht voor …",
+  "titel": "Wijziging van Boek 5 en Boek 7 van het Burgerlijk Wetboek en de Omgevingswet in verband met het invoeren van een notificatieregeling voor laadpunten, het opnemen van een initiatiefrecht voor …",
+  "opschrift": null,
   "ministerie": null,
   "stappen": {
    "start": "2026-12-17",
@@ -572,23 +555,6 @@
   "kalender": "https://wetgevingskalender.overheid.nl/Regeling/WGK027977"
  },
  {
-  "id": "ic-martkintroductie_watertechnologie",
-  "soort": "Regeling",
-  "titel": "Tijdelijke subsidieregeling stimulering marktintroductie watertechnologische innovaties",
-  "opschrift": null,
-  "ministerie": "Infrastructuur en Waterstaat",
-  "stappen": {
-   "start": "2026-12-15",
-   "eind": "2027-01-26"
-  },
-  "datum": "2026-12-15",
-  "adviezen": [],
-  "brieven": [],
-  "sectoren": [],
-  "link": "https://www.internetconsultatie.nl/martkintroductie_watertechnologie",
-  "kalender": null
- },
- {
   "id": "WGK028057",
   "soort": "Wet",
   "titel": "Wetsvoorstel verbeterde implementatie kaderrichtlijn water",
@@ -609,82 +575,6 @@
   ],
   "link": "https://www.internetconsultatie.nl/5898",
   "kalender": "https://wetgevingskalender.overheid.nl/Regeling/WGK028057"
- },
- {
-  "id": "ic-omgevingsregeling_epbdiv_tranche2",
-  "soort": "Regeling",
-  "titel": "Wijziging Omgevingsregeling i.v.m. de implementatie van de Richtlijn energieprestatie gebouwen (EPBD IV) (tweede tranche)",
-  "opschrift": null,
-  "ministerie": "Binnenlandse Zaken en Koninkrijksrelaties",
-  "stappen": {
-   "start": "2026-12-14",
-   "eind": "2027-01-26"
-  },
-  "datum": "2026-12-14",
-  "adviezen": [],
-  "brieven": [],
-  "sectoren": [
-   "klimaat-energie"
-  ],
-  "link": "https://www.internetconsultatie.nl/omgevingsregeling_epbdiv_tranche2",
-  "kalender": null
- },
- {
-  "id": "ic-varen_op_waterstof_werkschepen",
-  "soort": "Regeling",
-  "titel": "Tijdelijke subsidieregeling varen op waterstof",
-  "opschrift": null,
-  "ministerie": "Infrastructuur en Waterstaat",
-  "stappen": {
-   "start": "2026-12-14",
-   "eind": "2027-01-24"
-  },
-  "datum": "2026-12-14",
-  "adviezen": [],
-  "brieven": [],
-  "sectoren": [
-   "klimaat-energie"
-  ],
-  "link": "https://www.internetconsultatie.nl/varen_op_waterstof_werkschepen",
-  "kalender": null
- },
- {
-  "id": "ic-natuurregisterndff",
-  "soort": "Regeling",
-  "titel": "Regeling tot wijziging van de Omgevingsregeling in verband met de toegankelijkheid en zichtbaarheid van landelijk natuurregister NDFF",
-  "opschrift": null,
-  "ministerie": null,
-  "stappen": {
-   "start": "2026-12-11",
-   "eind": "2027-01-21"
-  },
-  "datum": "2026-12-11",
-  "adviezen": [],
-  "brieven": [],
-  "sectoren": [
-   "natuur-stikstof-landbouw"
-  ],
-  "link": "https://www.internetconsultatie.nl/natuurregisterndff",
-  "kalender": null
- },
- {
-  "id": "ic-mijnbouwregelingpega",
-  "soort": "Regeling",
-  "titel": "Wijziging Mijnbouwregeling - collegiaal bestuur en commissie van advies SodM",
-  "opschrift": "Wijziging Mijnbouwregeling in verband met de uitvoering van diverse maatregelen uit de kabinetsreactie op het rapport van de parlementaire enquêtecommissie aardgaswinning Groningen",
-  "ministerie": "Economische Zaken en Klimaat",
-  "stappen": {
-   "start": "2026-12-11",
-   "eind": "2027-01-22"
-  },
-  "datum": "2026-12-11",
-  "adviezen": [],
-  "brieven": [],
-  "sectoren": [
-   "klimaat-energie"
-  ],
-  "link": "https://www.internetconsultatie.nl/mijnbouwregelingpega",
-  "kalender": null
  },
  {
   "id": "WGK028993",
@@ -733,82 +623,6 @@
   "kalender": "https://wetgevingskalender.overheid.nl/Regeling/WGK027553"
  },
  {
-  "id": "ic-subsidieregeling_aanzet_ii",
-  "soort": "Regeling",
-  "titel": "Aanschafsubsidieregeling zero-emissie trucks AanZET II",
-  "opschrift": null,
-  "ministerie": "Infrastructuur en Waterstaat",
-  "stappen": {
-   "start": "2026-12-07",
-   "eind": "2027-01-06"
-  },
-  "datum": "2026-12-07",
-  "adviezen": [],
-  "brieven": [],
-  "sectoren": [
-   "ruimte-mobiliteit"
-  ],
-  "link": "https://www.internetconsultatie.nl/subsidieregeling_aanzet_ii",
-  "kalender": null
- },
- {
-  "id": "ic-rbk2022_voorjaar2027",
-  "soort": "Regeling",
-  "titel": "Wijzigingsregeling Regeling bodemkwaliteit 2022, voorjaar 2027",
-  "opschrift": null,
-  "ministerie": "Infrastructuur en Waterstaat",
-  "stappen": {
-   "start": "2026-12-07",
-   "eind": "2027-01-31"
-  },
-  "datum": "2026-12-07",
-  "adviezen": [],
-  "brieven": [],
-  "sectoren": [
-   "circulair-vervuiling"
-  ],
-  "link": "https://www.internetconsultatie.nl/rbk2022_voorjaar2027",
-  "kalender": null
- },
- {
-  "id": "ic-subsidieregeling_schoon_en_emissieloos_bouwmaterieel_ii",
-  "soort": "Regeling",
-  "titel": "Subsidieregeling Schoon en Emissieloos Bouwmaterieel II (SSEB II)",
-  "opschrift": null,
-  "ministerie": "Infrastructuur en Waterstaat",
-  "stappen": {
-   "start": "2026-12-03",
-   "eind": "2027-01-10"
-  },
-  "datum": "2026-12-03",
-  "adviezen": [],
-  "brieven": [],
-  "sectoren": [],
-  "link": "https://www.internetconsultatie.nl/subsidieregeling_schoon_en_emissieloos_bouwmaterieel_ii",
-  "kalender": null
- },
- {
-  "id": "WGK014197",
-  "soort": "Wet",
-  "titel": "Wet internationaal verantwoord ondernemen",
-  "opschrift": "Wet van (p.m. datum) houdende regels, voor de implementatie van de richtlijn gepaste zorgvuldigheid en duurzaamheid, voor grote ondernemingen over internationaal verantwoord ondernemen",
-  "ministerie": "Buitenlandse Zaken",
-  "stappen": {
-   "start": "2026-07-03",
-   "eind": "2026-08-02",
-   "ministerraad": "2026-11-27",
-   "bijRvS": "2026-12-02"
-  },
-  "datum": "2026-12-02",
-  "adviezen": [
-   "W02.26.00400/II"
-  ],
-  "brieven": [],
-  "sectoren": [],
-  "link": null,
-  "kalender": "https://wetgevingskalender.overheid.nl/Regeling/WGK014197"
- },
- {
   "id": "WGK028329",
   "soort": "Wet",
   "titel": "Implementatiewet herziene gasrichtlijn en uitvoering herziene gasverordening",
@@ -830,28 +644,6 @@
   ],
   "link": null,
   "kalender": "https://wetgevingskalender.overheid.nl/Regeling/WGK028329"
- },
- {
-  "id": "WGK029146",
-  "soort": "Amvb",
-  "titel": "Wijziging Reglement verkeersregels en verkeerstekens 1990 (verlenging overgangsregeling nul-emissiezones Euro 6 bestelauto's)",
-  "opschrift": "Besluit van [datum] tot wijziging van het Reglement verkeersregels en verkeerstekens 1990 in verband met het verlengen van de overgangsregeling bestelauto’s met emissieklasse 6 in nul-emissiezones",
-  "ministerie": "Infrastructuur en Waterstaat",
-  "stappen": {
-   "start": "2026-06-18",
-   "eind": "2026-08-13",
-   "ministerraad": "2026-10-16",
-   "voorhang": "2026-10-22",
-   "bijRvS": "2026-12-02"
-  },
-  "datum": "2026-12-02",
-  "adviezen": [
-   "W17.26.00408/IV"
-  ],
-  "brieven": [],
-  "sectoren": [],
-  "link": "https://www.internetconsultatie.nl/5954",
-  "kalender": "https://wetgevingskalender.overheid.nl/Regeling/WGK029146"
  },
  {
   "id": "WGK002936",
@@ -1203,29 +995,6 @@
   "kalender": "https://wetgevingskalender.overheid.nl/Regeling/WGK029035"
  },
  {
-  "id": "WGK027034",
-  "soort": "Amvb",
-  "titel": "Verzamelbesluit Bbl (o.a. PUR)",
-  "opschrift": null,
-  "ministerie": "Binnenlandse Zaken en Koninkrijksrelaties",
-  "stappen": {
-   "start": "2024-12-19",
-   "eind": "2025-01-30",
-   "ministerraad": "2025-10-10",
-   "voorhang": "2025-10-27",
-   "bijRvS": "2026-07-30",
-   "advies": "2026-08-13"
-  },
-  "datum": "2026-08-13",
-  "adviezen": [
-   "W04.26.00188/I"
-  ],
-  "brieven": [],
-  "sectoren": [],
-  "link": "https://www.internetconsultatie.nl/5301",
-  "kalender": "https://wetgevingskalender.overheid.nl/Regeling/WGK027034"
- },
- {
   "id": "WGK028400",
   "soort": "Wet",
   "titel": "Wet van tot wijziging van de Wet milieubeheer en de Wet op de economische delicten in verband met het opnieuw ordenen van regels over stoffen, producten en afvalstoffen in een kaderregeling voor de transitie naar een circulaire economie (Kaderwet circulaire economie)",
@@ -1295,20 +1064,6 @@
   ],
   "link": null,
   "kalender": "https://wetgevingskalender.overheid.nl/Regeling/WGK028262"
- },
- {
-  "id": "WGK028226",
-  "soort": "Wet",
-  "titel": "Wijziging Wet voorkoming verontreiniging door schepen",
-  "opschrift": "Wijziging Wvvs implementatie Ship Source Pollution richtlijn",
-  "ministerie": "Infrastructuur en Waterstaat",
-  "stappen": {},
-  "datum": "2026-06-30",
-  "adviezen": [],
-  "brieven": [],
-  "sectoren": [],
-  "link": null,
-  "kalender": "https://wetgevingskalender.overheid.nl/Regeling/WGK028226"
  },
  {
   "id": "WGK028430",
@@ -1392,25 +1147,6 @@
   "kalender": "https://wetgevingskalender.overheid.nl/Regeling/WGK013847"
  },
  {
-  "id": "WGK026175",
-  "soort": "Amvb",
-  "titel": "Wijziging van het Besluit kerninstallaties, splijtstoffen en ertsen in verband met de invoeging van bepalingen over de nucleaire veiligheid van kerninstallaties",
-  "opschrift": "Wijziging van het Besluit kerninstallaties, splijtstoffen en ertsen (regels inzake de nucleaire veiligheid van kerninstallaties)",
-  "ministerie": "Infrastructuur en Waterstaat",
-  "stappen": {
-   "start": "2026-02-09",
-   "eind": "2026-03-09"
-  },
-  "datum": "2026-03-09",
-  "adviezen": [],
-  "brieven": [
-   "2026D26010"
-  ],
-  "sectoren": [],
-  "link": "https://www.internetconsultatie.nl/5787",
-  "kalender": "https://wetgevingskalender.overheid.nl/Regeling/WGK026175"
- },
- {
   "id": "WGK028392",
   "soort": "Amvb",
   "titel": "Wijziging van het Kentekenreglement en het RVV 1990 ivm de vaststelling van de emissieklasse van een voertuig op basis van de energiebron en enkele technische wijzigingen",
@@ -1428,57 +1164,6 @@
   ],
   "link": "https://www.internetconsultatie.nl/5328",
   "kalender": "https://wetgevingskalender.overheid.nl/Regeling/WGK028392"
- },
- {
-  "id": "WGK025823",
-  "soort": "Amvb",
-  "titel": "AMvB Gedragscodes voor soortenbescherming",
-  "opschrift": null,
-  "ministerie": "Landbouw, Visserij, Voedselzekerheid en Natuur",
-  "stappen": {
-   "start": "2026-01-05",
-   "eind": "2026-02-16"
-  },
-  "datum": "2026-02-16",
-  "adviezen": [],
-  "brieven": [],
-  "sectoren": [],
-  "link": "https://www.internetconsultatie.nl/5746",
-  "kalender": "https://wetgevingskalender.overheid.nl/Regeling/WGK025823"
- },
- {
-  "id": "WGK026419",
-  "soort": "Wet",
-  "titel": "Wet uitvoering EU-regels infrastructuur alternatieve brandstoffen en enkele andere regels",
-  "opschrift": "Wet uitvoering EU-regels infrastructuur alternatieve brandstoffen en enkele andere regels",
-  "ministerie": "Infrastructuur en Waterstaat",
-  "stappen": {
-   "start": "2025-07-24",
-   "eind": "2026-01-23"
-  },
-  "datum": "2026-01-23",
-  "adviezen": [],
-  "brieven": [],
-  "sectoren": [],
-  "link": "https://www.internetconsultatie.nl/5559",
-  "kalender": "https://wetgevingskalender.overheid.nl/Regeling/WGK026419"
- },
- {
-  "id": "WGK027464",
-  "soort": "Wet",
-  "titel": "Wet versterking Vergunningverlening, Toezicht en Handhaving (VTH)",
-  "opschrift": "Wetsvoorstel ter versterking van de processen van Verlening, Toezicht en Handhaving met betrekking tot omgevingsvergunningen.",
-  "ministerie": "Infrastructuur en Waterstaat",
-  "stappen": {
-   "start": "2025-09-16",
-   "eind": "2026-01-16"
-  },
-  "datum": "2026-01-16",
-  "adviezen": [],
-  "brieven": [],
-  "sectoren": [],
-  "link": "https://www.internetconsultatie.nl/5575",
-  "kalender": "https://wetgevingskalender.overheid.nl/Regeling/WGK027464"
  },
  {
   "id": "WGK028192",
@@ -1602,25 +1287,6 @@
   "kalender": "https://wetgevingskalender.overheid.nl/Regeling/WGK028301"
  },
  {
-  "id": "WGK026652",
-  "soort": "Amvb",
-  "titel": "Wijziging Bbl ivm RED III implementatie",
-  "opschrift": null,
-  "ministerie": "Binnenlandse Zaken en Koninkrijksrelaties",
-  "stappen": {
-   "bijRvS": "2024-12-23",
-   "advies": "2025-02-06"
-  },
-  "datum": "2025-02-06",
-  "adviezen": [
-   "W04.24.00358/I"
-  ],
-  "brieven": [],
-  "sectoren": [],
-  "link": null,
-  "kalender": "https://wetgevingskalender.overheid.nl/Regeling/WGK026652"
- },
- {
   "id": "WGK025721",
   "soort": "Amvb",
   "titel": "Besluit uitgebreide producentenverantwoordelijkheid Luiers en Incontinentiemateriaal",
@@ -1677,22 +1343,5 @@
   ],
   "link": "https://www.internetconsultatie.nl/5064",
   "kalender": "https://wetgevingskalender.overheid.nl/Regeling/WGK026285"
- },
- {
-  "id": "WGK009530",
-  "soort": "Amvb",
-  "titel": "Wijziging Luchthavenbesluit Lelystad",
-  "opschrift": "Wijziging van het luchthavenbesluit Lelystad ivm het herstellen van fouten in de invoergegevens en enkele andere kleine wijzigingen",
-  "ministerie": "Infrastructuur en Waterstaat",
-  "stappen": {
-   "ministerraad": "2018-12-14",
-   "voorhang": "2019-01-11"
-  },
-  "datum": "2019-01-11",
-  "adviezen": [],
-  "brieven": [],
-  "sectoren": [],
-  "link": null,
-  "kalender": "https://wetgevingskalender.overheid.nl/Regeling/WGK009530"
  }
 ]
