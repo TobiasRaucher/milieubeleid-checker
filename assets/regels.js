@@ -495,18 +495,19 @@
     const opKeuze = (keuze) => (soort, x) => !keuze.length || TH.alle[soort](x).some((t) => keuze.includes(t));
     const netBinnen = (vandaag, keuze = []) => gebeurd(vandaag, opKeuze(keuze));
     // past(soort, x): hoort deze zaak of dit stuk erbij
-    // stemmen false: ook een motie waarover is gestemd staat op de dag van indienen (tijdlijn van een Kamerlid)
-    function gebeurd(vandaag, past, stemmen = true) {
+    // lid (tijdlijn van een Kamerlid): ook een motie waarover is gestemd staat op de dag van indienen, en wat het lid meetekende krijgt `mede` en een eigen item
+    function gebeurd(vandaag, past, lid = "") {
+      const isMede = (x) => !!lid && rolVan(x, lid) === "Medeindiener";
       const isDag = (d) => isDatum(d) && d <= vandaag;
       const lijst = (z) => (z.soort === "Amendement" ? "amendementen" : "moties");
       const items = [], ingediend = new Map(), gestemd = new Map();
       for (const z of zaken) {
         if (z.soort === "Wetgeving" || z.soort === "Initiatiefwetgeving") {
-          if (isDag(z.gestartOp) && past("zaak", z)) items.push({ soort: "Wetgeving", datum: z.gestartOp, param: "wetten", n: 1, zaak: z });
+          if (isDag(z.gestartOp) && past("zaak", z)) items.push({ soort: "Wetgeving", datum: z.gestartOp, param: "wetten", n: 1, zaak: z, mede: isMede(z) });
           continue;
         }
         if ((z.soort !== "Motie" && z.soort !== "Amendement") || z.uitslag === "vervangen" || !past("zaak", z)) continue;
-        if (stemmen && z.stemtelling) { // per stemdag, vergadering en soort één item; zonder bekende vergadering elk apart
+        if (!lid && z.stemtelling) { // per stemdag, vergadering en soort één item; zonder bekende vergadering elk apart
           if (!isDag(z.stemtelling.datum)) continue;
           const bij = ingediendBij(z), k = `${z.stemtelling.datum}|${bij?.act?.Nummer || bij?.tekst || z.nummer}|${z.soort}`;
           if (!gestemd.has(k)) { const g = { soort: "Stemming", datum: z.stemtelling.datum, param: lijst(z), n: 0, zaken: [], bij }; gestemd.set(k, g); items.push(g); }
@@ -514,22 +515,22 @@
           continue;
         }
         if (!isDag(z.gestartOp)) continue;
-        const bij = ingediendBij(z), k = `${bij?.act?.Nummer || bij?.tekst || z.gestartOp}|${z.soort}`;
-        if (!ingediend.has(k)) { const g = { soort: "Ingediend", datum: z.gestartOp, param: lijst(z), n: 0, zaken: [], bij }; ingediend.set(k, g); items.push(g); }
+        const bij = ingediendBij(z), mede = isMede(z), k = `${bij?.act?.Nummer || bij?.tekst || z.gestartOp}|${z.soort}|${mede}`;
+        if (!ingediend.has(k)) { const g = { soort: "Ingediend", datum: z.gestartOp, param: lijst(z), n: 0, zaken: [], bij, mede }; ingediend.set(k, g); items.push(g); }
         const g = ingediend.get(k); g.zaken.push(z); g.n++;
       }
-      for (const x of data.stukken || []) if (isDag(x.datum) && past("stuk", x)) items.push({ soort: "Stuk", datum: x.datum, param: rijVan(x)[0], n: 1, stuk: x });
+      for (const x of data.stukken || []) if (isDag(x.datum) && past("stuk", x)) items.push({ soort: "Stuk", datum: x.datum, param: rijVan(x)[0], n: 1, stuk: x, mede: isMede(x) });
       return items.sort(opFeed);
     }
     const opFeed = (a, b) => b.datum.localeCompare(a.datum) || FEED_ORDE[a.soort] - FEED_ORDE[b.soort];
     // Tijdlijn van een thema (keuze: tags of thema's) of een Kamerstukdossier (nr): Net binnen zonder einde, plus wat daar niet in staat: gehouden
     // vergaderingen (geen procedurevergaderingen), stemmingen over wetsvoorstellen, commissieverzoeken en achtergronddocumenten met alle edities
     // (Tobias, 22 dec 2026). Een dossier heeft alleen wat zijn nummer noemt; bij een vergadering is dat de agenda (dossierOpAgenda).
-    // Van een Kamerlid (lid): wat het zelf indiende, op de dag van indienen, en de vergaderingen waar het deelnemer was. Geen stemmingen: de Kamer stemt per fractie.
+    // Van een Kamerlid (lid): wat het indiende of meetekende, op de dag van indienen, en de vergaderingen waar het deelnemer was. Geen stemmingen: de Kamer stemt per fractie.
     function geschiedenis(vandaag, { keuze = [], nr = "", lid = "" }) {
       const [nummer, toevoeging] = nr.split(/-(.+)/), isDag = (d) => isDatum(d) && d <= vandaag;
-      const past = lid ? (_, x) => rolVan(x, lid) === "Indiener" : nr ? (_, x) => MRTags.inDossier(x, nr) : opKeuze(keuze);
-      const items = gebeurd(vandaag, past, !lid);
+      const past = lid ? (_, x) => !!rolVan(x, lid) : nr ? (_, x) => MRTags.inDossier(x, nr) : opKeuze(keuze);
+      const items = gebeurd(vandaag, past, lid);
       for (const i of tijdlijn().vast) {
         if (i.gepland || !isDag(i.datum) || (i.soort !== "vergadering" && i.soort !== "samenvatting") || i.a?.Soort === "Procedurevergadering") continue;
         if (lid ? neemtDeel(i.a, lid) : nr ? i.a && dossierOpAgenda(kamerstukkenVan(i.a), { nummer, toevoeging }) : i.onderwerpen.some((t) => keuze.includes(t))) items.push({ soort: "Vergadering", datum: i.datum, vergadering: i });

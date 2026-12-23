@@ -41,7 +41,7 @@
 
   const KAMERLID_DEF = {
     tab: "kamerleden", titel: "Kamerleden", hint: "Zoek op naam, fractie of commissie", eenheid: "Kamerleden", knopLabel: "Details",
-    voet: "Debatten: gehouden vergaderingen en gesprekken waarbij de Kamer het lid als deelnemer noemt. Moties, amendementen en Kamervragen: als eerste indiener, zonder meegetekende stukken.",
+    voet: "Debatten: gehouden vergaderingen en gesprekken waarbij de Kamer het lid als deelnemer noemt. Moties, amendementen en Kamervragen: als eerste indiener; waar het lid medeindiener (c.s.) is, staat op de eigen pagina.",
     pagina: (l) => lidHref(l), verwijzing: (l) => `${l.volledig} (${nu(l).fractie}), Tweede Kamerlid`,
     // op alfabet, zoals in het bestand
     rijen: () => (S.data.kamerleden || []).filter((l) => l.nu),
@@ -59,7 +59,7 @@
       { filter: "commissie", tdCls: "uitslag", cel: commissieCel },
       getal("Debatten", "debatten", true), getal("Moties", "moties"), getal("Amendementen", "amendementen"), getal("Kamervragen", "vragen"),
       tagKolom(lidTags),
-      { kop: "Laatste", tdCls: "datum", csv: laatste, cel: (l) => (laatste(l) ? fmtKort(laatste(l)) : leegCel(GEEN)) },
+      { kop: "Laatste", tdCls: "datum", csv: laatste, cel: (l) => (laatste(l) ? fmtKort(laatste(l)) : leegCel("Geen eigen stukken of debatten over milieu")) },
     ],
     detail: (l) => `<p>${esc(l.naam)} · ${esc(nu(l).fractie)} · ${kamerlid(l)}</p>
         ${lijstBlok("Commissies", commissies(l).map((c) => esc(c.naam)))}
@@ -68,20 +68,20 @@
   };
   DEFS.push(KAMERLID_DEF);
 
-  // een bestaande tabel met de rol van dit lid in plaats van de kolom Indiener
+  // een bestaande tabel met de rol van dit lid in plaats van de kolom Indiener; is het lid medeindiener (c.s.), dan staat de indiener eronder
   const metRol = (def, id) => {
     const { fractie: _, ...filters } = def.filters, rol = (z) => S.regels.rolVan(z, id);
     return { ...def, filters: { ...filters, rol: { label: "Rol", waarden: (z) => [rol(z)], orde: opVolgorde(["Indiener", "Medeindiener"]), tekst: (v) => esc(v) } },
-      kolommen: def.kolommen.map((k) => (k.filter === "fractie" ? { filter: "rol", tdCls: "indiener", cel: (z) => esc(rol(z)) } : k)) };
+      kolommen: def.kolommen.map((k) => (k.filter === "fractie" ? { filter: "rol", tdCls: "indiener", cel: (z) => `${esc(rol(z))}${rol(z) === "Medeindiener" ? `<span class="cel-staart">${k.cel(z)}</span>` : ""}` } : k)) };
   };
   const defVan = (tab) => DEFS.find((d) => d.tab === tab);
   function onderdelen(id) {
     const debat = defVan("debatten"), gesprek = defVan("gesprekken"), van = (a) => (isDebat(a) && debat.rijen().includes(a) ? debat : gesprek);
     const diende = (z) => !!S.regels.rolVan(z, id);
     return [
-      { param: "moties", label: "Moties", rol: true, def: metRol(motieDef("moties"), id), past: diende },
-      { param: "amendementen", label: "Amendementen", rol: true, def: metRol(motieDef("amendementen"), id), past: diende },
-      { param: "kamervragen", label: "Kamervragen", rol: true, def: metRol(defVan("vragen"), id), past: (r) => diende(r.vraag || r) },
+      { param: "moties", label: "Moties", def: metRol(motieDef("moties"), id), past: diende },
+      { param: "amendementen", label: "Amendementen", def: metRol(motieDef("amendementen"), id), past: diende },
+      { param: "kamervragen", label: "Kamervragen", def: metRol(defVan("vragen"), id), past: (r) => diende(r.vraag || r) },
       { param: "wetten", label: "Wetsvoorstellen", def: WET_DEF, past: diende },
       { param: "debatten", label: "Debatten", def: { ...debat, rijen: () => S.regels.lidWerk(id).debatten.map((i) => i.x), pagina: (a) => itemHref(van(a), a), detail: (a) => van(a).detail(a) }, past: () => true },
       { param: "toezeggingen", label: "Toezeggingen", def: defVan("toezeggingen"), past: (t) => (t.aan || []).some((i) => S.regels.lidVan(i)?.id === id) },
@@ -98,8 +98,7 @@
       ${l.commissies.length ? `<p class="wp-meta"><span>Commissies: ${esc(namen(l))}</span></p>` : ""}
       ${l.fracties.length > 1 ? `<p class="wp-meta"><span>Eerder: ${eerder(l).join(", ")}</span></p>` : ""}`;
     if (!tabs.length) return `${kop}<p>${GEEN}</p>`;
-    // een tab met rollen opent op wat het lid zelf indiende, zodat het aantal klopt met de tabel
-    const href = (o) => lidHref(l, `?type=${o.param}${o.rol && o.rijen.some((z) => S.regels.rolVan(z.vraag || z, id) === "Indiener") ? "&rol=Indiener" : ""}`);
+    const href = (o) => lidHref(l, `?type=${o.param}`);
     const schak = `<nav class="schakelaar" aria-label="Onderdelen van dit Kamerlid"><a href="${esc(lidHref(l))}"${actief ? "" : ' aria-current="page"'}>Tijdlijn</a>${tabs.map((o) => `<a href="${esc(href(o))}"${o === actief ? ' aria-current="page"' : ""}>${esc(o.label)}</a>`).join("")}</nav>`;
     if (!actief) return tijdlijn(kop, schak, { lid: id });
     return tabelPagina({ ...actief.def, rijen: () => actief.rijen, adres: `kamerleden/${encodeURIComponent(id)}`, vast: `type=${actief.param}` }, kop, "", "Zoeken", schak);

@@ -152,7 +152,7 @@ Filters, zoekterm en volgorde staan in de URL. Regels: DESIGN.md, "Tables".
 - Wie wat deed staat in `regels.js`: `lidVan({ naam, fractie })` zoekt op voorletters en achternaam (`lidSleutel()` in tags.js, zelfde regel als `sleutel()` in de pipeline), nooit op achternaam alleen; zonder fractie is het
   een bewindspersoon. `lidWerk(id)` telt wat het lid als eerste indiende (geen meegetekende stukken, geen vervangen moties en amendementen) en gehouden vergaderingen waar het deelnemer was. `rolVan()`: Indiener of Medeindiener.
 - Pagina per lid (`#kamerleden/<nummer>`, `lidPagina()`): Tijdlijn (`geschiedenis(vandaag, { lid })`) en alleen tabs met inhoud, met de tabellen van de lijstpagina's (`onderdelen()`); bij Moties, Amendementen en Kamervragen
-  staat Rol in plaats van Indiener, en de tab opent op Indiener. Een vertrokken lid houdt zijn pagina ("Kamerlid tot ...") maar staat niet in de tabel.
+  staat Rol in plaats van Indiener. Tabs en tijdlijn tonen ook waar het lid medeindiener is (de namen achter "c.s.", niet wie voor stemde; Tobias, 23 dec 2026), herkenbaar als Medeindiener met de indiener eronder en "mede ingediend" (`mede`); de getallen in de tabel tellen alleen eigen stukken. Een vertrokken lid houdt zijn pagina ("Kamerlid tot ...") maar staat niet in de tabel.
 - Links: `naamFractie()` in kern.js geeft html met een link naar het lid (uitgeklapte rijen, pagina van een motie of wetsvoorstel, deelnemers); titels in lijsten krijgen er geen.
 
 ## Position papers (`#positionpapers`, sinds 12 dec 2026)

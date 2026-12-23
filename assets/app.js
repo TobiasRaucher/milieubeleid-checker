@@ -330,16 +330,16 @@
     // klapt uit tot de moties of amendementen zelf (Tobias, 2 dec 2026); onderaan de link naar precies die rijen in de tabel
     // zonder stemdag of "nog niet gestemd" per motie als dat al in de kop staat (Tobias, 16 dec 2026);
     // met de eerstvolgende stemming zolang die nog moet komen (Tobias, 11 dec 2026)
-    Ingediend: ({ zaken, bij, datum, param, n }, slug) => klapLi(param, datum, feedMeta(esc(ingediendNaam(bij))) + feedMeta(standTekst(stemmingOp(zaken))), `${aantal(param, n)} ingediend`, motieBlok(zaken, param, slug, stemmingOp(zaken))),
+    Ingediend: ({ zaken, bij, datum, param, n, mede }, slug) => klapLi(param, datum, feedMeta(esc(ingediendNaam(bij))) + feedMeta(standTekst(stemmingOp(zaken))), `${aantal(param, n)} ${mede ? "mede ingediend" : "ingediend"}`, motieBlok(zaken, param, slug, stemmingOp(zaken))),
     // brieven en antwoorden: welke bewindspersoon (Tobias, 16 dec 2026). Kamervragen: aan welk ministerie, en wie ze stelde (achternaam en fractie, zoals in de tabel)
-    Stuk: ({ stuk: x, datum }, slug) => {
+    Stuk: ({ stuk: x, datum, mede }, slug) => {
       const dossier = (x.dossiers || [])[0], antwoord = /^Antwoord/.test(x.soort);
       const wie = isVraag(x) ? feedMeta(vragenstellerKort({ indieners: x.indieners || [] }))
         : feedMeta(x.ondertekenaar && `${esc((x.functie || "").split(" ")[0])} ${esc(MRTags.achternaam(x.ondertekenaar))}`)
           + feedMeta(dossier && `<span class="mono">${esc(x.kamerstuk || dossier.nummer)}</span> ${esc(dossier.titel || "")}`);
       // Kamervragen "aan KGG", Kamerbrieven en antwoorden "van KGG" (Tobias, 11 dec 2026)
       const richting = isVraag(x) ? "aan " : antwoord || x.soort === "Brief regering" ? "van " : "";
-      return feedLi(antwoord ? "Antwoord" : stukSoort(x), datum, feedMeta(x.ministerie ? richting + minKort(x.ministerie) : "ministerie onbekend") + wie, x.onderwerp || x.titel, stukHref(x, slug));
+      return feedLi(antwoord ? "Antwoord" : stukSoort(x), datum, feedMeta(x.ministerie ? richting + minKort(x.ministerie) : "ministerie onbekend") + wie + feedMeta(mede && "Medeindiener"), x.onderwerp || x.titel, stukHref(x, slug));
     },
     // de vier soorten hieronder staan alleen in de tijdlijn (S.regels.geschiedenis)
     Vergadering: ({ vergadering: i, datum }, slug) => feedLi(i.type, datum, feedMeta(esc(i.commissie)) + feedMeta(i.samHier && "Met samenvatting"), i.titel, `#agenda/${encodeURIComponent(i.id)}${slug ? `?onderwerp=${esc(slug)}` : ""}`),
@@ -347,7 +347,7 @@
     Verzoek: ({ verzoek: v, datum }, slug) => feedLi("Commissievraag", datum, feedMeta(v.ministeries[0] ? `aan ${minKort(v.ministeries[0])}` : ""), MRTags.verzoekTitel(v), lijstHref("kamervragen", v.id, slug)),
     Achtergrond: ({ doc: d, rij, datum }) => feedLi(MRTags.kerndocSoort(d), datum, feedMeta(esc(d.uitgever || "")), d.titel, `#kerndocumenten/${rij.groep}?open=${encodeURIComponent(rij.id)}`),
     Woo: ({ woo: x, datum }, slug) => feedLi("Woo-besluit", datum, feedMeta(esc(x.ministerie)), wooTitel(x), lijstHref("woo", x.id, slug)),
-    Wetgeving: ({ zaak: z, datum }) => feedLi("Wetsvoorstel", datum, feedMeta(wetVan(z)) + kamerstukMeta(z), z.titel || z.onderwerp, wetHref(z)),
+    Wetgeving: ({ zaak: z, datum, mede }) => feedLi("Wetsvoorstel", datum, feedMeta(wetVan(z)) + kamerstukMeta(z) + feedMeta(mede && "Medeindiener"), z.titel || z.onderwerp, wetHref(z)),
   };
   // slug en keuze: alleen items met dit thema of de gekozen tags (themapagina); zonder slug alles (voorpagina). De rode lijn staat boven het eerste item van vóór
   // NIEUW_VANAF; wat daarna nog nieuw is maar na de eerste tien valt, telt de laatste regel op per lijstpagina (Tobias, 2 dec 2026)
