@@ -76698,6 +76698,175 @@
   "vervolg": []
  },
  {
+  "id": "06d933e1-2ffc-4b13-90a5-645989988ee9",
+  "nummer": "2026Z19655",
+  "soort": "Motie",
+  "titel": "Vaststelling van de begrotingsstaten van Koninkrijksrelaties (IV) en het BES-fonds (H) voor het jaar 2027",
+  "onderwerp": "Motie van het lid Van Brenk over een gezondheidscheck aanbieden aan omwonenden van Selibon ",
+  "citeertitel": null,
+  "gestartOp": "2026-09-23",
+  "vergaderjaar": "2026-2027",
+  "afgedaan": true,
+  "kabinetsappreciatie": "Ontraden",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 37020,
+    "toevoeging": "IV",
+    "titel": "Vaststelling van de begrotingsstaten van Koninkrijksrelaties (IV) en het BES-fonds (H) voor het jaar 2027"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "C.M. van Brenk",
+    "fractie": "50PLUS",
+    "relatie": "Indiener"
+   }
+  ],
+  "ministerie": null,
+  "besluiten": [
+   {
+    "soort": "Stemmen - verworpen",
+    "tekst": "Verworpen.",
+    "stemmingssoort": "Met handopsteken",
+    "datum": "2026-09-29",
+    "stemmen": [
+     {
+      "fractie": "SGP",
+      "naam": "SGP",
+      "soort": "Tegen",
+      "zetels": 3
+     },
+     {
+      "fractie": "ChristenUnie",
+      "naam": "ChristenUnie",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "BBB",
+      "naam": "BBB",
+      "soort": "Tegen",
+      "zetels": 3
+     },
+     {
+      "fractie": "VVD",
+      "naam": "VVD",
+      "soort": "Tegen",
+      "zetels": 22
+     },
+     {
+      "fractie": "PRO",
+      "naam": "PRO",
+      "soort": "Voor",
+      "zetels": 20
+     },
+     {
+      "fractie": "JA21",
+      "naam": "JA21",
+      "soort": "Tegen",
+      "zetels": 9
+     },
+     {
+      "fractie": "FVD",
+      "naam": "FVD",
+      "soort": "Tegen",
+      "zetels": 7
+     },
+     {
+      "fractie": "DENK",
+      "naam": "DENK",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "Groep Markuszower",
+      "naam": "Groep Markuszower",
+      "soort": "Tegen",
+      "zetels": 7
+     },
+     {
+      "fractie": "PVV",
+      "naam": "PVV",
+      "soort": "Tegen",
+      "zetels": 19
+     },
+     {
+      "fractie": "CDA",
+      "naam": "CDA",
+      "soort": "Tegen",
+      "zetels": 18
+     },
+     {
+      "fractie": "PvdD",
+      "naam": "PvdD",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "D66",
+      "naam": "D66",
+      "soort": "Tegen",
+      "zetels": 26
+     },
+     {
+      "fractie": "Volt",
+      "naam": "Volt",
+      "soort": "Voor",
+      "zetels": 1
+     },
+     {
+      "fractie": "SP",
+      "naam": "SP",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "50PLUS",
+      "naam": "50PLUS",
+      "soort": "Voor",
+      "zetels": 2
+     },
+     {
+      "fractie": "Keijzer",
+      "naam": "Keijzer",
+      "soort": "Tegen",
+      "zetels": 1
+     }
+    ]
+   },
+   {
+    "soort": "Ingediend",
+    "tekst": "Ingediend",
+    "stemmingssoort": null,
+    "datum": "2026-09-23",
+    "stemmen": []
+   }
+  ],
+  "uitslag": "verworpen",
+  "stemtelling": {
+   "voor": 35,
+   "tegen": 115,
+   "datum": "2026-09-29"
+  },
+  "sectoren": [
+   "circulair-vervuiling"
+  ],
+  "document": "2026D45532",
+  "docId": "60fe1742-10b4-42ef-aadc-576eb14f81ca",
+  "bestand": "PDF",
+  "volgnummer": 4,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z19655&did=2026D45532",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z19655",
+  "ingediendBij": {
+   "Nummer": "2026A06454",
+   "Soort": "Plenair debat (tweeminutendebat)",
+   "Onderwerp": "Tweeminutendebat Caribisch Nederland VWS (CD 9/9)",
+   "Datum": "2026-09-23T11:00:00+02:00",
+   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A06454"
+  }
+ },
+ {
   "id": "a0b3dbea-8f5d-4995-912d-649f822b4509",
   "nummer": "2026Z19771",
   "soort": "Motie",
@@ -87009,6 +87178,176 @@
   }
  },
  {
+  "id": "5f13fb74-1ea2-4957-990c-c8bd87f895ab",
+  "nummer": "2026Z18461",
+  "soort": "Motie",
+  "titel": "Toepassing van de Wet open overheid",
+  "onderwerp": "Motie van het lid Flach over het beoordelingskader voor het aanmerken van gegevens van individuele bedrijven als directe emissiegegevens in de zin van de Wet open overheid ",
+  "citeertitel": null,
+  "gestartOp": "2026-09-09",
+  "vergaderjaar": "2025-2026",
+  "afgedaan": true,
+  "kabinetsappreciatie": "Oordeel Kamer",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 32802,
+    "toevoeging": null,
+    "titel": "Toepassing van de Wet open overheid"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "A.J. Flach",
+    "fractie": "SGP",
+    "relatie": "Indiener"
+   }
+  ],
+  "ministerie": null,
+  "besluiten": [
+   {
+    "soort": "Stemmen - aangenomen",
+    "tekst": "Aangenomen.",
+    "stemmingssoort": "Met handopsteken",
+    "datum": "2026-09-22",
+    "stemmen": [
+     {
+      "fractie": "PvdD",
+      "naam": "PvdD",
+      "soort": "Tegen",
+      "zetels": 3
+     },
+     {
+      "fractie": "PVV",
+      "naam": "PVV",
+      "soort": "Voor",
+      "zetels": 19
+     },
+     {
+      "fractie": "CDA",
+      "naam": "CDA",
+      "soort": "Voor",
+      "zetels": 18
+     },
+     {
+      "fractie": "D66",
+      "naam": "D66",
+      "soort": "Voor",
+      "zetels": 26
+     },
+     {
+      "fractie": "50PLUS",
+      "naam": "50PLUS",
+      "soort": "Voor",
+      "zetels": 2
+     },
+     {
+      "fractie": "Groep Markuszower",
+      "naam": "Groep Markuszower",
+      "soort": "Voor",
+      "zetels": 7
+     },
+     {
+      "fractie": "ChristenUnie",
+      "naam": "ChristenUnie",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "SP",
+      "naam": "SP",
+      "soort": "Tegen",
+      "zetels": 3
+     },
+     {
+      "fractie": "FVD",
+      "naam": "FVD",
+      "soort": "Voor",
+      "zetels": 7
+     },
+     {
+      "fractie": "BBB",
+      "naam": "BBB",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "Keijzer",
+      "naam": "Keijzer",
+      "soort": "Voor",
+      "zetels": 1
+     },
+     {
+      "fractie": "PRO",
+      "naam": "PRO",
+      "soort": "Tegen",
+      "zetels": 20
+     },
+     {
+      "fractie": "JA21",
+      "naam": "JA21",
+      "soort": "Voor",
+      "zetels": 9
+     },
+     {
+      "fractie": "SGP",
+      "naam": "SGP",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "VVD",
+      "naam": "VVD",
+      "soort": "Voor",
+      "zetels": 22
+     },
+     {
+      "fractie": "Volt",
+      "naam": "Volt",
+      "soort": "Tegen",
+      "zetels": 1
+     },
+     {
+      "fractie": "DENK",
+      "naam": "DENK",
+      "soort": "Tegen",
+      "zetels": 3
+     }
+    ]
+   },
+   {
+    "soort": "Ingediend",
+    "tekst": "Ingediend",
+    "stemmingssoort": null,
+    "datum": "2026-09-09",
+    "stemmen": []
+   }
+  ],
+  "uitslag": "aangenomen",
+  "stemtelling": {
+   "voor": 120,
+   "tegen": 30,
+   "datum": "2026-09-22"
+  },
+  "sectoren": [
+   "circulair-vervuiling"
+  ],
+  "document": "2026D42289",
+  "docId": "ad514387-5ce7-4bc9-a8cf-4a21f2b2705d",
+  "bestand": "PDF",
+  "volgnummer": 155,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z18461&did=2026D42289",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z18461",
+  "ingediendBij": {
+   "Nummer": "2026A05043",
+   "Soort": "Plenair debat (tweeminutendebat)",
+   "Onderwerp": "Tweeminutendebat Wet open overheid (CD 11/6)",
+   "Datum": "2026-09-09T17:10:00+02:00",
+   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A05043"
+  },
+  "vervolg": []
+ },
+ {
   "id": "06df4c95-4dbf-497e-a8aa-cb87aa50ad7c",
   "nummer": "2026Z18473",
   "soort": "Motie",
@@ -96506,6 +96845,175 @@
     "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z25862&did=2026D59896"
    }
   ]
+ },
+ {
+  "id": "9230bd0d-46ff-4ba1-ad47-87117d3a5dcf",
+  "nummer": "2026Z17604",
+  "soort": "Motie",
+  "titel": "Toepassing van de Wet open overheid",
+  "onderwerp": "Motie van het lid Van der Plas over niet zonder wettelijke verplichting emissiegegevens van bedrijven inwinnen en emissiegegevens zonder bewaarplicht waar mogelijk vernietigen",
+  "citeertitel": null,
+  "gestartOp": "2026-09-01",
+  "vergaderjaar": "2025-2026",
+  "afgedaan": true,
+  "kabinetsappreciatie": "Overbodig",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 32802,
+    "toevoeging": null,
+    "titel": "Toepassing van de Wet open overheid"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "C.A.M. van der Plas",
+    "fractie": "BBB",
+    "relatie": "Indiener"
+   }
+  ],
+  "ministerie": null,
+  "besluiten": [
+   {
+    "soort": "Ingediend",
+    "tekst": "Ingediend",
+    "stemmingssoort": null,
+    "datum": "2026-09-01",
+    "stemmen": []
+   },
+   {
+    "soort": "Stemmen - verworpen",
+    "tekst": "Verworpen.",
+    "stemmingssoort": "Met handopsteken",
+    "datum": "2026-09-08",
+    "stemmen": [
+     {
+      "fractie": "Groep Markuszower",
+      "naam": "Groep Markuszower",
+      "soort": "Voor",
+      "zetels": 7
+     },
+     {
+      "fractie": "JA21",
+      "naam": "JA21",
+      "soort": "Voor",
+      "zetels": 9
+     },
+     {
+      "fractie": "Keijzer",
+      "naam": "Keijzer",
+      "soort": "Voor",
+      "zetels": 1
+     },
+     {
+      "fractie": "ChristenUnie",
+      "naam": "ChristenUnie",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "D66",
+      "naam": "D66",
+      "soort": "Tegen",
+      "zetels": 26
+     },
+     {
+      "fractie": "CDA",
+      "naam": "CDA",
+      "soort": "Tegen",
+      "zetels": 18
+     },
+     {
+      "fractie": "50PLUS",
+      "naam": "50PLUS",
+      "soort": "Tegen",
+      "zetels": 2
+     },
+     {
+      "fractie": "Volt",
+      "naam": "Volt",
+      "soort": "Tegen",
+      "zetels": 1
+     },
+     {
+      "fractie": "PVV",
+      "naam": "PVV",
+      "soort": "Voor",
+      "zetels": 19
+     },
+     {
+      "fractie": "DENK",
+      "naam": "DENK",
+      "soort": "Tegen",
+      "zetels": 3
+     },
+     {
+      "fractie": "PRO",
+      "naam": "PRO",
+      "soort": "Tegen",
+      "zetels": 20
+     },
+     {
+      "fractie": "VVD",
+      "naam": "VVD",
+      "soort": "Tegen",
+      "zetels": 22
+     },
+     {
+      "fractie": "SP",
+      "naam": "SP",
+      "soort": "Tegen",
+      "zetels": 3
+     },
+     {
+      "fractie": "SGP",
+      "naam": "SGP",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "BBB",
+      "naam": "BBB",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "FVD",
+      "naam": "FVD",
+      "soort": "Voor",
+      "zetels": 7
+     },
+     {
+      "fractie": "PvdD",
+      "naam": "PvdD",
+      "soort": "Tegen",
+      "zetels": 3
+     }
+    ]
+   }
+  ],
+  "uitslag": "verworpen",
+  "stemtelling": {
+   "voor": 52,
+   "tegen": 98,
+   "datum": "2026-09-08"
+  },
+  "sectoren": [
+   "circulair-vervuiling"
+  ],
+  "document": "2026D40286",
+  "docId": "5c3b75ef-e410-493e-8b29-e9182d5d914d",
+  "bestand": "PDF",
+  "volgnummer": 150,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z17604&did=2026D40286",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z17604",
+  "ingediendBij": {
+   "Nummer": "2026A05045",
+   "Soort": "Plenair debat (tweeminutendebat)",
+   "Onderwerp": "Tweeminutendebat Zienswijzeprocedure Woo-verzoeken emissiegegevens (32802-146)",
+   "Datum": "2026-09-01T16:20:00+02:00",
+   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A05045"
+  }
  },
  {
   "id": "17ea25b9-824f-4064-ae39-353bc4baa76d",
@@ -219318,6 +219826,183 @@
   ]
  },
  {
+  "id": "b9d377da-9a7a-4b01-aa0c-a794a8ecf8db",
+  "nummer": "2026Z01909",
+  "soort": "Motie",
+  "titel": "Dierziektebeleid",
+  "onderwerp": "Motie van het lid Kostić over woningbouw en volksgezondheid prioriteren boven de intensieve geitenhouderij",
+  "citeertitel": null,
+  "gestartOp": "2026-01-29",
+  "vergaderjaar": "2025-2026",
+  "afgedaan": true,
+  "kabinetsappreciatie": "Ontijdig",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 29683,
+    "toevoeging": null,
+    "titel": "Dierziektebeleid"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "I. Kostić",
+    "fractie": "PvdD",
+    "relatie": "Indiener"
+   }
+  ],
+  "ministerie": null,
+  "besluiten": [
+   {
+    "soort": "Ingediend",
+    "tekst": "Ingediend",
+    "stemmingssoort": null,
+    "datum": "2026-01-29",
+    "stemmen": []
+   },
+   {
+    "soort": "Stemmen - aangenomen",
+    "tekst": "Aangenomen.",
+    "stemmingssoort": "Met handopsteken",
+    "datum": "2026-02-04",
+    "stemmen": [
+     {
+      "fractie": "VVD",
+      "naam": "VVD",
+      "soort": "Tegen",
+      "zetels": 22
+     },
+     {
+      "fractie": "GroenLinks-PvdA",
+      "naam": "GroenLinks-PvdA",
+      "soort": "Voor",
+      "zetels": 20
+     },
+     {
+      "fractie": "BBB",
+      "naam": "BBB",
+      "soort": "Tegen",
+      "zetels": 4
+     },
+     {
+      "fractie": "Groep Markuszower",
+      "naam": "Groep Markuszower",
+      "soort": "Tegen",
+      "zetels": 7
+     },
+     {
+      "fractie": "SGP",
+      "naam": "SGP",
+      "soort": "Tegen",
+      "zetels": 3
+     },
+     {
+      "fractie": "SP",
+      "naam": "SP",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "DENK",
+      "naam": "DENK",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "PvdD",
+      "naam": "PvdD",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "50PLUS",
+      "naam": "50PLUS",
+      "soort": "Tegen",
+      "zetels": 2
+     },
+     {
+      "fractie": "CDA",
+      "naam": "CDA",
+      "soort": "Tegen",
+      "zetels": 18
+     },
+     {
+      "fractie": "D66",
+      "naam": "D66",
+      "soort": "Voor",
+      "zetels": 26
+     },
+     {
+      "fractie": "Volt",
+      "naam": "Volt",
+      "soort": "Voor",
+      "zetels": 1
+     },
+     {
+      "fractie": "JA21",
+      "naam": "JA21",
+      "soort": "Tegen",
+      "zetels": 9
+     },
+     {
+      "fractie": "FVD",
+      "naam": "FVD",
+      "soort": "Tegen",
+      "zetels": 7
+     },
+     {
+      "fractie": "PVV",
+      "naam": "PVV",
+      "soort": "Voor",
+      "zetels": 19
+     },
+     {
+      "fractie": "ChristenUnie",
+      "naam": "ChristenUnie",
+      "soort": "Voor",
+      "zetels": 3
+     }
+    ]
+   }
+  ],
+  "uitslag": "aangenomen",
+  "stemtelling": {
+   "voor": 78,
+   "tegen": 72,
+   "datum": "2026-02-04"
+  },
+  "sectoren": [
+   "circulair-vervuiling"
+  ],
+  "document": "2026D04369",
+  "docId": "e4075cd9-929c-422b-bffa-50e7bc239d87",
+  "bestand": "PDF",
+  "volgnummer": 320,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z01909&did=2026D04369",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z01909",
+  "ingediendBij": {
+   "Nummer": "2026A00396",
+   "Soort": "Plenair debat (tweeminutendebat)",
+   "Onderwerp": "Tweeminutendebat Zoönosen en dierziekten (CD 14/1)",
+   "Datum": "2026-01-29T17:00:00+01:00",
+   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A00396"
+  },
+  "vervolg": [
+   {
+    "id": "2026D26610",
+    "datum": "2026-06-02",
+    "titel": "Antwoorden op vragen commissie over de antwoorden VGO-onderzoekers naar aanleiding van Gezondheidsraadadvies over gezondheidsrisico’s voor omwonenden van geitenhouderijen (Kamerstuk 28973-297)",
+    "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z11671&did=2026D26610"
+   },
+   {
+    "id": "2026D36315",
+    "datum": "2026-07-10",
+    "titel": "Maatregelenpakket Geitenhouderijen en gezondheid omwonenden",
+    "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z16068&did=2026D36315"
+   }
+  ]
+ },
+ {
   "id": "0578f38f-7067-4f6a-93e9-c6f297b1d3d8",
   "nummer": "2026Z01905",
   "soort": "Motie",
@@ -224710,7 +225395,7 @@
    "datum": "2026-01-22"
   },
   "sectoren": [
-   "natuur-stikstof-landbouw"
+   "water-adaptatie"
   ],
   "document": "2026D02602",
   "docId": "6765a435-ef05-4c51-bb78-466c82fe1a40",
@@ -225908,6 +226593,174 @@
   "volgnummer": 27,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z00572&did=2026D01358",
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z00572"
+ },
+ {
+  "id": "39b4234f-1545-4004-a2e4-517da80d30f3",
+  "nummer": "2026Z00657",
+  "soort": "Motie",
+  "titel": "Vaststelling van de begrotingsstaat voor Buitenlandse Handel en Ontwikkelingshulp (XVII) voor het jaar 2026",
+  "onderwerp": "Motie van de leden Teunissen en Dobbe over een jaarlijkse rapportage over de Nederlandse ontbossingsvoetafdruk",
+  "citeertitel": null,
+  "gestartOp": "2026-01-15",
+  "vergaderjaar": "2025-2026",
+  "afgedaan": true,
+  "kabinetsappreciatie": "Ontraden",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 36800,
+    "toevoeging": "XVII",
+    "titel": "Vaststelling van de begrotingsstaat voor Buitenlandse Handel en Ontwikkelingshulp (XVII) voor het jaar 2026"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "S.E.M. Dobbe",
+    "fractie": "SP",
+    "relatie": "Medeindiener"
+   },
+   {
+    "naam": "C. Teunissen",
+    "fractie": "PvdD",
+    "relatie": "Indiener"
+   }
+  ],
+  "ministerie": null,
+  "besluiten": [
+   {
+    "soort": "Ingediend",
+    "tekst": "Ingediend",
+    "stemmingssoort": null,
+    "datum": "2026-01-15",
+    "stemmen": []
+   },
+   {
+    "soort": "Stemmen - verworpen",
+    "tekst": "Verworpen.",
+    "stemmingssoort": "Met handopsteken",
+    "datum": "2026-01-20",
+    "stemmen": [
+     {
+      "fractie": "SGP",
+      "naam": "SGP",
+      "soort": "Tegen",
+      "zetels": 3
+     },
+     {
+      "fractie": "FVD",
+      "naam": "FVD",
+      "soort": "Tegen",
+      "zetels": 7
+     },
+     {
+      "fractie": "JA21",
+      "naam": "JA21",
+      "soort": "Tegen",
+      "zetels": 9
+     },
+     {
+      "fractie": "PVV",
+      "naam": "PVV",
+      "soort": "Tegen",
+      "zetels": 19
+     },
+     {
+      "fractie": "SP",
+      "naam": "SP",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "Volt",
+      "naam": "Volt",
+      "soort": "Voor",
+      "zetels": 1
+     },
+     {
+      "fractie": "CDA",
+      "naam": "CDA",
+      "soort": "Tegen",
+      "zetels": 18
+     },
+     {
+      "fractie": "BBB",
+      "naam": "BBB",
+      "soort": "Tegen",
+      "zetels": 4
+     },
+     {
+      "fractie": "VVD",
+      "naam": "VVD",
+      "soort": "Tegen",
+      "zetels": 22
+     },
+     {
+      "fractie": "D66",
+      "naam": "D66",
+      "soort": "Voor",
+      "zetels": 26
+     },
+     {
+      "fractie": "GroenLinks-PvdA",
+      "naam": "GroenLinks-PvdA",
+      "soort": "Voor",
+      "zetels": 20
+     },
+     {
+      "fractie": "ChristenUnie",
+      "naam": "ChristenUnie",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "50PLUS",
+      "naam": "50PLUS",
+      "soort": "Tegen",
+      "zetels": 2
+     },
+     {
+      "fractie": "Groep Markuszower",
+      "naam": "Groep Markuszower",
+      "soort": "Tegen",
+      "zetels": 7
+     },
+     {
+      "fractie": "DENK",
+      "naam": "DENK",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "PvdD",
+      "naam": "PvdD",
+      "soort": "Voor",
+      "zetels": 3
+     }
+    ]
+   }
+  ],
+  "uitslag": "verworpen",
+  "stemtelling": {
+   "voor": 59,
+   "tegen": 91,
+   "datum": "2026-01-20"
+  },
+  "sectoren": [
+   "natuur-stikstof-landbouw"
+  ],
+  "document": "2026D01504",
+  "docId": "06430f2d-d38f-4210-8328-10b023a589de",
+  "bestand": "PDF",
+  "volgnummer": 48,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z00657&did=2026D01504",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z00657",
+  "ingediendBij": {
+   "Nummer": "2026A00026",
+   "Soort": "Plenair debat (wetgeving)",
+   "Onderwerp": "Begroting Buitenlandse Handel en Ontwikkelingshulp (36800-XVII) voortzetting",
+   "Datum": "2026-01-15T15:00:00+01:00",
+   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A00026"
+  }
  },
  {
   "id": "273d8608-ad60-4238-9649-d8cf746bc949",
@@ -227164,6 +228017,161 @@
   "tkLink": null,
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z00285",
   "debatten": []
+ },
+ {
+  "id": "d614846c-6db4-48a2-bfe6-1f027dd0b6c1",
+  "nummer": "2026Z00155",
+  "soort": "Amendement",
+  "titel": "Vaststelling van de begrotingsstaat voor Buitenlandse Handel en Ontwikkelingshulp (XVII) voor het jaar 2026",
+  "onderwerp": "Amendement van het lid Dassen over verhoging van de financiële bijdrage voor het stoppen van ontbossing in 2026",
+  "citeertitel": null,
+  "gestartOp": "2026-01-08",
+  "vergaderjaar": "2025-2026",
+  "afgedaan": true,
+  "kabinetsappreciatie": "Ontraden",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 36800,
+    "toevoeging": "XVII",
+    "titel": "Vaststelling van de begrotingsstaat voor Buitenlandse Handel en Ontwikkelingshulp (XVII) voor het jaar 2026"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "L.A.J.M. Dassen",
+    "fractie": "Volt",
+    "relatie": "Indiener"
+   }
+  ],
+  "ministerie": null,
+  "besluiten": [
+   {
+    "soort": "Stemmen - verworpen",
+    "tekst": "Verworpen.",
+    "stemmingssoort": "Met handopsteken",
+    "datum": "2026-03-24",
+    "stemmen": [
+     {
+      "fractie": "BBB",
+      "naam": "BBB",
+      "soort": "Tegen",
+      "zetels": 3
+     },
+     {
+      "fractie": "D66",
+      "naam": "D66",
+      "soort": "Tegen",
+      "zetels": 26
+     },
+     {
+      "fractie": "SGP",
+      "naam": "SGP",
+      "soort": "Tegen",
+      "zetels": 3
+     },
+     {
+      "fractie": "VVD",
+      "naam": "VVD",
+      "soort": "Tegen",
+      "zetels": 22
+     },
+     {
+      "fractie": "CDA",
+      "naam": "CDA",
+      "soort": "Tegen",
+      "zetels": 18
+     },
+     {
+      "fractie": "Groep Markuszower",
+      "naam": "Groep Markuszower",
+      "soort": "Tegen",
+      "zetels": 7
+     },
+     {
+      "fractie": "SP",
+      "naam": "SP",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "FVD",
+      "naam": "FVD",
+      "soort": "Tegen",
+      "zetels": 7
+     },
+     {
+      "fractie": "50PLUS",
+      "naam": "50PLUS",
+      "soort": "Voor",
+      "zetels": 2
+     },
+     {
+      "fractie": "PvdD",
+      "naam": "PvdD",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "PVV",
+      "naam": "PVV",
+      "soort": "Tegen",
+      "zetels": 19
+     },
+     {
+      "fractie": "GroenLinks-PvdA",
+      "naam": "GroenLinks-PvdA",
+      "soort": "Voor",
+      "zetels": 20
+     },
+     {
+      "fractie": "DENK",
+      "naam": "DENK",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "Volt",
+      "naam": "Volt",
+      "soort": "Voor",
+      "zetels": 1
+     },
+     {
+      "fractie": "JA21",
+      "naam": "JA21",
+      "soort": "Tegen",
+      "zetels": 9
+     },
+     {
+      "fractie": "Keijzer",
+      "naam": "Keijzer",
+      "soort": "Tegen",
+      "zetels": 1
+     },
+     {
+      "fractie": "ChristenUnie",
+      "naam": "ChristenUnie",
+      "soort": "Voor",
+      "zetels": 3
+     }
+    ]
+   }
+  ],
+  "uitslag": "verworpen",
+  "stemtelling": {
+   "voor": 35,
+   "tegen": 115,
+   "datum": "2026-03-24"
+  },
+  "sectoren": [
+   "natuur-stikstof-landbouw"
+  ],
+  "document": "2026D00353",
+  "docId": "ebfd34ff-a836-42f4-8ff5-0e8d4b43a68b",
+  "bestand": "PDF",
+  "volgnummer": 18,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z00155&did=2026D00353",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z00155"
  },
  {
   "id": "8aa4345b-74ed-4664-84c2-761e02fdb800",
@@ -232045,6 +233053,194 @@
   "ingediendBij": null
  },
  {
+  "id": "dd11796e-1135-4ea7-b89d-f298bc1079f1",
+  "nummer": "2025Z22486",
+  "soort": "Motie",
+  "titel": "Vaststelling van de begrotingsstaten van Koninkrijksrelaties (IV) en het BES-fonds (H) voor het jaar 2026",
+  "onderwerp": "Motie van de leden Ceder en Van der Burg over voor 1 juli 2026 een gedragen (financieel) plan voor een structurele oplossing van Selibon Lagun ",
+  "citeertitel": null,
+  "gestartOp": "2025-12-18",
+  "vergaderjaar": "2025-2026",
+  "afgedaan": true,
+  "kabinetsappreciatie": "Oordeel Kamer",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 36800,
+    "toevoeging": "IV",
+    "titel": "Vaststelling van de begrotingsstaten van Koninkrijksrelaties (IV) en het BES-fonds (H) voor het jaar 2026"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "E. van der Burg",
+    "fractie": "VVD",
+    "relatie": "Medeindiener"
+   },
+   {
+    "naam": "D.G.M. Ceder",
+    "fractie": "ChristenUnie",
+    "relatie": "Indiener"
+   }
+  ],
+  "ministerie": null,
+  "besluiten": [
+   {
+    "soort": "Stemmen - aangenomen",
+    "tekst": "Aangenomen.",
+    "stemmingssoort": "Met handopsteken",
+    "datum": "2025-12-18",
+    "stemmen": [
+     {
+      "fractie": "D66",
+      "naam": "D66",
+      "soort": "Voor",
+      "zetels": 26
+     },
+     {
+      "fractie": "JA21",
+      "naam": "JA21",
+      "soort": "Voor",
+      "zetels": 9
+     },
+     {
+      "fractie": "SP",
+      "naam": "SP",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "VVD",
+      "naam": "VVD",
+      "soort": "Voor",
+      "zetels": 22
+     },
+     {
+      "fractie": "50PLUS",
+      "naam": "50PLUS",
+      "soort": "Voor",
+      "zetels": 2
+     },
+     {
+      "fractie": "FVD",
+      "naam": "FVD",
+      "soort": "Tegen",
+      "zetels": 7
+     },
+     {
+      "fractie": "SGP",
+      "naam": "SGP",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "Volt",
+      "naam": "Volt",
+      "soort": "Voor",
+      "zetels": 1
+     },
+     {
+      "fractie": "CDA",
+      "naam": "CDA",
+      "soort": "Voor",
+      "zetels": 18
+     },
+     {
+      "fractie": "DENK",
+      "naam": "DENK",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "PvdD",
+      "naam": "PvdD",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "PVV",
+      "naam": "PVV",
+      "soort": "Tegen",
+      "zetels": 26
+     },
+     {
+      "fractie": "BBB",
+      "naam": "BBB",
+      "soort": "Voor",
+      "zetels": 4
+     },
+     {
+      "fractie": "ChristenUnie",
+      "naam": "ChristenUnie",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "GroenLinks-PvdA",
+      "naam": "GroenLinks-PvdA",
+      "soort": "Voor",
+      "zetels": 20
+     }
+    ]
+   },
+   {
+    "soort": "Stemmen - aangehouden",
+    "tekst": "Aangehouden.",
+    "stemmingssoort": null,
+    "datum": "2025-12-18",
+    "stemmen": []
+   }
+  ],
+  "uitslag": "aangenomen",
+  "stemtelling": {
+   "voor": 117,
+   "tegen": 33,
+   "datum": "2025-12-18"
+  },
+  "sectoren": [
+   "circulair-vervuiling"
+  ],
+  "document": "2025D53347",
+  "docId": "0b947094-2535-4e81-93d8-c5b7c82ff3da",
+  "bestand": "PDF",
+  "volgnummer": 38,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2025Z22486&did=2025D53347",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2025Z22486",
+  "ingediendBij": {
+   "Nummer": "2025A08115",
+   "Soort": "Plenair debat (wetgeving)",
+   "Onderwerp": "Begroting Koninkrijksrelaties (36800-IV) antwoord 1e termijn + rest",
+   "Datum": "2025-12-18T16:15:00+01:00",
+   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2025A08115"
+  },
+  "vervolg": [
+   {
+    "id": "2026D11654",
+    "datum": "2026-03-13",
+    "titel": "Beëindiging interbestuurlijk toezichtstraject door de (waarnemend) Rijksvertegenwoordiger over afvalverwerking Selibon Lagun",
+    "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z05136&did=2026D11654"
+   },
+   {
+    "id": "2026D14173",
+    "datum": "2026-03-26",
+    "titel": "Antwoorden op vragen commissie over de Kabinetsreactie op het rapport 'Gerichte Groei' van de Staatscommissie Demografische Ontwikkelingen Caribisch Nederland 2050 (Kamerstuk 36800-IV-28)",
+    "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z06291&did=2026D14173"
+   },
+   {
+    "id": "2026D18572",
+    "datum": "2026-04-21",
+    "titel": "Verslag houdende een lijst van vragen en antwoorden",
+    "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z08296&did=2026D18572"
+   },
+   {
+    "id": "2026D33850",
+    "datum": "2026-06-30",
+    "titel": "Aanpak Selibon Lagun",
+    "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z15050&did=2026D33850"
+   }
+  ]
+ },
+ {
   "id": "ea5700b0-b490-4fa9-85a2-ffd25c2bf781",
   "nummer": "2025Z22526",
   "soort": "Motie",
@@ -233248,6 +234444,173 @@
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2025A07217"
   },
   "vervolg": []
+ },
+ {
+  "id": "955cdbdc-644f-4dc3-b68e-ddb4faecb327",
+  "nummer": "2025Z22254",
+  "soort": "Motie",
+  "titel": "Europese Raad",
+  "onderwerp": "Motie van het lid Teunissen c.s. over zich inzetten voor robuuste, afdwingbare EU-ontbossingswetgeving",
+  "citeertitel": null,
+  "gestartOp": "2025-12-16",
+  "vergaderjaar": "2025-2026",
+  "afgedaan": true,
+  "kabinetsappreciatie": "Ontraden",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 21501,
+    "toevoeging": "20",
+    "titel": "Europese Raad"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "C. Teunissen",
+    "fractie": "PvdD",
+    "relatie": "Indiener"
+   },
+   {
+    "naam": "M.H. Bikker",
+    "fractie": "ChristenUnie",
+    "relatie": "Medeindiener"
+   },
+   {
+    "naam": "S.E.M. Dobbe",
+    "fractie": "SP",
+    "relatie": "Medeindiener"
+   }
+  ],
+  "ministerie": null,
+  "besluiten": [
+   {
+    "soort": "Stemmen - verworpen",
+    "tekst": "Verworpen.",
+    "stemmingssoort": "Met handopsteken",
+    "datum": "2025-12-17",
+    "stemmen": [
+     {
+      "fractie": "VVD",
+      "naam": "VVD",
+      "soort": "Tegen",
+      "zetels": 22
+     },
+     {
+      "fractie": "50PLUS",
+      "naam": "50PLUS",
+      "soort": "Tegen",
+      "zetels": 2
+     },
+     {
+      "fractie": "PvdD",
+      "naam": "PvdD",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "DENK",
+      "naam": "DENK",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "D66",
+      "naam": "D66",
+      "soort": "Tegen",
+      "zetels": 26
+     },
+     {
+      "fractie": "GroenLinks-PvdA",
+      "naam": "GroenLinks-PvdA",
+      "soort": "Voor",
+      "zetels": 20
+     },
+     {
+      "fractie": "Volt",
+      "naam": "Volt",
+      "soort": "Voor",
+      "zetels": 1
+     },
+     {
+      "fractie": "SP",
+      "naam": "SP",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "ChristenUnie",
+      "naam": "ChristenUnie",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "FVD",
+      "naam": "FVD",
+      "soort": "Tegen",
+      "zetels": 7
+     },
+     {
+      "fractie": "BBB",
+      "naam": "BBB",
+      "soort": "Tegen",
+      "zetels": 4
+     },
+     {
+      "fractie": "CDA",
+      "naam": "CDA",
+      "soort": "Tegen",
+      "zetels": 18
+     },
+     {
+      "fractie": "JA21",
+      "naam": "JA21",
+      "soort": "Tegen",
+      "zetels": 9
+     },
+     {
+      "fractie": "PVV",
+      "naam": "PVV",
+      "soort": "Tegen",
+      "zetels": 26
+     },
+     {
+      "fractie": "SGP",
+      "naam": "SGP",
+      "soort": "Tegen",
+      "zetels": 3
+     }
+    ]
+   },
+   {
+    "soort": "Ingediend",
+    "tekst": "Ingediend",
+    "stemmingssoort": null,
+    "datum": "2025-12-16",
+    "stemmen": []
+   }
+  ],
+  "uitslag": "verworpen",
+  "stemtelling": {
+   "voor": 33,
+   "tegen": 117,
+   "datum": "2025-12-17"
+  },
+  "sectoren": [
+   "natuur-stikstof-landbouw"
+  ],
+  "document": "2025D52639",
+  "docId": "1a169ac2-4abb-4c42-9bb7-3dd3d41dbf04",
+  "bestand": "PDF",
+  "volgnummer": 2352,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2025Z22254&did=2025D52639",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2025Z22254",
+  "ingediendBij": {
+   "Nummer": "2025A07217",
+   "Soort": "Plenair debat (overig)",
+   "Onderwerp": "Debat over de Europese top van 18 en 19 december 2025",
+   "Datum": "2025-12-16T16:45:00+01:00",
+   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2025A07217"
+  }
  },
  {
   "id": "22e300d0-d596-452c-8b4d-6aeb0b156ab5",
@@ -254431,6 +255794,7 @@
   },
   "sectoren": [
    "circulair-vervuiling",
+   "natuur-stikstof-landbouw",
    "ruimte-mobiliteit"
   ],
   "document": null,

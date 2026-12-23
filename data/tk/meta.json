@@ -1,17 +1,17 @@
 {
- "bijgewerkt": "2026-12-23T12:42:40+00:00",
+ "bijgewerkt": "2026-12-23T13:26:14+00:00",
  "status": "ok",
  "volledigOp": "2026-12-23",
- "aantalZaken": 1753,
- "aantalActiviteiten": 843,
- "aantalStukken": 2164,
- "aantalVerzoeken": 139,
+ "aantalZaken": 1761,
+ "aantalActiviteiten": 844,
+ "aantalStukken": 2215,
+ "aantalVerzoeken": 143,
  "aantalToezeggingen": 457,
  "aantalPositionPapers": 146,
  "aantalVerslagen": 68,
  "aantalInitiatiefnotas": 0,
- "aantalAmvbs": 70,
- "aantalKalender": 84,
+ "aantalAmvbs": 71,
+ "aantalKalender": 104,
  "aantalPetities": 105,
  "aantalWoo": 300,
  "aantalKamerleden": 168,
@@ -22,7 +22,7 @@
   "verzoeken": 0
  },
  "teksten": {
-  "ob": 1502,
+  "ob": 1510,
   "pdf": 114
  },
  "fouten": [],

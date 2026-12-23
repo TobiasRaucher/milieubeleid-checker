@@ -66,6 +66,7 @@
   "onderwerp": "vaststelling van het tijdstip van inwerkingtreding van de Wet en het Besluit uitvoering verordening ontbossingsvrije grondstoffen en producten",
   "besluit": null,
   "sectoren": [
+   "natuur-stikstof-landbouw",
    "circulair-vervuiling"
   ],
   "link": "https://zoek.officielebekendmakingen.nl/stb-2026-458.html"
@@ -274,6 +275,22 @@
    "klimaat-energie"
   ],
   "link": "https://zoek.officielebekendmakingen.nl/stb-2026-396-b3.html"
+ },
+ {
+  "id": "stb-2026-389",
+  "datum": "2026-11-19",
+  "titel": "Besluit van 11 november 2026 tot wijziging van het Besluit activiteiten leefomgeving in verband met de tweede verlenging van de tijdelijke overbruggingsregeling windturbineparken (Wijzigingsbesluit tweede verlenging tijdelijke overbruggingsregeling windturbineparken) [KetenID WGK029178]",
+  "onderwerp": "wijziging van het Besluit activiteiten leefomgeving in verband met de tweede verlenging van de tijdelijke overbruggingsregeling windturbineparken (Wijzigingsbesluit tweede verlenging tijdelijke overbruggingsregeling windturbineparken)",
+  "besluit": "Besluit activiteiten leefomgeving",
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": "https://zoek.officielebekendmakingen.nl/stb-2026-389.html",
+  "advies": {
+   "dictum": "opmerkingen",
+   "datum": "2026-11-23",
+   "link": "https://zoek.officielebekendmakingen.nl/stcrt-2026-40087.html"
+  }
  },
  {
   "id": "stb-2026-390",

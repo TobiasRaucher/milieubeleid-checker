@@ -794,8 +794,8 @@
   "opschrift": "Wet van (p.m. datum) houdende regels, voor de implementatie van de richtlijn gepaste zorgvuldigheid en duurzaamheid, voor grote ondernemingen over internationaal verantwoord ondernemen",
   "ministerie": "Buitenlandse Zaken",
   "stappen": {
-   "start": "2026-07-03",
    "eind": "2026-08-02",
+   "start": "2026-07-03",
    "ministerraad": "2026-11-27",
    "bijRvS": "2026-12-02"
   },
@@ -838,8 +838,8 @@
   "opschrift": "Besluit van [datum] tot wijziging van het Reglement verkeersregels en verkeerstekens 1990 in verband met het verlengen van de overgangsregeling bestelauto’s met emissieklasse 6 in nul-emissiezones",
   "ministerie": "Infrastructuur en Waterstaat",
   "stappen": {
-   "start": "2026-06-18",
    "eind": "2026-08-13",
+   "start": "2026-06-18",
    "ministerraad": "2026-10-16",
    "voorhang": "2026-10-22",
    "bijRvS": "2026-12-02"
@@ -874,6 +874,26 @@
   "sectoren": [],
   "link": null,
   "kalender": "https://wetgevingskalender.overheid.nl/Regeling/WGK002936"
+ },
+ {
+  "id": "WGK026900",
+  "soort": "Amvb",
+  "titel": "Wijziging Reglement voor de binnenvisserij vanwege het toestaan van een selectief rivierkreeftenvistuig",
+  "opschrift": null,
+  "ministerie": "Landbouw, Visserij, Voedselzekerheid en Natuur",
+  "stappen": {
+   "bijRvS": "2026-11-30"
+  },
+  "datum": "2026-11-30",
+  "adviezen": [
+   "W11.26.00405/IV"
+  ],
+  "brieven": [],
+  "sectoren": [
+   "natuur-stikstof-landbouw"
+  ],
+  "link": null,
+  "kalender": "https://wetgevingskalender.overheid.nl/Regeling/WGK026900"
  },
  {
   "id": "WGK029621",
@@ -1209,8 +1229,8 @@
   "opschrift": null,
   "ministerie": "Binnenlandse Zaken en Koninkrijksrelaties",
   "stappen": {
-   "start": "2024-12-19",
    "eind": "2025-01-30",
+   "start": "2024-12-19",
    "ministerraad": "2025-10-10",
    "voorhang": "2025-10-27",
    "bijRvS": "2026-07-30",
@@ -1398,8 +1418,8 @@
   "opschrift": "Wijziging van het Besluit kerninstallaties, splijtstoffen en ertsen (regels inzake de nucleaire veiligheid van kerninstallaties)",
   "ministerie": "Infrastructuur en Waterstaat",
   "stappen": {
-   "start": "2026-02-09",
-   "eind": "2026-03-09"
+   "eind": "2026-03-09",
+   "start": "2026-02-09"
   },
   "datum": "2026-03-09",
   "adviezen": [],
@@ -1436,8 +1456,8 @@
   "opschrift": null,
   "ministerie": "Landbouw, Visserij, Voedselzekerheid en Natuur",
   "stappen": {
-   "start": "2026-01-05",
-   "eind": "2026-02-16"
+   "eind": "2026-02-16",
+   "start": "2026-01-05"
   },
   "datum": "2026-02-16",
   "adviezen": [],
@@ -1453,8 +1473,8 @@
   "opschrift": "Wet uitvoering EU-regels infrastructuur alternatieve brandstoffen en enkele andere regels",
   "ministerie": "Infrastructuur en Waterstaat",
   "stappen": {
-   "start": "2025-07-24",
-   "eind": "2026-01-23"
+   "eind": "2026-01-23",
+   "start": "2025-07-24"
   },
   "datum": "2026-01-23",
   "adviezen": [],
@@ -1470,8 +1490,8 @@
   "opschrift": "Wetsvoorstel ter versterking van de processen van Verlening, Toezicht en Handhaving met betrekking tot omgevingsvergunningen.",
   "ministerie": "Infrastructuur en Waterstaat",
   "stappen": {
-   "start": "2025-09-16",
-   "eind": "2026-01-16"
+   "eind": "2026-01-16",
+   "start": "2025-09-16"
   },
   "datum": "2026-01-16",
   "adviezen": [],
@@ -1616,7 +1636,9 @@
    "W04.24.00358/I"
   ],
   "brieven": [],
-  "sectoren": [],
+  "sectoren": [
+   "klimaat-energie"
+  ],
   "link": null,
   "kalender": "https://wetgevingskalender.overheid.nl/Regeling/WGK026652"
  },

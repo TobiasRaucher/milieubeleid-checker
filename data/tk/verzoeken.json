@@ -35,6 +35,7 @@
    "Infrastructuur en Waterstaat"
   ],
   "sectoren": [
+   "klimaat-energie",
    "circulair-vervuiling"
   ],
   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z28990&did=2026D67480",
@@ -59,6 +60,26 @@
    "circulair-vervuiling"
   ],
   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z28955&did=2026D67406",
+  "antwoorden": []
+ },
+ {
+  "id": "2026D62845",
+  "docId": "724b678d-0940-481e-9c49-049503faab74",
+  "bestand": "PDF",
+  "datum": "2026-12-02",
+  "onderwerp": "Verzoek spoedige toezending toegezegde informatie commissiedebat Selibon",
+  "zaak": "2026Z27098",
+  "commissie": "vaste commissie voor Koninkrijksrelaties",
+  "gerichtAan": [
+   "A.W.H. Bertram"
+  ],
+  "ministeries": [
+   "Infrastructuur en Waterstaat"
+  ],
+  "sectoren": [
+   "circulair-vervuiling"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z27098&did=2026D62845",
   "antwoorden": []
  },
  {
@@ -252,6 +273,33 @@
   ],
   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z22366&did=2026D51266",
   "antwoorden": []
+ },
+ {
+  "id": "2026D49326",
+  "docId": "49d36368-c4e3-465a-a619-70107130d147",
+  "bestand": "PDF",
+  "datum": "2026-10-07",
+  "onderwerp": "Aan min. BHO - Inbreng schriftelijk overleg over dekabinetsreactie op de brief van de SOWP met betrekking tot urgentie ontbossingsproject Zuid-Papua d.d. 7 oktober 2026",
+  "zaak": "2026Z21435",
+  "commissie": "vaste commissie voor Buitenlandse Handel en Ontwikkelingssamenwerking",
+  "gerichtAan": [
+   "S.W. Sjoerdsma"
+  ],
+  "ministeries": [
+   "Buitenlandse Handel en Ontwikkelingssamenwerking"
+  ],
+  "sectoren": [
+   "natuur-stikstof-landbouw"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z21435&did=2026D49326",
+  "antwoorden": [
+   {
+    "zaak": "2026Z25658",
+    "datum": "2026-11-19",
+    "onderwerp": "Antwoorden op vragen commissie over reactie op verzoek commissie over de brief van de SOWP met betrekking tot urgentie ontbossingsproject Zuid-Papua (Kamerstuk 30196-864)",
+    "link": "https://www.tweedekamer.nl/zoeken?q=2026Z25658"
+   }
+  ]
  },
  {
   "id": "2026D45971",
@@ -690,6 +738,33 @@
   "antwoorden": []
  },
  {
+  "id": "2026D34562",
+  "docId": "de0757b0-e538-4cb1-8f38-5de83f0f73a7",
+  "bestand": "PDF",
+  "datum": "2026-07-02",
+  "onderwerp": "Aan min. BHO - verzoek reactie op brief SOWP inzake urgentie ontbossingsproject Zuid-Papua",
+  "zaak": "2026Z15437",
+  "commissie": "vaste commissie voor Buitenlandse Handel en Ontwikkelingssamenwerking",
+  "gerichtAan": [
+   "S.W. Sjoerdsma"
+  ],
+  "ministeries": [
+   "Buitenlandse Handel en Ontwikkelingssamenwerking"
+  ],
+  "sectoren": [
+   "natuur-stikstof-landbouw"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z15437&did=2026D34562",
+  "antwoorden": [
+   {
+    "zaak": "2026Z18267",
+    "datum": "2026-09-08",
+    "onderwerp": "Reactie op verzoek commissie over de brief van de SOWP met betrekking tot urgentie ontbossingsproject Zuid-Papua",
+    "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z18267&did=2026D41840"
+   }
+  ]
+ },
+ {
   "id": "2026D34635",
   "docId": "937f375e-2a1d-444b-ad7a-2c30b004d27f",
   "bestand": "PDF",
@@ -890,6 +965,33 @@
     "datum": "2026-06-16",
     "onderwerp": "Uitkomst COREPER van 12 juni 2026 inzake Omnibus voorstel veiligheid van voedsel en diervoeder",
     "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z13210&did=2026D29944"
+   }
+  ]
+ },
+ {
+  "id": "2026D29542",
+  "docId": "2f2410a4-6f70-4921-9c8f-2bdaec2f5463",
+  "bestand": "PDF",
+  "datum": "2026-06-15",
+  "onderwerp": "Aan min. BHO - verzoek brief stand van zaken implementatie EU-ontbossingsverordening",
+  "zaak": "2026Z13073",
+  "commissie": "vaste commissie voor Buitenlandse Handel en Ontwikkelingssamenwerking",
+  "gerichtAan": [
+   "S.W. Sjoerdsma"
+  ],
+  "ministeries": [
+   "Buitenlandse Handel en Ontwikkelingssamenwerking"
+  ],
+  "sectoren": [
+   "natuur-stikstof-landbouw"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z13073&did=2026D29542",
+  "antwoorden": [
+   {
+    "zaak": "2026Z17345",
+    "datum": "2026-08-27",
+    "onderwerp": "Stand van zaken implementatie EU-ontbossingsverordening",
+    "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z17345&did=2026D39567"
    }
   ]
  },
@@ -3041,7 +3143,8 @@
    "Klimaat en Groene Groei"
   ],
   "sectoren": [
-   "klimaat-energie"
+   "klimaat-energie",
+   "ruimte-mobiliteit"
   ],
   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025Z21629&did=2025D51123",
   "antwoorden": []
@@ -3280,6 +3383,7 @@
    "Infrastructuur en Waterstaat"
   ],
   "sectoren": [
+   "ruimte-mobiliteit",
    "financien"
   ],
   "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2025Z21078&did=2025D49795",
