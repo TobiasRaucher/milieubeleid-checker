@@ -1,5 +1,34 @@
 [
  {
+  "id": "2026D68705",
+  "docId": "46bf0f64-f4ba-4963-b070-e3ae75781882",
+  "bestand": "DOCX",
+  "soort": "Schriftelijke vragen",
+  "datum": "2026-12-23",
+  "titel": null,
+  "onderwerp": "Ingewikkelde en onvolledige jaarafrekeningen energie",
+  "zaak": "2026Z29377",
+  "ministerie": "Klimaat en Groene Groei",
+  "ondertekenaar": "S. van Veldhoven-van der Meer",
+  "functie": "minister van Klimaat en Groene Groei",
+  "kamerstuk": null,
+  "dossiers": [],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/kamervragen/detail?id=2026Z29377&did=2026D68705",
+  "ministeries": [
+   "Klimaat en Groene Groei"
+  ],
+  "indieners": [
+   {
+    "naam": "A. Kops",
+    "fractie": "PVV",
+    "relatie": "Eerste ondertekenaar"
+   }
+  ]
+ },
+ {
   "id": "2026D68580",
   "docId": "9c9e7208-6f05-4363-9d4e-149753342119",
   "bestand": "DOCX",
