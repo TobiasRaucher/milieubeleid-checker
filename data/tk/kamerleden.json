@@ -1,0 +1,5809 @@
+[
+ {
+  "id": "41358",
+  "naam": "A.A. Aartsen",
+  "volledig": "Thierry Aartsen",
+  "sorteer": "Aartsen",
+  "nu": false,
+  "fracties": [
+   {
+    "fractie": "VVD",
+    "van": "2018-09-13",
+    "tot": "2025-06-18"
+   },
+   {
+    "fractie": "VVD",
+    "van": "2025-11-12",
+    "tot": "2026-02-22"
+   }
+  ],
+  "commissies": [],
+  "link": null
+ },
+ {
+  "id": "58699",
+  "naam": "I. el Abassi",
+  "volledig": "Ismail el Abassi",
+  "sorteer": "Abassi",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "DENK",
+    "van": "2023-12-06",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "EZ",
+    "naam": "Economische Zaken"
+   },
+   {
+    "afkorting": "I&W",
+    "naam": "Infrastructuur en Waterstaat"
+   },
+   {
+    "afkorting": "J&V",
+    "naam": "Justitie en Veiligheid"
+   },
+   {
+    "afkorting": "KGG",
+    "naam": "Klimaat en Groene Groei"
+   },
+   {
+    "afkorting": "VWS",
+    "naam": "Volksgezondheid, Welzijn en Sport"
+   },
+   {
+    "afkorting": "VRO",
+    "naam": "Volkshuisvesting en Ruimtelijke Ordening"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/abassi-i-el-denk"
+ },
+ {
+  "id": "65226",
+  "naam": "F. Abdi",
+  "volledig": "Fatihya Abdi",
+  "sorteer": "Abdi",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "GroenLinks-PvdA",
+    "van": "2025-11-12",
+    "tot": "2026-06-09"
+   },
+   {
+    "fractie": "PRO",
+    "van": "2026-06-10",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "BHO",
+    "naam": "Buitenlandse Handel en Ontwikkelingssamenwerking"
+   },
+   {
+    "afkorting": "DiZa",
+    "naam": "Digitale Zaken"
+   },
+   {
+    "afkorting": "J&V",
+    "naam": "Justitie en Veiligheid"
+   },
+   {
+    "afkorting": "KR",
+    "naam": "Koninkrijksrelaties"
+   },
+   {
+    "afkorting": "OCW",
+    "naam": "Onderwijs, Cultuur en Wetenschap"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/abdi-f-pro"
+ },
+ {
+  "id": "65288",
+  "naam": "A.F.J. van Ark",
+  "volledig": "Elles van Ark",
+  "sorteer": "Ark",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "CDA",
+    "van": "2025-11-12",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "BHO",
+    "naam": "Buitenlandse Handel en Ontwikkelingssamenwerking"
+   },
+   {
+    "afkorting": "BUZA",
+    "naam": "Buitenlandse Zaken"
+   },
+   {
+    "afkorting": "DEF",
+    "naam": "Defensie"
+   },
+   {
+    "afkorting": "EU",
+    "naam": "Europese Zaken"
+   },
+   {
+    "afkorting": "FIN",
+    "naam": "Financiën"
+   },
+   {
+    "afkorting": "KR",
+    "naam": "Koninkrijksrelaties"
+   },
+   {
+    "afkorting": "RU",
+    "naam": "Rijksuitgaven"
+   },
+   {
+    "afkorting": "SZW",
+    "naam": "Sociale Zaken en Werkgelegenheid"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/ark-afj-van-cda"
+ },
+ {
+  "id": "65320",
+  "naam": "E. Armut",
+  "volledig": "Etkin Armut",
+  "sorteer": "Armut",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "CDA",
+    "van": "2025-11-12",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "BIZA",
+    "naam": "Binnenlandse Zaken"
+   },
+   {
+    "afkorting": "J&V",
+    "naam": "Justitie en Veiligheid"
+   },
+   {
+    "afkorting": "OCW",
+    "naam": "Onderwijs, Cultuur en Wetenschap"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/armut-e-cda"
+ },
+ {
+  "id": "65405",
+  "naam": "R.J. van Asten",
+  "volledig": "Robert van Asten",
+  "sorteer": "Asten",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "D66",
+    "van": "2025-11-12",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "BIZA",
+    "naam": "Binnenlandse Zaken"
+   },
+   {
+    "afkorting": "I&W",
+    "naam": "Infrastructuur en Waterstaat"
+   },
+   {
+    "afkorting": "VRO",
+    "naam": "Volkshuisvesting en Ruimtelijke Ordening"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/asten-rj-van-d66"
+ },
+ {
+  "id": "48823",
+  "naam": "S.R.T. van Baarle",
+  "volledig": "Stephan van Baarle",
+  "sorteer": "Baarle",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "DENK",
+    "van": "2021-03-31",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "AM",
+    "naam": "Asiel en Migratie"
+   },
+   {
+    "afkorting": "BIZA",
+    "naam": "Binnenlandse Zaken"
+   },
+   {
+    "afkorting": "BHO",
+    "naam": "Buitenlandse Handel en Ontwikkelingssamenwerking"
+   },
+   {
+    "afkorting": "BUZA",
+    "naam": "Buitenlandse Zaken"
+   },
+   {
+    "afkorting": "DEF",
+    "naam": "Defensie"
+   },
+   {
+    "afkorting": "EU",
+    "naam": "Europese Zaken"
+   },
+   {
+    "afkorting": "KR",
+    "naam": "Koninkrijksrelaties"
+   },
+   {
+    "afkorting": "RU",
+    "naam": "Rijksuitgaven"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/baarle-srt-van-denk"
+ },
+ {
+  "id": "58725",
+  "naam": "P. Bamenga",
+  "volledig": "Mpanzu Bamenga",
+  "sorteer": "Bamenga",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "D66",
+    "van": "2023-12-06",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "AM",
+    "naam": "Asiel en Migratie"
+   },
+   {
+    "afkorting": "BIZA",
+    "naam": "Binnenlandse Zaken"
+   },
+   {
+    "afkorting": "BHO",
+    "naam": "Buitenlandse Handel en Ontwikkelingssamenwerking"
+   },
+   {
+    "afkorting": "BUZA",
+    "naam": "Buitenlandse Zaken"
+   },
+   {
+    "afkorting": "DEF",
+    "naam": "Defensie"
+   },
+   {
+    "afkorting": "KR",
+    "naam": "Koninkrijksrelaties"
+   },
+   {
+    "afkorting": "SZW",
+    "naam": "Sociale Zaken en Werkgelegenheid"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/bamenga-p-d66"
+ },
+ {
+  "id": "4989",
+  "naam": "T.H.P. Baudet",
+  "volledig": "Thierry Baudet",
+  "sorteer": "Baudet",
+  "nu": false,
+  "fracties": [
+   {
+    "fractie": "FVD",
+    "van": "2017-03-23",
+    "tot": "2025-01-12"
+   },
+   {
+    "fractie": "FVD",
+    "van": "2025-04-01",
+    "tot": "2026-01-11"
+   }
+  ],
+  "commissies": [],
+  "link": null
+ },
+ {
+  "id": "4866",
+  "naam": "B. Becker",
+  "volledig": "Bente Becker",
+  "sorteer": "Becker",
+  "nu": false,
+  "fracties": [
+   {
+    "fractie": "VVD",
+    "van": "2017-03-23",
+    "tot": "2019-06-22"
+   },
+   {
+    "fractie": "VVD",
+    "van": "2019-10-13",
+    "tot": "2022-08-07"
+   },
+   {
+    "fractie": "VVD",
+    "van": "2022-11-28",
+    "tot": "2026-11-16"
+   }
+  ],
+  "commissies": [],
+  "link": null
+ },
+ {
+  "id": "4921",
+  "naam": "S.M. Beckerman",
+  "volledig": "Sandra Beckerman",
+  "sorteer": "Beckerman",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "SP",
+    "van": "2017-03-23",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "BIZA",
+    "naam": "Binnenlandse Zaken"
+   },
+   {
+    "afkorting": "DiZa",
+    "naam": "Digitale Zaken"
+   },
+   {
+    "afkorting": "I&W",
+    "naam": "Infrastructuur en Waterstaat"
+   },
+   {
+    "afkorting": "KR",
+    "naam": "Koninkrijksrelaties"
+   },
+   {
+    "afkorting": "LVVN",
+    "naam": "Landbouw, Visserij, Voedselzekerheid en Natuur"
+   },
+   {
+    "afkorting": "OCW",
+    "naam": "Onderwijs, Cultuur en Wetenschap"
+   },
+   {
+    "afkorting": "VRO",
+    "naam": "Volkshuisvesting en Ruimtelijke Ordening"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/beckerman-sm-sp"
+ },
+ {
+  "id": "58476",
+  "naam": "M.E.E. de Beer",
+  "volledig": "Martin de Beer",
+  "sorteer": "Beer",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "VVD",
+    "van": "2025-06-25",
+    "tot": "2025-11-11"
+   },
+   {
+    "fractie": "VVD",
+    "van": "2026-02-25",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "KR",
+    "naam": "Koninkrijksrelaties"
+   },
+   {
+    "afkorting": "OCW",
+    "naam": "Onderwijs, Cultuur en Wetenschap"
+   },
+   {
+    "afkorting": "SZW",
+    "naam": "Sociale Zaken en Werkgelegenheid"
+   },
+   {
+    "afkorting": "VRO",
+    "naam": "Volkshuisvesting en Ruimtelijke Ordening"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/beer-mee-de-vvd-0"
+ },
+ {
+  "id": "56915",
+  "naam": "F. Belhirch",
+  "volledig": "Fatimazhra Belhirch",
+  "sorteer": "Belhirch",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "D66",
+    "van": "2025-11-12",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "AM",
+    "naam": "Asiel en Migratie"
+   },
+   {
+    "afkorting": "BHO",
+    "naam": "Buitenlandse Handel en Ontwikkelingssamenwerking"
+   },
+   {
+    "afkorting": "BUZA",
+    "naam": "Buitenlandse Zaken"
+   },
+   {
+    "afkorting": "DEF",
+    "naam": "Defensie"
+   },
+   {
+    "afkorting": "EU",
+    "naam": "Europese Zaken"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/belhirch-f-d66"
+ },
+ {
+  "id": "65376",
+  "naam": "D.J. van den Berg",
+  "volledig": "Daniël van den Berg",
+  "sorteer": "Berg",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "JA21",
+    "van": "2025-11-12",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "DEF",
+    "naam": "Defensie"
+   },
+   {
+    "afkorting": "DiZa",
+    "naam": "Digitale Zaken"
+   },
+   {
+    "afkorting": "I&W",
+    "naam": "Infrastructuur en Waterstaat"
+   },
+   {
+    "afkorting": "KGG",
+    "naam": "Klimaat en Groene Groei"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/berg-dj-van-den-ja21"
+ },
+ {
+  "id": "65431",
+  "naam": "N. van Berkel",
+  "volledig": "Nathalie van Berkel",
+  "sorteer": "Berkel",
+  "nu": false,
+  "fracties": [
+   {
+    "fractie": "D66",
+    "van": "2025-11-12",
+    "tot": "2026-02-16"
+   }
+  ],
+  "commissies": [],
+  "link": null
+ },
+ {
+  "id": "48755",
+  "naam": "H. Bevers",
+  "volledig": "Harry Bevers",
+  "sorteer": "Bevers",
+  "nu": false,
+  "fracties": [
+   {
+    "fractie": "VVD",
+    "van": "2022-01-18",
+    "tot": "2023-12-05"
+   },
+   {
+    "fractie": "VVD",
+    "van": "2024-07-04",
+    "tot": "2026-05-11"
+   }
+  ],
+  "commissies": [],
+  "link": null
+ },
+ {
+  "id": "65415",
+  "naam": "A.N. Biekman",
+  "volledig": "Anouschka Biekman",
+  "sorteer": "Biekman",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "D66",
+    "van": "2025-11-12",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "DiZa",
+    "naam": "Digitale Zaken"
+   },
+   {
+    "afkorting": "KR",
+    "naam": "Koninkrijksrelaties"
+   },
+   {
+    "afkorting": "OCW",
+    "naam": "Onderwijs, Cultuur en Wetenschap"
+   },
+   {
+    "afkorting": "SZW",
+    "naam": "Sociale Zaken en Werkgelegenheid"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/biekman-d66"
+ },
+ {
+  "id": "48810",
+  "naam": "M.H. Bikker",
+  "volledig": "Mirjam Bikker",
+  "sorteer": "Bikker",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "ChristenUnie",
+    "van": "2021-03-31",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "BIZA",
+    "naam": "Binnenlandse Zaken"
+   },
+   {
+    "afkorting": "DEF",
+    "naam": "Defensie"
+   },
+   {
+    "afkorting": "EU",
+    "naam": "Europese Zaken"
+   },
+   {
+    "afkorting": "J&V",
+    "naam": "Justitie en Veiligheid"
+   },
+   {
+    "afkorting": "VWS",
+    "naam": "Volksgezondheid, Welzijn en Sport"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/bikker-mh-christenunie"
+ },
+ {
+  "id": "58680",
+  "naam": "B.T. Bikkers",
+  "volledig": "Bart Bikkers",
+  "sorteer": "Bikkers",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "VVD",
+    "van": "2025-03-26",
+    "tot": "2025-11-11"
+   },
+   {
+    "fractie": "VVD",
+    "van": "2026-02-25",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "EZ",
+    "naam": "Economische Zaken"
+   },
+   {
+    "afkorting": "I&W",
+    "naam": "Infrastructuur en Waterstaat"
+   },
+   {
+    "afkorting": "J&V",
+    "naam": "Justitie en Veiligheid"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/bikkers-bt-vvd-0"
+ },
+ {
+  "id": "69889",
+  "naam": "I. Al Biyati",
+  "volledig": "Iem Al Biyati",
+  "sorteer": "Biyati",
+  "nu": false,
+  "fracties": [
+   {
+    "fractie": "FVD",
+    "van": "2026-09-01",
+    "tot": "2026-11-25"
+   }
+  ],
+  "commissies": [],
+  "link": null
+ },
+ {
+  "id": "65312",
+  "naam": "L. Boelsma-Hoekstra",
+  "volledig": "Luciënne Boelsma-Hoekstra",
+  "sorteer": "Boelsma-Hoekstra",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "CDA",
+    "van": "2025-11-12",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "BIZA",
+    "naam": "Binnenlandse Zaken"
+   },
+   {
+    "afkorting": "DEF",
+    "naam": "Defensie"
+   },
+   {
+    "afkorting": "I&W",
+    "naam": "Infrastructuur en Waterstaat"
+   },
+   {
+    "afkorting": "LVVN",
+    "naam": "Landbouw, Visserij, Voedselzekerheid en Natuur"
+   },
+   {
+    "afkorting": "VRO",
+    "naam": "Volkshuisvesting en Ruimtelijke Ordening"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/boelsma-hoekstra-l-cda"
+ },
+ {
+  "id": "65202",
+  "naam": "W.D. Bolhuis",
+  "volledig": "Wimar Bolhuis",
+  "sorteer": "Bolhuis",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "PRO",
+    "van": "2026-06-10",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "DEF",
+    "naam": "Defensie"
+   },
+   {
+    "afkorting": "SZW",
+    "naam": "Sociale Zaken en Werkgelegenheid"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/bolhuis-wd-pro"
+ },
+ {
+  "id": "48765",
+  "naam": "H. Bontenbal",
+  "volledig": "Henri Bontenbal",
+  "sorteer": "Bontenbal",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "CDA",
+    "van": "2021-06-01",
+    "tot": "2021-09-14"
+   },
+   {
+    "fractie": "CDA",
+    "van": "2021-09-29",
+    "tot": "2021-12-27"
+   },
+   {
+    "fractie": "CDA",
+    "van": "2022-01-18",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "EU",
+    "naam": "Europese Zaken"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/bontenbal-h-cda"
+ },
+ {
+  "id": "58593",
+  "naam": "D.T. Boomsma",
+  "volledig": "Diederik Boomsma",
+  "sorteer": "Boomsma",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "Nieuw Sociaal Contract",
+    "van": "2024-07-04",
+    "tot": "2025-08-19"
+   },
+   {
+    "fractie": "JA21",
+    "van": "2025-11-12",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "AM",
+    "naam": "Asiel en Migratie"
+   },
+   {
+    "afkorting": "EZ",
+    "naam": "Economische Zaken"
+   },
+   {
+    "afkorting": "EU",
+    "naam": "Europese Zaken"
+   },
+   {
+    "afkorting": "KGG",
+    "naam": "Klimaat en Groene Groei"
+   },
+   {
+    "afkorting": "LVVN",
+    "naam": "Landbouw, Visserij, Voedselzekerheid en Natuur"
+   },
+   {
+    "afkorting": "OCW",
+    "naam": "Onderwijs, Cultuur en Wetenschap"
+   },
+   {
+    "afkorting": "VRO",
+    "naam": "Volkshuisvesting en Ruimtelijke Ordening"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/boomsma-dt-ja21"
+ },
+ {
+  "id": "4913",
+  "naam": "M.C.H. Boon",
+  "volledig": "Maikel Boon",
+  "sorteer": "Boon",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "PVV",
+    "van": "2023-12-06",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "DEF",
+    "naam": "Defensie"
+   },
+   {
+    "afkorting": "DiZa",
+    "naam": "Digitale Zaken"
+   },
+   {
+    "afkorting": "EZ",
+    "naam": "Economische Zaken"
+   },
+   {
+    "afkorting": "EU",
+    "naam": "Europese Zaken"
+   },
+   {
+    "afkorting": "SZW",
+    "naam": "Sociale Zaken en Werkgelegenheid"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/boon-mch-pvv"
+ },
+ {
+  "id": "2482",
+  "naam": "M. Bosma",
+  "volledig": "Martin Bosma",
+  "sorteer": "Bosma",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "PVV",
+    "van": "2006-11-30",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "AM",
+    "naam": "Asiel en Migratie"
+   },
+   {
+    "afkorting": "BIZA",
+    "naam": "Binnenlandse Zaken"
+   },
+   {
+    "afkorting": "KR",
+    "naam": "Koninkrijksrelaties"
+   },
+   {
+    "afkorting": "OCW",
+    "naam": "Onderwijs, Cultuur en Wetenschap"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/bosma-m-pvv"
+ },
+ {
+  "id": "48764",
+  "naam": "D.G. Boswijk",
+  "volledig": "Derk Boswijk",
+  "sorteer": "Boswijk",
+  "nu": false,
+  "fracties": [
+   {
+    "fractie": "CDA",
+    "van": "2021-03-31",
+    "tot": "2026-02-22"
+   }
+  ],
+  "commissies": [],
+  "link": null
+ },
+ {
+  "id": "65439",
+  "naam": "S. El Boujdaini",
+  "volledig": "Sarah El Boujdaini",
+  "sorteer": "Boujdaini",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "D66",
+    "van": "2025-11-12",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "DiZa",
+    "naam": "Digitale Zaken"
+   },
+   {
+    "afkorting": "EZ",
+    "naam": "Economische Zaken"
+   },
+   {
+    "afkorting": "RU",
+    "naam": "Rijksuitgaven"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/boujdaini-s-el-d66"
+ },
+ {
+  "id": "48742",
+  "naam": "R.P. Brekelmans",
+  "volledig": "Ruben Brekelmans",
+  "sorteer": "Brekelmans",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "VVD",
+    "van": "2021-03-31",
+    "tot": "2024-07-01"
+   },
+   {
+    "fractie": "VVD",
+    "van": "2025-11-12",
+    "tot": null
+   }
+  ],
+  "commissies": [],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/brekelmans-rp-vvd"
+ },
+ {
+  "id": "4978",
+  "naam": "C.M. van Brenk",
+  "volledig": "Corrie van Brenk",
+  "sorteer": "Brenk",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "50PLUS",
+    "van": "2017-03-23",
+    "tot": "2021-03-30"
+   },
+   {
+    "fractie": "50PLUS",
+    "van": "2025-11-12",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "EZ",
+    "naam": "Economische Zaken"
+   },
+   {
+    "afkorting": "I&W",
+    "naam": "Infrastructuur en Waterstaat"
+   },
+   {
+    "afkorting": "KGG",
+    "naam": "Klimaat en Groene Groei"
+   },
+   {
+    "afkorting": "LVVN",
+    "naam": "Landbouw, Visserij, Voedselzekerheid en Natuur"
+   },
+   {
+    "afkorting": "OCW",
+    "naam": "Onderwijs, Cultuur en Wetenschap"
+   },
+   {
+    "afkorting": "SZW",
+    "naam": "Sociale Zaken en Werkgelegenheid"
+   },
+   {
+    "afkorting": "VWS",
+    "naam": "Volksgezondheid, Welzijn en Sport"
+   },
+   {
+    "afkorting": "VRO",
+    "naam": "Volkshuisvesting en Ruimtelijke Ordening"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/brenk-cm-van-50plus"
+ },
+ {
+  "id": "48767",
+  "naam": "G. van den Brink",
+  "volledig": "Bart van den Brink",
+  "sorteer": "Brink",
+  "nu": false,
+  "fracties": [
+   {
+    "fractie": "CDA",
+    "van": "2023-05-10",
+    "tot": "2023-12-05"
+   },
+   {
+    "fractie": "CDA",
+    "van": "2025-11-12",
+    "tot": "2026-02-22"
+   }
+  ],
+  "commissies": [],
+  "link": null
+ },
+ {
+  "id": "65294",
+  "naam": "T.A. van den Brink",
+  "volledig": "Tijs van den Brink",
+  "sorteer": "Brink",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "CDA",
+    "van": "2025-11-12",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "AM",
+    "naam": "Asiel en Migratie"
+   },
+   {
+    "afkorting": "BIZA",
+    "naam": "Binnenlandse Zaken"
+   },
+   {
+    "afkorting": "BHO",
+    "naam": "Buitenlandse Handel en Ontwikkelingssamenwerking"
+   },
+   {
+    "afkorting": "BUZA",
+    "naam": "Buitenlandse Zaken"
+   },
+   {
+    "afkorting": "DiZa",
+    "naam": "Digitale Zaken"
+   },
+   {
+    "afkorting": "J&V",
+    "naam": "Justitie en Veiligheid"
+   },
+   {
+    "afkorting": "KR",
+    "naam": "Koninkrijksrelaties"
+   },
+   {
+    "afkorting": "SZW",
+    "naam": "Sociale Zaken en Werkgelegenheid"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/brink-ta-van-den-cda"
+ },
+ {
+  "id": "4968",
+  "naam": "L. Bromet",
+  "volledig": "Laura Bromet",
+  "sorteer": "Bromet",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "GL",
+    "van": "2018-06-07",
+    "tot": "2023-10-26"
+   },
+   {
+    "fractie": "GroenLinks-PvdA",
+    "van": "2023-10-27",
+    "tot": "2026-06-09"
+   },
+   {
+    "fractie": "PRO",
+    "van": "2026-06-10",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "I&W",
+    "naam": "Infrastructuur en Waterstaat"
+   },
+   {
+    "afkorting": "LVVN",
+    "naam": "Landbouw, Visserij, Voedselzekerheid en Natuur"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/bromet-l-pro"
+ },
+ {
+  "id": "65283",
+  "naam": "J.G.L.M. Bühler",
+  "volledig": "Judith Bühler",
+  "sorteer": "Bühler",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "CDA",
+    "van": "2025-11-12",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "EZ",
+    "naam": "Economische Zaken"
+   },
+   {
+    "afkorting": "FIN",
+    "naam": "Financiën"
+   },
+   {
+    "afkorting": "RU",
+    "naam": "Rijksuitgaven"
+   },
+   {
+    "afkorting": "SZW",
+    "naam": "Sociale Zaken en Werkgelegenheid"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/buhler-jglm-cda"
+ },
+ {
+  "id": "45296",
+  "naam": "E. van der Burg",
+  "volledig": "Eric van der Burg",
+  "sorteer": "Burg",
+  "nu": false,
+  "fracties": [
+   {
+    "fractie": "VVD",
+    "van": "2023-12-06",
+    "tot": "2026-02-22"
+   }
+  ],
+  "commissies": [],
+  "link": null
+ },
+ {
+  "id": "48803",
+  "naam": "T.J. Bushoff",
+  "volledig": "Julian Bushoff",
+  "sorteer": "Bushoff",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "PvdA",
+    "van": "2022-11-22",
+    "tot": "2023-10-26"
+   },
+   {
+    "fractie": "GroenLinks-PvdA",
+    "van": "2023-10-27",
+    "tot": "2026-06-09"
+   },
+   {
+    "fractie": "PRO",
+    "van": "2026-06-10",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "BIZA",
+    "naam": "Binnenlandse Zaken"
+   },
+   {
+    "afkorting": "FIN",
+    "naam": "Financiën"
+   },
+   {
+    "afkorting": "RU",
+    "naam": "Rijksuitgaven"
+   },
+   {
+    "afkorting": "VWS",
+    "naam": "Volksgezondheid, Welzijn en Sport"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/bushoff-tj-pro"
+ },
+ {
+  "id": "48732",
+  "naam": "A.A.H. van Campen",
+  "volledig": "Thom van Campen",
+  "sorteer": "Campen",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "VVD",
+    "van": "2021-03-31",
+    "tot": null
+   }
+  ],
+  "commissies": [],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/campen-aah-van-vvd"
+ },
+ {
+  "id": "4959",
+  "naam": "D.G.M. Ceder",
+  "volledig": "Don Ceder",
+  "sorteer": "Ceder",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "ChristenUnie",
+    "van": "2021-03-31",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "AM",
+    "naam": "Asiel en Migratie"
+   },
+   {
+    "afkorting": "BHO",
+    "naam": "Buitenlandse Handel en Ontwikkelingssamenwerking"
+   },
+   {
+    "afkorting": "BUZA",
+    "naam": "Buitenlandse Zaken"
+   },
+   {
+    "afkorting": "DiZa",
+    "naam": "Digitale Zaken"
+   },
+   {
+    "afkorting": "KR",
+    "naam": "Koninkrijksrelaties"
+   },
+   {
+    "afkorting": "OCW",
+    "naam": "Onderwijs, Cultuur en Wetenschap"
+   },
+   {
+    "afkorting": "SZW",
+    "naam": "Sociale Zaken en Werkgelegenheid"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/ceder-dgm-christenunie"
+ },
+ {
+  "id": "58802",
+  "naam": "S. Ceulemans",
+  "volledig": "Simon Ceulemans",
+  "sorteer": "Ceulemans",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "JA21",
+    "van": "2025-11-12",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "AM",
+    "naam": "Asiel en Migratie"
+   },
+   {
+    "afkorting": "BUZA",
+    "naam": "Buitenlandse Zaken"
+   },
+   {
+    "afkorting": "FIN",
+    "naam": "Financiën"
+   },
+   {
+    "afkorting": "SZW",
+    "naam": "Sociale Zaken en Werkgelegenheid"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/ceulemans-s-ja21"
+ },
+ {
+  "id": "58887",
+  "naam": "R.A.B. Claassen",
+  "volledig": "René Claassen",
+  "sorteer": "Claassen",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "PVV",
+    "van": "2023-12-06",
+    "tot": "2026-01-19"
+   },
+   {
+    "fractie": "Groep Markuszower",
+    "van": "2026-01-20",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "VWS",
+    "naam": "Volksgezondheid, Welzijn en Sport"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/claassen-rab-groep-markuszower"
+ },
+ {
+  "id": "65381",
+  "naam": "D.R.F. Clemminck",
+  "volledig": "Ranjith Clemminck",
+  "sorteer": "Clemminck",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "JA21",
+    "van": "2025-11-12",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "BIZA",
+    "naam": "Binnenlandse Zaken"
+   },
+   {
+    "afkorting": "VRO",
+    "naam": "Volkshuisvesting en Ruimtelijke Ordening"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/clemminck-drf-ja21"
+ },
+ {
+  "id": "65370",
+  "naam": "I. Coenradie",
+  "volledig": "Ingrid Coenradie",
+  "sorteer": "Coenradie",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "JA21",
+    "van": "2025-11-12",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "J&V",
+    "naam": "Justitie en Veiligheid"
+   },
+   {
+    "afkorting": "VWS",
+    "naam": "Volksgezondheid, Welzijn en Sport"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/coenradie-i-ja21"
+ },
+ {
+  "id": "48840",
+  "naam": "L.A.J.M. Dassen",
+  "volledig": "Laurens Dassen",
+  "sorteer": "Dassen",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "Volt",
+    "van": "2021-03-31",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "AM",
+    "naam": "Asiel en Migratie"
+   },
+   {
+    "afkorting": "BIZA",
+    "naam": "Binnenlandse Zaken"
+   },
+   {
+    "afkorting": "BHO",
+    "naam": "Buitenlandse Handel en Ontwikkelingssamenwerking"
+   },
+   {
+    "afkorting": "BUZA",
+    "naam": "Buitenlandse Zaken"
+   },
+   {
+    "afkorting": "DEF",
+    "naam": "Defensie"
+   },
+   {
+    "afkorting": "DiZa",
+    "naam": "Digitale Zaken"
+   },
+   {
+    "afkorting": "EZ",
+    "naam": "Economische Zaken"
+   },
+   {
+    "afkorting": "EU",
+    "naam": "Europese Zaken"
+   },
+   {
+    "afkorting": "FIN",
+    "naam": "Financiën"
+   },
+   {
+    "afkorting": "I&W",
+    "naam": "Infrastructuur en Waterstaat"
+   },
+   {
+    "afkorting": "J&V",
+    "naam": "Justitie en Veiligheid"
+   },
+   {
+    "afkorting": "KGG",
+    "naam": "Klimaat en Groene Groei"
+   },
+   {
+    "afkorting": "KR",
+    "naam": "Koninkrijksrelaties"
+   },
+   {
+    "afkorting": "LVVN",
+    "naam": "Landbouw, Visserij, Voedselzekerheid en Natuur"
+   },
+   {
+    "afkorting": "OCW",
+    "naam": "Onderwijs, Cultuur en Wetenschap"
+   },
+   {
+    "afkorting": "RU",
+    "naam": "Rijksuitgaven"
+   },
+   {
+    "afkorting": "SZW",
+    "naam": "Sociale Zaken en Werkgelegenheid"
+   },
+   {
+    "afkorting": "VWS",
+    "naam": "Volksgezondheid, Welzijn en Sport"
+   },
+   {
+    "afkorting": "VRO",
+    "naam": "Volkshuisvesting en Ruimtelijke Ordening"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/dassen-lajm-volt"
+ },
+ {
+  "id": "55363",
+  "naam": "R.J. Dekker",
+  "volledig": "Ralf Dekker",
+  "sorteer": "Dekker",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "FVD",
+    "van": "2022-08-23",
+    "tot": "2023-03-27"
+   },
+   {
+    "fractie": "FVD",
+    "van": "2024-11-19",
+    "tot": "2025-03-31"
+   },
+   {
+    "fractie": "FVD",
+    "van": "2025-11-12",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "BUZA",
+    "naam": "Buitenlandse Zaken"
+   },
+   {
+    "afkorting": "DEF",
+    "naam": "Defensie"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/dekker-rj-fvd"
+ },
+ {
+  "id": "2443",
+  "naam": "A.P.C. van Dijck",
+  "volledig": "Tony van Dijck",
+  "sorteer": "Dijck",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "PVV",
+    "van": "2006-11-30",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "BHO",
+    "naam": "Buitenlandse Handel en Ontwikkelingssamenwerking"
+   },
+   {
+    "afkorting": "FIN",
+    "naam": "Financiën"
+   },
+   {
+    "afkorting": "RU",
+    "naam": "Rijksuitgaven"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/dijck-apc-van-pvv"
+ },
+ {
+  "id": "5142",
+  "naam": "D.J.H. van Dijk",
+  "volledig": "Diederik van Dijk",
+  "sorteer": "Dijk",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "SGP",
+    "van": "2023-12-06",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "AM",
+    "naam": "Asiel en Migratie"
+   },
+   {
+    "afkorting": "DEF",
+    "naam": "Defensie"
+   },
+   {
+    "afkorting": "EU",
+    "naam": "Europese Zaken"
+   },
+   {
+    "afkorting": "J&V",
+    "naam": "Justitie en Veiligheid"
+   },
+   {
+    "afkorting": "VWS",
+    "naam": "Volksgezondheid, Welzijn en Sport"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/dijk-djh-van-sgp"
+ },
+ {
+  "id": "4895",
+  "naam": "E. van Dijk",
+  "volledig": "Emiel van Dijk",
+  "sorteer": "Dijk",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "PVV",
+    "van": "2018-04-03",
+    "tot": "2018-07-20"
+   },
+   {
+    "fractie": "PVV",
+    "van": "2018-12-12",
+    "tot": "2021-03-30"
+   },
+   {
+    "fractie": "PVV",
+    "van": "2023-12-06",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "AM",
+    "naam": "Asiel en Migratie"
+   },
+   {
+    "afkorting": "DiZa",
+    "naam": "Digitale Zaken"
+   },
+   {
+    "afkorting": "J&V",
+    "naam": "Justitie en Veiligheid"
+   },
+   {
+    "afkorting": "OCW",
+    "naam": "Onderwijs, Cultuur en Wetenschap"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/dijk-e-van-pvv"
+ },
+ {
+  "id": "65437",
+  "naam": "H.L.O. Dijk",
+  "volledig": "Heera Dijk",
+  "sorteer": "Dijk",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "D66",
+    "van": "2025-11-12",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "KR",
+    "naam": "Koninkrijksrelaties"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/dijk-hlo-d66"
+ },
+ {
+  "id": "48762",
+  "naam": "I. van Dijk",
+  "volledig": "Inge van Dijk",
+  "sorteer": "Dijk",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "CDA",
+    "van": "2021-03-31",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "EZ",
+    "naam": "Economische Zaken"
+   },
+   {
+    "afkorting": "FIN",
+    "naam": "Financiën"
+   },
+   {
+    "afkorting": "RU",
+    "naam": "Rijksuitgaven"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/dijk-i-van-cda"
+ },
+ {
+  "id": "48792",
+  "naam": "J.P. Dijk",
+  "volledig": "Jimmy Dijk",
+  "sorteer": "Dijk",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "SP",
+    "van": "2023-04-20",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "AM",
+    "naam": "Asiel en Migratie"
+   },
+   {
+    "afkorting": "EZ",
+    "naam": "Economische Zaken"
+   },
+   {
+    "afkorting": "FIN",
+    "naam": "Financiën"
+   },
+   {
+    "afkorting": "KGG",
+    "naam": "Klimaat en Groene Groei"
+   },
+   {
+    "afkorting": "RU",
+    "naam": "Rijksuitgaven"
+   },
+   {
+    "afkorting": "SZW",
+    "naam": "Sociale Zaken en Werkgelegenheid"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/dijk-jp-sp"
+ },
+ {
+  "id": "48797",
+  "naam": "S.E.M. Dobbe",
+  "volledig": "Sarah Dobbe",
+  "sorteer": "Dobbe",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "SP",
+    "van": "2023-12-13",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "BHO",
+    "naam": "Buitenlandse Handel en Ontwikkelingssamenwerking"
+   },
+   {
+    "afkorting": "BUZA",
+    "naam": "Buitenlandse Zaken"
+   },
+   {
+    "afkorting": "DEF",
+    "naam": "Defensie"
+   },
+   {
+    "afkorting": "EU",
+    "naam": "Europese Zaken"
+   },
+   {
+    "afkorting": "J&V",
+    "naam": "Justitie en Veiligheid"
+   },
+   {
+    "afkorting": "VWS",
+    "naam": "Volksgezondheid, Welzijn en Sport"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/dobbe-sem-sp"
+ },
+ {
+  "id": "65496",
+  "naam": "P. van Duijvenvoorde",
+  "volledig": "Peter van Duijvenvoorde",
+  "sorteer": "Duijvenvoorde",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "FVD",
+    "van": "2025-11-12",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "DEF",
+    "naam": "Defensie"
+   },
+   {
+    "afkorting": "I&W",
+    "naam": "Infrastructuur en Waterstaat"
+   },
+   {
+    "afkorting": "J&V",
+    "naam": "Justitie en Veiligheid"
+   },
+   {
+    "afkorting": "KR",
+    "naam": "Koninkrijksrelaties"
+   },
+   {
+    "afkorting": "OCW",
+    "naam": "Onderwijs, Cultuur en Wetenschap"
+   },
+   {
+    "afkorting": "VRO",
+    "naam": "Volkshuisvesting en Ruimtelijke Ordening"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/duijvenvoorde-p-van-fvd"
+ },
+ {
+  "id": "2274",
+  "naam": "B.J. Eerdmans",
+  "volledig": "Joost Eerdmans",
+  "sorteer": "Eerdmans",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "LPF",
+    "van": "2002-05-23",
+    "tot": "2006-09-24"
+   },
+   {
+    "fractie": "Groep Eerdmans-van Schijndel",
+    "van": "2006-09-25",
+    "tot": "2006-11-29"
+   },
+   {
+    "fractie": "JA21",
+    "van": "2021-03-31",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "J&V",
+    "naam": "Justitie en Veiligheid"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/eerdmans-bj-ja21"
+ },
+ {
+  "id": "58453",
+  "naam": "W.P.J. van Eijk",
+  "volledig": "Wendy van Eijk",
+  "sorteer": "Eijk",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "VVD",
+    "van": "2023-12-06",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "BIZA",
+    "naam": "Binnenlandse Zaken"
+   },
+   {
+    "afkorting": "EU",
+    "naam": "Europese Zaken"
+   },
+   {
+    "afkorting": "FIN",
+    "naam": "Financiën"
+   },
+   {
+    "afkorting": "RU",
+    "naam": "Rijksuitgaven"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/eijk-wpj-van-vvd"
+ },
+ {
+  "id": "48737",
+  "naam": "U. Ellian",
+  "volledig": "Ulysse Ellian",
+  "sorteer": "Ellian",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "VVD",
+    "van": "2021-03-31",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "AM",
+    "naam": "Asiel en Migratie"
+   },
+   {
+    "afkorting": "BHO",
+    "naam": "Buitenlandse Handel en Ontwikkelingssamenwerking"
+   },
+   {
+    "afkorting": "BUZA",
+    "naam": "Buitenlandse Zaken"
+   },
+   {
+    "afkorting": "DEF",
+    "naam": "Defensie"
+   },
+   {
+    "afkorting": "J&V",
+    "naam": "Justitie en Veiligheid"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/ellian-u-vvd"
+ },
+ {
+  "id": "58697",
+  "naam": "D.A. Ergin",
+  "volledig": "Doğukan Ergin",
+  "sorteer": "Ergin",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "DENK",
+    "van": "2023-12-06",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "DiZa",
+    "naam": "Digitale Zaken"
+   },
+   {
+    "afkorting": "FIN",
+    "naam": "Financiën"
+   },
+   {
+    "afkorting": "LVVN",
+    "naam": "Landbouw, Visserij, Voedselzekerheid en Natuur"
+   },
+   {
+    "afkorting": "OCW",
+    "naam": "Onderwijs, Cultuur en Wetenschap"
+   },
+   {
+    "afkorting": "SZW",
+    "naam": "Sociale Zaken en Werkgelegenheid"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/ergin-da-denk"
+ },
+ {
+  "id": "48734",
+  "naam": "S.P.A. Erkens",
+  "volledig": "Silvio Erkens",
+  "sorteer": "Erkens",
+  "nu": false,
+  "fracties": [
+   {
+    "fractie": "VVD",
+    "van": "2021-03-31",
+    "tot": "2026-02-22"
+   }
+  ],
+  "commissies": [],
+  "link": null
+ },
+ {
+  "id": "48758",
+  "naam": "M.H.M. Faber",
+  "volledig": "Marjolein Faber",
+  "sorteer": "Faber",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "PVV",
+    "van": "2023-12-06",
+    "tot": "2024-07-01"
+   },
+   {
+    "fractie": "PVV",
+    "van": "2025-11-12",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "AM",
+    "naam": "Asiel en Migratie"
+   },
+   {
+    "afkorting": "BIZA",
+    "naam": "Binnenlandse Zaken"
+   },
+   {
+    "afkorting": "DEF",
+    "naam": "Defensie"
+   },
+   {
+    "afkorting": "J&V",
+    "naam": "Justitie en Veiligheid"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/faber-mhm-pvv"
+ },
+ {
+  "id": "48821",
+  "naam": "A.J. Flach",
+  "volledig": "André Flach",
+  "sorteer": "Flach",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "SGP",
+    "van": "2023-12-06",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "BIZA",
+    "naam": "Binnenlandse Zaken"
+   },
+   {
+    "afkorting": "EZ",
+    "naam": "Economische Zaken"
+   },
+   {
+    "afkorting": "FIN",
+    "naam": "Financiën"
+   },
+   {
+    "afkorting": "KGG",
+    "naam": "Klimaat en Groene Groei"
+   },
+   {
+    "afkorting": "KR",
+    "naam": "Koninkrijksrelaties"
+   },
+   {
+    "afkorting": "LVVN",
+    "naam": "Landbouw, Visserij, Voedselzekerheid en Natuur"
+   },
+   {
+    "afkorting": "RU",
+    "naam": "Rijksuitgaven"
+   },
+   {
+    "afkorting": "SZW",
+    "naam": "Sociale Zaken en Werkgelegenheid"
+   },
+   {
+    "afkorting": "VRO",
+    "naam": "Volkshuisvesting en Ruimtelijke Ordening"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/flach-aj-sgp"
+ },
+ {
+  "id": "48836",
+  "naam": "M. Goudzwaard",
+  "volledig": "Maarten Goudzwaard",
+  "sorteer": "Goudzwaard",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "JA21",
+    "van": "2022-03-10",
+    "tot": "2022-06-29"
+   },
+   {
+    "fractie": "JA21",
+    "van": "2025-11-12",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "DiZa",
+    "naam": "Digitale Zaken"
+   },
+   {
+    "afkorting": "I&W",
+    "naam": "Infrastructuur en Waterstaat"
+   },
+   {
+    "afkorting": "LVVN",
+    "naam": "Landbouw, Visserij, Voedselzekerheid en Natuur"
+   },
+   {
+    "afkorting": "VWS",
+    "naam": "Volksgezondheid, Welzijn en Sport"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/goudzwaard-m-ja21"
+ },
+ {
+  "id": "2466",
+  "naam": "D.J.G. Graus",
+  "volledig": "Dion Graus",
+  "sorteer": "Graus",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "PVV",
+    "van": "2006-11-30",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "I&W",
+    "naam": "Infrastructuur en Waterstaat"
+   },
+   {
+    "afkorting": "KGG",
+    "naam": "Klimaat en Groene Groei"
+   },
+   {
+    "afkorting": "LVVN",
+    "naam": "Landbouw, Visserij, Voedselzekerheid en Natuur"
+   },
+   {
+    "afkorting": "VRO",
+    "naam": "Volkshuisvesting en Ruimtelijke Ordening"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/graus-djg-pvv"
+ },
+ {
+  "id": "48811",
+  "naam": "P.A. Grinwis",
+  "volledig": "Pieter Grinwis",
+  "sorteer": "Grinwis",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "ChristenUnie",
+    "van": "2021-03-31",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "EZ",
+    "naam": "Economische Zaken"
+   },
+   {
+    "afkorting": "FIN",
+    "naam": "Financiën"
+   },
+   {
+    "afkorting": "I&W",
+    "naam": "Infrastructuur en Waterstaat"
+   },
+   {
+    "afkorting": "KGG",
+    "naam": "Klimaat en Groene Groei"
+   },
+   {
+    "afkorting": "LVVN",
+    "naam": "Landbouw, Visserij, Voedselzekerheid en Natuur"
+   },
+   {
+    "afkorting": "RU",
+    "naam": "Rijksuitgaven"
+   },
+   {
+    "afkorting": "VRO",
+    "naam": "Volkshuisvesting en Ruimtelijke Ordening"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/grinwis-pa-christenunie"
+ },
+ {
+  "id": "65068",
+  "naam": "D.A. van Groningen",
+  "volledig": "Dieke van Groningen",
+  "sorteer": "Groningen",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "VVD",
+    "van": "2025-09-11",
+    "tot": "2025-11-11"
+   },
+   {
+    "fractie": "VVD",
+    "van": "2026-05-12",
+    "tot": "2026-08-31"
+   },
+   {
+    "fractie": "VVD",
+    "van": "2026-11-17",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "BIZA",
+    "naam": "Binnenlandse Zaken"
+   },
+   {
+    "afkorting": "BHO",
+    "naam": "Buitenlandse Handel en Ontwikkelingssamenwerking"
+   },
+   {
+    "afkorting": "EU",
+    "naam": "Europese Zaken"
+   },
+   {
+    "afkorting": "SZW",
+    "naam": "Sociale Zaken en Werkgelegenheid"
+   },
+   {
+    "afkorting": "VWS",
+    "naam": "Volksgezondheid, Welzijn en Sport"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/groningen-da-van-vvd"
+ },
+ {
+  "id": "48738",
+  "naam": "P.C. de Groot",
+  "volledig": "Peter de Groot",
+  "sorteer": "Groot",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "VVD",
+    "van": "2021-03-31",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "DEF",
+    "naam": "Defensie"
+   },
+   {
+    "afkorting": "I&W",
+    "naam": "Infrastructuur en Waterstaat"
+   },
+   {
+    "afkorting": "KGG",
+    "naam": "Klimaat en Groene Groei"
+   },
+   {
+    "afkorting": "LVVN",
+    "naam": "Landbouw, Visserij, Voedselzekerheid en Natuur"
+   },
+   {
+    "afkorting": "VRO",
+    "naam": "Volkshuisvesting en Ruimtelijke Ordening"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/groot-pc-de-vvd"
+ },
+ {
+  "id": "65316",
+  "naam": "S. Hamstra",
+  "volledig": "Sarath Hamstra",
+  "sorteer": "Hamstra",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "CDA",
+    "van": "2025-11-12",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "DiZa",
+    "naam": "Digitale Zaken"
+   },
+   {
+    "afkorting": "EZ",
+    "naam": "Economische Zaken"
+   },
+   {
+    "afkorting": "OCW",
+    "naam": "Onderwijs, Cultuur en Wetenschap"
+   },
+   {
+    "afkorting": "SZW",
+    "naam": "Sociale Zaken en Werkgelegenheid"
+   },
+   {
+    "afkorting": "VWS",
+    "naam": "Volksgezondheid, Welzijn en Sport"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/hamstra-s-cda"
+ },
+ {
+  "id": "48728",
+  "naam": "E. Heinen",
+  "volledig": "Eelco Heinen",
+  "sorteer": "Heinen",
+  "nu": false,
+  "fracties": [
+   {
+    "fractie": "VVD",
+    "van": "2021-03-31",
+    "tot": "2024-07-01"
+   },
+   {
+    "fractie": "VVD",
+    "van": "2025-11-12",
+    "tot": "2026-02-22"
+   }
+  ],
+  "commissies": [],
+  "link": null
+ },
+ {
+  "id": "59040",
+  "naam": "H.D. Heutink",
+  "volledig": "Hidde Heutink",
+  "sorteer": "Heutink",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "PVV",
+    "van": "2023-12-06",
+    "tot": "2026-01-19"
+   },
+   {
+    "fractie": "Groep Markuszower",
+    "van": "2026-01-20",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "I&W",
+    "naam": "Infrastructuur en Waterstaat"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/heutink-hd-groep-markuszower"
+ },
+ {
+  "id": "65252",
+  "naam": "R. den Hollander",
+  "volledig": "Renate den Hollander",
+  "sorteer": "Hollander",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "VVD",
+    "van": "2025-11-12",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "BIZA",
+    "naam": "Binnenlandse Zaken"
+   },
+   {
+    "afkorting": "FIN",
+    "naam": "Financiën"
+   },
+   {
+    "afkorting": "KGG",
+    "naam": "Klimaat en Groene Groei"
+   },
+   {
+    "afkorting": "LVVN",
+    "naam": "Landbouw, Visserij, Voedselzekerheid en Natuur"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/hollander-r-den-vvd"
+ },
+ {
+  "id": "65371",
+  "naam": "M.P. Hoogeveen",
+  "volledig": "Michiel Hoogeveen",
+  "sorteer": "Hoogeveen",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "JA21",
+    "van": "2025-11-12",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "BHO",
+    "naam": "Buitenlandse Handel en Ontwikkelingssamenwerking"
+   },
+   {
+    "afkorting": "BUZA",
+    "naam": "Buitenlandse Zaken"
+   },
+   {
+    "afkorting": "EU",
+    "naam": "Europese Zaken"
+   },
+   {
+    "afkorting": "FIN",
+    "naam": "Financiën"
+   },
+   {
+    "afkorting": "KR",
+    "naam": "Koninkrijksrelaties"
+   },
+   {
+    "afkorting": "RU",
+    "naam": "Rijksuitgaven"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/hoogeveen-mp-ja21"
+ },
+ {
+  "id": "48801",
+  "naam": "H.E. de Hoop",
+  "volledig": "Habtamu de Hoop",
+  "sorteer": "Hoop",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "PvdA",
+    "van": "2021-03-31",
+    "tot": "2023-10-26"
+   },
+   {
+    "fractie": "GroenLinks-PvdA",
+    "van": "2023-10-27",
+    "tot": "2026-06-09"
+   },
+   {
+    "fractie": "PRO",
+    "van": "2026-06-10",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "I&W",
+    "naam": "Infrastructuur en Waterstaat"
+   },
+   {
+    "afkorting": "KGG",
+    "naam": "Klimaat en Groene Groei"
+   },
+   {
+    "afkorting": "VRO",
+    "naam": "Volkshuisvesting en Ruimtelijke Ordening"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/hoop-he-de-pro"
+ },
+ {
+  "id": "48830",
+  "naam": "P. van Houwelingen",
+  "volledig": "Pepijn van Houwelingen",
+  "sorteer": "Houwelingen",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "FVD",
+    "van": "2021-03-31",
+    "tot": "2023-12-05"
+   },
+   {
+    "fractie": "FVD",
+    "van": "2024-01-18",
+    "tot": "2024-11-18"
+   },
+   {
+    "fractie": "FVD",
+    "van": "2025-04-01",
+    "tot": "2025-08-31"
+   },
+   {
+    "fractie": "FVD",
+    "van": "2025-11-12",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "BIZA",
+    "naam": "Binnenlandse Zaken"
+   },
+   {
+    "afkorting": "BHO",
+    "naam": "Buitenlandse Handel en Ontwikkelingssamenwerking"
+   },
+   {
+    "afkorting": "EU",
+    "naam": "Europese Zaken"
+   },
+   {
+    "afkorting": "OCW",
+    "naam": "Onderwijs, Cultuur en Wetenschap"
+   },
+   {
+    "afkorting": "SZW",
+    "naam": "Sociale Zaken en Werkgelegenheid"
+   },
+   {
+    "afkorting": "VWS",
+    "naam": "Volksgezondheid, Welzijn en Sport"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/houwelingen-p-van-fvd"
+ },
+ {
+  "id": "65146",
+  "naam": "T. ten Hove",
+  "volledig": "Tamara ten Hove",
+  "sorteer": "Hove",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "PVV",
+    "van": "2025-11-12",
+    "tot": "2026-01-19"
+   },
+   {
+    "fractie": "Groep Markuszower",
+    "van": "2026-01-20",
+    "tot": "2026-12-20"
+   },
+   {
+    "fractie": "Groep Keijzer",
+    "van": "2026-12-21",
+    "tot": null
+   }
+  ],
+  "commissies": [],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/hove-t-ten-groep-keijzer"
+ },
+ {
+  "id": "65549",
+  "naam": "D.J. Huidekooper",
+  "volledig": "Dion Huidekooper",
+  "sorteer": "Huidekooper",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "D66",
+    "van": "2025-11-12",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "DEF",
+    "naam": "Defensie"
+   },
+   {
+    "afkorting": "I&W",
+    "naam": "Infrastructuur en Waterstaat"
+   },
+   {
+    "afkorting": "KGG",
+    "naam": "Klimaat en Groene Groei"
+   },
+   {
+    "afkorting": "LVVN",
+    "naam": "Landbouw, Visserij, Voedselzekerheid en Natuur"
+   },
+   {
+    "afkorting": "VRO",
+    "naam": "Volkshuisvesting en Ruimtelijke Ordening"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/huidekooper-dj-d66"
+ },
+ {
+  "id": "65417",
+  "naam": "R.A. Huizenga",
+  "volledig": "Renilde Huizenga",
+  "sorteer": "Huizenga",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "D66",
+    "van": "2025-11-12",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "BIZA",
+    "naam": "Binnenlandse Zaken"
+   },
+   {
+    "afkorting": "VWS",
+    "naam": "Volksgezondheid, Welzijn en Sport"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/huizenga-ra-d66"
+ },
+ {
+  "id": "68814",
+  "naam": "M.H. Jagtenberg",
+  "volledig": "Michelle Jagtenberg",
+  "sorteer": "Jagtenberg",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "D66",
+    "van": "2026-02-25",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "DEF",
+    "naam": "Defensie"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/jagtenberg-mh-d66"
+ },
+ {
+  "id": "4897",
+  "naam": "C.A. Jansen",
+  "volledig": "Chris Jansen",
+  "sorteer": "Jansen",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "PVV",
+    "van": "2019-11-27",
+    "tot": "2021-03-30"
+   },
+   {
+    "fractie": "PVV",
+    "van": "2025-11-12",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "I&W",
+    "naam": "Infrastructuur en Waterstaat"
+   },
+   {
+    "afkorting": "KGG",
+    "naam": "Klimaat en Groene Groei"
+   },
+   {
+    "afkorting": "LVVN",
+    "naam": "Landbouw, Visserij, Voedselzekerheid en Natuur"
+   },
+   {
+    "afkorting": "VRO",
+    "naam": "Volkshuisvesting en Ruimtelijke Ordening"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/jansen-ca-pvv"
+ },
+ {
+  "id": "48829",
+  "naam": "F.J.H. Jansen",
+  "volledig": "Frederik Jansen",
+  "sorteer": "Jansen",
+  "nu": false,
+  "fracties": [
+   {
+    "fractie": "FVD",
+    "van": "2021-03-31",
+    "tot": "2024-01-15"
+   },
+   {
+    "fractie": "FVD",
+    "van": "2025-11-12",
+    "tot": "2026-05-12"
+   }
+  ],
+  "commissies": [],
+  "link": null
+ },
+ {
+  "id": "4945",
+  "naam": "R.A.A. Jetten",
+  "volledig": "Rob Jetten",
+  "sorteer": "Jetten",
+  "nu": false,
+  "fracties": [
+   {
+    "fractie": "D66",
+    "van": "2017-03-23",
+    "tot": "2022-01-09"
+   },
+   {
+    "fractie": "D66",
+    "van": "2023-12-06",
+    "tot": "2026-02-22"
+   }
+  ],
+  "commissies": [],
+  "link": null
+ },
+ {
+  "id": "65287",
+  "naam": "H.G. Jumelet",
+  "volledig": "Henk Jumelet",
+  "sorteer": "Jumelet",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "CDA",
+    "van": "2025-11-12",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "I&W",
+    "naam": "Infrastructuur en Waterstaat"
+   },
+   {
+    "afkorting": "KGG",
+    "naam": "Klimaat en Groene Groei"
+   },
+   {
+    "afkorting": "LVVN",
+    "naam": "Landbouw, Visserij, Voedselzekerheid en Natuur"
+   },
+   {
+    "afkorting": "VRO",
+    "naam": "Volkshuisvesting en Ruimtelijke Ordening"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/jumelet-hg-cda"
+ },
+ {
+  "id": "65246",
+  "naam": "V.P.G. Karremans",
+  "volledig": "Vincent Karremans",
+  "sorteer": "Karremans",
+  "nu": false,
+  "fracties": [
+   {
+    "fractie": "VVD",
+    "van": "2025-11-12",
+    "tot": "2026-02-22"
+   }
+  ],
+  "commissies": [],
+  "link": null
+ },
+ {
+  "id": "48800",
+  "naam": "B.C. Kathmann",
+  "volledig": "Barbara Kathmann",
+  "sorteer": "Kathmann",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "PvdA",
+    "van": "2021-03-31",
+    "tot": "2023-10-26"
+   },
+   {
+    "fractie": "GroenLinks-PvdA",
+    "van": "2023-10-27",
+    "tot": "2026-06-09"
+   },
+   {
+    "fractie": "PRO",
+    "van": "2026-06-10",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "BIZA",
+    "naam": "Binnenlandse Zaken"
+   },
+   {
+    "afkorting": "DiZa",
+    "naam": "Digitale Zaken"
+   },
+   {
+    "afkorting": "EZ",
+    "naam": "Economische Zaken"
+   },
+   {
+    "afkorting": "J&V",
+    "naam": "Justitie en Veiligheid"
+   },
+   {
+    "afkorting": "KR",
+    "naam": "Koninkrijksrelaties"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/kathmann-bc-pro"
+ },
+ {
+  "id": "2643",
+  "naam": "M.C.G. Keijzer",
+  "volledig": "Mona Keijzer",
+  "sorteer": "Keijzer",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "CDA",
+    "van": "2012-09-20",
+    "tot": "2017-10-25"
+   },
+   {
+    "fractie": "CDA",
+    "van": "2021-03-31",
+    "tot": "2021-09-26"
+   },
+   {
+    "fractie": "BBB",
+    "van": "2023-12-06",
+    "tot": "2024-07-01"
+   },
+   {
+    "fractie": "BBB",
+    "van": "2025-11-12",
+    "tot": "2026-02-23"
+   },
+   {
+    "fractie": "Groep Keijzer",
+    "van": "2026-02-24",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "VWS",
+    "naam": "Volksgezondheid, Welzijn en Sport"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/keijzer-mcg-groep-keijzer"
+ },
+ {
+  "id": "58457",
+  "naam": "A. Kisteman",
+  "volledig": "Arend Kisteman",
+  "sorteer": "Kisteman",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "VVD",
+    "van": "2023-12-06",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "EZ",
+    "naam": "Economische Zaken"
+   },
+   {
+    "afkorting": "OCW",
+    "naam": "Onderwijs, Cultuur en Wetenschap"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/kisteman-vvd"
+ },
+ {
+  "id": "2572",
+  "naam": "J.F. Klaver",
+  "volledig": "Jesse Klaver",
+  "sorteer": "Klaver",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "GL",
+    "van": "2010-06-17",
+    "tot": "2023-10-26"
+   },
+   {
+    "fractie": "GroenLinks-PvdA",
+    "van": "2023-10-27",
+    "tot": "2026-06-09"
+   },
+   {
+    "fractie": "PRO",
+    "van": "2026-06-10",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "BUZA",
+    "naam": "Buitenlandse Zaken"
+   },
+   {
+    "afkorting": "EU",
+    "naam": "Europese Zaken"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/klaver-jf-pro"
+ },
+ {
+  "id": "65404",
+  "naam": "F.C.O. Klos",
+  "volledig": "Felix Klos",
+  "sorteer": "Klos",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "D66",
+    "van": "2025-11-12",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "EU",
+    "naam": "Europese Zaken"
+   },
+   {
+    "afkorting": "KGG",
+    "naam": "Klimaat en Groene Groei"
+   },
+   {
+    "afkorting": "LVVN",
+    "naam": "Landbouw, Visserij, Voedselzekerheid en Natuur"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/klos-fco-d66"
+ },
+ {
+  "id": "65313",
+  "naam": "J.C. Koorevaar",
+  "volledig": "Jan Arie Koorevaar",
+  "sorteer": "Koorevaar",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "CDA",
+    "van": "2025-11-12",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "KGG",
+    "naam": "Klimaat en Groene Groei"
+   },
+   {
+    "afkorting": "LVVN",
+    "naam": "Landbouw, Visserij, Voedselzekerheid en Natuur"
+   },
+   {
+    "afkorting": "VRO",
+    "naam": "Volkshuisvesting en Ruimtelijke Ordening"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/koorevaar-jc-cda"
+ },
+ {
+  "id": "4893",
+  "naam": "A. Kops",
+  "volledig": "Alexander Kops",
+  "sorteer": "Kops",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "PVV",
+    "van": "2017-03-23",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "EZ",
+    "naam": "Economische Zaken"
+   },
+   {
+    "afkorting": "KGG",
+    "naam": "Klimaat en Groene Groei"
+   },
+   {
+    "afkorting": "LVVN",
+    "naam": "Landbouw, Visserij, Voedselzekerheid en Natuur"
+   },
+   {
+    "afkorting": "VWS",
+    "naam": "Volksgezondheid, Welzijn en Sport"
+   },
+   {
+    "afkorting": "VRO",
+    "naam": "Volkshuisvesting en Ruimtelijke Ordening"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/kops-pvv"
+ },
+ {
+  "id": "48741",
+  "naam": "A.H.J. de Kort",
+  "volledig": "Daan de Kort",
+  "sorteer": "Kort",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "VVD",
+    "van": "2021-03-31",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "DEF",
+    "naam": "Defensie"
+   },
+   {
+    "afkorting": "DiZa",
+    "naam": "Digitale Zaken"
+   },
+   {
+    "afkorting": "KR",
+    "naam": "Koninkrijksrelaties"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/kort-ahj-de-vvd"
+ },
+ {
+  "id": "65469",
+  "naam": "U.I. Köse",
+  "volledig": "Ulaş Köse",
+  "sorteer": "Köse",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "D66",
+    "van": "2025-11-12",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "BIZA",
+    "naam": "Binnenlandse Zaken"
+   },
+   {
+    "afkorting": "EZ",
+    "naam": "Economische Zaken"
+   },
+   {
+    "afkorting": "I&W",
+    "naam": "Infrastructuur en Waterstaat"
+   },
+   {
+    "afkorting": "KGG",
+    "naam": "Klimaat en Groene Groei"
+   },
+   {
+    "afkorting": "LVVN",
+    "naam": "Landbouw, Visserij, Voedselzekerheid en Natuur"
+   },
+   {
+    "afkorting": "VRO",
+    "naam": "Volkshuisvesting en Ruimtelijke Ordening"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/kose-ui-d66"
+ },
+ {
+  "id": "58450",
+  "naam": "I. Kostić",
+  "volledig": "Ines Kostić",
+  "sorteer": "Kostić",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "PvdD",
+    "van": "2023-12-06",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "BIZA",
+    "naam": "Binnenlandse Zaken"
+   },
+   {
+    "afkorting": "DiZa",
+    "naam": "Digitale Zaken"
+   },
+   {
+    "afkorting": "I&W",
+    "naam": "Infrastructuur en Waterstaat"
+   },
+   {
+    "afkorting": "KR",
+    "naam": "Koninkrijksrelaties"
+   },
+   {
+    "afkorting": "OCW",
+    "naam": "Onderwijs, Cultuur en Wetenschap"
+   },
+   {
+    "afkorting": "RU",
+    "naam": "Rijksuitgaven"
+   },
+   {
+    "afkorting": "SZW",
+    "naam": "Sociale Zaken en Werkgelegenheid"
+   },
+   {
+    "afkorting": "VWS",
+    "naam": "Volksgezondheid, Welzijn en Sport"
+   },
+   {
+    "afkorting": "VRO",
+    "naam": "Volkshuisvesting en Ruimtelijke Ordening"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/kostic-i-pvdd"
+ },
+ {
+  "id": "4965",
+  "naam": "S.C. Kröger",
+  "volledig": "Suzanne Kröger",
+  "sorteer": "Kröger",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "GL",
+    "van": "2017-03-23",
+    "tot": "2021-03-30"
+   },
+   {
+    "fractie": "GL",
+    "van": "2021-10-27",
+    "tot": "2023-10-26"
+   },
+   {
+    "fractie": "GroenLinks-PvdA",
+    "van": "2023-10-27",
+    "tot": "2026-06-09"
+   },
+   {
+    "fractie": "PRO",
+    "van": "2026-06-10",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "BHO",
+    "naam": "Buitenlandse Handel en Ontwikkelingssamenwerking"
+   },
+   {
+    "afkorting": "BUZA",
+    "naam": "Buitenlandse Zaken"
+   },
+   {
+    "afkorting": "DEF",
+    "naam": "Defensie"
+   },
+   {
+    "afkorting": "EZ",
+    "naam": "Economische Zaken"
+   },
+   {
+    "afkorting": "EU",
+    "naam": "Europese Zaken"
+   },
+   {
+    "afkorting": "I&W",
+    "naam": "Infrastructuur en Waterstaat"
+   },
+   {
+    "afkorting": "KGG",
+    "naam": "Klimaat en Groene Groei"
+   },
+   {
+    "afkorting": "LVVN",
+    "naam": "Landbouw, Visserij, Voedselzekerheid en Natuur"
+   },
+   {
+    "afkorting": "VRO",
+    "naam": "Volkshuisvesting en Ruimtelijke Ordening"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/kroger-sc-pro"
+ },
+ {
+  "id": "48766",
+  "naam": "H.M. Krul",
+  "volledig": "Harmen Krul",
+  "sorteer": "Krul",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "CDA",
+    "van": "2023-02-07",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "AM",
+    "naam": "Asiel en Migratie"
+   },
+   {
+    "afkorting": "BIZA",
+    "naam": "Binnenlandse Zaken"
+   },
+   {
+    "afkorting": "BUZA",
+    "naam": "Buitenlandse Zaken"
+   },
+   {
+    "afkorting": "DEF",
+    "naam": "Defensie"
+   },
+   {
+    "afkorting": "DiZa",
+    "naam": "Digitale Zaken"
+   },
+   {
+    "afkorting": "EU",
+    "naam": "Europese Zaken"
+   },
+   {
+    "afkorting": "J&V",
+    "naam": "Justitie en Veiligheid"
+   },
+   {
+    "afkorting": "KR",
+    "naam": "Koninkrijksrelaties"
+   },
+   {
+    "afkorting": "VWS",
+    "naam": "Volksgezondheid, Welzijn en Sport"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/krul-hm-cda"
+ },
+ {
+  "id": "58742",
+  "naam": "A. Lahlah",
+  "volledig": "Esmah Lahlah",
+  "sorteer": "Lahlah",
+  "nu": false,
+  "fracties": [
+   {
+    "fractie": "GroenLinks-PvdA",
+    "van": "2023-12-06",
+    "tot": "2026-06-09"
+   }
+  ],
+  "commissies": [],
+  "link": null
+ },
+ {
+  "id": "65144",
+  "naam": "A.N. Lammers",
+  "volledig": "Annelotte Lammers",
+  "sorteer": "Lammers",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "PVV",
+    "van": "2025-11-12",
+    "tot": "2026-01-19"
+   },
+   {
+    "fractie": "Groep Markuszower",
+    "van": "2026-01-20",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "AM",
+    "naam": "Asiel en Migratie"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/lammers-groep-markuszower"
+ },
+ {
+  "id": "65304",
+  "naam": "M.R.H. van Lanschot",
+  "volledig": "Maes van Lanschot",
+  "sorteer": "Lanschot",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "CDA",
+    "van": "2025-11-12",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "BUZA",
+    "naam": "Buitenlandse Zaken"
+   },
+   {
+    "afkorting": "DEF",
+    "naam": "Defensie"
+   },
+   {
+    "afkorting": "EZ",
+    "naam": "Economische Zaken"
+   },
+   {
+    "afkorting": "FIN",
+    "naam": "Financiën"
+   },
+   {
+    "afkorting": "KR",
+    "naam": "Koninkrijksrelaties"
+   },
+   {
+    "afkorting": "RU",
+    "naam": "Rijksuitgaven"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/lanschot-mrh-van-cda"
+ },
+ {
+  "id": "4962",
+  "naam": "T.M.T. van der Lee",
+  "volledig": "Tom van der Lee",
+  "sorteer": "Lee",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "GL",
+    "van": "2017-03-23",
+    "tot": "2023-10-26"
+   },
+   {
+    "fractie": "GroenLinks-PvdA",
+    "van": "2023-10-27",
+    "tot": "2026-06-09"
+   },
+   {
+    "fractie": "PRO",
+    "van": "2026-06-10",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "BHO",
+    "naam": "Buitenlandse Handel en Ontwikkelingssamenwerking"
+   },
+   {
+    "afkorting": "BUZA",
+    "naam": "Buitenlandse Zaken"
+   },
+   {
+    "afkorting": "DEF",
+    "naam": "Defensie"
+   },
+   {
+    "afkorting": "EZ",
+    "naam": "Economische Zaken"
+   },
+   {
+    "afkorting": "EU",
+    "naam": "Europese Zaken"
+   },
+   {
+    "afkorting": "FIN",
+    "naam": "Financiën"
+   },
+   {
+    "afkorting": "KGG",
+    "naam": "Klimaat en Groene Groei"
+   },
+   {
+    "afkorting": "RU",
+    "naam": "Rijksuitgaven"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/lee-tmt-van-der-pro"
+ },
+ {
+  "id": "68813",
+  "naam": "R.M. van Leijen",
+  "volledig": "Robin van Leijen",
+  "sorteer": "Leijen",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "D66",
+    "van": "2026-02-25",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "I&W",
+    "naam": "Infrastructuur en Waterstaat"
+   },
+   {
+    "afkorting": "KGG",
+    "naam": "Klimaat en Groene Groei"
+   },
+   {
+    "afkorting": "VRO",
+    "naam": "Volkshuisvesting en Ruimtelijke Ordening"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/leijen-rm-van-d66"
+ },
+ {
+  "id": "65331",
+  "naam": "J.B. Lohman",
+  "volledig": "Joris Lohman",
+  "sorteer": "Lohman",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "CDA",
+    "van": "2026-02-25",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "BHO",
+    "naam": "Buitenlandse Handel en Ontwikkelingssamenwerking"
+   },
+   {
+    "afkorting": "LVVN",
+    "naam": "Landbouw, Visserij, Voedselzekerheid en Natuur"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/lohman-jb-cda"
+ },
+ {
+  "id": "68808",
+  "naam": "E.J. van der Maas",
+  "volledig": "Erik van der Maas",
+  "sorteer": "Maas",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "VVD",
+    "van": "2026-02-25",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "FIN",
+    "naam": "Financiën"
+   },
+   {
+    "afkorting": "OCW",
+    "naam": "Onderwijs, Cultuur en Wetenschap"
+   },
+   {
+    "afkorting": "RU",
+    "naam": "Rijksuitgaven"
+   },
+   {
+    "afkorting": "SZW",
+    "naam": "Sociale Zaken en Werkgelegenheid"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/maas-ej-van-der-vvd"
+ },
+ {
+  "id": "4890",
+  "naam": "V. Maeijer",
+  "volledig": "Vicky Maeijer",
+  "sorteer": "Maeijer",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "PVV",
+    "van": "2017-03-23",
+    "tot": "2020-12-07"
+   },
+   {
+    "fractie": "PVV",
+    "van": "2021-03-30",
+    "tot": "2024-07-01"
+   },
+   {
+    "fractie": "PVV",
+    "van": "2025-11-12",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "DiZa",
+    "naam": "Digitale Zaken"
+   },
+   {
+    "afkorting": "KR",
+    "naam": "Koninkrijksrelaties"
+   },
+   {
+    "afkorting": "OCW",
+    "naam": "Onderwijs, Cultuur en Wetenschap"
+   },
+   {
+    "afkorting": "VWS",
+    "naam": "Volksgezondheid, Welzijn en Sport"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/maeijer-v-pvv"
+ },
+ {
+  "id": "68807",
+  "naam": "N.C.J. Maes",
+  "volledig": "Nicole Maes",
+  "sorteer": "Maes",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "VVD",
+    "van": "2026-02-25",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "BHO",
+    "naam": "Buitenlandse Handel en Ontwikkelingssamenwerking"
+   },
+   {
+    "afkorting": "BUZA",
+    "naam": "Buitenlandse Zaken"
+   },
+   {
+    "afkorting": "DEF",
+    "naam": "Defensie"
+   },
+   {
+    "afkorting": "EU",
+    "naam": "Europese Zaken"
+   },
+   {
+    "afkorting": "KR",
+    "naam": "Koninkrijksrelaties"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/maes-ncj-vvd"
+ },
+ {
+  "id": "2671",
+  "naam": "G. Markuszower",
+  "volledig": "Gidi Markuszower",
+  "sorteer": "Markuszower",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "PVV",
+    "van": "2017-03-23",
+    "tot": "2026-01-19"
+   },
+   {
+    "fractie": "Groep Markuszower",
+    "van": "2026-01-20",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "BUZA",
+    "naam": "Buitenlandse Zaken"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/markuszower-g-groep-markuszower"
+ },
+ {
+  "id": "58455",
+  "naam": "C. Martens-America",
+  "volledig": "Claire Martens-America",
+  "sorteer": "Martens-America",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "VVD",
+    "van": "2023-12-06",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "EZ",
+    "naam": "Economische Zaken"
+   },
+   {
+    "afkorting": "FIN",
+    "naam": "Financiën"
+   },
+   {
+    "afkorting": "J&V",
+    "naam": "Justitie en Veiligheid"
+   },
+   {
+    "afkorting": "RU",
+    "naam": "Rijksuitgaven"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/martens-america-c-vvd"
+ },
+ {
+  "id": "65214",
+  "naam": "D.D. Mathijsen",
+  "volledig": "Debbie Mathijsen",
+  "sorteer": "Mathijsen",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "PvdD",
+    "van": "2026-11-24",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "AM",
+    "naam": "Asiel en Migratie"
+   },
+   {
+    "afkorting": "BHO",
+    "naam": "Buitenlandse Handel en Ontwikkelingssamenwerking"
+   },
+   {
+    "afkorting": "BUZA",
+    "naam": "Buitenlandse Zaken"
+   },
+   {
+    "afkorting": "DEF",
+    "naam": "Defensie"
+   },
+   {
+    "afkorting": "EZ",
+    "naam": "Economische Zaken"
+   },
+   {
+    "afkorting": "EU",
+    "naam": "Europese Zaken"
+   },
+   {
+    "afkorting": "FIN",
+    "naam": "Financiën"
+   },
+   {
+    "afkorting": "J&V",
+    "naam": "Justitie en Veiligheid"
+   },
+   {
+    "afkorting": "KGG",
+    "naam": "Klimaat en Groene Groei"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/mathijsen-dd-pvdd"
+ },
+ {
+  "id": "68816",
+  "naam": "M. Mathlouti",
+  "volledig": "Mahjoub Mathlouti",
+  "sorteer": "Mathlouti",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "D66",
+    "van": "2026-02-25",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "FIN",
+    "naam": "Financiën"
+   },
+   {
+    "afkorting": "J&V",
+    "naam": "Justitie en Veiligheid"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/mathlouti-m-d66"
+ },
+ {
+  "id": "58885",
+  "naam": "R.F. van Meetelen",
+  "volledig": "Rachel van Meetelen",
+  "sorteer": "Meetelen",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "PVV",
+    "van": "2023-12-06",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "BHO",
+    "naam": "Buitenlandse Handel en Ontwikkelingssamenwerking"
+   },
+   {
+    "afkorting": "EZ",
+    "naam": "Economische Zaken"
+   },
+   {
+    "afkorting": "SZW",
+    "naam": "Sociale Zaken en Werkgelegenheid"
+   },
+   {
+    "afkorting": "VWS",
+    "naam": "Volksgezondheid, Welzijn en Sport"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/meetelen-rf-van-pvv"
+ },
+ {
+  "id": "48828",
+  "naam": "G.F.C. van Meijeren",
+  "volledig": "Gideon van Meijeren",
+  "sorteer": "Meijeren",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "FVD",
+    "van": "2021-03-31",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "AM",
+    "naam": "Asiel en Migratie"
+   },
+   {
+    "afkorting": "BIZA",
+    "naam": "Binnenlandse Zaken"
+   },
+   {
+    "afkorting": "J&V",
+    "naam": "Justitie en Veiligheid"
+   },
+   {
+    "afkorting": "KGG",
+    "naam": "Klimaat en Groene Groei"
+   },
+   {
+    "afkorting": "LVVN",
+    "naam": "Landbouw, Visserij, Voedselzekerheid en Natuur"
+   },
+   {
+    "afkorting": "VWS",
+    "naam": "Volksgezondheid, Welzijn en Sport"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/meijeren-gfc-van-fvd"
+ },
+ {
+  "id": "58459",
+  "naam": "W.J.H. Meulenkamp",
+  "volledig": "Wim Meulenkamp",
+  "sorteer": "Meulenkamp",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "VVD",
+    "van": "2023-12-06",
+    "tot": "2025-11-11"
+   },
+   {
+    "fractie": "VVD",
+    "van": "2026-02-25",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "BIZA",
+    "naam": "Binnenlandse Zaken"
+   },
+   {
+    "afkorting": "DiZa",
+    "naam": "Digitale Zaken"
+   },
+   {
+    "afkorting": "LVVN",
+    "naam": "Landbouw, Visserij, Voedselzekerheid en Natuur"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/meulenkamp-wjh-vvd-0"
+ },
+ {
+  "id": "48735",
+  "naam": "I.J.M. Michon-Derkzen",
+  "volledig": "Ingrid Michon-Derkzen",
+  "sorteer": "Michon-Derkzen",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "VVD",
+    "van": "2021-03-31",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "AM",
+    "naam": "Asiel en Migratie"
+   },
+   {
+    "afkorting": "DiZa",
+    "naam": "Digitale Zaken"
+   },
+   {
+    "afkorting": "SZW",
+    "naam": "Sociale Zaken en Werkgelegenheid"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/michon-derkzen-ijm-vvd"
+ },
+ {
+  "id": "2687",
+  "naam": "M. Mohandis",
+  "volledig": "Mohammed Mohandis",
+  "sorteer": "Mohandis",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "PvdA",
+    "van": "2012-09-20",
+    "tot": "2017-03-22"
+   },
+   {
+    "fractie": "PvdA",
+    "van": "2022-06-02",
+    "tot": "2023-10-26"
+   },
+   {
+    "fractie": "GroenLinks-PvdA",
+    "van": "2023-10-27",
+    "tot": "2026-06-09"
+   },
+   {
+    "fractie": "PRO",
+    "van": "2026-06-10",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "AM",
+    "naam": "Asiel en Migratie"
+   },
+   {
+    "afkorting": "BIZA",
+    "naam": "Binnenlandse Zaken"
+   },
+   {
+    "afkorting": "VWS",
+    "naam": "Volksgezondheid, Welzijn en Sport"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/mohandis-m-pro"
+ },
+ {
+  "id": "48759",
+  "naam": "N. Moinat",
+  "volledig": "Nicole Moinat",
+  "sorteer": "Moinat",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "PVV",
+    "van": "2025-11-12",
+    "tot": "2026-01-19"
+   },
+   {
+    "fractie": "Groep Markuszower",
+    "van": "2026-01-20",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "SZW",
+    "naam": "Sociale Zaken en Werkgelegenheid"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/moinat-n-groep-markuszower"
+ },
+ {
+  "id": "59030",
+  "naam": "J. Mooiman",
+  "volledig": "Jeremy Mooiman",
+  "sorteer": "Mooiman",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "PVV",
+    "van": "2023-12-06",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "BIZA",
+    "naam": "Binnenlandse Zaken"
+   },
+   {
+    "afkorting": "FIN",
+    "naam": "Financiën"
+   },
+   {
+    "afkorting": "RU",
+    "naam": "Rijksuitgaven"
+   },
+   {
+    "afkorting": "VRO",
+    "naam": "Volkshuisvesting en Ruimtelijke Ordening"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/mooiman-j-pvv"
+ },
+ {
+  "id": "65186",
+  "naam": "M. Moorman",
+  "volledig": "Marjolein Moorman",
+  "sorteer": "Moorman",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "GroenLinks-PvdA",
+    "van": "2025-11-12",
+    "tot": "2026-06-09"
+   },
+   {
+    "fractie": "PRO",
+    "van": "2026-06-10",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "OCW",
+    "naam": "Onderwijs, Cultuur en Wetenschap"
+   },
+   {
+    "afkorting": "SZW",
+    "naam": "Sociale Zaken en Werkgelegenheid"
+   },
+   {
+    "afkorting": "VRO",
+    "naam": "Volkshuisvesting en Ruimtelijke Ordening"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/moorman-m-pro"
+ },
+ {
+  "id": "4892",
+  "naam": "E. Mulder",
+  "volledig": "Edgar Mulder",
+  "sorteer": "Mulder",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "PVV",
+    "van": "2017-03-23",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "FIN",
+    "naam": "Financiën"
+   },
+   {
+    "afkorting": "I&W",
+    "naam": "Infrastructuur en Waterstaat"
+   },
+   {
+    "afkorting": "RU",
+    "naam": "Rijksuitgaven"
+   },
+   {
+    "afkorting": "SZW",
+    "naam": "Sociale Zaken en Werkgelegenheid"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/mulder-e-pvv"
+ },
+ {
+  "id": "68806",
+  "naam": "A.S. Müller",
+  "volledig": "Alisha Müller",
+  "sorteer": "Müller",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "VVD",
+    "van": "2026-02-25",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "KGG",
+    "naam": "Klimaat en Groene Groei"
+   },
+   {
+    "afkorting": "LVVN",
+    "naam": "Landbouw, Visserij, Voedselzekerheid en Natuur"
+   },
+   {
+    "afkorting": "OCW",
+    "naam": "Onderwijs, Cultuur en Wetenschap"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/muller-vvd"
+ },
+ {
+  "id": "48802",
+  "naam": "S. Mutluer",
+  "volledig": "Songül Mutluer",
+  "sorteer": "Mutluer",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "PvdA",
+    "van": "2022-02-17",
+    "tot": "2023-10-26"
+   },
+   {
+    "fractie": "GroenLinks-PvdA",
+    "van": "2023-10-27",
+    "tot": "2026-06-09"
+   },
+   {
+    "fractie": "PRO",
+    "van": "2026-06-10",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "DiZa",
+    "naam": "Digitale Zaken"
+   },
+   {
+    "afkorting": "J&V",
+    "naam": "Justitie en Veiligheid"
+   },
+   {
+    "afkorting": "KR",
+    "naam": "Koninkrijksrelaties"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/mutluer-s-pro"
+ },
+ {
+  "id": "58800",
+  "naam": "A. Nanninga",
+  "volledig": "Annabel Nanninga",
+  "sorteer": "Nanninga",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "JA21",
+    "van": "2025-11-12",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "BIZA",
+    "naam": "Binnenlandse Zaken"
+   },
+   {
+    "afkorting": "BHO",
+    "naam": "Buitenlandse Handel en Ontwikkelingssamenwerking"
+   },
+   {
+    "afkorting": "DEF",
+    "naam": "Defensie"
+   },
+   {
+    "afkorting": "EZ",
+    "naam": "Economische Zaken"
+   },
+   {
+    "afkorting": "KR",
+    "naam": "Koninkrijksrelaties"
+   },
+   {
+    "afkorting": "OCW",
+    "naam": "Onderwijs, Cultuur en Wetenschap"
+   },
+   {
+    "afkorting": "SZW",
+    "naam": "Sociale Zaken en Werkgelegenheid"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/nanninga-ja21"
+ },
+ {
+  "id": "65464",
+  "naam": "S.J. Neijenhuis",
+  "volledig": "Stephan Neijenhuis",
+  "sorteer": "Neijenhuis",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "D66",
+    "van": "2025-11-12",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "FIN",
+    "naam": "Financiën"
+   },
+   {
+    "afkorting": "RU",
+    "naam": "Rijksuitgaven"
+   },
+   {
+    "afkorting": "SZW",
+    "naam": "Sociale Zaken en Werkgelegenheid"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/neijenhuis-sj-d66"
+ },
+ {
+  "id": "65249",
+  "naam": "J.N.J. Nobel",
+  "volledig": "Jurgen Nobel",
+  "sorteer": "Nobel",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "VVD",
+    "van": "2025-11-12",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "AM",
+    "naam": "Asiel en Migratie"
+   },
+   {
+    "afkorting": "BHO",
+    "naam": "Buitenlandse Handel en Ontwikkelingssamenwerking"
+   },
+   {
+    "afkorting": "VWS",
+    "naam": "Volksgezondheid, Welzijn en Sport"
+   },
+   {
+    "afkorting": "VRO",
+    "naam": "Volkshuisvesting en Ruimtelijke Ordening"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/nobel-jnj-vvd"
+ },
+ {
+  "id": "65193",
+  "naam": "A.S. van Oosterhout",
+  "volledig": "Sjoukje van Oosterhout",
+  "sorteer": "Oosterhout",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "GroenLinks-PvdA",
+    "van": "2025-11-12",
+    "tot": "2026-06-09"
+   },
+   {
+    "fractie": "PRO",
+    "van": "2026-06-10",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "KGG",
+    "naam": "Klimaat en Groene Groei"
+   },
+   {
+    "afkorting": "LVVN",
+    "naam": "Landbouw, Visserij, Voedselzekerheid en Natuur"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/oosterhout-van-pro"
+ },
+ {
+  "id": "65442",
+  "naam": "H. Oosterhuis",
+  "volledig": "Henk-Jan Oosterhuis",
+  "sorteer": "Oosterhuis",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "D66",
+    "van": "2025-11-12",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "FIN",
+    "naam": "Financiën"
+   },
+   {
+    "afkorting": "RU",
+    "naam": "Rijksuitgaven"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/oosterhuis-h-d66"
+ },
+ {
+  "id": "65410",
+  "naam": "A. Oualhadj",
+  "volledig": "Ouafa Oualhadj",
+  "sorteer": "Oualhadj",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "D66",
+    "van": "2025-11-12",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "DiZa",
+    "naam": "Digitale Zaken"
+   },
+   {
+    "afkorting": "EZ",
+    "naam": "Economische Zaken"
+   },
+   {
+    "afkorting": "OCW",
+    "naam": "Onderwijs, Cultuur en Wetenschap"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/oualhadj-d66"
+ },
+ {
+  "id": "2481",
+  "naam": "E. Ouwehand",
+  "volledig": "Esther Ouwehand",
+  "sorteer": "Ouwehand",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "PvdD",
+    "van": "2006-11-30",
+    "tot": "2015-11-16"
+   },
+   {
+    "fractie": "PvdD",
+    "van": "2016-10-18",
+    "tot": "2022-10-12"
+   },
+   {
+    "fractie": "PvdD",
+    "van": "2023-02-02",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "LVVN",
+    "naam": "Landbouw, Visserij, Voedselzekerheid en Natuur"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/ouwehand-e-pvdd"
+ },
+ {
+  "id": "4944",
+  "naam": "J.M. Paternotte",
+  "volledig": "Jan Paternotte",
+  "sorteer": "Paternotte",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "D66",
+    "van": "2017-03-23",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "AM",
+    "naam": "Asiel en Migratie"
+   },
+   {
+    "afkorting": "BHO",
+    "naam": "Buitenlandse Handel en Ontwikkelingssamenwerking"
+   },
+   {
+    "afkorting": "BUZA",
+    "naam": "Buitenlandse Zaken"
+   },
+   {
+    "afkorting": "EU",
+    "naam": "Europese Zaken"
+   },
+   {
+    "afkorting": "J&V",
+    "naam": "Justitie en Veiligheid"
+   },
+   {
+    "afkorting": "KR",
+    "naam": "Koninkrijksrelaties"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/paternotte-jm-d66"
+ },
+ {
+  "id": "58747",
+  "naam": "M.H. Patijn",
+  "volledig": "Mariëtte Patijn",
+  "sorteer": "Patijn",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "GroenLinks-PvdA",
+    "van": "2023-12-06",
+    "tot": "2026-06-09"
+   },
+   {
+    "fractie": "PRO",
+    "van": "2026-06-10",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "AM",
+    "naam": "Asiel en Migratie"
+   },
+   {
+    "afkorting": "EZ",
+    "naam": "Economische Zaken"
+   },
+   {
+    "afkorting": "RU",
+    "naam": "Rijksuitgaven"
+   },
+   {
+    "afkorting": "SZW",
+    "naam": "Sociale Zaken en Werkgelegenheid"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/patijn-mh-pro"
+ },
+ {
+  "id": "48774",
+  "naam": "W. Paulusma",
+  "volledig": "Wieke Paulusma",
+  "sorteer": "Paulusma",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "D66",
+    "van": "2021-04-15",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "KR",
+    "naam": "Koninkrijksrelaties"
+   },
+   {
+    "afkorting": "OCW",
+    "naam": "Onderwijs, Cultuur en Wetenschap"
+   },
+   {
+    "afkorting": "VWS",
+    "naam": "Volksgezondheid, Welzijn en Sport"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/paulusma-w-d66"
+ },
+ {
+  "id": "48798",
+  "naam": "K.P. Piri",
+  "volledig": "Kati Piri",
+  "sorteer": "Piri",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "PvdA",
+    "van": "2021-03-31",
+    "tot": "2023-10-26"
+   },
+   {
+    "fractie": "GroenLinks-PvdA",
+    "van": "2023-10-27",
+    "tot": "2026-06-09"
+   },
+   {
+    "fractie": "PRO",
+    "van": "2026-06-10",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "AM",
+    "naam": "Asiel en Migratie"
+   },
+   {
+    "afkorting": "BHO",
+    "naam": "Buitenlandse Handel en Ontwikkelingssamenwerking"
+   },
+   {
+    "afkorting": "BUZA",
+    "naam": "Buitenlandse Zaken"
+   },
+   {
+    "afkorting": "DEF",
+    "naam": "Defensie"
+   },
+   {
+    "afkorting": "EU",
+    "naam": "Europese Zaken"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/piri-kp-pro"
+ },
+ {
+  "id": "49108",
+  "naam": "C.A.M. van der Plas",
+  "volledig": "Caroline van der Plas",
+  "sorteer": "Plas",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "BBB",
+    "van": "2021-03-31",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "AM",
+    "naam": "Asiel en Migratie"
+   },
+   {
+    "afkorting": "BHO",
+    "naam": "Buitenlandse Handel en Ontwikkelingssamenwerking"
+   },
+   {
+    "afkorting": "J&V",
+    "naam": "Justitie en Veiligheid"
+   },
+   {
+    "afkorting": "LVVN",
+    "naam": "Landbouw, Visserij, Voedselzekerheid en Natuur"
+   },
+   {
+    "afkorting": "OCW",
+    "naam": "Onderwijs, Cultuur en Wetenschap"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/plas-cam-van-der-bbb"
+ },
+ {
+  "id": "52691",
+  "naam": "A. Podt",
+  "volledig": "Anne-Marijke Podt",
+  "sorteer": "Podt",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "D66",
+    "van": "2021-09-07",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "AM",
+    "naam": "Asiel en Migratie"
+   },
+   {
+    "afkorting": "BHO",
+    "naam": "Buitenlandse Handel en Ontwikkelingssamenwerking"
+   },
+   {
+    "afkorting": "BUZA",
+    "naam": "Buitenlandse Zaken"
+   },
+   {
+    "afkorting": "LVVN",
+    "naam": "Landbouw, Visserij, Voedselzekerheid en Natuur"
+   },
+   {
+    "afkorting": "OCW",
+    "naam": "Onderwijs, Cultuur en Wetenschap"
+   },
+   {
+    "afkorting": "VWS",
+    "naam": "Volksgezondheid, Welzijn en Sport"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/podt-d66"
+ },
+ {
+  "id": "65327",
+  "naam": "A. Poortman",
+  "volledig": "André Poortman",
+  "sorteer": "Poortman",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "CDA",
+    "van": "2026-02-25",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "AM",
+    "naam": "Asiel en Migratie"
+   },
+   {
+    "afkorting": "VWS",
+    "naam": "Volksgezondheid, Welzijn en Sport"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/poortman-cda"
+ },
+ {
+  "id": "65147",
+  "naam": "E.C. Prickaertz",
+  "volledig": "Erwin Prickaertz",
+  "sorteer": "Prickaertz",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "PVV",
+    "van": "2025-11-12",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "BIZA",
+    "naam": "Binnenlandse Zaken"
+   },
+   {
+    "afkorting": "EZ",
+    "naam": "Economische Zaken"
+   },
+   {
+    "afkorting": "I&W",
+    "naam": "Infrastructuur en Waterstaat"
+   },
+   {
+    "afkorting": "KGG",
+    "naam": "Klimaat en Groene Groei"
+   },
+   {
+    "afkorting": "LVVN",
+    "naam": "Landbouw, Visserij, Voedselzekerheid en Natuur"
+   },
+   {
+    "afkorting": "SZW",
+    "naam": "Sociale Zaken en Werkgelegenheid"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/prickaertz-ec-pvv"
+ },
+ {
+  "id": "65148",
+  "naam": "A.J. Raijer",
+  "volledig": "Annette Raijer",
+  "sorteer": "Raijer",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "PVV",
+    "van": "2025-11-12",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "DiZa",
+    "naam": "Digitale Zaken"
+   },
+   {
+    "afkorting": "OCW",
+    "naam": "Onderwijs, Cultuur en Wetenschap"
+   },
+   {
+    "afkorting": "VWS",
+    "naam": "Volksgezondheid, Welzijn en Sport"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/raijer-aj-pvv"
+ },
+ {
+  "id": "48729",
+  "naam": "Q.M. Rajkowski",
+  "volledig": "Queeny Rajkowski",
+  "sorteer": "Rajkowski",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "VVD",
+    "van": "2021-03-31",
+    "tot": "2023-12-07"
+   },
+   {
+    "fractie": "VVD",
+    "van": "2024-03-29",
+    "tot": "2026-03-30"
+   },
+   {
+    "fractie": "VVD",
+    "van": "2026-07-21",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "AM",
+    "naam": "Asiel en Migratie"
+   },
+   {
+    "afkorting": "BUZA",
+    "naam": "Buitenlandse Zaken"
+   },
+   {
+    "afkorting": "DiZa",
+    "naam": "Digitale Zaken"
+   },
+   {
+    "afkorting": "EZ",
+    "naam": "Economische Zaken"
+   },
+   {
+    "afkorting": "EU",
+    "naam": "Europese Zaken"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/rajkowski-qm-vvd-0"
+ },
+ {
+  "id": "58718",
+  "naam": "I. Rooderkerk",
+  "volledig": "Ilana Rooderkerk",
+  "sorteer": "Rooderkerk",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "D66",
+    "van": "2023-12-06",
+    "tot": "2023-12-07"
+   },
+   {
+    "fractie": "D66",
+    "van": "2024-03-29",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "OCW",
+    "naam": "Onderwijs, Cultuur en Wetenschap"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/rooderkerk-i-d66-0"
+ },
+ {
+  "id": "2451",
+  "naam": "R. de Roon",
+  "volledig": "Raymond de Roon",
+  "sorteer": "Roon",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "PVV",
+    "van": "2006-11-30",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "BHO",
+    "naam": "Buitenlandse Handel en Ontwikkelingssamenwerking"
+   },
+   {
+    "afkorting": "BUZA",
+    "naam": "Buitenlandse Zaken"
+   },
+   {
+    "afkorting": "EU",
+    "naam": "Europese Zaken"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/roon-r-de-pvv"
+ },
+ {
+  "id": "58671",
+  "naam": "T.K. Russcher",
+  "volledig": "Tom Russcher",
+  "sorteer": "Russcher",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "FVD",
+    "van": "2026-01-15",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "BUZA",
+    "naam": "Buitenlandse Zaken"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/russcher-tk-fvd"
+ },
+ {
+  "id": "69583",
+  "naam": "M. Schenk",
+  "volledig": "Milan Schenk",
+  "sorteer": "Schenk",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "FVD",
+    "van": "2026-05-19",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "DiZa",
+    "naam": "Digitale Zaken"
+   },
+   {
+    "afkorting": "EZ",
+    "naam": "Economische Zaken"
+   },
+   {
+    "afkorting": "FIN",
+    "naam": "Financiën"
+   },
+   {
+    "afkorting": "I&W",
+    "naam": "Infrastructuur en Waterstaat"
+   },
+   {
+    "afkorting": "RU",
+    "naam": "Rijksuitgaven"
+   },
+   {
+    "afkorting": "SZW",
+    "naam": "Sociale Zaken en Werkgelegenheid"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/schenk-m-fvd"
+ },
+ {
+  "id": "65143",
+  "naam": "J.M.M. Schilder",
+  "volledig": "Shanna Schilder",
+  "sorteer": "Schilder",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "PVV",
+    "van": "2025-11-12",
+    "tot": "2026-01-19"
+   },
+   {
+    "fractie": "Groep Markuszower",
+    "van": "2026-01-20",
+    "tot": "2026-12-20"
+   },
+   {
+    "fractie": "Groep Keijzer",
+    "van": "2026-12-21",
+    "tot": null
+   }
+  ],
+  "commissies": [],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/schilder-jmm-groep-keijzer"
+ },
+ {
+  "id": "65452",
+  "naam": "J. Schoonis",
+  "volledig": "Jan Schoonis",
+  "sorteer": "Schoonis",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "D66",
+    "van": "2025-11-12",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "DiZa",
+    "naam": "Digitale Zaken"
+   },
+   {
+    "afkorting": "EZ",
+    "naam": "Economische Zaken"
+   },
+   {
+    "afkorting": "EU",
+    "naam": "Europese Zaken"
+   },
+   {
+    "afkorting": "FIN",
+    "naam": "Financiën"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/schoonis-j-d66"
+ },
+ {
+  "id": "65256",
+  "naam": "B.A. Schutz",
+  "volledig": "Björn Schutz",
+  "sorteer": "Schutz",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "VVD",
+    "van": "2025-11-12",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "I&W",
+    "naam": "Infrastructuur en Waterstaat"
+   },
+   {
+    "afkorting": "KGG",
+    "naam": "Klimaat en Groene Groei"
+   },
+   {
+    "afkorting": "RU",
+    "naam": "Rijksuitgaven"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/schutz-ba-vvd"
+ },
+ {
+  "id": "4954",
+  "naam": "J.C. Sneller",
+  "volledig": "Joost Sneller",
+  "sorteer": "Sneller",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "D66",
+    "van": "2017-10-31",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "BIZA",
+    "naam": "Binnenlandse Zaken"
+   },
+   {
+    "afkorting": "EZ",
+    "naam": "Economische Zaken"
+   },
+   {
+    "afkorting": "FIN",
+    "naam": "Financiën"
+   },
+   {
+    "afkorting": "J&V",
+    "naam": "Justitie en Veiligheid"
+   },
+   {
+    "afkorting": "RU",
+    "naam": "Rijksuitgaven"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/sneller-jc-d66"
+ },
+ {
+  "id": "58798",
+  "naam": "H.S. Steen",
+  "volledig": "Hanneke Steen",
+  "sorteer": "Steen",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "CDA",
+    "van": "2025-11-12",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "I&W",
+    "naam": "Infrastructuur en Waterstaat"
+   },
+   {
+    "afkorting": "KGG",
+    "naam": "Klimaat en Groene Groei"
+   },
+   {
+    "afkorting": "VRO",
+    "naam": "Volkshuisvesting en Ruimtelijke Ordening"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/steen-hs-cda"
+ },
+ {
+  "id": "4974",
+  "naam": "C. Stoffer",
+  "volledig": "Chris Stoffer",
+  "sorteer": "Stoffer",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "SGP",
+    "van": "2018-04-11",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "BHO",
+    "naam": "Buitenlandse Handel en Ontwikkelingssamenwerking"
+   },
+   {
+    "afkorting": "BUZA",
+    "naam": "Buitenlandse Zaken"
+   },
+   {
+    "afkorting": "DiZa",
+    "naam": "Digitale Zaken"
+   },
+   {
+    "afkorting": "I&W",
+    "naam": "Infrastructuur en Waterstaat"
+   },
+   {
+    "afkorting": "OCW",
+    "naam": "Onderwijs, Cultuur en Wetenschap"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/stoffer-c-sgp"
+ },
+ {
+  "id": "48760",
+  "naam": "T.S.M. Stöteler",
+  "volledig": "Sebastiaan Stöteler",
+  "sorteer": "Stöteler",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "PVV",
+    "van": "2025-11-12",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "BHO",
+    "naam": "Buitenlandse Handel en Ontwikkelingssamenwerking"
+   },
+   {
+    "afkorting": "BUZA",
+    "naam": "Buitenlandse Zaken"
+   },
+   {
+    "afkorting": "EU",
+    "naam": "Europese Zaken"
+   },
+   {
+    "afkorting": "J&V",
+    "naam": "Justitie en Veiligheid"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/stoteler-tsm-pvv"
+ },
+ {
+  "id": "65278",
+  "naam": "J.C.G. Straatman",
+  "volledig": "Jeltje Straatman",
+  "sorteer": "Straatman",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "CDA",
+    "van": "2025-11-12",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "AM",
+    "naam": "Asiel en Migratie"
+   },
+   {
+    "afkorting": "BHO",
+    "naam": "Buitenlandse Handel en Ontwikkelingssamenwerking"
+   },
+   {
+    "afkorting": "J&V",
+    "naam": "Justitie en Veiligheid"
+   },
+   {
+    "afkorting": "OCW",
+    "naam": "Onderwijs, Cultuur en Wetenschap"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/straatman-jcg-cda"
+ },
+ {
+  "id": "65425",
+  "naam": "J.A. Struijs",
+  "volledig": "Jan Struijs",
+  "sorteer": "Struijs",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "50PLUS",
+    "van": "2025-11-12",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "AM",
+    "naam": "Asiel en Migratie"
+   },
+   {
+    "afkorting": "BIZA",
+    "naam": "Binnenlandse Zaken"
+   },
+   {
+    "afkorting": "BHO",
+    "naam": "Buitenlandse Handel en Ontwikkelingssamenwerking"
+   },
+   {
+    "afkorting": "BUZA",
+    "naam": "Buitenlandse Zaken"
+   },
+   {
+    "afkorting": "DEF",
+    "naam": "Defensie"
+   },
+   {
+    "afkorting": "DiZa",
+    "naam": "Digitale Zaken"
+   },
+   {
+    "afkorting": "EU",
+    "naam": "Europese Zaken"
+   },
+   {
+    "afkorting": "FIN",
+    "naam": "Financiën"
+   },
+   {
+    "afkorting": "J&V",
+    "naam": "Justitie en Veiligheid"
+   },
+   {
+    "afkorting": "KR",
+    "naam": "Koninkrijksrelaties"
+   },
+   {
+    "afkorting": "RU",
+    "naam": "Rijksuitgaven"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/struijs-ja-50plus"
+ },
+ {
+  "id": "58775",
+  "naam": "L.C.J. Stultiens",
+  "volledig": "Luc Stultiens",
+  "sorteer": "Stultiens",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "GroenLinks-PvdA",
+    "van": "2023-12-06",
+    "tot": "2026-06-09"
+   },
+   {
+    "fractie": "PRO",
+    "van": "2026-06-10",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "FIN",
+    "naam": "Financiën"
+   },
+   {
+    "afkorting": "RU",
+    "naam": "Rijksuitgaven"
+   },
+   {
+    "afkorting": "SZW",
+    "naam": "Sociale Zaken en Werkgelegenheid"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/stultiens-lcj-pro"
+ },
+ {
+  "id": "58732",
+  "naam": "M. Synhaeve",
+  "volledig": "Marijke Synhaeve",
+  "sorteer": "Synhaeve",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "D66",
+    "van": "2023-12-12",
+    "tot": "2024-03-28"
+   },
+   {
+    "fractie": "D66",
+    "van": "2025-11-12",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "J&V",
+    "naam": "Justitie en Veiligheid"
+   },
+   {
+    "afkorting": "RU",
+    "naam": "Rijksuitgaven"
+   },
+   {
+    "afkorting": "SZW",
+    "naam": "Sociale Zaken en Werkgelegenheid"
+   },
+   {
+    "afkorting": "VWS",
+    "naam": "Volksgezondheid, Welzijn en Sport"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/synhaeve-m-d66"
+ },
+ {
+  "id": "41517",
+  "naam": "C. Teunissen",
+  "volledig": "Christine Teunissen",
+  "sorteer": "Teunissen",
+  "nu": false,
+  "fracties": [
+   {
+    "fractie": "PvdD",
+    "van": "2018-10-11",
+    "tot": "2019-01-30"
+   },
+   {
+    "fractie": "PvdD",
+    "van": "2021-03-31",
+    "tot": "2026-11-23"
+   }
+  ],
+  "commissies": [],
+  "link": null
+ },
+ {
+  "id": "65315",
+  "naam": "E.S. Tijmstra",
+  "volledig": "Eveline Tijmstra",
+  "sorteer": "Tijmstra",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "CDA",
+    "van": "2025-11-12",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "OCW",
+    "naam": "Onderwijs, Cultuur en Wetenschap"
+   },
+   {
+    "afkorting": "VWS",
+    "naam": "Volksgezondheid, Welzijn en Sport"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/tijmstra-es-cda"
+ },
+ {
+  "id": "48807",
+  "naam": "M. Tseggai",
+  "volledig": "Mikal Tseggai",
+  "sorteer": "Tseggai",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "GroenLinks-PvdA",
+    "van": "2023-12-06",
+    "tot": "2026-06-09"
+   },
+   {
+    "fractie": "PRO",
+    "van": "2026-06-10",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "BIZA",
+    "naam": "Binnenlandse Zaken"
+   },
+   {
+    "afkorting": "DiZa",
+    "naam": "Digitale Zaken"
+   },
+   {
+    "afkorting": "KR",
+    "naam": "Koninkrijksrelaties"
+   },
+   {
+    "afkorting": "OCW",
+    "naam": "Onderwijs, Cultuur en Wetenschap"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/tseggai-m-pro"
+ },
+ {
+  "id": "65663",
+  "naam": "M.C.A. Vellinga-Beemsterboer",
+  "volledig": "Marieke Vellinga-Beemsterboer",
+  "sorteer": "Vellinga-Beemsterboer",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "D66",
+    "van": "2025-11-12",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "I&W",
+    "naam": "Infrastructuur en Waterstaat"
+   },
+   {
+    "afkorting": "KGG",
+    "naam": "Klimaat en Groene Groei"
+   },
+   {
+    "afkorting": "LVVN",
+    "naam": "Landbouw, Visserij, Voedselzekerheid en Natuur"
+   },
+   {
+    "afkorting": "VRO",
+    "naam": "Volkshuisvesting en Ruimtelijke Ordening"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/vellinga-beemsterboer-mca-d66"
+ },
+ {
+  "id": "48751",
+  "naam": "R. Verkuijlen",
+  "volledig": "Ruud Verkuijlen",
+  "sorteer": "Verkuijlen",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "VVD",
+    "van": "2021-09-07",
+    "tot": "2022-01-11"
+   },
+   {
+    "fractie": "VVD",
+    "van": "2022-01-18",
+    "tot": "2023-12-05"
+   },
+   {
+    "fractie": "VVD",
+    "van": "2025-05-14",
+    "tot": "2025-11-11"
+   },
+   {
+    "fractie": "VVD",
+    "van": "2026-03-31",
+    "tot": "2026-07-20"
+   },
+   {
+    "fractie": "VVD",
+    "van": "2026-09-02",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "BUZA",
+    "naam": "Buitenlandse Zaken"
+   },
+   {
+    "afkorting": "I&W",
+    "naam": "Infrastructuur en Waterstaat"
+   },
+   {
+    "afkorting": "J&V",
+    "naam": "Justitie en Veiligheid"
+   },
+   {
+    "afkorting": "VWS",
+    "naam": "Volksgezondheid, Welzijn en Sport"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/verkuijlen-r-vvd-1"
+ },
+ {
+  "id": "58501",
+  "naam": "H. Vermeer",
+  "volledig": "Henk Vermeer",
+  "sorteer": "Vermeer",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "BBB",
+    "van": "2023-12-06",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "BIZA",
+    "naam": "Binnenlandse Zaken"
+   },
+   {
+    "afkorting": "BUZA",
+    "naam": "Buitenlandse Zaken"
+   },
+   {
+    "afkorting": "DiZa",
+    "naam": "Digitale Zaken"
+   },
+   {
+    "afkorting": "EZ",
+    "naam": "Economische Zaken"
+   },
+   {
+    "afkorting": "EU",
+    "naam": "Europese Zaken"
+   },
+   {
+    "afkorting": "FIN",
+    "naam": "Financiën"
+   },
+   {
+    "afkorting": "KGG",
+    "naam": "Klimaat en Groene Groei"
+   },
+   {
+    "afkorting": "RU",
+    "naam": "Rijksuitgaven"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/vermeer-h-bbb"
+ },
+ {
+  "id": "65472",
+  "naam": "M. Vervuurt",
+  "volledig": "Marc Vervuurt",
+  "sorteer": "Vervuurt",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "D66",
+    "van": "2025-11-12",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "SZW",
+    "naam": "Sociale Zaken en Werkgelegenheid"
+   },
+   {
+    "afkorting": "VWS",
+    "naam": "Volksgezondheid, Welzijn en Sport"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/vervuurt-m-d66"
+ },
+ {
+  "id": "48772",
+  "naam": "J.A. Vijlbrief",
+  "volledig": "Hans Vijlbrief",
+  "sorteer": "Vijlbrief",
+  "nu": false,
+  "fracties": [
+   {
+    "fractie": "D66",
+    "van": "2021-03-31",
+    "tot": "2022-01-09"
+   },
+   {
+    "fractie": "D66",
+    "van": "2023-12-06",
+    "tot": "2026-02-22"
+   }
+  ],
+  "commissies": [],
+  "link": null
+ },
+ {
+  "id": "65230",
+  "naam": "L. Vliegenthart",
+  "volledig": "Lisa Vliegenthart",
+  "sorteer": "Vliegenthart",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "GroenLinks-PvdA",
+    "van": "2025-11-12",
+    "tot": "2026-06-09"
+   },
+   {
+    "fractie": "PRO",
+    "van": "2026-06-10",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "VWS",
+    "naam": "Volksgezondheid, Welzijn en Sport"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/vliegenthart-l-pro"
+ },
+ {
+  "id": "4904",
+  "naam": "E. Vlottes",
+  "volledig": "Elmar Vlottes",
+  "sorteer": "Vlottes",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "PVV",
+    "van": "2023-12-06",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "BUZA",
+    "naam": "Buitenlandse Zaken"
+   },
+   {
+    "afkorting": "DEF",
+    "naam": "Defensie"
+   },
+   {
+    "afkorting": "FIN",
+    "naam": "Financiën"
+   },
+   {
+    "afkorting": "KR",
+    "naam": "Koninkrijksrelaties"
+   },
+   {
+    "afkorting": "RU",
+    "naam": "Rijksuitgaven"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/vlottes-e-pvv-0"
+ },
+ {
+  "id": "59038",
+  "naam": "M. Vondeling",
+  "volledig": "Marina Vondeling",
+  "sorteer": "Vondeling",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "PVV",
+    "van": "2023-12-06",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "AM",
+    "naam": "Asiel en Migratie"
+   },
+   {
+    "afkorting": "DEF",
+    "naam": "Defensie"
+   },
+   {
+    "afkorting": "EU",
+    "naam": "Europese Zaken"
+   },
+   {
+    "afkorting": "J&V",
+    "naam": "Justitie en Veiligheid"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/vondeling-m-pvv"
+ },
+ {
+  "id": "58659",
+  "naam": "L.G. de Vos",
+  "volledig": "Lidewij de Vos",
+  "sorteer": "Vos",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "FVD",
+    "van": "2025-01-16",
+    "tot": "2025-03-31"
+   },
+   {
+    "fractie": "FVD",
+    "van": "2025-09-04",
+    "tot": "2026-08-05"
+   },
+   {
+    "fractie": "FVD",
+    "van": "2026-11-26",
+    "tot": null
+   }
+  ],
+  "commissies": [],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/vos-lg-de-fvd-0"
+ },
+ {
+  "id": "65254",
+  "naam": "H. Wendel",
+  "volledig": "Hilde Wendel",
+  "sorteer": "Wendel",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "VVD",
+    "van": "2025-11-12",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "KR",
+    "naam": "Koninkrijksrelaties"
+   },
+   {
+    "afkorting": "VWS",
+    "naam": "Volksgezondheid, Welzijn en Sport"
+   },
+   {
+    "afkorting": "VRO",
+    "naam": "Volkshuisvesting en Ruimtelijke Ordening"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/wendel-h-vvd"
+ },
+ {
+  "id": "48770",
+  "naam": "J.J. van der Werf",
+  "volledig": "Hanneke van der Werf",
+  "sorteer": "Werf",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "D66",
+    "van": "2021-03-31",
+    "tot": "2023-10-01"
+   },
+   {
+    "fractie": "D66",
+    "van": "2023-12-06",
+    "tot": "2023-12-07"
+   },
+   {
+    "fractie": "D66",
+    "van": "2024-03-29",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "AM",
+    "naam": "Asiel en Migratie"
+   },
+   {
+    "afkorting": "BHO",
+    "naam": "Buitenlandse Handel en Ontwikkelingssamenwerking"
+   },
+   {
+    "afkorting": "BUZA",
+    "naam": "Buitenlandse Zaken"
+   },
+   {
+    "afkorting": "DEF",
+    "naam": "Defensie"
+   },
+   {
+    "afkorting": "DiZa",
+    "naam": "Digitale Zaken"
+   },
+   {
+    "afkorting": "EU",
+    "naam": "Europese Zaken"
+   },
+   {
+    "afkorting": "J&V",
+    "naam": "Justitie en Veiligheid"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/werf-jj-van-der-d66-0"
+ },
+ {
+  "id": "4967",
+  "naam": "E.M. Westerveld",
+  "volledig": "Lisa Westerveld",
+  "sorteer": "Westerveld",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "GL",
+    "van": "2017-03-23",
+    "tot": "2023-10-26"
+   },
+   {
+    "fractie": "GroenLinks-PvdA",
+    "van": "2023-10-27",
+    "tot": "2026-06-09"
+   },
+   {
+    "fractie": "PRO",
+    "van": "2026-06-10",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "AM",
+    "naam": "Asiel en Migratie"
+   },
+   {
+    "afkorting": "FIN",
+    "naam": "Financiën"
+   },
+   {
+    "afkorting": "J&V",
+    "naam": "Justitie en Veiligheid"
+   },
+   {
+    "afkorting": "OCW",
+    "naam": "Onderwijs, Cultuur en Wetenschap"
+   },
+   {
+    "afkorting": "VWS",
+    "naam": "Volksgezondheid, Welzijn en Sport"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/westerveld-em-pro"
+ },
+ {
+  "id": "49114",
+  "naam": "F.M. Wiersma",
+  "volledig": "Femke Wiersma",
+  "sorteer": "Wiersma",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "BBB",
+    "van": "2025-11-12",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "DEF",
+    "naam": "Defensie"
+   },
+   {
+    "afkorting": "I&W",
+    "naam": "Infrastructuur en Waterstaat"
+   },
+   {
+    "afkorting": "KR",
+    "naam": "Koninkrijksrelaties"
+   },
+   {
+    "afkorting": "SZW",
+    "naam": "Sociale Zaken en Werkgelegenheid"
+   },
+   {
+    "afkorting": "VWS",
+    "naam": "Volksgezondheid, Welzijn en Sport"
+   },
+   {
+    "afkorting": "VRO",
+    "naam": "Volkshuisvesting en Ruimtelijke Ordening"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/wiersma-fm-bbb"
+ },
+ {
+  "id": "1057",
+  "naam": "G. Wilders",
+  "volledig": "Geert Wilders",
+  "sorteer": "Wilders",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "VVD",
+    "van": "1998-08-25",
+    "tot": "2002-05-22"
+   },
+   {
+    "fractie": "VVD",
+    "van": "2002-07-26",
+    "tot": "2004-09-01"
+   },
+   {
+    "fractie": "Groep Wilders",
+    "van": "2004-09-02",
+    "tot": "2006-11-29"
+   },
+   {
+    "fractie": "PVV",
+    "van": "2006-11-30",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "BUZA",
+    "naam": "Buitenlandse Zaken"
+   },
+   {
+    "afkorting": "KR",
+    "naam": "Koninkrijksrelaties"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/wilders-g-pvv"
+ },
+ {
+  "id": "4868",
+  "naam": "D. Yeşilgöz-Zegerius",
+  "volledig": "Dilan Yeşilgöz-Zegerius",
+  "sorteer": "Yeşilgöz-Zegerius",
+  "nu": false,
+  "fracties": [
+   {
+    "fractie": "VVD",
+    "van": "2017-03-23",
+    "tot": "2021-09-01"
+   },
+   {
+    "fractie": "VVD",
+    "van": "2023-12-06",
+    "tot": "2026-02-22"
+   }
+  ],
+  "commissies": [],
+  "link": null
+ },
+ {
+  "id": "65198",
+  "naam": "A. Zalinyan",
+  "volledig": "Ani Zalinyan",
+  "sorteer": "Zalinyan",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "GroenLinks-PvdA",
+    "van": "2025-11-12",
+    "tot": "2026-06-09"
+   },
+   {
+    "fractie": "PRO",
+    "van": "2026-06-10",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "I&W",
+    "naam": "Infrastructuur en Waterstaat"
+   },
+   {
+    "afkorting": "LVVN",
+    "naam": "Landbouw, Visserij, Voedselzekerheid en Natuur"
+   },
+   {
+    "afkorting": "VRO",
+    "naam": "Volkshuisvesting en Ruimtelijke Ordening"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/zalinyan-pro"
+ },
+ {
+  "id": "65298",
+  "naam": "J.M. Zwinkels",
+  "volledig": "Jantine Zwinkels",
+  "sorteer": "Zwinkels",
+  "nu": true,
+  "fracties": [
+   {
+    "fractie": "CDA",
+    "van": "2025-11-12",
+    "tot": null
+   }
+  ],
+  "commissies": [
+   {
+    "afkorting": "DiZa",
+    "naam": "Digitale Zaken"
+   },
+   {
+    "afkorting": "EU",
+    "naam": "Europese Zaken"
+   },
+   {
+    "afkorting": "I&W",
+    "naam": "Infrastructuur en Waterstaat"
+   },
+   {
+    "afkorting": "KGG",
+    "naam": "Klimaat en Groene Groei"
+   }
+  ],
+  "link": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/zwinkels-jm-cda"
+ }
+]

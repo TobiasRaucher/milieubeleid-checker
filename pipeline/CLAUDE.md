@@ -235,6 +235,13 @@ Twee soorten items in één lijst: met `kamerstuk` (de consultatie bij een gevol
   Eén besluit weglaten: `woo:<id>` in `data/niet-relevant.json`.
 - `robots.txt` van de site sluit scripts uit; Tobias vraagt toestemming. Bij een nee: de stap uit `fetch_tk.py` halen.
 
+## Kamerleden (`data/tk/kamerleden.json`, stap 18c, sinds 23 dec 2026, `kamerleden.py`)
+
+- `FractieZetelPersoon` (iedereen met een zetel sinds de startdatum, met alle fracties en datums) en `CommissieZetelVastPersoon` (alleen vaste leden van vaste en algemene commissies). De link komt uit de ledenlijst op tweedekamer.nl, op naam.
+  Velden: `id` (Persoon.Nummer), `naam` (voorletters), `volledig` (roepnaam), `sorteer`, `nu`, `fracties`, `commissies`, `link`. Eén keer per dag.
+- Minder dan 140 zittende leden of links is een storing: de lijst van gisteren blijft staan en `meta.json` meldt de fout.
+- `controle.py` meldt namen met een fractie die bij geen Kamerlid horen (`leden_onbekend()`): pas dan `sleutel()` aan, en `lidSleutel()` in `assets/tags.js`; de paren in `tests/pipelinetest.py` en `tests/regelstest.js` zijn gelijk.
+
 ## Dinsdagen in de plenaire zaal (`data/tk/plenair.json`, stap 17, sinds 15 dec 2026)
 
 - `plenaire_dinsdagen()`: per dinsdag vragenuur, stemmingen en regeling van werkzaamheden met tijd, aantal en (regeling) punten. Soms twee rondes stemmingen op een dag.

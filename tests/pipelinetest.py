@@ -15,6 +15,7 @@ import documenten  # noqa: E402
 import europa  # noqa: E402
 import fetch_tk  # noqa: E402
 import kalender  # noqa: E402
+import kamerleden  # noqa: E402
 import kamerstuk  # noqa: E402
 import raadvanstate  # noqa: E402
 import selectie  # noqa: E402
@@ -252,6 +253,7 @@ _nep_kal = {"kalender": lambda *a: [{"id": "WGK1"}]}
 _nep_vol = {"debatten": lambda *a: {"gelezen": {}, "debatten": {"A1": {"versie": "Gecorrigeerd"}}}, "stukken": lambda *a: {"D1"}}
 _nep_eu = {"europa": lambda *a: {"wetten": ["32000L0060"]}}
 _nep_woo = {"woo": lambda *a: [{"id": "O1"}]}
+_nep_leden = {"kamerleden": lambda *a: [{"id": "7"}]}
 _nep_rvs = {"bij_amvbs": lambda lijst, *a: [x.update(advies={"dictum": "niet"}) for x in lijst]}
 
 
@@ -259,7 +261,7 @@ def _run(kapot=None):
     """main() in een map met de data van een goede run; kapot: de functie die mislukt. Geeft de bestanden (zonder meta.json) en het aantal fouten."""
     def stuk(*a):
         raise RuntimeError("geen antwoord")
-    for doel, nep in ((fetch_tk, _nep), (stukken, _nep_stukken), (teksten, {"bijwerken": lambda *a: {}}), (kalender, _nep_kal), (raadvanstate, _nep_rvs), (volledig, _nep_vol), (europa, _nep_eu), (woo, _nep_woo)):
+    for doel, nep in ((fetch_tk, _nep), (stukken, _nep_stukken), (teksten, {"bijwerken": lambda *a: {}}), (kalender, _nep_kal), (raadvanstate, _nep_rvs), (volledig, _nep_vol), (europa, _nep_eu), (woo, _nep_woo), (kamerleden, _nep_leden)):
         for n, f in nep.items():
             setattr(doel, n, stuk if n == kapot else f)
     uitvoer.FOUTEN.clear()
@@ -269,7 +271,7 @@ def _run(kapot=None):
     return {p.name: json.loads(p.read_text(encoding="utf-8")) for p in sorted(uitvoer.OUT.glob("*.json")) if p.name != "meta.json"}, n
 
 
-_echt = [(doel, n, getattr(doel, n)) for doel, nep in ((fetch_tk, _nep), (stukken, _nep_stukken), (teksten, {"bijwerken": 0}), (kalender, _nep_kal), (raadvanstate, _nep_rvs), (volledig, _nep_vol), (europa, _nep_eu), (woo, _nep_woo)) for n in nep]
+_echt = [(doel, n, getattr(doel, n)) for doel, nep in ((fetch_tk, _nep), (stukken, _nep_stukken), (teksten, {"bijwerken": 0}), (kalender, _nep_kal), (raadvanstate, _nep_rvs), (volledig, _nep_vol), (europa, _nep_eu), (woo, _nep_woo), (kamerleden, _nep_leden)) for n in nep]
 _log, bron.log = bron.log, lambda *a: None
 fetch_tk.log = uitvoer.log = bron.log
 with tempfile.TemporaryDirectory() as d:
@@ -278,7 +280,7 @@ with tempfile.TemporaryDirectory() as d:
     gelijk((_n, [z["id"] for z in _goed["zaken.json"]], sorted(a["Id"] for a in _goed["activiteiten.json"]), len(_goed["wetstukken.json"]["222"]),
             [("besluiten" in x, "uitstel" in x) for x in _goed["stukken.json"] if x["id"] == "D1"]),
            (0, ["M1", "W2"], ["A1", "I3", "V4"], 3, [(True, True)]), "hele run zonder fouten")
-    for _k in [*_nep, *_nep_stukken, *_nep_kal, *_nep_rvs, *_nep_vol, *_nep_eu, *_nep_woo]:
+    for _k in [*_nep, *_nep_stukken, *_nep_kal, *_nep_rvs, *_nep_vol, *_nep_eu, *_nep_woo, *_nep_leden]:
         for _p in uitvoer.OUT.glob("*.json"):
             _p.unlink()
         _run()
@@ -431,6 +433,16 @@ _ina = documenten.initiatiefnotas("2026-01-01", [{"Nummer": "N1", "Datum": "2026
 documenten.odata = _oud
 gelijk([(i["id"], [x["naam"] for x in i["indieners"]], i["document"]["docId"], i["kamerstuk"], i["activiteiten"]) for i in _ina],
        [("2026Z1", ["K. Indiener", "B. Medeindiener"], "d1", "36999", ["N1"])], "initiatiefnota's: selectie, indieners, document, notaoverleg")
+
+# Kamerleden: één sleutel per naam (zelfde paren in tests/regelstest.js), perioden per fractie, adressen uit de lijst van de Kamer
+gelijk([kamerleden.sleutel(n) for n in ("C.A. (Chris) Jansen", "I. Kostić", "S.C. Kröger, fungerend voorzitter van de vaste commissie", "J.M. Zwinkels woordvoerder", "D.J.G. Graus,")],
+       ["c.a. jansen", "i. kostic", "s.c. kroger", "j.m. zwinkels", "d.j.g. graus"], "sleutel van een naam")
+gelijk(kamerleden.sleutel("R.J. Dekker") == kamerleden.sleutel("S. Dekker"), False, "zelfde achternaam is niet dezelfde persoon")
+_z = lambda van, tot, f: {"Van": van + "T00:00:00+01:00", "TotEnMet": tot and tot + "T00:00:00+01:00", "FractieZetel": {"Fractie": {"Afkorting": f}}}
+gelijk([(f["fractie"], f["van"], f["tot"]) for f in kamerleden.fracties([_z("2026-01-20", None, "Groep Markuszower"), _z("2025-11-12", "2025-12-31", "PVV"), _z("2026-01-01", "2026-01-19", "PVV"), _z("2017-03-23", "2021-03-30", "PVV")])],
+       [("PVV", "2017-03-23", "2021-03-30"), ("PVV", "2025-11-12", "2026-01-19"), ("Groep Markuszower", "2026-01-20", None)], "perioden: aansluitend in dezelfde fractie is één periode")
+gelijk(kamerleden.links('<h3 class="a">\n <a href="/kamerleden_en_commissies/alle_kamerleden/a-b-c" class="x">Ines Kosti&#263;</a></h3>'),
+       {"ines kostić": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/a-b-c"}, "adres uit de lijst met leden")
 
 # AMvB's: alleen "Besluit van" met een trefwoord; onderwerp en gewijzigd besluit uit de titel
 gelijk([documenten.amvb_delen(t) for t in [

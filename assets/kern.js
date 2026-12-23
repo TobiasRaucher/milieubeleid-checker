@@ -198,8 +198,9 @@
   const isVervangen = (z) => z.uitslag === "vervangen";
   // "nr. 24" als link naar het amendement
   const versieLink = (z) => `<a href="#amendementen/${encodeURIComponent(z.nummer)}">nr. ${esc(z.volgnummer)}</a>`;
-  // "J. de Vries (PVV)"
-  const naamFractie = (i) => `${esc(i.naam)}${i.fractie ? ` (${esc(i.fractie)})` : ""}`;
+  // "J. de Vries (PVV)", met een link naar de pagina van het Kamerlid als die er is; geeft html, dus niet in een titel van een lijst of een attribuut
+  const lidHref = (l, vraag = "") => `#kamerleden/${encodeURIComponent(l.id)}${vraag}`;
+  const naamFractie = (i) => { const l = S.regels.lidVan(i); return `${l ? `<a href="${lidHref(l)}">${esc(i.naam)}</a>` : esc(i.naam)}${i.fractie ? ` (${esc(i.fractie)})` : ""}`; };
   const eersteIndiener = (z) => z.indieners.find((i) => /^indiener|eerste/i.test(i.relatie || "")) || z.indieners[0];
   // "I. el Abassi" -> "el Abassi"; "J.P. (Jimmy) Dijk" -> "Dijk"
   function indienerKort(z) {
@@ -279,5 +280,5 @@
     if (b) kopieer(b);
   });
 
-  window.MRKern = Object.assign(K, { soortKol, meld, download, deelKnoppen, citeerKnop, DEEL_PLEK, metDeel, vergaderNaam, vergaderVerwijzing, LIJST_LINK, dossierRegel, S, minKort, $, esc, MAANDEN_KORT, MAANDEN, VANDAAG, NIEUW_VANAF, grensIndex, termijn, WEEKDAGEN, GRENS_LABEL, fmtDatum, fmtKort, fmtDag, dagKop, bronSpan, fmtTijdstip, nl, hoofd, klein, ico, sortKey, load, uitslagPill, uniek, soortTag, extLink, zaakVanNr, actVanNr, verslagVan, ppVanId, ppBij, minderBeweging, opsomming, telwoord, gaatOverHtml, detailKader, lijstBlok, per, dagKort, stemStatus, tagChip, tagChips, opAgenda, samStempel, statusPill, onthoud, laadTeksten, laadVolledig, tekstHref, videoLink, transcriptVan, motiesEnAmendementen, vervangenDoor, eerdereVersies, isVervangen, versieLink, eersteIndiener, naamFractie, indienerKort, APPRECIATIES, appreciatie, stukHref, wetsvoorstellenTK, wetNr, onderwerpZin, onderwerpKlein });
+  window.MRKern = Object.assign(K, { lidHref, soortKol, meld, download, deelKnoppen, citeerKnop, DEEL_PLEK, metDeel, vergaderNaam, vergaderVerwijzing, LIJST_LINK, dossierRegel, S, minKort, $, esc, MAANDEN_KORT, MAANDEN, VANDAAG, NIEUW_VANAF, grensIndex, termijn, WEEKDAGEN, GRENS_LABEL, fmtDatum, fmtKort, fmtDag, dagKop, bronSpan, fmtTijdstip, nl, hoofd, klein, ico, sortKey, load, uitslagPill, uniek, soortTag, extLink, zaakVanNr, actVanNr, verslagVan, ppVanId, ppBij, minderBeweging, opsomming, telwoord, gaatOverHtml, detailKader, lijstBlok, per, dagKort, stemStatus, tagChip, tagChips, opAgenda, samStempel, statusPill, onthoud, laadTeksten, laadVolledig, tekstHref, videoLink, transcriptVan, motiesEnAmendementen, vervangenDoor, eerdereVersies, isVervangen, versieLink, eersteIndiener, naamFractie, indienerKort, APPRECIATIES, appreciatie, stukHref, wetsvoorstellenTK, wetNr, onderwerpZin, onderwerpKlein });
 })();

@@ -13,6 +13,23 @@ is(T.korteTitel({ onderwerp: "Wijziging van de Energiewet" }), "Wijziging van de
 is(T.kamerstuk({ nummer: 21501, toevoeging: "33" }), "21501-33", "kamerstuk");
 is(["GroenLinks-PvdA", "gl-pvda", "Lid Omtzigt", "PVV (fractie)"].map(T.fractie), ["PRO", "PRO", "Omtzigt", "PVV"], "fractie");
 
+// Kamerleden: dezelfde persoon op voorletters en achternaam (zelfde paren in tests/pipelinetest.py), rollen, fractie van toen
+is(["C.A. (Chris) Jansen", "I. Kostić", "S.C. Kröger, fungerend voorzitter van de vaste commissie", "J.M. Zwinkels woordvoerder", "D.J.G. Graus,"].map(T.lidSleutel), ["c.a. jansen", "i. kostic", "s.c. kroger", "j.m. zwinkels", "d.j.g. graus"], "lidSleutel");
+{
+  const f = (fractie) => [{ fractie, van: "2025-11-12", tot: null }], i = (naam, fractie, relatie) => ({ naam, fractie, relatie });
+  const D = { kamerleden: [{ id: "1", naam: "C.A. Jansen", fracties: f("PVV") }, { id: "2", naam: "R.J. Dekker", fracties: f("FVD") }, { id: "3", naam: "J.M.M. Schilder", fracties: f("Groep Keijzer") }],
+    zaken: [["M1", "Motie", null, [i("C.A. (Chris) Jansen", "PVV", "Indiener"), i("J.M.M. Schilder", "PVV", "Medeindiener")]], ["M2", "Motie", "aangenomen", [i("J.M.M. Schilder", "PVV", "Indiener")]], ["A1", "Amendement", "vervangen", [i("C.A. Jansen", "PVV", "Indiener")]]]
+      .map(([nummer, soort, uitslag, indieners]) => ({ nummer, soort, uitslag, indieners, onderwerp: "x", gestartOp: "2026-02-01", dossiers: [], besluiten: [], stemtelling: uitslag === "aangenomen" ? { datum: "2026-02-10" } : null })),
+    stukken: [{ id: "V1", zaak: "Z1", soort: "Schriftelijke vragen", datum: "2026-03-01", onderwerp: "x", indieners: [i("R.J. Dekker", "FVD", "Eerste ondertekenaar"), i("C.A. Jansen", "PVV", "Mede ondertekenaar")] }],
+    activiteiten: [["D1", "Uitgevoerd"], ["D2", "Geannuleerd"]].map(([Nummer, Status]) => ({ Id: Nummer, Nummer, Status, Soort: "Commissiedebat", Onderwerp: "x", Datum: "2026-03-02T10:00:00", deelnemers: [i("C.A. Jansen", "PVV"), i("C.A. Jansen", "PVV")] })), wetstukken: {}, stemmingen: {}, agenda: [], debatten: [] };
+  const r = R.maak(D, T.tagsVoor(T.maak({ tags: {} }), D)), n = (id) => Object.values(r.lidWerk(id)).map((l) => l.length);
+  is([r.lidVan(i("S. Dekker", "VVD")), r.lidVan(i("R.J. Dekker", null)), r.lidVan(i("J.M.M. Schilder", "PVV"))?.id], [null, null, "3"], "lidVan: niet op achternaam, geen bewindspersoon, wel na een overstap");
+  is([n("1"), n("2"), n("3")], [[1, 1, 0, 0], [0, 0, 0, 1], [0, 1, 0, 0]], "lidWerk: debatten, moties, amendementen, vragen; niet meegetekend, geannuleerd of vervangen");
+  is([r.rolVan(D.zaken[0], "3"), r.rolVan(D.stukken[0], "1"), r.rolVan(D.zaken[0], "2")], ["Medeindiener", "Medeindiener", ""], "rolVan");
+  is(r.geschiedenis("2026-04-01", { lid: "3" }).map((x) => [x.soort, x.datum]), [["Ingediend", "2026-02-01"]], "tijdlijn van een Kamerlid: zelf ingediend, op de dag van indienen, geen stemming");
+  is(T.fractie("Keijzer"), T.fractie("Groep Keijzer"), "één naam voor Groep Keijzer");
+}
+
 // verwijzing om te citeren
 {
   const v = (soort, onderwerp, meer) => T.verwijzing({ soort, onderwerp, volgnummer: 7, dossiers: [{ nummer: 21501, toevoeging: "08" }], indieners: [{ naam: "A.B. van der Plas", relatie: "Indiener" }, { naam: "C. Flach", relatie: "Medeindiener" }], ...meer });

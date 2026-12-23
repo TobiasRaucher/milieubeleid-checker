@@ -28,6 +28,7 @@ Welke vergaderingen en stukken meetellen bepalen de sectoren in `pipeline/config
 | Eerste Kamer-stukken, Staatsblad, AMvB's | Script, automatisch (officielebekendmakingen.nl) | `pipeline/eerstekamer.py` → `data/tk/` |
 | Ontwerpen van wetten en AMvB's, internetconsultaties | Script, automatisch (Wetgevingskalender, internetconsultatie.nl) | `pipeline/kalender.py` → `data/tk/` |
 | Woo-besluiten van ministeries | Script, automatisch, één keer per dag (open.overheid.nl) | `pipeline/woo.py` → `data/tk/woo.json` |
+| Kamerleden met fracties en commissies | Script, automatisch, één keer per dag (Tweede Kamer open data, tweedekamer.nl) | `pipeline/kamerleden.py` → `data/tk/kamerleden.json` |
 | Oordeel van de Raad van State | Script, automatisch (Kamerstukken, Staatscourant) | `pipeline/raadvanstate.py` → `data/tk/` |
 | Onderwerpen | Trefwoordregels, geen handwerk per item | `data/tags.json`, `assets/tags.js` |
 | Wat niet over milieubeleid gaat | Claude of Tobias, per item | `data/niet-relevant.json` |

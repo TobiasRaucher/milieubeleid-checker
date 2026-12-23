@@ -2,7 +2,7 @@
    app.js gebruikt zoeken(), renderZoekResultaten(), bindZoekveld() en zoekVraag(). */
 (function () {
   "use strict";
-  const { S, $, esc, nl, hoofd, fmtKort, sortKey, dagKort, MAANDEN, VANDAAG, soortTag, soortKol, uitslagPill, statusPill, zaakVanNr, laadTeksten, laadVolledig, load, tekstHref } = window.MRKern;
+  const { S, $, esc, nl, hoofd, fmtKort, sortKey, dagKort, MAANDEN, VANDAAG, soortTag, soortKol, uitslagPill, statusPill, zaakVanNr, laadTeksten, laadVolledig, load, tekstHref, lidHref } = window.MRKern;
   const { plusDagen } = window.MRRegels;
   const { THEMAS, agendaType } = window.MRTags;
   const { tagCel } = window.MRTabel; // één onderwerp plus "+n", zoals in de tabellen (UI-plan batch 4)
@@ -138,6 +138,7 @@
       const Z = zoekIndex(), uit = Z.zoek(q), res = voegSamen(uit.resultaten);
       opties = res.slice(0, 6).map(({ doc: d, termen }) => ({ href: d.link, extern: d.extern,
         html: `<span class="zsug-meta"><span class="tag">${esc(d.soort.replace(NIET_SAM, ""))}</span>${zoekDatum(d)}</span><span class="zsug-titel">${Z.markeer(d.titel, termen, esc)}</span>` }));
+      opties.unshift(...window.MRZoek.ledenBij(q, S.data.kamerleden).slice(0, 3).map((l) => ({ href: lidHref(l), html: `<span class="zsug-meta"><span class="tag">Kamerlid</span><span>${esc(l.fracties.at(-1).fractie)}</span></span><span class="zsug-titel">${esc(l.volledig)}</span>` })));
       opties.push({ href: "#zoeken?q=" + encodeURIComponent(q), alle: true,
         html: res.length ? `Toon alle ${nl(res.length)} resultaten voor <b>${esc(q)}</b>` : `Geen directe treffers voor <b>${esc(q)}</b>; open de zoekpagina voor suggesties` });
       lijst.innerHTML = opties.map((o, i) => `<div role="option" id="zsug-${i}" class="zsug-optie${o.alle ? " zsug-alle" : ""}" aria-selected="false" data-i="${i}">${o.html}</div>`).join("");
@@ -220,7 +221,11 @@
       </li>`;
     };
     const ul = (l) => `<ul class="list zoeklijst">${l.map(item).join("")}</ul>`;
-    let blokken = "", rest = lijst;
+    // zoek je op de naam van een Kamerlid, dan staat dat bovenaan, vóór de stukken
+    const leden = cat ? [] : window.MRZoek.ledenBij(q, S.data.kamerleden);
+    const ledenBlok = leden.length ? `<section class="zsectie" aria-labelledby="zlid"><h3 id="zlid" class="zkop">${leden.length === 1 ? "Kamerlid" : "Kamerleden"}</h3><div class="card"><ul class="list zoeklijst">${leden.map((l) => `<li>${soortKol(soortTag("Kamerlid", "#kamerleden"))}
+        <a class="ztitel" href="${esc(lidHref(l))}">${esc(l.volledig)}</a><div class="zmeta"><span>${esc(l.fracties.at(-1).fractie)}</span>${l.nu ? "" : `<span>Kamerlid tot ${fmtKort(l.fracties.at(-1).tot)}</span>`}</div></li>`).join("")}</ul></div></section>` : "";
+    let blokken = ledenBlok, rest = lijst;
     // precies een nummer: dat item staat bovenaan, voor Komt eraan, en niet nog eens in de rest (Tobias, 22 dec 2026)
     const exact = lijst.find((r) => r.exact);
     if (exact) blokken += `<section class="zsectie" aria-labelledby="zexact"><h3 id="zexact" class="zkop">Precies dit nummer</h3><div class="card">${ul([exact])}</div></section>`;
@@ -302,7 +307,7 @@
           <div class="facet-menu rechts" role="radiogroup" aria-label="Periode">${ZOEK_PERIODES.map(([p, l]) => `<label><input type="radio" name="zperiode" value="${p}"${periode === p ? " checked" : ""}><span>${esc(l)}</span></label>`).join("")}</div>
         </details>
       </div>
-      ${lijst.length ? blokken : leeg()}`;
+      ${lijst.length ? blokken : ledenBlok + leeg()}`;
     const houdFocus = (sel) => { const b = $(sel); if (b) b.focus({ preventScroll: true }); };
     el.querySelectorAll("[data-zcat]").forEach((b) => b.addEventListener("click", (e) => { e.preventDefault(); zetZoek({ cat: b.dataset.zcat }); houdFocus(`button[data-zcat="${b.dataset.zcat}"]`); }));
     el.querySelector(".facet").addEventListener("change", (e) => { zetZoek({ periode: e.target.value }); houdFocus("[name=zperiode]:checked"); });

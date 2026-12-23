@@ -28,6 +28,7 @@ from zoneinfo import ZoneInfo
 import bron
 import europa
 import kalender
+import kamerleden
 import kamerstuk
 import raadvanstate
 import stukken
@@ -254,6 +255,8 @@ def main():
     bewaar("europa.json", "EUR-Lex", europa.europa, vorige("europa.json"))
     # 18b. Woo-besluiten van ministeries (data/tk/woo.json), één keer per dag
     n["aantalWoo"] = bewaar("woo.json", "Woo-besluiten", woo.woo, start, sect, weg, vorige("woo.json"))
+    # 18c. de leden van de Tweede Kamer met fracties en commissies (data/tk/kamerleden.json), één keer per dag
+    n["aantalKamerleden"] = bewaar("kamerleden.json", "Kamerleden", kamerleden.kamerleden, start, vorige("kamerleden.json"))
     # 19. transcripten van debatten (transcripten.json en data/tk/volledig/); wat niet meer op de site staat gaat weg
     n["aantalTranscripten"] = len(schrijf_transcripten(start, act_lijst))
     if met_tekst is not None and not FOUTEN:

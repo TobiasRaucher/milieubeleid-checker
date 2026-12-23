@@ -59,7 +59,7 @@ Naslag (lees bij de taak):
 
 De Action `.github/workflows/update.yml` draait op werkdagen elk uur van 8 tot 19 (gestart door cron-job.org, zie `agent_docs/elk-uur.md`; GitHub-schema 05:17 en 17:17 UTC als vangnet) `fetch_tk.py`,
 `maak_ics.js`, `woorden.js`, `noscript.js` en `versie.js`, en commit `data/tk`, `data/agenda.ics` en `index.html`.
-De Action `.github/workflows/controle.yml` draait op werkdagen `controle.py` (data te oud of gekrompen, tests, openstaand werk, agenda, dode links) en werkt
+De Action `.github/workflows/controle.yml` draait op werkdagen `controle.py` (data te oud of gekrompen, tests, openstaand werk, namen die bij geen Kamerlid horen, agenda, dode links) en werkt
 het GitHub-issue met label `controle` bij; bij een alarm wordt de run rood en stuurt GitHub een mail.
 `fetch_tk.py` heeft `pypdf` nodig (voorlopige teksten uit pdf).
 
@@ -78,13 +78,14 @@ het GitHub-issue met label `controle` bij; bij een alarm wordt de run rood en st
 | `pipeline/kalender.py` | Internetconsultaties en ontwerpen van wetten en AMvB's (Wetgevingskalender en internetconsultatie.nl); draait in `fetch_tk.py` | |
 | `pipeline/europa.py` | Voorstellen van de Commissie die een EU-wet uit `data/kerndocumenten.json` (groep `eu`) wijzigen, omzettingsdatums en nieuwe besluiten over Nederland, uit EUR-Lex; één keer per dag in `fetch_tk.py` | |
 | `pipeline/woo.py` | Woo-besluiten van ministeries van open.overheid.nl, één item per besluit; één keer per dag in `fetch_tk.py` | |
+| `pipeline/kamerleden.py` | Leden van de Tweede Kamer met fracties, commissies en hun pagina op tweedekamer.nl; één keer per dag in `fetch_tk.py` | |
 | `pipeline/selectie.py` | `CONFIG` (config.json), de sectoren daaruit (`Sectoren`: dossier, trefwoord, `schoon()`) en `ministerie_uit_functie()`; zonder netwerk | |
 | `pipeline/teksten.py` | Teksten van moties en amendementen (draait in `fetch_tk.py`) | script |
 | `pipeline/volledig.py` | Transcripten van debatten en de volledige tekst van Kamervragen en brieven (`data/tk/volledig/`); draait in `fetch_tk.py` | script |
 | `pipeline/bron.py` | Ophalen bij de bronnen (OData, SRU, documenten) met één beleid voor opnieuw proberen; na de eerste run van de dag alleen wijzigingen (`wijzigingen()`); tekst uit pdf en Word; `tk_link`, `bestandssoort`, `noot_tekst` | |
 | `pipeline/kamerstuk.py` | Kamerstuknummers (`label`, `sleutels`, `is_wet`) | |
 | `pipeline/config.json` | Sectoren, trefwoorden, dossiers, in- en uitsluitingen | Claude/Tobias |
-| `data/tk/*.json` | `activiteiten`, `zaken`, `stukken`, `stemmingen`, `teksten`, `toezeggingen`, `begrotingen`, `wetstukken`, `verzoeken`, `rapportcheck`, `positionpapers`, `verslagen`, `initiatiefnotas`, `amvbs`, `petities`, `kalender` (ontwerpen en consultaties), `europa` (lopende voorstellen voor EU-wetten), `woo` (Woo-besluiten), `transcripten` (welke debatten een transcript hebben), `kalendercheck` en `adviescheck` (geheugen van de pipeline), `plenair` (de dinsdagen: vragenuur, stemmingen, regeling van werkzaamheden, met video op Debat Direct), `meta` | alleen script |
+| `data/tk/*.json` | `activiteiten`, `zaken`, `stukken`, `stemmingen`, `teksten`, `toezeggingen`, `begrotingen`, `wetstukken`, `verzoeken`, `rapportcheck`, `positionpapers`, `verslagen`, `initiatiefnotas`, `amvbs`, `petities`, `kalender` (ontwerpen en consultaties), `europa` (lopende voorstellen voor EU-wetten), `woo` (Woo-besluiten), `kamerleden`, `transcripten` (welke debatten een transcript hebben), `kalendercheck` en `adviescheck` (geheugen van de pipeline), `plenair` (de dinsdagen: vragenuur, stemmingen, regeling van werkzaamheden, met video op Debat Direct), `meta` | alleen script |
 | `data/debatten.json` | Samenvattingen van debatten | Claude |
 | `data/recessen.json` | Recessen van de Kamer (van en tot met; Agenda en vervaldatum van aangehouden moties en aangevraagde debatten) | Claude |
 | `data/agenda.json` | Eigen mijlpalen met bron en citaat (zie "Eigen mijlpalen") | Claude |
@@ -106,6 +107,7 @@ het GitHub-issue met label `controle` bij; bij een alarm wordt de run rood en st
 | `assets/moties.js` | Pagina's Moties en Amendementen (`window.MRMoties`: `motieDef`, `motieDetail`, `motiePagina`) | |
 | `assets/wetgeving.js` | Pagina's Wetsvoorstellen, Geldende wetten en de pagina per wetsvoorstel (`window.MRWetgeving`) | |
 | `assets/documenten.js` | Kamervragen, Commissievragen, Kamerbrieven, Debatten, Gesprekken, Position papers, AMvB's, Petities, Woo-besluiten, Initiatiefnota's, Toezeggingen (`window.MRDocumenten`) | |
+| `assets/kamerleden.js` | Pagina Kamerleden en de pagina per Kamerlid (`window.MRKamerleden`) | |
 | `assets/dossiers.js` | Pagina's Dossiers en per Kamerstukdossier; `ONDERDELEN` en `THEMADELEN`, de tabellen in de schakelaar van een dossier en van een thema (`window.MRDossiers`) | |
 | `assets/document.js` | Documentweergave: pdf en Word in een venster (`docKnop`, `docRegel`, `mlinks`); tekst van moties en amendementen (`tekstBlok`, `vulTeksten`) | |
 | `assets/tags.js` | `THEMAS`, thematoekenning (`tagsVoor`: één bron voor site en zoeken), `MRTags.bronItems`, `tkUrl`, `kerndocumenten()`; gedeelde helpers (`korteTitel`, `kamerstuk`, `kamerstukLabel`, `stukSoort`, `agendaSleutel`, `eigenAgenda`, `samenvattingPerActiviteit`, `onthoud`, `sortKey`, `achternaam`, `lijstHref`, `motieHref`, `fractie`, `isDebat`, `typeNaam`, `dagNL`) | |

@@ -176,7 +176,7 @@
   const kerndocSoort = (d) => KERNDOC_SOORT[d.groep] || d.soort || "Kerndocument";
   const stukSoort = (x) => (x.kamer ? `${STUK_SOORT[x.soort]}, ${x.kamer}` : STUK_SOORT[x.soort] || x.soort);
   // GroenLinks-PvdA (en de oude losse namen) is voortgezet als PRO en telt daarom mee bij PRO; "Lid X" en "(…)" vallen weg
-  const FRACTIE_ALIAS = { "groenlinks-pvda": "PRO", "gl-pvda": "PRO", groenlinks: "PRO", pvda: "PRO" };
+  const FRACTIE_ALIAS = { "groenlinks-pvda": "PRO", "gl-pvda": "PRO", groenlinks: "PRO", pvda: "PRO", keijzer: "Groep Keijzer" };
   const fractie = (f) => { const n = String(f || "").replace(/\s*\(.*\)\s*$/, "").replace(/^Lid\s+/i, "").trim(); return FRACTIE_ALIAS[norm(n).trim()] || n; };
   const DEBAT_SOORTEN = ["Commissiedebat", "Plenair debat", "Tweeminutendebat", "Wetgevingsoverleg", "Notaoverleg", "Rondetafelgesprek", "Technische briefing", "Hoorzitting", "Dertigledendebat", "Debat"];
   const isDebat = (a) => DEBAT_SOORTEN.includes(a.Soort) || (a.Soort || "").startsWith("Plenair debat");
@@ -508,6 +508,9 @@
   const onderwerpHref = (s) => { const t = PER_TAG.get(s); return `#onderwerpen/${t.thema}${t.thema === s ? "" : `?onderwerp=${s}`}`; };
   // de pagina van een wetsvoorstel (#wetgeving/<Kamerstuknummer>)
   const wetHref = (z) => `#wetgeving/${encodeURIComponent(String(z.dossiers?.[0]?.nummer || ""))}`;
+  // een naam als sleutel, om te zien of twee namen dezelfde persoon zijn: voorletters én achternaam, zonder accenten, zonder roepnaam tussen haakjes en
+  // zonder wat er na een komma staat. Zelfde regel als sleutel() in pipeline/kamerleden.py
+  const lidSleutel = (n) => norm(String(n || "").replace(/\([^)]*\)|,.*$|\bwoordvoerder\b/gi, " ")).replace(/\s+/g, " ").trim();
   // achternaam met tussenvoegsel, zoals in de tabellen: "J.P. (Jimmy) Dijk" -> "Dijk", "A. de Jong" -> "de Jong"
   const achternaam = (n) => String(n || "").replace(/^(?:[A-ZÀ-Ýa-z]{1,3}\.)+\s*(?:\([^)]*\)\s*)?/, "");
 
@@ -540,5 +543,5 @@
     return `https://www.tweedekamer.nl/zoeken?q=${encodeURIComponent(z.nummer)}`;
   }
 
-  return { kdVerwijzing, THEMAS, TAGS, SOORTEN, maak, tkUrl, kerndocumenten, kerndocReeksen, metRapport, norm, bevatWoorden, agendaSleutel, bronItems, tagsVoor, sortKey, onthoud, samenvattingPerActiviteit, eigenAgenda, begrotingsMomenten, lijstHref, onderwerpHref, motieHref, wetHref, achternaam, verwijzing, korteTitel, stukTitel, wooTitel, stukSoort, kerndocSoort, kamerstukLabel, verzoekTitel, typeNaam, AGENDA_TYPES, AGENDA_TYPE_GROEP, agendaType, kamerstuk, dossierNr, dossierTitel, dossiers, inDossier, OB_DOSSIER, EUR_LEX, fractie, isDebat, dagNL };
+  return { kdVerwijzing, THEMAS, TAGS, SOORTEN, maak, tkUrl, kerndocumenten, kerndocReeksen, metRapport, norm, lidSleutel, bevatWoorden, agendaSleutel, bronItems, tagsVoor, sortKey, onthoud, samenvattingPerActiviteit, eigenAgenda, begrotingsMomenten, lijstHref, onderwerpHref, motieHref, wetHref, achternaam, verwijzing, korteTitel, stukTitel, wooTitel, stukSoort, kerndocSoort, kamerstukLabel, verzoekTitel, typeNaam, AGENDA_TYPES, AGENDA_TYPE_GROEP, agendaType, kamerstuk, dossierNr, dossierTitel, dossiers, inDossier, OB_DOSSIER, EUR_LEX, fractie, isDebat, dagNL };
 });

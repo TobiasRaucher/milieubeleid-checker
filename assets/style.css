@@ -467,6 +467,12 @@ tbody tr.row:hover .ltitel.wet { color: var(--accent); }
 .motietabel td.rapport .ico { width: 20px; height: 20px; color: var(--muted); }
 .motietabel th.ond { width: 38%; }
 .motietabel:is([data-tab="moties"], [data-tab="amendementen"]) th.ond { width: 46%; } /* zonder kolom Kamerstuk (Tobias, 2 dec 2026) */
+/* Kamerleden: negen smalle kolommen, dus een korte naamkolom en 8 opzij; zo past de tabel op 1280 */
+.motietabel[data-tab="kamerleden"] th.ond { width: auto; }
+.motietabel[data-tab="kamerleden"] td.ond { min-width: 208px; }
+.motietabel[data-tab="kamerleden"] tr:not(.detail) > :is(th, td):not(.ond, .kopf) { padding-left: 8px; padding-right: 8px; }
+.motietabel[data-tab="kamerleden"] th.kopf { padding-right: 0; }
+.motietabel[data-tab="kamerleden"] .kopf .facet > summary { padding-left: 7px; }
 .cel-staart { display: block; font-size: var(--t-13); line-height: 18px; color: var(--muted); font-weight: 400; }
 .motietabel th.ond { padding-right: 4px; }
 .motietabel td.ond { position: relative; min-width: 288px; padding-right: 48px; }

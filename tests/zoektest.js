@@ -8,11 +8,21 @@ const lees = (p) => JSON.parse(fs.readFileSync(path.join(__dirname, "..", p), "u
 const D = {
   debatten: lees("data/debatten.json").debatten, zaken: lees("data/tk/zaken.json"),
   stukken: lees("data/tk/stukken.json"), verzoeken: lees("data/tk/verzoeken.json"), activiteiten: lees("data/tk/activiteiten.json"), agenda: lees("data/agenda.json").items, toezeggingen: lees("data/tk/toezeggingen.json"),
-  kerndocumenten: lees("data/kerndocumenten.json"), begrotingen: lees("data/tk/begrotingen.json"), rapporten: lees("data/rapporten.json"), kalender: lees("data/tk/kalender.json"), woo: lees("data/tk/woo.json"), europa: lees("data/tk/europa.json"), teksten: lees("data/tk/teksten.json"),
+  kerndocumenten: lees("data/kerndocumenten.json"), begrotingen: lees("data/tk/begrotingen.json"), rapporten: lees("data/rapporten.json"), kalender: lees("data/tk/kalender.json"), woo: lees("data/tk/woo.json"), kamerleden: lees("data/tk/kamerleden.json"), europa: lees("data/tk/europa.json"), teksten: lees("data/tk/teksten.json"),
   T: T.maak(lees("data/tags.json")),
   woorden: fs.readdirSync(path.join(__dirname, "../data/tk/woorden")).map((f) => lees("data/tk/woorden/" + f)),
 };
 const z = Z.maak(D, lees("data/zoeksynoniemen.json"));
+
+// Kamerleden: hele naam, voorletters of alleen de achternaam; nooit een losse achternaam in een langere vraag
+{
+  const leden = lees("data/tk/kamerleden.json"), wie = (q) => Z.ledenBij(q, leden).map((l) => l.volledig);
+  const goed = [["Caroline van der Plas", ["Caroline van der Plas"]], ["C.A.M. van der Plas stikstof", ["Caroline van der Plas"]], ["plas", ["Caroline van der Plas"]], ["ines kostic", ["Ines Kostić"]], ["plas dras in de polder", []], ["", []]];
+  for (const [q, verwacht] of goed) if (JSON.stringify(wie(q)) !== JSON.stringify(verwacht)) { console.log(`FOUT Kamerlid zoeken "${q}": ${wie(q)}`); process.exitCode = 1; }
+  // de roepnaam staat niet in de stukken, maar mag in de vraag
+  const n = (q) => z.zoek(q).resultaten.length;
+  for (const [q, zelfde] of [["Ines Kostić stikstof", "kostic stikstof"], ["Chris Jansen", "C.A. Jansen"]]) if (!n(q) || n(q) !== n(zelfde)) { console.log(`FOUT "${q}" vindt ${n(q)} stukken, "${zelfde}" ${n(zelfde)}`); process.exitCode = 1; }
+}
 
 const TESTS = [
   // [zoekvraag, verwachte titel (deel, kleine letters), top-N]
@@ -162,4 +172,4 @@ for (const [naam, f] of extra) {
 }
 const totaal = TESTS.length + SOORT_TESTS.length + 2 + extra.length;
 console.log(`\n${totaal - fout}/${totaal} geslaagd (${z.aantal} documenten in de index)`);
-process.exit(fout ? 1 : 0);
+process.exit(fout || process.exitCode ? 1 : 0);

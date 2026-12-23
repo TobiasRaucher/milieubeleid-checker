@@ -495,7 +495,8 @@
     const opKeuze = (keuze) => (soort, x) => !keuze.length || TH.alle[soort](x).some((t) => keuze.includes(t));
     const netBinnen = (vandaag, keuze = []) => gebeurd(vandaag, opKeuze(keuze));
     // past(soort, x): hoort deze zaak of dit stuk erbij
-    function gebeurd(vandaag, past) {
+    // stemmen false: ook een motie waarover is gestemd staat op de dag van indienen (tijdlijn van een Kamerlid)
+    function gebeurd(vandaag, past, stemmen = true) {
       const isDag = (d) => isDatum(d) && d <= vandaag;
       const lijst = (z) => (z.soort === "Amendement" ? "amendementen" : "moties");
       const items = [], ingediend = new Map(), gestemd = new Map();
@@ -505,7 +506,7 @@
           continue;
         }
         if ((z.soort !== "Motie" && z.soort !== "Amendement") || z.uitslag === "vervangen" || !past("zaak", z)) continue;
-        if (z.stemtelling) { // per stemdag, vergadering en soort één item; zonder bekende vergadering elk apart
+        if (stemmen && z.stemtelling) { // per stemdag, vergadering en soort één item; zonder bekende vergadering elk apart
           if (!isDag(z.stemtelling.datum)) continue;
           const bij = ingediendBij(z), k = `${z.stemtelling.datum}|${bij?.act?.Nummer || bij?.tekst || z.nummer}|${z.soort}`;
           if (!gestemd.has(k)) { const g = { soort: "Stemming", datum: z.stemtelling.datum, param: lijst(z), n: 0, zaken: [], bij }; gestemd.set(k, g); items.push(g); }
@@ -524,22 +525,48 @@
     // Tijdlijn van een thema (keuze: tags of thema's) of een Kamerstukdossier (nr): Net binnen zonder einde, plus wat daar niet in staat: gehouden
     // vergaderingen (geen procedurevergaderingen), stemmingen over wetsvoorstellen, commissieverzoeken en achtergronddocumenten met alle edities
     // (Tobias, 22 dec 2026). Een dossier heeft alleen wat zijn nummer noemt; bij een vergadering is dat de agenda (dossierOpAgenda).
-    function geschiedenis(vandaag, { keuze = [], nr = "" }) {
+    // Van een Kamerlid (lid): wat het zelf indiende, op de dag van indienen, en de vergaderingen waar het deelnemer was. Geen stemmingen: de Kamer stemt per fractie.
+    function geschiedenis(vandaag, { keuze = [], nr = "", lid = "" }) {
       const [nummer, toevoeging] = nr.split(/-(.+)/), isDag = (d) => isDatum(d) && d <= vandaag;
-      const past = nr ? (_, x) => MRTags.inDossier(x, nr) : opKeuze(keuze);
-      const items = gebeurd(vandaag, past);
+      const past = lid ? (_, x) => rolVan(x, lid) === "Indiener" : nr ? (_, x) => MRTags.inDossier(x, nr) : opKeuze(keuze);
+      const items = gebeurd(vandaag, past, !lid);
       for (const i of tijdlijn().vast) {
         if (i.gepland || !isDag(i.datum) || (i.soort !== "vergadering" && i.soort !== "samenvatting") || i.a?.Soort === "Procedurevergadering") continue;
-        if (nr ? i.a && dossierOpAgenda(kamerstukkenVan(i.a), { nummer, toevoeging }) : i.onderwerpen.some((t) => keuze.includes(t))) items.push({ soort: "Vergadering", datum: i.datum, vergadering: i });
+        if (lid ? neemtDeel(i.a, lid) : nr ? i.a && dossierOpAgenda(kamerstukkenVan(i.a), { nummer, toevoeging }) : i.onderwerpen.some((t) => keuze.includes(t))) items.push({ soort: "Vergadering", datum: i.datum, vergadering: i });
       }
-      for (const z of zaken) if (/wetgeving/i.test(z.soort) && isDag(z.stemtelling?.datum) && past("zaak", z)) items.push({ soort: "Wetstemming", datum: z.stemtelling.datum, zaak: z });
-      if (!nr) {
+      if (!lid) for (const z of zaken) if (/wetgeving/i.test(z.soort) && isDag(z.stemtelling?.datum) && past("zaak", z)) items.push({ soort: "Wetstemming", datum: z.stemtelling.datum, zaak: z });
+      if (!nr && !lid) {
         for (const w of data.woo || []) if (isDag(w.datum) && past("stuk", w)) items.push({ soort: "Woo", datum: w.datum, woo: w });
         for (const v of data.verzoeken || []) if (isDag(v.datum) && past("verzoek", v)) items.push({ soort: "Verzoek", datum: v.datum, verzoek: v });
         for (const rij of kerndoc().reeksen) for (const doc of [rij, ...(rij.eerder || [])]) if (isDag(doc.datum) && past("kerndoc", doc)) items.push({ soort: "Achtergrond", datum: doc.datum, doc, rij });
       }
       return items.sort(opFeed);
     }
+
+    // Kamerleden (data/tk/kamerleden.json). lidVan(i): het Kamerlid bij een naam uit de stukken ({ naam, fractie }), of null. Zonder fractie is het een
+    // bewindspersoon, ook als die eerder Kamerlid was. Nooit op achternaam alleen (R.J. Dekker is niet S. Dekker).
+    const _leden = new Map((data.kamerleden || []).map((l) => [MRTags.lidSleutel(l.naam), l]));
+    const lidVan = (i) => (i?.fractie && _leden.get(MRTags.lidSleutel(i.naam))) || null;
+    // de rol van een Kamerlid (id) bij een motie, amendement, wetsvoorstel of Kamervraag: Indiener, Medeindiener (ook wie een vraag meetekende) of ""
+    const rolVan = (x, id) => { const i = (x.indieners || []).find((i) => lidVan(i)?.id === id); return !i ? "" : /^mede/i.test(i.relatie || "") ? "Medeindiener" : "Indiener"; };
+    const neemtDeel = (a, id) => (a?.deelnemers || []).some((d) => lidVan(d)?.id === id);
+    // wat een Kamerlid deed: { debatten, moties, amendementen, vragen }, elk [{ x, datum, tags, alle }]. Alleen als (eerste) indiener, zonder vervangen
+    // versies; debatten zijn gehouden vergaderingen, ook gesprekken, waarbij de Kamer het lid als deelnemer noemt
+    let _werk = null;
+    const lidWerk = (id) => (_werk ||= (() => {
+      const uit = new Map([..._leden.values()].map((l) => [l.id, { debatten: [], moties: [], amendementen: [], vragen: [] }]));
+      const zet = (namen, soort, bron, x, datum) => {
+        const wie = new Set((namen || []).map(lidVan).filter(Boolean));
+        if (!wie.size) return;
+        const item = { x, datum: datum.slice(0, 10), tags: TH[bron](x), alle: TH.alle[bron](x) };
+        for (const l of wie) uit.get(l.id)[soort].push(item);
+      };
+      const eerste = (x) => (x.indieners || []).filter((i) => !/^mede/i.test(i.relatie || ""));
+      for (const a of data.activiteiten || []) if (a.Status === "Uitgevoerd" && a.Datum && (MRTags.isDebat(a) || a.Soort === "Gesprek")) zet(a.deelnemers, "debatten", "act", a, a.Datum);
+      for (const z of zaken) if (/^(Motie|Amendement)$/.test(z.soort) && z.uitslag !== "vervangen") zet(eerste(z), z.soort === "Motie" ? "moties" : "amendementen", "zaak", z, z.gestartOp);
+      for (const x of data.stukken || []) if (isVraag(x)) zet(eerste(x), "vragen", "stuk", x, x.datum);
+      return uit;
+    })()).get(id);
 
     // de kerndocumenten (data/kerndocumenten.json plus begrotingen, rapporten en stukken): één keer; reeksen = de nieuwste editie per reeks.
     // Voor "Gaat over": de wetten uit groep "wet", de documenten uit de groepen met een eigen tab (zonder pagina)
@@ -779,7 +806,7 @@
       }).map((x) => ({ ...x, voorhang: true, onderwerp: (x.onderwerp || x.titel).replace(/^Voorhang\s+/i, "").replace(/^./, (c) => c.toUpperCase()) }));
     })();
 
-    return { wetStb, wetAdvies, wetActiviteiten, wetFase, wetFaseDatums, wetStatus, wetStappen, ingediendBij, motiesBij, stemStand, rijVan, dossiers, dossierHref, netBinnen, geschiedenis, samenvattingVan, kerndoc, verwijzingen: verwijzingenVan, tijdlijn, stemItems, komend, aangevraagd, overzichtAct, overzichtLink, tweeminuten, voorhang, ontwerpen, euStand, euWetten };
+    return { wetStb, wetAdvies, wetActiviteiten, wetFase, wetFaseDatums, wetStatus, wetStappen, ingediendBij, motiesBij, stemStand, rijVan, dossiers, dossierHref, netBinnen, geschiedenis, samenvattingVan, kerndoc, lidVan, rolVan, neemtDeel, lidWerk, verwijzingen: verwijzingenVan, tijdlijn, stemItems, komend, aangevraagd, overzichtAct, overzichtLink, tweeminuten, voorhang, ontwerpen, euStand, euWetten };
   }
 
   // De weken van de Agenda ([maandag, dagen], in volgorde) als koppen: opeenvolgende weken zonder items in hetzelfde reces zijn er samen één

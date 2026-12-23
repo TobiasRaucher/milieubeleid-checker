@@ -18,7 +18,7 @@ Een documentpagina staat in `PAGINAS` met `docPagina()`; daarmee is ook elk suba
 
 ## Kop en navigatie (sinds 17 nov 2026)
 
-- Tabs: Overzicht, Agenda, Onderwerpen, Dossiers en Documenten (menu van vier kolommen met elk een kleine grijze kop en al zijn pagina's eronder, sinds 13 dec 2026; `KOLOMMEN` in tabel.js is de enige bron voor de menuregels en welke regel `aria-current` heeft; de menuregels worden daaruit getekend in `#docmenu`: Wetgevingsproces (Geldende wetten `#wetgeving/wetten`, Wetsvoorstellen `#wetgeving`, Amendementen, Moties, AMvB's `#amvbs`), Vanuit het kabinet (Kabinetsplannen, Begrotingen, Kamerbrieven), Vanuit de Kamer (Kamervragen, Commissievragen `#verzoeken`, Initiatiefnota's), Achtergrond en inbreng (Rapporten, Position papers, Rechtspraak, Petities `#petities`, Woo-besluiten `#woo`); elke pagina heeft de naam van zijn kolom als `h1` en de pagina's van die kolom als schakelaar op de titelrij (`kolomPagina()` in tabel.js; alle tabs van de kolom staan er altijd, ook lege (sinds 13 dec 2026), bij één pagina geen schakelaar; Debatten en Gesprekken hebben een gewone titel; `#feitelijk` gaat naar `#verzoeken?vorm=Feitelijke%20vragen` (Vorm is daar een filter: Commissieverzoek of Feitelijke vragen); Debatten en Gesprekken staan niet in het menu; het menu opent bij hover (na 100 ms), klik of pijl omlaag; elke routewissel sluit het), dan
+- Tabs: Overzicht, Agenda, Onderwerpen, Dossiers en Documenten (menu van vier kolommen met elk een kleine grijze kop en al zijn pagina's eronder, sinds 13 dec 2026; `KOLOMMEN` in tabel.js is de enige bron voor de menuregels en welke regel `aria-current` heeft; de menuregels worden daaruit getekend in `#docmenu`: Wetgevingsproces (Geldende wetten `#wetgeving/wetten`, Wetsvoorstellen `#wetgeving`, Amendementen, Moties, AMvB's `#amvbs`), Vanuit het kabinet (Kabinetsplannen, Begrotingen, Kamerbrieven), Vanuit de Kamer (Kamervragen, Commissievragen `#verzoeken`, Initiatiefnota's, Kamerleden `#kamerleden`), Achtergrond en inbreng (Rapporten, Position papers, Rechtspraak, Petities `#petities`, Woo-besluiten `#woo`); elke pagina heeft de naam van zijn kolom als `h1` en de pagina's van die kolom als schakelaar op de titelrij (`kolomPagina()` in tabel.js; alle tabs van de kolom staan er altijd, ook lege (sinds 13 dec 2026), bij één pagina geen schakelaar; Debatten en Gesprekken hebben een gewone titel; `#feitelijk` gaat naar `#verzoeken?vorm=Feitelijke%20vragen` (Vorm is daar een filter: Commissieverzoek of Feitelijke vragen); Debatten en Gesprekken staan niet in het menu; het menu opent bij hover (na 100 ms), klik of pijl omlaag; elke routewissel sluit het), dan
   een zoekveld dat altijd zichtbaar is (`/` zet de cursor erin). "Bijgewerkt" (`#stamp`), de bronnen en "Over" staan onder elkaar in de footer (22 dec 2026).
 - Op alle documentpagina's is Documenten actief en heeft de menuregel `aria-current` (`route()`, `kdGroep()`).
 - Alle knoppen, filters, schakelaars en zoekvelden zijn 36 hoog met tekst 16 (`--h-klein`, sinds 22 dec 2026; DESIGN.md, "Controls"); er is één `.schakelaar`; zijn bosgroene vlak glijdt naar de nieuwe keuze (`MutationObserver` op `#view` in app.js, 22 dec 2026: een schakelaar wordt herkend aan zijn naam en opties).
@@ -102,7 +102,7 @@ Filters, zoekterm en volgorde staan in de URL. Regels: DESIGN.md, "Tables".
   Schrijf nooit "niet uitgevoerd": dat zegt een ontbrekende brief niet. De verwijzing noemt het ontbreken van een brief niet meer (Tobias, 22 dec 2026).
 - Filters in de werkbalk: Onderwerp, Uitslag, Vervolg, Appreciatie en Indiener (meerdere keuzes). Een rij zonder onderwerp heet
   "Geen onderwerp". Indiener telt alle indieners; GroenLinks-PvdA telt als PRO (`FRACTIE_ALIAS`).
-- Alleen Datum sorteert (pijltje rechts van het woord). Het zoekveld zoekt ook op Kamerstuknummer; elk woord moet voorkomen, in elke volgorde, zonder accenten (`bevatWoorden()` in `tags.js`, voor alle lijsten en Agenda, 22 dec 2026).
+- Alleen Datum sorteert (pijltje rechts van het woord); uitzondering: Debatten op Kamerleden. Het zoekveld zoekt ook op Kamerstuknummer; elk woord moet voorkomen, in elke volgorde, zonder accenten (`bevatWoorden()` in `tags.js`, voor alle lijsten en Agenda, 22 dec 2026).
 - "Op tweedekamer.nl" in de details (`tkUrl`, via het D-nummer; zonder D-nummer een zoeklink op het zaaknummer).
 - Uitgeklapte rij (`motieDetail()`): indiendatum en indieners; links (`.md-raster`, vanaf 1080 breed; 22 dec 2026) de tekst, de knoppen, "Vervolg" en "Hoort bij", rechts alleen de stemming (`stemmingBlok()`: balk met voor groen en tegen rood, voor links en tegen rechts met zetels, fracties op alfabet, uit
   `besluiten[].stemmen`; een fractie die voor én tegen stemde staat in beide met "(verdeeld)"; bij een hoofdelijke stemming telt elke regel als één zetel); "Hoort bij" (`hoortBij()`: wetsvoorstel op de site, "Ingediend bij" met link naar `#agenda/a-<nummer>` (bij een
@@ -143,6 +143,17 @@ Filters, zoekterm en volgorde staan in de URL. Regels: DESIGN.md, "Tables".
 - `WOO_DEF` in `documenten.js` op `data/tk/woo.json`: Besluit over..., Ministerie (filter), Onderwerp (`S.TH.stuk`), Datum. De titel komt van `MRTags.wooTitel()` (met "tweede deelbesluit" erachter).
   De uitgeklapte rij heeft de omschrijving van het ministerie en links naar alle documenten op open.overheid.nl (geen documentweergave). Ook in de tijdlijn van een onderwerp en in Zoeken (titel en omschrijving);
   niet in Net binnen en niet in de tellingen van Onderwerpen.
+
+## Kamerleden (`#kamerleden`, sinds 23 dec 2026)
+
+- `kamerleden.js` op `data/tk/kamerleden.json`. Tabel: de 150 zittende leden op achternaam (Van der Plas onder de P), ook als tab op een themapagina. De getallen tellen alleen de gekozen onderwerpen
+  (`opKeuze` in tabel.js); alleen dan kun je op Debatten sorteren (`sorteer` en `waarde` bij de kolom, `?volgorde=debatten`).
+- Bewust niet (Tobias): rangorde, totaal, percentage aangenomen, stemgedrag (de Kamer stemt per fractie), foto, geboortedatum, geslacht, woonplaats, fractiepagina's, het woord "aanwezig" (het is "Deelnemers").
+- Wie wat deed staat in `regels.js`: `lidVan({ naam, fractie })` zoekt op voorletters en achternaam (`lidSleutel()` in tags.js, zelfde regel als `sleutel()` in de pipeline), nooit op achternaam alleen; zonder fractie is het
+  een bewindspersoon. `lidWerk(id)` telt wat het lid als eerste indiende (geen meegetekende stukken, geen vervangen moties en amendementen) en gehouden vergaderingen waar het deelnemer was. `rolVan()`: Indiener of Medeindiener.
+- Pagina per lid (`#kamerleden/<nummer>`, `lidPagina()`): Tijdlijn (`geschiedenis(vandaag, { lid })`) en alleen tabs met inhoud, met de tabellen van de lijstpagina's (`onderdelen()`); bij Moties, Amendementen en Kamervragen
+  staat Rol in plaats van Indiener, en de tab opent op Indiener. Een vertrokken lid houdt zijn pagina ("Kamerlid tot ...") maar staat niet in de tabel.
+- Links: `naamFractie()` in kern.js geeft html met een link naar het lid (uitgeklapte rijen, pagina van een motie of wetsvoorstel, deelnemers); titels in lijsten krijgen er geen.
 
 ## Position papers (`#positionpapers`, sinds 12 dec 2026)
 

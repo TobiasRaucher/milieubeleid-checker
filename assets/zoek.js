@@ -485,10 +485,20 @@
     const exactDoc = (nr) => perId.get("dossier:" + nr) || (/^\d{5}$/.test(nr) ? docs.find((d) => d.cat === "wetgeving" && d.link === "#wetgeving/" + nr)
       : /^\d{4}Z\d+$/.test(nr) ? perId.get("zaak:" + nr) || docs.find((d) => d.zaak === nr)
       : /^\d{4}D\d+$/.test(nr) ? perId.get("stuk:" + nr) : null);
+    // de stukken noemen geen roepnaam: "caroline van der plas" wordt "van der plas"; delen twee leden een achternaam, dan met voorletters ("c.a. jansen")
+    const achter = (l) => MRTags.achternaam(l.naam), leden = D.kamerleden || [];
+    const opNaam = leden.map((l) => [tokens(l.volledig), tokens(leden.some((x) => x !== l && achter(x) === achter(l)) ? l.naam : achter(l))]);
+    function zonderRoepnaam(tk) {
+      for (const [vol, kort] of opNaam) {
+        const i = tk.findIndex((_, n) => vol.every((t, k) => tk[n + k] === t));
+        if (i >= 0) return [...tk.slice(0, i), ...kort, ...tk.slice(i + vol.length)];
+      }
+      return tk;
+    }
     function zoek(q, opts = {}) {
       const sector = opts.sector || "alle";
       const frasen = frasenVan(q);
-      let tk = tokens(String(q).replace(/"/g, " "));
+      let tk = zonderRoepnaam(tokens(String(q).replace(/"/g, " ")));
       let typeFilter = null, typeTest = null;
       const zonderStop = tk.filter((t) => !STOP.has(t));
       for (const [woorden, label, test] of SOORTWOORDEN) {
@@ -597,5 +607,14 @@
     return { zoek, markeer, fragment, suggesties, docs, aantal: docs.length, wieInfo: (k) => wieMap.get(k) };
   }
 
-  return { TEKST_VANAF, maak, stam, tokens, norm, stammen, lezer, markeer };
+  // de Kamerleden bij een zoekvraag: de hele naam (met roepnaam of voorletters) ergens in de vraag, of alleen de achternaam (met of zonder tussenvoegsel)
+  // als dat de hele vraag is ("vos" in "de vos en de wolf" is geen Kamerlid). Zittende leden voorop
+  function ledenBij(q, leden) {
+    const plat = (s) => tokens(s).join(" "), heel = plat(q);
+    if (!heel) return [];
+    return (leden || []).filter((l) => [l.volledig, l.naam].some((n) => ` ${heel} `.includes(` ${plat(n)} `)) || [MRTags.achternaam(l.naam), l.sorteer].some((n) => plat(n) === heel))
+      .sort((a, b) => b.nu - a.nu);
+  }
+
+  return { TEKST_VANAF, ledenBij, maak, stam, tokens, norm, stammen, lezer, markeer };
 });

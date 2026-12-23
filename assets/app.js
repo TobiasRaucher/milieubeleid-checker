@@ -17,6 +17,7 @@
   const { kdGroep, kerndocumentenPagina } = window.MRKerndocumenten;
   const { onderwerpZin } = window.MRKern;
   const { THEMADELEN, dossiersPagina } = window.MRDossiers;
+  const { kamerledenPagina } = window.MRKamerleden;
   // S.TH en S.regels worden pas in init() gezet: definities die bij het laden worden gemaakt (WET_DEF in wetgeving.js, BRIEF_DEF in documenten.js) lezen ze daarom in een pijlfunctie
   // S.data.<naam>: het bestand, en wat geldt als het niet laadt
   const BRONNEN = {
@@ -35,7 +36,7 @@
     wetstukken: ["data/tk/wetstukken.json", {}],
     europa: ["data/tk/europa.json", {}],
     transcripten: ["data/tk/transcripten.json", {}],
-    ...Object.fromEntries(["zaken", "activiteiten", "stukken", "toezeggingen", "begrotingen", "verzoeken", "positionpapers", "verslagen", "initiatiefnotas", "amvbs", "petities", "woo", "plenair", "kalender"].map((n) => [n, [`data/tk/${n}.json`, []]])),
+    ...Object.fromEntries(["zaken", "activiteiten", "stukken", "toezeggingen", "begrotingen", "verzoeken", "positionpapers", "verslagen", "initiatiefnotas", "amvbs", "petities", "woo", "plenair", "kalender", "kamerleden"].map((n) => [n, [`data/tk/${n}.json`, []]])),
   };
   async function init() {
     // shortcut: alle data in één keer (17 dec 2026: ~14 MB, ~1,9 MB met gzip, alles parsen ~40 ms); per pagina laden pas
@@ -216,6 +217,7 @@
     kerndocumenten: docPagina(kerndocumentenPagina, "Kerndocumenten"),
     // één tabel zonder eigen paginafunctie: de definitie zegt alles (documenten.js)
     ...Object.fromEntries(DEFS.map((def) => [def.tab, docPagina(() => kolomPagina(def), def.titel)])),
+    kamerleden: docPagina(() => kamerledenPagina(tijdlijnPagina), (sub) => { const l = sub && (S.data.kamerleden || []).find((x) => x.id === sub); return l ? `${l.volledig} · Kamerleden` : "Kamerleden"; }),
     over: { view: over, titel: "Over" }, zoeken: { view: zoeken, titel: "Zoeken" },
     uitstoot: { view: uitstoot, titel: "Hoe staan we ervoor?", tab: "overzicht" },
   };
@@ -442,7 +444,7 @@
   function themaDef(def, slug, param, keuze) {
     const { onderwerp, ...filters } = def.filters;
     return { ...def, filters, kolommen: def.kolommen.filter((c) => c.filter !== "onderwerp"),
-      rijen: () => def.rijen().filter((z) => onderwerp.waarden(z).some((x) => keuze.includes(x))), adres: `onderwerpen/${slug}`, vast: themaVraag(param, keuze, slug) };
+      rijen: () => def.rijen().filter((z) => onderwerp.waarden(z).some((x) => keuze.includes(x))), adres: `onderwerpen/${slug}`, vast: themaVraag(param, keuze, slug), keuze };
   }
   // het deel na het vraagteken: het onderdeel en de gekozen tags
   const themaVraag = (param, keuze, slug) => [param && `type=${param}`, keuze[0] !== slug && `onderwerp=${keuze.join(",")}`].filter(Boolean).join("&");

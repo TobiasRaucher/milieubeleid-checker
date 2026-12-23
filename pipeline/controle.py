@@ -17,6 +17,8 @@ from zoneinfo import ZoneInfo
 
 import unicodedata
 
+from kamerleden import sleutel as kamerlid_sleutel
+
 ROOT = Path(__file__).resolve().parent.parent
 
 
@@ -113,6 +115,12 @@ def eu_wetgeving(docs, europa, weg, vandaag):
     return uit
 
 
+def leden_onbekend(namen, leden, start):
+    """Namen met een fractie bij de stukken en vergaderingen van deze Kamerperiode die bij geen Kamerlid horen: dan mist de site een link en een telling."""
+    bekend = {kamerlid_sleutel(l["naam"]) for l in leden}
+    return sorted({f"{netjes(i['naam'])} ({netjes(i['fractie'])})" for datum, i in namen if i.get("fractie") and (datum or "") >= start and kamerlid_sleutel(i["naam"]) not in bekend})
+
+
 def meta_van_gisteren(nu):
     """meta.json zoals die een dag geleden in git stond; None als de geschiedenis of het bestand er niet is."""
     git = lambda *a: subprocess.run(["git", *a], cwd=ROOT, capture_output=True, text=True).stdout.strip()
@@ -181,6 +189,11 @@ def main(uitvoer):
     eu = eu_wetgeving([d for d in lees("data/kerndocumenten.json")["documenten"] if d["groep"] == "eu"], lees("data/tk/europa.json"),
                       set(lees("data/niet-relevant.json")["sleutels"]), vandaag)
 
+    namen = [(z.get("gestartOp"), i) for z in lees("data/tk/zaken.json") for i in z.get("indieners") or []] \
+        + [(s["datum"], i) for s in lees("data/tk/stukken.json") for i in s.get("indieners") or []] \
+        + [(a.get("Datum"), i) for a in activiteiten if a["Status"] == "Uitgevoerd" for i in a.get("deelnemers") or []]
+    leden = leden_onbekend(namen, lees("data/tk/kamerleden.json"), lees("pipeline/config.json")["startdatum"])
+
     urls = sorted({u for f in ("agenda", "kerndocumenten")
                    for u in re.findall(r'"(https?://[^"\s]+)"', (ROOT / f"data/{f}.json").read_text(encoding="utf-8"))})
     with ThreadPoolExecutor(4) as pool:
@@ -200,6 +213,7 @@ def main(uitvoer):
         blok("Mijlpalen: nieuwere brief, lees na en zet daarna gecontroleerd", m_nieuwer),
         blok(f"Mijlpalen: bron langer dan {BRON_DAGEN} dagen niet gecontroleerd", m_oud),
         blok("EU-wetgeving", eu),
+        blok("Kamerleden: naam niet herkend", leden),
         blok(f"Dode links ({len(urls)} gecontroleerd)", links("dood")),
         blok("Links die niet te controleren waren", links("onbekend")),
     ])
@@ -235,6 +249,9 @@ def test():
     uit = eu_wetgeving(eu, {"omzetting": {"32000L0001": ["2026-01-01", "2028-01-01"], "32000L0002": ["2028-01-01"]}, "voorstellen": {"52025PC0001": {"aangenomen": ["32026L0009"]}},
                             "nederland": [{"celex": c, "datum": "2026-12-20", "titel": "T"} for c in ("32026D0001", "32026D0002", "32000L0001")]}, {"eu:32026D0002"}, "2026-12-22")
     assert len(uit) == 5 and all(w in u for w, u in zip(("2028-01-01", "p1", "p2", "aangenomen", "eu:32026D0001"), uit)), uit
+    i = lambda naam, fractie="VVD": ("2026-01-01", {"naam": naam, "fractie": fractie})
+    assert leden_onbekend([i("C.A. (Chris) Jansen"), i("S. Dekker"), i("J. Minister", None), ("2020-01-01", {"naam": "O. Oud", "fractie": "VVD"})],
+                          [{"naam": "C.A. Jansen"}, {"naam": "R.J. Dekker"}], "2025-11-12") == ["S. Dekker (VVD)"]
     assert netjes("a@b [x](y)\n<i>") == "a@​b \\[x\\](y) \\<i\\>"
     print("controle: goed")
 

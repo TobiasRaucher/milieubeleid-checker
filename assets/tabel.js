@@ -46,6 +46,7 @@
     const q = hashQuery();
     const st = { q: (q.q || []).join(","), richting: (q.volgorde || [])[0] === "oud" ? "asc" : "desc", open: q.open || [] };
     for (const k of Object.keys(def.filters)) st[k] = q[k] || [];
+    st.sorteer = def.kolommen?.find((c) => c.waarde && c.sorteer === (q.volgorde || [])[0])?.sorteer || "";
     return st;
   }
   function tabelQuery(def, st, alleen) {
@@ -53,6 +54,7 @@
     for (const k of Object.keys(def.filters)) if (st[k].length && (!alleen || alleen.includes(k))) p.push(`${k}=${st[k].map(encodeURIComponent).join(",")}`);
     if (st.q.trim()) p.push(`q=${encodeURIComponent(st.q.trim())}`);
     if (st.richting === "asc") p.push("volgorde=oud");
+    if (!alleen && st.sorteer) p.push(`volgorde=${st.sorteer}`);
     // opengeklapte rijen staan in het adres, zodat een link naar een motie of brief opengeklapt opent (niet in de schakelaarlinks)
     if (!alleen && st.open?.length) p.push(`open=${st.open.map(encodeURIComponent).join(",")}`);
     return p.length ? "?" + p.join("&") : "";
@@ -143,16 +145,22 @@
   }
   const tabelGefilterd = (def, st) => !!st.q.trim() || Object.keys(def.filters).some((k) => st[k].length);
   // alleen de datum sorteert: nieuwste of oudste eerst; zonder datum altijd onderaan, bij gelijke datum op sleutel
-  const tabelVolgorde = (def, richting) => (a, b) => {
+  // een tabel zonder datum (Kamerleden) staat in de volgorde van rijen(), of op een kolom met `sorteer` en `waarde`, hoogste eerst
+  const tabelVolgorde = (def, { richting, sorteer }) => (a, b) => {
+    if (!def.datum) { const c = def.kolommen.find((k) => sorteer && k.sorteer === sorteer); return c ? c.waarde(b) - c.waarde(a) : 0; }
     const x = def.datum(a) || "", y = def.datum(b) || "", r = richting === "asc" ? 1 : -1;
     if (!x || !y) return x === y ? 0 : x ? -1 : 1;
     return (x.localeCompare(y) || String(def.sleutel(a)).localeCompare(String(def.sleutel(b)))) * r;
   };
+  // de onderwerpen waartoe de tabel is beperkt: door de themapagina (def.keuze) of het filter. Alleen dan kan een kolom met `sorteer` sorteren
+  const keuzeVan = (def, st) => def.keuze || st.onderwerp || [];
+  const sorteerKop = (def, c, st) => (keuzeVan(def, st).length ? `<button type="button" class="sorteer${st.sorteer === c.sorteer ? " actief" : ""}" data-sort="${c.sorteer}" aria-label="${esc(c.kop)}: ${st.sorteer === c.sorteer ? "hoogste eerst; klik voor alfabetisch" : "klik voor hoogste eerst"}">${esc(c.kop)}${st.sorteer === c.sorteer ? ico("pijlneer") : ""}</button>` : esc(c.kop));
   function tabelKoppen(def, st) {
     const asc = st.richting === "asc";
     return `<tr>${def.kolommen.map((c) => {
       if (c.filter) return `<th class="kopf" data-f="${c.filter}">${esc(def.filters[c.filter].label)}</th>`;
       if (c.datum) return `<th class="rechts dkop" aria-sort="${asc ? "ascending" : "descending"}"><button type="button" class="sorteer actief" data-sort="datum" aria-label="${esc(c.kop)}, ${asc ? "oudste" : "nieuwste"} eerst; klik om om te draaien">${esc(c.kop)}${ico(asc ? "pijlop" : "pijlneer")}</button></th>`;
+      if (c.sorteer) return `<th class="dkop" data-sorteer="${c.sorteer}">${sorteerKop(def, c, st)}</th>`;
       return `<th class="${c.thCls || ""}">${c.kop}</th>`;
     }).join("")}</tr>`;
   }
@@ -223,7 +231,7 @@
     const n = def.kolommen.length;
     // lange lijsten krijgen een kop per maand, tenzij bijna elke rij een eigen maand heeft (Wetgeving)
     // def.groep(rij): de naam van de groep waar een rij onder staat, in plaats van de maand (EU-wetgeving op een themapagina); rijen() staat dan al op groep
-    const perMaand = !def.groep && alle.length >= 100 && alle.length >= 5 * uniek(alle.map((z) => (def.datum(z) || "").slice(0, 7))).length;
+    const perMaand = def.datum && !def.groep && alle.length >= 100 && alle.length >= 5 * uniek(alle.map((z) => (def.datum(z) || "").slice(0, 7))).length;
     const wisAlles = () => { st.q = ""; $("#wq").value = ""; for (const k of Object.keys(def.filters)) st[k] = []; toepassen(); };
     const w = { filters: def.filters, st, rijen: alle, past: (z, behalve) => tabelPast(def, st, z, behalve),
       zoek: (q) => { st.q = q; toepassen(); }, zet: (k, vs) => { st[k] = vs; toepassen(); }, wis: () => wisAlles() };
@@ -244,7 +252,12 @@
     };
     let klaar = false;
     const toepassen = () => {
-      rows = alle.filter((z) => tabelPast(def, st, z)).sort(tabelVolgorde(def, st.richting));
+      // def.opKeuze(onderwerpen): de getallen in de rijen tellen alleen die onderwerpen
+      const keuze = keuzeVan(def, st);
+      def.opKeuze?.(keuze);
+      if (!keuze.length) st.sorteer = "";
+      for (const c of def.kolommen) if (c.sorteer) $(`#mkop th[data-sorteer="${c.sorteer}"]`).innerHTML = sorteerKop(def, c, st);
+      rows = alle.filter((z) => tabelPast(def, st, z)).sort(tabelVolgorde(def, st));
       // opnieuw tekenen klapt alles in; alleen de eerste keer komen de open rijen uit het adres
       if (klaar) st.open = [];
       tekenRijen();
@@ -263,7 +276,14 @@
     $("#wcsv").addEventListener("click", () => download(`milieuradar-${(def.adres || def.tab).replace(/\W+/g, "-")}-${VANDAAG}.csv`, tabelCsv(def, rows), "text/csv"));
 
     $("#mkop").addEventListener("click", (e) => {
-      if (!e.target.closest("button[data-sort]")) return;
+      const knop = e.target.closest("button[data-sort]");
+      if (!knop) return;
+      if (knop.dataset.sort !== "datum") {
+        st.sorteer = st.sorteer ? "" : knop.dataset.sort;
+        toepassen();
+        $(`#mkop button[data-sort="${knop.dataset.sort}"]`).focus();
+        return;
+      }
       st.richting = st.richting === "asc" ? "desc" : "asc";
       $("#mkop").innerHTML = tabelKoppen(def, st);
       toepassen();
@@ -321,7 +341,7 @@
   const KOLOMMEN = [
     { naam: "Wetgevingsproces", paginas: [["wetgeving/wetten", "Geldende wetten"], ["wetgeving", "Wetsvoorstellen"], ["amendementen", "Amendementen"], ["moties", "Moties"], ["amvbs", "AMvB's"]] },
     { naam: "Vanuit het kabinet", paginas: [["kerndocumenten/kabinet", "Kabinetsplannen"], ["kerndocumenten/begroting", "Begrotingen"], ["brieven", "Kamerbrieven"], ["toezeggingen", "Toezeggingen"]] },
-    { naam: "Vanuit de Kamer", paginas: [["vragen", "Kamervragen"], ["verzoeken", "Commissievragen"], ["initiatiefnotas", "Initiatiefnota's"]] },
+    { naam: "Vanuit de Kamer", paginas: [["vragen", "Kamervragen"], ["verzoeken", "Commissievragen"], ["initiatiefnotas", "Initiatiefnota's"], ["kamerleden", "Kamerleden"]] },
     // Debatten en Gesprekken staan niet in het menu (Tobias, 12 dec 2026): #debatten en #gesprekken blijven bereikbaar tot ze in Agenda, Geweest opgaan
     { naam: "Achtergrond en inbreng", paginas: [["kerndocumenten/rapporten", "Rapporten"], ["kerndocumenten/eu", "EU-wetgeving"], ["positionpapers", "Position papers"], ["kerndocumenten/rechtspraak", "Rechtspraak"], ["petities", "Petities"], ["woo", "Woo-besluiten"]] },
   ];

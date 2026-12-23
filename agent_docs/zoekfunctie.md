@@ -39,6 +39,8 @@ Alle keuzes staan in de URL: `#zoeken?q=…&cat=moties&periode=maand&wie=f:pvv`.
   spreker; GroenLinks-PvdA telt als PRO). Alleen een naam met die knop toont alles van die persoon of fractie.
   Zonder die knop telt een naam van meer woorden naast andere zoekwoorden niet als zoekwoord, maar gaan stukken van die
   persoon of fractie voor (sinds 27 nov 2026: "dieren" uit Partij voor de Dieren vond dierenwelzijn).
+- Kamerleden (sinds 23 dec 2026, `ledenBij()`): staat de hele naam (roepnaam of voorletters) in de vraag, of is de vraag alleen een achternaam, dan staat het lid boven de stukken en in de suggesties.
+  De stukken noemen geen roepnaam; `zonderRoepnaam()` maakt van "caroline van der plas" daarom "van der plas" (met voorletters als twee leden zo heten).
 - Moties en amendementen met dezelfde titel (gewijzigd, ter vervanging, opnieuw ingediend) zijn één rij met "Ook: …" (`voegSamen()`).
 - Knop "Ook in de volledige tekst" (22 dec 2026, `tekst=1` of `0` in het adres): treffers die alleen in een volledige tekst staan. Vanzelf aan bij minder dan tien gewone treffers (`TEKST_VANAF`); anders zou elk gewoon woord
   honderden debatten geven. Zo'n treffer toont de alinea met de meeste gezochte woorden (bij een debat met de spreker) en opent de pagina met de tekst, op die woorden. Een woordgroep tussen aanhalingstekens
