@@ -64918,7 +64918,14 @@
    "Datum": "2026-09-29T16:50:00+02:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A06333"
   },
-  "vervolg": []
+  "vervolg": [
+   {
+    "id": "2026D67574",
+    "datum": "2026-12-17",
+    "titel": "Voortgang Groen in en om de stad 2026 (GIOS)",
+    "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z29023&did=2026D67574"
+   }
+  ]
  },
  {
   "id": "77ee93e7-6df3-40f2-b0f6-bd4e53a8395c",
@@ -116331,7 +116338,14 @@
    "Datum": "2026-06-25T10:16:00+02:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A05044"
   },
-  "vervolg": []
+  "vervolg": [
+   {
+    "id": "2026D67203",
+    "datum": "2026-12-16",
+    "titel": "Diverse ontwikkelingen in het volkshuisvestingsbeleid",
+    "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28877&did=2026D67203"
+   }
+  ]
  },
  {
   "id": "ee5f3b00-6665-4fe5-95a1-96e3a0704995",
@@ -116876,7 +116890,14 @@
    "Datum": "2026-06-25T10:16:00+02:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A05044"
   },
-  "vervolg": []
+  "vervolg": [
+   {
+    "id": "2026D67203",
+    "datum": "2026-12-16",
+    "titel": "Diverse ontwikkelingen in het volkshuisvestingsbeleid",
+    "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28877&did=2026D67203"
+   }
+  ]
  },
  {
   "id": "03f0342b-b6f4-45eb-a99a-bc92336f2e52",
@@ -136604,6 +136625,12 @@
     "datum": "2026-09-18",
     "titel": "Voortgang implementatie Asbestrichtlijn",
     "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z19295&did=2026D44673"
+   },
+   {
+    "id": "2026D63875",
+    "datum": "2026-12-07",
+    "titel": "Antwoorden op vragen commissie over o.a. voortgang implementatie Asbestrichtlijn (Kamerstuk 25834-203)",
+    "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z27565&did=2026D63875"
    }
   ]
  },
@@ -182842,6 +182869,12 @@
     "datum": "2026-11-16",
     "titel": "Nota Ruimte: Nederland wordt niet groter, wel ruimer",
     "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z25082&did=2026D57925"
+   },
+   {
+    "id": "2026D67203",
+    "datum": "2026-12-16",
+    "titel": "Diverse ontwikkelingen in het volkshuisvestingsbeleid",
+    "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28877&did=2026D67203"
    }
   ]
  },
