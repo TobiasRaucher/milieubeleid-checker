@@ -485,7 +485,7 @@
       <p>Een item krijgt een onderwerp als een van deze termen in de titel staat, ook als deel van een langer woord, of als het bij een Kamerstukdossier over dat onderwerp hoort.</p>
       ${tags.map(regel).join("")}</details>`;
   }
-  // de EU-wetten bij een thema of de gekozen tags in één regel onder de tags: wat in Nederland nog loopt voorop, tot de regel vol is
+  // de EU-wetten bij een thema of de gekozen tags in één regel onder de schakelaar van Overzicht: wat in Nederland nog loopt voorop, tot de regel vol is
   function themaEu(keuze, alle) {
     const wetten = S.regels.euWetten(VANDAAG).filter((d) => S.TH.alle.kerndoc(d).some((t) => keuze.includes(t)));
     if (!wetten.length) return "";
@@ -518,25 +518,26 @@
         <a href="${href("tijdlijn")}"${tijdlijn ? ' aria-current="page"' : ""}>Tijdlijn</a>
         ${groepen.map((g) => `<a href="${href(openen(g))}"${g === groep ? ' aria-current="page"' : ""}>${esc(g.naam)}</a>`).join("")}
       </nav>`;
-    const rij = tags.length > 1 ? `<div class="themarij" role="group" aria-label="Kies onderwerpen">${tags.map((x) => `<button type="button" class="chip" data-ktag="${esc(x.slug)}" aria-pressed="${gekozen.includes(x)}">${esc(x.label)}</button>`).join("")}</div>` : "";
+    const rij = tags.length > 1 ? `<div class="themarij" role="group" aria-label="Kies onderwerpen"><span class="small muted">Onderwerp:</span>${tags.map((x) => `<button type="button" class="chip" data-ktag="${esc(x.slug)}" aria-pressed="${gekozen.includes(x)}">${esc(x.label)}</button>`).join("")}</div>` : "";
     const kop = `${kruimel([["Onderwerpen", "#onderwerpen"]])}
       <h1>${esc(t.label)}</h1>
-      <p class="themas-intro">${esc(t.description)}</p>${themaTermen(gekozen.length ? gekozen : tags)}${rij}`;
+      <p class="themas-intro">${esc(t.description)}</p>${rij}`;
+    const termen = themaTermen(gekozen.length ? gekozen : tags), metTermen = (v) => ({ ...v, html: v.html + termen }); // onderaan de pagina (Tobias, 23 dec 2026)
     const naam = gekozen.length ? gekozen.map((x) => x.label).join(", ") : t.label;
     if (actief) {
       const basis = actief.def();
-      const soorten = `<nav class="schakelaar" aria-label="${esc(groep.naam)}">${groep.delen.map((d) => `<a href="${href(d.param)}"${d === actief ? ' aria-current="page"' : ""}>${esc(d.label)}</a>`).join("")}</nav>`;
-      return tabelPagina(themaDef(basis, slug, actief.param, keuze), `${kop}<div class="themaschak">${schak}</div>`,
+      const soorten = `<nav class="soortrij" aria-label="${esc(groep.naam)}">${groep.delen.map((d) => `<a href="${href(d.param)}"${d === actief ? ' aria-current="page"' : ""}>${esc(d.label)}</a>`).join("")}</nav>`;
+      return metTermen(tabelPagina(themaDef(basis, slug, actief.param, keuze), `${kop}<div class="themaschak">${schak}</div>`,
         `${esc(actief.label)} over ${esc(naam)}; dezelfde tabel als op <a href="#${basis.tab}?onderwerp=${keuze.join(",")}">${esc(actief.label)}</a>.`,
-        "Zoeken", soorten); // kort: het veld is hier smal (Tobias, 27 nov 2026)
+        "Zoeken", soorten)); // kort: het veld is hier smal (Tobias, 27 nov 2026)
     }
-    if (tijdlijn) return tijdlijnPagina(kop, schak, { keuze }, slug);
+    if (tijdlijn) return metTermen(tijdlijnPagina(kop, schak, { keuze }, slug));
     // Overzicht: Net binnen en Komt eraan, zoals op de voorpagina, alleen voor deze keuze
     return `${kop}
       <div class="themaschak">${schak}</div>
       ${themaEu(keuze, href("eu"))}
       ${ovOnder(slug, "th", `<span class="muted">Alle documenten:</span>${groepen.map((g) => `<a class="knop licht" href="${href(openen(g))}">${esc(g.naam)}</a>`).join("")}`,
-        `<a class="knop licht" href="#agenda?onderwerp=${esc(slug)}">Agenda voor dit thema</a>`, keuze)}`;
+        `<a class="knop licht" href="#agenda?onderwerp=${esc(slug)}">Agenda voor dit thema</a>`, keuze)}${termen}`;
   }
   // een tag aan of uit op de themapagina: het adres verandert, onderdeel, zoekterm en andere filters blijven staan
   document.addEventListener("click", (e) => {

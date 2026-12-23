@@ -356,9 +356,9 @@ button.tchip[aria-pressed="true"] { background: var(--accent); border-color: var
 .kopbalk > .kopnaast { flex: 0 0 auto; margin-top: 24px; }
 .kopbalk > .kopschakelaar ~ .werkbalk { flex: 1 1 0; min-width: 240px; margin-top: var(--ruimte-kop); } /* themapagina: het zoekveld neemt de rest van de rij, tot 400; zo past de rij ook bij een langere schakelaar (11 dec 2026) */
 .kopschakelaar ~ .werkbalk input[type=search] { flex: 0 1 400px; width: auto; }
-.wp-meta.themaeu { margin: var(--ruimte-kop) 0 0; } /* EU-wetgeving op een themapagina: één regel, even ver onder de tags als de tags onder de termen */
+.wp-meta.themaeu { margin: var(--ruimte-kop) 0 0; } /* EU-wetgeving op een themapagina: één regel onder de schakelaar van Overzicht */
 .themaschak > .chip { margin-left: var(--s-16); vertical-align: middle; } /* "Alleen in de titel" op de pagina van een wet */
-.themaschak { margin-top: var(--ruimte-kop); } /* Overzicht van een thema: de schakelaar even ver onder de termen als op de tabbladen */
+.themaschak { margin-top: var(--ruimte-kop); } /* Overzicht van een thema: de schakelaar even ver onder de tags als op de tabbladen */
 .kopbalk ~ #agendawrap { margin-top: var(--ruimte-kop); }
 .kopbalk > .actieve-filters { flex-basis: 100%; order: 1; margin: var(--ruimte-kop) 0 0; } /* geen ondermarge: de tabel eronder geeft de 16 */
 .kopbalk + .tablewrap { margin-top: var(--ruimte-kop); } /* werkbalk of actieve filters tot de inhoud: 16 op elke pagina */
@@ -902,7 +902,14 @@ details.meer .wetzin { margin-top: 8px; font-size: var(--t-16); line-height: 24p
 .zoektips { color: var(--muted); }
 .zoektips code { font-family: var(--font-mono); font-size: var(--t-13); line-height: 20px; border: 1px solid var(--line); border-radius: var(--r-binnen); padding: 0 4px; }
 /* de tags van een thema: een rij knoppen boven de schakelaar (15 dec 2026) */
-.themarij { display: flex; flex-wrap: wrap; gap: var(--s-8); margin-top: var(--ruimte-kop); }
+.themarij { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-8); margin-top: var(--ruimte-kop); }
+.themarij + .themaschak { margin-top: var(--s-32); }
+.themarij > .small { margin-right: var(--s-8); }
+/* de documentsoorten van een groep: gewone woorden met een groene lijn onder de gekozen soort, een niveau onder de schakelaar (Tobias, 23 dec 2026) */
+.soortrij { display: flex; flex-wrap: wrap; gap: 0 var(--s-24); }
+.soortrij a { display: inline-flex; align-items: center; min-height: var(--h-klein); font-size: var(--t-16); line-height: 24px; color: var(--muted); text-decoration: none; }
+.soortrij a:hover { color: var(--ink); }
+.soortrij a[aria-current="page"] { color: var(--ink); font-weight: 500; box-shadow: inset 0 -2px var(--accent); }
 .themas-intro { max-width: var(--leesbreedte); text-wrap: pretty; }
 /* de tien thema's onder elkaar, elk met zijn onderwerpen ernaast (Tobias, 22 dec 2026; 5 x 2 namen tot dan) */
 .themakop, .themalijst > li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); column-gap: var(--s-32); align-items: baseline; }
@@ -932,7 +939,7 @@ details.meer > summary::after { content: ""; width: 16px; height: 16px; backgrou
 details.meer[open] > summary::after { transform: rotate(180deg); }
 details.meer > summary:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 details.meer dl.facts { margin-top: 8px; }
-details.thematermen { max-width: var(--leesbreedte); }
+details.thematermen { max-width: var(--leesbreedte); margin-top: var(--s-32); } /* onderaan de themapagina */
 details.thematermen > p { margin: 8px 0 0; color: var(--muted); }
 details.thematermen > p.termen { color: var(--ink); }
 

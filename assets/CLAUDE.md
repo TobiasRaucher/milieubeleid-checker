@@ -61,9 +61,9 @@ Een documentpagina staat in `PAGINAS` met `docPagina()`; daarmee is ook elk suba
   daarop kiezen de themapagina's, de filters en de noscript-lijst. Een procedurevergadering heeft de tags van de brieven op haar agenda.
 - Alle items komen uit `MRTags.bronItems`.
 - `#onderwerpen`: een ondertitel met link naar Dossiers (en op `#dossiers` andersom; 17 dec 2026), dan de tien thema's onder elkaar met hun onderwerpen als links ernaast (`.themalijst` met de kop `.themakop`; een thema zonder losse onderwerpen toont "–"; 22 dec 2026; geen telling en geen "Nieuw": geprobeerd en weg, 23 nov 2026).
-- `#onderwerpen/<thema>?type=<param>&onderwerp=<tag>,<tag>` (`themaDetail()`): het blok met termen per tag (`themaTermen()`, `leesbareTermen()`), een rij
+- `#onderwerpen/<thema>?type=<param>&onderwerp=<tag>,<tag>` (`themaDetail()`): onderaan de pagina het blok met termen per tag (`themaTermen()`, `leesbareTermen()`; sinds 23 dec 2026), bovenaan een rij
   met de tags (`data-ktag`; niets gekozen is het hele thema; een thema met één tag heeft geen rij) en de schakelaar met Overzicht, Tijdlijn en de
-  vier groepen van het menu Documenten, met bij een groep een tweede schakelaar met zijn documentsoorten (22 dec 2026): dezelfde tabellen als op hun eigen pagina, zonder kolom Onderwerp (`themaDef()`).
+  vier groepen van het menu Documenten, met bij een groep zijn documentsoorten als gewone woorden eronder (`.soortrij`, 23 dec 2026): dezelfde tabellen als op hun eigen pagina, zonder kolom Onderwerp (`themaDef()`).
 - Tijdlijn (`?type=tijdlijn`, sinds 22 dec 2026, ook op een dossier): `S.regels.geschiedenis(vandaag, { keuze, nr })` in `regels.js` kiest en ordent (alles van `netBinnen()`, plus gehouden vergaderingen,
   wetstemmingen, commissieverzoeken en achtergronddocumenten), `tijdlijnPagina()` in `app.js` tekent met `NET_HTML`, 50 regels per keer. Niet te verwarren met `S.regels.tijdlijn()`: dat zijn de items van de Agenda.
 - Elke lijstpagina heeft het filter Onderwerp (`tagKolom()`, `tagFilter()`): de tags onder de naam van hun thema. Op Agenda alleen de tien thema's
@@ -321,7 +321,7 @@ ontbreekt; voetnoten in een kaartje bij het cijfer; vanaf 3 tussenkoppen een inh
   Niets gevonden: een streepje "Geen besluit bekend". Een `alias` telt ook voor "Gaat over" en "In de Kamer": kies geen woord dat iets anders kan betekenen ("derogatie", "landbouwhuisdieren").
 - EU-termijn (`euTermijn()`): rood is een verstreken datum met `omzetting: true` terwijl er nog een wetsvoorstel, ontwerp of AMvB loopt; anders de eerstvolgende datum, anders de laatste.
 - Wordt herzien (`euHerzien()`): `data/tk/europa.json`. In de uitgeklapte rij ook de vijf nieuwste stukken uit de Kamer die de wet noemen (`euInKamer()`).
-- Themapagina: één regel (`themaEu()` in app.js) met `kort` per wet, tot de regel vol is, en "en n meer" naar het tabblad; volgt de gekozen tags.
+- Themapagina: alleen op Overzicht één regel (`themaEu()` in app.js) met `kort` per wet, tot de regel vol is, en "Alle n EU-wetten" naar het tabblad; volgt de gekozen tags.
 
 ## Overzicht (`#overzicht`)
 
