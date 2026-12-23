@@ -481,6 +481,27 @@
   "link": null
  },
  {
+  "id": "WGK027977",
+  "soort": "Amvb",
+  "titel": "Wijziging van het Besluit activiteiten leefomgeving, het Besluit kwaliteit leefomgeving en het Omgevingsbesluit in verband met de implementatie van de herziening van de Richtlijn industriële emissies en de uitvoering van de PIE-verordening",
+  "opschrift": "Besluit van.. houdende regels ter implementatie van Richtlijn nr. (EU) 2024/1785 van het Europees Parlement en de Raad van de Europese Unie van 24 april 2024 tot wijziging van Richtlijn 2010/75/EU van het Europees Parlement en de Raad inzake industriële emissies (geïntegreerde preventie en bestrijding van verontreiniging) en Richtlijn 1999/31/EG van de Raad betreffende het storten van afvalstoffen en de uitvoering van Verordening (EU) 2024/1244 van het Europees Parlement en de Raad van 24 april 2024 betreffende de rapportage van milieugegevens van industriële installaties, tot oprichting van een portaal voor industriële emissies en tot intrekking van Verordening (EG) nr. 166/2006 (uitvoeringsbesluit EG-verordening PIE);",
+  "ministerie": "Infrastructuur en Waterstaat",
+  "stappen": {
+   "ministerraad": "2026-12-11",
+   "bijRvS": "2026-12-23"
+  },
+  "datum": "2026-12-23",
+  "adviezen": [
+   "W17.26.00430/IV"
+  ],
+  "brieven": [],
+  "sectoren": [
+   "circulair-vervuiling"
+  ],
+  "link": null,
+  "kalender": "https://wetgevingskalender.overheid.nl/Regeling/WGK027977"
+ },
+ {
   "id": "ic-solta",
   "soort": "Regeling",
   "titel": "Subsidieregeling Opschaling Lage Temperatuur Aardwarmte",
@@ -549,27 +570,6 @@
   "sectoren": [],
   "link": "https://www.internetconsultatie.nl/iab_bes_afvalinrichtingen",
   "kalender": null
- },
- {
-  "id": "WGK027977",
-  "soort": "Amvb",
-  "titel": "Wijziging van het Besluit activiteiten leefomgeving, het Besluit kwaliteit leefomgeving en het Omgevingsbesluit in verband met de implementatie van de herziening van de Richtlijn industriële emissies en de uitvoering van de PIE-verordening",
-  "opschrift": "Besluit van.. houdende regels ter implementatie van Richtlijn nr. (EU) 2024/1785 van het Europees Parlement en de Raad van de Europese Unie van 24 april 2024 tot wijziging van Richtlijn 2010/75/EU van het Europees Parlement en de Raad inzake industriële emissies (geïntegreerde preventie en bestrijding van verontreiniging) en Richtlijn 1999/31/EG van de Raad betreffende het storten van afvalstoffen en de uitvoering van Verordening (EU) 2024/1244 van het Europees Parlement en de Raad van 24 april 2024 betreffende de rapportage van milieugegevens van industriële installaties, tot oprichting van een portaal voor industriële emissies en tot intrekking van Verordening (EG) nr. 166/2006 (uitvoeringsbesluit EG-verordening PIE);",
-  "ministerie": "Infrastructuur en Waterstaat",
-  "stappen": {
-   "ministerraad": "2026-12-11",
-   "bijRvS": "2026-12-15"
-  },
-  "datum": "2026-12-15",
-  "adviezen": [
-   "W17.26.00430/IV"
-  ],
-  "brieven": [],
-  "sectoren": [
-   "circulair-vervuiling"
-  ],
-  "link": null,
-  "kalender": "https://wetgevingskalender.overheid.nl/Regeling/WGK027977"
  },
  {
   "id": "ic-martkintroductie_watertechnologie",

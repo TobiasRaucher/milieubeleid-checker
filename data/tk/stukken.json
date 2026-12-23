@@ -823,14 +823,20 @@
   "bestand": "DOCX",
   "soort": "Brief regering",
   "datum": "2026-12-18",
-  "titel": null,
+  "titel": "Internationale klimaatafspraken ",
   "onderwerp": "Verslag COP31 2026",
   "zaak": "2026Z29183",
   "ministerie": "Klimaat en Groene Groei",
   "ondertekenaar": "S. van Veldhoven-van der Meer",
   "functie": "minister van Klimaat en Groene Groei",
-  "kamerstuk": null,
-  "dossiers": [],
+  "kamerstuk": "31793-314",
+  "dossiers": [
+   {
+    "nummer": 31793,
+    "toevoeging": null,
+    "titel": "Internationale klimaatafspraken "
+   }
+  ],
   "sectoren": [
    "klimaat-energie"
   ],
@@ -2495,6 +2501,102 @@
   ]
  },
  {
+  "id": "2026D65642",
+  "docId": "7b626057-34ab-4376-8302-c50ba7fa0aa6",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-11",
+  "titel": "Gezondheid en milieu",
+  "onderwerp": "Implementatie Richtlijn Industriële Emissies (Rie)",
+  "zaak": "2026Z28324",
+  "ministerie": "Infrastructuur en Waterstaat",
+  "ondertekenaar": "A.W.H. Bertram",
+  "functie": "staatssecretaris van Infrastructuur en Waterstaat",
+  "kamerstuk": "28089-382",
+  "dossiers": [
+   {
+    "nummer": 28089,
+    "toevoeging": null,
+    "titel": "Gezondheid en milieu"
+   }
+  ],
+  "sectoren": [
+   "circulair-vervuiling"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28324&did=2026D65642",
+  "bijlagen": [
+   {
+    "id": "2026D65650",
+    "titel": "Beslisnota bij Kamerbrief over implementatie Richtlijn Industriële Emissies (Rie)",
+    "bestand": "PDF",
+    "docId": "4bb3ab69-e0a0-40f0-88e0-8b82af6f913b",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65650"
+   },
+   {
+    "id": "2026D65646",
+    "titel": "BET Richtlijn Industriële Emissies en het Portaal Industriële Emissies",
+    "bestand": "PDF",
+    "docId": "31064eda-4f73-48ea-a7fb-cdbf3c33d460",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65646",
+    "rapport": true
+   },
+   {
+    "id": "2026D65649",
+    "titel": "Uitvoeringslasten herziene richtlijn industriele emissies en portaal Industriele emissies",
+    "bestand": "PDF",
+    "docId": "4bf5702e-c52b-4e1d-aa22-b3c499be7990",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65649",
+    "rapport": true
+   },
+   {
+    "id": "2026D65648",
+    "titel": "Aanvulling bij de HUFtoets",
+    "bestand": "PDF",
+    "docId": "8084af5e-2e49-4aa1-8db0-5d6a211f85be",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65648"
+   },
+   {
+    "id": "2026D65645",
+    "titel": "Gebundelde inbreng bedrijfsleven Rie2 2 juli 2026",
+    "bestand": "PDF",
+    "docId": "72386323-ac93-4e36-af11-cc2c9c844596",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65645"
+   },
+   {
+    "id": "2026D65647",
+    "titel": "HUFtoets ILT aanbiedingsbrief",
+    "bestand": "PDF",
+    "docId": "17392603-2911-4f5e-9d0d-dbea60653b99",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65647"
+   },
+   {
+    "id": "2026D65644",
+    "titel": "Memo Omgevingsdienst NL",
+    "bestand": "PDF",
+    "docId": "d3151ac8-39f5-4b19-ad8a-52528d82c3cf",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65644"
+   },
+   {
+    "id": "2026D65643",
+    "titel": "Reactie op hoofdlijnen op de inbreng van het bedrijfsleven de omgevingsdiensten en de Inspectie voor Lee",
+    "bestand": "PDF",
+    "docId": "d35d1bdb-34cf-43eb-b5bb-e742aeb03c97",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65643"
+   }
+  ],
+  "besluiten": [
+   {
+    "datum": "2026-12-16",
+    "activiteit": "2026A01351",
+    "commissie": "I&W",
+    "teksten": [
+     "Agenderen voor het commissiedebat Leefomgeving op woensdag 10 maart 2027.",
+     "De staatssecretaris verzoeken om het Adviescollege Toetsing Regeldruk (ATR) te vragen een toets uit te voeren."
+    ]
+   }
+  ]
+ },
+ {
   "id": "2026D65592",
   "docId": "02f0dc5b-6eb9-4b61-8244-01949afb57ac",
   "bestand": "PDF",
@@ -2698,96 +2800,6 @@
   ]
  },
  {
-  "id": "2026D65642",
-  "docId": "7b626057-34ab-4376-8302-c50ba7fa0aa6",
-  "bestand": "DOCX",
-  "soort": "Brief regering",
-  "datum": "2026-12-11",
-  "titel": null,
-  "onderwerp": "Implementatie Richtlijn Industriële Emissies (Rie)",
-  "zaak": "2026Z28324",
-  "ministerie": "Infrastructuur en Waterstaat",
-  "ondertekenaar": "A.W.H. Bertram",
-  "functie": "staatssecretaris van Infrastructuur en Waterstaat",
-  "kamerstuk": null,
-  "dossiers": [],
-  "sectoren": [
-   "circulair-vervuiling"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28324&did=2026D65642",
-  "bijlagen": [
-   {
-    "id": "2026D65650",
-    "titel": "Beslisnota bij Kamerbrief over implementatie Richtlijn Industriële Emissies (Rie)",
-    "bestand": "PDF",
-    "docId": "4bb3ab69-e0a0-40f0-88e0-8b82af6f913b",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65650"
-   },
-   {
-    "id": "2026D65646",
-    "titel": "BET Richtlijn Industriële Emissies en het Portaal Industriële Emissies",
-    "bestand": "PDF",
-    "docId": "31064eda-4f73-48ea-a7fb-cdbf3c33d460",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65646",
-    "rapport": true
-   },
-   {
-    "id": "2026D65649",
-    "titel": "Uitvoeringslasten herziene richtlijn industriele emissies en portaal Industriele emissies",
-    "bestand": "PDF",
-    "docId": "4bf5702e-c52b-4e1d-aa22-b3c499be7990",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65649",
-    "rapport": true
-   },
-   {
-    "id": "2026D65648",
-    "titel": "Aanvulling bij de HUFtoets",
-    "bestand": "PDF",
-    "docId": "8084af5e-2e49-4aa1-8db0-5d6a211f85be",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65648"
-   },
-   {
-    "id": "2026D65645",
-    "titel": "Gebundelde inbreng bedrijfsleven Rie2 2 juli 2026",
-    "bestand": "PDF",
-    "docId": "72386323-ac93-4e36-af11-cc2c9c844596",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65645"
-   },
-   {
-    "id": "2026D65647",
-    "titel": "HUFtoets ILT aanbiedingsbrief",
-    "bestand": "PDF",
-    "docId": "17392603-2911-4f5e-9d0d-dbea60653b99",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65647"
-   },
-   {
-    "id": "2026D65644",
-    "titel": "Memo Omgevingsdienst NL",
-    "bestand": "PDF",
-    "docId": "d3151ac8-39f5-4b19-ad8a-52528d82c3cf",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65644"
-   },
-   {
-    "id": "2026D65643",
-    "titel": "Reactie op hoofdlijnen op de inbreng van het bedrijfsleven de omgevingsdiensten en de Inspectie voor Lee",
-    "bestand": "PDF",
-    "docId": "d35d1bdb-34cf-43eb-b5bb-e742aeb03c97",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65643"
-   }
-  ],
-  "besluiten": [
-   {
-    "datum": "2026-12-16",
-    "activiteit": "2026A01351",
-    "commissie": "I&W",
-    "teksten": [
-     "Agenderen voor het commissiedebat Leefomgeving op woensdag 10 maart 2027.",
-     "De staatssecretaris verzoeken om het Adviescollege Toetsing Regeldruk (ATR) te vragen een toets uit te voeren."
-    ]
-   }
-  ]
- },
- {
   "id": "2026D65663",
   "docId": "92f50d5c-1260-4b20-a969-e00faca184cf",
   "bestand": "DOCX",
@@ -2896,6 +2908,81 @@
    "klimaat-energie"
   ],
   "link": "https://zoek.officielebekendmakingen.nl/kst-1286989.html"
+ },
+ {
+  "id": "2026D65384",
+  "docId": "758ee0ee-dd54-4faf-9923-c39545aa7d88",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-10",
+  "titel": "Internationale klimaatafspraken ",
+  "onderwerp": "Kennisstand en handelingsperspectieven veranderende oceaancirculatie",
+  "zaak": "2026Z28234",
+  "ministerie": "Infrastructuur en Waterstaat",
+  "ondertekenaar": "V.P.G. Karremans",
+  "functie": "minister van Infrastructuur en Waterstaat",
+  "kamerstuk": "31793-313",
+  "dossiers": [
+   {
+    "nummer": 31793,
+    "toevoeging": null,
+    "titel": "Internationale klimaatafspraken "
+   }
+  ],
+  "sectoren": [
+   "klimaat-energie",
+   "water-adaptatie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28234&did=2026D65384",
+  "bijlagen": [
+   {
+    "id": "2026D65389",
+    "titel": "Beslisnota bij Kamerbrief over kennisstand en handelingsperspectieven veranderende oceaancirculatie",
+    "bestand": "PDF",
+    "docId": "8709ac71-aa99-4280-bb44-fc51dd3519eb",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65389"
+   },
+   {
+    "id": "2026D65388",
+    "titel": "Onderzoeksvoorstel naar gevolgen en handelingsperspectief van AMOC",
+    "bestand": "PDF",
+    "docId": "f7f46a1d-d58b-482f-aabe-d901e27a41f5",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65388",
+    "rapport": true
+   },
+   {
+    "id": "2026D65386",
+    "titel": "Options for intensifying the Dutch investment to AMOC monitoring",
+    "bestand": "PDF",
+    "docId": "15eb35cc-6e9a-4443-8d87-3d6c1ece8c99",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65386",
+    "rapport": true
+   },
+   {
+    "id": "2026D65387",
+    "titel": "AMOC effecten in KNMI Klimaatcenarios",
+    "bestand": "PDF",
+    "docId": "04037d88-fabf-4f51-a2f8-82b71b710002",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65387"
+   },
+   {
+    "id": "2026D65385",
+    "titel": "Overzicht kennisstand en kennisleemtes AMOC",
+    "bestand": "PDF",
+    "docId": "5731c2c7-6408-4940-8351-c22c9d69ac86",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65385"
+   }
+  ],
+  "besluiten": [
+   {
+    "datum": "2026-12-16",
+    "activiteit": "2026A01351",
+    "commissie": "I&W",
+    "teksten": [
+     "Agenderen voor het notaoverleg Klimaatadaptatie op maandag 8 februari 2027."
+    ]
+   }
+  ]
  },
  {
   "id": "2026D65188",
@@ -3252,74 +3339,6 @@
   ]
  },
  {
-  "id": "2026D65384",
-  "docId": "758ee0ee-dd54-4faf-9923-c39545aa7d88",
-  "bestand": "DOCX",
-  "soort": "Brief regering",
-  "datum": "2026-12-10",
-  "titel": null,
-  "onderwerp": "Kennisstand en handelingsperspectieven veranderende oceaancirculatie",
-  "zaak": "2026Z28234",
-  "ministerie": "Infrastructuur en Waterstaat",
-  "ondertekenaar": "V.P.G. Karremans",
-  "functie": "minister van Infrastructuur en Waterstaat",
-  "kamerstuk": null,
-  "dossiers": [],
-  "sectoren": [
-   "water-adaptatie"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28234&did=2026D65384",
-  "bijlagen": [
-   {
-    "id": "2026D65389",
-    "titel": "Beslisnota bij Kamerbrief over kennisstand en handelingsperspectieven veranderende oceaancirculatie",
-    "bestand": "PDF",
-    "docId": "8709ac71-aa99-4280-bb44-fc51dd3519eb",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65389"
-   },
-   {
-    "id": "2026D65388",
-    "titel": "Onderzoeksvoorstel naar gevolgen en handelingsperspectief van AMOC",
-    "bestand": "PDF",
-    "docId": "f7f46a1d-d58b-482f-aabe-d901e27a41f5",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65388",
-    "rapport": true
-   },
-   {
-    "id": "2026D65386",
-    "titel": "Options for intensifying the Dutch investment to AMOC monitoring",
-    "bestand": "PDF",
-    "docId": "15eb35cc-6e9a-4443-8d87-3d6c1ece8c99",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65386",
-    "rapport": true
-   },
-   {
-    "id": "2026D65387",
-    "titel": "AMOC effecten in KNMI Klimaatcenarios",
-    "bestand": "PDF",
-    "docId": "04037d88-fabf-4f51-a2f8-82b71b710002",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65387"
-   },
-   {
-    "id": "2026D65385",
-    "titel": "Overzicht kennisstand en kennisleemtes AMOC",
-    "bestand": "PDF",
-    "docId": "5731c2c7-6408-4940-8351-c22c9d69ac86",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65385"
-   }
-  ],
-  "besluiten": [
-   {
-    "datum": "2026-12-16",
-    "activiteit": "2026A01351",
-    "commissie": "I&W",
-    "teksten": [
-     "Agenderen voor het notaoverleg Klimaatadaptatie op maandag 8 februari 2027."
-    ]
-   }
-  ]
- },
- {
   "id": "kst-1285204",
   "kamer": "Eerste Kamer",
   "soort": "Brief regering",
@@ -3368,6 +3387,74 @@
    "natuur-stikstof-landbouw"
   ],
   "link": "https://zoek.officielebekendmakingen.nl/kst-1284849.html"
+ },
+ {
+  "id": "2026D64997",
+  "docId": "36584551-f61d-4353-95a6-8508ffbed2ae",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-09",
+  "titel": "Vaststelling van de begrotingsstaten van Klimaat en Groene Groei (XXIII) voor het jaar 2027",
+  "onderwerp": "Appreciatie amendementen ingediend bij de Ontwerpbegroting 2027 van Klimaat en Groene Groei XXIII",
+  "zaak": "2026Z28056",
+  "ministerie": "Klimaat en Groene Groei",
+  "ondertekenaar": "S. van Veldhoven-van der Meer",
+  "functie": "minister van Klimaat en Groene Groei",
+  "kamerstuk": "37020-XXIII-69",
+  "dossiers": [
+   {
+    "nummer": 37020,
+    "toevoeging": "XXIII",
+    "titel": "Vaststelling van de begrotingsstaten van Klimaat en Groene Groei (XXIII) voor het jaar 2027"
+   }
+  ],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28056&did=2026D64997",
+  "bijlagen": [
+   {
+    "id": "2026D64998",
+    "titel": "Beslisnota bij Kamerbrief over appreciatie amendementen ingediend bij de Ontwerpbegroting 2027 van Klimaat en Groene Groei XXIII",
+    "bestand": "PDF",
+    "docId": "0379aeff-effa-40d4-8248-178d41d93316",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D64998"
+   }
+  ]
+ },
+ {
+  "id": "2026D64977",
+  "docId": "9aeba5b4-991d-4262-bac2-b583c80fedc7",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-09",
+  "titel": "Migratiebeleid",
+  "onderwerp": "Beleidsreactie op signalering 'In beweging komen. Over de invloed van klimaatverandering op migratie en wat dit betekent voor Nederland' van de Adviesraad Migratie en Wetenschappelijke Klimaatraad",
+  "zaak": "2026Z28046",
+  "ministerie": "Asiel en Migratie",
+  "ondertekenaar": "G. van den Brink",
+  "functie": "minister van Asiel en Migratie",
+  "kamerstuk": "30573-252",
+  "dossiers": [
+   {
+    "nummer": 30573,
+    "toevoeging": null,
+    "titel": "Migratiebeleid"
+   }
+  ],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28046&did=2026D64977",
+  "bijlagen": [
+   {
+    "id": "2026D64978",
+    "titel": "Beslisnota bij Kamerbrief over beleidsreactie op signalering 'In beweging komen. Over de invloed van klimaatverandering op migratie en wat dit betekent voor Nederland' van de Adviesraad Migratie en Wetenschappelijke Klimaatraad",
+    "bestand": "PDF",
+    "docId": "b59228ae-b6b3-4d3e-8175-7bac6853b36e",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D64978"
+   }
+  ]
  },
  {
   "id": "2026D64787",
@@ -3553,34 +3640,6 @@
   ]
  },
  {
-  "id": "2026D64997",
-  "docId": "36584551-f61d-4353-95a6-8508ffbed2ae",
-  "bestand": "DOCX",
-  "soort": "Brief regering",
-  "datum": "2026-12-09",
-  "titel": null,
-  "onderwerp": "Appreciatie amendementen ingediend bij de Ontwerpbegroting 2027 van Klimaat en Groene Groei XXIII",
-  "zaak": "2026Z28056",
-  "ministerie": "Klimaat en Groene Groei",
-  "ondertekenaar": "S. van Veldhoven-van der Meer",
-  "functie": "minister van Klimaat en Groene Groei",
-  "kamerstuk": null,
-  "dossiers": [],
-  "sectoren": [
-   "klimaat-energie"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28056&did=2026D64997",
-  "bijlagen": [
-   {
-    "id": "2026D64998",
-    "titel": "Beslisnota bij Kamerbrief over appreciatie amendementen ingediend bij de Ontwerpbegroting 2027 van Klimaat en Groene Groei XXIII",
-    "bestand": "PDF",
-    "docId": "0379aeff-effa-40d4-8248-178d41d93316",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D64998"
-   }
-  ]
- },
- {
   "id": "2026D64849",
   "docId": "2a945c4f-db2b-42a8-9359-9cddcdb50e12",
   "bestand": "PDF",
@@ -3642,34 +3701,6 @@
   ],
   "publicatie": "kv-tk-2026Z27983",
   "volledig": true
- },
- {
-  "id": "2026D64977",
-  "docId": "9aeba5b4-991d-4262-bac2-b583c80fedc7",
-  "bestand": "DOCX",
-  "soort": "Brief regering",
-  "datum": "2026-12-09",
-  "titel": null,
-  "onderwerp": "Beleidsreactie op signalering 'In beweging komen. Over de invloed van klimaatverandering op migratie en wat dit betekent voor Nederland' van de Adviesraad Migratie en Wetenschappelijke Klimaatraad",
-  "zaak": "2026Z28046",
-  "ministerie": "Asiel en Migratie",
-  "ondertekenaar": "G. van den Brink",
-  "functie": "minister van Asiel en Migratie",
-  "kamerstuk": null,
-  "dossiers": [],
-  "sectoren": [
-   "klimaat-energie"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28046&did=2026D64977",
-  "bijlagen": [
-   {
-    "id": "2026D64978",
-    "titel": "Beslisnota bij Kamerbrief over beleidsreactie op signalering 'In beweging komen. Over de invloed van klimaatverandering op migratie en wat dit betekent voor Nederland' van de Adviesraad Migratie en Wetenschappelijke Klimaatraad",
-    "bestand": "PDF",
-    "docId": "b59228ae-b6b3-4d3e-8175-7bac6853b36e",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D64978"
-   }
-  ]
  },
  {
   "id": "2026D64546",
