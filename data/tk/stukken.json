@@ -3114,6 +3114,35 @@
   ]
  },
  {
+  "id": "2026D64292",
+  "docId": "35df48d2-0917-48a8-93ed-ae02e8daa477",
+  "bestand": "PDF",
+  "soort": "Antwoord schriftelijke vragen",
+  "datum": "2026-12-08",
+  "titel": null,
+  "onderwerp": "Antwoord op vragen van de leden Kops en Mooiman over de afstandsnorm voor windturbines",
+  "zaak": "2026Z17698",
+  "ministerie": "Infrastructuur en Waterstaat",
+  "ondertekenaar": "A.W.H. Bertram",
+  "functie": "staatssecretaris van Infrastructuur en Waterstaat",
+  "kamerstuk": null,
+  "dossiers": [],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/kamervragen/detail?id=2026Z17698&did=2026D64292",
+  "bijlagen": [
+   {
+    "id": "2026D64293",
+    "titel": "Beslisnota bij antwoord op vragen van de leden Kops en Mooiman over de afstandsnorm voor windturbines",
+    "bestand": "PDF",
+    "docId": "f1a26fc3-20ca-4878-a35c-4bcda8454cf5",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D64293"
+   }
+  ],
+  "publicatie": "ah-tk-20262027-851"
+ },
+ {
   "id": "2026D64603",
   "docId": "ec6bc8bc-e2ab-41e2-baee-005b596faedf",
   "bestand": "DOCX",
@@ -3414,34 +3443,6 @@
     "teksten": [
      "Voor kennisgeving aangenomen."
     ]
-   }
-  ]
- },
- {
-  "id": "2026D64292",
-  "docId": "35df48d2-0917-48a8-93ed-ae02e8daa477",
-  "bestand": "DOCX",
-  "soort": "Antwoord schriftelijke vragen",
-  "datum": "2026-12-08",
-  "titel": null,
-  "onderwerp": "Antwoord op vragen van de leden Kops en Mooiman over de afstandsnorm voor windturbines",
-  "zaak": "2026Z17698",
-  "ministerie": "Infrastructuur en Waterstaat",
-  "ondertekenaar": "A.W.H. Bertram",
-  "functie": "staatssecretaris van Infrastructuur en Waterstaat",
-  "kamerstuk": null,
-  "dossiers": [],
-  "sectoren": [
-   "klimaat-energie"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/kamervragen/detail?id=2026Z17698&did=2026D64292",
-  "bijlagen": [
-   {
-    "id": "2026D64293",
-    "titel": "Beslisnota bij antwoord op vragen van de leden Kops en Mooiman over de afstandsnorm voor windturbines",
-    "bestand": "PDF",
-    "docId": "f1a26fc3-20ca-4878-a35c-4bcda8454cf5",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D64293"
    }
   ]
  },
