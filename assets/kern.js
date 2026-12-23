@@ -94,7 +94,7 @@
 
 
   // De soort vooraan een regel (DESIGN.md, "Rows"): een link naar zijn lijstpagina als die bestaat, anders gewone tekst.
-  const SOORT_PAGINA = { Dossier: "#dossiers", Kamerbrief: "#brieven", Kamervraag: "#vragen", Antwoord: "#vragen", Commissievraag: "#verzoeken", "Schriftelijk overleg": "#debatten?soort=Schriftelijk%20overleg", Motie: "#moties", Amendement: "#amendementen", Wetsvoorstel: "#wetgeving", Stemmingen: "#moties",
+  const SOORT_PAGINA = { Dossier: "#dossiers", Kamerbrief: "#brieven", Kamervraag: "#vragen", Antwoord: "#vragen", Commissievraag: "#verzoeken", "Schriftelijk overleg": "#debatten?soort=Schriftelijk%20overleg", Motie: "#moties", Amendement: "#amendementen", Wetsvoorstel: "#wetgeving", "Consultatie sluit": "#consultaties", Stemmingen: "#moties",
     Wet: "#wetgeving/wetten", Kabinetsplan: "#kerndocumenten/kabinet", Begroting: "#kerndocumenten/begroting", Rapport: "#kerndocumenten/rapporten", Rechtspraak: "#kerndocumenten/rechtspraak", "EU-wetgeving": "#kerndocumenten/eu" };
   const soortTag = (soort, href = SOORT_PAGINA[soort]) => (href ? `<a class="tag" href="${esc(href)}">${esc(soort)}</a>` : `<span class="tag">${esc(soort)}</span>`);
   // de soort in een vaste kolom links van een regel met verschillende soorten, met de tijd eronder (Tobias, 22 dec 2026)

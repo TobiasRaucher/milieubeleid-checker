@@ -126,7 +126,7 @@ for (const [q, test] of SOORT_TESTS) {
 const TH = T.tagsVoor(D.T, D);
 const getagd = D.zaken.find((x) => TH.zaak(x).length);
 // documentsoorten: één lijst (tags.js); daarbuiten alleen vergaderingen, eigen mijlpalen en toezeggingen
-const SOORTEN = ["Wetsvoorstel", "AMvB", "Amendement", "Motie", "Kabinetsplan", "Begroting", "Kamerbrief", "Kamervraag", "Commissievraag", "Rapport", "Wet", "Rechtspraak", "EU-wetgeving", "Schriftelijk overleg", "Dossier", "Woo-besluit"];
+const SOORTEN = ["Wetsvoorstel", "AMvB", "Regeling", "Amendement", "Motie", "Kabinetsplan", "Begroting", "Kamerbrief", "Kamervraag", "Commissievraag", "Rapport", "Wet", "Rechtspraak", "EU-wetgeving", "Schriftelijk overleg", "Dossier", "Woo-besluit"];
 const { index } = require("../pipeline/woorden.js");
 // een klein stel volledige teksten, los van de echte data
 const klein = Z.maak({ stukken: [["A1", "Vragen over de haven"], ["A2", "Vragen over het Waddengebied"], ["A3", "Vragen over natuur"]].map(([id, onderwerp]) => ({ id, soort: "Antwoord schriftelijke vragen", zaak: id, onderwerp, datum: "2026-10-01" })),
@@ -155,7 +155,7 @@ const extra = [
   ["tikfout in één woord blijft werken", () => z.zoek("stiksof water").resultaten.length > 0],
   // synoniemen tellen één keer: een stuk met kernenergie in de titel staat in de top 10
   // een exact nummer zet zijn item voorop: Kamerstuk van een wetsvoorstel, zaak, document
-  ["ontwerp uit de Wetgevingskalender", () => D.kalender.filter((x) => !x.kamerstuk).slice(0, 5).every((x) => z.zoek(x.id).resultaten[0]?.doc.link === `#${x.soort === "Wet" ? "wetgeving" : "amvbs"}/${x.id}`)],
+  ["ontwerp uit de Wetgevingskalender", () => D.kalender.filter((x) => x.kalender).slice(0, 5).every((x) => z.zoek(x.id).resultaten[0]?.doc.link === `#${require("../assets/regels.js").ontwerpTab(x, T.dagNL(new Date()))}/${x.id}`)],
   ["Kamerstuk 37052 -> wetsvoorstel", () => { const r = z.zoek("37052").resultaten[0]; return r?.exact && r.doc.link === "#wetgeving/37052"; }],
   ["\"Kamerstuk 37 052\" zoals de Kamer het schrijft", () => { const r = z.zoek("Kamerstuk 37 052").resultaten[0]; return r?.exact && r.doc.link === "#wetgeving/37052"; }],
   ["Kamerstuk 33576 -> dossier", () => { const r = z.zoek("33576").resultaten[0]; return r?.exact && r.doc.link === "#dossiers/33576"; }],

@@ -438,6 +438,7 @@ button.tchip[aria-pressed="true"] { background: var(--accent); border-color: var
 .schakelaar button:disabled { cursor: not-allowed; opacity: 0.6; }
 .schakelaar .n { font-size: var(--t-13); line-height: 18px; font-weight: 400; color: inherit; }
 .kopbalk > .kopnaast { max-width: 100%; }
+.kopbalk > .tabeltel { flex: 1 1 50%; align-self: center; margin: 24px 0 0; } /* zes tabs: het aantal links en het zoekveld rechts, samen op de rij onder de titel */
 
 /* ===================== Lijsten en tabellen ===================== */
 .list { list-style: none; margin: 0; padding: 0; }

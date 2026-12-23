@@ -75,7 +75,7 @@ het GitHub-issue met label `controle` bij; bij een alarm wordt de run rood en st
 | `pipeline/documenten.py` | Position papers, verslagen, initiatiefnota's, AMvB's, petities, plenaire dinsdagen en de video bij elke vergadering; draait in `fetch_tk.py` | |
 | `pipeline/eerstekamer.py` | Eerste Kamer-stukken en Staatsblad via officielebekendmakingen.nl (SRU); draait in `fetch_tk.py` | |
 | `pipeline/raadvanstate.py` | Het oordeel (dictum) van de Raad van State uit de slotzin van het advies, bij wetsvoorstellen en AMvB's; draait in `fetch_tk.py` | |
-| `pipeline/kalender.py` | Internetconsultaties en ontwerpen van wetten en AMvB's (Wetgevingskalender en internetconsultatie.nl); draait in `fetch_tk.py` | |
+| `pipeline/kalender.py` | Internetconsultaties en ontwerpen van wetten, AMvB's en regelingen (Wetgevingskalender en internetconsultatie.nl); draait in `fetch_tk.py` | |
 | `pipeline/europa.py` | Voorstellen van de Commissie die een EU-wet uit `data/kerndocumenten.json` (groep `eu`) wijzigen, omzettingsdatums en nieuwe besluiten over Nederland, uit EUR-Lex; één keer per dag in `fetch_tk.py` | |
 | `pipeline/woo.py` | Woo-besluiten van ministeries van open.overheid.nl, één item per besluit; één keer per dag in `fetch_tk.py` | |
 | `pipeline/kamerleden.py` | Leden van de Tweede Kamer met fracties, commissies en hun pagina op tweedekamer.nl; één keer per dag in `fetch_tk.py` | |
@@ -105,7 +105,7 @@ het GitHub-issue met label `controle` bij; bij een alarm wordt de run rood en st
 | `assets/ics.js` | De Agenda als agendabestand (.ics): "Download agenda" (`window.MRIcs`) en `data/agenda.ics` (`maak_ics.js`) | |
 | `assets/kerndocumenten.js` | Pagina Kerndocumenten en EU-wetgeving (`window.MRKerndocumenten`: `kdData`, `kerndocDef`, `kdDetail`, `EU_DEF`, `euDetail`, `begrotingscyclus`) | |
 | `assets/moties.js` | Pagina's Moties en Amendementen (`window.MRMoties`: `motieDef`, `motieDetail`, `motiePagina`) | |
-| `assets/wetgeving.js` | Pagina's Wetsvoorstellen, Geldende wetten en de pagina per wetsvoorstel (`window.MRWetgeving`) | |
+| `assets/wetgeving.js` | Pagina's Consultaties, Wetsvoorstellen, Geldende wetten en de pagina per wetsvoorstel (`window.MRWetgeving`) | |
 | `assets/documenten.js` | Kamervragen, Commissievragen, Kamerbrieven, Debatten, Gesprekken, Position papers, AMvB's, Petities, Woo-besluiten, Initiatiefnota's, Toezeggingen (`window.MRDocumenten`) | |
 | `assets/kamerleden.js` | Pagina Kamerleden en de pagina per Kamerlid (`window.MRKamerleden`) | |
 | `assets/dossiers.js` | Pagina's Dossiers en per Kamerstukdossier; `ONDERDELEN` en `THEMADELEN`, de tabellen in de schakelaar van een dossier en van een thema (`window.MRDossiers`) | |
@@ -133,7 +133,7 @@ Bij "werk de checker bij" (of "werk MilieuRadar bij"):
    een aankondiging of gedeeltelijk antwoord telt niet. Lees ook wat nieuw is onder `#toezeggingen?status=Termijn verstreken`: de brief noemt de toezegging vaak niet,
    dus zoek op het onderwerp in de Kamerbrieven van na de toezegging (22 dec 2026: 11 van de 40 bleken al beantwoord).
    Onderwerpen gaan vanzelf (`data/tags.json`); geen review per item. Gaat een item niet over milieubeleid: zet zijn sleutel in
-   `data/niet-relevant.json`. Kijk ook of er in `data/tk/kalender.json` nieuwe ontwerpen staan die er niet horen of al als wetsvoorstel of AMvB op de site staan (sleutel `kalender:<id>`). Mist een onderwerp vaak: pas een regel in `data/tags.json` aan en draai `node tests/regelstest.js`.
+   `data/niet-relevant.json`. Kijk ook of er in `data/tk/kalender.json` nieuwe ontwerpen staan die er niet horen of al als wetsvoorstel of AMvB op de site staan (sleutel `kalender:<id>`), en lees in het issue welke nieuwe consultaties niet zijn gekozen. Mist een onderwerp vaak: pas een regel in `data/tags.json` aan en draai `node tests/regelstest.js`.
 4. Eigen mijlpalen (zie "Eigen mijlpalen"): werk de meldingen onder "Mijlpalen" in het issue af en draai
    `python3 pipeline/mijlpaalkandidaten.py <datum van bijgewerkt in data/agenda.json>`; zet alleen wat aan de regel voldoet in `data/agenda.json`.
    - Publiceert de Kamer nieuwe recesdata (tweedekamer.nl/debat_en_vergadering/recessen): zet ze in `data/recessen.json`.

@@ -234,11 +234,11 @@
         extern: isWet && !z.dossiers?.[0], uitslag: z.uitslag, tags: TH && TH.zaak(z),
       });
     }
-    // ontwerpen van wetten en AMvB's (data/tk/kalender.json): hun eigen pagina bij Wetsvoorstellen of AMvB's
+    // ontwerpen van wetten, AMvB's en regelingen (data/tk/kalender.json): hun eigen pagina bij Consultaties, Wetsvoorstellen of AMvB's en regelingen
     for (const x of D.kalender || []) if (!x.kamerstuk) add({
-      id: "ontwerp:" + x.id, cat: "wetgeving", menu: "wetgeving", soort: x.soort === "Wet" ? "Wetsvoorstel" : "AMvB", ontwerp: x.soort, nummer: x.id, datum: x.datum, titel: x.titel, sectoren: x.sectoren,
+      id: "ontwerp:" + x.id, cat: "wetgeving", menu: "wetgeving", soort: { Wet: "Wetsvoorstel", Amvb: "AMvB" }[x.soort] || x.soort, ontwerp: x.soort, nummer: x.id, datum: x.datum, titel: x.titel, sectoren: x.sectoren,
       tekst: j([x.opschrift, x.id, x.ministerie && "ministerie van " + x.ministerie]), ministerie: x.ministerie, consultatie: !!(x.link || x.stappen.start || x.stappen.eind),
-      link: `#${x.soort === "Wet" ? "wetgeving" : "amvbs"}/${x.id}`, extern: false,
+      link: `#${MRRegels.ontwerpTab(x, MRTags.dagNL(new Date()))}/${x.id}`, extern: false,
     });
     // de rij van een stuk op Kamerbrieven of Kamervragen (een vraag en haar antwoorden delen één rij)
     const rij = MRRegels.stukRij(D.stukken || []);

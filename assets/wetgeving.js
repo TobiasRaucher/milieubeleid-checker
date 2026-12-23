@@ -48,37 +48,62 @@
   const oordeelRegel = (d, wat, ding) => (DICTUM[d?.dictum] ? `<p>Raad van State over het ontwerp: <strong>${esc(DICTUM[d.dictum].zin(wat))}</strong>. Het ${ding} kan daarna zijn aangepast.</p>` : "");
   const adviesRegel = (z) => oordeelRegel(S.regels.wetAdvies(z), z.soort === "Initiatiefwetgeving" ? "niet in behandeling nemen" : "niet indienen", "voorstel");
   const adviesKnop = (z) => { const d = S.regels.wetAdvies(z); return d ? docKnop({ ...d, id: d.document, verwijzing: `Advies van de Raad van State bij ${verwijzing(z)}, ${fmtKort(d.datum)}` }, "Lees het advies van de Raad van State", "licht") : ""; };
-  // uitgeklapte rij en eigen pagina van een ontwerp (S.regels.ontwerpen()): wat het is, het verloop tot nu toe, de bronnen; ook voor AMvB's
+  // uitgeklapte rij en eigen pagina van een ontwerp (S.regels.ontwerpen()): wat het is, het verloop tot nu toe, de bronnen; ook voor AMvB's en regelingen
+  const VORM = { Wet: "Wetsvoorstel", Amvb: "AMvB", Regeling: "Regeling" }, ONTWERP_VAN = { Wet: "Ontwerp van een wet", Amvb: "Ontwerp van een AMvB", Regeling: "Ontwerp van een regeling" };
   function ontwerpDetail(x) {
     const s = x.stappen, stap = (d, t) => (d ? [[d, t]] : []);
     const verloop = [...stap(s.start || s.eind, s.start ? `Internetconsultatie${s.eind ? `, tot en met ${fmtKort(s.eind)}` : ""}` : `Internetconsultatie ${s.eind >= VANDAAG ? "sluit" : "gesloten"}`),
       ...stap(s.ministerraad, "Akkoord van de ministerraad"), ...(x.brieven.length ? [] : stap(s.voorhang, "In voorhang bij de Eerste en Tweede Kamer")),
       ...x.brieven.map((b) => [b.datum, docRegel({ ...b, titel: b.onderwerp }, "Kamerbrief bij het ontwerp (voorhang)")]),
       ...stap(s.bijRvS, "Naar de Raad van State voor advies"), ...stap(s.advies, "Advies van de Raad van State uitgebracht (nog niet openbaar)")].sort((a, b) => a[0].localeCompare(b[0]));
-    return `<p>Ontwerp${x.ministerie ? ` · ministerie van ${esc(x.ministerie)}` : ""}${x.kalender ? ` · <span class="mono">${esc(x.id)}</span>` : ""}</p>
+    const isOpen = amvbFase(x, VANDAAG) === "In consultatie";
+    return `<p>${ONTWERP_VAN[x.vorm]}${x.ministerie ? ` · ministerie van ${esc(x.ministerie)}` : ""}${x.kalender ? ` · <span class="mono">${esc(x.id)}</span>` : ""}</p>
       ${x.opschrift && x.opschrift !== x.titel ? `<p>${esc(hoofd(x.opschrift))}</p>` : ""}
-      ${(s.eind || !x.kalender) && amvbFase(x, VANDAAG) === "In consultatie" ? `<p>Open voor reacties op internetconsultatie.nl${s.eind ? ` tot en met ${fmtKort(s.eind)}` : ""}.</p>` : ""}
+      ${(s.eind || !x.kalender) && isOpen ? `<p>Open voor reacties op internetconsultatie.nl${s.eind ? ` tot en met ${fmtKort(s.eind)}` : ""}.</p>` : ""}
+      ${x.vorm === "Regeling" ? `<p>Een regeling stelt de minister zelf vast; de Kamer stemt er niet over.</p>` : ""}
       ${lijstBlok("Verloop", verloop.map(([d, t]) => `<span class="datum">${fmtKort(d)}</span> ${t}`))}
-      ${mlinks("", `${x.link ? extLink(x.link, "Bekijk de internetconsultatie") : ""}${x.kalender ? extLink(x.kalender, "Op wetgevingskalender.overheid.nl") : ""}`)}`;
+      ${mlinks(isOpen && x.link ? `<a class="knop" href="${esc(x.link)}" target="_blank" rel="noopener">Reageer op internetconsultatie.nl</a>` : "", `${!isOpen && x.link ? extLink(x.link, "Bekijk de internetconsultatie") : ""}${x.kalender ? extLink(x.kalender, "Op wetgevingskalender.overheid.nl") : ""}`)}`;
   }
-  // onder de fase in de tabellen Wetsvoorstellen en AMvB's: tot wanneer je kunt reageren
-  const consultatieStaart = (x) => (x.ontwerp && x.stappen.eind && amvbFase(x, VANDAAG) === "In consultatie" ? `<span class="cel-staart">tot en met ${fmtKort(x.stappen.eind)}</span>` : "");
+  // Consultaties (#consultaties, 23 dec 2026, Tobias): alles waarop je nu kunt reageren, eerst wat het eerst sluit. Daarna staat een ontwerp op Wetsvoorstellen of
+  // AMvB's en regelingen (S.regels.ontwerpen(tab)); zo staat elk ontwerp op één pagina
+  const CONSULTATIE_DEF = {
+    tab: "consultaties", titel: "Consultaties", hint: "Zoek op titel of ministerie",
+    voet: "Ontwerpen van wetten, AMvB's en regelingen over milieu, klimaat, energie, water, natuur en leefomgeving waarop iedereen nu kan reageren, van internetconsultatie.nl en uit de Wetgevingskalender. Na de sluiting staat een ontwerp op Wetsvoorstellen of op AMvB's en regelingen.",
+    verwijzing, eenheid: "consultaties", knopLabel: "Details",
+    // zonder datum laat tabelVolgorde deze volgorde staan
+    rijen: () => S.regels.ontwerpen("consultaties").sort((a, b) => (a.stappen.eind || "9").localeCompare(b.stappen.eind || "9")),
+    datum: () => "", sleutel: (x) => x.id,
+    zoektekst: (x) => `${x.titel} ${x.opschrift || ""} ${x.id} ${x.ministerie || ""} ${VORM[x.vorm]}`,
+    filters: {
+      soort: { label: "Soort", waarden: (x) => [VORM[x.vorm]], orde: opVolgorde(Object.values(VORM)), tekst: (v) => esc(v) },
+      ministerie: { label: "Ministerie", waarden: (x) => [x.ministerie || "Meer dan één ministerie"], orde: opVolgorde([]), tekst: (v) => esc(v) },
+      onderwerp: tagFilter((x, TH) => TH.zaak(x)),
+    },
+    kolommen: [
+      { titel: true, kop: "Consultatie", thCls: "ond", tdCls: "ond", tekst: wetTekst, cel: (x) => wetTitel(x, "") },
+      { filter: "soort", cel: (x) => esc(VORM[x.vorm]) },
+      { filter: "ministerie", cel: (x) => (x.ministerie ? esc(x.ministerie) : leegCel("Meer dan één ministerie")) },
+      tagKolom((x, TH) => TH.zaak(x)),
+      { kop: "Open tot en met", thCls: "rechts", tdCls: "datum rechts", cel: (x) => (x.stappen.eind ? fmtKort(x.stappen.eind) : leegCel("Einddatum niet bekend")) },
+    ],
+    detail: ontwerpDetail,
+  };
   const WET_DEF = {
     tab: "wetgeving", titel: "Wetsvoorstellen", hint: "Zoek op titel, nummer of indiener",
     voet: "Wetsvoorstellen sinds 2019 over milieu, klimaat, energie, water, natuur en leefomgeving, uit de open data van de Tweede Kamer, en ontwerpen die het kabinet nog voorbereidt, uit de Wetgevingskalender en van internetconsultatie.nl. De datum is de dag van indiening, bij een ontwerp de laatste stap. Advies is het oordeel van de Raad van State over het ontwerp; de tekst kan daarna zijn aangepast.",
-    pagina: (z) => (z.ontwerp ? `#wetgeving/${z.id}` : wetHref(z)), verwijzing, eenheid: "wetsvoorstellen", knopLabel: "Details",
-    rijen: () => [...S.regels.ontwerpen("Wet"), ...wetsvoorstellenTK()],
+    pagina: (z) => (z.ontwerp ? `#wetgeving/${z.id}` : wetHref(z)), consultaties: ["Wetsvoorstel"], verwijzing, eenheid: "wetsvoorstellen", knopLabel: "Details",
+    rijen: () => [...S.regels.ontwerpen("wetgeving"), ...wetsvoorstellenTK()],
     datum: (z) => z.gestartOp, sleutel: (z) => z.nummer,
     zoektekst: (z) => `${z.titel} ${z.opschrift || z.onderwerp} ${z.citeertitel || ""} ${z.nummer} ${kamerstukLabel(z.dossiers)} ${z.indieners.map((i) => i.naam).join(" ")}`,
     filters: {
       onderwerp: tagFilter((z, TH) => TH.zaak(z)),
-      status: { label: "Status", waarden: (z) => [S.regels.wetStatus(z, VANDAAG)], orde: opVolgorde(["in consultatie", "in voorbereiding", "bij Raad van State", "advies uitgebracht", "schriftelijke ronde", "debat", "stemming Tweede Kamer", "Eerste Kamer", ...AFGEDAAN]), tekst: (v) => uitslagPill(v) },
+      status: { label: "Status", waarden: (z) => [S.regels.wetStatus(z, VANDAAG)], orde: opVolgorde(["in voorbereiding", "bij Raad van State", "advies uitgebracht", "schriftelijke ronde", "debat", "stemming Tweede Kamer", "Eerste Kamer", ...AFGEDAAN]), tekst: (v) => uitslagPill(v) },
       advies: adviesFilter((z) => S.regels.wetAdvies(z)),
       soort: { label: "Indiener", waarden: (z) => [wetSoort(z)], orde: opVolgorde(["Regering", "Initiatiefwetsvoorstel"]), tekst: (v) => esc(v === "Regering" ? "Regering" : "Kamerleden (initiatief)") },
     },
     kolommen: [
       { titel: true, kop: "Wetsvoorstel", thCls: "ond", tdCls: "ond", tekst: wetTekst, cel: (z) => (z.ontwerp ? wetTitel(z, "") : wetTitel(z)) },
-      { filter: "status", tdCls: "uitslag", cel: (z) => uitslagPill(S.regels.wetStatus(z, VANDAAG)) + consultatieStaart(z) },
+      { filter: "status", tdCls: "uitslag", cel: (z) => uitslagPill(S.regels.wetStatus(z, VANDAAG)) },
       adviesKolom((z) => S.regels.wetAdvies(z)),
       { filter: "soort", tdCls: "indiener", cel: (z) => (z.soort === "Initiatiefwetgeving" ? indienerKort(z) : "Regering") },
       tagKolom((z, TH) => TH.zaak(z)),
@@ -211,5 +236,5 @@
   }
 
 
-  window.MRWetgeving = { WET_DEF, adviesFilter, adviesKolom, oordeelRegel, ontwerpDetail, consultatieStaart, wettenDef, wetgeving };
+  window.MRWetgeving = { WET_DEF, CONSULTATIE_DEF, VORM, adviesFilter, adviesKolom, oordeelRegel, ontwerpDetail, wettenDef, wetgeving };
 })();

@@ -469,7 +469,14 @@ is(R.vervaltAangehouden({ uitslag: "aangenomen", besluiten: [] }), "", "niet aan
   const config = { voorhang: { woorden: ["voorhang"], niet: [] } }, brief = (id, datum) => ({ id, datum, soort: "Brief regering", onderwerp: `Voorhang ${id}` });
   const r = R.maak({ config, stukken: [brief("A", "2026-12-10"), brief("B", "2026-12-11")], zaken: [], activiteiten: [], stemmingen: {}, kalender: [
     { id: "WGK1", soort: "Amvb", titel: "Besluit A", stappen: { eind: "2026-01-01" }, datum: "2026-01-01", brieven: ["A"] }, { id: "WGK2", kamerstuk: "36000", stappen: { start: "2025-01-01", eind: "2025-02-01" }, link: "u" }] });
-  is([r.ontwerpen("Amvb").map((x) => [x.id, x.datum, x.brieven.length]), r.ontwerpen("Wet"), r.voorhang().map((x) => x.id)], [[["WGK1", "2026-12-10", 1]], [], ["B"]], "ontwerpen en voorhang");
+  is([r.ontwerpen("amvbs").map((x) => [x.id, x.datum, x.brieven.length]), r.ontwerpen("wetgeving"), r.voorhang().map((x) => x.id)], [[["WGK1", "2026-12-10", 1]], [], ["B"]], "ontwerpen en voorhang");
+  // elk ontwerp staat op één pagina: Consultaties tot en met de laatste dag, daarna de pagina van zijn soort; de sluiting staat op de Agenda zolang hij open is
+  const o = (id, soort, eind, rest = {}) => ({ id, soort, titel: id, stappen: { start: "2026-12-01", eind }, datum: "2026-12-01", brieven: [], ...rest });
+  const q = R.maak({ config, stukken: [], zaken: [], activiteiten: [], stemmingen: {}, debatten: [], agenda: [], vandaag: "2026-12-23", kalender: [o("w1", "Wet", "2026-12-23"), o("w2", "Wet", "2026-12-22"), o("a1", "Amvb", "2027-01-01"), o("a2", "Amvb", "2026-12-22"),
+    o("r1", "Regeling", "2027-01-02"), o("r2", "Regeling", "2026-12-22"), o("r3", "Regeling", "2027-01-02", { dicht: true })] }, T.tagsVoor(T.maak({ tags: {}, themas: {}, commissies: {} }), { stukken: [] }));
+  is(["consultaties", "wetgeving", "amvbs"].map((t) => q.ontwerpen(t).map((x) => x.id)), [["w1", "a1", "r1"], ["w2"], ["a2", "r2", "r3"]], "ontwerpen: elk op één pagina");
+  is([R.amvbFase(q.ontwerp("r2"), "2026-12-23"), R.amvbFase(q.ontwerp("a2"), "2026-12-23")], ["Consultatie gesloten", "In voorbereiding"], "fase na de consultatie");
+  is(q.komend("2026-12-23").filter((i) => i.soort === "consultatie").map((i) => [i.datum, i.type, i.url]), [["2026-12-23", "Consultatie sluit", "#consultaties/w1"], ["2027-01-01", "Consultatie sluit", "#consultaties/a1"], ["2027-01-02", "Consultatie sluit", "#consultaties/r1"]], "consultaties in Komt eraan");
   is(r.wetStappen(wet({ gestartOp: "2026-01-01", besluiten: [] }), "2026-12-22").map((x) => [x.datum, x.soort, x.eind]), [["2025-01-01", "consultatie", "2025-02-01"], ["2026-01-01", "ingediend", undefined]], "consultatie bij een wetsvoorstel");
 }
 // AMvB in voorhang: brieven uit config.json ("voorhang"), een per onderwerp en dag, het voorvoegsel "Voorhang " weg

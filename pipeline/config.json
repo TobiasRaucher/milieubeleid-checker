@@ -831,8 +831,11 @@
     "niet": ["kennisgeving overslaan", "verslag van"]
   },
   "kalender": {
-    "_uitleg": "Ontwerpen van wetten en AMvB's uit de Wetgevingskalender en de feed van internetconsultatie.nl (pipeline/kalender.py). Een ontwerp telt met een trefwoord van een sector, met een onderwerp 'Natuur en milieu' in de kalender, of met een van deze woorden (reguliere uitdrukkingen, hoofdletterongevoelig) in titel of opschrift.",
-    "trefwoorden": ["omgevingsbesluit", "activiteitenbesluit", "besluit (activiteiten|bouwwerken|kwaliteit) leefomgeving", "verzamelwet ienw"]
+    "_uitleg": "Ontwerpen van wetten, AMvB's en ministeriële regelingen uit de Wetgevingskalender en de feed van internetconsultatie.nl (pipeline/kalender.py). Een ontwerp telt met een trefwoord van een sector, met een onderwerp 'Natuur en milieu' in de kalender, of met een van deze woorden (reguliere uitdrukkingen, hoofdletterongevoelig) in titel of opschrift.",
+    "trefwoorden": ["omgevingsbesluit", "activiteitenbesluit", "besluit (activiteiten|bouwwerken|kwaliteit) leefomgeving", "verzamelwet ienw",
+      "aardwarmte|geothermi", "emissieloo|zero-emissi|nul-emissi", "watertechnolog", "alternatieve brandstoffen", "internationaal verantwoord ondernemen",
+      "vergunningverlening, toezicht en handhaving", "voorkoming verontreiniging", "soortenbescherming", "besluit kerninstallaties", "luchthavenbesluit",
+      "verzamelbesluit bbl", "red ?iii"]
   },
   "woo": {
     "_uitleg": "Woo-besluiten van ministeries op open.overheid.nl (pipeline/woo.py). Een besluit telt met een trefwoord van een sector of een van deze woorden in de titel (reguliere uitdrukkingen, hoofdletterongevoelig), behalve met een woord uit uitsluiten: verzoeken over een persoon, bedrijf of adres en onderwerpen die geen milieubeleid zijn. Na een wijziging: data/tk/woo.json weggooien, dan komt alles opnieuw. Eén besluit weglaten: woo:<id> in data/niet-relevant.json. Rijkswaterstaat doet niet mee: daar staan alleen losse bestanden.",

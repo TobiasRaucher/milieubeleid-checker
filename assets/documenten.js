@@ -8,7 +8,7 @@
   const { toezeggingBrieven } = window.MRAgenda;
   const { achternaam, fractie, stukSoort, typeNaam, verwijzing, wooTitel } = window.MRTags;
   const { fractieFilter, hashQuery, itemHref, leegCel, nlSort, opVolgorde, statusPunt, tagFilter, tagKolom } = window.MRTabel;
-  const { adviesFilter, adviesKolom, oordeelRegel, ontwerpDetail, consultatieStaart } = window.MRWetgeving;
+  const { adviesFilter, adviesKolom, oordeelRegel, ontwerpDetail, CONSULTATIE_DEF } = window.MRWetgeving;
   // volledige tekst (volledigBlok() in document.js): op de eigen pagina van de rij; in de uitgeklapte rij een knop daarheen
   const OFFICIEEL = "Officiële tekst van officielebekendmakingen.nl, zonder voetnoten en bijlagen";
   const stukTekst = (kop, stukken) => { const s = stukken.filter((x) => x?.volledig).map((x) => x.id); return s.length ? { kop, bron: OFFICIEEL, sleutels: s } : null; };
@@ -253,26 +253,27 @@
   };
   // AMvB's (#amvbs, sinds 12 dec 2026; deur Wetgeving): vastgestelde AMvB's uit het Staatsblad (data/tk/amvbs.json) en
   // ontwerpen die het kabinet in voorhang naar de Kamer stuurt (Kamerbrieven; sinds 13 dec 2026). Bij een voorhang kan de Kamer meestal vier weken reageren.
-  // Ontwerpen uit de Wetgevingskalender en van internetconsultatie.nl staan er sinds 22 dec 2026 bij (S.regels.ontwerpen("Amvb")).
+  // Ontwerpen uit de Wetgevingskalender en van internetconsultatie.nl staan er sinds 22 dec 2026 bij, en gesloten regelingen
+  // sinds 23 dec 2026 (S.regels.ontwerpen("amvbs")); wat nog open is staat op Consultaties.
   const { plusDagen, amvbFase: amvbFaseOp, ONTWERP_FASEN, VOORHANG_DAGEN } = window.MRRegels;
   const amvbFase = (x) => amvbFaseOp(x, VANDAAG);
   const AMVB_DEF = {
-    tab: "amvbs", titel: "AMvB's", hint: "Zoek op onderwerp of besluit",
-    voet: "Algemene maatregelen van bestuur over milieu, klimaat, energie, water, natuur en leefomgeving: ontwerpen die het kabinet voorbereidt (Wetgevingskalender en internetconsultatie.nl), ontwerpen in voorhang bij de Kamer en vastgestelde besluiten uit het Staatsblad. De datum is bij een ontwerp de laatste stap. Advies is het oordeel van de Raad van State over het ontwerp; het wordt openbaar als het besluit er is, en de tekst kan daarna zijn aangepast.",
-    eenheid: "AMvB's", knopLabel: "Details",
+    tab: "amvbs", titel: "AMvB's en regelingen", consultaties: ["AMvB", "Regeling"], hint: "Zoek op onderwerp of besluit",
+    voet: "Algemene maatregelen van bestuur (AMvB's) en ministeriële regelingen over milieu, klimaat, energie, water, natuur en leefomgeving: ontwerpen die het kabinet voorbereidt (Wetgevingskalender en internetconsultatie.nl), ontwerpen in voorhang bij de Kamer en vastgestelde besluiten uit het Staatsblad. De datum is bij een ontwerp de laatste stap. Advies is het oordeel van de Raad van State over het ontwerp; het wordt openbaar als het besluit er is, en de tekst kan daarna zijn aangepast.",
+    eenheid: "AMvB's en regelingen", knopLabel: "Details",
     // Staatsblad: "stb-2026-493" is Stb. 2026, 493; een bijlage of rectificatie ("stb-2026-396-b4") heeft het nummer van het besluit
     verwijzing: (x) => (x.ontwerp ? verwijzing(x) : x.voorhang ? stukCitaat(x) : `${x.titel}, ${x.id.replace(/^stb-(\d+)-(\d+).*$/, "Stb. $1, $2")}`),
-    rijen: () => [...S.regels.ontwerpen("Amvb"), ...S.regels.voorhang(), ...(S.data.amvbs || [])],
+    rijen: () => [...S.regels.ontwerpen("amvbs"), ...S.regels.voorhang(), ...(S.data.amvbs || [])],
     datum: (x) => x.datum, sleutel: (x) => (x.voorhang ? `v-${x.id}` : x.id),
     zoektekst: (x) => `${x.titel || ""} ${x.onderwerp || ""} ${x.besluit || ""} ${x.opschrift || ""} ${x.id}`,
     filters: {
       onderwerp: tagFilter((x, TH) => TH.stuk(x)),
-      fase: { label: "Fase", waarden: (x) => [amvbFase(x)], orde: opVolgorde([...ONTWERP_FASEN, "Vastgesteld"]), tekst: (v) => esc(v) },
+      fase: { label: "Fase", waarden: (x) => [amvbFase(x)], orde: opVolgorde([...ONTWERP_FASEN.slice(1), "Vastgesteld"]), tekst: (v) => esc(v) },
       advies: adviesFilter((x) => x.advies),
     },
     kolommen: [
       { titel: true, kop: "Besluit over...", thCls: "ond", tdCls: "ond", tekst: (x) => x.onderwerp },
-      { filter: "fase", tdCls: "uitslag", cel: (x) => esc(amvbFase(x)) + consultatieStaart(x) },
+      { filter: "fase", tdCls: "uitslag", cel: (x) => esc(amvbFase(x)) },
       adviesKolom((x) => x.advies),
       tagKolom((x, TH) => TH.stuk(x)),
       { datum: true, kop: "Datum" },
@@ -432,7 +433,7 @@
         ${mlinks("", extLink(x.documenten[0].link, "Op open.overheid.nl"))}`,
   };
 
-  const DEFS = [vraagDef("vragen"), vraagDef("verzoeken"), BRIEF_DEF, DEBAT_DEF, GESPREK_DEF, PP_DEF, INITIATIEFNOTA_DEF, AMVB_DEF, PETITIE_DEF, WOO_DEF, TOEZEGGING_DEF];
+  const DEFS = [vraagDef("vragen"), vraagDef("verzoeken"), BRIEF_DEF, DEBAT_DEF, GESPREK_DEF, PP_DEF, INITIATIEFNOTA_DEF, CONSULTATIE_DEF, AMVB_DEF, PETITIE_DEF, WOO_DEF, TOEZEGGING_DEF];
 
   window.MRDocumenten = { DEFS, vragenstellerKort, VRAAG_DEF, BRIEF_DEF, SO_SOORT, FV_SOORT, VRAAG_PAGINAS, vraagPaginaVoor };
 })();

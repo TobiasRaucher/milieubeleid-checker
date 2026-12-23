@@ -185,6 +185,9 @@
     if (tab === "documenten") return "#kerndocumenten" + location.hash.slice("#documenten".length);
     // Ramingen en Adviezen zijn sinds 20 nov 2026 samen Rapporten
     if (/^kerndocumenten\/(ramingen|advies)$/.test(pad)) return "#kerndocumenten/rapporten";
+    // een ontwerp verhuist als de consultatie sluit: een oud adres gaat naar de pagina waar het nu staat
+    const ontwerp = /^(wetgeving|amvbs|consultaties)\//.test(pad) && S.regels.ontwerp(decodeURIComponent(pad.split("/")[1]));
+    if (ontwerp) return ontwerp.tab === tab ? null : `#${ontwerp.tab}/${ontwerp.id}`;
     if (tab === "wetgeving" && pad.includes("/") && pad !== "wetgeving/wetten" && !/^wetgeving\/\d+$/.test(pad)) return "#wetgeving";
     // het dossier van een wetsvoorstel is de pagina van dat wetsvoorstel
     if (tab === "dossiers" && pad.includes("/")) { const d = S.regels.dossiers().get(decodeURIComponent(pad.split("/")[1])); if (d?.wet) return `#wetgeving/${d.nr.split("-")[0]}`; }
@@ -486,7 +489,7 @@
     // shortcut: gemeten in tekens (13 px, 1200 px breed); meet de regel zelf als er een breedte bij komt
     let tekens = 0;
     for (const d of wetten.sort((a, b) => loopt(a) - loopt(b))) { tekens += d.kort.length + 4; if (tekens > 130) break; toon.push(d); }
-    return `<p class="wp-meta themaeu"><span>EU-wetgeving</span>${toon.map((d) => `<a href="${alle}&open=${encodeURIComponent(d.id)}">${esc(d.kort)}</a>`).join("")}${wetten.length > toon.length ? `<a href="${alle}">en ${nl(wetten.length - toon.length)} meer</a>` : ""}</p>`;
+    return `<p class="wp-meta themaeu"><span>EU-wetgeving:</span>${toon.map((d) => `<a href="${alle}&open=${encodeURIComponent(d.id)}">${esc(d.kort)}</a>`).join("")}${wetten.length > toon.length ? `<a href="${alle}">Alle ${nl(wetten.length)} EU-wetten</a>` : ""}</p>`;
   }
   function themaDetail(slug) {
     const t = THEMAS.find((x) => x.slug === slug);
@@ -514,7 +517,7 @@
     const rij = tags.length > 1 ? `<div class="themarij" role="group" aria-label="Kies onderwerpen">${tags.map((x) => `<button type="button" class="chip" data-ktag="${esc(x.slug)}" aria-pressed="${gekozen.includes(x)}">${esc(x.label)}</button>`).join("")}</div>` : "";
     const kop = `${kruimel([["Onderwerpen", "#onderwerpen"]])}
       <h1>${esc(t.label)}</h1>
-      <p class="themas-intro">${esc(t.description)}</p>${themaTermen(gekozen.length ? gekozen : tags)}${rij}${themaEu(keuze, href("eu"))}`;
+      <p class="themas-intro">${esc(t.description)}</p>${themaTermen(gekozen.length ? gekozen : tags)}${rij}`;
     const naam = gekozen.length ? gekozen.map((x) => x.label).join(", ") : t.label;
     if (actief) {
       const basis = actief.def();
@@ -527,6 +530,7 @@
     // Overzicht: Net binnen en Komt eraan, zoals op de voorpagina, alleen voor deze keuze
     return `${kop}
       <div class="themaschak">${schak}</div>
+      ${themaEu(keuze, href("eu"))}
       ${ovOnder(slug, "th", `<span class="muted">Alle documenten:</span>${groepen.map((g) => `<a class="knop licht" href="${href(openen(g))}">${esc(g.naam)}</a>`).join("")}`,
         `<a class="knop licht" href="#agenda?onderwerp=${esc(slug)}">Agenda voor dit thema</a>`, keuze)}`;
   }

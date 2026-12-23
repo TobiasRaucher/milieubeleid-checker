@@ -329,6 +329,7 @@
     },
     "duurzame-economie": {
       "trefwoorden": [
+        "verantwoord ondernemen",
         "duurzaamheidsrapp",
         "duurzaam beleg",
         "groen beleg",
@@ -389,6 +390,7 @@
     },
     "verkeer": {
       "trefwoorden": [
+        "verzorgingsplaats",
         "elektrisch(e)? (auto|rij|voertuig)",
         "laadpa",
         "laadinfra",
@@ -435,6 +437,7 @@
     },
     "warmte-en-isolatie": {
       "trefwoorden": [
+        "\\bepbd", "energieprestatie",
         "\\bwarmte(?!stress)",
         "isol(at|er)",
         "aardwarmte",
@@ -459,6 +462,7 @@
     },
     "ruimtelijke-ordening": {
       "trefwoorden": [
+        "\\bbbl\\b",
         "omgevingswet",
         "omgevingsrecht",
         "ruimtelijk",
@@ -572,6 +576,7 @@
     },
     "natuur": {
       "trefwoorden": [
+        "soortenbescherm",
         "grote grazers", "biodivers",
         "\\bbos(sen)?\\b",
         "\\bbomen",
@@ -638,6 +643,7 @@
     },
     "lucht-en-gezondheid": {
       "trefwoorden": [
+        "bouwmaterieel",
         "luchtkwal",
         "fijnstof",
         "schone lucht",
@@ -671,6 +677,7 @@
     },
     "zee": {
       "trefwoorden": [
+        "verontreiniging door schepen",
         "elektroviss", "noordzee",
         "\\bvis\\b",
         "marien",

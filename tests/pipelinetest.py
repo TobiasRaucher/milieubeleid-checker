@@ -342,7 +342,7 @@ gelijk((_f["ministerie"], _f["nummers"], _f["adviezen"], _f["stappen"], _f["laat
        ("X", ["36222"], ["W17.26.00406/IV"], {"start": "2026-01-02", "bijRvS": "2026-03-04"}, "2026-03-04", False, "https://www.internetconsultatie.nl/6080"), "fiche")
 gelijk(kalender.fiche(_fiche(tk="2026-01-01"))["klaar"], True, "fiche: al bij de Kamer")
 gelijk([kalender.soort_uit_titel(t) for t in ["Wijziging Omgevingsbesluit en Omgevingsregeling", "Wijziging van Boek 5 van het Burgerlijk Wetboek (notificatieregeling)", "Subsidieregeling X op grond van de Wet Y", "Verzamelwet IenW", "Consultatiedocument lege boedel"]],
-       ["Amvb", "Wet", None, "Wet", None], "soort uit de titel in de feed")
+       ["Amvb", "Wet", "Regeling", "Wet", None], "soort uit de titel in de feed")
 gelijk([kalender.zelfde(a, b) for a, b in [
     ("Luchthavenbesluit Rotterdam", "Voorhang Luchthavenbesluit Rotterdam"),
     ("Wijziging Besluit gewasbeschermingsmiddelen en biociden (alternatieven chemische middelen)", "Ontwerpbesluit wijziging Besluit gewasbeschermingsmiddelen en biociden in verband met beoordelingsmethoden en adviestaak"),
@@ -365,8 +365,17 @@ _k = kalender.kalender([{"soort": "Wetgeving", "dossiers": [{"nummer": 36222}], 
 bron.log = _log
 for _n, _v in _oud.items():
     setattr(kalender, _n, _v)
-gelijk([(x["id"], x.get("kamerstuk"), x.get("brieven")) for x in _k], [("WGK01", "36222", None), ("ic-ob", None, []), ("WGK02", None, []), ("WGK06", None, ["B1"])],
+gelijk([(x["id"], x.get("kamerstuk"), x.get("brieven")) for x in _k], [("WGK01", "36222", None), ("ic-ob", None, []), ("WGK02", None, []), ("WGK06", None, ["B1"]), ("ic-s", None, [])],
        "kalender: gekoppeld, oud, in het Staatsblad, advies openbaar en niet relevant weg; brief en feed erbij")
+
+# een gesloten consultatie blijft staan tot de kalender hem ook heeft (titel, adres, of een lopend fiche over hetzelfde); een lange titel wijkt voor de korte
+_dicht = lambda i, titel, soort="Wet", datum="2026-12-01": {"id": "ic-" + i, "titel": titel, "opschrift": None, "soort": soort, "datum": datum}
+gelijk([x["id"] for x in kalender.gesloten([_dicht("a", "Wet a"), _dicht("b", "Wet b"), _dicht("c", "Wet c"), _dicht("d", "Regeling a", "Regeling"), _dicht("e", "Wet e", datum="2020-01-01"), _dicht("f", "Wet f"),
+                                            _dicht("g", "Wet dierwaardige veehouderij"), {"id": "WGK1", "titel": "x"}],
+                                           {"ic-a"}, {"wetb": "", "regelinga": "Regeling a", "x": "Regels dierwaardige veehouderij"}, {"c"}, "2024-01-01")], ["ic-d", "ic-f"], "gesloten consultaties")
+gelijk([x["link"] for x in kalender.niet_gekozen([_ic("Wet a", "https://x/a", start="2026-12-20"), _ic("Wet b", "https://x/b", start="2026-12-20"), _ic("Wet c", "https://x/c", start="2026-12-20"),
+                                                  _ic("Wet d", "https://x/d", start="2026-12-01"), _ic("Wet e", "https://x/E", start="2026-12-20")],
+                                                 [{"id": "ic-a", "link": "https://x/a", "titel": "z"}, {"id": "WGK1", "link": None, "titel": "Wet b"}, {"id": "WGK2", "kamerstuk": "1"}], {"kalender:ic-e"}, "2026-12-16")], ["https://x/c"], "niet gekozen consultaties")
 
 gelijk([(x["stappen"], x["datum"]) for x in _k[1:3]], [({"start": "2026-12-17", "eind": "2027-01-28"}, "2026-12-17"), ({"start": "2026-11-02", "eind": "2027-01-10"}, "2026-11-02")],
        "kalender: begin en einde van internetconsultatie.nl")

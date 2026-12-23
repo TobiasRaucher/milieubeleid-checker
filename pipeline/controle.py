@@ -17,6 +17,7 @@ from zoneinfo import ZoneInfo
 
 import unicodedata
 
+import kalender
 from kamerleden import sleutel as kamerlid_sleutel
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -31,6 +32,7 @@ MAX_UREN = 24          # langer geen nieuwe data: alarm
 MAX_DALING = 0.10      # grotere daling van een aantal in meta.json in een dag: alarm
 TERUG_DAGEN = 30       # zo ver kijken we terug voor debatten zonder samenvatting of koppeling
 BRON_DAGEN = 120       # zo lang geldt een gecontroleerde bron van een eigen mijlpaal
+CONSULTATIE_DAGEN = 7  # zo lang staat een nieuwe consultatie die niet is gekozen in het issue
 TESTS = [["node", "tests/zoektest.js"], ["node", "tests/ontwerptest.js"], ["node", "tests/regelstest.js"],
          [sys.executable, "tests/verzoektest.py"], [sys.executable, "tests/pipelinetest.py"]]
 
@@ -194,6 +196,12 @@ def main(uitvoer):
         + [(a.get("Datum"), i) for a in activiteiten if a["Status"] == "Uitgevoerd" for i in a.get("deelnemers") or []]
     leden = leden_onbekend(namen, lees("data/tk/kamerleden.json"), lees("pipeline/config.json")["startdatum"])
 
+    try:
+        consultaties = [f"{x['stappen']['start']} {netjes(x['titel'])} ({x['link']}, `kalender:ic-{kalender.ic_id(x['link'])}`)" for x in kalender.niet_gekozen(
+            kalender.open_consultaties(), lees("data/tk/kalender.json"), set(lees("data/niet-relevant.json")["sleutels"]), (nu - timedelta(days=CONSULTATIE_DAGEN)).date().isoformat())]
+    except Exception as e:  # internetconsultatie.nl is even weg: geen reden om de rest niet te controleren
+        consultaties = [f"Niet gecontroleerd: {type(e).__name__}"]
+
     urls = sorted({u for f in ("agenda", "kerndocumenten")
                    for u in re.findall(r'"(https?://[^"\s]+)"', (ROOT / f"data/{f}.json").read_text(encoding="utf-8"))})
     with ThreadPoolExecutor(4) as pool:
@@ -213,6 +221,7 @@ def main(uitvoer):
         blok("Mijlpalen: nieuwere brief, lees na en zet daarna gecontroleerd", m_nieuwer),
         blok(f"Mijlpalen: bron langer dan {BRON_DAGEN} dagen niet gecontroleerd", m_oud),
         blok("EU-wetgeving", eu),
+        blok(f"Nieuwe internetconsultaties die niet op de site staan (laatste {CONSULTATIE_DAGEN} dagen): gaat er een over milieu, voeg dan een woord toe aan kalender.trefwoorden in config.json", consultaties),
         blok("Kamerleden: naam niet herkend", leden),
         blok(f"Dode links ({len(urls)} gecontroleerd)", links("dood")),
         blok("Links die niet te controleren waren", links("onbekend")),

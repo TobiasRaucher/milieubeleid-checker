@@ -53,7 +53,7 @@
     if (i.a) return activiteit(i.a, i.sam);
     if (i.soort === "mijlpaal") return mijlpaal(i);
     if (i.soort === "plaatshouder") return null;
-    const van = i.tijd && vanNL(i.datum, i.tijd), url = `${SITE}#agenda/${i.id}`;
+    const van = i.tijd && vanNL(i.datum, i.tijd), url = SITE + (i.soort === "consultatie" ? i.url : `#agenda/${i.id}`);
     return item1({ uid: i.id, van: van || i.datum, tot: van && (i.eind ? vanNL(i.datum, i.eind) : plusUur(van, 1)), titel: naam(i.type, i.titel), tekst: [i.commissie, url], url });
   }
   // het hele bestand; items: wat activiteit(), mijlpaal() en item() teruggeven

@@ -242,6 +242,12 @@
     const knop = c.titel ? ` <button type="button" class="uitklap" aria-expanded="false" aria-label="${esc(def.knopLabel)}: ${cel.replace(/<[^>]+>/g, "").replace(/"/g, "&quot;")}">${ico("chevron")}</button>` : "";
     return `<td class="${c.tdCls || ""}">${cel}${knop}</td>`;
   }
+  // def.consultaties (soorten): achter het aantal hoeveel ervan nu open staan voor reactie, met een link; die staan op Consultaties en niet in deze tabel (Tobias, 23 dec 2026)
+  function inConsultatie(def) {
+    if (!def.consultaties || (def.adres && !def.keuze)) return ""; // niet op de pagina van een dossier of Kamerlid
+    const { CONSULTATIE_DEF, VORM } = window.MRWetgeving, n = CONSULTATIE_DEF.rijen().filter((x) => def.consultaties.includes(VORM[x.vorm]) && (!def.keuze || S.TH.alle.zaak(x).some((t) => def.keuze.includes(t)))).length;
+    return n ? `<a class="linkknop" href="#${def.keuze ? `${def.adres}?${def.vast.replace(/type=[^&]+/, "type=consultaties")}&` : "consultaties?"}soort=${def.consultaties.map(encodeURIComponent).join(",")}">${nl(n)} in consultatie</a>` : "";
+  }
   // kop: de titel, op één rij met het zoekveld; links: een schakelaar op een eigen rij onder de titel (themapagina), of met opRij naast de titel (Wetgeving, 11 dec 2026); voet: een stille regel onder de tabel
   function tabelPagina(def, kop, voet, zoekhint, links = "", opRij = false, boven = "") {
     const st = tabelStaat(def);
@@ -249,9 +255,12 @@
     // schakelaar op een eigen rij (themapagina): de schakelaar links en het zoekveld rechts op die rij (Tobias, 11 dec 2026)
     // def.soorten: een tweede schakelaar op die plek, onder die van de titelrij (EU-wetgeving)
     const rij2 = links && !opRij ? links : def.soorten, onder = rij2 ? `<div class="kopschakelaar">${rij2}</div>` : "";
-    return { html: `<div class="kopbalk"><div class="kop">${kop}</div>${naast}${onder}${werkbalk(zoekhint, st.q, "", false)}</div>
+    const tel = `<p class="small muted telregel tabeltel"><span id="wtel"></span>${inConsultatie(def)}${LIJST_LINK}<button type="button" class="linkknop" id="wcsv">Download CSV</button></p>`;
+    // met zes tabs past het zoekveld niet meer naast de titel: dan staat het op de rij van het aantal (Tobias, 23 dec 2026)
+    const telIn = naast && !onder && !boven && kolomVan(def.tab)?.paginas.length > 5;
+    return { html: `<div class="kopbalk"><div class="kop">${kop}</div>${naast}${telIn ? tel : ""}${onder}${werkbalk(zoekhint, st.q, "", false)}</div>
       ${boven}
-      <p class="small muted telregel tabeltel"><span id="wtel"></span>${LIJST_LINK}<button type="button" class="linkknop" id="wcsv">Download CSV</button></p>
+      ${telIn ? "" : tel}
       <div class="tablewrap"><table class="motietabel" data-tab="${def.tab}"><thead id="mkop">${tabelKoppen(def, st)}</thead><tbody id="mbody"></tbody></table></div>
       ${voet ? `<p class="small muted">${voet}</p>` : ""}`, bind: () => bindTabel(def, st) };
   }
@@ -405,7 +414,7 @@
   // Het menu Documenten (13 dec 2026, Tobias; app.js tekent het): vier kolommen, elk met een kleine grijze kop en al zijn pagina's eronder; een pagina is een bestaande route.
   // Dit is de enige bron voor de menuregels, de tabs van de schakelaar op de titelrij en welke regel aria-current heeft.
   const KOLOMMEN = [
-    { naam: "Wetgevingsproces", paginas: [["wetgeving/wetten", "Geldende wetten"], ["wetgeving", "Wetsvoorstellen"], ["amendementen", "Amendementen"], ["moties", "Moties"], ["amvbs", "AMvB's"]] },
+    { naam: "Wetgevingsproces", paginas: [["wetgeving/wetten", "Geldende wetten"], ["consultaties", "Consultaties"], ["wetgeving", "Wetsvoorstellen"], ["amendementen", "Amendementen"], ["moties", "Moties"], ["amvbs", "AMvB's en regelingen"]] },
     { naam: "Vanuit het kabinet", paginas: [["kerndocumenten/kabinet", "Kabinetsplannen"], ["kerndocumenten/begroting", "Begrotingen"], ["brieven", "Kamerbrieven"], ["toezeggingen", "Toezeggingen"]] },
     { naam: "Vanuit de Kamer", paginas: [["vragen", "Kamervragen"], ["verzoeken", "Commissievragen"], ["initiatiefnotas", "Initiatiefnota's"], ["kamerleden", "Kamerleden"]] },
     // Debatten en Gesprekken staan niet in het menu (Tobias, 12 dec 2026): #debatten en #gesprekken blijven bereikbaar tot ze in Agenda, Geweest opgaan

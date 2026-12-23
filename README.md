@@ -7,11 +7,11 @@ Een neutraal, actueel overzicht van Nederlands milieubeleid in de Tweede Kamer: 
 ## Wat staat erop
 
 - **Overzicht:** wat net binnenkwam en wat eraan komt.
-- **Agenda:** vergaderingen, plenaire dinsdagen, inbrengtermijnen en aangevraagde debatten, met filters op type, commissie en onderwerp.
+- **Agenda:** vergaderingen, plenaire dinsdagen, inbrengtermijnen, de laatste dag van een consultatie en aangevraagde debatten, met filters op type, commissie en onderwerp.
 - **Onderwerpen:** tien thema's met 38 onderwerpen eronder (Energie & klimaat, Industrie & circulaire economie, Mobiliteit & infrastructuur, Gebouwde omgeving, Landbouw, natuur & stikstof, Water & bodem, Lucht en gezondheid, Oceanen, Klimaatadaptatie, Sectoroverstijgend). Een onderwerp bundelt alles, uit alle dossiers.
 - **Dossiers:** de officiële Kamerstukdossiers, elk met de stukken onder één Kamerstuknummer.
 - **Documenten**, in vier groepen:
-  - *Wetgevingsproces:* geldende wetten, wetsvoorstellen (met een eigen pagina per voorstel), amendementen, moties, AMvB's;
+  - *Wetgevingsproces:* geldende wetten, open consultaties, wetsvoorstellen (met een eigen pagina per voorstel), amendementen, moties, AMvB's en regelingen;
   - *Vanuit het kabinet:* kabinetsplannen, begrotingen, Kamerbrieven (ook aan de Eerste Kamer), toezeggingen met hun termijn;
   - *Vanuit de Kamer:* Kamervragen, commissievragen, initiatiefnota's;
   - *Achtergrond en inbreng:* rapporten, position papers, rechtspraak, petities.
@@ -26,7 +26,7 @@ Welke vergaderingen en stukken meetellen bepalen de sectoren in `pipeline/config
 | Vergaderingen, wetsvoorstellen, moties, amendementen, stemmingen, Kamerbrieven, Kamervragen, commissieverzoeken, toezeggingen, begrotingen, position papers, petities | Script, automatisch, zonder AI (Tweede Kamer open data, Debat Direct) | `pipeline/fetch_tk.py` → `data/tk/` |
 | Transcripten van debatten, volledige tekst van Kamervragen en Kamerbrieven | Script, automatisch (Tweede Kamer open data, officielebekendmakingen.nl) | `pipeline/volledig.py`, `pipeline/woorden.js` → `data/tk/volledig/`, `data/tk/woorden/` |
 | Eerste Kamer-stukken, Staatsblad, AMvB's | Script, automatisch (officielebekendmakingen.nl) | `pipeline/eerstekamer.py` → `data/tk/` |
-| Ontwerpen van wetten en AMvB's, internetconsultaties | Script, automatisch (Wetgevingskalender, internetconsultatie.nl) | `pipeline/kalender.py` → `data/tk/` |
+| Ontwerpen van wetten, AMvB's en regelingen, internetconsultaties | Script, automatisch (Wetgevingskalender, internetconsultatie.nl) | `pipeline/kalender.py` → `data/tk/` |
 | Woo-besluiten van ministeries | Script, automatisch, één keer per dag (open.overheid.nl) | `pipeline/woo.py` → `data/tk/woo.json` |
 | Kamerleden met fracties en commissies | Script, automatisch, één keer per dag (Tweede Kamer open data, tweedekamer.nl) | `pipeline/kamerleden.py` → `data/tk/kamerleden.json` |
 | Oordeel van de Raad van State | Script, automatisch (Kamerstukken, Staatscourant) | `pipeline/raadvanstate.py` → `data/tk/` |

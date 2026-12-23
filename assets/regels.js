@@ -54,16 +54,19 @@
   const VOORHANG_DAGEN = 28;
   const amvbFase = (x, vandaag) => (x.ontwerp ? ontwerpFase(x, vandaag) : !x.voorhang ? "Vastgesteld" : plusDagen(x.datum, VOORHANG_DAGEN) >= vandaag ? "In voorhang" : "Voorhang voorbij");
   // fase van een ontwerp (MRRegels.maak().ontwerpen()). Zonder einddatum telt een consultatie acht weken als open; een ontwerp van
-  // internetconsultatie.nl (zonder kalender) is open zolang het daar in de lijst staat
-  const ONTWERP_FASEN = ["In consultatie", "In voorbereiding", "In voorhang", "Voorhang voorbij", "Bij Raad van State", "Advies uitgebracht"], CONSULTATIE_DAGEN = 56;
+  // internetconsultatie.nl (zonder kalender) is open zolang het daar in de lijst staat (daarna: dicht). Een regeling stelt de minister zelf vast, zonder verdere stappen
+  const ONTWERP_FASEN = ["In consultatie", "In voorbereiding", "Consultatie gesloten", "In voorhang", "Voorhang voorbij", "Bij Raad van State", "Advies uitgebracht"], CONSULTATIE_DAGEN = 56;
   function ontwerpFase(x, vandaag) {
     const s = x.stappen;
     if (s.advies) return "Advies uitgebracht";
     if (s.bijRvS) return "Bij Raad van State";
     if (x.brieven.length) return amvbFase({ voorhang: true, datum: x.brieven[0].datum }, vandaag);
     const eind = s.eind || (s.start ? plusDagen(s.start, CONSULTATIE_DAGEN) : x.kalender ? "" : vandaag);
-    return (s.start || "") <= vandaag && eind >= vandaag ? "In consultatie" : "In voorbereiding";
+    return !x.dicht && (s.start || "") <= vandaag && eind >= vandaag ? "In consultatie" : (x.vorm || x.soort) === "Regeling" ? "Consultatie gesloten" : "In voorbereiding";
   }
+  // elk ontwerp staat op één pagina (Tobias, 23 dec 2026): Consultaties zolang je kunt reageren, daarna Wetsvoorstellen of AMvB's en regelingen. x: een item uit kalender.json
+  const ontwerpHref = (x) => `#${x.tab}/${x.id}`;
+  const ontwerpTab = (x, vandaag) => (!x.brieven.length && ontwerpFase(x, vandaag) === "In consultatie" ? "consultaties" : x.soort === "Wet" ? "wetgeving" : "amvbs");
 
   // de meta onder een agendaregel (Tobias, 13 dec 2026): soort in het enkelvoud, en de waarden van het filter Commissie
   const ENKELVOUD = { "Plenaire debatten": "Plenair debat", Tweeminutendebatten: "Tweeminutendebat", Dertigledendebatten: "Dertigledendebat", Wetsbehandelingen: "Wetsbehandeling" };
@@ -595,11 +598,11 @@
       if (_eu.has(d.id)) return _eu.get(d.id);
       const noemt = euNoemt(d), bij = new Set(d.bij || []);
       const past = (x, nr) => bij.has(nr) || [x.titel, x.opschrift, x.onderwerp].some((t) => t && noemt(t));
-      const wet = (status) => (x) => ({ status, stap: wetStatus(x, vandaag), datum: x.gestartOp, tekst: /wet\b/i.test(x.citeertitel || "") ? x.citeertitel : x.titel, adres: `#wetgeving/${x.ontwerp ? x.id : x.dossiers[0]?.nummer}` });
+      const wet = (status) => (x) => ({ status, stap: wetStatus(x, vandaag), datum: x.gestartOp, tekst: /wet\b/i.test(x.citeertitel || "") ? x.citeertitel : x.titel, adres: x.ontwerp ? ontwerpHref(x) : `#wetgeving/${x.dossiers[0]?.nummer}` });
       const uit = [
         ...zaken.filter((z) => /wetgeving/i.test(z.soort) && !AFGEDAAN.includes(wetStatus(z, vandaag)) && past(z, String(z.dossiers[0]?.nummer))).map(wet(EU_STATUS[0])),
-        ...ontwerpen("Wet").filter((x) => past(x, x.id)).map(wet(EU_STATUS[1])),
-        ...ontwerpen("Amvb").filter((x) => past(x, x.id)).map((x) => ({ status: EU_STATUS[2], stap: ontwerpFase(x, vandaag).toLowerCase().replace("raad van state", "Raad van State"), datum: x.datum, tekst: x.titel, adres: `#amvbs/${x.id}` })),
+        ...alleOntwerpen().filter((x) => x.vorm === "Wet" && past(x, x.id)).map(wet(EU_STATUS[1])),
+        ...alleOntwerpen().filter((x) => x.vorm === "Amvb" && past(x, x.id)).map((x) => ({ status: EU_STATUS[2], stap: ontwerpFase(x, vandaag).toLowerCase().replace("raad van state", "Raad van State"), datum: x.datum, tekst: x.titel, adres: ontwerpHref(x) })),
         ...(d.plan || []).filter((p) => !p.datum || MRTags.sortKey(p.datum) >= vandaag).map((p) => ({ status: EU_STATUS[3], stap: "", datum: p.datum, tekst: p.tekst, adres: p.url, plan: p })),
         ...(d.standpunt ? [{ status: EU_STATUS[4], stap: "", datum: d.standpunt.datum, tekst: d.standpunt.tekst, adres: d.standpunt.url, plan: d.standpunt }] : []),
       ];
@@ -664,7 +667,7 @@
     let _ti = null;
     // De items van de Agenda. `soort` zegt wat het is; wat een soort doet (anker, voorbij, uitklappen) staat in SOORTEN in agenda.js:
     // vergadering en inbreng (met de activiteit in `a`), samenvatting (zonder activiteit), mijlpaal (data/agenda.json), vragenuur, plenair (een dinsdag),
-    // plaatshouder (een dinsdag die de Kamer nog niet heeft gepubliceerd), stemming (stemItems) en aanvraag (aangevraagd). `type` is de tekst op de site.
+    // plaatshouder (een dinsdag die de Kamer nog niet heeft gepubliceerd), consultatie (de sluitingsdatum), stemming (stemItems) en aanvraag (aangevraagd). `type` is de tekst op de site.
     function tijdlijn() {
       if (_ti) return _ti;
       const acts = (data.activiteiten || []).filter((a) => a.Datum && (a.Status === "Gepland" || a.Status === "Uitgevoerd"));
@@ -711,6 +714,9 @@
           gepland: datum >= vandaag, vragen, soort: "vragenuur", url: "" });
       }
       items.push(...plenairItems(vandaag, perDag, acts));
+      // de laatste dag om te reageren op een consultatie (Tobias, 23 dec 2026); na die dag staat het ontwerp er niet meer
+      for (const x of ontwerpen("consultaties")) if (x.stappen.eind) items.push({ id: "c-" + x.id, datum: x.stappen.eind, k: volgordeKey(x.stappen.eind), tijd: "", type: "Consultatie sluit", titel: x.titel,
+        commissie: "", ministerie: x.ministerie ? [x.ministerie] : [], tags: TH.zaak(x), onderwerpen: TH.alle.zaak(x), gepland: true, soort: "consultatie", url: ontwerpHref(x) });
       return (_ti = { vast: [...items, ...eigen.filter((i) => isDatum(i.datum))].sort(opK), vaag: eigen.filter((i) => !isDatum(i.datum)).sort(opK) });
     }
 
@@ -800,14 +806,15 @@
     // Kamerbrieven met een ontwerp in voorhang (woorden uit config.json, "voorhang"); een brief telt één keer per onderwerp en dag
     // (dezelfde brief staat soms onder twee Kamerstukken)
     let voorhangRijen = null;
-    // wetten ("Wet") en AMvB's ("Amvb") die het kabinet voorbereidt (data/tk/kalender.json), in de vorm van een zaak, zodat de tabellen ze gewoon tonen.
-    // Voorhangbrieven over hetzelfde besluit horen erbij (nieuwste eerst) en zijn dan geen eigen rij
-    const ontwerpen = (soort) => (_ontwerpen[soort] ||= maakOntwerpen(soort)).slice(), _ontwerpen = {};
-    const maakOntwerpen = (soort) => (data.kalender || []).filter((x) => x.soort === soort).map((x) => {
+    // wetten, AMvB's en regelingen (vorm "Wet", "Amvb", "Regeling") die het kabinet voorbereidt (data/tk/kalender.json), in de vorm van een zaak, zodat de tabellen
+    // ze gewoon tonen; tab: de pagina waar het ontwerp nu staat. Voorhangbrieven over hetzelfde besluit horen erbij (nieuwste eerst) en zijn dan geen eigen rij
+    let _ontwerpen = null;
+    const alleOntwerpen = () => _ontwerpen ||= (data.kalender || []).filter((x) => !x.kamerstuk).map((x) => {
       const brieven = (data.stukken || []).filter((s) => x.brieven.includes(s.id)).sort((a, b) => b.datum.localeCompare(a.datum));
       const datum = [x.datum, brieven[0]?.datum].filter(Boolean).sort().at(-1) || null;
-      return { ...x, ontwerp: true, nummer: x.id, soort: "Wetgeving", onderwerp: x.titel, indieners: [], dossiers: [], brieven, datum, gestartOp: datum };
+      return { ...x, ontwerp: true, vorm: x.soort, tab: ontwerpTab(x, data.vandaag || dagNL(new Date())), nummer: x.id, soort: "Wetgeving", onderwerp: x.titel, indieners: [], dossiers: [], brieven, datum, gestartOp: datum };
     });
+    const ontwerpen = (tab) => alleOntwerpen().filter((x) => x.tab === tab), ontwerp = (id) => alleOntwerpen().find((x) => x.id === id);
     const bijOntwerp = new Set((data.kalender || []).flatMap((x) => x.brieven || []));
     const voorhang = () => voorhangRijen ||= (() => {
       const { woorden = [], niet = [] } = (data.config || {}).voorhang || {}, ja = new RegExp(woorden.join("|"), "i"), nee = new RegExp(niet.join("|"), "i"), gezien = new Set();
@@ -818,7 +825,7 @@
       }).map((x) => ({ ...x, voorhang: true, onderwerp: (x.onderwerp || x.titel).replace(/^Voorhang\s+/i, "").replace(/^./, (c) => c.toUpperCase()) }));
     })();
 
-    return { wetStb, wetAdvies, wetActiviteiten, wetFase, wetFaseDatums, wetStatus, wetStappen, ingediendBij, motiesBij, stemStand, rijVan, dossiers, dossierHref, netBinnen, geschiedenis, samenvattingVan, kerndoc, lidVan, rolVan, neemtDeel, lidWerk, verwijzingen: verwijzingenVan, tijdlijn, stemItems, komend, aangevraagd, overzichtAct, overzichtLink, tweeminuten, voorhang, ontwerpen, euStand, euWetten };
+    return { wetStb, wetAdvies, wetActiviteiten, wetFase, wetFaseDatums, wetStatus, wetStappen, ingediendBij, motiesBij, stemStand, rijVan, dossiers, dossierHref, netBinnen, geschiedenis, samenvattingVan, kerndoc, lidVan, rolVan, neemtDeel, lidWerk, verwijzingen: verwijzingenVan, tijdlijn, stemItems, komend, aangevraagd, overzichtAct, overzichtLink, tweeminuten, voorhang, ontwerpen, ontwerp, euStand, euWetten };
   }
 
   // De weken van de Agenda ([maandag, dagen], in volgorde) als koppen: opeenvolgende weken zonder items in hetzelfde reces zijn er samen één
@@ -839,5 +846,5 @@
     return reces.naam + (begin && eind ? ` ${dag(reces.van)} t/m ${dag(reces.tot)}` : begin ? ` vanaf ${dag(reces.van)}` : eind ? ` t/m ${dag(reces.tot)}` : "");
   }
 
-  return { maak, isInbreng, EU_GROEPEN, euGroep, EU_STATUS, euNoemt, euTermijn, euHerzien, euZoektekst, comNummer, DICTUM, weekKoppen, recesNaam, amvbFase, ONTWERP_FASEN, VOORHANG_DAGEN, soortTekst, commissieWaarden, COMMISSIES_VAST, ENKELVOUD, vervaltAangehouden, naReces, recesOp, volgordeKey, opK, stemTabellen, kamerstukkenVan, plusDagen, leesDatum, inPeriode, tijdNL, actTijd, commissieNaam, tkActLink, tkPlenair, wetDelen, docDelen, verwijzingen, ANTWOORD_TERMIJN, dagenTot, VERVOLG, vervolgStand, TOEZEGGING_STATUS, toezeggingStand, vraagStand, zonderVoorletters, GEEN_ANTWOORD, isVraag, isBrief, vraagRijen, stukRij, WET_FASEN, WET_STAPPEN, AFGEDAAN };
+  return { maak, isInbreng, EU_GROEPEN, euGroep, EU_STATUS, euNoemt, euTermijn, euHerzien, euZoektekst, comNummer, DICTUM, weekKoppen, recesNaam, amvbFase, ontwerpTab, ONTWERP_FASEN, VOORHANG_DAGEN, soortTekst, commissieWaarden, COMMISSIES_VAST, ENKELVOUD, vervaltAangehouden, naReces, recesOp, volgordeKey, opK, stemTabellen, kamerstukkenVan, plusDagen, leesDatum, inPeriode, tijdNL, actTijd, commissieNaam, tkActLink, tkPlenair, wetDelen, docDelen, verwijzingen, ANTWOORD_TERMIJN, dagenTot, VERVOLG, vervolgStand, TOEZEGGING_STATUS, toezeggingStand, vraagStand, zonderVoorletters, GEEN_ANTWOORD, isVraag, isBrief, vraagRijen, stukRij, WET_FASEN, WET_STAPPEN, AFGEDAAN };
 });

@@ -41,7 +41,7 @@
   // ("Procedurevergadering Infrastructuur en Waterstaat") en zonder "Plenair" bij een plenaire vergadering (Tobias, 16 dec 2026)
   const isPlenair = (i) => i.soort === "plenair" || i.soort === "plaatshouder";
   const isPV = (i) => i.type === "Procedurevergadering";
-  const wieMeta = (i) => (isPlenair(i) ? "" : commissieWaarden(i).filter((t) => !isPV(i) || !i.titel.toLowerCase().includes(t.toLowerCase())).map((t) => `<span>${esc(t)}</span>`).join(""));
+  const wieMeta = (i) => (isPlenair(i) ? "" : i.soort === "consultatie" ? i.ministerie.map((m) => `<span>${esc(m)}</span>`).join("") : commissieWaarden(i).filter((t) => !isPV(i) || !i.titel.toLowerCase().includes(t.toLowerCase())).map((t) => `<span>${esc(t)}</span>`).join(""));
   // de soort staat al in de kolom ernaast: "Procedurevergadering commissie Klimaat en Groene Groei" wordt "Commissie Klimaat en Groene Groei"
   const titelVan = (i) => (isPV(i) ? hoofd(i.titel.replace(/^Procedurevergadering\s+(?=\S)/, "")) : i.titel);
   // Komt eraan (MRRegels komend()): ruim gevuld (KOMT_MAX); na het tekenen haalt passKomtEraan() regels weg tot de kaart niet langer is dan Net binnen.
@@ -76,7 +76,7 @@
   function agendaLi(i, slug) {
     const hier = SOORTEN[i.soort].anker?.(i);
     const titel = hier ? `<a class="ltitel" href="#agenda/${esc(hier)}${slug ? `?onderwerp=${esc(slug)}` : ""}">${esc(i.titel)}</a>`
-      : i.url ? `<a class="ltitel" href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.titel)}</a>` : `<span class="ltitel">${esc(i.titel)}</span>`;
+      : i.url ? `<a class="ltitel" href="${esc(i.url)}"${i.url.startsWith("#") ? "" : ' target="_blank" rel="noopener"'}>${esc(i.titel)}</a>` : `<span class="ltitel">${esc(i.titel)}</span>`;
     return `<li>${soortKol(i.soort === "stemming" ? soortTag(i.type) : agendaTypeTag(i.type, soortTekst(i)), i.tijd && tijdTekst(i))}${titel}<div class="regelmeta"><span class="datum">${fmtKort(i.datum)}</span>${wieMeta(i)}${i.soort === "mijlpaal" ? bronSpan(i) : ""}</div></li>`;
   }
   const NIET_GESTEMD = "nog niet gestemd";
@@ -330,16 +330,17 @@
   const rondeStand = (datum, r, nu) => (datum < VANDAAG || r.status === "Uitgevoerd" ? "voorbij" : datum > VANDAAG ? "komt" : r.eind && r.eind < tijdNL(nu) ? "voorbij" : r.tijd && r.tijd <= tijdNL(nu) ? "loopt" : "komt");
   const zaakLinkHref = (z) => (/^(Motie|Amendement)$/.test(z.soort) ? motieHref(z) : /wetgeving/i.test(z.soort) && z.dossiers?.[0] ? wetHref(z) : "");
   function plenairBlok(i, nu = new Date()) {
+    const wacht = (t) => !t && i.datum >= VANDAAG; // de Kamer heeft voor deze dag nog niets gepubliceerd
     const deel = (d) => {
       const tijden = d.rondes.map((r) => r.tijd).filter(Boolean).join(" en ");
       const links = d.rondes.filter((r) => r.video).map((r) => { const st = rondeStand(i.datum, r, nu); return `<a href="${esc(r.video)}" target="_blank" rel="noopener">${st === "loopt" ? "Live op Debat Direct" : st === "voorbij" ? "Terugkijken op Debat Direct" : "Debat Direct"}${d.rondes.length > 1 && r.tijd ? `, ${r.tijd}` : ""}</a>`; }).join("");
       let inhoud = "";
       if (d.soort === "Vragenuur") {
         const n = d.vragen.length, t = Math.max(d.aantal || 0, n);
-        inhoud = (n ? `<p class="small muted">${n} van de ${t} mondelinge vragen ${n === 1 ? "gaat" : "gaan"} over milieu</p>` : `<p class="small muted">Geen mondelinge vragen over milieu</p>`) + (n ? vragenLijst(d.vragen) : "");
+        inhoud = (n ? `<p class="small muted">${n} van de ${t} mondelinge vragen ${n === 1 ? "gaat" : "gaan"} over milieu</p>` : `<p class="small muted">${wacht(t) ? "De mondelinge vragen staan hier na het vragenuur" : "Geen mondelinge vragen over milieu"}</p>`) + (n ? vragenLijst(d.vragen) : "");
       } else if (d.soort === "Stemmingen") {
         const n = d.zaken.length, t = Math.max(d.aantal || 0, n);
-        inhoud = (n ? `<p class="small muted">${n} van de ${t} moties en amendementen volgen we op deze site</p>` : `<p class="small muted">Geen moties of amendementen over milieu</p>`) + stemLijst(d.zaken, i.gepland, "h5");
+        inhoud = (n ? `<p class="small muted">${n} van de ${t} moties en amendementen volgen we op deze site</p>` : `<p class="small muted">${wacht(t) ? "De stemmingen staan hier zodra de Kamer ze publiceert" : "Geen moties of amendementen over milieu"}</p>`) + stemLijst(d.zaken, i.gepland, "h5");
       } else if (d.soort === "Regeling van werkzaamheden") {
         const punt = (ap) => {
           const act = S.regels.overzichtAct((ap.onderwerp || "").replace(/^Toevoegen:\s*/i, "")), titel = esc((ap.onderwerp || "").replace(/:\s*$/, ""));
@@ -417,6 +418,7 @@
     vragenuur: { anker: (i) => i.id, uitklap: vragenBlok },
     plenair: { anker: (i) => i.id, klaar: (i, nu) => !!i.eind && i.eind < tijdNL(nu), komt: (i, nu) => i.datum > VANDAAG || i.tijd >= tijdNL(nu), uitklap: plenairBlok },
     plaatshouder: {},
+    consultatie: {},
     stemming: { anker: (i) => i.id, klaar: (i, nu) => !!i.tijd && i.tijd < tijdNL(nu), komt: (i, nu) => i.datum > VANDAAG || !i.tijd || i.tijd >= tijdNL(nu), uitklap: stemBlok },
   };
 
