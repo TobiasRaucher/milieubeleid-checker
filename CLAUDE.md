@@ -46,6 +46,7 @@ Naslag (lees bij de taak):
 | Alleen lopende voorstellen voor EU-wetten (EUR-Lex) | `python3 pipeline/fetch_tk.py --europa` |
 | Alleen begrotingen (Kerndocumenten) | `python3 pipeline/fetch_tk.py --begrotingen` |
 | Woorden van de volledige teksten, voor het zoeken (na `fetch_tk.py`) | `node pipeline/woorden.js` |
+| Welke teksten welke geldende wet noemen (na `fetch_tk.py`) | `node pipeline/wetteksten.js` |
 | Agendafeed `data/agenda.ics` | `node pipeline/maak_ics.js` |
 | Onderwerpen in het `<noscript>`-blok van `index.html` | `node pipeline/noscript.js` |
 | Versies `?v=<hash>` in `index.html` (na elke wijziging in `assets/`) | `node pipeline/versie.js` |
@@ -58,7 +59,7 @@ Naslag (lees bij de taak):
 | Site lokaal (poort 8765) | `preview_start` met naam `site` (`.claude/launch.json`) |
 
 De Action `.github/workflows/update.yml` draait op werkdagen elk uur van 8 tot 19 (gestart door cron-job.org, zie `agent_docs/elk-uur.md`; GitHub-schema 05:17 en 17:17 UTC als vangnet) `fetch_tk.py`,
-`maak_ics.js`, `woorden.js`, `noscript.js` en `versie.js`, en commit `data/tk`, `data/agenda.ics` en `index.html`.
+`maak_ics.js`, `woorden.js`, `wetteksten.js`, `noscript.js` en `versie.js`, en commit `data/tk`, `data/agenda.ics` en `index.html`.
 De Action `.github/workflows/controle.yml` draait op werkdagen `controle.py` (data te oud of gekrompen, tests, openstaand werk, namen die bij geen Kamerlid horen, agenda, dode links) en werkt
 het GitHub-issue met label `controle` bij; bij een alarm wordt de run rood en stuurt GitHub een mail.
 `fetch_tk.py` heeft `pypdf` nodig (voorlopige teksten uit pdf).
@@ -105,7 +106,7 @@ het GitHub-issue met label `controle` bij; bij een alarm wordt de run rood en st
 | `assets/ics.js` | De Agenda als agendabestand (.ics): "Download agenda" (`window.MRIcs`) en `data/agenda.ics` (`maak_ics.js`) | |
 | `assets/kerndocumenten.js` | Pagina Kerndocumenten en EU-wetgeving (`window.MRKerndocumenten`: `kdData`, `kerndocDef`, `kdDetail`, `EU_DEF`, `euDetail`, `begrotingscyclus`) | |
 | `assets/moties.js` | Pagina's Moties en Amendementen (`window.MRMoties`: `motieDef`, `motieDetail`, `motiePagina`) | |
-| `assets/wetgeving.js` | Pagina's Consultaties, Wetsvoorstellen, Geldende wetten en de pagina per wetsvoorstel (`window.MRWetgeving`) | |
+| `assets/wetgeving.js` | Pagina's Consultaties, Wetsvoorstellen, Geldende wetten, de pagina per wetsvoorstel en per wet (`window.MRWetgeving`) | |
 | `assets/documenten.js` | Kamervragen, Commissievragen, Kamerbrieven, Debatten, Gesprekken, Position papers, AMvB's, Petities, Woo-besluiten, Initiatiefnota's, Toezeggingen (`window.MRDocumenten`) | |
 | `assets/kamerleden.js` | Pagina Kamerleden en de pagina per Kamerlid (`window.MRKamerleden`) | |
 | `assets/dossiers.js` | Pagina's Dossiers en per Kamerstukdossier; `ONDERDELEN` en `THEMADELEN`, de tabellen in de schakelaar van een dossier en van een thema (`window.MRDossiers`) | |
@@ -121,7 +122,7 @@ het GitHub-issue met label `controle` bij; bij een alarm wordt de run rood en st
 Bij "werk de checker bij" (of "werk MilieuRadar bij"):
 
 0. Lees het issue: `gh issue list --label controle` (wat staat open, dode links, verlopen agenda-items).
-1. `git pull`, dan `python3 pipeline/fetch_tk.py` `node pipeline/maak_ics.js` en `node pipeline/woorden.js`. Controleer `data/tk/meta.json` op fouten.
+1. `git pull`, dan `python3 pipeline/fetch_tk.py` `node pipeline/maak_ics.js` , `node pipeline/woorden.js` en `node pipeline/wetteksten.js`. Controleer `data/tk/meta.json` op fouten.
 2. Zoek nieuwe debatten: activiteiten met Status `Uitgevoerd` (relevante soorten) in `data/tk/activiteiten.json`
    die nog niet in `data/debatten.json` staan (koppeling op datum + soort). Sla procedurevergaderingen over.
 3. Vat elk nieuw relevant debat samen volgens `agent_docs/samenvatten.md`. Staan er veel open, meld dan aan Tobias hoeveel.

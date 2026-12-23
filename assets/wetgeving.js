@@ -1,13 +1,13 @@
-/* MilieuRadar: Wetgeving (#wetgeving, #wetgeving/wetten, #wetgeving/<Kamerstuk>): de tabel met wetsvoorstellen, Geldende wetten en de pagina per wetsvoorstel.
+/* MilieuRadar: Wetgeving (#wetgeving, #wetgeving/wetten, #wetgeving/<Kamerstuk>, #wetgeving/wetten/<id>): de tabellen Wetsvoorstellen en Geldende wetten, de pagina per wetsvoorstel en per wet.
    Laadt na kerndocumenten.js en moties.js. */
 (function () {
   "use strict";
-  const { AFGEDAAN, DICTUM, WET_FASEN, WET_STAPPEN, amvbFase, isVraag, tkPlenair } = window.MRRegels;
-  const { S, VANDAAG, detailKader, dagKort, esc, extLink, fmtKort, gaatOverHtml, hoofd, indienerKort, isVervangen, lijstBlok, metDeel, motiesEnAmendementen, naamFractie, nl, onderwerpKlein, opsomming, stemStatus, telwoord, termijn, tagChips, uitslagPill, wetNr, wetsvoorstellenTK, zaakVanNr } = window.MRKern;
+  const { AFGEDAAN, DICTUM, WET_FASEN, WET_STAPPEN, amvbFase, isVraag, tkPlenair, wetZoeker } = window.MRRegels;
+  const { S, $, VANDAAG, deelKnoppen, detailKader, dagKort, esc, extLink, fmtKort, gaatOverHtml, hoofd, indienerKort, isVervangen, lijstBlok, load, metDeel, motiesEnAmendementen, naamFractie, nl, onderwerpKlein, opsomming, stemStatus, telwoord, stukHref, tekstHref, termijn, tagChips, uitslagPill, wetNr, wetsvoorstellenTK, zaakVanNr } = window.MRKern;
   const { docKnop, docRegel, mlinks, vulTeksten } = window.MRDocument;
-  const { kamerstukLabel, tkUrl, verwijzing, wetHref } = window.MRTags;
-  const { kdData, kdDetail, kdVerwijzing } = window.MRKerndocumenten;
-  const { kolomPagina, kruimel, leegCel, opVolgorde, tagFilter, tagKolom } = window.MRTabel;
+  const { kamerstukLabel, motieHref, tkUrl, verwijzing, wetHref } = window.MRTags;
+  const { kdData, kdVerwijzing } = window.MRKerndocumenten;
+  const { hashQuery, kolomPagina, kruimel, leegCel, opVolgorde, tagFilter, tagKolom } = window.MRTabel;
   const { motieDetail } = window.MRMoties;
   /* ---------- Wetgeving ---------- */
   // Wetsvoorstellen uit de open data van de Kamer (soort Wetgeving of Initiatiefwetgeving in de gevolgde Kamerstukdossiers).
@@ -213,8 +213,8 @@
     const K = kdData(), groepen = new Set(K.groepen.filter((g) => g.pagina === "wetgeving").map((g) => g.id));
     return {
       tab: "wetgeving/wetten", titel: "Geldende wetten", hint: "Zoek op naam of BWBR-nummer",
-      voet: "Geldende wetten die het kader vormen voor het milieubeleid; de knop in een uitgeklapte wet opent de geldende tekst op wetten.overheid.nl.",
-      geenPagina: true, verwijzing: kdVerwijzing, eenheid: "wetten", knopLabel: "Details", gedeeld: ["onderwerp"],
+      voet: "Geldende wetten die het kader vormen voor het milieubeleid. Elke wet heeft een eigen pagina met de teksten uit de Kamer die hem noemen.",
+      pagina: (d) => geldendHref(d.id), verwijzing: kdVerwijzing, eenheid: "wetten", knopLabel: "Details", gedeeld: ["onderwerp"],
       // op alfabet (Tobias, 26 nov 2026): zonder datum laat tabelVolgorde deze volgorde staan
       rijen: () => K.reeksen.filter((d) => groepen.has(d.groep)).sort((a, b) => a.titel.localeCompare(b.titel, "nl")),
       datum: () => "", sleutel: (d) => d.id,
@@ -222,13 +222,85 @@
       filters: { onderwerp: tagFilter((d, TH) => TH.kerndoc(d)) },
       kolommen: [
         { titel: true, kop: "Wet", thCls: "ond", tdCls: "ond", tekst: (d) => d.titel },
+        // de omschrijvingen (veld `wat` in data/kerndocumenten.json) gaan pas online als Tobias ze heeft gelezen
+        ...(K.reeksen.some((d) => d.wat) ? [{ kop: "Waar gaat het over", cel: (d) => esc(d.wat || "") }] : []),
         tagKolom((d, TH) => TH.kerndoc(d)),
         { kop: "Kenmerk", thCls: "rechts", tdCls: "kamerstuk rechts mono", cel: (d) => (d.kenmerk ? esc(d.kenmerk) : leegCel("Geen kenmerk")) },
       ],
-      detail: kdDetail,
+      detail: (d) => `<div data-wet="${esc(d.id)}"><p class="muted">Teksten laden</p></div>
+        ${mlinks(`<a class="knop" href="${esc(geldendHref(d.id))}">Alles over deze wet</a>`, opWetten(d))}`,
+      naOpen: (el, d) => laadWet(d).then((items) => {
+        const nieuw = items.filter((i) => !loopt(i)).slice(0, 3);
+        el.querySelector("[data-wet]").outerHTML = lopend(items) + lijstBlok("Laatst genoemd in", nieuw.map((i) => `<span class="datum">${fmtKort(i.datum)}</span> <a href="${esc(i.adres)}">${esc(i.x.onderwerp || i.x.titel)}</a>`))
+          || `<p class="muted">${NIET_GENOEMD}</p>`;
+      }),
     };
   }
-  function wetgeving() {
+
+  /* ---------- de pagina van een geldende wet (#wetgeving/wetten/<id>, Tobias, 23 dec 2026) ----------
+     Elke tekst uit de Kamer die de wet noemt, met de zin zelf: wetsvoorstellen, moties, amendementen, brieven, Kamervragen en debatten (data/tk/wetteksten/<id>.json) */
+  const NIET_GENOEMD = "Nog geen tekst op deze site noemt deze wet.";
+  const geldendHref = (id, vraag = "") => `#wetgeving/wetten/${encodeURIComponent(id)}${vraag}`;
+  const opWetten = (d) => extLink(d.url, "Op wetten.overheid.nl");
+  const _wetTeksten = new Map(); // id -> de items, als ze geladen zijn
+  const laadWet = async (d) => {
+    if (!_wetTeksten.has(d.id)) {
+      const zoek = wetZoeker([d]);
+      _wetTeksten.set(d.id, S.regels.wetTeksten(await load(`data/tk/wetteksten/${encodeURIComponent(d.id)}.json`, [])).map((i) => ({ ...i, adres: wetTekstAdres(i, zoek),
+        ongecorrigeerd: S.data.transcripten?.debatten?.[i.x.a?.Nummer]?.versie === "Ongecorrigeerd", citaten: citaten(i.zinnen, zoek) })));
+    }
+    return _wetTeksten.get(d.id);
+  };
+  // naar de eigen pagina van de tekst, met de wet al in het zoekveld zoals hij in de volledige tekst staat (soms alleen de afkorting)
+  function wetTekstAdres(i, zoek) {
+    const [zin] = i.zinnen[0] || [], naam = zin && zin.slice(...zoek(zin)[0]);
+    if (i.bron === "zaak" && i.param !== "wetten") return motieHref(i.x);
+    if (i.bron === "zaak") return wetHref(i.x);
+    if (i.bron === "ontwerp") return `#${i.x.tab}/${encodeURIComponent(i.x.id)}`;
+    if (i.bron === "debat") return naam ? tekstHref(`#debatten/${encodeURIComponent(i.x.a.Nummer)}`, naam) : `#agenda/${encodeURIComponent(i.x.id)}`;
+    const rij = stukHref(i.x).replace("?open=", "/");
+    return naam ? tekstHref(rij, naam) : rij;
+  }
+  // "minister van Klimaat en Groene Groei, viceminister-president": alleen het ambt
+  const citaat = ([zin, wie, rol], zoek) => {
+    let pos = 0, html = "";
+    for (const [van, tot] of zoek(zin)) { html += `${esc(zin.slice(pos, van))}<b>${esc(zin.slice(van, tot))}</b>`; pos = tot; }
+    return `<p class="wetzin">${wie ? `<span class="muted">${esc(wie)}${rol ? ` (${esc(rol.replace(/, viceminister-president$/, ""))})` : ""}:</span> ` : ""}“${html}${esc(zin.slice(pos))}”</p>`;
+  };
+  const citaten = (zinnen, zoek) => (zinnen.length ? citaat(zinnen[0], zoek) : "") + (zinnen.length > 1
+    ? `<details class="meer"><summary>Nog ${telwoord(zinnen.length - 1, "passage", "passages")}</summary>${zinnen.slice(1).map((z) => citaat(z, zoek)).join("")}</details>` : "");
+  // wetsvoorstellen zonder uitslag met de wet in hun titel
+  const loopt = (i) => i.param === "wetten" && i.titel && !AFGEDAAN.includes(S.regels.wetStatus(i.x, VANDAAG));
+  const LOPEND_ZICHTBAAR = 3;
+  function lopend(items) {
+    const l = items.filter(loopt).map((i) => `<a href="${esc(i.adres)}">${esc(wetTekst(i.x))}</a> <span class="muted">${esc(S.regels.wetStatus(i.x, VANDAAG))}</span>`), rest = l.slice(LOPEND_ZICHTBAAR);
+    return lijstBlok("Wetsvoorstellen in behandeling", [...l.slice(0, LOPEND_ZICHTBAAR), ...(rest.length ? [`<details class="meer"><summary>Nog ${telwoord(rest.length, "wetsvoorstel", "wetsvoorstellen")}</summary><ul class="mstappen">${rest.map((r) => `<li>${r}</li>`).join("")}</ul></details>`] : [])]);
+  }
+  const WET_DELEN = [["wetten", "Wetsvoorstellen"], ["moties", "Moties"], ["amendementen", "Amendementen"], ["kamerbrieven", "Kamerbrieven"], ["kamervragen", "Kamervragen"], ["debatten", "Debatten"]];
+  let _focusTitel = false; // na een klik op "Alleen in de titel" blijft de focus op die knop
+  function geldendeWetPagina(id, tijdlijn) {
+    const d = kdData().reeksen.find((x) => x.groep === "wet" && x.id === id), terug = kruimel([["Documenten"], ["Geldende wetten", "#wetgeving/wetten"]]);
+    if (!d) return `${terug}<h1>Wet niet gevonden</h1><p>Deze wet staat niet tussen de geldende wetten op deze site.</p>`;
+    const kop = (items) => `${terug}
+      <h1 class="wp-titel">${esc(d.titel)}</h1>
+      ${d.wat ? `<p class="themas-intro">${esc(d.wat)}</p>` : ""}
+      <p class="wp-meta"><span class="mono">${esc(d.kenmerk)}</span>${opWetten(d)}${tagChips(S.TH.kerndoc(d))}${deelKnoppen(geldendHref(id), kdVerwijzing(d))}</p>
+      ${items && items.some(loopt) ? detailKader(lopend(items)) : ""}`;
+    const titel = () => { document.title = `${d.titel} · Geldende wetten · milieuradar`; }, items = _wetTeksten.get(id);
+    if (!items) return { html: `${kop()}<p class="muted">Teksten laden</p>`, bind: () => { titel(); const hier = location.hash; laadWet(d).then(() => { if (location.hash === hier) window.MRKern.naar(hier); }); } };
+    if (!items.length) return { html: `${kop(items)}<p>${NIET_GENOEMD}</p>`, bind: titel };
+    const q = hashQuery(), delen = WET_DELEN.filter(([p]) => items.some((i) => i.param === p)), deel = delen.find(([p]) => p === (q.type || [])[0])?.[0], alleenTitel = !!q.titel;
+    const hier = items.filter((i) => !deel || i.param === deel), inTitel = hier.filter((i) => i.titel);
+    const adres = (p, t) => geldendHref(id, p || t ? `?${[p && `type=${p}`, t && "titel=1"].filter(Boolean).join("&")}` : "");
+    const schak = `<nav class="schakelaar" aria-label="Onderdelen van deze wet">${[["", "Alles"], ...delen].map(([p, l]) => `<a href="${esc(adres(p, alleenTitel))}"${p === (deel || "") ? ' aria-current="page"' : ""}>${l}</a>`).join("")}</nav>
+      <button type="button" class="chip" id="wettitel" aria-pressed="${alleenTitel}"${inTitel.length || alleenTitel ? "" : " disabled"}>Alleen in de titel <span class="n">${nl(inTitel.length)}</span></button>`;
+    const v = tijdlijn(kop(items), schak, { items: alleenTitel ? inTitel : hier });
+    return { html: `${v.html}<p class="small muted">Teksten op deze site die deze wet noemen. De volledige tekst van debatten, Kamervragen en brieven doorzoeken we vanaf november 2025; bijlagen en memories van toelichting niet.</p>`,
+      bind: () => { v.bind(); titel(); $("#wettitel").addEventListener("click", () => { _focusTitel = true; window.MRKern.naar(adres(deel, !alleenTitel)); }); if (_focusTitel) { _focusTitel = false; $("#wettitel").focus(); } } };
+  }
+  function wetgeving(tijdlijn) {
+    const wet = /^wetgeving\/wetten\/(.+)$/.exec(location.hash.slice(1).split("?")[0]);
+    if (wet) return geldendeWetPagina(decodeURIComponent(wet[1]), tijdlijn);
     const los = /^wetgeving\/(\d+)$/.exec(location.hash.slice(1).split("?")[0]);
     if (los) return wetPagina(los[1]);
     if (location.hash.slice(1).split("?")[0] === "wetgeving/wetten") return kolomPagina(wettenDef());

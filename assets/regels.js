@@ -162,7 +162,7 @@
     const geldendeWet = (naam) => wetten.find((d) => [d.titel, ...(d.alias || [])].some((x) => x.toLowerCase() === naam.toLowerCase()));
     const uit = [], gehad = new Set(), // elke wet één keer
        voeg = (i, n, href, waar) => { if (n > i && !uit.some((x) => i < x[1] && n > x[0])) uit.push([i, n, href, waar]); };
-    const wet = (i, naam) => { const g = geldendeWet(naam); if (g && gehad.has(g.id)) return; if (g) gehad.add(g.id); voeg(i, i + naam.length, g && `#wetgeving/wetten?open=${encodeURIComponent(g.id)}`, "Geldende wetten"); };
+    const wet = (i, naam) => { const g = geldendeWet(naam); if (g && gehad.has(g.id)) return; if (g) gehad.add(g.id); voeg(i, i + naam.length, g && `#wetgeving/wetten/${encodeURIComponent(g.id)}`, "Geldende wetten"); };
     // na "wijziging van (de)" en "en van de": het rijtje wetten; een bekende naam mag een komma of "en" bevatten
     const bekend = wetten.flatMap((d) => [d.titel, ...(d.alias || [])]).sort((a, b) => b.length - a.length);
     for (const s of t.matchAll(/(?:wijziging (?:van )?|en van |\) en )(?:de |het )?/gi)) {
@@ -239,6 +239,21 @@
     const naam = new RegExp(`(?<![\\wë])(?:${[d.titel.replace(/ \(.*$/, ""), ...(d.alias || [])].map(veilig).join("|")})(?![\\wë])`, "i");
     const nr = nummers.length && new RegExp(`(?<![\\d/])(?:${nummers.join("|")})(?!\\d)`), afk = (d.afkorting || "").length >= 3 && new RegExp(`(?<![\\wë])${veilig(d.afkorting)}(?![\\wë])`);
     return (titel) => { const t = (titel || "").replace(EU_STAART, ""); return naam.test(t) || !!(nr && nr.test(t)) || !!(afk && afk.test(t)); };
+  }
+  // waar een tekst een geldende wet noemt (Tobias, 23 dec 2026; pipeline/wetteksten.js en de pagina per wet): [begin, eind, id]. Hele woorden, de langste naam eerst
+  // ("Aanvullingswet bodem Omgevingswet" is niet de Omgevingswet), afkortingen precies zo geschreven. Niet de klimaatwet van de EU of een ander land.
+  const WET_ELDERS = /(?:\b(?:europese|eu|deense|duitse|schotse|britse|franse|spaanse|zweedse|finse|ierse|noorse|belgische|vlaamse)[- ](?:\w+ )?)$/i;
+  function wetZoeker(wetten) {
+    const namen = wetten.flatMap((d) => [d.titel, ...(d.alias || [])].map((n) => [n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/\s+/g, "\\s+"), "i", d.id]).concat(d.afkorting ? [[d.afkorting, "", d.id]] : []))
+      .sort((a, b) => b[0].length - a[0].length).map(([n, i, id]) => [new RegExp(`(?<![\\wë-])${n}(?![\\wë]|\\.[A-Z])`, "g" + i), id]);
+    return (t) => {
+      const uit = [];
+      for (const [re, id] of namen) for (const m of t.matchAll(re)) {
+        const van = m.index, tot = van + m[0].length;
+        if (!uit.some((x) => van < x[1] && tot > x[0]) && !WET_ELDERS.test(t.slice(Math.max(0, van - 30), van))) uit.push([van, tot, id]);
+      }
+      return uit.sort((a, b) => a[0] - b[0]);
+    };
   }
   // "52025PC0981" -> "COM(2025) 981"
   const comNummer = (celex) => celex.replace(/^5(\d{4})PC0*(\d+).*$/, "COM($1) $2");
@@ -583,6 +598,17 @@
       return uit;
     })()).get(id);
 
+    // de teksten die een geldende wet noemen (data/tk/wetteksten/<id>.json, pipeline/wetteksten.js), nieuwste eerst. param: het onderdeel op de pagina van de wet
+    const wetTeksten = (lijst) => {
+      const van = { zaak: new Map(zaken.map((z) => [z.nummer, z])), stuk: new Map((data.stukken || []).map((x) => [x.id, x])), debat: new Map(tijdlijn().vast.filter((i) => i.a).map((i) => [i.a.Nummer, i])) };
+      return lijst.map((r) => {
+        const x = r.soort === "ontwerp" ? ontwerp(r.id) : van[r.soort].get(r.id);
+        if (!x) return null;
+        const param = r.soort === "debat" ? "debatten" : r.soort === "stuk" ? rijVan(x)[0] : { Motie: "moties", Amendement: "amendementen" }[x.soort] || "wetten";
+        return { soort: "Wettekst", param, bron: r.soort, x, datum: String((r.soort === "stuk" || r.soort === "debat" ? x.datum : x.gestartOp) || "").slice(0, 10), titel: !!r.titel, zinnen: r.zinnen };
+      }).filter((i) => i && i.datum).sort((a, b) => b.datum.localeCompare(a.datum));
+    };
+
     // de kerndocumenten (data/kerndocumenten.json plus begrotingen, rapporten en stukken): één keer; reeksen = de nieuwste editie per reeks.
     // Voor "Gaat over": de wetten uit groep "wet", de documenten uit de groepen met een eigen tab (zonder pagina)
     let _kd = null;
@@ -825,7 +851,7 @@
       }).map((x) => ({ ...x, voorhang: true, onderwerp: (x.onderwerp || x.titel).replace(/^Voorhang\s+/i, "").replace(/^./, (c) => c.toUpperCase()) }));
     })();
 
-    return { wetStb, wetAdvies, wetActiviteiten, wetFase, wetFaseDatums, wetStatus, wetStappen, ingediendBij, motiesBij, stemStand, rijVan, dossiers, dossierHref, netBinnen, geschiedenis, samenvattingVan, kerndoc, lidVan, rolVan, neemtDeel, lidWerk, verwijzingen: verwijzingenVan, tijdlijn, stemItems, komend, aangevraagd, overzichtAct, overzichtLink, tweeminuten, voorhang, ontwerpen, ontwerp, euStand, euWetten };
+    return { wetStb, wetAdvies, wetActiviteiten, wetFase, wetFaseDatums, wetStatus, wetStappen, ingediendBij, motiesBij, stemStand, rijVan, dossiers, dossierHref, netBinnen, geschiedenis, samenvattingVan, kerndoc, lidVan, rolVan, neemtDeel, lidWerk, verwijzingen: verwijzingenVan, tijdlijn, stemItems, komend, aangevraagd, overzichtAct, overzichtLink, tweeminuten, voorhang, ontwerpen, ontwerp, wetTeksten, euStand, euWetten };
   }
 
   // De weken van de Agenda ([maandag, dagen], in volgorde) als koppen: opeenvolgende weken zonder items in hetzelfde reces zijn er samen één
@@ -846,5 +872,5 @@
     return reces.naam + (begin && eind ? ` ${dag(reces.van)} t/m ${dag(reces.tot)}` : begin ? ` vanaf ${dag(reces.van)}` : eind ? ` t/m ${dag(reces.tot)}` : "");
   }
 
-  return { maak, isInbreng, EU_GROEPEN, euGroep, EU_STATUS, euNoemt, euTermijn, euHerzien, euZoektekst, comNummer, DICTUM, weekKoppen, recesNaam, amvbFase, ontwerpTab, ONTWERP_FASEN, VOORHANG_DAGEN, soortTekst, commissieWaarden, COMMISSIES_VAST, ENKELVOUD, vervaltAangehouden, naReces, recesOp, volgordeKey, opK, stemTabellen, kamerstukkenVan, plusDagen, leesDatum, inPeriode, tijdNL, actTijd, commissieNaam, tkActLink, tkPlenair, wetDelen, docDelen, verwijzingen, ANTWOORD_TERMIJN, dagenTot, VERVOLG, vervolgStand, TOEZEGGING_STATUS, toezeggingStand, vraagStand, zonderVoorletters, GEEN_ANTWOORD, isVraag, isBrief, vraagRijen, stukRij, WET_FASEN, WET_STAPPEN, AFGEDAAN };
+  return { maak, isInbreng, EU_GROEPEN, euGroep, EU_STATUS, euNoemt, euTermijn, euHerzien, euZoektekst, comNummer, DICTUM, weekKoppen, recesNaam, amvbFase, ontwerpTab, wetZoeker, ONTWERP_FASEN, VOORHANG_DAGEN, soortTekst, commissieWaarden, COMMISSIES_VAST, ENKELVOUD, vervaltAangehouden, naReces, recesOp, volgordeKey, opK, stemTabellen, kamerstukkenVan, plusDagen, leesDatum, inPeriode, tijdNL, actTijd, commissieNaam, tkActLink, tkPlenair, wetDelen, docDelen, verwijzingen, ANTWOORD_TERMIJN, dagenTot, VERVOLG, vervolgStand, TOEZEGGING_STATUS, toezeggingStand, vraagStand, zonderVoorletters, GEEN_ANTWOORD, isVraag, isBrief, vraagRijen, stukRij, WET_FASEN, WET_STAPPEN, AFGEDAAN };
 });

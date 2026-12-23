@@ -292,7 +292,7 @@
         add({
           id: "kerndoc:" + k.id, cat: "kerndocumenten", menu: "kerndocumenten", soort: MRTags.kerndocSoort(k), datum: k.datum, titel: k.titel,
           tekst: k.groep === "eu" ? MRRegels.euZoektekst(k, D.europa) : j([k.soort, k.afkorting, k.kenmerk, k.document, k.uitgever, k.documentSoort]), personen: "",
-          link: k.groep === "eu" ? `#kerndocumenten/eu?open=${encodeURIComponent(k.id)}` : k.url, extern: k.groep !== "eu", tags: TH && TH.kerndoc(k),
+          link: k.groep === "eu" ? `#kerndocumenten/eu?open=${encodeURIComponent(k.id)}` : k.groep === "wet" ? `#wetgeving/wetten/${encodeURIComponent(k.id)}` : k.url, extern: k.groep !== "eu" && k.groep !== "wet", tags: TH && TH.kerndoc(k),
         });
       }
     }

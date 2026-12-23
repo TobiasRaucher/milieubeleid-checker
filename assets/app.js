@@ -188,7 +188,7 @@
     // een ontwerp verhuist als de consultatie sluit: een oud adres gaat naar de pagina waar het nu staat
     const ontwerp = /^(wetgeving|amvbs|consultaties)\//.test(pad) && S.regels.ontwerp(decodeURIComponent(pad.split("/")[1]));
     if (ontwerp) return ontwerp.tab === tab ? null : `#${ontwerp.tab}/${ontwerp.id}`;
-    if (tab === "wetgeving" && pad.includes("/") && pad !== "wetgeving/wetten" && !/^wetgeving\/\d+$/.test(pad)) return "#wetgeving";
+    if (tab === "wetgeving" && pad.includes("/") && !/^wetgeving\/(\d+|wetten(\/.+)?)$/.test(pad)) return "#wetgeving";
     // het dossier van een wetsvoorstel is de pagina van dat wetsvoorstel
     if (tab === "dossiers" && pad.includes("/")) { const d = S.regels.dossiers().get(decodeURIComponent(pad.split("/")[1])); if (d?.wet) return `#wetgeving/${d.nr.split("-")[0]}`; }
     if (tab === "fracties") return "#agenda?terugblik=1";
@@ -214,7 +214,7 @@
     onderwerpen: { view: onderwerpenPagina, eigenPad: true, titel: (sub) => (sub ? `${S.T.thema(sub)?.label || "Onderwerp niet gevonden"} · Onderwerpen` : "Onderwerpen") },
     dossiers: { view: () => dossiersPagina(tijdlijnPagina), eigenPad: true, titel: (sub) => { const d = sub && S.regels.dossiers().get(decodeURIComponent(sub)); return sub ? `${d ? d.titel : "Dossier niet gevonden"} · Dossiers` : "Dossiers"; } },
     agenda: { view: agenda, titel: "Agenda", eigenPad: true },
-    wetgeving: docPagina(wetgeving, (sub) => (/^\d+$/.test(sub) ? `Kamerstuk ${sub} · Wetsvoorstellen` : sub === "wetten" ? "Geldende wetten" : "Wetsvoorstellen")),
+    wetgeving: docPagina(() => wetgeving(tijdlijnPagina), (sub) => (/^\d+$/.test(sub) ? `Kamerstuk ${sub} · Wetsvoorstellen` : sub === "wetten" ? "Geldende wetten" : "Wetsvoorstellen")),
     moties: docPagina(moties, (sub) => motieTitel(sub, "Moties")),
     amendementen: docPagina(moties, (sub) => motieTitel(sub, "Amendementen")),
     kerndocumenten: docPagina(kerndocumentenPagina, "Kerndocumenten"),
@@ -238,7 +238,7 @@
     {
       // alle documentpagina's vallen onder het menu Documenten; de menuregel van de pagina krijgt aria-current
       const navTab = pagina.doc ? "documenten" : pagina.tab || tab;
-      const menuSub = tab === "kerndocumenten" ? `kerndocumenten/${kdGroep()}` : pad === "wetgeving/wetten" ? pad : tab;
+      const menuSub = tab === "kerndocumenten" ? `kerndocumenten/${kdGroep()}` : pad.startsWith("wetgeving/wetten") ? "wetgeving/wetten" : tab;
       document.querySelectorAll("nav.tabs > a[data-tab], nav.tabs > .tab-menu").forEach((a) => a.classList.toggle("active", a.dataset.tab === navTab));
       document.querySelectorAll("nav.tabs > a[data-tab], nav.tabs .tab-lijst a[data-sub]").forEach((a) => {
         if (a.dataset.sub ? a.dataset.sub === menuSub : a.dataset.tab === navTab) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
@@ -335,15 +335,19 @@
     // met de eerstvolgende stemming zolang die nog moet komen (Tobias, 11 dec 2026)
     Ingediend: ({ zaken, bij, datum, param, n, mede }, slug) => klapLi(param, datum, feedMeta(esc(ingediendNaam(bij))) + feedMeta(standTekst(stemmingOp(zaken))), `${aantal(param, n)} ${mede ? "mede ingediend" : "ingediend"}`, motieBlok(zaken, param, slug, stemmingOp(zaken))),
     // brieven en antwoorden: welke bewindspersoon (Tobias, 16 dec 2026). Kamervragen: aan welk ministerie, en wie ze stelde (achternaam en fractie, zoals in de tabel)
-    Stuk: ({ stuk: x, datum, mede }, slug) => {
+    Stuk: ({ stuk: x, datum, mede, adres }, slug) => {
       const dossier = (x.dossiers || [])[0], antwoord = /^Antwoord/.test(x.soort);
       const wie = isVraag(x) ? feedMeta(vragenstellerKort({ indieners: x.indieners || [] }))
         : feedMeta(x.ondertekenaar && `${esc((x.functie || "").split(" ")[0])} ${esc(MRTags.achternaam(x.ondertekenaar))}`)
           + feedMeta(dossier && `<span class="mono">${esc(x.kamerstuk || dossier.nummer)}</span> ${esc(dossier.titel || "")}`);
       // Kamervragen "aan KGG", Kamerbrieven en antwoorden "van KGG" (Tobias, 11 dec 2026)
       const richting = isVraag(x) ? "aan " : antwoord || x.soort === "Brief regering" ? "van " : "";
-      return feedLi(antwoord ? "Antwoord" : stukSoort(x), datum, feedMeta(x.ministerie ? richting + minKort(x.ministerie) : "ministerie onbekend") + wie + feedMeta(mede && "Medeindiener"), x.onderwerp || x.titel, stukHref(x, slug));
+      return feedLi(antwoord ? "Antwoord" : stukSoort(x), datum, feedMeta(x.ministerie ? richting + minKort(x.ministerie) : "ministerie onbekend") + wie + feedMeta(mede && "Medeindiener"), x.onderwerp || x.titel, adres || stukHref(x, slug));
     },
+    // op de pagina van een geldende wet (wetgeving.js): de regel van het stuk zelf, met de zinnen die de wet noemen eronder
+    Wettekst: ({ bron, x, datum, adres, citaten, ongecorrigeerd }) => (bron === "stuk" ? NET_HTML.Stuk({ stuk: x, datum, adres })
+      : bron === "debat" ? feedLi(x.type, datum, feedMeta(esc(x.commissie)) + feedMeta(ongecorrigeerd && "ongecorrigeerd transcript"), x.titel, adres)
+      : feedLi(/^(Motie|Amendement)$/.test(x.soort) ? x.soort : "Wetsvoorstel", datum, feedMeta(uitslagPill(/^(Motie|Amendement)$/.test(x.soort) ? x.uitslag : S.regels.wetStatus(x, VANDAAG))) + feedMeta(x.indieners?.length ? indienerKort(x) : "Regering"), /^(Motie|Amendement)$/.test(x.soort) ? onderwerpZin(x) : x.titel || x.onderwerp, adres)).replace(/<\/li>$/, `${citaten}</li>`),
     // de vier soorten hieronder staan alleen in de tijdlijn (S.regels.geschiedenis)
     Vergadering: ({ vergadering: i, datum }, slug) => feedLi(i.type, datum, feedMeta(esc(i.commissie)) + feedMeta(i.samHier && "Met samenvatting"), i.titel, `#agenda/${encodeURIComponent(i.id)}${slug ? `?onderwerp=${esc(slug)}` : ""}`),
     Wetstemming: ({ zaak: z, datum }) => feedLi("Wetsvoorstel", datum, feedMeta(uitslagPill(z.uitslag)) + telling(z.stemtelling) + kamerstukMeta(z), z.titel || z.onderwerp, wetHref(z)),
@@ -374,7 +378,7 @@
   // _tijdlijnTot: per adres hoeveel regels er staan, zodat terug na "Toon meer" op dezelfde plek uitkomt.
   const TIJDLIJN_STAP = 50, _tijdlijnTot = new Map();
   function tijdlijnPagina(kop, schak, filter, slug = "") {
-    const alle = S.regels.geschiedenis(VANDAAG, filter), adres = location.hash;
+    const alle = filter.items || S.regels.geschiedenis(VANDAAG, filter), adres = location.hash;
     let tot = _tijdlijnTot.get(adres) || TIJDLIJN_STAP;
     const regels = (van, tot) => alle.slice(van, tot).map((i, n) => (i.datum === alle[van + n - 1]?.datum ? "" : `<li class="dagkop">${dagKop(i.datum)}</li>`) + NET_HTML[i.soort](i, slug)).join("");
     const over = () => `${nl(alle.length - tot)} over`;

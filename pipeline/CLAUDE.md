@@ -204,6 +204,13 @@ Elk met het hoofddocument (memorie van toelichting of jaarverslag) met `zaak`, `
 
 - `amvbs()`: Staatsblad via `sru()` (`w.publicatienaam==Staatsblad AND dt.date>=<startdatum>`), alleen titels die met "Besluit van" beginnen (geen wetten of koninklijke besluiten) en met een sectortrefwoord in de titel. Velden: `id` (bv. `stb-2026-401`), `datum`, `titel`, `onderwerp` en `besluit` (`amvb_delen()`: wat na "houdende" of "tot" komt, zonder KetenID; de eerste gewijzigde Besluit-naam), `sectoren`, `link`.
 
+## Welke teksten welke wet noemen (`data/tk/wetteksten/<id>.json`, sinds 23 dec 2026, `wetteksten.js`)
+
+- `node pipeline/wetteksten.js` (vijf seconden, geen netwerk) zoekt de geldende wetten (`data/kerndocumenten.json`, groep `wet`: titel, `alias`, `afkorting`) in titels, `teksten.json` en `volledig/`,
+  en bewaart de zin zelf (hoogstens 320 tekens), met spreker en fractie bij een debat. Eén bestand per wet; de site laadt het pas op de pagina van die wet.
+- `wetZoeker()` in `assets/regels.js` herkent een wet: hele namen, de langste eerst (Drinkwaterwet is geen Waterwet), afkortingen precies zo geschreven, niet "Europese klimaatwet". Een wet te weinig gevonden: `alias` of `afkorting` erbij.
+- Niet doorzocht: bijlagen, memories van toelichting en teksten van vóór november 2025 (daarvan alleen de titel).
+
 ## Wetgevingskalender en internetconsultaties (`data/tk/kalender.json`, stap 15b, sinds 22 dec 2026, `kalender.py`)
 
 Twee soorten items in één lijst: met `kamerstuk` (de consultatie bij een gevolgd wetsvoorstel) en zonder (ontwerpen van wetten, AMvB's en regelingen, `soort` Wet, Amvb of Regeling).

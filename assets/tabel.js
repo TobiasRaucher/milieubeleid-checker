@@ -276,7 +276,7 @@
   const itemHref = (def, z) => (def.pagina ? def.pagina(z) : `#${def.tab}${def.geenPagina ? "?open=" : "/"}${encodeURIComponent(def.sleutel(z))}`);
   // de details van een rij met "Gaat over" bovenaan (wetten, EU-recht, kerndocumenten in de titel), uit de platte titel van de rij (`tekst` van de titelkolom)
   function rijDetail(def, z) {
-    const kol = def.kolommen.find((c) => c.titel), go = gaatOverHtml(S.regels.verwijzingen(hoofd(kol.tekst(z)), `#${def.tab}?open=${encodeURIComponent(def.sleutel(z))}`));
+    const kol = def.kolommen.find((c) => c.titel), go = gaatOverHtml(S.regels.verwijzingen(hoofd(kol.tekst(z)), itemHref(def, z)));
     return metDeel(detailKader(go + def.detail(z)), itemHref(def, z), def.verwijzing(z));
   }
   // eigen pagina van een rij (#<tab>/<sleutel>) voor wie de site niet kent: titel, datum, thema's, wat het is, de details
@@ -379,6 +379,7 @@
         d.innerHTML = `<td colspan="${n}">${rijDetail(def, z)}</td>`;
         tr.after(d);
         vulTeksten(d);
+        def.naOpen?.(d, z);
       }
       tr.classList.toggle("open", !open);
       tr.querySelector("button.uitklap").setAttribute("aria-expanded", String(!open));

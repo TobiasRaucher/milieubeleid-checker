@@ -319,7 +319,7 @@ const data = { zaken: lees("data/tk/zaken.json"), activiteiten: lees("data/tk/ac
 {
   const celexVan = (t) => R.wetDelen(t, [{ id: "wm", titel: "Wet milieubeheer" }]).map((d) => d[2].replace(/.*CELEX:/, ""));
   is(celexVan("Wijziging van de Wet milieubeheer ter uitvoering van Verordening (EG) nr. 1907/2006, Verordening (EU) nr. 168/2013, richtlijn 2018/2002 en Richtlijn 98/70/EG"),
-    ["#wetgeving/wetten?open=wm", "32006R1907", "32013R0168", "32018L2002", "31998L0070"], "wetDelen en CELEX");
+    ["#wetgeving/wetten/wm", "32006R1907", "32013R0168", "32018L2002", "31998L0070"], "wetDelen en CELEX");
 }
 // EU-wetgeving: welke titel een EU-wet noemt, de termijn in de tabel, lopende voorstellen, en de link in "Gaat over" naar de eigen rij
 {
@@ -452,11 +452,11 @@ is(R.vervaltAangehouden({ uitslag: "aangenomen", besluiten: [] }), "", "niet aan
 {
   const reeksen = { wetten: [{ id: "wm", groep: "wet", titel: "Wet milieubeheer" }], docs: [{ id: "kev-2026", groep: "rapporten", titel: "Klimaat- en Energieverkenning 2026", afkorting: "KEV" }] };
   const v = (t, zelf) => R.verwijzingen(t, reeksen, zelf).map((x) => [x.tekst, x.adres, x.extern]);
-  is(v("Wijziging van de Wet milieubeheer"), [["Wet milieubeheer", "#wetgeving/wetten?open=wm", false]], "verwijzingen wet");
+  is(v("Wijziging van de Wet milieubeheer"), [["Wet milieubeheer", "#wetgeving/wetten/wm", false]], "verwijzingen wet");
   is(v("Wijziging van de Wet milieubeheer en Verordening (EU) 2018/1999").map((x) => [x[0], x[2]]), [["Wet milieubeheer", false], ["Verordening (EU) 2018/1999", true]], "verwijzingen EU-recht extern, op volgorde");
   is(v("Brief over de KEV 2026"), [["KEV 2026", "#kerndocumenten/rapporten?open=kev-2026", false]], "verwijzingen kerndocument");
   is(v("Wijziging van de Wet milieubeheer en de Wet milieubeheer").length, 1, "verwijzingen: elk adres één keer");
-  is(v("Wijziging van de Wet milieubeheer", "#wetgeving/wetten?open=wm"), [], "verwijzingen: zelf overgeslagen");
+  is(v("Wijziging van de Wet milieubeheer", "#wetgeving/wetten/wm"), [], "verwijzingen: zelf overgeslagen");
   is(v("Een titel zonder verwijzing"), [], "verwijzingen: niets");
 }
 
@@ -470,6 +470,15 @@ is(R.vervaltAangehouden({ uitslag: "aangenomen", besluiten: [] }), "", "niet aan
   const r = R.maak({ config, stukken: [brief("A", "2026-12-10"), brief("B", "2026-12-11")], zaken: [], activiteiten: [], stemmingen: {}, kalender: [
     { id: "WGK1", soort: "Amvb", titel: "Besluit A", stappen: { eind: "2026-01-01" }, datum: "2026-01-01", brieven: ["A"] }, { id: "WGK2", kamerstuk: "36000", stappen: { start: "2025-01-01", eind: "2025-02-01" }, link: "u" }] });
   is([r.ontwerpen("amvbs").map((x) => [x.id, x.datum, x.brieven.length]), r.ontwerpen("wetgeving"), r.voorhang().map((x) => x.id)], [[["WGK1", "2026-12-10", 1]], [], ["B"]], "ontwerpen en voorhang");
+  // de wetten in een tekst: hele namen, de langste eerst, afkortingen precies zo geschreven, niet de klimaatwet van de EU of een ander land
+  const wz = R.wetZoeker([{ id: "ww", titel: "Waterwet" }, { id: "dw", titel: "Drinkwaterwet" }, { id: "kw", titel: "Klimaatwet" }, { id: "ow", titel: "Omgevingswet" }, { id: "ab", titel: "Aanvullingswet bodem Omgevingswet" }, { id: "wm", titel: "Wet milieubeheer", afkorting: "Wm" }]);
+  const wie = (t) => wz(t).map((x) => x[2]).join();
+  is(["de Drinkwaterwet", "Waterwet en Drinkwaterwet", "de Europese klimaatwet", "de klimaatwet", "Nederlandse en Europese Klimaatwet, de Klimaatwet", "de Aanvullingswet bodem Omgevingswet", "artikel 8.40 Wm", "WM of wm", "Wm.B. Jansen", "Wet  milieubeheer"].map(wie),
+    ["dw", "ww,dw", "", "kw", "kw", "ab", "wm", "", "", "wm"], "wetZoeker");
+  const { genoemd } = require("../pipeline/wetteksten.js"), lang = `Dit is ${"heel ".repeat(100)}lang, met de Klimaatwet erin, en ${"nog ".repeat(100)}meer.`;
+  is([...genoemd([["Volgens art. 2 van de Klimaatwet mag dit. Dat weet iedereen! De Klimaatwet en de Klimaatwet.", "De heer X", "PVV"]], wz)], [["kw", [["Volgens art. 2 van de Klimaatwet mag dit.", "De heer X", "PVV"], ["De Klimaatwet en de Klimaatwet.", "De heer X", "PVV"]]]], "genoemd: de zin met de wet, met spreker");
+  const [kort] = genoemd([[lang]], wz).get("kw")[0];
+  is([kort.length < 330, kort.includes("Klimaatwet"), kort.startsWith("… "), kort.endsWith(" …")], [true, true, true, true], "genoemd: een lange zin afgekapt rond de wet");
   // elk ontwerp staat op één pagina: Consultaties tot en met de laatste dag, daarna de pagina van zijn soort; de sluiting staat op de Agenda zolang hij open is
   const o = (id, soort, eind, rest = {}) => ({ id, soort, titel: id, stappen: { start: "2026-12-01", eind }, datum: "2026-12-01", brieven: [], ...rest });
   const q = R.maak({ config, stukken: [], zaken: [], activiteiten: [], stemmingen: {}, debatten: [], agenda: [], vandaag: "2026-12-23", kalender: [o("w1", "Wet", "2026-12-23"), o("w2", "Wet", "2026-12-22"), o("a1", "Amvb", "2027-01-01"), o("a2", "Amvb", "2026-12-22"),

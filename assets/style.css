@@ -357,6 +357,7 @@ button.tchip[aria-pressed="true"] { background: var(--accent); border-color: var
 .kopbalk > .kopschakelaar ~ .werkbalk { flex: 1 1 0; min-width: 240px; margin-top: var(--ruimte-kop); } /* themapagina: het zoekveld neemt de rest van de rij, tot 400; zo past de rij ook bij een langere schakelaar (11 dec 2026) */
 .kopschakelaar ~ .werkbalk input[type=search] { flex: 0 1 400px; width: auto; }
 .wp-meta.themaeu { margin: var(--ruimte-kop) 0 0; } /* EU-wetgeving op een themapagina: één regel, even ver onder de tags als de tags onder de termen */
+.themaschak > .chip { margin-left: var(--s-16); vertical-align: middle; } /* "Alleen in de titel" op de pagina van een wet */
 .themaschak { margin-top: var(--ruimte-kop); } /* Overzicht van een thema: de schakelaar even ver onder de termen als op de tabbladen */
 .kopbalk ~ #agendawrap { margin-top: var(--ruimte-kop); }
 .kopbalk > .actieve-filters { flex-basis: 100%; order: 1; margin: var(--ruimte-kop) 0 0; } /* geen ondermarge: de tabel eronder geeft de 16 */
@@ -882,6 +883,8 @@ ul.zook li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px;
 .zsug-titel mark { background: none; color: inherit; font-weight: 600; text-decoration: underline 2px var(--accent); text-underline-offset: 2px; }
 .zsug-alle { margin-top: 4px; border-top: 1px solid var(--line); border-radius: 0 0 var(--r-binnen) var(--r-binnen); font-size: var(--t-13); line-height: 20px; color: var(--muted); }
 .zoeklijst .ztitel { font-weight: 500; font-size: var(--t-16); }
+.wetzin { max-width: var(--leesbreedte); margin: 4px 0 0; } /* de zin die een wet noemt, op de pagina van die wet */
+details.meer .wetzin { margin-top: 8px; font-size: var(--t-16); line-height: 24px; color: var(--ink); }
 .zoeklijst .zfrag { font-size: var(--t-13); line-height: 20px; color: var(--muted); margin-top: 2px; }
 /* volledige tekst op de pagina van een debat, Kamervraag of brief (22 dec 2026; volledigBlok() in document.js): links wie of welke vraag, rechts de tekst */
 .vt > .kopbalk > h2 { flex: 1 1 320px; margin-bottom: 0; }

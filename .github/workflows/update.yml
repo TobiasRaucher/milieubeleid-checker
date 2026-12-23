@@ -40,6 +40,8 @@ jobs:
         run: node pipeline/maak_ics.js
       - name: Woorden van de volledige teksten voor de zoekfunctie
         run: node pipeline/woorden.js
+      - name: Welke teksten welke wet noemen
+        run: node pipeline/wetteksten.js
       # index.html (onderwerpenlijst en versies) pas maken op de nieuwste main: tijdens het ophalen (9 minuten) kan er iets zijn gepusht
       - name: Wijzigingen opslaan
         run: |
