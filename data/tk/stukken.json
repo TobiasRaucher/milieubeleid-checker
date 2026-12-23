@@ -2910,6 +2910,51 @@
   "link": "https://zoek.officielebekendmakingen.nl/kst-1286989.html"
  },
  {
+  "id": "2026D65035",
+  "docId": "05b56f63-ac49-4042-9e91-6ee0035f8966",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-10",
+  "titel": "Vaststelling van de begrotingsstaten van Volkshuisvesting en Ruimtelijke Ordening (XXII) voor het jaar 2027",
+  "onderwerp": "Appreciatie amendement van de leden Klaver en Dassen over aanvullende middelen voor de verduurzaming van huizen, via het SPUK Lokale Aanpak Isolatie (Kamerstuk 37020-XXII-51)",
+  "zaak": "2026Z28078",
+  "ministerie": "Volkshuisvesting en Ruimtelijke Ordening",
+  "ondertekenaar": "E. Boekholt-O’Sullivan",
+  "functie": "minister van Volkshuisvesting en Ruimtelijke Ordening",
+  "kamerstuk": "37020-XXII-61",
+  "dossiers": [
+   {
+    "nummer": 37020,
+    "toevoeging": "XXII",
+    "titel": "Vaststelling van de begrotingsstaten van Volkshuisvesting en Ruimtelijke Ordening (XXII) voor het jaar 2027"
+   }
+  ],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28078&did=2026D65035",
+  "bijlagen": [
+   {
+    "id": "2026D65036",
+    "titel": "Beslisnota bij Kamerbrief over appreciatie amendement van de leden Klaver en Dassen over aanvullende middelen voor de verduurzaming van huizen, via het SPUK Lokale Aanpak Isolatie (Kamerstuk 37020-XXII-51)",
+    "bestand": "PDF",
+    "docId": "a23ec6a1-fd69-41c2-9982-72fe82e78e36",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65036"
+   }
+  ],
+  "besluiten": [
+   {
+    "datum": "2026-12-15",
+    "activiteit": "2026A02045",
+    "commissie": "VRO",
+    "teksten": [
+     "Betrokken bij de stemming over het amendement (Kamerstuk 37020-XXII-51) op 10 december 2026.",
+     "Ter informatie."
+    ]
+   }
+  ]
+ },
+ {
   "id": "2026D65384",
   "docId": "758ee0ee-dd54-4faf-9923-c39545aa7d88",
   "bestand": "DOCX",
@@ -3259,45 +3304,6 @@
   ],
   "publicatie": "kv-tk-2026Z28148",
   "volledig": true
- },
- {
-  "id": "2026D65035",
-  "docId": "05b56f63-ac49-4042-9e91-6ee0035f8966",
-  "bestand": "DOCX",
-  "soort": "Brief regering",
-  "datum": "2026-12-10",
-  "titel": null,
-  "onderwerp": "Appreciatie amendement van de leden Klaver en Dassen over aanvullende middelen voor de verduurzaming van huizen, via het SPUK Lokale Aanpak Isolatie (Kamerstuk 37020-XXII-51)",
-  "zaak": "2026Z28078",
-  "ministerie": "Volkshuisvesting en Ruimtelijke Ordening",
-  "ondertekenaar": "E. Boekholt-O’Sullivan",
-  "functie": "minister van Volkshuisvesting en Ruimtelijke Ordening",
-  "kamerstuk": null,
-  "dossiers": [],
-  "sectoren": [
-   "klimaat-energie"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28078&did=2026D65035",
-  "bijlagen": [
-   {
-    "id": "2026D65036",
-    "titel": "Beslisnota bij Kamerbrief over appreciatie amendement van de leden Klaver en Dassen over aanvullende middelen voor de verduurzaming van huizen, via het SPUK Lokale Aanpak Isolatie (Kamerstuk 37020-XXII-51)",
-    "bestand": "PDF",
-    "docId": "a23ec6a1-fd69-41c2-9982-72fe82e78e36",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65036"
-   }
-  ],
-  "besluiten": [
-   {
-    "datum": "2026-12-15",
-    "activiteit": "2026A02045",
-    "commissie": "VRO",
-    "teksten": [
-     "Betrokken bij de stemming over het amendement (Kamerstuk 37020-XXII-51) op 10 december 2026.",
-     "Ter informatie."
-    ]
-   }
-  ]
  },
  {
   "id": "2026D65380",
