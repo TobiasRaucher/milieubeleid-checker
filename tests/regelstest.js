@@ -13,6 +13,11 @@ is(T.korteTitel({ onderwerp: "Wijziging van de Energiewet" }), "Wijziging van de
 is(T.kamerstuk({ nummer: 21501, toevoeging: "33" }), "21501-33", "kamerstuk");
 is(["GroenLinks-PvdA", "gl-pvda", "Lid Omtzigt", "PVV (fractie)"].map(T.fractie), ["PRO", "PRO", "Omtzigt", "PVV"], "fractie");
 
+// periode in een tabel: getypte datums, en rijen met een volle, vage of geen datum
+is(["1 sep 2026", " 01 September 2026", "3 mrt 2026", "3 maart 2026", "1-9-2026", "1/9/2026", "2026-09-01", "29 feb 2028"].map(R.leesDatum), ["2026-09-01", "2026-09-01", "2026-03-03", "2026-03-03", "2026-09-01", "2026-09-01", "2026-09-01", "2028-02-29"], "leesDatum");
+is(["31 feb 2026", "1 sep", "0-9-2026", "1-13-2026", "1 foo 2026", "2026-02-30", "x", ""].map(R.leesDatum), Array(8).fill(""), "leesDatum: geen bestaande dag");
+is([["2026-09-01", "2026-09-01", "2026-10-31"], ["2026-10-31T23:00:00", "2026-09-01", "2026-10-31"], ["2026-11-01", "2026-09-01", "2026-10-31"], ["2026-08-31", "2026-09-01", ""], ["2027-01-01", "2026-09-01", ""], ["2020-01-01", "", "2026-10-31"], ["2024-09", "2024-09-15", "2024-09-20"], ["", "2026-09-01", ""], ["", "", ""]].map((x) => R.inPeriode(...x)), [true, true, false, false, true, true, true, false, true], "inPeriode");
+
 // Kamerleden: dezelfde persoon op voorletters en achternaam (zelfde paren in tests/pipelinetest.py), rollen, fractie van toen
 is(["C.A. (Chris) Jansen", "I. Kostić", "S.C. Kröger, fungerend voorzitter van de vaste commissie", "J.M. Zwinkels woordvoerder", "D.J.G. Graus,"].map(T.lidSleutel), ["c.a. jansen", "i. kostic", "s.c. kroger", "j.m. zwinkels", "d.j.g. graus"], "lidSleutel");
 {

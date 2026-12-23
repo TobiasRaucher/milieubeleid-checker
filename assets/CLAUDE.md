@@ -81,8 +81,10 @@ Filters, zoekterm en volgorde staan in de URL. Regels: DESIGN.md, "Tables".
 - Titel en zoekveld op één rij, geen ondertitel (sinds 23 nov 2026). Filters zitten in de kolomkoppen (sinds 23 nov 2026):
   `tabelKoppen()` zet `th.kopf[data-f]`, `tekenWerkbalk()` vult daar de `details.facet` (met trechter); op Agenda staan ze
   in de werkbalk (`#wfacetten`, `werkbalk(…, metFacetten)`). Actieve filters als chips onder de titelrij
-  (`bindWerkbalk()`; filteren met `pastFilters()`). De kop wordt alleen bij sorteren opnieuw getekend, zodat een open
+  (`bindWerkbalk()`; filteren met `pastFilters()`). De kop wordt niet opnieuw getekend, zodat een open
   menu blijft staan. Alleen Datum sorteert.
+- Datum is een menu (23 dec 2026, Tobias; `datumMenu()` in `tabel.js`): volgorde, periode en snelkeuzes, in elke tabel met een kolom `datum: true`. In het adres `van=2026-09-01&tot=2026-10-31`
+  (`leesDatum()` en `inPeriode()` in `regels.js`); de schakelaar neemt de periode mee. Het menu wordt één keer opgebouwd en daarna bijgewerkt: opnieuw tekenen verliest de focus en een klik vlak na het typen.
 - Na zoeken of filteren meldt een verborgen statusregel het aantal resultaten aan schermlezers (`meldAantal()`, ook op Agenda).
 - Lange tabellen (vanaf 100 rijen, gemiddeld 5 per maand) krijgen een kop per maand (`tr.maand`, `perMaand` in `bindTabel()`); themacel: hooguit twee
   plus "+n", alles bij muis op de cel (`tagCel()`).
@@ -102,7 +104,7 @@ Filters, zoekterm en volgorde staan in de URL. Regels: DESIGN.md, "Tables".
   Schrijf nooit "niet uitgevoerd": dat zegt een ontbrekende brief niet. De verwijzing noemt het ontbreken van een brief niet meer (Tobias, 22 dec 2026).
 - Filters in de werkbalk: Onderwerp, Uitslag, Vervolg, Appreciatie en Indiener (meerdere keuzes). Een rij zonder onderwerp heet
   "Geen onderwerp". Indiener telt alle indieners; GroenLinks-PvdA telt als PRO (`FRACTIE_ALIAS`).
-- Alleen Datum sorteert (pijltje rechts van het woord); uitzondering: Debatten op Kamerleden. Het zoekveld zoekt ook op Kamerstuknummer; elk woord moet voorkomen, in elke volgorde, zonder accenten (`bevatWoorden()` in `tags.js`, voor alle lijsten en Agenda, 22 dec 2026).
+- Alleen Datum sorteert (in het menu van de kolomkop); uitzondering: Debatten op Kamerleden. Het zoekveld zoekt ook op Kamerstuknummer; elk woord moet voorkomen, in elke volgorde, zonder accenten (`bevatWoorden()` in `tags.js`, voor alle lijsten en Agenda, 22 dec 2026).
 - "Op tweedekamer.nl" in de details (`tkUrl`, via het D-nummer; zonder D-nummer een zoeklink op het zaaknummer).
 - Uitgeklapte rij (`motieDetail()`): indiendatum en indieners; links (`.md-raster`, vanaf 1080 breed; 22 dec 2026) de tekst, de knoppen, "Vervolg" en "Hoort bij", rechts alleen de stemming (`stemmingBlok()`: balk met voor groen en tegen rood, voor links en tegen rechts met zetels, fracties op alfabet, uit
   `besluiten[].stemmen`; een fractie die voor én tegen stemde staat in beide met "(verdeeld)"; bij een hoofdelijke stemming telt elke regel als één zetel); "Hoort bij" (`hoortBij()`: wetsvoorstel op de site, "Ingediend bij" met link naar `#agenda/a-<nummer>` (bij een

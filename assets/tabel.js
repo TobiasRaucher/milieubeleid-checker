@@ -7,6 +7,7 @@
   const { S, $, esc, nl, hoofd, ico, uniek, VANDAAG, fmtKort, fmtDatum, grensIndex, GRENS_LABEL, tagChip, tagChips, gaatOverHtml, detailKader, metDeel, LIJST_LINK, download } = window.MRKern;
   const { bindVolledig, volledigBlok, vulTeksten } = window.MRDocument;
   const { fractie, bevatWoorden } = window.MRTags;
+  const { plusDagen, leesDatum, inPeriode } = window.MRRegels;
   const nlSort = new Intl.Collator("nl", { sensitivity: "base" });
   // vaste volgorde in een filtermenu; onbekende waarden achteraan
   const opVolgorde = (vast) => (vs) => [...vast.filter((v) => vs.has(v)), ...[...vs].filter((v) => !vast.includes(v)).sort(nlSort.compare)];
@@ -42,9 +43,12 @@
   const plek = (v) => { if (!v) return 1e4; const t = S.T.thema(v); return S.T.thema(t.thema).volgorde * 100 + (isThema(v) ? 0 : 1 + t.volgorde); };
   const tagFilter = (van) => onderwerpFilter((z) => van(z, S.TH), (z) => van(z, S.TH.alle));
 
+  const datumKolom = (def) => def.kolommen?.find((c) => c.datum);
   function tabelStaat(def) {
     const q = hashQuery();
     const st = { q: (q.q || []).join(","), richting: (q.volgorde || [])[0] === "oud" ? "asc" : "desc", open: q.open || [] };
+    // van en tot: de periode uit het menu van Datum, als JJJJ-MM-DD of leeg
+    for (const k of ["van", "tot"]) st[k] = datumKolom(def) ? leesDatum((q[k] || [])[0] || "") : "";
     for (const k of Object.keys(def.filters)) st[k] = q[k] || [];
     st.sorteer = def.kolommen?.find((c) => c.waarde && c.sorteer === (q.volgorde || [])[0])?.sorteer || "";
     return st;
@@ -53,6 +57,7 @@
     const p = [];
     for (const k of Object.keys(def.filters)) if (st[k].length && (!alleen || alleen.includes(k))) p.push(`${k}=${st[k].map(encodeURIComponent).join(",")}`);
     if (st.q.trim()) p.push(`q=${encodeURIComponent(st.q.trim())}`);
+    for (const k of ["van", "tot"]) if (st[k]) p.push(`${k}=${st[k]}`);
     if (st.richting === "asc") p.push("volgorde=oud");
     if (!alleen && st.sorteer) p.push(`volgorde=${st.sorteer}`);
     // opengeklapte rijen staan in het adres, zodat een link naar een motie of brief opengeklapt opent (niet in de schakelaarlinks)
@@ -66,6 +71,7 @@
     // verborgen: { filter, waarde }: zulke rijen alleen tonen als dat filter een keuze heeft (vervangen amendementen)
     const v = def.verborgen;
     if (v && behalve !== v.filter && !(st[v.filter] || []).length && def.filters[v.filter].waarden(z).includes(v.waarde)) return false;
+    if (behalve !== "datum" && (st.van || st.tot) && !inPeriode(def.datum(z), st.van, st.tot)) return false;
     return pastFilters(def.filters, st, z, behalve);
   }
 
@@ -88,6 +94,7 @@
     clearTimeout(_meldTimer);
     _meldTimer = setTimeout(() => { el.textContent = n ? `${nl(n)} ${n === 1 ? "resultaat" : "resultaten"}` : "Geen resultaten met deze filters"; }, 400);
   }
+  const periodeTekst = ({ van, tot }) => (van && tot ? `${fmtKort(van)} t/m ${fmtKort(tot)}` : van ? `Vanaf ${fmtKort(van)}` : tot ? `Tot en met ${fmtKort(tot)}` : "");
   // w: { filters, st, rijen, past(rij, behalve), zoek(q), zet(k, waarden), wis() }
   function tekenWerkbalk(w) {
     const fe = $("#wfacetten") || $("#mkop"), ae = $("#wactief");
@@ -109,6 +116,8 @@
     else for (const e of Object.entries(w.filters)) { const th = fe.querySelector(`th[data-f="${e[0]}"]`); if (th) th.innerHTML = facet(e); }
     const chips = Object.entries(w.filters).flatMap(([k, f]) => w.st[k].map((v) =>
       `<button type="button" class="chip actief" data-rm="${k}" data-v="${esc(v)}" aria-label="Filter ${f.tekst(v).replace(/<[^>]+>/g, "")} wissen">${f.tekst(v)}${ico("x")}</button>`));
+    const periode = periodeTekst(w.st);
+    if (periode) chips.push(`<button type="button" class="chip actief" data-wisperiode aria-label="Periode ${periode} wissen">${periode}${ico("x")}</button>`);
     ae.innerHTML = chips.length ? `${chips.join("")}<button type="button" class="linkknop" data-wis>Alles wissen</button>` : "";
     ae.hidden = !chips.length;
     // een menu dat open bleef bij opnieuw tekenen komt niet opnieuw binnen; daarna mag het weer vervagen bij sluiten
@@ -140,10 +149,11 @@
     ae.addEventListener("click", (e) => {
       const b = e.target.closest("[data-rm]");
       if (b) w.zet(b.dataset.rm, w.st[b.dataset.rm].filter((x) => x !== b.dataset.v));
+      else if (e.target.closest("[data-wisperiode]")) { w.st.tot = ""; w.zet("van", ""); }
       else if (e.target.closest("[data-wis]")) { w.wis(); veld.focus(); }
     });
   }
-  const tabelGefilterd = (def, st) => !!st.q.trim() || Object.keys(def.filters).some((k) => st[k].length);
+  const tabelGefilterd = (def, st) => !!(st.q.trim() || st.van || st.tot) || Object.keys(def.filters).some((k) => st[k].length);
   // alleen de datum sorteert: nieuwste of oudste eerst; zonder datum altijd onderaan, bij gelijke datum op sleutel
   // een tabel zonder datum (Kamerleden) staat in de volgorde van rijen(), of op een kolom met `sorteer` en `waarde`, hoogste eerst
   const tabelVolgorde = (def, { richting, sorteer }) => (a, b) => {
@@ -155,11 +165,72 @@
   // de onderwerpen waartoe de tabel is beperkt: door de themapagina (def.keuze) of het filter. Alleen dan kan een kolom met `sorteer` sorteren
   const keuzeVan = (def, st) => def.keuze || st.onderwerp || [];
   const sorteerKop = (def, c, st) => (keuzeVan(def, st).length ? `<button type="button" class="sorteer${st.sorteer === c.sorteer ? " actief" : ""}" data-sort="${c.sorteer}" aria-label="${esc(c.kop)}: ${st.sorteer === c.sorteer ? "hoogste eerst; klik voor alfabetisch" : "klik voor hoogste eerst"}">${esc(c.kop)}${st.sorteer === c.sorteer ? ico("pijlneer") : ""}</button>` : esc(c.kop));
+  // De kop van de datumkolom is een menu (Tobias, 23 dec 2026): volgorde, een periode (twee getypte datums of hele maanden, met hun aantal) en snelkeuzes.
+  // Het wordt één keer opgebouwd en daarna bijgewerkt: opnieuw tekenen verliest de focus en een klik vlak na het typen.
+  const SNEL = [["Afgelopen maand", plusDagen(VANDAAG, -30)], ["3 maanden", plusDagen(VANDAAG, -91)], ["Dit jaar", `${VANDAAG.slice(0, 4)}-01-01`]];
+  function datumMenu(def, st, rijen, toepassen) {
+    const th = $("#mkop th[data-periode]");
+    if (!th) return () => {};
+    const kop = datumKolom(def).kop, dagen = rijen.map((z) => (def.datum(z) || "").slice(0, 10)).filter(Boolean).sort(), eerste = dagen[0] || VANDAAG, laatste = dagen.at(-1) || VANDAAG;
+    const naarJaar = (d) => Math.min(Math.max(+d.slice(0, 4), +eerste.slice(0, 4)), +laatste.slice(0, 4));
+    let jaar = naarJaar(st.tot || st.van || laatste), tweede = false; // tweede: de volgende maand maakt van de gekozen maand een periode
+    th.innerHTML = `<details class="facet" data-f="datum"><summary></summary>
+      <div class="facet-menu periode" role="group" aria-label="${esc(kop)}: volgorde en periode">
+        <div class="schakelaar" role="group" aria-label="Volgorde"><button type="button" data-v="desc">Nieuwste eerst</button><button type="button" data-v="asc">Oudste eerst</button></div>
+        <div class="pvelden"><label for="pvan">Van</label><label for="ptot">Tot en met</label>
+          <input id="pvan" data-k="van" autocomplete="off" placeholder="${esc(fmtKort(eerste))}" aria-describedby="pfout"><input id="ptot" data-k="tot" autocomplete="off" placeholder="${esc(fmtKort(laatste))}" aria-describedby="pfout">
+          <p id="pfout" role="alert"></p></div>
+        <div><div class="pjaar"><button type="button" data-j="-1" aria-label="Vorig jaar">${ico("vorige")}</button><span aria-live="polite"></span><button type="button" data-j="1" aria-label="Volgend jaar">${ico("volgende")}</button></div>
+          <div class="pmaanden">${Array.from({ length: 12 }, (_, i) => `<button type="button" data-m="${i + 1}">${fmtKort(`2026-${String(i + 1).padStart(2, "0")}-01`).split(" ")[1]}<span class="n"></span></button>`).join("")}</div></div>
+        <div class="psnel">${SNEL.map(([t], i) => `<button type="button" class="chip" data-s="${i}">${t}</button>`).join("")}</div>
+      </div></details>`;
+    const alle = (sel) => [...th.querySelectorAll(sel)], velden = alle("input"), pijlen = alle("[data-j]");
+    const teken = () => {
+      const asc = st.richting === "asc", aan = !!(st.van || st.tot);
+      th.setAttribute("aria-sort", asc ? "ascending" : "descending");
+      th.querySelector("summary").innerHTML = `${esc(kop)}${ico(asc ? "pijlop" : "pijlneer")}<span class="sr-only">, ${asc ? "oudste" : "nieuwste"} eerst</span>${aan ? `<span class="facet-n sr-only">, ${periodeTekst(st)}</span>` : ""}`;
+      alle("[data-v]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.v === st.richting)));
+      velden.forEach((v) => { v.value = st[v.dataset.k] ? fmtKort(st[v.dataset.k]) : ""; v.removeAttribute("aria-invalid"); });
+      $("#pfout").textContent = "";
+      th.querySelector(".pjaar span").textContent = jaar;
+      pijlen[0].disabled = jaar <= +eerste.slice(0, 4);
+      pijlen[1].disabled = jaar >= +laatste.slice(0, 4);
+      const tel = new Map(), begin = (st.van || eerste).slice(0, 7), eind = (st.tot || laatste).slice(0, 7);
+      for (const z of rijen) if (tabelPast(def, st, z, "datum")) { const m = (def.datum(z) || "").slice(0, 7); tel.set(m, (tel.get(m) || 0) + 1); }
+      alle("[data-m]").forEach((b) => {
+        const m = `${jaar}-${b.dataset.m.padStart(2, "0")}`, n = tel.get(m) || 0, uit = m < eerste.slice(0, 7) || m > laatste.slice(0, 7), gekozen = aan && m >= begin && m <= eind;
+        b.disabled = uit;
+        b.className = gekozen ? ["in", m === begin && "begin", m === eind && "eind"].filter(Boolean).join(" ") : "";
+        b.setAttribute("aria-pressed", String(gekozen));
+        b.setAttribute("aria-label", `${fmtDatum(m)}, ${nl(n)} ${def.eenheid}`);
+        b.lastChild.textContent = uit ? "" : nl(n);
+      });
+      alle("[data-s]").forEach((b) => b.setAttribute("aria-pressed", String(st.van === SNEL[b.dataset.s][1] && st.tot === VANDAAG)));
+    };
+    const zet = (van, tot, volgt = false) => { [st.van, st.tot] = van && tot && van > tot ? [tot, van] : [van, tot]; tweede = volgt; toepassen(); };
+    th.addEventListener("click", (e) => {
+      const { v, j, m, s } = e.target.closest("button")?.dataset || {};
+      if (v) { st.richting = v; toepassen(); }
+      if (j) { jaar += +j; teken(); if (e.target.closest("button").disabled) pijlen.find((p) => !p.disabled)?.focus(); }
+      if (m) {
+        const van = `${jaar}-${m.padStart(2, "0")}-01`, tot = new Date(Date.UTC(jaar, m, 0)).toISOString().slice(0, 10);
+        if (tweede && st.van && st.tot) zet(van < st.van ? van : st.van, tot > st.tot ? tot : st.tot); else zet(van, tot, true);
+      }
+      if (s) { jaar = naarJaar(VANDAAG); if (e.target.closest("button").getAttribute("aria-pressed") === "true") zet("", ""); else zet(SNEL[s][1], VANDAAG); }
+    });
+    th.addEventListener("change", (e) => {
+      const k = e.target.dataset.k, d = leesDatum(e.target.value);
+      if (e.target.value.trim() && !d) { e.target.setAttribute("aria-invalid", "true"); $("#pfout").textContent = "Schrijf een datum als 1 sep 2026 of 1-9-2026"; return; }
+      if (d) jaar = naarJaar(d);
+      zet(k === "van" ? d : st.van, k === "tot" ? d : st.tot);
+    });
+    th.querySelector("details").addEventListener("toggle", () => { tweede = false; });
+    return teken;
+  }
   function tabelKoppen(def, st) {
-    const asc = st.richting === "asc";
     return `<tr>${def.kolommen.map((c) => {
       if (c.filter) return `<th class="kopf" data-f="${c.filter}">${esc(def.filters[c.filter].label)}</th>`;
-      if (c.datum) return `<th class="rechts dkop" aria-sort="${asc ? "ascending" : "descending"}"><button type="button" class="sorteer actief" data-sort="datum" aria-label="${esc(c.kop)}, ${asc ? "oudste" : "nieuwste"} eerst; klik om om te draaien">${esc(c.kop)}${ico(asc ? "pijlop" : "pijlneer")}</button></th>`;
+      if (c.datum) return `<th class="kopf" data-periode>${esc(c.kop)}</th>`;
       if (c.sorteer) return `<th class="dkop" data-sorteer="${c.sorteer}">${sorteerKop(def, c, st)}</th>`;
       return `<th class="${c.thCls || ""}">${c.kop}</th>`;
     }).join("")}</tr>`;
@@ -232,7 +303,7 @@
     // lange lijsten krijgen een kop per maand, tenzij bijna elke rij een eigen maand heeft (Wetgeving)
     // def.groep(rij): de naam van de groep waar een rij onder staat, in plaats van de maand (EU-wetgeving op een themapagina); rijen() staat dan al op groep
     const perMaand = def.datum && !def.groep && alle.length >= 100 && alle.length >= 5 * uniek(alle.map((z) => (def.datum(z) || "").slice(0, 7))).length;
-    const wisAlles = () => { st.q = ""; $("#wq").value = ""; for (const k of Object.keys(def.filters)) st[k] = []; toepassen(); };
+    const wisAlles = () => { st.q = ""; $("#wq").value = ""; st.van = st.tot = ""; for (const k of Object.keys(def.filters)) st[k] = []; toepassen(); };
     const w = { filters: def.filters, st, rijen: alle, past: (z, behalve) => tabelPast(def, st, z, behalve),
       zoek: (q) => { st.q = q; toepassen(); }, zet: (k, vs) => { st[k] = vs; toepassen(); }, wis: () => wisAlles() };
 
@@ -250,7 +321,7 @@
       const q = tabelQuery(def, st);
       history.replaceState(null, "", `#${def.adres || def.tab}${def.vast ? `?${def.vast}${q ? "&" + q.slice(1) : ""}` : q}`);
     };
-    let klaar = false;
+    let klaar = false, tekenDatum = null;
     const toepassen = () => {
       // def.opKeuze(onderwerpen): de getallen in de rijen tellen alleen die onderwerpen
       const keuze = keuzeVan(def, st);
@@ -262,6 +333,7 @@
       if (klaar) st.open = [];
       tekenRijen();
       tekenWerkbalk(w);
+      tekenDatum();
       meldAantal(rows.length);
       // zichtbaar aantal boven de tabel (UI-plan batch 6, bord G): "1.150 moties", gefilterd "23 van 1.150 moties"
       const eenheid = def.eenheid.replace(/^Vragen/, "vragen");
@@ -273,21 +345,15 @@
       document.querySelectorAll("#view .schakelaar a[data-tab]").forEach((a) => { const q = tabelQuery(def, st, def.gedeeld || ["onderwerp"]); a.href = `#${a.dataset.tab}${a.dataset.tab.includes("?") ? q.replace("?", "&") : q}`; });
     };
     bindWerkbalk(w);
+    tekenDatum = datumMenu(def, st, alle, toepassen);
     $("#wcsv").addEventListener("click", () => download(`milieuradar-${(def.adres || def.tab).replace(/\W+/g, "-")}-${VANDAAG}.csv`, tabelCsv(def, rows), "text/csv"));
 
     $("#mkop").addEventListener("click", (e) => {
       const knop = e.target.closest("button[data-sort]");
       if (!knop) return;
-      if (knop.dataset.sort !== "datum") {
-        st.sorteer = st.sorteer ? "" : knop.dataset.sort;
-        toepassen();
-        $(`#mkop button[data-sort="${knop.dataset.sort}"]`).focus();
-        return;
-      }
-      st.richting = st.richting === "asc" ? "desc" : "asc";
-      $("#mkop").innerHTML = tabelKoppen(def, st);
+      st.sorteer = st.sorteer ? "" : knop.dataset.sort;
       toepassen();
-      $("#mkop button[data-sort]").focus();
+      $(`#mkop button[data-sort="${knop.dataset.sort}"]`).focus();
     });
     // een klik op de rij klapt de details uit (niet bij tekst selecteren)
     $("#mbody").addEventListener("click", (e) => {

@@ -9,6 +9,18 @@
   const { dagNL, typeNaam, sortKey, onthoud, samenvattingPerActiviteit, eigenAgenda, AGENDA_TYPE_GROEP, agendaType } = MRTags;
   const plusDagen = (dag, n) => { const d = new Date(dag + "T12:00:00"); d.setDate(d.getDate() + n); return dagNL(d); };
 
+  // periode in een tabel: een getypte datum ("1 sep 2026", "1 september 2026", "1-9-2026" of "2026-09-01") als JJJJ-MM-DD; geen bestaande dag: ""
+  const MAAND = ["januari", "februari", "maart", "april", "mei", "juni", "juli", "augustus", "september", "oktober", "november", "december"];
+  function leesDatum(t) {
+    const s = String(t).trim().toLowerCase(), iso = /^\d{4}-\d\d-\d\d$/.test(s) ? s.split("-").reverse() : null;
+    const [, d, m, j] = iso ? ["", ...iso] : /^(\d{1,2})[\s./-]+(\d{1,2}|[a-z]{3,})[\s./-]+(\d{4})$/.exec(s) || [];
+    if (!j) return "";
+    const mnd = +m || (m === "mrt" ? 3 : MAAND.findIndex((x) => x.startsWith(m)) + 1), dag = `${j}-${String(mnd).padStart(2, "0")}-${d.padStart(2, "0")}`;
+    return new Date(Date.UTC(j, mnd - 1, d)).toISOString().slice(0, 10) === dag ? dag : "";
+  }
+  // valt een datum (ook een vage, "2024-09") in de periode; van en tot mogen leeg zijn, zonder datum valt een rij buiten elke periode
+  const inPeriode = (d, van, tot) => { const x = (d || "").slice(0, 10), n = x.length; return !(van || tot) || (!!n && x >= van.slice(0, n) && (!tot || x <= tot.slice(0, n))); };
+
   // stemmingen.json: {zaak: {datum, tijd, activiteit}} als drie platte tabellen
   function stemTabellen(stemmingen) {
     const datum = {}, activiteit = {}, tijd = {};
@@ -827,5 +839,5 @@
     return reces.naam + (begin && eind ? ` ${dag(reces.van)} t/m ${dag(reces.tot)}` : begin ? ` vanaf ${dag(reces.van)}` : eind ? ` t/m ${dag(reces.tot)}` : "");
   }
 
-  return { maak, isInbreng, EU_GROEPEN, euGroep, EU_STATUS, euNoemt, euTermijn, euHerzien, euZoektekst, comNummer, DICTUM, weekKoppen, recesNaam, amvbFase, ONTWERP_FASEN, VOORHANG_DAGEN, soortTekst, commissieWaarden, COMMISSIES_VAST, ENKELVOUD, vervaltAangehouden, naReces, recesOp, volgordeKey, opK, stemTabellen, kamerstukkenVan, plusDagen, tijdNL, actTijd, commissieNaam, tkActLink, tkPlenair, wetDelen, docDelen, verwijzingen, ANTWOORD_TERMIJN, dagenTot, VERVOLG, vervolgStand, TOEZEGGING_STATUS, toezeggingStand, vraagStand, zonderVoorletters, GEEN_ANTWOORD, isVraag, isBrief, vraagRijen, stukRij, WET_FASEN, WET_STAPPEN, AFGEDAAN };
+  return { maak, isInbreng, EU_GROEPEN, euGroep, EU_STATUS, euNoemt, euTermijn, euHerzien, euZoektekst, comNummer, DICTUM, weekKoppen, recesNaam, amvbFase, ONTWERP_FASEN, VOORHANG_DAGEN, soortTekst, commissieWaarden, COMMISSIES_VAST, ENKELVOUD, vervaltAangehouden, naReces, recesOp, volgordeKey, opK, stemTabellen, kamerstukkenVan, plusDagen, leesDatum, inPeriode, tijdNL, actTijd, commissieNaam, tkActLink, tkPlenair, wetDelen, docDelen, verwijzingen, ANTWOORD_TERMIJN, dagenTot, VERVOLG, vervolgStand, TOEZEGGING_STATUS, toezeggingStand, vraagStand, zonderVoorletters, GEEN_ANTWOORD, isVraag, isBrief, vraagRijen, stukRij, WET_FASEN, WET_STAPPEN, AFGEDAAN };
 });

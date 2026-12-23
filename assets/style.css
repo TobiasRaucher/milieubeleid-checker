@@ -363,9 +363,9 @@ button.tchip[aria-pressed="true"] { background: var(--accent); border-color: var
 .kopbalk + .tablewrap { margin-top: var(--ruimte-kop); } /* werkbalk of actieve filters tot de inhoud: 16 op elke pagina */
 .facetten:empty { display: none; }
 .werkbalk input[type=search] { flex: 0 1 440px; min-width: 240px; height: var(--h-klein); box-shadow: var(--schaduw-1); font: inherit; font-size: var(--t-16); color: var(--ink); background: var(--page); border: 1px solid var(--knop-rand); border-radius: var(--r-control); padding: 0 16px; transition: border-color var(--d-kort) var(--ease), box-shadow var(--d-kort) var(--ease); }
-.werkbalk input[type=search]::placeholder { color: var(--muted); }
-.werkbalk input[type=search]:hover { border-color: var(--ink); }
-.werkbalk input[type=search]:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.werkbalk input[type=search]::placeholder, .pvelden input::placeholder { color: var(--muted); }
+:is(.werkbalk input[type=search], .pvelden input):hover { border-color: var(--ink); }
+:is(.werkbalk input[type=search], .pvelden input):focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
 .facetten { display: flex; flex-wrap: wrap; gap: 8px; }
 .facet { position: relative; }
 .facet > summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; min-height: var(--h-klein); padding: 0 8px 0 16px; font-size: var(--t-16); line-height: 24px; box-shadow: var(--schaduw-1); background: var(--page); color: var(--ink); border: 1px solid var(--line); border-radius: var(--r-control); user-select: none; transition: border-color var(--d-kort) var(--ease), background-color var(--d-kort) var(--ease), transform var(--d-kort) var(--ease); }
@@ -386,8 +386,8 @@ button.tchip[aria-pressed="true"] { background: var(--accent); border-color: var
 .facet[open] > .facet-menu { opacity: 1; transform: none; transition-duration: var(--d-menu); }
 @starting-style { .facet[open] > .facet-menu { opacity: 0; transform: translateY(-4px) scale(0.98); } }
 .facet.al-open[open] > .facet-menu { transition: none; } /* opnieuw getekend terwijl open: niet opnieuw binnenkomen */
-.facet-menu label { user-select: none; display: flex; align-items: baseline; gap: 16px; padding: 4px 16px; border-radius: var(--r-binnen); font-size: var(--t-16); line-height: 24px; cursor: pointer; transition: transform var(--d-kort) var(--ease); }
-.facet-menu label:hover { box-shadow: inset 0 0 0 1px var(--accent); }
+.facet-menu label:has(input) { user-select: none; display: flex; align-items: baseline; gap: 16px; padding: 4px 16px; border-radius: var(--r-binnen); font-size: var(--t-16); line-height: 24px; cursor: pointer; transition: transform var(--d-kort) var(--ease); }
+.facet-menu label:has(input):hover { box-shadow: inset 0 0 0 1px var(--accent); }
 .facet-menu label:has(input:checked), .facet-menu label:has(input:checked) .status { font-weight: 600; }
 .facet-menu label:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: -2px; }
 .facet-menu label > span:first-of-type { flex: 1; }
@@ -395,8 +395,33 @@ button.tchip[aria-pressed="true"] { background: var(--accent); border-color: var
 .facet-menu label.sub { padding-left: 48px; }
 .facet-menu label.kop:not(:first-child) { margin-top: 8px; }
 .facet-menu .n { color: var(--muted); font-size: var(--t-13); line-height: 18px; }
-.facet-menu input { accent-color: var(--accent); width: 16px; height: 16px; margin: 0; align-self: center; }
+.facet-menu label input { accent-color: var(--accent); width: 16px; height: 16px; margin: 0; align-self: center; }
 .facet-menu .status { font-size: inherit; line-height: inherit; }
+/* Datum in een tabelkop (Tobias, 23 dec 2026): volgorde, periode en snelkeuzes; 16 rondom en tussen de delen, alles even breed (370: vier maanden van 84 plus de rand, dus geen naad ertussen). Opent altijd naar links: de kolom staat rechts */
+.facet-menu.periode { left: auto; right: 0; transform-origin: top right; display: grid; gap: 16px; width: 370px; padding: 16px; }
+.periode .schakelaar { box-shadow: none; }
+.periode .schakelaar button { flex: 1; justify-content: center; }
+.pvelden { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 8px; }
+.pvelden label { font-size: var(--t-13); line-height: 18px; color: var(--muted); }
+.pvelden input { width: 100%; height: var(--h-klein); padding: 0 16px; font: inherit; font-size: var(--t-16); color: var(--ink); background: var(--page); border: 1px solid var(--knop-rand); border-radius: var(--r-control); transition: border-color var(--d-kort) var(--ease), box-shadow var(--d-kort) var(--ease); }
+.pvelden input[aria-invalid] { border-color: var(--alarm); }
+.pvelden p { grid-column: 1 / -1; margin: 0; font-size: var(--t-13); line-height: 18px; color: var(--alarm-tekst); }
+.pvelden p:empty { display: none; }
+.pjaar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; font-size: var(--t-16); line-height: 24px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.pjaar button:disabled, .pmaanden button:disabled { opacity: 0.6; color: var(--muted); cursor: not-allowed; }
+/* maanden: begin en eind bosgroen, ertussen alleen een lijn boven en onder (geen lichtgroen of grijs vlak) */
+.pmaanden { display: grid; grid-template-columns: repeat(4, 1fr); row-gap: 8px; }
+.pmaanden button { padding: 4px 0; border: 0; border-radius: 0; background: transparent; font: inherit; font-size: var(--t-16); line-height: 24px; color: var(--ink); cursor: pointer; transition: background-color var(--d-kort) var(--ease), color var(--d-kort) var(--ease), box-shadow var(--d-kort) var(--ease), transform var(--d-kort) var(--ease); }
+.pmaanden button .n { display: block; min-height: 18px; font-variant-numeric: tabular-nums; }
+.pmaanden button:hover:not(:disabled) { box-shadow: inset 0 0 0 1px var(--accent); border-radius: var(--r-control); }
+.pmaanden .in { box-shadow: inset 0 1px var(--accent), inset 0 -1px var(--accent); }
+.pmaanden :is(.begin, .eind) { background: var(--accent); color: var(--card); font-weight: 600; }
+.pmaanden :is(.begin, .eind) .n { color: inherit; font-weight: 400; }
+.pmaanden .begin, .pmaanden .begin:hover:not(:disabled) { border-radius: var(--r-control) 0 0 var(--r-control); }
+.pmaanden .eind, .pmaanden .eind:hover:not(:disabled) { border-radius: 0 var(--r-control) var(--r-control) 0; }
+.pmaanden .begin.eind, .pmaanden .begin.eind:hover:not(:disabled) { border-radius: var(--r-control); }
+.psnel { display: flex; gap: 8px; }
+.psnel .chip { flex: 1 0 auto; justify-content: center; box-shadow: none; }
 .actieve-filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 16px; }
 .actieve-filters[hidden] { display: none; }
 .actieve-filters .status { font-size: inherit; line-height: inherit; }
@@ -461,8 +486,11 @@ tbody tr.row:hover .ltitel.wet { color: var(--accent); }
 .motietabel td.ond { font-size: var(--t-16); color: var(--ink); }
 /* een kolom met een filter is een knop: label, aantal en pijltje; in gebruik een wit blokje */
 .motietabel thead th.kopf { padding-left: 0; } /* de knoptekst staat dan op de lijn van de cellen (rand 1 + 15) */
+.motietabel thead th.kopf[data-periode] { padding-right: 0; } /* laatste kolom: knop en menu eindigen op de rand van de tabel */
 .kopf .facet > summary { font-weight: 600; color: var(--ink); background: transparent; border-color: transparent; box-shadow: none; gap: 4px; padding-left: 15px; }
 .kopf .facet > summary:has(.facet-n) { background: var(--accent); color: var(--card); }
+.kopf .facet > summary > .ico { color: var(--accent); }
+.kopf .facet > summary:has(.facet-n) > .ico { color: inherit; }
 .kopf .facet-menu { font-weight: 400; color: var(--ink); white-space: normal; text-align: left; }
 .motietabel td.rapport .ico { width: 20px; height: 20px; color: var(--muted); }
 .motietabel th.ond { width: 38%; }
@@ -514,6 +542,8 @@ tr.maand > th { position: sticky; top: calc(var(--kop-h, 0px) + var(--h-control)
 }
 @media (max-width: 1059px) {
   .motietabel :is(td.tags, th[data-f="onderwerp"]) { display: none; }
+  .kopf[data-periode] .facet > summary::after { display: none; } /* alleen de pijl van de volgorde; zo past de breedste tabel vanaf 900 */
+  .kopf[data-periode] .facet > summary { padding-right: 16px; }
   .tablewrap thead, tr.maand > th { position: static; } /* schuift de tabel in haar eigen kader, dan zou vastplakken de kop omlaag duwen */
 }
 tr.grens + tr.maand > th { border-top: 0; }
@@ -559,9 +589,9 @@ tr.grens span:last-child, li.grens span:last-child { padding-top: 4px; text-alig
 tbody tr.row.open td { border-bottom-color: transparent; }
 /* uitklapknop rechts in de titelcel, altijd zichtbaar en in één kolom onder elkaar (Tobias, 23 nov 2026) */
 .motietabel .uitklap { position: absolute; top: 11px; right: 8px; }
-.uitklap { display: inline-grid; vertical-align: middle; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: var(--r-control); background: transparent; color: var(--accent); cursor: pointer; transition: background-color var(--d-kort) var(--ease), color var(--d-kort) var(--ease), transform var(--d-kort) var(--ease); }
+.uitklap, .pjaar button { display: inline-grid; vertical-align: middle; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: var(--r-control); background: transparent; color: var(--accent); cursor: pointer; transition: background-color var(--d-kort) var(--ease), color var(--d-kort) var(--ease), transform var(--d-kort) var(--ease); }
 .uitklap .ico { transition: transform var(--d-lang) var(--ease); }
-.uitklap:hover { background: var(--accent); color: var(--card); }
+.uitklap:hover, .pjaar button:hover:not(:disabled) { background: var(--accent); color: var(--card); }
 .uitklap[aria-expanded="true"] .ico { transform: rotate(180deg); }
 tr.detail td { border-top: 0; padding: 4px 16px 24px; }
 tr.detail td > :not(:has(> .md-raster)) { max-width: var(--leesbreedte); }
