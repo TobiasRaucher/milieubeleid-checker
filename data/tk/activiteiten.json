@@ -1710,7 +1710,7 @@
     "noot": null,
     "stukken": [
      {
-      "kamerstuk": null,
+      "kamerstuk": "28089-381",
       "soort": "Brief regering",
       "datum": "2026-12-08",
       "onderwerp": "Verzamelbrief omgevingsveiligheid 2026",
@@ -6262,7 +6262,7 @@
   "puntenTotaal": 30,
   "bewindspersonen": [],
   "voorzitter": null,
-  "agendaGewijzigd": "2026-12-22",
+  "agendaGewijzigd": "2026-12-23",
   "deelnemers": [],
   "zaal": null,
   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A06801",
@@ -6954,7 +6954,7 @@
    {
     "volgorde": 1,
     "onderwerp": "Spreektijdverdeling (1e en 2e termijn):",
-    "noot": "De spreektijdverdeling is vastgesteld op basis van de uitgewerkte verdeelsleutel naar aanleiding van de Werkgroep Bisschop (Kamerstuk 36456, nr. 2).\nTotale spreektijd (1e en 2e termijn):\n- D66: 10 minuten\n- VVD: 10 minuten\n- PRO: 9 minuten\n- PVV: 9 minuten\n- CDA: 9 minuten\n- JA21: 7 minuten\n- FvD: 6 minuten\n- Groep Markuszower: 6 minuten\n- DENK: 5 minuten\n- SGP: 5 minuten\n- PvdD: 5 minuten\n- CU: 5 minuten\n- SP: 5 minuten\n- BBB: 5 minuten\n- 50PLUS: 5 minuten\n- VOLT: 4 minuten\n- Lid Keijzer: 4 minuten",
+    "noot": "De spreektijdverdeling is vastgesteld op basis van de uitgewerkte verdeelsleutel naar aanleiding van de Werkgroep Bisschop (Kamerstuk 36456, nr. 2).\nTotale spreektijd (1e en 2e termijn):\n- D66: 10 minuten\n- VVD: 10 minuten\n- PRO: 9 minuten\n- PVV: 9 minuten\n- CDA: 9 minuten\n- JA21: 7 minuten\n- FvD: 6 minuten\n- Groep Markuszower: 6 minuten\n- DENK: 5 minuten\n- SGP: 5 minuten\n- PvdD: 5 minuten\n- CU: 5 minuten\n- SP: 5 minuten\n- BBB: 5 minuten\n- Groep Keijzer 5 minuten\n- 50PLUS: 5 minuten\n- VOLT: 4 minuten",
     "stukken": []
    },
    {
@@ -7012,7 +7012,7 @@
     ]
    }
   ],
-  "agendaGewijzigd": "2026-12-17",
+  "agendaGewijzigd": "2026-12-23",
   "bewindspersonen": [
    {
     "naam": "S.P.A. Erkens",
