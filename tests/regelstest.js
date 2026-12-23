@@ -24,7 +24,7 @@ is(["C.A. (Chris) Jansen", "I. Kostić", "S.C. Kröger, fungerend voorzitter van
     activiteiten: [["D1", "Uitgevoerd"], ["D2", "Geannuleerd"]].map(([Nummer, Status]) => ({ Id: Nummer, Nummer, Status, Soort: "Commissiedebat", Onderwerp: "x", Datum: "2026-03-02T10:00:00", deelnemers: [i("C.A. Jansen", "PVV"), i("C.A. Jansen", "PVV")] })), wetstukken: {}, stemmingen: {}, agenda: [], debatten: [] };
   const r = R.maak(D, T.tagsVoor(T.maak({ tags: {} }), D)), n = (id) => Object.values(r.lidWerk(id)).map((l) => l.length);
   is([r.lidVan(i("S. Dekker", "VVD")), r.lidVan(i("R.J. Dekker", null)), r.lidVan(i("J.M.M. Schilder", "PVV"))?.id], [null, null, "3"], "lidVan: niet op achternaam, geen bewindspersoon, wel na een overstap");
-  is([n("1"), n("2"), n("3")], [[1, 1, 0, 0], [0, 0, 0, 1], [0, 1, 0, 0]], "lidWerk: debatten, moties, amendementen, vragen; niet meegetekend, geannuleerd of vervangen");
+  is([n("1"), n("2"), n("3")], [[1, 1, 0, 1], [0, 0, 0, 1], [0, 2, 0, 0]], "lidWerk: debatten, moties, amendementen, vragen; ook als medeindiener, niet geannuleerd of vervangen");
   is([r.rolVan(D.zaken[0], "3"), r.rolVan(D.stukken[0], "1"), r.rolVan(D.zaken[0], "2")], ["Medeindiener", "Medeindiener", ""], "rolVan");
   is(r.geschiedenis("2026-04-01", { lid: "3" }).map((x) => [x.soort, x.datum, x.mede, x.zaken.map((z) => z.nummer).join()]), [["Ingediend", "2026-02-01", true, "M1"], ["Ingediend", "2026-02-01", false, "M2"]], "tijdlijn van een Kamerlid: ingediend en meegetekend apart, op de dag van indienen, geen stemming");
   is(r.geschiedenis("2026-04-01", { lid: "1" }).filter((x) => x.stuk).map((x) => x.mede), [true], "tijdlijn van een Kamerlid: meegetekende Kamervraag");

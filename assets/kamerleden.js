@@ -41,7 +41,7 @@
 
   const KAMERLID_DEF = {
     tab: "kamerleden", titel: "Kamerleden", hint: "Zoek op naam, fractie of commissie", eenheid: "Kamerleden", knopLabel: "Details",
-    voet: "Debatten: gehouden vergaderingen en gesprekken waarbij de Kamer het lid als deelnemer noemt. Moties, amendementen en Kamervragen: als eerste indiener; waar het lid medeindiener (c.s.) is, staat op de eigen pagina.",
+    voet: "Debatten: gehouden vergaderingen en gesprekken waarbij de Kamer het lid als deelnemer noemt. Moties, amendementen en Kamervragen: als indiener of medeindiener (c.s.).",
     pagina: (l) => lidHref(l), verwijzing: (l) => `${l.volledig} (${nu(l).fractie}), Tweede Kamerlid`,
     // op alfabet, zoals in het bestand
     rijen: () => (S.data.kamerleden || []).filter((l) => l.nu),
@@ -59,7 +59,7 @@
       { filter: "commissie", tdCls: "uitslag", cel: commissieCel },
       getal("Debatten", "debatten", true), getal("Moties", "moties"), getal("Amendementen", "amendementen"), getal("Kamervragen", "vragen"),
       tagKolom(lidTags),
-      { kop: "Laatste", tdCls: "datum", csv: laatste, cel: (l) => (laatste(l) ? fmtKort(laatste(l)) : leegCel("Geen eigen stukken of debatten over milieu")) },
+      { kop: "Laatste", tdCls: "datum", csv: laatste, cel: (l) => (laatste(l) ? fmtKort(laatste(l)) : leegCel(GEEN)) },
     ],
     detail: (l) => `<p>${esc(l.naam)} · ${esc(nu(l).fractie)} · ${kamerlid(l)}</p>
         ${lijstBlok("Commissies", commissies(l).map((c) => esc(c.naam)))}

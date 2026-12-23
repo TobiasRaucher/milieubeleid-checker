@@ -551,7 +551,7 @@
     // de rol van een Kamerlid (id) bij een motie, amendement, wetsvoorstel of Kamervraag: Indiener, Medeindiener (ook wie een vraag meetekende) of ""
     const rolVan = (x, id) => { const i = (x.indieners || []).find((i) => lidVan(i)?.id === id); return !i ? "" : /^mede/i.test(i.relatie || "") ? "Medeindiener" : "Indiener"; };
     const neemtDeel = (a, id) => (a?.deelnemers || []).some((d) => lidVan(d)?.id === id);
-    // wat een Kamerlid deed: { debatten, moties, amendementen, vragen }, elk [{ x, datum, tags, alle }]. Alleen als (eerste) indiener, zonder vervangen
+    // wat een Kamerlid deed: { debatten, moties, amendementen, vragen }, elk [{ x, datum, tags, alle }]. Als indiener of medeindiener, zonder vervangen
     // versies; debatten zijn gehouden vergaderingen, ook gesprekken, waarbij de Kamer het lid als deelnemer noemt
     let _werk = null;
     const lidWerk = (id) => (_werk ||= (() => {
@@ -562,10 +562,9 @@
         const item = { x, datum: datum.slice(0, 10), tags: TH[bron](x), alle: TH.alle[bron](x) };
         for (const l of wie) uit.get(l.id)[soort].push(item);
       };
-      const eerste = (x) => (x.indieners || []).filter((i) => !/^mede/i.test(i.relatie || ""));
       for (const a of data.activiteiten || []) if (a.Status === "Uitgevoerd" && a.Datum && (MRTags.isDebat(a) || a.Soort === "Gesprek")) zet(a.deelnemers, "debatten", "act", a, a.Datum);
-      for (const z of zaken) if (/^(Motie|Amendement)$/.test(z.soort) && z.uitslag !== "vervangen") zet(eerste(z), z.soort === "Motie" ? "moties" : "amendementen", "zaak", z, z.gestartOp);
-      for (const x of data.stukken || []) if (isVraag(x)) zet(eerste(x), "vragen", "stuk", x, x.datum);
+      for (const z of zaken) if (/^(Motie|Amendement)$/.test(z.soort) && z.uitslag !== "vervangen") zet(z.indieners, z.soort === "Motie" ? "moties" : "amendementen", "zaak", z, z.gestartOp);
+      for (const x of data.stukken || []) if (isVraag(x)) zet(x.indieners, "vragen", "stuk", x, x.datum);
       return uit;
     })()).get(id);
 
