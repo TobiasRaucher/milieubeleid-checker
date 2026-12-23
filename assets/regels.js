@@ -157,7 +157,7 @@
     return `3${j.length === 2 ? "19" + j : j}${{ r: "L", v: "R", b: "D" }[soort[0].toLowerCase()]}${n.padStart(4, "0")}`;
   };
   // de wetten in een titel: [begin, eind, adres, "EUR-Lex" | "Geldende wetten"]; zonder adres alleen vet.
-  // wetten: de Geldende wetten ({id, titel, alias}) uit data/kerndocumenten.json
+  // wetten: de Geldende wetten ({id, titel, alias}) uit data/achtergrond.json
   function wetDelen(t, wetten) {
     const geldendeWet = (naam) => wetten.find((d) => [d.titel, ...(d.alias || [])].some((x) => x.toLowerCase() === naam.toLowerCase()));
     const uit = [], gehad = new Set(), // elke wet één keer
@@ -194,7 +194,7 @@
     return uit.sort((a, b) => a[0] - b[0]);
   }
 
-  // de kerndocumenten (plannen, rapporten, begrotingen, uitspraken) in een titel: [begin, eind, adres, "Kerndocumenten"]. docs: de reeksen
+  // de achtergronddocumenten (plannen, rapporten, begrotingen, uitspraken) in een titel: [begin, eind, adres, "Achtergrond"]. docs: de reeksen
   // ({id, groep, titel, alias, afkorting, eerder}) van groepen op een eigen tab; bezet: al gevonden delen (wetDelen). Voorzichtig: de volledige titel
   // zonder jaar of haakjes (minstens 11 tekens, zodat Najaarsnota meedoet, hoofdletters maakt niet uit) of een afkorting van één woord in hoofdletters; elk document één keer.
   const DOC_NIET = new Set(["WKR"]); // een organisatie, geen document
@@ -202,7 +202,7 @@
   function docDelen(t, docs, bezet = []) {
     const kans = [];
     for (const d of docs) {
-      const adres = `#kerndocumenten/${d.groep}?open=${encodeURIComponent(d.id)}`, jaren = new Set([d, ...(d.eerder || [])].map((e) => String(jaarVan(e))));
+      const adres = MRTags.achtergrondHref(d), jaren = new Set([d, ...(d.eerder || [])].map((e) => String(jaarVan(e))));
       for (const naam of [d.titel, ...(d.alias || [])]) {
         const kort = naam.replace(/ \(.*$/, "").replace(/\s+\d{4}(?:-\d{4})?$/, "").trim();
         if (kort.length >= 11) kans.push({ kort, i: "i", adres, jaren, id: d.id });
@@ -218,14 +218,14 @@
         const jaar = /^\s+((?:19|20)\d\d)(?![\d\/-])/.exec(t.slice(n)); // "KEV 2025": de editie van dat jaar, als er een is
         if (jaar && k.jaren.has(jaar[1])) n += jaar[0].length;
         if ([...bezet, ...uit].some((x) => m.index < x[1] && n > x[0])) continue;
-        uit.push([m.index, n, k.adres, "Kerndocumenten"]); gehad.add(k.id);
+        uit.push([m.index, n, k.adres, "Achtergrond"]); gehad.add(k.id);
         break;
       }
     }
     return uit.sort((a, b) => a[0] - b[0]);
   }
 
-  /* ---------- EU-wetgeving (#kerndocumenten/eu) ---------- */
+  /* ---------- EU-wetgeving (#eu-wetgeving) ---------- */
   // de knoppen op de pagina en de koppen op een themapagina, in deze volgorde (Tobias, 22 dec 2026): [naam in het adres, label]
   const EU_GROEPEN = [["Verordening", "Verordeningen"], ["Richtlijn", "Richtlijnen"], ["Voorstel", "Voorstellen"], ["Besluit", "Besluiten en adviezen"]];
   const euGroep = (d) => EU_GROEPEN.findIndex(([s]) => s === (d.soort === "Advies" ? "Besluit" : d.soort));
@@ -269,10 +269,10 @@
     return gemist ? { ...gemist, gemist: true } : t.find((x) => !voorbij(x)) || t.at(-1) || null;
   }
 
-  // "Gaat over" bij een titel: de wetten, het EU-recht en de kerndocumenten erin als rijen { tekst, adres, extern }, op volgorde in de titel.
-  // reeksen: { wetten, docs } (kerndoc() in maak); zelf: het adres van de rij waar het in staat (geen link naar jezelf); elk adres één keer
+  // "Gaat over" bij een titel: de wetten, het EU-recht en de achtergronddocumenten erin als rijen { tekst, adres, extern }, op volgorde in de titel.
+  // reeksen: { wetten, docs } (achtergrond() in maak); zelf: het adres van de rij waar het in staat (geen link naar jezelf); elk adres één keer
   function verwijzingen(titel, reeksen, zelf) {
-    const eu = new Map(reeksen.docs.filter((d) => d.groep === "eu").flatMap((d) => (d.celex || []).map((c) => [eurLex(c), `#kerndocumenten/eu?open=${encodeURIComponent(d.id)}`])).reverse());
+    const eu = new Map(reeksen.docs.filter((d) => d.groep === "eu").flatMap((d) => (d.celex || []).map((c) => [eurLex(c), `#eu-wetgeving?open=${encodeURIComponent(d.id)}`])).reverse());
     const t = (titel || "").replace(/\s+/g, " ").trim(), gehad = new Set();
     const wetten = wetDelen(t, reeksen.wetten).map(([i, n, adres, waar]) => (eu.has(adres) ? [i, n, eu.get(adres), "EU-wetgeving"] : [i, n, adres, waar]));
     return [...wetten, ...docDelen(t, reeksen.docs, wetten)].sort((a, b) => a[0] - b[0])
@@ -569,7 +569,7 @@
       if (!nr && !lid) {
         for (const w of data.woo || []) if (isDag(w.datum) && past("stuk", w)) items.push({ soort: "Woo", datum: w.datum, woo: w });
         for (const v of data.verzoeken || []) if (isDag(v.datum) && past("verzoek", v)) items.push({ soort: "Verzoek", datum: v.datum, verzoek: v });
-        for (const rij of kerndoc().reeksen) for (const doc of [rij, ...(rij.eerder || [])]) if (isDag(doc.datum) && past("kerndoc", doc)) items.push({ soort: "Achtergrond", datum: doc.datum, doc, rij });
+        for (const rij of achtergrond().reeksen) for (const doc of [rij, ...(rij.eerder || [])]) if (isDag(doc.datum) && past("achtergrond", doc)) items.push({ soort: "Achtergrond", datum: doc.datum, doc, rij });
       }
       return items.sort(opFeed);
     }
@@ -609,13 +609,13 @@
       }).filter((i) => i && i.datum).sort((a, b) => b.datum.localeCompare(a.datum));
     };
 
-    // de kerndocumenten (data/kerndocumenten.json plus begrotingen, rapporten en stukken): één keer; reeksen = de nieuwste editie per reeks.
+    // de achtergronddocumenten (data/achtergrond.json plus begrotingen, rapporten en stukken): één keer; reeksen = de nieuwste editie per reeks.
     // Voor "Gaat over": de wetten uit groep "wet", de documenten uit de groepen met een eigen tab (zonder pagina)
-    let _kd = null;
-    const kerndoc = () => _kd ||= (() => {
-      const alle = MRTags.kerndocumenten(data.kerndocumenten, data.begrotingen, data.rapporten, data.stukken);
-      const groepen = ((data.kerndocumenten || {}).groepen || []).filter((g) => !g.verborgen), tabs = new Set(groepen.filter((g) => !g.pagina).map((g) => g.id));
-      const reeksen = MRTags.kerndocReeksen(alle);
+    let _achtergrond = null;
+    const achtergrond = () => _achtergrond ||= (() => {
+      const alle = MRTags.achtergrond(data.achtergrond, data.begrotingen, data.rapporten, data.stukken);
+      const groepen = ((data.achtergrond || {}).groepen || []).filter((g) => !g.verborgen), tabs = new Set(groepen.filter((g) => !g.pagina).map((g) => g.id));
+      const reeksen = MRTags.achtergrondReeksen(alle);
       return { alle, groepen, reeksen, verwijs: { wetten: reeksen.filter((d) => d.groep === "wet"), docs: reeksen.filter((d) => tabs.has(d.groep)) } };
     })();
     // EU-wetgeving: wat er in Nederland nog loopt bij een EU-wet: { status, stap, datum, tekst, adres }. Afgeronde wetsvoorstellen tellen niet mee.
@@ -636,9 +636,9 @@
       return uit;
     }
     // de EU-wetten op volgorde van de tabel: per soort, wat in Nederland nog loopt voorop, dan op naam
-    const euWetten = (vandaag) => kerndoc().reeksen.filter((d) => d.groep === "eu").sort((a, b) => euGroep(a) - euGroep(b)
+    const euWetten = (vandaag) => achtergrond().reeksen.filter((d) => d.groep === "eu").sort((a, b) => euGroep(a) - euGroep(b)
       || !euStand(a, vandaag).length - !euStand(b, vandaag).length || a.titel.localeCompare(b.titel, "nl"));
-    const verwijzingenVan = (titel, zelf) => verwijzingen(titel, kerndoc().verwijs, zelf);
+    const verwijzingenVan = (titel, zelf) => verwijzingen(titel, achtergrond().verwijs, zelf);
 
     let _sam = null;
     const samenvattingVan = (a) => (_sam ||= samenvattingPerActiviteit(data.debatten)).get(a.Nummer);
@@ -851,7 +851,7 @@
       }).map((x) => ({ ...x, voorhang: true, onderwerp: (x.onderwerp || x.titel).replace(/^Voorhang\s+/i, "").replace(/^./, (c) => c.toUpperCase()) }));
     })();
 
-    return { wetStb, wetAdvies, wetActiviteiten, wetFase, wetFaseDatums, wetStatus, wetStappen, ingediendBij, motiesBij, stemStand, rijVan, dossiers, dossierHref, netBinnen, geschiedenis, samenvattingVan, kerndoc, lidVan, rolVan, neemtDeel, lidWerk, verwijzingen: verwijzingenVan, tijdlijn, stemItems, komend, aangevraagd, overzichtAct, overzichtLink, tweeminuten, voorhang, ontwerpen, ontwerp, wetTeksten, euStand, euWetten };
+    return { wetStb, wetAdvies, wetActiviteiten, wetFase, wetFaseDatums, wetStatus, wetStappen, ingediendBij, motiesBij, stemStand, rijVan, dossiers, dossierHref, netBinnen, geschiedenis, samenvattingVan, achtergrond, lidVan, rolVan, neemtDeel, lidWerk, verwijzingen: verwijzingenVan, tijdlijn, stemItems, komend, aangevraagd, overzichtAct, overzichtLink, tweeminuten, voorhang, ontwerpen, ontwerp, wetTeksten, euStand, euWetten };
   }
 
   // De weken van de Agenda ([maandag, dagen], in volgorde) als koppen: opeenvolgende weken zonder items in hetzelfde reces zijn er samen één

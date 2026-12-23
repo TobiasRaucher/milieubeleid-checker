@@ -630,6 +630,18 @@ tr.detail.weg { animation: uitgang var(--d-kort) var(--ease) both; pointer-event
 .wfasen .klaar { border-top-color: var(--ink); color: var(--muted); }
 .wfasen .nu { border-top-color: var(--ink); color: var(--ink); font-weight: 500; }
 .wf-datum { display: block; font-size: var(--t-13); line-height: 18px; font-weight: 400; color: var(--muted); font-variant-numeric: tabular-nums; } /* dag onder een fase (A4, 3 dec 2026) */
+/* de begrotingscyclus boven Begrotingen (23 dec 2026): vijf momenten op volgorde in één strook, het eerstvolgende met de rand van een nadrukblok */
+.cyclus { list-style: none; margin: 0 0 var(--ruimte-blok); padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); background: var(--card); border: 1px solid var(--line); border-radius: var(--r-card); font-size: var(--t-13); line-height: 20px; color: var(--muted); }
+.cyclus > li { padding: 16px; }
+.cyclus > li + li { border-left: 1px solid var(--line); }
+.cyclus > .nu { outline: 2px solid var(--accent); outline-offset: -1px; border-radius: var(--r-card); }
+.cyclus p, .cyclus h3 { margin: 0; }
+.cyclus h3 { font-size: var(--t-16); line-height: 24px; color: var(--ink); }
+.cyclus .klaar h3 { font-weight: 500; color: var(--muted); }
+.cyclus .wanneer { font-variant-numeric: tabular-nums; }
+.cyclus .nu .wanneer { font-weight: 600; color: var(--accent); }
+.cyclus .nu h3 { font-size: var(--t-20); line-height: 28px; letter-spacing: var(--sp-20); }
+.cyclus ul { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 4px; }
 /* pagina per wetsvoorstel (#wetgeving/<Kamerstuk>): kop, fase, links, dan de tijdlijn per dag (datum links, oudste boven) */
 .wp-titel { max-width: var(--leesbreedte); }
 .deel { display: inline-flex; flex-wrap: wrap; gap: 8px; }

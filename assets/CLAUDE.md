@@ -11,16 +11,16 @@ op activiteitnummer bij een vergadering; zonder nummer staat ze los op de Agenda
 `S` met `S.T`, `S.TH` en `S.regels`, `esc`, datums, `uitslagPill`, `stemStatus`, `tagChips`, `zaakVanNr`, `stukHref`,
 `laadTeksten`, indieners (`indienerKort`, `naamFractie`) en appreciatie van moties, `naar()`) staan in `kern.js` (`window.MRKern`). Het tabelpatroon en de werkbalk
 staan in `tabel.js`, de Agenda en Komt eraan in `agenda.js` (inbrengtermijnen staan in de tijdlijn op de dag van de deadline), de documentweergave en de tekst van moties in `document.js`,
-de zoekpagina in `zoekpagina.js`. Pagina's per familie (elk een IIFE die `window.MR…` zet; laadvolgorde in `index.html`, vóór `app.js`): `kerndocumenten.js` (`MRKerndocumenten`: `kdData`, `kdTabs`, `kerndocDef`, `kdDetail`, `kdGroep`, `kerndocumentenPagina`, `begrotingscyclus`), `moties.js` (`MRMoties`: Moties en Amendementen, `motieDef`, `motieDetail`, `motiePagina`, `vergaderRegels`; apart omdat de pagina van een wetsvoorstel `motieDetail` gebruikt), `wetgeving.js` (`MRWetgeving`: `WET_DEF`, `wettenDef`, `wetgeving`, `wetPagina`, `faseBlok`, `stemBlokken`, `stapHtml`, `wetStappen`, `wetTitel`) en `documenten.js` (`MRDocumenten`: Kamervragen, Commissievragen, Kamerbrieven, Debatten, Gesprekken, Position papers, AMvB's, Petities en Initiatiefnota's; `DEFS` is de lijst van hun definities, waaruit `app.js` de routes maakt). Wat twee families gebruiken staat in `kern.js` (`wetsvoorstellenTK`, `wetNr`, `onderwerpZin`, `onderwerpKlein`) of `tabel.js` (`KOLOMMEN`, `kolomVan`, `kolomPagina`, `fractieFilter`). Ministeries van een Kameractiviteit komen uit de pipeline (`ministeries`).
+de zoekpagina in `zoekpagina.js`. Pagina's per familie (elk een IIFE die `window.MR…` zet; laadvolgorde in `index.html`, vóór `app.js`): `achtergrond.js` (`MRAchtergrond`: `achtergrondData`, `achtergrondDef`, `achtergrondDetail`, `achtergrondPagina`, `begrotingscyclus`), `moties.js` (`MRMoties`: Moties en Amendementen, `motieDef`, `motieDetail`, `motiePagina`, `vergaderRegels`; apart omdat de pagina van een wetsvoorstel `motieDetail` gebruikt), `wetgeving.js` (`MRWetgeving`: `WET_DEF`, `wettenDef`, `wetgeving`, `wetPagina`, `faseBlok`, `stemBlokken`, `stapHtml`, `wetStappen`, `wetTitel`) en `documenten.js` (`MRDocumenten`: Kamervragen, Commissievragen, Kamerbrieven, Debatten, Gesprekken, Position papers, AMvB's, Petities en Initiatiefnota's; `DEFS` is de lijst van hun definities, waaruit `app.js` de routes maakt). Wat twee families gebruiken staat in `kern.js` (`wetsvoorstellenTK`, `wetNr`, `onderwerpZin`, `onderwerpKlein`) of `tabel.js` (`KOLOMMEN`, `kolomVan`, `kolomPagina`, `fractieFilter`). Ministeries van een Kameractiviteit komen uit de pipeline (`ministeries`).
 Een pagina geeft html terug, of `{ html, bind }` als er na het tekenen nog iets moet gebeuren (`route()` roept `bind` aan).
 De databestanden die de site laadt staan in `BRONNEN` (`app.js`), elk met wat geldt als het niet laadt; een nieuw bestand is een regel daar en komt in `S.data.<naam>`.
-Een documentpagina staat in `PAGINAS` met `docPagina()`; daarmee is ook elk subadres een eigen pagina voor de scrollpositie (terug herstelt hem, ook tussen `#kerndocumenten/<groep>`).
+Een documentpagina staat in `PAGINAS` met `docPagina()`; daarmee is ook elk subadres een eigen pagina voor de scrollpositie (terug herstelt hem, ook tussen Rapporten en Rechtspraak).
 
 ## Kop en navigatie (sinds 17 nov 2026)
 
 - Tabs: Overzicht, Agenda, Onderwerpen, Dossiers en Documenten (menu van vier kolommen met elk een kleine grijze kop en al zijn pagina's eronder, sinds 13 dec 2026; `KOLOMMEN` in tabel.js is de enige bron voor de menuregels en welke regel `aria-current` heeft; de menuregels worden daaruit getekend in `#docmenu`: Wetgevingsproces (Geldende wetten `#wetgeving/wetten`, Consultaties `#consultaties`, Wetsvoorstellen `#wetgeving`, Amendementen, Moties, AMvB's en regelingen `#amvbs`), Vanuit het kabinet (Kabinetsplannen, Begrotingen, Kamerbrieven), Vanuit de Kamer (Kamervragen, Commissievragen `#verzoeken`, Initiatiefnota's, Kamerleden `#kamerleden`), Achtergrond en inbreng (Rapporten, Position papers, Rechtspraak, Petities `#petities`, Woo-besluiten `#woo`); elke pagina heeft de naam van zijn kolom als `h1` en de pagina's van die kolom als schakelaar op de titelrij (`kolomPagina()` in tabel.js; alle tabs van de kolom staan er altijd, ook lege (sinds 13 dec 2026), bij één pagina geen schakelaar; Debatten en Gesprekken hebben een gewone titel; `#feitelijk` gaat naar `#verzoeken?vorm=Feitelijke%20vragen` (Vorm is daar een filter: Commissieverzoek of Feitelijke vragen); Debatten en Gesprekken staan niet in het menu; het menu opent bij hover (na 100 ms), klik of pijl omlaag; elke routewissel sluit het), dan
   een zoekveld dat altijd zichtbaar is (`/` zet de cursor erin). "Bijgewerkt" (`#stamp`), de bronnen en "Over" staan onder elkaar in de footer (22 dec 2026).
-- Op alle documentpagina's is Documenten actief en heeft de menuregel `aria-current` (`route()`, `kdGroep()`).
+- Op alle documentpagina's is Documenten actief en heeft de menuregel `aria-current` (`route()`).
 - Alle knoppen, filters, schakelaars en zoekvelden zijn 36 hoog met tekst 16 (`--h-klein`, sinds 22 dec 2026; DESIGN.md, "Controls"); er is één `.schakelaar`; zijn bosgroene vlak glijdt naar de nieuwe keuze (`MutationObserver` op `#view` in app.js, 22 dec 2026: een schakelaar wordt herkend aan zijn naam en opties).
 - Elke AI-samenvatting (Agenda, Debatten) heeft `samStempel(d)` (kern.js) direct boven de tekst.
 - Tab-aanduiding glijdt mee (`.tab-glij`, `zetGlij()`). `--kop-h` wordt door app.js gezet (tabelkop blijft onder de kop staan).
@@ -36,8 +36,8 @@ Een documentpagina staat in `PAGINAS` met `docPagina()`; daarmee is ook elk suba
 | `#fracties` | `#agenda?terugblik=1` |
 | `#wetgeving/w-<id>` (oude dossierpagina) | `#wetgeving`; `#wetgeving/<Kamerstuknummer>` is de pagina per wetsvoorstel |
 | `#stukken` | `#vragen` |
-| `#documenten/<groep>…` | `#kerndocumenten/<groep>…` |
-| `#kerndocumenten/ramingen`, `#kerndocumenten/advies` | `#kerndocumenten/rapporten` (sinds 20 nov 2026) |
+| `#documenten/<groep>…`, `#kerndocumenten/<groep>…` | `#kabinetsplannen`, `#begrotingen`, `#rapporten`, `#rechtspraak`, `#eu-wetgeving` (sinds 23 dec 2026; `ramingen` en `advies` naar `#rapporten`, zonder groep naar `#kabinetsplannen`) |
+| `#onderwerpen/<thema>?type=kabinet`, `begroting`, `eu`, `kerndocumenten` | `type=` met de naam van de pagina |
 
 ## Dossiers (`dossiers.js`, sinds 15 dec 2026)
 
@@ -56,7 +56,7 @@ Een documentpagina staat in `PAGINAS` met `docPagina()`; daarmee is ook elk suba
   Alle pagina's lezen die lijsten. Geen kleur of icoon. Een themanaam is nooit zelf een tag: rijen tonen alleen tags.
 - Toekenning: alleen de regels in `data/tags.json` (`voorstel()`): trefwoord in de titel, agendapunten pas bij twee treffers, of een
   Kamerstukdossier. Zonder tag telt de vangnettag van het thema of van een begrotingsdossier. Met de hand alleen in het veld `tags` van
-  kerndocumenten en rapporten. Wat niets oplevert, toont "Geen onderwerp" (`controle.py` meldt het percentage).
+  achtergronddocumenten en rapporten. Wat niets oplevert, toont "Geen onderwerp" (`controle.py` meldt het percentage).
 - `MRTags.tagsVoor(T, data)` geeft `TH.zaak`, `TH.stuk`, `TH.act`, ... : de tags die een rij toont. `TH.alle.zaak` enz. geeft tags en thema's:
   daarop kiezen de themapagina's, de filters en de noscript-lijst. Een procedurevergadering heeft de tags van de brieven op haar agenda.
 - Alle items komen uit `MRTags.bronItems`.
@@ -69,12 +69,12 @@ Een documentpagina staat in `PAGINAS` met `docPagina()`; daarmee is ook elk suba
 - Elke lijstpagina heeft het filter Onderwerp (`tagKolom()`, `tagFilter()`): de tags onder de naam van hun thema. Op Agenda alleen de tien thema's
   (15 dec 2026; `leesAF()` zet een tag in het adres om naar zijn thema).
   Een thema in het adres (`?onderwerp=energie-klimaat`) filtert het hele thema. Oude adressen (`#themas/...`, `?thema=`) gaan vanzelf over (`oudeRoute()`).
-- Documentsoorten: `stukSoort()` en `kerndocSoort()` in `tags.js` geven één naam per soort, voor Net binnen en zoeken.
+- Documentsoorten: `stukSoort()` en `achtergrondSoort()` in `tags.js` geven één naam per soort, voor Net binnen en zoeken.
 
 ## Tabelpatroon
 
-Wetgeving, Moties, Amendementen, Kamervragen, Kamerbrieven en Kerndocumenten gebruiken `tabelPagina()`/`bindTabel()` (`tabel.js`) met
-een definitie per pagina: `WET_DEF`, `wettenDef()`, `motieDef()`, `VRAAG_DEF`, `BRIEF_DEF`, `kerndocDef()`, `themaDef()` (de definities staan in de bestanden van hun familie; `themaDef()` in app.js).
+Wetgeving, Moties, Amendementen, Kamervragen, Kamerbrieven en de achtergrondpagina's gebruiken `tabelPagina()`/`bindTabel()` (`tabel.js`) met
+een definitie per pagina: `WET_DEF`, `wettenDef()`, `motieDef()`, `VRAAG_DEF`, `BRIEF_DEF`, `achtergrondDef()`, `themaDef()` (de definities staan in de bestanden van hun familie; `themaDef()` in app.js).
 Filters, zoekterm en volgorde staan in de URL. Regels: DESIGN.md, "Tables".
 - Een definitie bevat alles van de pagina: `tab` (het adres), `titel`, `voet` (regel onder de tabel), `hint` (tekst in het zoekveld), kolommen, filters en `detail(z)`.
   `kolomPagina(def)` tekent haar. `detail()` geeft alleen de inhoud; `rijDetail()` zet het kader (`detailKader()`) en "Gaat over" eromheen. Een kopje met een lijst is `lijstBlok(kop, regels)` (kern.js).
@@ -193,7 +193,7 @@ Rondetafelgesprekken, hoorzittingen, technische briefings en gesprekken (`GESPRE
 
 ## Documentweergave
 
-Knoppen "Bekijk het origineel", "Lees de brief", "Lees de vragen", "Lees het antwoord" (`docKnop()`) en documentlinks in lijsten
+Knoppen "Lees de begroting", "Lees het rapport" (`LEES` in achtergrond.js, per soort), "Bekijk het origineel" (alleen moties en amendementen: de tekst staat er al), "Lees de brief", "Lees de vragen", "Lees het antwoord" (`docKnop()`) en documentlinks in lijsten
 (`docRegel()`, sinds 24 nov 2026: bijlagen, antwoorden, uitstel, eerdere edities, stukken van een wet; met het woord Download als link ernaast) openen een venster (`toonDocument()`): pdf met pdf.js, Word met docx-preview en JSZip (beide in `vendor/`, pas geladen bij openen),
 rechtstreeks uit het gegevensmagazijn (`Document/<docId>/resource`; CORS staat open, een iframe niet). Tijdens het laden staat er een leeg A4-blad (`.dv-laden`).
 Die server geeft bij een storing geen antwoord (22 dec 2026): na 8 seconden staat er een melding met downloadlink naar tweedekamer.nl (die werkt dan nog, maar heeft geen CORS); komt het document alsnog, dan vervangt het de melding.
@@ -214,7 +214,7 @@ ontbreekt; voetnoten in een kaartje bij het cijfer; vanaf 3 tussenkoppen een inh
   Fase: `ontwerpFase()` (In consultatie, In voorbereiding, Consultatie gesloten (alleen een regeling), Bij Raad van State, Advies uitgebracht). Zonder einddatum telt een consultatie acht weken als open.
 - Pagina per geldende wet (`#wetgeving/wetten/<id>`, `geldendeWetPagina()` in wetgeving.js, Tobias, 23 dec 2026): bovenaan de wetsvoorstellen in behandeling met de wet in hun titel (`lopend()`), daaronder elke tekst die de wet noemt met de zin zelf
   (`S.regels.wetTeksten()` op `data/tk/wetteksten/<id>.json`, `laadWet()`; regel `Wettekst` in `NET_HTML`), in de tijdlijn van `tijdlijnPagina()`; `?type=` per soort, `?titel=1` alleen wat de wet in de titel noemt.
-  Een titel opent de tekst met de wet al in het zoekveld (`?zoek=`). In de tabel toont de uitgeklapte rij een voorproef (`naOpen` van de definitie). "Gaat over" linkt naar deze pagina. Veld `wat` in `data/kerndocumenten.json`: waar de wet over gaat, met artikel.
+  Een titel opent de tekst met de wet al in het zoekveld (`?zoek=`). In de tabel toont de uitgeklapte rij een voorproef (`naOpen` van de definitie). "Gaat over" linkt naar deze pagina. Veld `wat` in `data/achtergrond.json`: waar de wet over gaat, met artikel.
 - Consultaties (`#consultaties`, `CONSULTATIE_DEF` in wetgeving.js, sinds 23 dec 2026): wat nu openstaat, eerst wat het eerst sluit. Wetsvoorstellen en AMvB's en regelingen hebben naast het aantal een link "n in consultatie"
   (`inConsultatie()` in tabel.js, veld `consultaties` van de definitie). De sluitingsdag staat op Agenda en in Komt eraan (soort `consultatie`, type "Consultatie sluit").
   De titel is geen link (geen Kamerstuk); `ontwerpDetail()` in wetgeving.js tekent de uitgeklapte rij en de eigen pagina (`#consultaties/<id>`, `#wetgeving/<id>` of `#amvbs/<id>`). Bij een wetsvoorstel is de consultatie een stap in de tijdlijn (`wetStappen()`).
@@ -234,14 +234,14 @@ ontbreekt; voetnoten in een kaartje bij het cijfer; vanaf 3 tussenkoppen een inh
     met `motieDetail()` (tekst via `vulTeksten()`);
   - eigen mijlpalen uit `data/agenda.json` met een veld `kamerstuk`.
   Onderaan "Mogelijk gerelateerd": Kamervragen die het Kamerstuknummer of de (citeer)titel noemen (nu nog geen enkele).
-- Geldende wetten: de kerndocumentgroep met `"pagina": "wetgeving"` (Wettelijk kader), via `wettenDef()`. Elke wet in de titel
+- Geldende wetten: de groep in `data/achtergrond.json` met `"pagina": "wetgeving"` (Wettelijk kader), via `wettenDef()`. Elke wet in de titel
   van een wetsvoorstel is vet (`wetDelen()`, `wetTitel()`): Nederlandse wetten linken naar die rij (`geldendeWet()`: op titel of `alias`),
   EU-recht naar EUR-Lex (CELEX berekend uit soort en nummer; zonder nummer via `EU_NAMEN`). EU-recht staat niet op Geldende wetten maar op EU-wetgeving; "Gaat over" linkt daarheen als de wet er een rij heeft.
-  Een nieuwe Nederlandse wet in een titel: rij toevoegen in `data/kerndocumenten.json` (groep `wet`), BWBR-nummer controleren.
+  Een nieuwe Nederlandse wet in een titel: rij toevoegen in `data/achtergrond.json` (groep `wet`), BWBR-nummer controleren.
 - "Gaat over" (`S.regels.verwijzingen()` kiest, `gaatOverHtml()` in kern.js tekent) staat bovenaan elke uitgeklapte tabelrij (`rijDetail()` in `tabel.js`, uit de tekst
-  van de titelcel) en in de uitgeklapte Agenda. Naast wetten en EU-recht ook kerndocumenten
+  van de titelcel) en in de uitgeklapte Agenda. Naast wetten en EU-recht ook achtergronddocumenten
   en rapporten (`MRRegels.docDelen()`): volledige titel zonder jaar (minstens 12 tekens) of een afkorting van één woord in hoofdletters (niet `WKR`),
-  naar `#kerndocumenten/<groep>?open=<id>`; een link naar de rij zelf wordt weggelaten.
+  naar hun rij (`MRTags.achtergrondHref()`); een link naar de rij zelf wordt weggelaten.
 - Links via het Kamerstuknummer (`MRTags.tkUrl`); geen links naar OpenTK (Tobias, 22 dec 2026).
 
 ## Agenda (`#agenda`)
@@ -293,30 +293,30 @@ ontbreekt; voetnoten in een kaartje bij het cijfer; vanaf 3 tussenkoppen een inh
   anders uit `data/toezeggingen.json`, met "Nog niet verwerkt in het register". De status zelf komt altijd uit het register.
 - `#agenda/d-<samenvatting-id>` en `#agenda/a-<activiteitnummer>` openen die vergadering (in Terugblik als ze is geweest).
 
-## Kerndocumenten (`#kerndocumenten/<groep>`)
+## Achtergronddocumenten (`#kabinetsplannen`, `#begrotingen`, `#rapporten`, `#rechtspraak`, `#eu-wetgeving`)
 
-- Tabelpatroon (`kerndocDef()`/`kerndocumentenPagina()`), een pagina per groep (sinds 17 nov 2026): Kabinetsplannen, Begrotingen,
-  Rapporten, EU-wetgeving, Rechtspraak, met het `label` van de groep als titel. Onbekende of lege groep: de eerste (`kdGroep()`).
-  Een nieuwe groep in `data/kerndocumenten.json` moet ook in `KOLOMMEN` (tabel.js), anders staat ze niet in het menu.
+- Tabelpatroon (`achtergrondDef()`/`achtergrondPagina()`), een pagina per groep (sinds 17 nov 2026): Kabinetsplannen, Begrotingen,
+  Rapporten, EU-wetgeving, Rechtspraak, met het `label` van de groep als titel. Tot 23 dec 2026 heetten ze samen Kerndocumenten.
+  Een nieuwe groep in `data/achtergrond.json` moet ook in `ACHTERGROND_PAGINA` (tags.js, haar adres), `EENHEID` (achtergrond.js) en `KOLOMMEN` (tabel.js, het menu).
 - Kolommen: Document, Soort, (op Begroting) Hoofdstuk, Uitgever, Onderwerp, Kenmerk, Datum. Per reeks één rij
-  (nieuwste editie); eerdere edities, links en "Bekijk het origineel" in de uitgeklapte rij (`kdDetail()`). Begrotingen en
+  (nieuwste editie); eerdere edities, links en de leesknop in de uitgeklapte rij (`achtergrondDetail()`). Begrotingen en
   jaarverslagen: een rij per hoofdstuk. Onderwerp per hoofdstuk: `HOOFDSTUK_TAGS` in `tags.js`.
 - Groepen met `"verborgen": true` (nu geen) staan nergens, ook niet op themapagina's of in zoeken
-  (`MRTags.kerndocumenten()` laat ze weg).
+  (`MRTags.achtergrond()` laat ze weg).
 - Links openen de pagina op tweedekamer.nl, nooit `downloads/document`:
   - Kamerstukken: `kamerstukken/detail?id=<zaak>&did=<D-nummer>` (zonder `id` geeft de Kamer "Pagina niet gevonden");
   - bij een bijlage (KEN, adviezen): de brief waar ze bij hoort;
   - begroting en Belastingplan: de wetsvoorstelpagina.
   Zet `document`, `docId` en `bestand` erbij voor de documentweergave.
-- `data/kerndocumenten.json` (handmatig): titel, soort, uitgever, datum, url, officieel `kenmerk` (Kamerstuk, D-nummer,
-  ECLI, BWBR of CELEX), `reeks` (bundelt edities), `tags` (slugs uit `TAGS`). `MRTags.kerndocumenten()` voegt het samen met
+- `data/achtergrond.json` (handmatig): titel, soort, uitgever, datum, url, officieel `kenmerk` (Kamerstuk, D-nummer,
+  ECLI, BWBR of CELEX), `reeks` (bundelt edities), `tags` (slugs uit `TAGS`). `MRTags.achtergrond()` voegt het samen met
   `data/tk/begrotingen.json`.
 
-### EU-wetgeving (`#kerndocumenten/eu`, sinds 22 dec 2026)
+### EU-wetgeving (`#eu-wetgeving`, sinds 22 dec 2026)
 
-- `EU_DEF` en `euDetail()` in `kerndocumenten.js`; de regels in `regels.js`. 137 rijen uit `data/kerndocumenten.json` (groep `eu`, met de hand; velden in `_uitleg`), een pagina per soort (`euPagina()`, Tobias, 22 dec 2026):
+- `EU_DEF` en `euDetail()` in `achtergrond.js`; de regels in `regels.js`. 137 rijen uit `data/achtergrond.json` (groep `eu`, met de hand; velden in `_uitleg`), een pagina per soort (`euPagina()`, Tobias, 22 dec 2026):
   Verordeningen, Richtlijnen, Voorstellen, Besluiten en adviezen (`EU_GROEPEN`, `euGroep()`), met een tweede schakelaar op de rij van het zoekveld (`def.soorten`). De soort staat in het adres (`?soort=Richtlijn`, Verordeningen zonder);
-  een link `#kerndocumenten/eu?open=<id>` kiest zelf de soort van die wet. Op een themapagina staan ze samen, onder een kop per soort (`def.groep` in `bindTabel()`). Wat in Nederland nog loopt staat voorop (`euWetten()`). De link naar EUR-Lex volgt uit `celex[0]` (`EUR_LEX` in `tags.js`).
+  een link `#eu-wetgeving?open=<id>` kiest zelf de soort van die wet. Op een themapagina staan ze samen, onder een kop per soort (`def.groep` in `bindTabel()`). Wat in Nederland nog loopt staat voorop (`euWetten()`). De link naar EUR-Lex volgt uit `celex[0]` (`EUR_LEX` in `tags.js`).
 - Nu in Nederland (`euStand()`): wetsvoorstellen zonder uitslag, ontwerpen en AMvB's die de EU-wet noemen (`euNoemt()`: nummer, titel, `alias` of afkorting) of in `bij` staan, plus `plan` en `standpunt` met de hand.
   Niets gevonden: een streepje "Geen besluit bekend". Een `alias` telt ook voor "Gaat over" en "In de Kamer": kies geen woord dat iets anders kan betekenen ("derogatie", "landbouwhuisdieren").
 - EU-termijn (`euTermijn()`): rood is een verstreken datum met `omzetting: true` terwijl er nog een wetsvoorstel, ontwerp of AMvB loopt; anders de eerstvolgende datum, anders de laatste.
@@ -366,12 +366,12 @@ Zie `agent_docs/zoekfunctie.md`.
 
 ## Vaste adressen en delen (sinds 15 dec 2026)
 
-- Elke rij van een tabelpagina heeft een eigen pagina `#<tab>/<sleutel>` (`itemPagina()` via `kolomPagina()` in tabel.js; `itemHref(def, z)`, of `def.pagina` bij moties, amendementen, wetsvoorstellen en Kamervragen). Kerndocumenten, EU-wetgeving en Geldende wetten niet (`geenPagina`): hun vaste adres is de lijst met die rij open.
+- Elke rij van een tabelpagina heeft een eigen pagina `#<tab>/<sleutel>` (`itemPagina()` via `kolomPagina()` in tabel.js; `itemHref(def, z)`, of `def.pagina` bij moties, amendementen, wetsvoorstellen en Kamervragen). De achtergrondpagina's en Geldende wetten niet (`geenPagina`): hun vaste adres is de lijst met die rij open.
 - "Kopieer verwijzing" en "Kopieer link" (`deelKnoppen()` in kern.js, altijd met woorden; 22 dec 2026) staan in elke knoppenrij, na de eigen knoppen en voor de links naar andere sites: `mlinks()` laat er een plek voor open (`DEEL_PLEK`), `metDeel()` vult die. Op Agenda in de voet van een uitgeklapte vergadering, bij een dossier op de metaregel. `kopieer()` meldt het resultaat onder in beeld (`meld()`). Geen knop "Delen" (Tobias).
 - Interne links (Net binnen, zoeken, Agenda) blijven de rij in de lijst openen (`?open=`; Tobias, 15 dec 2026). Geen uitlegzin per soort onder de titel (geprobeerd en weg, 15 dec 2026).
 - Boven elke tabel, achter het aantal (22 dec 2026): "Kopieer link" (`LIJST_LINK`: het adres met de filters, zonder `open=`; `lijstAdres()`) en "Download CSV" (`tabelCsv()` in tabel.js:
   de rijen zoals gefilterd en gesorteerd, met de kolommen uit de definitie; een filter met `csv` geeft zijn eigen tekst, zoals alle indieners). Op Agenda altijd "Kopieer link" en op Komend "Download agenda" (22 dec 2026):
   een .ics-bestand van precies de getoonde items (`MRIcs` in `ics.js`, ook gebruikt door `pipeline/maak_ics.js`), zonder dinsdagen die de Kamer nog niet heeft gepubliceerd en zonder mijlpalen zonder vaste dag. Alleen een download: geen abonneerlink (Bewust weg).
 - Elke definitie heeft `verwijzing(z)`, altijd wie of wat, titel, datum, officieel nummer en verder niets (22 dec 2026); een nieuwe tabel ook (de CSV en de knop gebruiken hem). Moties, amendementen, wetsvoorstellen en ontwerpen via `MRTags.verwijzing()`
-  ("Motie-Huidekooper c.s., Kamerstuk 21501-08, nr. 1070"; de namen komen uit de titel), kerndocumenten, wetten, uitspraken en EU-wetten via `MRTags.kdVerwijzing()`, brieven, vragen en antwoorden via `stukVerwijzing()` en `stukCitaat()` in documenten.js, vergaderingen via `vergaderVerwijzing()` in kern.js.
+  ("Motie-Huidekooper c.s., Kamerstuk 21501-08, nr. 1070"; de namen komen uit de titel), achtergronddocumenten, wetten, uitspraken en EU-wetten via `MRTags.achtergrondVerwijzing()`, brieven, vragen en antwoorden via `stukVerwijzing()` en `stukCitaat()` in documenten.js, vergaderingen via `vergaderVerwijzing()` in kern.js.
   Het documentvenster heeft de knop ook: `verwijzing` in het object voor `docKnop()`/`docRegel()` (bijlagen, antwoorden, adviezen, eerdere edities), anders die van de rij, anders titel en documentnummer.

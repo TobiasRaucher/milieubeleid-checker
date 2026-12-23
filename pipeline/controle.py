@@ -96,7 +96,7 @@ def mijlpalen(items, stukken, vandaag):
 
 
 def eu_wetgeving(docs, europa, weg, vandaag):
-    """EU-wetgeving (groep eu in data/kerndocumenten.json) naast wat EUR-Lex geeft (data/tk/europa.json): een latere omzettingsdatum, een aangenomen
+    """EU-wetgeving (groep eu in data/achtergrond.json) naast wat EUR-Lex geeft (data/tk/europa.json): een latere omzettingsdatum, een aangenomen
     voorstel, een nieuwe handeling over Nederland en een verlopen of oud plan. Klopt een melding niet: de sleutel erachter in data/niet-relevant.json."""
     uit, bekend = [], {c for d in docs for c in d.get("celex", [])}
     grens = (datetime.fromisoformat(vandaag) - timedelta(days=BRON_DAGEN)).date().isoformat()
@@ -188,7 +188,7 @@ def main(uitvoer):
 
     m_zonder, m_nieuwer, m_oud = mijlpalen(items, lees("data/tk/stukken.json"), vandaag)
 
-    eu = eu_wetgeving([d for d in lees("data/kerndocumenten.json")["documenten"] if d["groep"] == "eu"], lees("data/tk/europa.json"),
+    eu = eu_wetgeving([d for d in lees("data/achtergrond.json")["documenten"] if d["groep"] == "eu"], lees("data/tk/europa.json"),
                       set(lees("data/niet-relevant.json")["sleutels"]), vandaag)
 
     namen = [(z.get("gestartOp"), i) for z in lees("data/tk/zaken.json") for i in z.get("indieners") or []] \
@@ -202,7 +202,7 @@ def main(uitvoer):
     except Exception as e:  # internetconsultatie.nl is even weg: geen reden om de rest niet te controleren
         consultaties = [f"Niet gecontroleerd: {type(e).__name__}"]
 
-    urls = sorted({u for f in ("agenda", "kerndocumenten")
+    urls = sorted({u for f in ("agenda", "achtergrond")
                    for u in re.findall(r'"(https?://[^"\s]+)"', (ROOT / f"data/{f}.json").read_text(encoding="utf-8"))})
     with ThreadPoolExecutor(4) as pool:
         fouten = [x for x in pool.map(link_fout, urls) if x]

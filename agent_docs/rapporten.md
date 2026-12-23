@@ -1,6 +1,6 @@
 # Rapporten beoordelen
 
-Pagina `#kerndocumenten/rapporten` en de kolom "Rapport?" op Kamerbrieven. Criteria van Claude; Tobias stelt ze bij
+Pagina `#rapporten` en de kolom "Rapport?" op Kamerbrieven. Criteria van Claude; Tobias stelt ze bij
 in de chat. Pas na een wijziging hier de beoordelingen aan die erdoor veranderen.
 
 ## Hoe het werkt
@@ -16,7 +16,7 @@ in de chat. Pas na een wijziging hier de beoordelingen aan die erdoor veranderen
    - `{"oordeel": "nee", "reden": "..."}`: geen label en niet op de pagina.
    Nieuwe kandidaten vinden: bijlagen met `rapport: true` waarvan het D-nummer niet in `beoordeeld` staat.
 3. Rapporten die niet via een Kamerbrief komen (PBL, CBS, WKR die zelf publiceren) staan met de hand in
-   `data/kerndocumenten.json`, groep `rapporten`. Staat het D-nummer daar als `document`, dan telt de handmatige regel.
+   `data/achtergrond.json`, groep `rapporten`. Staat het D-nummer daar als `document`, dan telt de handmatige regel.
    De WKR stuurt de meeste adviezen niet als bijlage mee: kijk bij elke update op https://www.wkr.nl/documenten (de lijst
    laadt met JavaScript; lees hem in de browser) en voeg nieuwe adviezen en signaleringen toe. Geen jaarverslagen,
    werkprogramma's, magazines of brieven.

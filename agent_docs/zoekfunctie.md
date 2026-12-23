@@ -3,10 +3,10 @@
 ## Index
 
 - `zoek.js` bouwt in de browser een index (MiniSearch, `assets/vendor/`) over samenvattingen, wetsvoorstellen, moties en
-  amendementen, stukken (ook titels van bijlagen), Kameractiviteiten, toezeggingen, de agenda en kerndocumenten
+  amendementen, stukken (ook titels van bijlagen), Kameractiviteiten, toezeggingen, de agenda en achtergronddocumenten
   (zonder verborgen groepen). Vergaderingen linken naar de Agenda, toezeggingen naar `#toezeggingen`.
   Moties, amendementen, Kamerbrieven en Kamervragen linken (sinds 23 nov 2026) naar hun rij op de eigen lijstpagina,
-  opengeklapt (`?open=`; Kamervragen op de sleutel van de rij: de vraag, anders het eerste antwoord). Kerndocumenten nog naar de bron, EU-wetten naar hun rij.
+  opengeklapt (`?open=`; Kamervragen op de sleutel van de rij: de vraag, anders het eerste antwoord). Kabinetsplannen, begrotingen, rapporten en uitspraken nog naar de bron, EU-wetten naar hun rij.
 - Sinds 19 nov 2026 ook de volledige tekst van moties en amendementen (veld `volledig`, gewicht 0,5, zonder de vaste zinnen
   "De Kamer," enz.). `data/tk/teksten.json` (1,3 MB) laadt pas bij de eerste zoekopdracht; tot dan zoekt de index zonder
   teksten en daarna wordt hij opnieuw gebouwd (`zoekIndex()` in zoekpagina.js). De zoektest leest de teksten wel.
@@ -26,7 +26,7 @@
 Alle keuzes staan in de URL: `#zoeken?q=…&cat=moties&periode=maand&wie=f:pvv`.
 
 - Soorten (`ZOEK_CATS`, sinds 17 nov 2026 gelijk aan het menu Documenten): Alles, Agenda, Wetgeving, Moties, Amendementen,
-  Kamervragen, Kamerbrieven, Kerndocumenten. `zoek.js` zet die groep per document in `menu` (uit de soort in de data, niet uit
+  Kamervragen, Kamerbrieven, Achtergrond. `zoek.js` zet die groep per document in `menu` (uit de soort in de data, niet uit
   het label): vergaderingen en toezeggingen onder Agenda (een tiende soort past niet op één rij), moties en amendementen apart, Kamerbrieven (ook van de Eerste Kamer)
   en Kamervragen (met antwoorden en commissieverzoeken). `cat` blijft voor het gewicht en de soortwoorden.
 

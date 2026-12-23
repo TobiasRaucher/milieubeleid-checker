@@ -182,7 +182,7 @@ Kamerstuk en ondernummer (`ek_uniek()`).
 ## Begrotingen (`data/tk/begrotingen.json`)
 
 Miljoenennota, de begrotingen van de twee nieuwste jaren en het laatste jaarverslag per hoofdstuk in
-`kerndocumenten.hoofdstukken` (nu XXIII KGG, M KEF, XIII EZK, XIV LVVN, XII IenW, A Mobiliteitsfonds, J Deltafonds,
+`begrotingen.hoofdstukken` (nu XXIII KGG, M KEF, XIII EZK, XIV LVVN, XII IenW, A Mobiliteitsfonds, J Deltafonds,
 XXII VRO, VII BZK), plus Belastingplan, Voorjaars- en Najaarsnota en het Financieel Jaarverslag van het Rijk.
 Elk met het hoofddocument (memorie van toelichting of jaarverslag) met `zaak`, `docId` en `bestand`.
 
@@ -194,7 +194,7 @@ Elk met het hoofddocument (memorie van toelichting of jaarverslag) met `zaak`, `
 
 - Zaken van soort `Initiatiefnota` vanaf de startdatum (`initiatiefnotas()`, stap 14), met dezelfde selectie als stukken: een sector via het dossier of een trefwoord in het onderwerp. Zonder treffers wordt het bestand niet geschreven (de site leest dan `[]`; het zijn er circa 14 per jaar, de meeste niet over milieu).
 - Velden: `id` (zaaknummer), `datum` (GestartOp), `onderwerp`, `indieners` (Indiener voor Medeindiener; `naam`, `fractie`), `kamerstuk`, `dossiers`, `sectoren`, `document` (`id`, `docId`, `bestand`, `datum`; het document van soort Initiatiefnota) of null, `activiteiten` (nummers van gevolgde activiteiten met een stuk bij dezelfde zaak op de agenda, oudste eerst), `link`.
-- Niet zeker (nog nooit met echte data gedraaid): de zaaksoort `Initiatiefnota`, de documentsoort en de relaties `Indiener` en `Medeindiener`. Test offline: `tests/pipelinetest.py`.
+- Gecontroleerd op 23 dec 2026 met de echte data: de vraag en de velden kloppen. Sinds de startdatum (12 nov 2025) zijn er 14 initiatiefnota's, geen over milieu, dus de pagina is terecht leeg; vanaf 2020 kiest dezelfde selectie er 9 van de 112 (de laatste: Kröger over een isolatie-offensief, 14 apr 2025). Test offline: `tests/pipelinetest.py`.
 
 ## Verslagen (`data/tk/verslagen.json`, sinds 12 dec 2026)
 
@@ -206,7 +206,7 @@ Elk met het hoofddocument (memorie van toelichting of jaarverslag) met `zaak`, `
 
 ## Welke teksten welke wet noemen (`data/tk/wetteksten/<id>.json`, sinds 23 dec 2026, `wetteksten.js`)
 
-- `node pipeline/wetteksten.js` (vijf seconden, geen netwerk) zoekt de geldende wetten (`data/kerndocumenten.json`, groep `wet`: titel, `alias`, `afkorting`) in titels, `teksten.json` en `volledig/`,
+- `node pipeline/wetteksten.js` (vijf seconden, geen netwerk) zoekt de geldende wetten (`data/achtergrond.json`, groep `wet`: titel, `alias`, `afkorting`) in titels, `teksten.json` en `volledig/`,
   en bewaart de zin zelf (hoogstens 320 tekens), met spreker en fractie bij een debat. Eén bestand per wet; de site laadt het pas op de pagina van die wet.
 - `wetZoeker()` in `assets/regels.js` herkent een wet: hele namen, de langste eerst (Drinkwaterwet is geen Waterwet), afkortingen precies zo geschreven, niet "Europese klimaatwet". Een wet te weinig gevonden: `alias` of `afkorting` erbij.
 - Niet doorzocht: bijlagen, memories van toelichting en teksten van vóór november 2025 (daarvan alleen de titel).
@@ -230,7 +230,7 @@ Twee soorten items in één lijst: met `kamerstuk` (de consultatie bij een gevol
 
 ## EU-wetten (`data/tk/europa.json`, stap 18, sinds 22 dec 2026, `europa.py`)
 
-- Bron: EUR-Lex (CELLAR, SPARQL, zonder sleutel) voor de CELEX-nummers van groep `eu` in `data/kerndocumenten.json`. Eén keer per dag (zo'n 30 seconden), of opnieuw als er wetten bij komen. Hoogstens 45 nummers per vraag.
+- Bron: EUR-Lex (CELLAR, SPARQL, zonder sleutel) voor de CELEX-nummers van groep `eu` in `data/achtergrond.json`. Eén keer per dag (zo'n 30 seconden), of opnieuw als er wetten bij komen. Hoogstens 45 nummers per vraag.
 - `herzien`: voorstellen (CELEX met `PC`) sinds juni 2024 die een wet wijzigen en nog niet zijn aangenomen. Aangenomen blijkt uit een handeling in dezelfde procedure, of een die het voorstel vaststelt
   (de methaanverordening hing niet aan de procedure). Een ingetrokken voorstel blijft staan.
 - `voorstellen`, `omzetting` en `nederland` (handelingen met Nederland in de titel sinds 2026) zijn alleen voor `controle.py`: `eu_wetgeving()` meldt wat in de lijst moet worden aangepast.

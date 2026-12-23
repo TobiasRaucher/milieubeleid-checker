@@ -44,7 +44,7 @@ Naslag (lees bij de taak):
 | Kandidaten: zinnen in Kamerbrieven die een mijlpaal aankondigen | `python3 pipeline/mijlpaalkandidaten.py <vanaf JJJJ-MM-DD>` |
 | Openstaand werk en alarm (geen AI; zelftest met `--test`) | `python3 pipeline/controle.py <uitvoer.md>` |
 | Alleen lopende voorstellen voor EU-wetten (EUR-Lex) | `python3 pipeline/fetch_tk.py --europa` |
-| Alleen begrotingen (Kerndocumenten) | `python3 pipeline/fetch_tk.py --begrotingen` |
+| Alleen begrotingen (pagina Begrotingen) | `python3 pipeline/fetch_tk.py --begrotingen` |
 | Woorden van de volledige teksten, voor het zoeken (na `fetch_tk.py`) | `node pipeline/woorden.js` |
 | Welke teksten welke geldende wet noemen (na `fetch_tk.py`) | `node pipeline/wetteksten.js` |
 | Agendafeed `data/agenda.ics` | `node pipeline/maak_ics.js` |
@@ -77,7 +77,7 @@ het GitHub-issue met label `controle` bij; bij een alarm wordt de run rood en st
 | `pipeline/eerstekamer.py` | Eerste Kamer-stukken en Staatsblad via officielebekendmakingen.nl (SRU); draait in `fetch_tk.py` | |
 | `pipeline/raadvanstate.py` | Het oordeel (dictum) van de Raad van State uit de slotzin van het advies, bij wetsvoorstellen en AMvB's; draait in `fetch_tk.py` | |
 | `pipeline/kalender.py` | Internetconsultaties en ontwerpen van wetten, AMvB's en regelingen (Wetgevingskalender en internetconsultatie.nl); draait in `fetch_tk.py` | |
-| `pipeline/europa.py` | Voorstellen van de Commissie die een EU-wet uit `data/kerndocumenten.json` (groep `eu`) wijzigen, omzettingsdatums en nieuwe besluiten over Nederland, uit EUR-Lex; één keer per dag in `fetch_tk.py` | |
+| `pipeline/europa.py` | Voorstellen van de Commissie die een EU-wet uit `data/achtergrond.json` (groep `eu`) wijzigen, omzettingsdatums en nieuwe besluiten over Nederland, uit EUR-Lex; één keer per dag in `fetch_tk.py` | |
 | `pipeline/woo.py` | Woo-besluiten van ministeries van open.overheid.nl, één item per besluit; één keer per dag in `fetch_tk.py` | |
 | `pipeline/kamerleden.py` | Leden van de Tweede Kamer met fracties, commissies en hun pagina op tweedekamer.nl; één keer per dag in `fetch_tk.py` | |
 | `pipeline/selectie.py` | `CONFIG` (config.json), de sectoren daaruit (`Sectoren`: dossier, trefwoord, `schoon()`) en `ministerie_uit_functie()`; zonder netwerk | |
@@ -90,7 +90,7 @@ het GitHub-issue met label `controle` bij; bij een alarm wordt de run rood en st
 | `data/debatten.json` | Samenvattingen van debatten | Claude |
 | `data/recessen.json` | Recessen van de Kamer (van en tot met; Agenda en vervaldatum van aangehouden moties en aangevraagde debatten) | Claude |
 | `data/agenda.json` | Eigen mijlpalen met bron en citaat (zie "Eigen mijlpalen") | Claude |
-| `data/kerndocumenten.json` | Handmatige kerndocumenten (reeksen met edities) en de EU-wetten (groep `eu`) | Claude |
+| `data/achtergrond.json` | Vaste documenten met de hand (kabinetsplannen, rapporten, uitspraken en geldende wetten, als reeksen met edities) en de EU-wetten (groep `eu`) | Claude |
 | `data/rapporten.json` | Beoordeling van rapportkandidaten (bijlagen bij Kamerbrieven): ja met uitgever, of nee met reden | Claude |
 | `data/gehoord.json` | Debat op gehoord.de per activiteitnummer (link in de uitgeklapte agenda) | Claude |
 | `data/toezeggingen.json` | Brief bij een toezegging die in het register nog openstaat | Claude |
@@ -104,14 +104,14 @@ het GitHub-issue met label `controle` bij; bij een alarm wordt de run rood en st
 | `assets/zoekpagina.js` | Zoekpagina `#zoeken` en het zoekveld met suggesties | |
 | `assets/regels.js` | AMvB in voorhang (`voorhang()`, `amvbFase()`; woorden in `config.json`), indeling van de Agenda (`soortTekst()`, `commissieWaarden()`), fase en stappen van een wetsvoorstel, moties bij vergaderingen, samenvatting bij een vergadering, items van de Agenda en Komt eraan (één volgorde) met de plenaire stemmingen, rijen van Kamervragen en hun termijn, wetten en EU-recht in titels (`MRRegels.maak(data, TH)`; ook in node: tests, `maak_ics.js`) | |
 | `assets/ics.js` | De Agenda als agendabestand (.ics): "Download agenda" (`window.MRIcs`) en `data/agenda.ics` (`maak_ics.js`) | |
-| `assets/kerndocumenten.js` | Pagina Kerndocumenten en EU-wetgeving (`window.MRKerndocumenten`: `kdData`, `kerndocDef`, `kdDetail`, `EU_DEF`, `euDetail`, `begrotingscyclus`) | |
+| `assets/achtergrond.js` | Pagina's Kabinetsplannen, Begrotingen, Rapporten, Rechtspraak en EU-wetgeving, elk met een eigen adres (`MRTags.ACHTERGROND_PAGINA`; `window.MRAchtergrond`: `achtergrondData`, `achtergrondDef`, `achtergrondDetail`, `EU_DEF`, `euDetail`, `begrotingscyclus`) | |
 | `assets/moties.js` | Pagina's Moties en Amendementen (`window.MRMoties`: `motieDef`, `motieDetail`, `motiePagina`) | |
 | `assets/wetgeving.js` | Pagina's Consultaties, Wetsvoorstellen, Geldende wetten, de pagina per wetsvoorstel en per wet (`window.MRWetgeving`) | |
 | `assets/documenten.js` | Kamervragen, Commissievragen, Kamerbrieven, Debatten, Gesprekken, Position papers, AMvB's, Petities, Woo-besluiten, Initiatiefnota's, Toezeggingen (`window.MRDocumenten`) | |
 | `assets/kamerleden.js` | Pagina Kamerleden en de pagina per Kamerlid (`window.MRKamerleden`) | |
 | `assets/dossiers.js` | Pagina's Dossiers en per Kamerstukdossier; `ONDERDELEN` en `THEMADELEN`, de tabellen in de schakelaar van een dossier en van een thema (`window.MRDossiers`) | |
 | `assets/document.js` | Documentweergave: pdf en Word in een venster (`docKnop`, `docRegel`, `mlinks`); tekst van moties en amendementen (`tekstBlok`, `vulTeksten`) | |
-| `assets/tags.js` | `THEMAS`, thematoekenning (`tagsVoor`: één bron voor site en zoeken), `MRTags.bronItems`, `tkUrl`, `kerndocumenten()`; gedeelde helpers (`korteTitel`, `kamerstuk`, `kamerstukLabel`, `stukSoort`, `agendaSleutel`, `eigenAgenda`, `samenvattingPerActiviteit`, `onthoud`, `sortKey`, `achternaam`, `lijstHref`, `motieHref`, `fractie`, `isDebat`, `typeNaam`, `dagNL`) | |
+| `assets/tags.js` | `THEMAS`, thematoekenning (`tagsVoor`: één bron voor site en zoeken), `MRTags.bronItems`, `tkUrl`, `achtergrond()`; gedeelde helpers (`korteTitel`, `kamerstuk`, `kamerstukLabel`, `stukSoort`, `agendaSleutel`, `eigenAgenda`, `samenvattingPerActiviteit`, `onthoud`, `sortKey`, `achternaam`, `lijstHref`, `motieHref`, `fractie`, `isDebat`, `typeNaam`, `dagNL`) | |
 | `assets/zoek.js` | Zoekindex (MiniSearch); gebruikt `tags.js` en `regels.js` | |
 | `assets/milieu.js` | Grafiek "Wat Nederland uitstoot" | |
 | `assets/style.css` | Ontwerpknoppen (tokens) bovenaan | |
@@ -140,11 +140,11 @@ Bij "werk de checker bij" (of "werk MilieuRadar bij"):
    - Publiceert de Kamer nieuwe recesdata (tweedekamer.nl/debat_en_vergadering/recessen): zet ze in `data/recessen.json`.
    - Zet bij elke wijziging `bijgewerkt` bovenin het gewijzigde bestand (ISO, UTC, bv. `2026-11-12T15:49:00Z`).
      De voet van de site toont het nieuwste tijdstip van alle bestanden in Nederlandse tijd.
-   - Nieuwe editie van een kerndocument (Prinsjesdag: Troonrede, KEN, KEV, MEV, Deltaprogramma; Voorjaarsnota;
-     Verantwoordingsdag: Monitor Brede Welvaart): item toevoegen aan `data/kerndocumenten.json` met dezelfde `reeks`.
+   - Nieuwe editie van een vast document (Prinsjesdag: Troonrede, KEN, KEV, MEV, Deltaprogramma; Voorjaarsnota;
+     Verantwoordingsdag: Monitor Brede Welvaart): item toevoegen aan `data/achtergrond.json` met dezelfde `reeks`.
      Begrotingsstukken niet: die haalt `fetch_tk.py` zelf op.
    - EU-wetgeving: werk de meldingen onder "EU-wetgeving" in het issue af (nieuwe omzettingsdatum, aangenomen voorstel, nieuw besluit over Nederland, plan nalezen): pas de rij in
-     `data/kerndocumenten.json` aan met datum en artikel uit de wet zelf, of zet de sleutel in `data/niet-relevant.json`. Een wetsvoorstel of AMvB die een EU-wet uitvoert zonder hem in de titel te noemen: nummer in `bij`.
+     `data/achtergrond.json` aan met datum en artikel uit de wet zelf, of zet de sleutel in `data/niet-relevant.json`. Een wetsvoorstel of AMvB die een EU-wet uitvoert zonder hem in de titel te noemen: nummer in `bij`.
    - Nieuwe KEV (september) of nieuwe ERL: werk `assets/milieu.js` bij (zie `agent_docs/uitstoot-grafiek.md`).
 5. Controleer: JSON-validiteit, `node tests/zoektest.js`, de site lokaal met een screenshot;
    `node pipeline/versie.js` als er iets in `assets/` is gewijzigd.
@@ -160,7 +160,7 @@ Een mijlpaal is een verwachting van het kabinet met bron, geen eigen voorspellin
 3. Een verantwoordelijke bron noemt een datum of periode (Kamerbrief, vonnis, EU-tekst); de zin zelf staat in `citaat`.
 
 Niet: Kamerdebatten en stemmingen (komen vanzelf), voortgangsbrieven, verzamelbrieven, antwoorden op Kamervragen, rapporten zonder besluit
-(de KEV en dergelijke zijn kerndocumenten), toezeggingen om een brief te sturen. Hoogstens zo'n tien open mijlpalen.
+(de KEV en dergelijke staan op Rapporten), toezeggingen om een brief te sturen. Hoogstens zo'n tien open mijlpalen.
 Behaald (Tobias, 22 dec 2026): de mijlpaal verdwijnt vanzelf, zonder mail. Geef elke mijlpaal zonder wettelijke termijn daarom `behaald`: woorden die
 allemaal in de titel van de verwachte brief of het begrotingsstuk staan (`isBehaald()` in `tags.js`; ontwerp, uitstel en reacties op verzoeken tellen niet).
 Haal een behaalde mijlpaal bij het bijwerken ook uit `data/agenda.json`; bij uitstel: nieuwe datum, bron en citaat.
@@ -182,7 +182,7 @@ die periode voorbij is (`eigenAgenda()` in `tags.js`). `controle.py` meldt items
 
 **Altijd**
 - Schrijf toe aan de spreker ("volgens PRO") wat geen geverifieerd feit is.
-- Controleer elke URL voordat je hem toevoegt aan `data/agenda.json` of `data/kerndocumenten.json`.
+- Controleer elke URL voordat je hem toevoegt aan `data/agenda.json` of `data/achtergrond.json`.
 - Draai `node pipeline/versie.js` en `node tests/ontwerptest.js` voor elke commit die iets in `assets/` wijzigt.
 - Commit en push naar `main` na elke afgeronde, gecontroleerde wijziging, zonder te vragen, tenzij Tobias anders zegt.
   Neem `.Rhistory` en `.claude/` niet mee, ook niet `.claude/skills/` (uit de repo sinds 17 dec 2026, Tobias).

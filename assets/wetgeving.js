@@ -1,12 +1,12 @@
 /* MilieuRadar: Wetgeving (#wetgeving, #wetgeving/wetten, #wetgeving/<Kamerstuk>, #wetgeving/wetten/<id>): de tabellen Wetsvoorstellen en Geldende wetten, de pagina per wetsvoorstel en per wet.
-   Laadt na kerndocumenten.js en moties.js. */
+   Laadt na achtergrond.js en moties.js. */
 (function () {
   "use strict";
   const { AFGEDAAN, DICTUM, WET_FASEN, WET_STAPPEN, amvbFase, isVraag, tkPlenair, wetZoeker } = window.MRRegels;
   const { S, $, VANDAAG, deelKnoppen, detailKader, dagKort, esc, extLink, fmtKort, gaatOverHtml, hoofd, indienerKort, isVervangen, lijstBlok, load, metDeel, motiesEnAmendementen, naamFractie, nl, onderwerpKlein, opsomming, stemStatus, telwoord, stukHref, tekstHref, termijn, tagChips, uitslagPill, wetNr, wetsvoorstellenTK, zaakVanNr } = window.MRKern;
   const { docKnop, docRegel, mlinks, vulTeksten } = window.MRDocument;
   const { kamerstukLabel, motieHref, tkUrl, verwijzing, wetHref } = window.MRTags;
-  const { kdData, kdVerwijzing } = window.MRKerndocumenten;
+  const { achtergrondData, achtergrondVerwijzing } = window.MRAchtergrond;
   const { hashQuery, kolomPagina, kruimel, leegCel, opVolgorde, tagFilter, tagKolom } = window.MRTabel;
   const { motieDetail } = window.MRMoties;
   /* ---------- Wetgeving ---------- */
@@ -23,8 +23,8 @@
     return esc(x.tekst);
   }
   const wetStappen = (z) => S.regels.wetStappen(z, VANDAAG).map((x) => ({ ...x, html: stapHtml(x), label: x.inbreng ? termijn("Sluit", x.datum) : "" }));
-  // de wetten in een titel (MRRegels.wetDelen), met de Geldende wetten uit Kerndocumenten
-  const wetDelen = (t) => window.MRRegels.wetDelen(t, kdData().reeksen.filter((d) => d.groep === "wet"));
+  // de wetten in een titel (MRRegels.wetDelen), met de Geldende wetten
+  const wetDelen = (t) => window.MRRegels.wetDelen(t, achtergrondData().reeksen.filter((d) => d.groep === "wet"));
   // de titel met de wetten (en EU-recht) vet; in een lijst één link naar het wetsvoorstel, zonder href (de pagina zelf) platte tekst.
   // Geen links in een titel (Tobias, 11 dec 2026): die staan onder "Gaat over"
   const wetTekst = (z) => (z.titel || z.onderwerp || "").replace(/\s+/g, " ").trim();
@@ -35,7 +35,7 @@
     html += esc(t.slice(pos));
     return href ? `<a class="ltitel wet" href="${href}">${html}</a>` : html;
   };
-  // "Gaat over" (de wetten, het EU-recht en de kerndocumenten in een titel) staat bovenaan elke uitgeklapte rij: tabel.js tekent hem uit de rij
+  // "Gaat over" (de wetten, het EU-recht en de achtergronddocumenten in een titel) staat bovenaan elke uitgeklapte rij: tabel.js tekent hem uit de rij
   // (kolom met `tekst`), op de wetspagina en in de uitgeklapte agenda staat hij hier en in agenda.js
   const wettenInTitel = (z) => gaatOverHtml(S.regels.verwijzingen(wetTekst(z)));
   // Raad van State: kolom en filter (naam van het oordeel), en de regel op de pagina en in de uitgeklapte rij
@@ -208,23 +208,23 @@
       ${vragen.length ? `<h2>Mogelijk gerelateerd</h2><p class="wp-uitleg">Kamervragen die het Kamerstuknummer of de titel van dit wetsvoorstel noemen.</p>
         <ul class="mstappen">${vragen.map((q) => `<li><span class="datum">${fmtKort(q.datum)}</span> <a href="#vragen?open=${encodeURIComponent(q.id)}">${esc(q.onderwerp || q.titel)}</a></li>`).join("")}</ul>` : ""}`;
   }
-  // Geldende wetten: de kerndocumenten uit groepen met pagina "wetgeving" (Wettelijk kader in data/kerndocumenten.json)
+  // Geldende wetten: de achtergronddocumenten uit groepen met pagina "wetgeving" (Wettelijk kader in data/achtergrond.json)
   function wettenDef() {
-    const K = kdData(), groepen = new Set(K.groepen.filter((g) => g.pagina === "wetgeving").map((g) => g.id));
+    const K = achtergrondData(), groepen = new Set(K.groepen.filter((g) => g.pagina === "wetgeving").map((g) => g.id));
     return {
       tab: "wetgeving/wetten", titel: "Geldende wetten", hint: "Zoek op naam of BWBR-nummer",
       voet: "Geldende wetten die het kader vormen voor het milieubeleid. Elke wet heeft een eigen pagina met de teksten uit de Kamer die hem noemen.",
-      pagina: (d) => geldendHref(d.id), verwijzing: kdVerwijzing, eenheid: "wetten", knopLabel: "Details", gedeeld: ["onderwerp"],
+      pagina: (d) => geldendHref(d.id), verwijzing: achtergrondVerwijzing, eenheid: "wetten", knopLabel: "Details", gedeeld: ["onderwerp"],
       // op alfabet (Tobias, 26 nov 2026): zonder datum laat tabelVolgorde deze volgorde staan
       rijen: () => K.reeksen.filter((d) => groepen.has(d.groep)).sort((a, b) => a.titel.localeCompare(b.titel, "nl")),
       datum: () => "", sleutel: (d) => d.id,
       zoektekst: (d) => [d.titel, d.afkorting, d.kenmerk, d.uitgever].filter(Boolean).join(" "),
-      filters: { onderwerp: tagFilter((d, TH) => TH.kerndoc(d)) },
+      filters: { onderwerp: tagFilter((d, TH) => TH.achtergrond(d)) },
       kolommen: [
         { titel: true, kop: "Wet", thCls: "ond", tdCls: "ond", tekst: (d) => d.titel },
-        // de omschrijvingen (veld `wat` in data/kerndocumenten.json) gaan pas online als Tobias ze heeft gelezen
+        // de omschrijvingen (veld `wat` in data/achtergrond.json) gaan pas online als Tobias ze heeft gelezen
         ...(K.reeksen.some((d) => d.wat) ? [{ kop: "Waar gaat het over", cel: (d) => esc(d.wat || "") }] : []),
-        tagKolom((d, TH) => TH.kerndoc(d)),
+        tagKolom((d, TH) => TH.achtergrond(d)),
         { kop: "Kenmerk", thCls: "rechts", tdCls: "kamerstuk rechts mono", cel: (d) => (d.kenmerk ? esc(d.kenmerk) : leegCel("Geen kenmerk")) },
       ],
       detail: (d) => `<div data-wet="${esc(d.id)}"><p class="muted">Teksten laden</p></div>
@@ -279,12 +279,12 @@
   const WET_DELEN = [["wetten", "Wetsvoorstellen"], ["moties", "Moties"], ["amendementen", "Amendementen"], ["kamerbrieven", "Kamerbrieven"], ["kamervragen", "Kamervragen"], ["debatten", "Debatten"]];
   let _focusTitel = false; // na een klik op "Alleen in de titel" blijft de focus op die knop
   function geldendeWetPagina(id, tijdlijn) {
-    const d = kdData().reeksen.find((x) => x.groep === "wet" && x.id === id), terug = kruimel([["Documenten"], ["Geldende wetten", "#wetgeving/wetten"]]);
+    const d = achtergrondData().reeksen.find((x) => x.groep === "wet" && x.id === id), terug = kruimel([["Documenten"], ["Geldende wetten", "#wetgeving/wetten"]]);
     if (!d) return `${terug}<h1>Wet niet gevonden</h1><p>Deze wet staat niet tussen de geldende wetten op deze site.</p>`;
     const kop = (items) => `${terug}
       <h1 class="wp-titel">${esc(d.titel)}</h1>
       ${d.wat ? `<p class="themas-intro">${esc(d.wat)}</p>` : ""}
-      <p class="wp-meta"><span class="mono">${esc(d.kenmerk)}</span>${opWetten(d)}${tagChips(S.TH.kerndoc(d))}${deelKnoppen(geldendHref(id), kdVerwijzing(d))}</p>
+      <p class="wp-meta"><span class="mono">${esc(d.kenmerk)}</span>${opWetten(d)}${tagChips(S.TH.achtergrond(d))}${deelKnoppen(geldendHref(id), achtergrondVerwijzing(d))}</p>
       ${items && items.some(loopt) ? detailKader(lopend(items)) : ""}`;
     const titel = () => { document.title = `${d.titel} · Geldende wetten · milieuradar`; }, items = _wetTeksten.get(id);
     if (!items) return { html: `${kop()}<p class="muted">Teksten laden</p>`, bind: () => { titel(); const hier = location.hash; laadWet(d).then(() => { if (location.hash === hier) window.MRKern.naar(hier); }); } };

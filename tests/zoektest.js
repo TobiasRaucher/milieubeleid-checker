@@ -8,7 +8,7 @@ const lees = (p) => JSON.parse(fs.readFileSync(path.join(__dirname, "..", p), "u
 const D = {
   debatten: lees("data/debatten.json").debatten, zaken: lees("data/tk/zaken.json"),
   stukken: lees("data/tk/stukken.json"), verzoeken: lees("data/tk/verzoeken.json"), activiteiten: lees("data/tk/activiteiten.json"), agenda: lees("data/agenda.json").items, toezeggingen: lees("data/tk/toezeggingen.json"),
-  kerndocumenten: lees("data/kerndocumenten.json"), begrotingen: lees("data/tk/begrotingen.json"), rapporten: lees("data/rapporten.json"), kalender: lees("data/tk/kalender.json"), woo: lees("data/tk/woo.json"), kamerleden: lees("data/tk/kamerleden.json"), europa: lees("data/tk/europa.json"), teksten: lees("data/tk/teksten.json"),
+  achtergrond: lees("data/achtergrond.json"), begrotingen: lees("data/tk/begrotingen.json"), rapporten: lees("data/rapporten.json"), kalender: lees("data/tk/kalender.json"), woo: lees("data/tk/woo.json"), kamerleden: lees("data/tk/kamerleden.json"), europa: lees("data/tk/europa.json"), teksten: lees("data/tk/teksten.json"),
   T: T.maak(lees("data/tags.json")),
   woorden: fs.readdirSync(path.join(__dirname, "../data/tk/woorden")).map((f) => lees("data/tk/woorden/" + f)),
 };
@@ -27,7 +27,7 @@ const z = Z.maak(D, lees("data/zoeksynoniemen.json"));
 const TESTS = [
   // [zoekvraag, verwachte titel (deel, kleine letters), top-N]
   ["bonaire", "klimaatzaak bonaire", 2],
-  // kerndocumenten
+  // achtergronddocumenten
   ["kev", "klimaat- en energieverkenning", 3],
   // EU-wetgeving: op naam, afkorting, andere naam en nummer
   ["nitraatrichtlijn", "nitraatrichtlijn", 3],
@@ -139,7 +139,7 @@ const extra = [
   ["zoeken binnen een tekst: alle woorden, een deel, een woordgroep", () => { const l = (q, t) => { const r = Z.lezer(q, { groepen: [] })(t); return [r.alles, r.termen.size, r.frase].join(); }; return l("groen gas", "Gas dat groen is") === "true,2,true" && l("groen gas", "alleen gas") === "false,1,true" && l('"groen gas"', "Gas dat groen is") === "false,2,false"; }],
   ["echte volledige teksten doorzoekbaar", () => z.zoek("netbeheerders").tekst.length > 50],
   ["documentsoorten volgens de lijst", () => z.docs.filter((d) => !["agenda", "debatten", "toezeggingen"].includes(d.cat)).every((d) => SOORTEN.includes(d.soort.replace(/, Eerste Kamer$/, "")))],
-  ["EU-wet opent op de site; omnibus en COM-nummer vinden de wet die wordt herzien", () => { const eu = (v) => z.zoek(v).resultaten.filter((r) => r.doc.soort === "EU-wetgeving"); return eu("kaderrichtlijn water")[0]?.doc.link === "#kerndocumenten/eu?open=eu-krw" && eu("omnibus").length > 3 && eu("COM(2025) 986").length > 0; }],
+  ["EU-wet opent op de site; omnibus en COM-nummer vinden de wet die wordt herzien", () => { const eu = (v) => z.zoek(v).resultaten.filter((r) => r.doc.soort === "EU-wetgeving"); return eu("kaderrichtlijn water")[0]?.doc.link === "#eu-wetgeving?open=eu-krw" && eu("omnibus").length > 3 && eu("COM(2025) 986").length > 0; }],
   ["zoekresultaat heeft dezelfde onderwerpen als de site", () => { const r = z.zoek(getagd.nummer).resultaten.find((x) => x.doc.id === "zaak:" + getagd.nummer); return r && r.doc.tags.join() === TH.zaak(getagd).join(); }],
   ["Eerste Kamer-brief onder Kamerbrieven", () => { const x = D.stukken.find((s) => s.kamer); return z.zoek("kamerbrief " + x.id).resultaten.some((r) => r.doc.id === "stuk:" + x.id && r.doc.menu === "kamerbrieven"); }],
   ["pvv stikstof herkent PVV", () => z.zoek("pvv stikstof").wieOpties[0]?.k === "f:pvv"],

@@ -1,5 +1,5 @@
 /* MilieuRadar: gedeelde bouwstenen van de pagina's: de toestand S, datums, getallen, iconen, statuslabels, tagchips
-   en opzoeken van zaken. Gebruikt door app.js en de paginabestanden (tabel.js, agenda.js, zoekpagina.js, document.js, moties.js, wetgeving.js, documenten.js, kerndocumenten.js); laadt na tags.js. */
+   en opzoeken van zaken. Gebruikt door app.js en de paginabestanden (tabel.js, agenda.js, zoekpagina.js, document.js, moties.js, wetgeving.js, documenten.js, achtergrond.js); laadt na tags.js. */
 (function () {
   "use strict";
   const { dagNL, sortKey, achternaam, lijstHref, onderwerpHref, onthoud, korteTitel, kamerstuk, dossierTitel, typeNaam } = window.MRTags;
@@ -95,7 +95,7 @@
 
   // De soort vooraan een regel (DESIGN.md, "Rows"): een link naar zijn lijstpagina als die bestaat, anders gewone tekst.
   const SOORT_PAGINA = { Dossier: "#dossiers", Kamerbrief: "#brieven", Kamervraag: "#vragen", Antwoord: "#vragen", Commissievraag: "#verzoeken", "Schriftelijk overleg": "#debatten?soort=Schriftelijk%20overleg", Motie: "#moties", Amendement: "#amendementen", Wetsvoorstel: "#wetgeving", "Consultatie sluit": "#consultaties", Stemmingen: "#moties",
-    Wet: "#wetgeving/wetten", Kabinetsplan: "#kerndocumenten/kabinet", Begroting: "#kerndocumenten/begroting", Rapport: "#kerndocumenten/rapporten", Rechtspraak: "#kerndocumenten/rechtspraak", "EU-wetgeving": "#kerndocumenten/eu" };
+    Wet: "#wetgeving/wetten", Kabinetsplan: "#kabinetsplannen", Begroting: "#begrotingen", Rapport: "#rapporten", Rechtspraak: "#rechtspraak", "EU-wetgeving": "#eu-wetgeving" };
   const soortTag = (soort, href = SOORT_PAGINA[soort]) => (href ? `<a class="tag" href="${esc(href)}">${esc(soort)}</a>` : `<span class="tag">${esc(soort)}</span>`);
   // de soort in een vaste kolom links van een regel met verschillende soorten, met de tijd eronder (Tobias, 22 dec 2026)
   const soortKol = (tag, tijd = "") => `<div class="soortkol">${tag}${tijd ? `<span>${esc(tijd)}</span>` : ""}</div>`;
@@ -126,7 +126,7 @@
   // de uitgeklapte inhoud van een rij: het kader, en een blok daarin met een kopje en een lijst (regels: html per regel); zonder regels geen blok
   const detailKader = (html) => `<div class="mdetail">${html}</div>`;
   const lijstBlok = (kop, regels, cls = "") => (regels.length ? `<div class="mstemming${cls}"><p class="mtelling">${kop}</p><ul class="mstappen">${regels.map((r) => `<li>${r}</li>`).join("")}</ul></div>` : "");
-  // "Gaat over:" met de rijen van S.regels.verwijzingen (wetten, EU-recht, kerndocumenten in een titel); leeg als er geen zijn
+  // "Gaat over:" met de rijen van S.regels.verwijzingen (wetten, EU-recht, achtergronddocumenten in een titel); leeg als er geen zijn
   const gaatOverHtml = (rijen) => lijstBlok("Gaat over:", rijen.map((r) => (r.extern ? extLink(r.adres, r.tekst) : `<a href="${esc(r.adres)}">${esc(r.tekst)}</a>`)), " gaatover");
   // "di 17 nov"
   const dagKort = (dag) => `${WEEKDAGEN[new Date(dag + "T12:00:00").getDay()].slice(0, 2).toLowerCase()} ${+dag.slice(8)} ${MAANDEN_KORT[+dag.slice(5, 7) - 1]}`;

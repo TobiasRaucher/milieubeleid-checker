@@ -5,12 +5,12 @@
   "use strict";
   const { S, deelKnoppen, esc, extLink, fmtKort, lijstBlok, nl, tagChips } = window.MRKern;
   const { mlinks } = window.MRDocument;
-  const { OB_DOSSIER, inDossier } = window.MRTags;
+  const { ACHTERGROND_PAGINA, OB_DOSSIER, inDossier } = window.MRTags;
   const { KOLOMMEN, hashQuery, kruimel, tabelPagina, tagFilter, tagKolom } = window.MRTabel;
   const { BRIEF_DEF, DEFS, VRAAG_DEF } = window.MRDocumenten;
   const { WET_DEF, wettenDef } = window.MRWetgeving;
   const { motieDef } = window.MRMoties;
-  const { kerndocDef } = window.MRKerndocumenten;
+  const { achtergrondDef } = window.MRAchtergrond;
 
   // de onderdelen van een dossier: elk een bestaande tabel, beperkt tot dat dossier
   const ONDERDELEN = [
@@ -23,10 +23,10 @@
   // de onderdelen van een themapagina: de groepen en pagina's van het menu Documenten (Tobias, 22 dec 2026). param staat in het adres (?type=);
   // eerst: het onderdeel dat opent bij een klik op de groep, dezelfde als onder Net binnen op Overzicht
   const PARAM = { "wetgeving/wetten": "geldende-wetten", wetgeving: "wetten", brieven: "kamerbrieven", vragen: "kamervragen" };
-  const EERST = new Set(["wetgeving", "brieven", "vragen", "kerndocumenten/rapporten"]);
+  const EERST = new Set(["wetgeving", "brieven", "vragen", "rapporten"]);
   const defVan = (route) => route === "wetgeving" ? WET_DEF : route === "wetgeving/wetten" ? wettenDef() : /^(moties|amendementen)$/.test(route) ? motieDef(route)
-    : route.startsWith("kerndocumenten/") ? kerndocDef(route.split("/")[1]) : DEFS.find((d) => d.tab === route);
-  const THEMADELEN = KOLOMMEN.map((k) => ({ naam: k.naam, delen: k.paginas.map(([route, label]) => ({ param: PARAM[route] || route.split("/").pop(), label, eerst: EERST.has(route), def: () => defVan(route) })) }));
+    : DEFS.find((d) => d.tab === route) || achtergrondDef(Object.keys(ACHTERGROND_PAGINA).find((g) => ACHTERGROND_PAGINA[g] === route));
+  const THEMADELEN = KOLOMMEN.map((k) => ({ naam: k.naam, delen: k.paginas.map(([route, label]) => ({ param: PARAM[route] || route, label, eerst: EERST.has(route), def: () => defVan(route) })) }));
   const href = (nr, param) => `#dossiers/${encodeURIComponent(nr)}${param ? `?type=${param}` : ""}`;
   // de onderdelen met bestanden in dit dossier, met hun rijen
   const delen = (nr) => ONDERDELEN.map((o) => {

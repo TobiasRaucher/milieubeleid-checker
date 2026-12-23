@@ -13,7 +13,7 @@ web
 
 ## Product Purpose
 
-One place to follow the debate around Dutch environmental policy: wetsvoorstellen, moties and amendementen with their votes, Kamervragen with the answers, Kamerbrieven, the Kamer agenda, summaries of debates and the fixed reference documents (Kerndocumenten). Today this means visiting several websites and ending up with a folder full of downloaded PDFs; MilieuRadar removes that.
+One place to follow the debate around Dutch environmental policy: wetsvoorstellen, moties and amendementen with their votes, Kamervragen with the answers, Kamerbrieven, the Kamer agenda, summaries of debates and the fixed reference documents (Kabinetsplannen, Begrotingen, Rapporten, Rechtspraak, EU-wetgeving). Today this means visiting several websites and ending up with a folder full of downloaded PDFs; MilieuRadar removes that.
 
 Success, in order: Tobias can follow everything without going to tweedekamer.nl and other sites; then, the site is reliable enough that other professionals can use it and link to it.
 
@@ -29,7 +29,7 @@ The emissions chart ("Wat Nederland uitstoot", CBS and PBL figures against the l
 
 - Desktop only; nothing is designed or checked at phone width.
 - All content is in Dutch.
-- A GitHub Action (05:17 and 17:17 UTC, working days) fetches the Kamer open data; Tobias asks Claude to "werk de checker bij" for summaries, mijlpalen and kerndocumenten.
+- A GitHub Action (05:17 and 17:17 UTC, working days) fetches the Kamer open data; Tobias asks Claude to "werk de checker bij" for summaries, mijlpalen and fixed documents.
 - Users cite the official source: links go to the document pages on tweedekamer.nl, and the Handelingen remain the official record.
 
 ## Capabilities and Constraints
@@ -48,7 +48,7 @@ The emissions chart ("Wat Nederland uitstoot", CBS and PBL figures against the l
 
 ## Evidence on Hand
 
-- Data: Tweede Kamer open data (`data/tk/`), debate summaries (`data/debatten.json`), mijlpalen (`data/agenda.json`), kerndocumenten (`data/kerndocumenten.json`), CBS and PBL emissions figures (`assets/milieu.js`).
+- Data: Tweede Kamer open data (`data/tk/`), debate summaries (`data/debatten.json`), mijlpalen (`data/agenda.json`), fixed documents (`data/achtergrond.json`), CBS and PBL emissions figures (`assets/milieu.js`).
 - Summaries are AI-generated from automatic transcripts and are not an official source; the site says so.
 - No users, testimonials, usage figures or press exist; none may be invented.
 

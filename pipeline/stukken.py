@@ -291,7 +291,7 @@ def _hoofdnaam(titel):
 def begrotingsstukken():
     """Miljoenennota, begrotingen per hoofdstuk (twee jaren), Belastingplan, Voorjaars- en Najaarsnota en de jaarverslagen,
     met per Kamerstukdossier het hoofddocument (memorie van toelichting, nota of jaarverslag)."""
-    hoofdstukken = CONFIG.get("kerndocumenten", {}).get("hoofdstukken", [])
+    hoofdstukken = CONFIG.get("begrotingen", {}).get("hoofdstukken", [])
     jaar = date.today().year
     gekozen = []  # (soort, jaar, dossier)
     # begrotingen: de twee nieuwste begrotingsjaren die er al zijn

@@ -274,7 +274,7 @@
   // vast adres van een rij: de eigen pagina (moties, wetsvoorstellen) of #<tab>/<sleutel>; op een themapagina nog steeds dat van de echte lijst
   // (zonder eigen pagina: de lijst met die rij open)
   const itemHref = (def, z) => (def.pagina ? def.pagina(z) : `#${def.tab}${def.geenPagina ? "?open=" : "/"}${encodeURIComponent(def.sleutel(z))}`);
-  // de details van een rij met "Gaat over" bovenaan (wetten, EU-recht, kerndocumenten in de titel), uit de platte titel van de rij (`tekst` van de titelkolom)
+  // de details van een rij met "Gaat over" bovenaan (wetten, EU-recht, achtergronddocumenten in de titel), uit de platte titel van de rij (`tekst` van de titelkolom)
   function rijDetail(def, z) {
     const kol = def.kolommen.find((c) => c.titel), go = gaatOverHtml(S.regels.verwijzingen(hoofd(kol.tekst(z)), itemHref(def, z)));
     return metDeel(detailKader(go + def.detail(z)), itemHref(def, z), def.verwijzing(z));
@@ -416,10 +416,10 @@
   // Dit is de enige bron voor de menuregels, de tabs van de schakelaar op de titelrij en welke regel aria-current heeft.
   const KOLOMMEN = [
     { naam: "Wetgevingsproces", paginas: [["wetgeving/wetten", "Geldende wetten"], ["consultaties", "Consultaties"], ["wetgeving", "Wetsvoorstellen"], ["amendementen", "Amendementen"], ["moties", "Moties"], ["amvbs", "AMvB's en regelingen"]] },
-    { naam: "Vanuit het kabinet", paginas: [["kerndocumenten/kabinet", "Kabinetsplannen"], ["kerndocumenten/begroting", "Begrotingen"], ["brieven", "Kamerbrieven"], ["toezeggingen", "Toezeggingen"]] },
+    { naam: "Vanuit het kabinet", paginas: [["kabinetsplannen", "Kabinetsplannen"], ["begrotingen", "Begrotingen"], ["brieven", "Kamerbrieven"], ["toezeggingen", "Toezeggingen"]] },
     { naam: "Vanuit de Kamer", paginas: [["vragen", "Kamervragen"], ["verzoeken", "Commissievragen"], ["initiatiefnotas", "Initiatiefnota's"], ["kamerleden", "Kamerleden"]] },
     // Debatten en Gesprekken staan niet in het menu (Tobias, 12 dec 2026): #debatten en #gesprekken blijven bereikbaar tot ze in Agenda, Geweest opgaan
-    { naam: "Achtergrond en inbreng", paginas: [["kerndocumenten/rapporten", "Rapporten"], ["kerndocumenten/eu", "EU-wetgeving"], ["positionpapers", "Position papers"], ["kerndocumenten/rechtspraak", "Rechtspraak"], ["petities", "Petities"], ["woo", "Woo-besluiten"]] },
+    { naam: "Achtergrond en inbreng", paginas: [["eu-wetgeving", "EU-wetgeving"], ["rechtspraak", "Rechtspraak"], ["woo", "Woo-besluiten"], ["rapporten", "Rapporten"], ["positionpapers", "Position papers"], ["petities", "Petities"]] },
   ];
   const kolomVan = (sleutel) => KOLOMMEN.find((k) => k.paginas.some(([r]) => r === sleutel));
   // Een pagina van een kolom (KOLOMMEN): de titel is de naam van de kolom, de schakelaar met zijn pagina's als tabs staat op de titelrij. Alle tabs van de kolom staan er altijd, ook als ze leeg zijn;

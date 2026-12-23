@@ -1,4 +1,4 @@
-"""Wat er in Brussel verandert aan de EU-wetten uit data/kerndocumenten.json (groep eu): voorstellen die een wet wijzigen, voorstellen die zijn
+"""Wat er in Brussel verandert aan de EU-wetten uit data/achtergrond.json (groep eu): voorstellen die een wet wijzigen, voorstellen die zijn
 aangenomen, de omzettingsdatum van richtlijnen en nieuwe besluiten over Nederland. Uit EUR-Lex (CELLAR, SPARQL, zonder sleutel).
 Hoogstens één keer per dag. Gebruikt door fetch_tk.py (data/tk/europa.json); controle.py meldt wat niet meer klopt."""
 import json
@@ -11,7 +11,7 @@ from pathlib import Path
 
 import bron
 
-LIJST = Path(__file__).resolve().parent.parent / "data" / "kerndocumenten.json"
+LIJST = Path(__file__).resolve().parent.parent / "data" / "achtergrond.json"
 SPARQL = "https://publications.europa.eu/webapi/rdf/sparql?"
 TEKST, DATUM = "^^<http://www.w3.org/2001/XMLSchema#string>", "^^<http://www.w3.org/2001/XMLSchema#date>"
 # shortcut: een voorstel dat de Commissie intrekt blijft staan als lopend; vraag de status van de procedure op zodra dat voorkomt

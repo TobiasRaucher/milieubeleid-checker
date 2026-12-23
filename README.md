@@ -32,7 +32,7 @@ Welke vergaderingen en stukken meetellen bepalen de sectoren in `pipeline/config
 | Oordeel van de Raad van State | Script, automatisch (Kamerstukken, Staatscourant) | `pipeline/raadvanstate.py` → `data/tk/` |
 | Onderwerpen | Trefwoordregels, geen handwerk per item | `data/tags.json`, `assets/tags.js` |
 | Wat niet over milieubeleid gaat | Claude of Tobias, per item | `data/niet-relevant.json` |
-| Rapporten bij Kamerbrieven, kerndocumenten, EU-wetten | Claude, met bron | `data/rapporten.json`, `data/kerndocumenten.json` |
+| Rapporten bij Kamerbrieven, vaste documenten, EU-wetten | Claude, met bron | `data/rapporten.json`, `data/achtergrond.json` |
 | Debatsamenvattingen (kort + gestructureerd) | Claude, op basis van transcripten van gehoord.de | `data/debatten.json` |
 | Eigen mijlpalen (verwachtingen van het kabinet, met bron en citaat) | Claude | `data/agenda.json` |
 | Website | Statische pagina, geen build-stap | `index.html`, `assets/` |
@@ -60,7 +60,7 @@ flowchart TD
     GEH["gehoord.de"] --> CL
     CL --> DEB["debatten.json, gehoord.json"]
     CL --> RAP["rapporten.json, toezeggingen.json"]
-    CL --> AG["agenda.json, kerndocumenten.json"]
+    CL --> AG["agenda.json, achtergrond.json"]
     CL --> TAG["tags.json, niet-relevant.json"]
     CFG["config.json: wat telt als milieubeleid"]
   end

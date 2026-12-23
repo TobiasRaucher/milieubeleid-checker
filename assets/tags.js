@@ -153,8 +153,8 @@
 
   /* ---------- Alle items die een thema kunnen krijgen ----------
      Eén bron voor de site (Thema's) en de noscript-lijst, zodat de tellingen overal gelijk zijn.
-     soort: wet, amendement, motie, brief, vraag, antwoord, vergadering, agenda, kerndocument.
-     - kerndocument: de nieuwste editie per reeks uit kerndocumenten() (data/kerndocumenten.json plus data/tk/begrotingen.json)
+     soort: wet, amendement, motie, brief, vraag, antwoord, vergadering, agenda, achtergrond.
+     - achtergrond: de nieuwste editie per reeks uit achtergrond() (data/achtergrond.json plus data/tk/begrotingen.json)
      - wet: de wetsvoorstellen uit de Kamerdata (zoals de tab Wetgeving)
      - vergadering: samengevatte debatten plus uitgevoerde Kameractiviteiten zonder samenvatting (Terugblik op de tab Agenda)
      - agenda: geplande Kameractiviteiten plus eigen mijlpalen (data/agenda.json); sleutel debat: blijft gelijk als een geplande vergadering wordt gehouden
@@ -172,8 +172,11 @@
   // Documentsoort voor de lezer, één lijst voor de hele site (Tobias, 15 dec 2026): Wet, Wetsvoorstel, Amendement, Motie, AMvB, Kabinetsplan, Begroting,
   // Kamerbrief, Kamervraag, Commissievraag, Initiatiefnota, Rapport, Position paper, Rechtspraak, Petitie. Een vergadering toont haar eigen soort ("Commissiedebat").
   const STUK_SOORT = { "Brief regering": "Kamerbrief", "Schriftelijke vragen": "Kamervraag", "Mondelinge vragen": "Kamervraag", "Antwoord schriftelijke vragen": "Kamervraag", "Antwoord schriftelijke vragen (nader)": "Kamervraag", "Verslag houdende een lijst van vragen en antwoorden": "Commissievraag", "Verslag van een schriftelijk overleg": "Schriftelijk overleg" };
-  const KERNDOC_SOORT = { kabinet: "Kabinetsplan", begroting: "Begroting", rapporten: "Rapport", wet: "Wet", rechtspraak: "Rechtspraak", eu: "EU-wetgeving" };
-  const kerndocSoort = (d) => KERNDOC_SOORT[d.groep] || d.soort || "Kerndocument";
+  const ACHTERGROND_SOORT = { kabinet: "Kabinetsplan", begroting: "Begroting", rapporten: "Rapport", wet: "Wet", rechtspraak: "Rechtspraak", eu: "EU-wetgeving" };
+  const achtergrondSoort = (d) => ACHTERGROND_SOORT[d.groep] || d.soort || "Document";
+  // de pagina van een groep uit data/achtergrond.json; de groep wet staat op Geldende wetten
+  const ACHTERGROND_PAGINA = { kabinet: "kabinetsplannen", begroting: "begrotingen", rapporten: "rapporten", rechtspraak: "rechtspraak", eu: "eu-wetgeving" };
+  const achtergrondHref = (d) => `#${ACHTERGROND_PAGINA[d.groep]}?open=${encodeURIComponent(d.id)}`;
   const stukSoort = (x) => (x.kamer ? `${STUK_SOORT[x.soort]}, ${x.kamer}` : STUK_SOORT[x.soort] || x.soort);
   // GroenLinks-PvdA (en de oude losse namen) is voortgezet als PRO en telt daarom mee bij PRO; "Lid X" en "(…)" vallen weg
   const FRACTIE_ALIAS = { "groenlinks-pvda": "PRO", "gl-pvda": "PRO", groenlinks: "PRO", pvda: "PRO", keijzer: "Groep Keijzer" };
@@ -192,10 +195,10 @@
   // optie van het filter Type bij een genormaliseerd type (typeNaam); "" als geen optie past (eigen mijlpalen)
   const agendaType = (type) => (AGENDA_TYPE_REGEL.find(([re]) => re.test(type || "")) || [])[1] || AGENDA_TYPE_VAST[type] || "";
 
-  /* ---------- Kerndocumenten ----------
-     De handmatige lijst (data/kerndocumenten.json) plus de begrotingsstukken die fetch_tk.py opzoekt (data/tk/begrotingen.json),
+  /* ---------- Achtergrond ----------
+     De handmatige lijst (data/achtergrond.json) plus de begrotingsstukken die fetch_tk.py opzoekt (data/tk/begrotingen.json),
      als één lijst documenten in dezelfde vorm; het handmatige veld `tags` (slugs uit TAGS) staat in beide data-bestanden.
-     Gebruikt door de tab Kerndocumenten, de themapagina's en de zoekfunctie. */
+     Gebruikt door de pagina van hun groep, de themapagina's en de zoekfunctie. */
   const TK_DOC = (d) => `https://www.tweedekamer.nl/downloads/document?id=${encodeURIComponent(d)}`;
   const EUR_LEX = (celex) => `https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:${celex}`;
   const OB_DOSSIER = (n, t) => `https://zoek.officielebekendmakingen.nl/dossier/${n}${t ? "-" + t : ""}`;
@@ -218,12 +221,12 @@
   const TK_WET = (ks) => `https://www.tweedekamer.nl/kamerstukken/wetsvoorstellen/detail?cfg=wetsvoorsteldetails&qry=wetsvoorstel%3A${encodeURIComponent(ks)}`;
   // bijlage van een Kamerbrief die als rapport is herkend (fetch_tk.py) en niet is afgewezen in data/rapporten.json
   const metRapport = (b, rapp) => !!b.rapport && ((rapp && rapp.beoordeeld) || {})[b.id]?.oordeel !== "nee";
-  function kerndocumenten(kd, begr, rapp, stukken) {
+  function achtergrond(kd, begr, rapp, stukken) {
     const uit = [];
     // groepen met verborgen: true staan nergens op de site: niet op de tab, de themapagina's of in de zoekfunctie
     const verborgen = new Set(((kd && kd.groepen) || []).filter((g) => g.verborgen).map((g) => g.id));
     for (const d of (kd && kd.documenten) || []) if (!verborgen.has(d.groep)) uit.push({ ...d, url: d.url || (d.celex && EUR_LEX(d.celex[0])), tags: d.tags || [], links: d.links || [] });
-    // goedgekeurde rapporten uit bijlagen van Kamerbrieven (data/rapporten.json); een handmatig kerndocument met hetzelfde D-nummer gaat voor
+    // goedgekeurde rapporten uit bijlagen van Kamerbrieven (data/rapporten.json); een handmatig achtergronddocument met hetzelfde D-nummer gaat voor
     const handmatig = new Set(uit.flatMap((d) => [d.document, d.kenmerk]).filter(Boolean));
     const oordeel = (rapp && rapp.beoordeeld) || {};
     for (const s of stukken || []) {
@@ -260,7 +263,7 @@
     return uit;
   }
   // per reeks de nieuwste editie (datum, dan jaar), met de eerdere edities erbij
-  function kerndocReeksen(docs) {
+  function achtergrondReeksen(docs) {
     const per = new Map();
     for (const d of docs) { const k = d.reeks || d.id; if (!per.has(k)) per.set(k, []); per.get(k).push(d); }
     const sl = (d) => `${d.jaar || ""}|${d.datum || ""}`;
@@ -321,7 +324,7 @@
     }
     const debatten = [...groepen.values()].map(({ naam, datum, nummer }) => ({ naam, datum, nummer })).sort((a, b) => a.datum.localeCompare(b.datum));
     const alleDagen = [...groepen.values()].flatMap((g) => [g.datum, g.laatste]).sort();
-    return { jaar: Y, stappen: [
+    return { jaar: Y, volgende: tot, stappen: [
       stap("Prinsjesdag", mn ? mn.datum : van, { doc: mn, wet: { bron: "Comptabiliteitswet 2016", artikel: "art. 2.23 lid 1", url: CW + "#Hoofdstuk2_Paragraaf4_Artikel2.23", citaat: "De voorstellen van wet tot vaststelling van de begrotingsstaten worden ingediend op de derde dinsdag van september van het jaar voorafgaande aan het begrotingsjaar." } }),
       stap("Begrotingsbehandelingen", alleDagen[0] || "", { tot: alleDagen[alleDagen.length - 1] || "", debatten }),
       stap("Najaarsnota", na ? na.datum : `${Y}-12-01`, { doc: na, uiterlijk: !na, wet: { bron: "Comptabiliteitswet 2016", ...CW_NOTA } }),
@@ -418,14 +421,14 @@
     for (const i of eigenAgenda(data)) {
       uit.push({ sleutel: sleutel.agenda(i), soort: "agenda", datum: i.datum, titel: i.titel, overig: [], ref: i, vanThema: "agenda", momenten: i.datum ? [{ label: i.type || "Mijlpaal", datum: i.datum, titel: i.titel }] : [] });
     }
-    // kerndocumenten: alleen de nieuwste editie per reeks (de eerdere staan erbij op de tab Kerndocumenten)
-    for (const d of kerndocReeksen(kerndocumenten(data.kerndocumenten, data.begrotingen, data.rapporten, data.stukken))) {
-      uit.push({ sleutel: "kerndoc:" + d.id, soort: "kerndocument", datum: d.datum, titel: d.titel, overig: [], ref: d, vanThema: "kerndoc", momenten: [] });
+    // achtergronddocumenten: alleen de nieuwste editie per reeks (de eerdere staan erbij op de pagina van hun groep)
+    for (const d of achtergrondReeksen(achtergrond(data.achtergrond, data.begrotingen, data.rapporten, data.stukken))) {
+      uit.push({ sleutel: "achtergrond:" + d.id, soort: "achtergrond", datum: d.datum, titel: d.titel, overig: [], ref: d, vanThema: "achtergrond", momenten: [] });
     }
     return uit;
   }
 
-  // Onderwerpen per item, voor de site, de zoekfunctie en de noscript-lijst: een handmatig `tags`-veld (kerndocumenten, rapporten)
+  // Onderwerpen per item, voor de site, de zoekfunctie en de noscript-lijst: een handmatig `tags`-veld (achtergronddocumenten, rapporten)
   // of de regels (data/tags.json). Eén functie per soort item; bronItems() zegt per item welke (veld "vanThema").
   // TH.zaak(z) geeft de tags (wat een rij toont); TH.alle.zaak(z) geeft de tags en de thema's (waarop een pagina of filter selecteert).
   function tagsVoor(T, data) {
@@ -441,7 +444,7 @@
       // een Kamerstukdossier zelf (dossiers()), niet de onderwerpen van al zijn bestanden
       dossier: onthoud((d) => T.voorstel(d.titel, [], [`${d.nr} ${d.officieel}`]), (d) => d.nr),
       // met de hand ingevuld; een thema (sectoroverstijgend) mag ook, maar is geen tag
-      kerndoc: (d) => { const l = (d.tags || []).filter((s) => PER_TAG.has(s)); return { tags: sorteer(l.filter((s) => PER_TAG.get(s).thema !== s)), alle: metThemas(l) }; },
+      achtergrond: (d) => { const l = (d.tags || []).filter((s) => PER_TAG.has(s)); return { tags: sorteer(l.filter((s) => PER_TAG.get(s).thema !== s)), alle: metThemas(l) }; },
       // een procedurevergadering heeft de onderwerpen van de brieven op haar agenda, niet van alle agendapunten bij elkaar
       act: onthoud((a) => {
         let r;
@@ -482,7 +485,7 @@
     { code: "antwoord", param: "antwoorden", groep: "Antwoorden op Kamervragen", een: "antwoord", veel: "antwoorden" },
     { code: "vergadering", param: "vergaderingen", groep: "Vergaderingen", een: "vergadering", veel: "vergaderingen" },
     { code: "agenda", param: "agenda", groep: "Agenda", een: "op de agenda", veel: "op de agenda" },
-    { code: "kerndocument", param: "kerndocumenten", groep: "Kerndocumenten", een: "kerndocument", veel: "kerndocumenten" },
+    { code: "achtergrond", param: "achtergrond", groep: "Achtergrond", een: "achtergronddocument", veel: "achtergronddocumenten" },
   ];
 
   // sorteersleutel voor vage datums ("2026-Q4" -> 2026-12-31 etc.)
@@ -527,8 +530,8 @@
     return `${z.soort}-${namen}${cs ? " c.s." : ""}, ${stuk}, nr. ${z.volgnummer}`;
   }
 
-  // hetzelfde voor een kerndocument, geldende wet, EU-wet of uitspraak; dag is de datum in woorden ("14 sep 2026")
-  function kdVerwijzing(d, dag) {
+  // hetzelfde voor een achtergronddocument, geldende wet, EU-wet of uitspraak; dag is de datum in woorden ("14 sep 2026")
+  function achtergrondVerwijzing(d, dag) {
     const k = d.kenmerk || d.document || "", nr = k.replace(/^(Kamerstuk \d+) ([A-Z]+)$/, "$1-$2").replace(/^\d{4}D\d+$/, "document $&");
     const delen = d.groep === "rechtspraak" ? [d.uitgever, dag, `${nr} (${d.titel})`] : d.groep === "wet" || d.groep === "eu" ? [d.titel, nr] : [d.uitgever, `"${d.titel}"`, dag, nr];
     return delen.filter(Boolean).join(", ");
@@ -543,5 +546,5 @@
     return `https://www.tweedekamer.nl/zoeken?q=${encodeURIComponent(z.nummer)}`;
   }
 
-  return { kdVerwijzing, THEMAS, TAGS, SOORTEN, maak, tkUrl, kerndocumenten, kerndocReeksen, metRapport, norm, lidSleutel, bevatWoorden, agendaSleutel, bronItems, tagsVoor, sortKey, onthoud, samenvattingPerActiviteit, eigenAgenda, begrotingsMomenten, lijstHref, onderwerpHref, motieHref, wetHref, achternaam, verwijzing, korteTitel, stukTitel, wooTitel, stukSoort, kerndocSoort, kamerstukLabel, verzoekTitel, typeNaam, AGENDA_TYPES, AGENDA_TYPE_GROEP, agendaType, kamerstuk, dossierNr, dossierTitel, dossiers, inDossier, OB_DOSSIER, EUR_LEX, fractie, isDebat, dagNL };
+  return { achtergrondVerwijzing, ACHTERGROND_PAGINA, achtergrondHref, THEMAS, TAGS, SOORTEN, maak, tkUrl, achtergrond, achtergrondReeksen, metRapport, norm, lidSleutel, bevatWoorden, agendaSleutel, bronItems, tagsVoor, sortKey, onthoud, samenvattingPerActiviteit, eigenAgenda, begrotingsMomenten, lijstHref, onderwerpHref, motieHref, wetHref, achternaam, verwijzing, korteTitel, stukTitel, wooTitel, stukSoort, achtergrondSoort, kamerstukLabel, verzoekTitel, typeNaam, AGENDA_TYPES, AGENDA_TYPE_GROEP, agendaType, kamerstuk, dossierNr, dossierTitel, dossiers, inDossier, OB_DOSSIER, EUR_LEX, fractie, isDebat, dagNL };
 });

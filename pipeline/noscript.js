@@ -17,7 +17,7 @@ const nl = (n) => n.toLocaleString("nl-NL");
 const data = {
   zaken: lees("data/tk/zaken.json", []), stukken: lees("data/tk/stukken.json", []), verzoeken: lees("data/tk/verzoeken.json", []), activiteiten: lees("data/tk/activiteiten.json", []),
   debatten: lees("data/debatten.json", { debatten: [] }).debatten, agenda: lees("data/agenda.json", { items: [] }).items,
-  kerndocumenten: lees("data/kerndocumenten.json", {}), begrotingen: lees("data/tk/begrotingen.json", []), rapporten: lees("data/rapporten.json", {}),
+  achtergrond: lees("data/achtergrond.json", {}), begrotingen: lees("data/tk/begrotingen.json", []), rapporten: lees("data/rapporten.json", {}),
 };
 const T = M.maak(lees("data/tags.json", {}));
 const TH = M.tagsVoor(T, data);

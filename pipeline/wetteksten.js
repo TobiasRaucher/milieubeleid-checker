@@ -33,7 +33,7 @@ function genoemd(alineas, zoek) {
 module.exports = { genoemd, zinnen };
 
 if (require.main === module) {
-  const wetten = lees(path.join(DATA, "kerndocumenten.json")).documenten.filter((d) => d.groep === "wet"), zoek = wetZoeker(wetten);
+  const wetten = lees(path.join(DATA, "achtergrond.json")).documenten.filter((d) => d.groep === "wet"), zoek = wetZoeker(wetten);
   const teksten = lees(path.join(TK, "teksten.json")), per = new Map(wetten.map((d) => [d.id, []]));
   const vol = (id) => { const p = path.join(TK, "volledig", id + ".json"); return fs.existsSync(p) ? lees(p) : {}; };
   const voeg = (soort, id, titel, alineas) => {

@@ -1,6 +1,6 @@
 /* MilieuRadar: zoekfunctie.
    Bouwt een zoekindex (MiniSearch) over samenvattingen, wetsvoorstellen, moties en amendementen, stukken van ministeries en
-   Kameractiviteiten, toezeggingen, de agenda en de kerndocumenten. Werkt in de browser (window.MRZoek) en in Node (tests/zoektest.js).
+   Kameractiviteiten, toezeggingen, de agenda en de achtergronddocumenten. Werkt in de browser (window.MRZoek) en in Node (tests/zoektest.js).
 
    Wat de zoekfunctie nauwkeurig maakt:
    - normalisatie: kleine letters, geen accenten (energieën = energieen), "co₂" = "co2", "36 169" = "36169", "I&W" = "ienw";
@@ -286,13 +286,13 @@
         sectoren: i.sectoren || (i.sector ? [i.sector] : []), titel: i.titel, tekst: [i.citaat, i.bron].filter(Boolean).join(" "), link: i.url, extern: !!i.url, tags: TH && TH.agenda(i),
       });
     }
-    // kerndocumenten (alle edities; begrotingsstukken uit de Kamerdata inbegrepen)
+    // achtergronddocumenten (alle edities; begrotingsstukken uit de Kamerdata inbegrepen)
     {
-      for (const k of MRTags.kerndocumenten(D.kerndocumenten, D.begrotingen, D.rapporten, D.stukken)) {
+      for (const k of MRTags.achtergrond(D.achtergrond, D.begrotingen, D.rapporten, D.stukken)) {
         add({
-          id: "kerndoc:" + k.id, cat: "kerndocumenten", menu: "kerndocumenten", soort: MRTags.kerndocSoort(k), datum: k.datum, titel: k.titel,
+          id: "achtergrond:" + k.id, cat: "achtergrond", menu: "achtergrond", soort: MRTags.achtergrondSoort(k), datum: k.datum, titel: k.titel,
           tekst: k.groep === "eu" ? MRRegels.euZoektekst(k, D.europa) : j([k.soort, k.afkorting, k.kenmerk, k.document, k.uitgever, k.documentSoort]), personen: "",
-          link: k.groep === "eu" ? `#kerndocumenten/eu?open=${encodeURIComponent(k.id)}` : k.groep === "wet" ? `#wetgeving/wetten/${encodeURIComponent(k.id)}` : k.url, extern: k.groep !== "eu" && k.groep !== "wet", tags: TH && TH.kerndoc(k),
+          link: k.groep === "eu" ? MRTags.achtergrondHref(k) : k.groep === "wet" ? `#wetgeving/wetten/${encodeURIComponent(k.id)}` : k.url, extern: k.groep !== "eu" && k.groep !== "wet", tags: TH && TH.achtergrond(k),
         });
       }
     }
@@ -331,9 +331,8 @@
     [["woo", "wob"], "Woo-besluiten", (d) => d.cat === "woo"],
     [["agenda"], "agenda", (d) => d.cat === "agenda"],
     [["toezegging", "toezeggingen"], "toezeggingen", (d) => d.cat === "toezeggingen"],
-    [["kerndocument", "kerndocumenten"], "kerndocumenten", (d) => d.cat === "kerndocumenten"],
   ];
-  const CAT_GEWICHT = { debatten: 1.25, wetgeving: 1.4, moties: 1, stukken: 1, dossiers: 1.2, agenda: 1.05, toezeggingen: 1, kerndocumenten: 1.3 };
+  const CAT_GEWICHT = { debatten: 1.25, wetgeving: 1.4, moties: 1, stukken: 1, dossiers: 1.2, agenda: 1.05, toezeggingen: 1, achtergrond: 1.3 };
 
   function maak(D, synoniemen) {
     const docs = bouwDocumenten(D);

@@ -50,7 +50,7 @@ if (controleer("a { padding: 8px } }").length !== 1) throw new Error("zelftest m
 if (controleer("a { padding: 8px 16px; font-size: var(--t-15); border-radius: 4px }").length) throw new Error("zelftest: valse melding");
 
 const fouten = controleer(lees("assets/style.css"));
-for (const f of ["assets/app.js", "assets/moties.js", "assets/wetgeving.js", "assets/documenten.js", "assets/kerndocumenten.js", "assets/milieu.js", "assets/zoek.js", "assets/tags.js", "index.html"])
+for (const f of ["assets/app.js", "assets/moties.js", "assets/wetgeving.js", "assets/documenten.js", "assets/achtergrond.js", "assets/milieu.js", "assets/zoek.js", "assets/tags.js", "index.html"])
   for (const m of lees(f).matchAll(/style="(?!--)[^"]*"/g)) fouten.push(`${f}: ${m[0]} (geen inline style)`);
 fouten.forEach((f) => console.log("FOUT", f));
 console.log(fouten.length ? `${fouten.length} afwijking(en) van DESIGN.md` : "ontwerp: alles volgens DESIGN.md");

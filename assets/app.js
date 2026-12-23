@@ -9,12 +9,12 @@
   const { zonderVoorletters, isVraag } = window.MRRegels;
   const { zoeken, bindZoekveld, zoekVraag } = window.MRZoekpagina;
   const { agenda, komtEraan, motieItems, NIET_GESTEMD } = window.MRAgenda;
-  // pagina's per familie (assets/moties.js, wetgeving.js, documenten.js, kerndocumenten.js) en de gedeelde tabelhelpers (assets/tabel.js)
+  // pagina's per familie (assets/moties.js, wetgeving.js, documenten.js, achtergrond.js) en de gedeelde tabelhelpers (assets/tabel.js)
   const { DEFS, FV_SOORT, SO_SOORT, VRAAG_PAGINAS, vraagPaginaVoor, vragenstellerKort } = window.MRDocumenten;
   const { wetgeving } = window.MRWetgeving;
   const { KOLOMMEN, hashQuery, kolomPagina, kruimel, tabelPagina } = window.MRTabel;
   const { ingediendNaam, moties } = window.MRMoties;
-  const { kdGroep, kerndocumentenPagina } = window.MRKerndocumenten;
+  const { achtergrondDef, achtergrondPagina } = window.MRAchtergrond;
   const { onderwerpZin } = window.MRKern;
   const { THEMADELEN, dossiersPagina } = window.MRDossiers;
   const { kamerledenPagina } = window.MRKamerleden;
@@ -26,7 +26,7 @@
     agenda: ["data/agenda.json", { items: [] }],
     synoniemen: ["data/zoeksynoniemen.json", { groepen: [] }],
     tagregels: ["data/tags.json", { tags: {} }],
-    kerndocumenten: ["data/kerndocumenten.json", {}],
+    achtergrond: ["data/achtergrond.json", {}],
     rapporten: ["data/rapporten.json", {}],
     gehoord: ["data/gehoord.json", { debatten: {}, vragenuur: {} }],
     toezeggingBrieven: ["data/toezeggingen.json", { brieven: {} }],
@@ -166,7 +166,7 @@
   let _overzichtGezien = false;
   let _vorigeTab = null, _vorigPad = null, _hashNu = null, _hashVoor = null; // _hashVoor: waar "Alle …" naar terug kan
   // Oude adressen: Vergaderingen, Toezeggingen en Per fractie zijn opgegaan in de Agenda; wetsdossiers bestaan niet meer;
-  // Stukken heet sinds 13 nov 2026 Vragen & Brieven (#vragen en #brieven); Kerndocumenten staan sinds 17 nov 2026 op #kerndocumenten/<groep>.
+  // Stukken heet sinds 13 nov 2026 Vragen & Brieven (#vragen en #brieven); de pagina's Kabinetsplannen, Begrotingen, Rapporten, Rechtspraak en EU-wetgeving hebben sinds 23 dec 2026 elk hun eigen adres (tot dan #kerndocumenten/<groep>).
   function oudeRoute(tab, pad) {
     if (tab === "stukken") return "#vragen";
     // vragen sinds 12 dec 2026 op vier pagina's: een rij of soort van een andere pagina gaat naar die pagina (met de rest van het adres)
@@ -182,9 +182,11 @@
       if (naar === "verzoeken" && (soort === FV_SOORT || (tab === "feitelijk" && !q.get("open")))) q.set("vorm", FV_SOORT);
       if (naar !== tab || soort) { if (naar !== "debatten") q.delete("soort"); return `#${naar}${q.toString() ? "?" + q.toString().replace(/\+/g, "%20").replace(/%2C/g, ",") : ""}`; }
     }
-    if (tab === "documenten") return "#kerndocumenten" + location.hash.slice("#documenten".length);
-    // Ramingen en Adviezen zijn sinds 20 nov 2026 samen Rapporten
-    if (/^kerndocumenten\/(ramingen|advies)$/.test(pad)) return "#kerndocumenten/rapporten";
+    // #documenten/<groep> (tot 17 nov 2026) en #kerndocumenten/<groep> (tot 23 dec 2026); Ramingen en Adviezen zijn sinds 20 nov 2026 samen Rapporten
+    if (tab === "documenten" || tab === "kerndocumenten") {
+      const groep = pad.split("/")[1], naar = /^(ramingen|advies)$/.test(groep) ? "rapporten" : MRTags.ACHTERGROND_PAGINA[groep] || "kabinetsplannen";
+      return `#${naar}${location.hash.slice(1 + pad.length)}`;
+    }
     // een ontwerp verhuist als de consultatie sluit: een oud adres gaat naar de pagina waar het nu staat
     const ontwerp = /^(wetgeving|amvbs|consultaties)\//.test(pad) && S.regels.ontwerp(decodeURIComponent(pad.split("/")[1]));
     if (ontwerp) return ontwerp.tab === tab ? null : `#${ontwerp.tab}/${ontwerp.id}`;
@@ -217,7 +219,8 @@
     wetgeving: docPagina(() => wetgeving(tijdlijnPagina), (sub) => (/^\d+$/.test(sub) ? `Kamerstuk ${sub} · Wetsvoorstellen` : sub === "wetten" ? "Geldende wetten" : "Wetsvoorstellen")),
     moties: docPagina(moties, (sub) => motieTitel(sub, "Moties")),
     amendementen: docPagina(moties, (sub) => motieTitel(sub, "Amendementen")),
-    kerndocumenten: docPagina(kerndocumentenPagina, "Kerndocumenten"),
+    // Kabinetsplannen, Begrotingen, Rapporten, Rechtspraak en EU-wetgeving (achtergrond.js)
+    ...Object.fromEntries(Object.entries(MRTags.ACHTERGROND_PAGINA).map(([groep, tab]) => [tab, docPagina(() => achtergrondPagina(groep), () => achtergrondDef(groep).titel)])),
     // één tabel zonder eigen paginafunctie: de definitie zegt alles (documenten.js)
     ...Object.fromEntries(DEFS.map((def) => [def.tab, docPagina(() => kolomPagina(def), def.titel)])),
     kamerleden: docPagina(() => kamerledenPagina(tijdlijnPagina), (sub) => { const l = sub && (S.data.kamerleden || []).find((x) => x.id === sub); return l ? `${l.volledig} · Kamerleden` : "Kamerleden"; }),
@@ -238,7 +241,7 @@
     {
       // alle documentpagina's vallen onder het menu Documenten; de menuregel van de pagina krijgt aria-current
       const navTab = pagina.doc ? "documenten" : pagina.tab || tab;
-      const menuSub = tab === "kerndocumenten" ? `kerndocumenten/${kdGroep()}` : pad.startsWith("wetgeving/wetten") ? "wetgeving/wetten" : tab;
+      const menuSub = pad.startsWith("wetgeving/wetten") ? "wetgeving/wetten" : tab;
       document.querySelectorAll("nav.tabs > a[data-tab], nav.tabs > .tab-menu").forEach((a) => a.classList.toggle("active", a.dataset.tab === navTab));
       document.querySelectorAll("nav.tabs > a[data-tab], nav.tabs .tab-lijst a[data-sub]").forEach((a) => {
         if (a.dataset.sub ? a.dataset.sub === menuSub : a.dataset.tab === navTab) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
@@ -352,7 +355,7 @@
     Vergadering: ({ vergadering: i, datum }, slug) => feedLi(i.type, datum, feedMeta(esc(i.commissie)) + feedMeta(i.samHier && "Met samenvatting"), i.titel, `#agenda/${encodeURIComponent(i.id)}${slug ? `?onderwerp=${esc(slug)}` : ""}`),
     Wetstemming: ({ zaak: z, datum }) => feedLi("Wetsvoorstel", datum, feedMeta(uitslagPill(z.uitslag)) + telling(z.stemtelling) + kamerstukMeta(z), z.titel || z.onderwerp, wetHref(z)),
     Verzoek: ({ verzoek: v, datum }, slug) => feedLi("Commissievraag", datum, feedMeta(v.ministeries[0] ? `aan ${minKort(v.ministeries[0])}` : ""), MRTags.verzoekTitel(v), lijstHref("kamervragen", v.id, slug)),
-    Achtergrond: ({ doc: d, rij, datum }) => feedLi(MRTags.kerndocSoort(d), datum, feedMeta(esc(d.uitgever || "")), d.titel, `#kerndocumenten/${rij.groep}?open=${encodeURIComponent(rij.id)}`),
+    Achtergrond: ({ doc: d, rij, datum }) => feedLi(MRTags.achtergrondSoort(d), datum, feedMeta(esc(d.uitgever || "")), d.titel, MRTags.achtergrondHref(rij)),
     Woo: ({ woo: x, datum }, slug) => feedLi("Woo-besluit", datum, feedMeta(esc(x.ministerie)), wooTitel(x), lijstHref("woo", x.id, slug)),
     Wetgeving: ({ zaak: z, datum, mede }) => feedLi("Wetsvoorstel", datum, feedMeta(wetVan(z)) + kamerstukMeta(z) + feedMeta(mede && "Medeindiener"), z.titel || z.onderwerp, wetHref(z)),
   };
@@ -414,14 +417,14 @@
     }
   }
   const OV_INTRO = `<header class="ov-intro"><h1 class="ov-lead">Volg het Nederlandse milieubeleid in de Tweede Kamer.</h1>
-      <p class="ov-uitleg">Volg een <a href="#onderwerpen">onderwerp</a> of <a href="#dossiers">dossier</a>, bekijk de <a href="#agenda">agenda</a> of blader door recente stukken zoals <a href="#wetgeving">wetten</a>, <a href="#moties">moties</a>, <a href="#brieven">Kamerbrieven</a> en <a href="#kerndocumenten/rapporten">rapporten</a>. Je kunt ook direct zoeken op Kamerstuknummer of Kamerlid.</p></header>`;
+      <p class="ov-uitleg">Volg een <a href="#onderwerpen">onderwerp</a> of <a href="#dossiers">dossier</a>, bekijk de <a href="#agenda">agenda</a> of blader door recente stukken zoals <a href="#wetgeving">wetten</a>, <a href="#moties">moties</a>, <a href="#brieven">Kamerbrieven</a> en <a href="#rapporten">rapporten</a>. Je kunt ook direct zoeken op Kamerstuknummer of Kamerlid.</p></header>`;
   // "Hoe staan we ervoor?" rechtsboven, boven Komt eraan: klein, zonder kaart, het hele blok is een link naar #uitstoot (Tobias, 11 dec 2026, batch 11)
   const MI_MINI = `<a class="mi-mini" href="#uitstoot" aria-label="Hoe staan we ervoor? Bekijk de uitstoot en de doelen">
         <h2 class="mi-mini-kop">Hoe staan we ervoor?</h2><div class="mi-mini-plek"><div class="sk sk-kaart"></div></div><span class="mi-mini-pijl">${ico("pijlrechts")}</span></a>`;
   function overzicht() {
     return { html: `
       <div class="ov-top">${OV_INTRO}${window.MRMilieu ? MI_MINI : ""}</div>
-      ${ovOnder("", "ov", `<span class="muted">Alle documenten:</span><a class="knop licht" href="#wetgeving">Wetgevingsproces</a><a class="knop licht" href="#brieven">Vanuit het kabinet</a><a class="knop licht" href="#vragen">Vanuit de Kamer</a><a class="knop licht" href="#kerndocumenten/rapporten">Achtergrond en inbreng</a>`,
+      ${ovOnder("", "ov", `<span class="muted">Alle documenten:</span><a class="knop licht" href="#wetgeving">Wetgevingsproces</a><a class="knop licht" href="#brieven">Vanuit het kabinet</a><a class="knop licht" href="#vragen">Vanuit de Kamer</a><a class="knop licht" href="#rapporten">Achtergrond en inbreng</a>`,
         `<a class="knop licht" href="#agenda">Volledige agenda</a>`)}`, bind: () => window.MRMilieu && MRMilieu.vul() };
   }
   // de volledige grafiek, zoals hij tot 11 dec 2026 onderaan Overzicht stond
@@ -487,7 +490,7 @@
   }
   // de EU-wetten bij een thema of de gekozen tags in één regel onder de schakelaar van Overzicht: wat in Nederland nog loopt voorop, tot de regel vol is
   function themaEu(keuze, alle) {
-    const wetten = S.regels.euWetten(VANDAAG).filter((d) => S.TH.alle.kerndoc(d).some((t) => keuze.includes(t)));
+    const wetten = S.regels.euWetten(VANDAAG).filter((d) => S.TH.alle.achtergrond(d).some((t) => keuze.includes(t)));
     if (!wetten.length) return "";
     const loopt = (d) => !S.regels.euStand(d, VANDAAG).length, toon = [];
     // shortcut: gemeten in tekens (13 px, 1200 px breed); meet de regel zelf als er een breedte bij komt
@@ -509,8 +512,10 @@
     // een commissievraag openen via een link naar kamervragen (Net binnen)
     const heeft = (param, id) => delen.find((d) => d.param === param)?.def().rijen().some((r) => r.id === id);
     if (gevraagd === "kamervragen" && q.open && !heeft("kamervragen", q.open[0]) && heeft("verzoeken", q.open[0])) gevraagd = "verzoeken";
-    // tot 22 dec 2026 stonden alle kerndocumenten samen onder Achtergrond
-    if (gevraagd === "kerndocumenten") gevraagd = delen.find((d) => /^(rapporten|kabinet|begroting|rechtspraak|eu)$/.test(d.param) && (!q.open || heeft(d.param, q.open[0])))?.param || "";
+    // oude adressen: tot 22 dec 2026 stonden deze documenten samen onder type=kerndocumenten, tot 23 dec 2026 onder hun groep (type=begroting)
+    const PAG = MRTags.ACHTERGROND_PAGINA;
+    gevraagd = PAG[gevraagd] || gevraagd;
+    if (gevraagd === "kerndocumenten") gevraagd = delen.find((d) => Object.values(PAG).includes(d.param) && (!q.open || heeft(d.param, q.open[0])))?.param || "";
     const actief = delen.find((d) => d.param === gevraagd) || null, groep = groepen.find((g) => g.delen.includes(actief)), tijdlijn = gevraagd === "tijdlijn";
     const href = (param) => { const v = themaVraag(param, keuze, slug); return `#onderwerpen/${esc(slug)}${v ? "?" + v : ""}`; };
     const schak = `<nav class="schakelaar" aria-label="Onderdelen van dit thema">
@@ -562,7 +567,7 @@
         <ul>
           <li><b>Automatisch:</b> op werkdagen haalt een script overdag elk uur de nieuwste stukken, stemmingen en vergaderingen op uit de <a href="https://opendata.tweedekamer.nl">open data van de Tweede Kamer</a>. Stukken van de Eerste Kamer en het Staatsblad komen van <a href="https://www.officielebekendmakingen.nl">officielebekendmakingen.nl</a>, ontwerpen van wetten en AMvB's van de <a href="https://wetgevingskalender.overheid.nl">Wetgevingskalender</a> en <a href="https://www.internetconsultatie.nl">internetconsultatie.nl</a>, Woo-besluiten van <a href="https://open.overheid.nl">open.overheid.nl</a> en voorstellen om EU-wetten te wijzigen van <a href="https://eur-lex.europa.eu">EUR-Lex</a>. Vaste trefwoorden en Kamerstukdossiers bepalen wat over milieubeleid gaat; daardoor kan er iets ontbreken.</li>
           <li><b>Onderwerpen en dossiers:</b> een <a href="#onderwerpen">onderwerp</a> is een indeling van milieuradar zelf, ook op basis van trefwoorden en Kamerstukdossiers. Een <a href="#dossiers">dossier</a> is de officiële indeling van de Kamer.</li>
-          <li><b>Met AI:</b> Claude vat een deel van de debatten samen, op basis van automatische transcripten van <a href="https://gehoord.de/beraadslagingen">gehoord.de</a>. Daar kunnen fouten in zitten: luister na via de links en citeer de Handelingen. Claude beoordeelt ook welke bijlagen bij Kamerbrieven als <a href="#kerndocumenten/rapporten">rapport</a> op de site komen en zoekt de mijlpalen op.</li>
+          <li><b>Met AI:</b> Claude vat een deel van de debatten samen, op basis van automatische transcripten van <a href="https://gehoord.de/beraadslagingen">gehoord.de</a>. Daar kunnen fouten in zitten: luister na via de links en citeer de Handelingen. Claude beoordeelt ook welke bijlagen bij Kamerbrieven als <a href="#rapporten">rapport</a> op de site komen en zoekt de mijlpalen op.</li>
           <li><b>Mijlpalen:</b> verwachte consultaties, besluiten en termijnen in de <a href="#agenda">agenda</a> zijn geen eigen voorspelling. Bij elke mijlpaal staat de bron.</li>
           <li><b>Privacy:</b> de site gebruikt geen cookies of tracking. Het lettertype wordt geladen van Google Fonts.</li>
         </ul>
