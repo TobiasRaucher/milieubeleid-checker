@@ -827,14 +827,20 @@
   "bestand": "DOCX",
   "soort": "Brief regering",
   "datum": "2026-12-18",
-  "titel": null,
+  "titel": "Kabinetsaanpak Klimaatbeleid",
   "onderwerp": "Nationale Klimaatadaptatiestrategie",
   "zaak": "2026Z29147",
   "ministerie": "Infrastructuur en Waterstaat",
   "ondertekenaar": "V.P.G. Karremans",
   "functie": "minister van Infrastructuur en Waterstaat",
-  "kamerstuk": null,
-  "dossiers": [],
+  "kamerstuk": "32813-1608",
+  "dossiers": [
+   {
+    "nummer": 32813,
+    "toevoeging": null,
+    "titel": "Kabinetsaanpak Klimaatbeleid"
+   }
+  ],
   "sectoren": [
    "klimaat-energie",
    "water-adaptatie"
@@ -1135,6 +1141,119 @@
     "bestand": "PDF",
     "docId": "599b81bc-f45d-4495-92e4-2a0a41384a63",
     "link": "https://www.tweedekamer.nl/downloads/document?id=2026D67519"
+   }
+  ]
+ },
+ {
+  "id": "2026D67574",
+  "docId": "538375fb-86a1-4f31-932b-6635c9dc907b",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-17",
+  "titel": "Kabinetsaanpak Klimaatbeleid",
+  "onderwerp": "Voortgang Groen in en om de stad 2026 (GIOS)",
+  "zaak": "2026Z29023",
+  "ministerie": "Volkshuisvesting en Ruimtelijke Ordening",
+  "ondertekenaar": "E. Boekholt-O’Sullivan",
+  "functie": "minister van Volkshuisvesting en Ruimtelijke Ordening",
+  "kamerstuk": "32813-1607",
+  "dossiers": [
+   {
+    "nummer": 32813,
+    "toevoeging": null,
+    "titel": "Kabinetsaanpak Klimaatbeleid"
+   }
+  ],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z29023&did=2026D67574",
+  "bijlagen": [
+   {
+    "id": "2026D67586",
+    "titel": "Beslisnota bij Voortgangsbrief Groen in en om de stad 2026 (GIOS)",
+    "bestand": "PDF",
+    "docId": "54df9f47-575f-48a2-bc51-0f8968005ae6",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D67586"
+   },
+   {
+    "id": "2026D67585",
+    "titel": "Factsheet onderzoeken financiering en bekostiging GIOS",
+    "bestand": "PDF",
+    "docId": "722db6d4-32a6-4c1f-9231-99aa4f43e2db",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D67585",
+    "rapport": true
+   },
+   {
+    "id": "2026D67578",
+    "titel": "Gebiedstypen studie Vereenvoudiging van de wijktypologieën t.b.v. de Handreiking Groen in en en om de Stad",
+    "bestand": "PDF",
+    "docId": "94565f20-c3e5-45db-8e1c-3690c49c0e30",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D67578",
+    "rapport": true
+   },
+   {
+    "id": "2026D67579",
+    "titel": "Algemene Borging & Sturing op Private Gronden",
+    "bestand": "PDF",
+    "docId": "8aff776d-3cb4-4b2d-b610-08df546723ac",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D67579"
+   },
+   {
+    "id": "2026D67582",
+    "titel": "Bekostiging groene klimaatadaptatie",
+    "bestand": "PDF",
+    "docId": "23f34463-7562-44dd-bb8b-dcefefe9f716",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D67582"
+   },
+   {
+    "id": "2026D67577",
+    "titel": "Gemeentelijke Groenstructuurplannen",
+    "bestand": "PDF",
+    "docId": "71495b72-23c8-42c8-8596-7b3f461bc781",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D67577"
+   },
+   {
+    "id": "2026D67583",
+    "titel": "GIOS Groene routes voor institutioneel kapitaal",
+    "bestand": "PDF",
+    "docId": "23f635f0-57dd-4c5c-8b8d-cdc41261faaf",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D67583"
+   },
+   {
+    "id": "2026D67584",
+    "titel": "Groen in Gebiedsontwikkeling",
+    "bestand": "PDF",
+    "docId": "a35a555b-afa6-4ae1-a414-c4baa11ffb94",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D67584"
+   },
+   {
+    "id": "2026D67575",
+    "titel": "Handreiking Groen in en om de Stad 2.0",
+    "bestand": "PDF",
+    "docId": "8f110f33-04ea-4b65-837d-27aa86f92183",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D67575"
+   },
+   {
+    "id": "2026D67580",
+    "titel": "Maatschappelijke Businesscase NOVEX MRA",
+    "bestand": "PDF",
+    "docId": "7c7d3e53-7015-490f-97f6-bf1c2b01437f",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D67580"
+   },
+   {
+    "id": "2026D67581",
+    "titel": "Maatschappelijke Businesscase NOVEX Utrecht Amersfoort",
+    "bestand": "PDF",
+    "docId": "030de698-41c4-48ad-985e-10ca22646bb8",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D67581"
+   },
+   {
+    "id": "2026D67576",
+    "titel": "Pilots, Praktijk & Stappenplan",
+    "bestand": "PDF",
+    "docId": "b5dd1a3f-9549-452f-af1b-f78760d0685f",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D67576"
    }
   ]
  },
@@ -3126,6 +3245,36 @@
   ]
  },
  {
+  "id": "2026D64546",
+  "docId": "257d1fa1-806c-4261-a86d-6144b0fee50d",
+  "bestand": "PDF",
+  "soort": "Antwoord schriftelijke vragen",
+  "datum": "2026-12-08",
+  "titel": null,
+  "onderwerp": "Antwoord op vragen van het lid Van Huidekooper over het dreigende verdwijnen van plastic melkflessen en de gevolgen voor hoogwaardige recycling",
+  "zaak": "2026Z26212",
+  "ministerie": "Klimaat en Groene Groei",
+  "ondertekenaar": "S. van Veldhoven-van der Meer",
+  "functie": "minister van Klimaat en Groene Groei",
+  "kamerstuk": null,
+  "dossiers": [],
+  "sectoren": [
+   "circulair-vervuiling",
+   "klimaat-energie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/kamervragen/detail?id=2026Z26212&did=2026D64546",
+  "bijlagen": [
+   {
+    "id": "2026D64547",
+    "titel": "Beslisnota bij antwoord op vragen van het lid Van Huidekooper over het dreigende verdwijnen van plastic melkflessen en de gevolgen voor hoogwaardige recycling",
+    "bestand": "PDF",
+    "docId": "5ef0bdc9-a2c1-42ff-a74f-dd454c2e9c8a",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D64547"
+   }
+  ],
+  "publicatie": "ah-tk-20262027-859"
+ },
+ {
   "id": "2026D64457",
   "docId": "fc42fbe1-ad89-44e4-867c-0db520ffd010",
   "bestand": "DOCX",
@@ -3592,35 +3741,6 @@
   ]
  },
  {
-  "id": "2026D64546",
-  "docId": "257d1fa1-806c-4261-a86d-6144b0fee50d",
-  "bestand": "DOCX",
-  "soort": "Antwoord schriftelijke vragen",
-  "datum": "2026-12-08",
-  "titel": null,
-  "onderwerp": "Antwoord op vragen van het lid Van Huidekooper over het dreigende verdwijnen van plastic melkflessen en de gevolgen voor hoogwaardige recycling",
-  "zaak": "2026Z26212",
-  "ministerie": "Klimaat en Groene Groei",
-  "ondertekenaar": "S. van Veldhoven-van der Meer",
-  "functie": "minister van Klimaat en Groene Groei",
-  "kamerstuk": null,
-  "dossiers": [],
-  "sectoren": [
-   "circulair-vervuiling",
-   "klimaat-energie"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/kamervragen/detail?id=2026Z26212&did=2026D64546",
-  "bijlagen": [
-   {
-    "id": "2026D64547",
-    "titel": "Beslisnota bij antwoord op vragen van het lid Van Huidekooper over het dreigende verdwijnen van plastic melkflessen en de gevolgen voor hoogwaardige recycling",
-    "bestand": "PDF",
-    "docId": "5ef0bdc9-a2c1-42ff-a74f-dd454c2e9c8a",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D64547"
-   }
-  ]
- },
- {
   "id": "2026D64586",
   "docId": "d759ea7c-0304-4ab3-ac1d-78be88b5715a",
   "bestand": "DOCX",
@@ -3707,47 +3827,6 @@
   ],
   "publicatie": "kv-tk-2026Z27787",
   "volledig": true
- },
- {
-  "id": "2026D63875",
-  "docId": "4f44dbb1-6464-4fcc-8a39-0a9e8119ba4c",
-  "bestand": "DOCX",
-  "soort": "Verslag van een schriftelijk overleg",
-  "datum": "2026-12-07",
-  "titel": "Problematiek rondom asbest",
-  "onderwerp": "O.a. voortgang implementatie Asbestrichtlijn (Kamerstuk 25834-203)",
-  "zaak": "2026Z27565",
-  "ministerie": "Werk en Participatie",
-  "ondertekenaar": "A.A. Aartsen",
-  "functie": "minister van Werk en Participatie",
-  "kamerstuk": "25834-205",
-  "dossiers": [
-   {
-    "nummer": 25834,
-    "toevoeging": null,
-    "titel": "Problematiek rondom asbest"
-   }
-  ],
-  "sectoren": [
-   "circulair-vervuiling"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z27565&did=2026D63875",
-  "bijlagen": [
-   {
-    "id": "2026D63877",
-    "titel": "Beslisnota het verslag van een schriftelijk overleg over o.a. voortgang implementatie Asbestrichtlijn (Kamerstuk 25834-203)",
-    "bestand": "PDF",
-    "docId": "83921177-c401-4445-b5b2-1b4addaf983d",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D63877"
-   },
-   {
-    "id": "2026D63876",
-    "titel": "Aanbiedingsbrief",
-    "bestand": "DOCX",
-    "docId": "a06bb5cf-df60-441d-8d1a-eae36965fd64",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D63876"
-   }
-  ]
  },
  {
   "id": "2026D63859",
@@ -3917,6 +3996,47 @@
     "bestand": "PDF",
     "docId": "cf5088a2-dfe6-48b8-81f3-fa2f7742900e",
     "link": "https://www.tweedekamer.nl/downloads/document?id=2026D64174"
+   }
+  ]
+ },
+ {
+  "id": "2026D63875",
+  "docId": "4f44dbb1-6464-4fcc-8a39-0a9e8119ba4c",
+  "bestand": "DOCX",
+  "soort": "Verslag van een schriftelijk overleg",
+  "datum": "2026-12-07",
+  "titel": "Problematiek rondom asbest",
+  "onderwerp": "O.a. voortgang implementatie Asbestrichtlijn (Kamerstuk 25834-203)",
+  "zaak": "2026Z27565",
+  "ministerie": "Werk en Participatie",
+  "ondertekenaar": "A.A. Aartsen",
+  "functie": "minister van Werk en Participatie",
+  "kamerstuk": "25834-205",
+  "dossiers": [
+   {
+    "nummer": 25834,
+    "toevoeging": null,
+    "titel": "Problematiek rondom asbest"
+   }
+  ],
+  "sectoren": [
+   "circulair-vervuiling"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z27565&did=2026D63875",
+  "bijlagen": [
+   {
+    "id": "2026D63877",
+    "titel": "Beslisnota het verslag van een schriftelijk overleg over o.a. voortgang implementatie Asbestrichtlijn (Kamerstuk 25834-203)",
+    "bestand": "PDF",
+    "docId": "83921177-c401-4445-b5b2-1b4addaf983d",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D63877"
+   },
+   {
+    "id": "2026D63876",
+    "titel": "Aanbiedingsbrief",
+    "bestand": "DOCX",
+    "docId": "a06bb5cf-df60-441d-8d1a-eae36965fd64",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D63876"
    }
   ]
  },
