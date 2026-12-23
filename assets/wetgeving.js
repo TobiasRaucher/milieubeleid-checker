@@ -239,7 +239,7 @@
 
   /* ---------- de pagina van een geldende wet (#wetgeving/wetten/<id>, Tobias, 23 dec 2026) ----------
      Elke tekst uit de Kamer die de wet noemt, met de zin zelf: wetsvoorstellen, moties, amendementen, brieven, Kamervragen en debatten (data/tk/wetteksten/<id>.json) */
-  const NIET_GENOEMD = "Nog geen tekst op deze site noemt deze wet.";
+  const NIET_GENOEMD = "Geen teksten gevonden die deze wet noemen.";
   const geldendHref = (id, vraag = "") => `#wetgeving/wetten/${encodeURIComponent(id)}${vraag}`;
   const opWetten = (d) => extLink(d.url, "Op wetten.overheid.nl");
   const _wetTeksten = new Map(); // id -> de items, als ze geladen zijn
