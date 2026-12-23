@@ -1,5 +1,5 @@
 {
- "bijgewerkt": "2026-12-22T23:26:41+00:00",
+ "bijgewerkt": "2026-12-23T00:23:17+00:00",
  "status": "ok",
  "volledigOp": "2026-12-23",
  "aantalZaken": 1753,
@@ -13,6 +13,7 @@
  "aantalAmvbs": 70,
  "aantalKalender": 84,
  "aantalPetities": 105,
+ "aantalWoo": 300,
  "aantalTranscripten": 173,
  "uitgesloten": {
   "zaken": 7,
@@ -24,5 +25,5 @@
   "pdf": 114
  },
  "fouten": [],
- "bron": "Tweede Kamer open data (gegevensmagazijn.tweedekamer.nl); Eerste Kamer en Staatsblad via officielebekendmakingen.nl; ontwerpen via de Wetgevingskalender en internetconsultatie.nl; voorstellen voor EU-wetten via EUR-Lex"
+ "bron": "Tweede Kamer open data (gegevensmagazijn.tweedekamer.nl); Eerste Kamer en Staatsblad via officielebekendmakingen.nl; ontwerpen via de Wetgevingskalender en internetconsultatie.nl; Woo-besluiten via open.overheid.nl; voorstellen voor EU-wetten via EUR-Lex"
 }
