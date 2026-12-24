@@ -416,10 +416,10 @@
   // Dit is de enige bron voor de menuregels, de tabs van de schakelaar op de titelrij en welke regel aria-current heeft.
   const KOLOMMEN = [
     { naam: "Wetgevingsproces", paginas: [["wetgeving/wetten", "Geldende wetten"], ["consultaties", "Consultaties"], ["wetgeving", "Wetsvoorstellen"], ["amendementen", "Amendementen"], ["moties", "Moties"], ["amvbs", "AMvB's en regelingen"]] },
-    { naam: "Vanuit het kabinet", paginas: [["kabinetsplannen", "Kabinetsplannen"], ["begrotingen", "Begrotingen"], ["brieven", "Kamerbrieven"], ["toezeggingen", "Toezeggingen"]] },
+    { naam: "Vanuit het kabinet", paginas: [["kabinetsplannen", "Kabinetsplannen"], ["begrotingen", "Begrotingen"], ["brieven", "Kamerbrieven"], ["toezeggingen", "Toezeggingen"], ["woo", "Woo-besluiten"]] },
     { naam: "Vanuit de Kamer", paginas: [["vragen", "Kamervragen"], ["verzoeken", "Commissievragen"], ["initiatiefnotas", "Initiatiefnota's"], ["kamerleden", "Kamerleden"]] },
     // Debatten en Gesprekken staan niet in het menu (Tobias, 12 dec 2026): #debatten en #gesprekken blijven bereikbaar tot ze in Agenda, Geweest opgaan
-    { naam: "Achtergrond en inbreng", paginas: [["eu-wetgeving", "EU-wetgeving"], ["rechtspraak", "Rechtspraak"], ["woo", "Woo-besluiten"], ["rapporten", "Rapporten"], ["positionpapers", "Position papers"], ["petities", "Petities"]] },
+    { naam: "Achtergrond en inbreng", paginas: [["eu-wetgeving", "EU-wetgeving"], ["rechtspraak", "Rechtspraak"], ["rapporten", "Rapporten"], ["positionpapers", "Position papers"], ["petities", "Petities"]] },
   ];
   const kolomVan = (sleutel) => KOLOMMEN.find((k) => k.paginas.some(([r]) => r === sleutel));
   // Een pagina van een kolom (KOLOMMEN): de titel is de naam van de kolom, de schakelaar met zijn pagina's als tabs staat op de titelrij. Alle tabs van de kolom staan er altijd, ook als ze leeg zijn;

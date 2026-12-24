@@ -439,6 +439,8 @@ button.tchip[aria-pressed="true"] { background: var(--accent); border-color: var
 .schakelaar button:disabled { cursor: not-allowed; opacity: 0.6; }
 .schakelaar .n { font-size: var(--t-13); line-height: 18px; font-weight: 400; color: inherit; }
 .kopbalk > .kopnaast { max-width: 100%; }
+.kopbalk input[type=search] { text-overflow: ellipsis; } /* ook de hint in een smal veld */
+@media (max-width: 1399px) { .kopnaast .schakelaar a { padding: 0 var(--s-8); } } /* zo past het zoekveld (240) op 1280 nog naast vijf tabs (24 dec 2026) */
 .kopbalk > .tabeltel { flex: 1 1 50%; align-self: center; margin: 24px 0 0; } /* zes tabs: het aantal links en het zoekveld rechts, samen op de rij onder de titel */
 
 /* ===================== Lijsten en tabellen ===================== */
@@ -452,7 +454,7 @@ button.tchip[aria-pressed="true"] { background: var(--accent); border-color: var
 .list > li:has(> .soortkol) > * { grid-column: 2; }
 .list > li > .soortkol { grid-column: 1; grid-row: 1 / 7; }
 .list > li > a:is(.ltitel, .ztitel) { justify-self: start; }
-.soortkol .tag { font-size: var(--t-16); line-height: 24px; font-weight: 600; color: var(--accent); white-space: normal; }
+.soortkol .tag { font-size: var(--t-16); line-height: 24px; font-weight: 600; white-space: normal; }
 .soortkol > span:not(.tag) { display: block; font-size: var(--t-13); line-height: 18px; color: var(--muted); }
 /* Regels (DESIGN.md, "Rows"): de titel op een eigen regel, eronder datum en context */
 .regelmeta, .zmeta, .tl-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; font-size: var(--t-13); line-height: 18px; color: var(--muted); } /* 13 muted onder een titel van 15/500 (C7, 3 dec 2026; was 14 ink-2) */
