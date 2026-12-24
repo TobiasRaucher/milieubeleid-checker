@@ -83,6 +83,7 @@ Filters, zoekterm en volgorde staan in de URL. Regels: DESIGN.md, "Tables".
   in de werkbalk (`#wfacetten`, `werkbalk(…, metFacetten)`). Actieve filters als chips onder de titelrij
   (`bindWerkbalk()`; filteren met `pastFilters()`). De kop wordt niet opnieuw getekend, zodat een open
   menu blijft staan. Alleen Datum sorteert.
+- Lange tabellen tonen 100 rijen (`TABEL_STAP`) en dan "Toon meer" (`#tmeer`; Tobias, 24 dec 2026: 1.320 moties in één keer was traag); een filter begint weer bij 100, een link met `?open=` tekent tot en met die rij, `_tabelTot` onthoudt het aantal voor terug.
 - Datum is een menu (23 dec 2026, Tobias; `datumMenu()` in `tabel.js`): volgorde, periode en snelkeuzes, in elke tabel met een kolom `datum: true`. In het adres `van=2026-09-01&tot=2026-10-31`
   (`leesDatum()` en `inPeriode()` in `regels.js`); de schakelaar neemt de periode mee. Het menu wordt één keer opgebouwd en daarna bijgewerkt: opnieuw tekenen verliest de focus en een klik vlak na het typen.
 - Na zoeken of filteren meldt een verborgen statusregel het aantal resultaten aan schermlezers (`meldAantal()`, ook op Agenda).

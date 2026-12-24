@@ -241,11 +241,11 @@
     return (titel) => { const t = (titel || "").replace(EU_STAART, ""); return naam.test(t) || !!(nr && nr.test(t)) || !!(afk && afk.test(t)); };
   }
   // waar een tekst een relevante wet noemt (Tobias, 23 dec 2026; pipeline/wetteksten.js en de pagina per wet): [begin, eind, id]. Hele woorden, de langste naam eerst
-  // ("Aanvullingswet bodem Omgevingswet" is niet de Omgevingswet), afkortingen precies zo geschreven. Niet de klimaatwet van de EU of een ander land.
+  // ("Aanvullingswet bodem Omgevingswet" is niet de Omgevingswet), afkortingen precies zo geschreven. Niet de klimaatwet van de EU of een ander land, en niet de Woningwet BES (een andere wet).
   const WET_ELDERS = /(?:\b(?:europese|eu|deense|duitse|schotse|britse|franse|spaanse|zweedse|finse|ierse|noorse|belgische|vlaamse)[- ](?:\w+ )?)$/i;
   function wetZoeker(wetten) {
     const namen = wetten.flatMap((d) => [d.titel, ...(d.alias || [])].map((n) => [n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/\s+/g, "\\s+"), "i", d.id]).concat(d.afkorting ? [[d.afkorting, "", d.id]] : []))
-      .sort((a, b) => b[0].length - a[0].length).map(([n, i, id]) => [new RegExp(`(?<![\\wë-])${n}(?![\\wë]|\\.[A-Z])`, "g" + i), id]);
+      .sort((a, b) => b[0].length - a[0].length).map(([n, i, id]) => [new RegExp(`(?<![\\wë-])${n}(?![\\wë]|\\.[A-Z]|\\s+BES\\b)`, "g" + i), id]);
     return (t) => {
       const uit = [];
       for (const [re, id] of namen) for (const m of t.matchAll(re)) {

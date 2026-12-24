@@ -248,6 +248,7 @@ h3.groepkop { display: flex; align-items: center; gap: 8px; margin: 48px 0 16px;
 .tekstkaart ul { margin: 16px 0; }
 .kaartvoet { margin-top: 16px; font-size: var(--t-13); line-height: 20px; }
 .kaartvoet { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 16px; }
+.kaartvoet[hidden] { display: none; }
 /* voet van een kaart: haarlijn over de volle breedte, 8 rondom de knoppen (Tobias, 24 nov 2026) */
 .card > .kaartvoet { margin: var(--s-24) calc(-1 * var(--kaart-pad)) calc(-1 * var(--kaart-pad)); padding: var(--s-8) min(var(--s-8), var(--kaart-pad)); border-top: 1px solid var(--line); } /* zonder kaart (--kaart-pad 0) begint de voet op de rand van de lijst erboven (22 dec 2026) */
 .ov-onder .kaartvoet { gap: var(--s-8); }
@@ -440,8 +441,13 @@ button.tchip[aria-pressed="true"] { background: var(--accent); border-color: var
 .schakelaar .n { font-size: var(--t-13); line-height: 18px; font-weight: 400; color: inherit; }
 .kopbalk > .kopnaast { max-width: 100%; }
 .kopbalk input[type=search] { text-overflow: ellipsis; } /* ook de hint in een smal veld */
-@media (max-width: 1399px) { .kopnaast .schakelaar a { padding: 0 var(--s-8); } } /* zo past het zoekveld (240) op 1280 nog naast vijf tabs (24 dec 2026) */
-.kopbalk > .tabeltel { flex: 1 1 50%; align-self: center; margin: 24px 0 0; } /* zes tabs: het aantal links en het zoekveld rechts, samen op de rij onder de titel */
+/* titel, tabs en zoekveld altijd op één rij (Tobias, 24 dec 2026): eerst krimpt het zoekveld (tot 144), en onder 1400 staan titel, tabs en veld dichter op elkaar */
+.kopbalk > .kopnaast:not(#agendaknoppen) ~ .werkbalk, .kopbalk > .kopnaast:not(#agendaknoppen) ~ .werkbalk input[type=search] { flex-basis: 144px; min-width: 0; }
+@media (max-width: 1399px) {
+  .kopnaast .schakelaar a { padding: 0 var(--s-8); }
+  .kopbalk:has(> .kopnaast:not(#agendaknoppen)) { column-gap: var(--s-16); }
+  .kopnaast:not(#agendaknoppen) .schakelaar { gap: 0; }
+}
 
 /* ===================== Lijsten en tabellen ===================== */
 .list { list-style: none; margin: 0; padding: 0; }

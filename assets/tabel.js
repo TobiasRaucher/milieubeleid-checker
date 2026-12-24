@@ -256,12 +256,11 @@
     // def.soorten: een tweede schakelaar op die plek, onder die van de titelrij (EU-wetgeving)
     const rij2 = links && !opRij ? links : def.soorten, onder = rij2 ? `<div class="kopschakelaar">${rij2}</div>` : "";
     const tel = `<p class="small muted telregel tabeltel"><span id="wtel"></span>${inConsultatie(def)}${LIJST_LINK}<button type="button" class="linkknop" id="wcsv">Download CSV</button></p>`;
-    // met zes tabs past het zoekveld niet meer naast de titel: dan staat het op de rij van het aantal (Tobias, 23 dec 2026)
-    const telIn = naast && !onder && !boven && kolomVan(def.tab)?.paginas.length > 5;
-    return { html: `<div class="kopbalk"><div class="kop">${kop}</div>${naast}${telIn ? tel : ""}${onder}${werkbalk(zoekhint, st.q, "", false)}</div>
+    return { html: `<div class="kopbalk"><div class="kop">${kop}</div>${naast}${onder}${werkbalk(zoekhint, st.q, "", false)}</div>
       ${boven}
-      ${telIn ? "" : tel}
+      ${tel}
       <div class="tablewrap"><table class="motietabel" data-tab="${def.tab}"><thead id="mkop">${tabelKoppen(def, st)}</thead><tbody id="mbody"></tbody></table></div>
+      <div class="kaartvoet" id="tmeer" hidden><button type="button" class="knop licht">Toon meer <span class="n"></span></button></div>
       ${voet ? `<p class="small muted">${voet}</p>` : ""}`, bind: () => bindTabel(def, st) };
   }
   // kruimelpad boven de titel (UI-plan batch 2, 11 dec 2026): waar je bent en hoe je terug gaat; een stap zonder href is alleen tekst
@@ -305,6 +304,8 @@
     }), ["Verwijzing", def.verwijzing], ["Link", (z) => basis + itemHref(def, z)]];
     return "\uFEFF" + [kolommen.map(([kop]) => kop), ...rows.map((z) => kolommen.map(([, van]) => van(z)))].map((r) => r.map(csvCel).join(";")).join("\r\n");
   }
+  // _tabelTot: per tabel hoeveel rijen er staan, zodat terug na "Toon meer" op dezelfde plek uitkomt
+  const TABEL_STAP = 100, _tabelTot = new Map();
   function bindTabel(def, st) {
     const alle = def.rijen();
     let rows = [];
@@ -316,14 +317,23 @@
     const w = { filters: def.filters, st, rijen: alle, past: (z, behalve) => tabelPast(def, st, z, behalve),
       zoek: (q) => { st.q = q; toepassen(); }, zet: (k, vs) => { st[k] = vs; toepassen(); }, wis: () => wisAlles() };
 
-    const tekenRijen = () => {
+    // lange lijsten: TABEL_STAP rijen per keer, met "Toon meer" eronder (Tobias, 24 dec 2026); blijft er hooguit een halve stap over, dan meteen alles
+    const plek = `${def.adres || def.tab}?${def.vast || ""}`;
+    let tot = _tabelTot.get(plek) || TABEL_STAP;
+    const eind = () => (rows.length <= tot + TABEL_STAP / 2 ? rows.length : tot);
+    const rijenHtml = (van) => {
       const grens = st.richting === "desc" && def.datum ? grensIndex(rows.map(def.datum)) : -1;
       const maand = (z) => (z ? (def.datum(z) || "").slice(0, 7) : null);
-      $("#mbody").innerHTML = rows.map((z, i) => (i === grens ? `<tr class="grens"><td colspan="${n}">${GRENS_LABEL}</td></tr>` : "")
+      return rows.slice(van, eind()).map((z, n0) => [z, n0 + van]).map(([z, i]) => (i === grens ? `<tr class="grens"><td colspan="${n}">${GRENS_LABEL}</td></tr>` : "")
         + (def.groep && def.groep(z) !== (rows[i - 1] && def.groep(rows[i - 1])) ? `<tr class="maand"><th colspan="${n}" scope="rowgroup">${esc(def.groep(z))}</th></tr>` : "")
         + (perMaand && maand(z) !== maand(rows[i - 1]) ? `<tr class="maand"><th colspan="${n}" scope="rowgroup">${maand(z) ? esc(hoofd(fmtDatum(maand(z)))) : "Zonder datum"}</th></tr>` : "")
-        + `<tr class="row" data-i="${i}">${def.kolommen.map((c) => tabelCel(def, c, z)).join("")}</tr>`).join("")
+        + `<tr class="row" data-i="${i}">${def.kolommen.map((c) => tabelCel(def, c, z)).join("")}</tr>`).join("");
+    };
+    const tekenMeer = () => { const over = rows.length - eind(); $("#tmeer").hidden = !over; $("#tmeer .n").textContent = `${nl(over)} over`; };
+    const tekenRijen = () => {
+      $("#mbody").innerHTML = rijenHtml(0)
         || `<tr><td colspan="${n}" class="empty">${tabelGefilterd(def, st) ? nietsGevonden(`Geen ${def.eenheid} met deze filters`, st.q) : `Geen ${def.eenheid} gevonden`}</td></tr>`;
+      tekenMeer();
     };
     // op een themapagina: eigen adres plus vast deel (type=...)
     const schrijfAdres = () => {
@@ -339,7 +349,8 @@
       for (const c of def.kolommen) if (c.sorteer) $(`#mkop th[data-sorteer="${c.sorteer}"]`).innerHTML = sorteerKop(def, c, st);
       rows = alle.filter((z) => tabelPast(def, st, z)).sort(tabelVolgorde(def, st));
       // opnieuw tekenen klapt alles in; alleen de eerste keer komen de open rijen uit het adres
-      if (klaar) st.open = [];
+      if (klaar) { st.open = []; tot = TABEL_STAP; _tabelTot.delete(plek); }
+      else tot = Math.max(tot, rows.findLastIndex((z) => st.open.includes(String(def.sleutel(z)))) + 1); // een open rij uit het adres staat er altijd
       tekenRijen();
       tekenWerkbalk(w);
       tekenDatum();
@@ -357,6 +368,14 @@
     tekenDatum = datumMenu(def, st, alle, toepassen);
     $("#wcsv").addEventListener("click", () => download(`milieuradar-${(def.adres || def.tab).replace(/\W+/g, "-")}-${VANDAAG}.csv`, tabelCsv(def, rows), "text/csv"));
 
+    $("#tmeer button").addEventListener("click", () => {
+      const van = eind();
+      tot = van + TABEL_STAP;
+      _tabelTot.set(plek, tot);
+      $("#mbody").insertAdjacentHTML("beforeend", rijenHtml(van));
+      tekenMeer();
+      $(`#mbody tr[data-i="${van}"] button.uitklap`).focus({ preventScroll: true });
+    });
     $("#mkop").addEventListener("click", (e) => {
       const knop = e.target.closest("button[data-sort]");
       if (!knop) return;
@@ -413,9 +432,9 @@
   });
 
   // Het menu Documenten (13 dec 2026, Tobias; app.js tekent het): vier kolommen, elk met een kleine grijze kop en al zijn pagina's eronder; een pagina is een bestaande route.
-  // Dit is de enige bron voor de menuregels, de tabs van de schakelaar op de titelrij en welke regel aria-current heeft.
+  // Een derde waarde is de korte naam in de schakelaar. Dit is de enige bron voor de menuregels, de tabs van de schakelaar op de titelrij en welke regel aria-current heeft.
   const KOLOMMEN = [
-    { naam: "Wetgevingsproces", paginas: [["wetgeving/wetten", "Relevante wetten"], ["consultaties", "Consultaties"], ["wetgeving", "Wetsvoorstellen"], ["amendementen", "Amendementen"], ["moties", "Moties"], ["amvbs", "AMvB's en regelingen"]] },
+    { naam: "Wetgevingsproces", paginas: [["wetgeving/wetten", "Relevante wetten"], ["consultaties", "Consultaties"], ["wetgeving", "Wetsvoorstellen"], ["amendementen", "Amendementen"], ["moties", "Moties"], ["amvbs", "AMvB's en regelingen", "AMvB's"]] },
     { naam: "Vanuit het kabinet", paginas: [["kabinetsplannen", "Kabinetsplannen"], ["begrotingen", "Begrotingen"], ["brieven", "Kamerbrieven"], ["toezeggingen", "Toezeggingen"], ["woo", "Woo-besluiten"]] },
     { naam: "Vanuit de Kamer", paginas: [["vragen", "Kamervragen"], ["verzoeken", "Commissievragen"], ["initiatiefnotas", "Initiatiefnota's"], ["kamerleden", "Kamerleden"]] },
     // Debatten en Gesprekken staan niet in het menu (Tobias, 12 dec 2026): #debatten en #gesprekken blijven bereikbaar tot ze in Agenda, Geweest opgaan
@@ -429,7 +448,7 @@
     if (pid && pt === def.tab && !def.geenPagina) return itemPagina(def, decodeURIComponent(pid));
     const kol = kolomVan(def.tab);
     if (!kol) return tabelPagina(def, paginaKop(def.titel), def.voet, def.hint, "", false, boven);
-    return tabelPagina(def, paginaKop(kol.naam), def.voet, def.hint, kol.paginas.length > 1 ? schakelaar(kol.naam, kol.paginas, def.tab) : "", true, boven);
+    return tabelPagina(def, paginaKop(kol.naam), def.voet, def.hint, kol.paginas.length > 1 ? schakelaar(kol.naam, kol.paginas.map(([r, t, kort]) => [r, kort || t]), def.tab) : "", true, boven);
   }
   const fractieFilter = (label, indieners) => ({ label, csv: (z) => [...indieners(z)].sort((a, b) => (b.relatie === "Indiener") - (a.relatie === "Indiener")).map((i) => `${i.naam}${i.fractie ? ` (${i.fractie})` : ""}`).join(", "), waarden: (z) => uniek(indieners(z).map((i) => fractie(i.fractie)).filter(Boolean)), orde: opVolgorde([]), tekst: (v) => esc(v) });
 
