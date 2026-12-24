@@ -3398,6 +3398,51 @@
   "link": "https://zoek.officielebekendmakingen.nl/kst-1284849.html"
  },
  {
+  "id": "2026D64756",
+  "docId": "e3b0503d-1b42-4924-a809-bedd530f5a9d",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-09",
+  "titel": "Gewasbeschermingsbeleid",
+  "onderwerp": "Appreciatie van de motie van het lid Mathijsen c.s. over pleiten voor een zo snel mogelijk Europees verbod op pfas-houdende bestrijdingsmiddelen (Kamerstuk 21501-08-1069)",
+  "zaak": "2026Z27948",
+  "ministerie": "Landbouw, Visserij, Voedselzekerheid en Natuur",
+  "ondertekenaar": "S.P.A. Erkens",
+  "functie": "staatssecretaris van Landbouw, Visserij, Voedselzekerheid en Natuur",
+  "kamerstuk": "27858-780",
+  "dossiers": [
+   {
+    "nummer": 27858,
+    "toevoeging": null,
+    "titel": "Gewasbeschermingsbeleid"
+   }
+  ],
+  "sectoren": [
+   "natuur-stikstof-landbouw",
+   "circulair-vervuiling"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z27948&did=2026D64756",
+  "bijlagen": [
+   {
+    "id": "2026D64757",
+    "titel": "Beslisnota bij Kamerbrief over appreciatie van de motie van het lid Mathijsen c.s. over pleiten voor een zo snel mogelijk Europees verbod op pfas-houdende bestrijdingsmiddelen (Kamerstuk 21501-08-1069)",
+    "bestand": "PDF",
+    "docId": "1ab646da-911e-4cc3-bb36-08356c3cbd3b",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D64757"
+   }
+  ],
+  "besluiten": [
+   {
+    "datum": "2026-12-16",
+    "activiteit": "2026A01351",
+    "commissie": "I&W",
+    "teksten": [
+     "Desgewenst betrokken bij de stemming over de motie-Mathijsen c.s. (Kamerstuk 21501-08, nr. 1069) op woensdag 9 december 2026."
+    ]
+   }
+  ]
+ },
+ {
   "id": "2026D64865",
   "docId": "d5c846c6-a208-48c6-9f22-47629cbb9303",
   "bestand": "PDF",
@@ -3639,51 +3684,6 @@
   ]
  },
  {
-  "id": "2026D64756",
-  "docId": "e3b0503d-1b42-4924-a809-bedd530f5a9d",
-  "bestand": "DOCX",
-  "soort": "Brief regering",
-  "datum": "2026-12-09",
-  "titel": "Gewasbeschermingsbeleid",
-  "onderwerp": "Appreciatie van de motie van het lid Mathijsen c.s. over pleiten voor een zo snel mogelijk Europees verbod op pfas-houdende bestrijdingsmiddelen (Kamerstuk 21501-08-1069)",
-  "zaak": "2026Z27948",
-  "ministerie": "Landbouw, Visserij, Voedselzekerheid en Natuur",
-  "ondertekenaar": "S.P.A. Erkens",
-  "functie": "staatssecretaris van Landbouw, Visserij, Voedselzekerheid en Natuur",
-  "kamerstuk": "27858-780",
-  "dossiers": [
-   {
-    "nummer": 27858,
-    "toevoeging": null,
-    "titel": "Gewasbeschermingsbeleid"
-   }
-  ],
-  "sectoren": [
-   "natuur-stikstof-landbouw",
-   "circulair-vervuiling"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z27948&did=2026D64756",
-  "bijlagen": [
-   {
-    "id": "2026D64757",
-    "titel": "Beslisnota bij Kamerbrief over appreciatie van de motie van het lid Mathijsen c.s. over pleiten voor een zo snel mogelijk Europees verbod op pfas-houdende bestrijdingsmiddelen (Kamerstuk 21501-08-1069)",
-    "bestand": "PDF",
-    "docId": "1ab646da-911e-4cc3-bb36-08356c3cbd3b",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D64757"
-   }
-  ],
-  "besluiten": [
-   {
-    "datum": "2026-12-16",
-    "activiteit": "2026A01351",
-    "commissie": "I&W",
-    "teksten": [
-     "Desgewenst betrokken bij de stemming over de motie-Mathijsen c.s. (Kamerstuk 21501-08, nr. 1069) op woensdag 9 december 2026."
-    ]
-   }
-  ]
- },
- {
   "id": "2026D64787",
   "docId": "cca49379-4dff-4e8e-aca2-db24d5ecd3ea",
   "bestand": "PDF",
@@ -3797,6 +3797,116 @@
     "commissie": "LVVN",
     "teksten": [
      "Agenderen voor het commissiedebat Natuur op 10 juni 2027."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "2026D64601",
+  "docId": "8a0a44cf-236d-4596-bdba-c3ca4a2f72ef",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-08",
+  "titel": "Bodembeleid",
+  "onderwerp": "Koers “gezonde bodems”: Naar een gezonde bodem in Nederland",
+  "zaak": "2026Z27856",
+  "ministerie": "Infrastructuur en Waterstaat",
+  "ondertekenaar": "A.W.H. Bertram",
+  "functie": "staatssecretaris van Infrastructuur en Waterstaat",
+  "kamerstuk": "30015-155",
+  "dossiers": [
+   {
+    "nummer": 30015,
+    "toevoeging": null,
+    "titel": "Bodembeleid"
+   }
+  ],
+  "sectoren": [
+   "circulair-vervuiling"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z27856&did=2026D64601",
+  "bijlagen": [
+   {
+    "id": "2026D64602",
+    "titel": "Beslisnota bij Kamerbrief over koers “gezonde bodems”: Naar een gezonde bodem in Nederland",
+    "bestand": "PDF",
+    "docId": "6f1d8a74-586d-4980-90f4-b96a598d20dd",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D64602"
+   }
+  ],
+  "besluiten": [
+   {
+    "datum": "2026-12-16",
+    "activiteit": "2026A01351",
+    "commissie": "I&W",
+    "teksten": [
+     "Agenderen voor het commissiedebat Leefomgeving op woensdag 10 maart 2027."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "2026D64608",
+  "docId": "ef8f5b12-7038-469e-beb5-ce4f0e25020d",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-08",
+  "titel": "Gezondheid en milieu",
+  "onderwerp": "Verzamelbrief omgevingsveiligheid 2026",
+  "zaak": "2026Z27859",
+  "ministerie": "Infrastructuur en Waterstaat",
+  "ondertekenaar": "A.W.H. Bertram",
+  "functie": "staatssecretaris van Infrastructuur en Waterstaat",
+  "kamerstuk": "28089-381",
+  "dossiers": [
+   {
+    "nummer": 28089,
+    "toevoeging": null,
+    "titel": "Gezondheid en milieu"
+   }
+  ],
+  "sectoren": [
+   "circulair-vervuiling"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z27859&did=2026D64608",
+  "bijlagen": [
+   {
+    "id": "2026D64612",
+    "titel": "Beslisnota bij Verzamelbrief omgevingsveiligheid 2026",
+    "bestand": "PDF",
+    "docId": "692a5e3b-ff7f-40eb-a2d9-dd20ae3dcff8",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D64612"
+   },
+   {
+    "id": "2026D64610",
+    "titel": "Evaluatie van de Subsidie Versterking Omgevingsveiligheid; Dialogic",
+    "bestand": "PDF",
+    "docId": "fa51df43-4b56-443e-bb0c-9c4ce15fd1bc",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D64610",
+    "rapport": true
+   },
+   {
+    "id": "2026D64609",
+    "titel": "Samenwerking in buisleidingstroken voor een duurzame exploitatie IenW",
+    "bestand": "PDF",
+    "docId": "0d648418-8563-4815-a7ff-44da25e8c1cb",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D64609"
+   },
+   {
+    "id": "2026D64611",
+    "titel": "Toepassing Safe by Design",
+    "bestand": "PDF",
+    "docId": "f8920987-56bc-4160-b9f7-8bb661d9df5f",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D64611"
+   }
+  ],
+  "besluiten": [
+   {
+    "datum": "2026-12-16",
+    "activiteit": "2026A01351",
+    "commissie": "I&W",
+    "teksten": [
+     "Desgewenst betrokken bij de inbreng schriftelijk overleg Externe veiligheid op donderdag 10 december 2026."
     ]
    }
   ]
@@ -4100,50 +4210,6 @@
   "volledig": true
  },
  {
-  "id": "2026D64601",
-  "docId": "8a0a44cf-236d-4596-bdba-c3ca4a2f72ef",
-  "bestand": "DOCX",
-  "soort": "Brief regering",
-  "datum": "2026-12-08",
-  "titel": "Bodembeleid",
-  "onderwerp": "Koers “gezonde bodems”: Naar een gezonde bodem in Nederland",
-  "zaak": "2026Z27856",
-  "ministerie": "Infrastructuur en Waterstaat",
-  "ondertekenaar": "A.W.H. Bertram",
-  "functie": "staatssecretaris van Infrastructuur en Waterstaat",
-  "kamerstuk": "30015-155",
-  "dossiers": [
-   {
-    "nummer": 30015,
-    "toevoeging": null,
-    "titel": "Bodembeleid"
-   }
-  ],
-  "sectoren": [
-   "circulair-vervuiling"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z27856&did=2026D64601",
-  "bijlagen": [
-   {
-    "id": "2026D64602",
-    "titel": "Beslisnota bij Kamerbrief over koers “gezonde bodems”: Naar een gezonde bodem in Nederland",
-    "bestand": "PDF",
-    "docId": "6f1d8a74-586d-4980-90f4-b96a598d20dd",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D64602"
-   }
-  ],
-  "besluiten": [
-   {
-    "datum": "2026-12-16",
-    "activiteit": "2026A01351",
-    "commissie": "I&W",
-    "teksten": [
-     "Agenderen voor het commissiedebat Leefomgeving op woensdag 10 maart 2027."
-    ]
-   }
-  ]
- },
- {
   "id": "2026D64416",
   "docId": "06d3ec0d-04c9-4f62-bc14-c880ae810856",
   "bestand": "PDF",
@@ -4179,72 +4245,6 @@
   ],
   "publicatie": "kv-tk-2026Z27787",
   "volledig": true
- },
- {
-  "id": "2026D64608",
-  "docId": "ef8f5b12-7038-469e-beb5-ce4f0e25020d",
-  "bestand": "DOCX",
-  "soort": "Brief regering",
-  "datum": "2026-12-08",
-  "titel": "Gezondheid en milieu",
-  "onderwerp": "Verzamelbrief omgevingsveiligheid 2026",
-  "zaak": "2026Z27859",
-  "ministerie": "Infrastructuur en Waterstaat",
-  "ondertekenaar": "A.W.H. Bertram",
-  "functie": "staatssecretaris van Infrastructuur en Waterstaat",
-  "kamerstuk": "28089-381",
-  "dossiers": [
-   {
-    "nummer": 28089,
-    "toevoeging": null,
-    "titel": "Gezondheid en milieu"
-   }
-  ],
-  "sectoren": [
-   "circulair-vervuiling"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z27859&did=2026D64608",
-  "bijlagen": [
-   {
-    "id": "2026D64612",
-    "titel": "Beslisnota bij Verzamelbrief omgevingsveiligheid 2026",
-    "bestand": "PDF",
-    "docId": "692a5e3b-ff7f-40eb-a2d9-dd20ae3dcff8",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D64612"
-   },
-   {
-    "id": "2026D64610",
-    "titel": "Evaluatie van de Subsidie Versterking Omgevingsveiligheid; Dialogic",
-    "bestand": "PDF",
-    "docId": "fa51df43-4b56-443e-bb0c-9c4ce15fd1bc",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D64610",
-    "rapport": true
-   },
-   {
-    "id": "2026D64609",
-    "titel": "Samenwerking in buisleidingstroken voor een duurzame exploitatie IenW",
-    "bestand": "PDF",
-    "docId": "0d648418-8563-4815-a7ff-44da25e8c1cb",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D64609"
-   },
-   {
-    "id": "2026D64611",
-    "titel": "Toepassing Safe by Design",
-    "bestand": "PDF",
-    "docId": "f8920987-56bc-4160-b9f7-8bb661d9df5f",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D64611"
-   }
-  ],
-  "besluiten": [
-   {
-    "datum": "2026-12-16",
-    "activiteit": "2026A01351",
-    "commissie": "I&W",
-    "teksten": [
-     "Desgewenst betrokken bij de inbreng schriftelijk overleg Externe veiligheid op donderdag 10 december 2026."
-    ]
-   }
-  ]
  },
  {
   "id": "2026D64294",
