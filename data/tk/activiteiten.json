@@ -5527,7 +5527,7 @@
     "noot": null,
     "stukken": [
      {
-      "kamerstuk": null,
+      "kamerstuk": "32813-1609",
       "soort": "Brief regering",
       "datum": "2026-12-11",
       "onderwerp": "RED-III: Verlenging brandstoftransitieverplichting en maatregelen vertraagde Belgische implementatie",
@@ -6348,7 +6348,7 @@
     "noot": null,
     "stukken": [
      {
-      "kamerstuk": null,
+      "kamerstuk": "32645-200",
       "soort": "Brief regering",
       "datum": "2026-12-11",
       "onderwerp": "Volgende stap locatiekeuze kernenergie",
@@ -7462,6 +7462,18 @@
     "voorstel": true,
     "stukken": [],
     "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z28897&did=2026D67271"
+   },
+   {
+    "volgorde": 8,
+    "onderwerp": "Reactie op het informatieverzoek van het Lid Grinwis, gedaan tijdens de begrotingsbehandeling LVVN, over informatie over de wisselwerking tussen de generieke en gebiedsspecifieke component",
+    "noot": null,
+    "zaken": [
+     "2026Z28328"
+    ],
+    "besluiten": [],
+    "voorstel": true,
+    "stukken": [],
+    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z28328&did=2026D65658"
    },
    {
     "volgorde": 9,
@@ -8822,6 +8834,20 @@
     "voorstel": true,
     "stukken": [],
     "link": null
+   },
+   {
+    "volgorde": 20,
+    "onderwerp": "Reactie op de motie van het lid Clemminck over rapporteren over de toegekende en uitgekeerde schadevergoedingen en over het bedrag dat op de NAM is verhaald (Kamerstuk 36836-46)",
+    "noot": null,
+    "zaken": [
+     "2026Z28337"
+    ],
+    "besluiten": [
+     "Agenderen voor het commissiedebat Herstel Groningen op 14 april 2027."
+    ],
+    "voorstel": false,
+    "stukken": [],
+    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z28337&did=2026D65676"
    },
    {
     "volgorde": 21,
