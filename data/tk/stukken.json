@@ -2505,6 +2505,57 @@
   ]
  },
  {
+  "id": "2026D65655",
+  "docId": "58ccd4d1-132d-4789-aba6-2642fb91611e",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-11",
+  "titel": "Kabinetsaanpak Klimaatbeleid",
+  "onderwerp": "RED-III: Verlenging brandstoftransitieverplichting en maatregelen vertraagde Belgische implementatie",
+  "zaak": "2026Z28327",
+  "ministerie": "Infrastructuur en Waterstaat",
+  "ondertekenaar": "A.W.H. Bertram",
+  "functie": "staatssecretaris van Infrastructuur en Waterstaat",
+  "kamerstuk": "32813-1609",
+  "dossiers": [
+   {
+    "nummer": 32813,
+    "toevoeging": null,
+    "titel": "Kabinetsaanpak Klimaatbeleid"
+   }
+  ],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28327&did=2026D65655",
+  "bijlagen": [
+   {
+    "id": "2026D65657",
+    "titel": "Gecombineerde beslisnota's bij Kamerbrief over RED-III: Verlenging brandstoftransitieverplichting en maatregelen vertraagde Belgische implementatie",
+    "bestand": "PDF",
+    "docId": "4c6d45f3-f638-4070-a1cd-860e3ecb37de",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65657"
+   },
+   {
+    "id": "2026D65656",
+    "titel": "Subdoelen BTV",
+    "bestand": "PDF",
+    "docId": "6498b8a5-263f-4b96-97c4-c9d8bbea2949",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65656"
+   }
+  ],
+  "besluiten": [
+   {
+    "datum": "2026-12-16",
+    "activiteit": "2026A01351",
+    "commissie": "I&W",
+    "teksten": [
+     "Agenderen voor het commissiedebat Duurzaam vervoer op woensdag 27 januari 2027."
+    ]
+   }
+  ]
+ },
+ {
   "id": "2026D65592",
   "docId": "02f0dc5b-6eb9-4b61-8244-01949afb57ac",
   "bestand": "PDF",
@@ -2567,51 +2618,6 @@
     "bestand": "PDF",
     "docId": "ad832125-f598-4643-8328-f9b6f328abe6",
     "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65652"
-   }
-  ]
- },
- {
-  "id": "2026D65655",
-  "docId": "58ccd4d1-132d-4789-aba6-2642fb91611e",
-  "bestand": "DOCX",
-  "soort": "Brief regering",
-  "datum": "2026-12-11",
-  "titel": null,
-  "onderwerp": "RED-III: Verlenging brandstoftransitieverplichting en maatregelen vertraagde Belgische implementatie",
-  "zaak": "2026Z28327",
-  "ministerie": "Infrastructuur en Waterstaat",
-  "ondertekenaar": "A.W.H. Bertram",
-  "functie": "staatssecretaris van Infrastructuur en Waterstaat",
-  "kamerstuk": null,
-  "dossiers": [],
-  "sectoren": [
-   "klimaat-energie"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28327&did=2026D65655",
-  "bijlagen": [
-   {
-    "id": "2026D65657",
-    "titel": "Gecombineerde beslisnota's bij Kamerbrief over RED-III: Verlenging brandstoftransitieverplichting en maatregelen vertraagde Belgische implementatie",
-    "bestand": "PDF",
-    "docId": "4c6d45f3-f638-4070-a1cd-860e3ecb37de",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65657"
-   },
-   {
-    "id": "2026D65656",
-    "titel": "Subdoelen BTV",
-    "bestand": "PDF",
-    "docId": "6498b8a5-263f-4b96-97c4-c9d8bbea2949",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65656"
-   }
-  ],
-  "besluiten": [
-   {
-    "datum": "2026-12-16",
-    "activiteit": "2026A01351",
-    "commissie": "I&W",
-    "teksten": [
-     "Agenderen voor het commissiedebat Duurzaam vervoer op woensdag 27 januari 2027."
-    ]
    }
   ]
  },
