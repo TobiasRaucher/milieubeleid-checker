@@ -126,7 +126,7 @@
  {
   "id": "2026D68465",
   "docId": "cb1a9fae-1295-41be-b753-3958d7220702",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "soort": "Schriftelijke vragen",
   "datum": "2026-12-21",
   "titel": null,
@@ -155,7 +155,8 @@
     "fractie": "PVV",
     "relatie": "Mede ondertekenaar"
    }
-  ]
+  ],
+  "publicatie": "kv-tk-2026Z29286"
  },
  {
   "id": "2026D68466",
@@ -2505,6 +2506,42 @@
   ]
  },
  {
+  "id": "2026D65687",
+  "docId": "a6179bdc-926f-47c2-a0fa-7d4c7e04e421",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-11",
+  "titel": "Problematiek rondom stikstof en PFAS",
+  "onderwerp": "Voortgang verkenningen en toestemmingverlening interimmers, nieuw referentiemoment en vergunningverlening voor verduurzaming",
+  "zaak": "2026Z28342",
+  "ministerie": "Landbouw, Visserij, Voedselzekerheid en Natuur",
+  "ondertekenaar": "J. van Essen",
+  "functie": "minister van Landbouw, Visserij, Voedselzekerheid en Natuur",
+  "kamerstuk": "35334-497",
+  "dossiers": [
+   {
+    "nummer": 35334,
+    "toevoeging": null,
+    "titel": "Problematiek rondom stikstof en PFAS"
+   }
+  ],
+  "sectoren": [
+   "klimaat-energie",
+   "natuur-stikstof-landbouw",
+   "circulair-vervuiling"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28342&did=2026D65687",
+  "bijlagen": [
+   {
+    "id": "2026D65688",
+    "titel": "Beslisnota bij Kamerbrief over voortgang verkenningen en toestemmingverlening interimmers, nieuw referentiemoment en vergunningverlening voor verduurzaming",
+    "bestand": "PDF",
+    "docId": "d7f67448-ba71-46c1-a210-c83aa106b98e",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65688"
+   }
+  ]
+ },
+ {
   "id": "2026D65651",
   "docId": "11b068a7-09c6-4eb0-9d8a-232af1a5a45f",
   "bestand": "DOCX",
@@ -2774,34 +2811,6 @@
     "docId": "dd197076-4a81-40bf-a0ca-97470c7b935f",
     "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65760",
     "rapport": true
-   }
-  ]
- },
- {
-  "id": "2026D65687",
-  "docId": "a6179bdc-926f-47c2-a0fa-7d4c7e04e421",
-  "bestand": "DOCX",
-  "soort": "Brief regering",
-  "datum": "2026-12-11",
-  "titel": null,
-  "onderwerp": "Voortgang verkenningen en toestemmingverlening interimmers, nieuw referentiemoment en vergunningverlening voor verduurzaming",
-  "zaak": "2026Z28342",
-  "ministerie": "Landbouw, Visserij, Voedselzekerheid en Natuur",
-  "ondertekenaar": "J. van Essen",
-  "functie": "minister van Landbouw, Visserij, Voedselzekerheid en Natuur",
-  "kamerstuk": null,
-  "dossiers": [],
-  "sectoren": [
-   "klimaat-energie"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28342&did=2026D65687",
-  "bijlagen": [
-   {
-    "id": "2026D65688",
-    "titel": "Beslisnota bij Kamerbrief over voortgang verkenningen en toestemmingverlening interimmers, nieuw referentiemoment en vergunningverlening voor verduurzaming",
-    "bestand": "PDF",
-    "docId": "d7f67448-ba71-46c1-a210-c83aa106b98e",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65688"
    }
   ]
  },
