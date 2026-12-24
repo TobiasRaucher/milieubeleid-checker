@@ -481,6 +481,27 @@
   "link": null
  },
  {
+  "id": "WGK029035",
+  "soort": "Wet",
+  "titel": "Uitvoeringswet BBNJ-overeenkomst",
+  "opschrift": "Regels ter bescherming van de mariene biodiversiteit van gebieden voorbij de grenzen van de nationale rechtsmacht ter uitvoering van de op 19 juni 2023 te New York tot stand gekomen overeenkomst in het kader van het Verdrag van de Verenigde Naties inzake het recht van de zee, inzake het behoud en het duurzame gebruik van de mariene biologische diversiteit van gebieden voorbij de grenzen van de nationale rechtsmacht (Uitvoeringswet BBNJ-overeenkomst)",
+  "ministerie": "Infrastructuur en Waterstaat",
+  "stappen": {
+   "eind": "2026-08-16",
+   "bijRvS": "2026-12-24"
+  },
+  "datum": "2026-12-24",
+  "adviezen": [
+   "W17.26.00451/IV"
+  ],
+  "brieven": [],
+  "sectoren": [
+   "natuur-stikstof-landbouw"
+  ],
+  "link": "https://www.internetconsultatie.nl/5965",
+  "kalender": "https://wetgevingskalender.overheid.nl/Regeling/WGK029035"
+ },
+ {
   "id": "WGK027977",
   "soort": "Amvb",
   "titel": "Wijziging van het Besluit activiteiten leefomgeving, het Besluit kwaliteit leefomgeving en het Omgevingsbesluit in verband met de implementatie van de herziening van de Richtlijn industriële emissies en de uitvoering van de PIE-verordening",
@@ -500,6 +521,26 @@
   ],
   "link": null,
   "kalender": "https://wetgevingskalender.overheid.nl/Regeling/WGK027977"
+ },
+ {
+  "id": "WGK028334",
+  "soort": "Amvb",
+  "titel": "AMvB RED III/versnellen",
+  "opschrift": "Besluit van PM tot wijziging van het Besluit activiteiten leefomgeving, het Besluit bouwwerken leefomgeving, het Besluit kwaliteit leefomgeving en het Omgevingsbesluit in verband met de implementatie van de artikelen 15ter tot en met 16septies van de met Richtlijn 2023/2413 gewijzigde richtlijn hernieuwbare energie",
+  "ministerie": "Economische Zaken en Klimaat",
+  "stappen": {
+   "bijRvS": "2026-12-23"
+  },
+  "datum": "2026-12-23",
+  "adviezen": [
+   "W19.26.00450/IV"
+  ],
+  "brieven": [],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": null,
+  "kalender": "https://wetgevingskalender.overheid.nl/Regeling/WGK028334"
  },
  {
   "id": "ic-solta",
@@ -1202,25 +1243,6 @@
   ],
   "link": "https://www.internetconsultatie.nl/5940",
   "kalender": "https://wetgevingskalender.overheid.nl/Regeling/WGK028163"
- },
- {
-  "id": "WGK029035",
-  "soort": "Wet",
-  "titel": "Uitvoeringswet BBNJ-overeenkomst",
-  "opschrift": "Regels ter bescherming van de mariene biodiversiteit van gebieden voorbij de grenzen van de nationale rechtsmacht ter uitvoering van de op 19 juni 2023 te New York tot stand gekomen overeenkomst in het kader van het Verdrag van de Verenigde Naties inzake het recht van de zee, inzake het behoud en het duurzame gebruik van de mariene biologische diversiteit van gebieden voorbij de grenzen van de nationale rechtsmacht (Uitvoeringswet BBNJ-overeenkomst)",
-  "ministerie": "Infrastructuur en Waterstaat",
-  "stappen": {
-   "eind": "2026-08-16",
-   "start": "2026-07-03"
-  },
-  "datum": "2026-08-16",
-  "adviezen": [],
-  "brieven": [],
-  "sectoren": [
-   "natuur-stikstof-landbouw"
-  ],
-  "link": "https://www.internetconsultatie.nl/5965",
-  "kalender": "https://wetgevingskalender.overheid.nl/Regeling/WGK029035"
  },
  {
   "id": "WGK027034",
