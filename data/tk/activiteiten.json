@@ -5545,7 +5545,7 @@
     "noot": null,
     "stukken": [
      {
-      "kamerstuk": null,
+      "kamerstuk": "31209-273",
       "soort": "Brief regering",
       "datum": "2026-12-10",
       "onderwerp": "Voortgang strategische aanpak batterijen 2026",
@@ -6298,7 +6298,7 @@
   "puntenTotaal": 30,
   "bewindspersonen": [],
   "voorzitter": null,
-  "agendaGewijzigd": "2026-12-23",
+  "agendaGewijzigd": "2026-12-24",
   "deelnemers": [],
   "zaal": null,
   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A06801",
@@ -9068,6 +9068,20 @@
     "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z28158&did=2026D65186"
    },
    {
+    "volgorde": 22,
+    "onderwerp": "Voortgang realisatie SMART-L Herwijnen",
+    "noot": null,
+    "zaken": [
+     "2026Z28203"
+    ],
+    "besluiten": [
+     "Voor kennisgeving aangenomen."
+    ],
+    "voorstel": false,
+    "stukken": [],
+    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z28203&did=2026D65293"
+   },
+   {
     "volgorde": 26,
     "onderwerp": "Spreektijden notaoverleg Nationaal Programma Defensie Industrie en Innovatie d.d. 15 februari 2027",
     "noot": "Besluit spreektijd eerste en tweede termijn gezamenlijk: D66; 12 minuten, VVD en PRO: 11 minuten, PVV en CDA: 10 minuten, JA21, FVD en Groep Markuszower; 7 minuten, Overige fracties: 5 minuten.",
@@ -10209,6 +10223,20 @@
     "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z27740&did=2026D64294"
    },
    {
+    "volgorde": 16,
+    "onderwerp": "Voortgang strategische aanpak batterijen 2026",
+    "noot": null,
+    "zaken": [
+     "2026Z28228"
+    ],
+    "besluiten": [
+     "Agenderen voor het commissiedebat Duurzaam vervoer op woensdag 27 januari 2027."
+    ],
+    "voorstel": false,
+    "stukken": [],
+    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z28228&did=2026D65369"
+   },
+   {
     "volgorde": 17,
     "onderwerp": "RED-III: Verlenging brandstoftransitieverplichting en maatregelen vertraagde Belgische implementatie",
     "noot": null,
@@ -10491,6 +10519,20 @@
     "voorstel": false,
     "stukken": [],
     "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z27859&did=2026D64608"
+   },
+   {
+    "volgorde": 48,
+    "onderwerp": "Appreciatie Amendementen JA21 (Kamerstuk 27020-XII-70 en 71 en 37020-A-34) - Begrotingen IenW 2027 (Kamerstuk 37020-XII en 37020-A)",
+    "noot": null,
+    "zaken": [
+     "2026Z28187"
+    ],
+    "besluiten": [
+     "Desgewenst betrokken bij de stemmingen over de amendementen-Goudzwaard(/Van den Berg), Kamerstukken 37020-XII, nrs. 70 en 71 en 37020-A, nr. 35 op donderdag 10 december 2026."
+    ],
+    "voorstel": false,
+    "stukken": [],
+    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z28187&did=2026D65258"
    },
    {
     "volgorde": 57,

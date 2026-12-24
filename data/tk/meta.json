@@ -1,10 +1,10 @@
 {
- "bijgewerkt": "2026-12-24T10:41:56+00:00",
- "status": "gedeeltelijk",
+ "bijgewerkt": "2026-12-24T11:12:24+00:00",
+ "status": "ok",
  "volledigOp": "2026-12-24",
  "aantalZaken": 1761,
  "aantalActiviteiten": 844,
- "aantalStukken": 2216,
+ "aantalStukken": 2220,
  "aantalVerzoeken": 143,
  "aantalToezeggingen": 457,
  "aantalPositionPapers": 146,
@@ -25,9 +25,6 @@
   "ob": 1510,
   "pdf": 114
  },
- "fouten": [
-  "Eerste Kamer: Mislukt na 4 pogingen: https://repository.overheid.nl/sru?operation=searchRetrieve&version=2.0&maximumRecords=1000&startRecord=1&query=c.product-area%3D%3Dofficielepublicaties+AND+w.publicatienaam%3D%3DStaatsblad+AND+w.behandeldDossier%3D%3D35304",
-  "adviezen bij AMvB's: Mislukt na 4 pogingen: https://repository.overheid.nl/sru?operation=searchRetrieve&version=2.0&maximumRecords=1000&startRecord=1&query=c.product-area%3D%3Dofficielepublicaties+AND+w.publicatienaam%3D%3DStaatscourant+AND+dt.date%3E%3D2025-09-13+AND+dt.title%3D%22advies+raad+van+state+inzake%22"
- ],
+ "fouten": [],
  "bron": "Tweede Kamer open data (gegevensmagazijn.tweedekamer.nl); Eerste Kamer en Staatsblad via officielebekendmakingen.nl; ontwerpen via de Wetgevingskalender en internetconsultatie.nl; Woo-besluiten via open.overheid.nl; voorstellen voor EU-wetten via EUR-Lex"
 }

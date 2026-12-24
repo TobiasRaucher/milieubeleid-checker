@@ -385,7 +385,7 @@
  {
   "id": "2026D68461",
   "docId": "52324044-ee00-4f3a-a159-cf255791df49",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "soort": "Schriftelijke vragen",
   "datum": "2026-12-21",
   "titel": null,
@@ -414,7 +414,8 @@
     "fractie": "PvdD",
     "relatie": "Mede ondertekenaar"
    }
-  ]
+  ],
+  "publicatie": "kv-tk-2026Z29281"
  },
  {
   "id": "2026D68489",
@@ -2913,6 +2914,290 @@
   "link": "https://zoek.officielebekendmakingen.nl/kst-1286989.html"
  },
  {
+  "id": "2026D65377",
+  "docId": "77fc00b5-9cd4-49c2-a972-560c4e0f7e30",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-10",
+  "titel": "Waterbeleid",
+  "onderwerp": "Reactie op de brief van WNF-NL namens gezamenlijke natuurorganisaties over de gevolgen herprioritering natuurherstel, waterkwaliteit en waterveiligheid",
+  "zaak": "2026Z28231",
+  "ministerie": "Infrastructuur en Waterstaat",
+  "ondertekenaar": "V.P.G. Karremans",
+  "functie": "minister van Infrastructuur en Waterstaat",
+  "kamerstuk": "27625-766",
+  "dossiers": [
+   {
+    "nummer": 27625,
+    "toevoeging": null,
+    "titel": "Waterbeleid"
+   }
+  ],
+  "sectoren": [
+   "water-adaptatie",
+   "natuur-stikstof-landbouw"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28231&did=2026D65377",
+  "bijlagen": [
+   {
+    "id": "2026D65378",
+    "titel": "Beslisnota bij Kamerbrief met reactie op de brief van WNF-NL namens gezamenlijke natuurorganisaties over de gevolgen herprioritering natuurherstel, waterkwaliteit en waterveiligheid",
+    "bestand": "PDF",
+    "docId": "1d7c036b-b0d1-461d-8f67-1ddf416bdabd",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65378"
+   }
+  ],
+  "besluiten": [
+   {
+    "datum": "2026-12-16",
+    "activiteit": "2026A01351",
+    "commissie": "I&W",
+    "teksten": [
+     "Inbrengdatum voor het stellen van feitelijke vragen vastgesteld op woensdag 3 februari 2027 om 12.00 uur.",
+     "Agenderen voor het commissiedebat Water op woensdag 16 juni 2027."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "2026D65382",
+  "docId": "b4aa9f6f-cfa0-4cc8-87f7-597089e18665",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-10",
+  "titel": "Waterbeleid",
+  "onderwerp": "Beleidsreactie op het rapport 'De prijs van watervervuiling' van Natuur & Milieu",
+  "zaak": "2026Z28233",
+  "ministerie": "Infrastructuur en Waterstaat",
+  "ondertekenaar": "V.P.G. Karremans",
+  "functie": "minister van Infrastructuur en Waterstaat",
+  "kamerstuk": "27625-767",
+  "dossiers": [
+   {
+    "nummer": 27625,
+    "toevoeging": null,
+    "titel": "Waterbeleid"
+   }
+  ],
+  "sectoren": [
+   "water-adaptatie",
+   "natuur-stikstof-landbouw",
+   "circulair-vervuiling"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28233&did=2026D65382",
+  "bijlagen": [
+   {
+    "id": "2026D65383",
+    "titel": "Beslisnota bij Kamerbrief met beleidsreactie op het rapport 'De prijs van watervervuiling' van Natuur & Milieu",
+    "bestand": "PDF",
+    "docId": "ef644e65-cc7e-416a-958c-3e60506661fa",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65383"
+   }
+  ],
+  "besluiten": [
+   {
+    "datum": "2026-12-16",
+    "activiteit": "2026A01351",
+    "commissie": "I&W",
+    "teksten": [
+     "Agenderen voor het commissiedebat Water op woensdag 16 juni 2027.",
+     "Inbrengdatum voor het stellen van feitelijke vragen vastgesteld op woensdag 3 februari 2027 om 12.00 uur."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "2026D65369",
+  "docId": "542be520-7506-41a5-849b-9c139f929e29",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-10",
+  "titel": "Schoon en zuinig",
+  "onderwerp": "Voortgang strategische aanpak batterijen 2026",
+  "zaak": "2026Z28228",
+  "ministerie": "Infrastructuur en Waterstaat",
+  "ondertekenaar": "A.W.H. Bertram",
+  "functie": "staatssecretaris van Infrastructuur en Waterstaat",
+  "kamerstuk": "31209-273",
+  "dossiers": [
+   {
+    "nummer": 31209,
+    "toevoeging": null,
+    "titel": "Schoon en zuinig"
+   }
+  ],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28228&did=2026D65369",
+  "bijlagen": [
+   {
+    "id": "2026D65372",
+    "titel": "Beslisnota bij Kamerbrief inzake voortgang strategische aanpak batterijen 2026",
+    "bestand": "PDF",
+    "docId": "3d88ca7f-3e95-45c0-b90e-3defe12308ac",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65372"
+   },
+   {
+    "id": "2026D65371",
+    "titel": "Eindrapport Tussentijdse evaluatie Material Independence & Circular Batteries",
+    "bestand": "PDF",
+    "docId": "eb8213bc-9952-4424-b4dc-a0080d4245ae",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65371",
+    "rapport": true
+   },
+   {
+    "id": "2026D65370",
+    "titel": "Strategische Aanpak Batterijen-Voortgang Per Actie 2026",
+    "bestand": "PDF",
+    "docId": "78151ace-3773-427f-9b58-9bcf18b6753d",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65370"
+   }
+  ],
+  "besluiten": [
+   {
+    "datum": "2026-12-16",
+    "activiteit": "2026A01351",
+    "commissie": "I&W",
+    "teksten": [
+     "Agenderen voor het commissiedebat Duurzaam vervoer op woensdag 27 januari 2027."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "2026D65267",
+  "docId": "b96ab214-1178-4b3f-89dd-abb3d3e0b2e7",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-10",
+  "titel": "Vaststelling van de begrotingsstaten van het Ministerie van Infrastructuur en Waterstaat (XII) voor het jaar 2027",
+  "onderwerp": "Voornaamste budgettaire mutaties van het Ministerie van Infrastructuur en Waterstaat sinds de tweede  suppletoire begroting 2026",
+  "zaak": "2026Z28190",
+  "ministerie": "Infrastructuur en Waterstaat",
+  "ondertekenaar": "V.P.G. Karremans",
+  "functie": "minister van Infrastructuur en Waterstaat",
+  "kamerstuk": "37020-XII-74",
+  "dossiers": [
+   {
+    "nummer": 37020,
+    "toevoeging": "XII",
+    "titel": "Vaststelling van de begrotingsstaten van het Ministerie van Infrastructuur en Waterstaat (XII) voor het jaar 2027"
+   }
+  ],
+  "sectoren": [
+   "water-adaptatie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28190&did=2026D65267",
+  "bijlagen": [
+   {
+    "id": "2026D65268",
+    "titel": "Beslisnota bij voornaamste budgettaire mutaties van het Ministerie van Infrastructuur en Waterstaat sinds de tweede suppletoire begroting 2026",
+    "bestand": "PDF",
+    "docId": "1c06b637-4f7a-41d3-96ed-e757322ea7cd",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65268"
+   }
+  ],
+  "besluiten": [
+   {
+    "datum": "2026-12-16",
+    "activiteit": "2026A01351",
+    "commissie": "I&W",
+    "teksten": [
+     "Voor kennisgeving aangenomen."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "2026D65293",
+  "docId": "a55ed02c-b8ca-4dc0-9e6c-cc5a44e19760",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-10",
+  "titel": "Luchtvaartbeleid",
+  "onderwerp": "Voortgang realisatie SMART-L Herwijnen",
+  "zaak": "2026Z28203",
+  "ministerie": "Defensie",
+  "ondertekenaar": "D.G. Boswijk",
+  "functie": "staatssecretaris van Defensie",
+  "kamerstuk": "31936-1341",
+  "dossiers": [
+   {
+    "nummer": 31936,
+    "toevoeging": null,
+    "titel": "Luchtvaartbeleid"
+   }
+  ],
+  "sectoren": [
+   "ruimte-mobiliteit"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28203&did=2026D65293",
+  "bijlagen": [
+   {
+    "id": "2026D65294",
+    "titel": "Beslisnota bij Kamerbrief over voortgang realisatie SMART-L Herwijnen",
+    "bestand": "PDF",
+    "docId": "844aa6bf-19c3-4b97-b313-7f5571a25a87",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65294"
+   }
+  ],
+  "besluiten": [
+   {
+    "datum": "2026-12-17",
+    "activiteit": "2026A04473",
+    "commissie": "DEF",
+    "teksten": [
+     "Voor kennisgeving aangenomen."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "2026D65258",
+  "docId": "19444872-44d1-4623-b982-e42bc9e31a55",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-10",
+  "titel": "Vaststelling van de begrotingsstaten van het Ministerie van Infrastructuur en Waterstaat (XII) voor het jaar 2027",
+  "onderwerp": "Appreciatie Amendementen JA21 (Kamerstuk 37020-XII-70 en 71 en 37020-A-34) - Begrotingen IenW 2027 (Kamerstuk 37020-XII en 37020-A)",
+  "zaak": "2026Z28187",
+  "ministerie": "Infrastructuur en Waterstaat",
+  "ondertekenaar": "V.P.G. Karremans",
+  "functie": "minister van Infrastructuur en Waterstaat",
+  "kamerstuk": "37020-XII-73",
+  "dossiers": [
+   {
+    "nummer": 37020,
+    "toevoeging": "XII",
+    "titel": "Vaststelling van de begrotingsstaten van het Ministerie van Infrastructuur en Waterstaat (XII) voor het jaar 2027"
+   }
+  ],
+  "sectoren": [
+   "water-adaptatie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28187&did=2026D65258",
+  "bijlagen": [
+   {
+    "id": "2026D65259",
+    "titel": "Beslisnota bij Kamerbrief over appreciatie Amendementen JA21 (Kamerstuk 37020-XII-70 en 71 en 37020-A-34) - Begrotingen IenW 2027 (Kamerstuk 37020-XII en 37020-A)",
+    "bestand": "PDF",
+    "docId": "abec0076-6ca0-45c6-86e2-64db727ac2cc",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65259"
+   }
+  ],
+  "besluiten": [
+   {
+    "datum": "2026-12-16",
+    "activiteit": "2026A01351",
+    "commissie": "I&W",
+    "teksten": [
+     "Desgewenst betrokken bij de stemmingen over de amendementen-Goudzwaard(/Van den Berg), Kamerstukken 37020-XII, nrs. 70 en 71 en 37020-A, nr. 35 op donderdag 10 december 2026."
+    ]
+   }
+  ]
+ },
+ {
   "id": "2026D65186",
   "docId": "30addcc3-7c4d-4507-9046-4fb0ab9f21af",
   "bestand": "DOCX",
@@ -3123,86 +3408,6 @@
     "commissie": "I&W",
     "teksten": [
      "Agenderen voor het commissiedebat Luchtvaart op woensdag 14 april 2027."
-    ]
-   }
-  ]
- },
- {
-  "id": "2026D65377",
-  "docId": "77fc00b5-9cd4-49c2-a972-560c4e0f7e30",
-  "bestand": "DOCX",
-  "soort": "Brief regering",
-  "datum": "2026-12-10",
-  "titel": null,
-  "onderwerp": "Reactie op de brief van WNF-NL namens gezamenlijke natuurorganisaties over de gevolgen herprioritering natuurherstel, waterkwaliteit en waterveiligheid",
-  "zaak": "2026Z28231",
-  "ministerie": "Infrastructuur en Waterstaat",
-  "ondertekenaar": "V.P.G. Karremans",
-  "functie": "minister van Infrastructuur en Waterstaat",
-  "kamerstuk": null,
-  "dossiers": [],
-  "sectoren": [
-   "water-adaptatie",
-   "natuur-stikstof-landbouw"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28231&did=2026D65377",
-  "bijlagen": [
-   {
-    "id": "2026D65378",
-    "titel": "Beslisnota bij Kamerbrief met reactie op de brief van WNF-NL namens gezamenlijke natuurorganisaties over de gevolgen herprioritering natuurherstel, waterkwaliteit en waterveiligheid",
-    "bestand": "PDF",
-    "docId": "1d7c036b-b0d1-461d-8f67-1ddf416bdabd",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65378"
-   }
-  ],
-  "besluiten": [
-   {
-    "datum": "2026-12-16",
-    "activiteit": "2026A01351",
-    "commissie": "I&W",
-    "teksten": [
-     "Inbrengdatum voor het stellen van feitelijke vragen vastgesteld op woensdag 3 februari 2027 om 12.00 uur.",
-     "Agenderen voor het commissiedebat Water op woensdag 16 juni 2027."
-    ]
-   }
-  ]
- },
- {
-  "id": "2026D65382",
-  "docId": "b4aa9f6f-cfa0-4cc8-87f7-597089e18665",
-  "bestand": "DOCX",
-  "soort": "Brief regering",
-  "datum": "2026-12-10",
-  "titel": null,
-  "onderwerp": "Beleidsreactie op het rapport 'De prijs van watervervuiling' van Natuur & Milieu",
-  "zaak": "2026Z28233",
-  "ministerie": "Infrastructuur en Waterstaat",
-  "ondertekenaar": "V.P.G. Karremans",
-  "functie": "minister van Infrastructuur en Waterstaat",
-  "kamerstuk": null,
-  "dossiers": [],
-  "sectoren": [
-   "natuur-stikstof-landbouw",
-   "circulair-vervuiling"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28233&did=2026D65382",
-  "bijlagen": [
-   {
-    "id": "2026D65383",
-    "titel": "Beslisnota bij Kamerbrief met beleidsreactie op het rapport 'De prijs van watervervuiling' van Natuur & Milieu",
-    "bestand": "PDF",
-    "docId": "ef644e65-cc7e-416a-958c-3e60506661fa",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65383"
-   }
-  ],
-  "besluiten": [
-   {
-    "datum": "2026-12-16",
-    "activiteit": "2026A01351",
-    "commissie": "I&W",
-    "teksten": [
-     "Agenderen voor het commissiedebat Water op woensdag 16 juni 2027.",
-     "Inbrengdatum voor het stellen van feitelijke vragen vastgesteld op woensdag 3 februari 2027 om 12.00 uur."
     ]
    }
   ]
@@ -14415,7 +14620,7 @@
   "link": "https://zoek.officielebekendmakingen.nl/kst-1279602.html"
  },
  {
-  "id": "kst-1278326",
+  "id": "kst-33118-HL",
   "kamer": "Eerste Kamer",
   "soort": "Brief regering",
   "ekSoort": "Verslag",
@@ -14437,7 +14642,7 @@
   "sectoren": [
    "ruimte-mobiliteit"
   ],
-  "link": "https://zoek.officielebekendmakingen.nl/kst-1278326.html"
+  "link": "https://zoek.officielebekendmakingen.nl/kst-33118-HL.html"
  },
  {
   "id": "2026D54911",
