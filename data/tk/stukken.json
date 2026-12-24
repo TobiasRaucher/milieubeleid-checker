@@ -2913,6 +2913,50 @@
   "link": "https://zoek.officielebekendmakingen.nl/kst-1286989.html"
  },
  {
+  "id": "2026D65186",
+  "docId": "30addcc3-7c4d-4507-9046-4fb0ab9f21af",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-10",
+  "titel": "Defensienota 2024 - Sterk, slim en samen",
+  "onderwerp": "Update energiezekerheid en verkenning launching customer voor e-SAF ",
+  "zaak": "2026Z28158",
+  "ministerie": "Defensie",
+  "ondertekenaar": "D.G. Boswijk",
+  "functie": "staatssecretaris van Defensie",
+  "kamerstuk": "36592-87",
+  "dossiers": [
+   {
+    "nummer": 36592,
+    "toevoeging": null,
+    "titel": "Defensienota 2024 - Sterk, slim en samen"
+   }
+  ],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28158&did=2026D65186",
+  "bijlagen": [
+   {
+    "id": "2026D65187",
+    "titel": "Beslisnota bij Kamerbrief over update energiezekerheid en verkenning launching customer voor e-SAF",
+    "bestand": "PDF",
+    "docId": "2c87adf6-2f57-4124-9f70-dc13627cb2b4",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65187"
+   }
+  ],
+  "besluiten": [
+   {
+    "datum": "2026-12-17",
+    "activiteit": "2026A04473",
+    "commissie": "DEF",
+    "teksten": [
+     "Inbrengdatum voor het stellen van vragen t.b.v. een schriftelijk overleg vaststellen op 20 januari 2027 om 12.00 uur."
+    ]
+   }
+  ]
+ },
+ {
   "id": "2026D65035",
   "docId": "05b56f63-ac49-4042-9e91-6ee0035f8966",
   "bestand": "DOCX",
@@ -3079,44 +3123,6 @@
     "commissie": "I&W",
     "teksten": [
      "Agenderen voor het commissiedebat Luchtvaart op woensdag 14 april 2027."
-    ]
-   }
-  ]
- },
- {
-  "id": "2026D65186",
-  "docId": "30addcc3-7c4d-4507-9046-4fb0ab9f21af",
-  "bestand": "DOCX",
-  "soort": "Brief regering",
-  "datum": "2026-12-10",
-  "titel": null,
-  "onderwerp": "Update energiezekerheid en verkenning launching customer voor e-SAF ",
-  "zaak": "2026Z28158",
-  "ministerie": "Defensie",
-  "ondertekenaar": "D.G. Boswijk",
-  "functie": "staatssecretaris van Defensie",
-  "kamerstuk": null,
-  "dossiers": [],
-  "sectoren": [
-   "klimaat-energie"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28158&did=2026D65186",
-  "bijlagen": [
-   {
-    "id": "2026D65187",
-    "titel": "Beslisnota bij Kamerbrief over update energiezekerheid en verkenning launching customer voor e-SAF",
-    "bestand": "PDF",
-    "docId": "2c87adf6-2f57-4124-9f70-dc13627cb2b4",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65187"
-   }
-  ],
-  "besluiten": [
-   {
-    "datum": "2026-12-17",
-    "activiteit": "2026A04473",
-    "commissie": "DEF",
-    "teksten": [
-     "Inbrengdatum voor het stellen van vragen t.b.v. een schriftelijk overleg vaststellen op 20 januari 2027 om 12.00 uur."
     ]
    }
   ]
@@ -4928,37 +4934,6 @@
   "link": "https://zoek.officielebekendmakingen.nl/kst-1284308.html"
  },
  {
-  "id": "2026D63602",
-  "docId": "03508973-b99e-405d-9ee0-0d10a1d7f297",
-  "bestand": "PDF",
-  "soort": "Schriftelijke vragen",
-  "datum": "2026-12-04",
-  "titel": null,
-  "onderwerp": "Torenhoge elektriciteitsprijzen door gebrek aan zonne- en windenergie",
-  "zaak": "2026Z27425",
-  "ministerie": "Klimaat en Groene Groei",
-  "ondertekenaar": "S. van Veldhoven-van der Meer",
-  "functie": "minister van Klimaat en Groene Groei",
-  "kamerstuk": null,
-  "dossiers": [],
-  "sectoren": [
-   "klimaat-energie"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/kamervragen/detail?id=2026Z27425&did=2026D63602",
-  "ministeries": [
-   "Klimaat en Groene Groei"
-  ],
-  "indieners": [
-   {
-    "naam": "A. Kops",
-    "fractie": "PVV",
-    "relatie": "Eerste ondertekenaar"
-   }
-  ],
-  "publicatie": "kv-tk-2026Z27425",
-  "volledig": true
- },
- {
   "id": "2026D63750",
   "docId": "3c9db100-7574-4b57-93f4-0e5e2d610070",
   "bestand": "DOCX",
@@ -4992,6 +4967,88 @@
     ]
    }
   ]
+ },
+ {
+  "id": "2026D63741",
+  "docId": "25a85f2f-e615-4cb9-99e6-e679a2023c91",
+  "bestand": "DOCX",
+  "soort": "Verslag houdende een lijst van vragen en antwoorden",
+  "datum": "2026-12-04",
+  "titel": "Wijziging van de begrotingsstaten van het Ministerie van Infrastructuur en Waterstaat (XII) voor het jaar 2026 (wijziging samenhangende met de Najaarsnota)",
+  "onderwerp": "Vragen en antwoorden over wijziging van de begrotingsstaten van het Ministerie van Infrastructuur en Waterstaat (XII) voor het jaar 2026 (wijziging samenhangende met de Najaarsnota)",
+  "zaak": "2026Z24398",
+  "ministerie": "Infrastructuur en Waterstaat",
+  "ondertekenaar": "V.P.G. Karremans",
+  "functie": "minister van Infrastructuur en Waterstaat",
+  "kamerstuk": "37060-XII-3",
+  "dossiers": [
+   {
+    "nummer": 37060,
+    "toevoeging": "XII",
+    "titel": "Wijziging van de begrotingsstaten van het Ministerie van Infrastructuur en Waterstaat (XII) voor het jaar 2026 (wijziging samenhangende met de Najaarsnota)"
+   }
+  ],
+  "sectoren": [
+   "water-adaptatie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z24398&did=2026D63741",
+  "bijlagen": [
+   {
+    "id": "2026D63743",
+    "titel": "Beslisnota bij o.a. het verslag houdende een lijst van vragen en antwoorden inzake wijziging van de begrotingsstaten van het Ministerie van Infrastructuur en Waterstaat (XII) voor het jaar 2026 (wijziging samenhangende met de Najaarsnota) (Kamerstuk 37060-XII)",
+    "bestand": "PDF",
+    "docId": "ed6bfba4-5385-4cb5-8d0c-dd76ce824998",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D63743"
+   },
+   {
+    "id": "2026D63742",
+    "titel": "Aanbiedingsbrief",
+    "bestand": "DOCX",
+    "docId": "de4c1d30-a4f0-494b-b99b-8a88d35fc6cc",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D63742"
+   }
+  ],
+  "besluiten": [
+   {
+    "datum": "2026-12-02",
+    "activiteit": "2026A01350",
+    "commissie": "I&W",
+    "teksten": [
+     "Het behandelschema is reeds vastgesteld."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "2026D63602",
+  "docId": "03508973-b99e-405d-9ee0-0d10a1d7f297",
+  "bestand": "PDF",
+  "soort": "Schriftelijke vragen",
+  "datum": "2026-12-04",
+  "titel": null,
+  "onderwerp": "Torenhoge elektriciteitsprijzen door gebrek aan zonne- en windenergie",
+  "zaak": "2026Z27425",
+  "ministerie": "Klimaat en Groene Groei",
+  "ondertekenaar": "S. van Veldhoven-van der Meer",
+  "functie": "minister van Klimaat en Groene Groei",
+  "kamerstuk": null,
+  "dossiers": [],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/kamervragen/detail?id=2026Z27425&did=2026D63602",
+  "ministeries": [
+   "Klimaat en Groene Groei"
+  ],
+  "indieners": [
+   {
+    "naam": "A. Kops",
+    "fractie": "PVV",
+    "relatie": "Eerste ondertekenaar"
+   }
+  ],
+  "publicatie": "kv-tk-2026Z27425",
+  "volledig": true
  },
  {
   "id": "2026D63690",
@@ -5387,57 +5444,6 @@
     "commissie": "K&GG",
     "teksten": [
      "Inbrengdatum voor het stellen van vragen t.b.v. een schriftelijk overleg vaststellen op 17 december 2026 te 12.00 uur."
-    ]
-   }
-  ]
- },
- {
-  "id": "2026D63741",
-  "docId": "25a85f2f-e615-4cb9-99e6-e679a2023c91",
-  "bestand": "DOCX",
-  "soort": "Verslag houdende een lijst van vragen en antwoorden",
-  "datum": "2026-12-04",
-  "titel": "Wijziging van de begrotingsstaten van het Ministerie van Infrastructuur en Waterstaat (XII) voor het jaar 2026 (wijziging samenhangende met de Najaarsnota)",
-  "onderwerp": "Vragen en antwoorden over wijziging van de begrotingsstaten van het Ministerie van Infrastructuur en Waterstaat (XII) voor het jaar 2026 (wijziging samenhangende met de Najaarsnota)",
-  "zaak": "2026Z24398",
-  "ministerie": "Infrastructuur en Waterstaat",
-  "ondertekenaar": "V.P.G. Karremans",
-  "functie": "minister van Infrastructuur en Waterstaat",
-  "kamerstuk": "37060-XII-3",
-  "dossiers": [
-   {
-    "nummer": 37060,
-    "toevoeging": "XII",
-    "titel": "Wijziging van de begrotingsstaten van het Ministerie van Infrastructuur en Waterstaat (XII) voor het jaar 2026 (wijziging samenhangende met de Najaarsnota)"
-   }
-  ],
-  "sectoren": [
-   "water-adaptatie"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z24398&did=2026D63741",
-  "bijlagen": [
-   {
-    "id": "2026D63743",
-    "titel": "Beslisnota bij o.a. het verslag houdende een lijst van vragen en antwoorden inzake wijziging van de begrotingsstaten van het Ministerie van Infrastructuur en Waterstaat (XII) voor het jaar 2026 (wijziging samenhangende met de Najaarsnota) (Kamerstuk 37060-XII)",
-    "bestand": "PDF",
-    "docId": "ed6bfba4-5385-4cb5-8d0c-dd76ce824998",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D63743"
-   },
-   {
-    "id": "2026D63742",
-    "titel": "Aanbiedingsbrief",
-    "bestand": "DOCX",
-    "docId": "de4c1d30-a4f0-494b-b99b-8a88d35fc6cc",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D63742"
-   }
-  ],
-  "besluiten": [
-   {
-    "datum": "2026-12-02",
-    "activiteit": "2026A01350",
-    "commissie": "I&W",
-    "teksten": [
-     "Het behandelschema is reeds vastgesteld."
     ]
    }
   ]
