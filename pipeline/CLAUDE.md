@@ -206,7 +206,7 @@ Elk met het hoofddocument (memorie van toelichting of jaarverslag) met `zaak`, `
 
 ## Welke teksten welke wet noemen (`data/tk/wetteksten/<id>.json`, sinds 23 dec 2026, `wetteksten.js`)
 
-- `node pipeline/wetteksten.js` (vijf seconden, geen netwerk) zoekt de geldende wetten (`data/achtergrond.json`, groep `wet`: titel, `alias`, `afkorting`) in titels, `teksten.json` en `volledig/`,
+- `node pipeline/wetteksten.js` (vijf seconden, geen netwerk) zoekt de relevante wetten (`data/achtergrond.json`, groep `wet`: titel, `alias`, `afkorting`) in titels, `teksten.json` en `volledig/`,
   en bewaart de zin zelf (hoogstens 320 tekens), met spreker en fractie bij een debat. Eén bestand per wet; de site laadt het pas op de pagina van die wet.
 - `wetZoeker()` in `assets/regels.js` herkent een wet: hele namen, de langste eerst (Drinkwaterwet is geen Waterwet), afkortingen precies zo geschreven, niet "Europese klimaatwet". Een wet te weinig gevonden: `alias` of `afkorting` erbij.
 - Niet doorzocht: bijlagen, memories van toelichting en teksten van vóór november 2025 (daarvan alleen de titel).

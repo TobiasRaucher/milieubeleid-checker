@@ -46,7 +46,7 @@ Naslag (lees bij de taak):
 | Alleen lopende voorstellen voor EU-wetten (EUR-Lex) | `python3 pipeline/fetch_tk.py --europa` |
 | Alleen begrotingen (pagina Begrotingen) | `python3 pipeline/fetch_tk.py --begrotingen` |
 | Woorden van de volledige teksten, voor het zoeken (na `fetch_tk.py`) | `node pipeline/woorden.js` |
-| Welke teksten welke geldende wet noemen (na `fetch_tk.py`) | `node pipeline/wetteksten.js` |
+| Welke teksten welke relevante wet noemen (na `fetch_tk.py`) | `node pipeline/wetteksten.js` |
 | Agendafeed `data/agenda.ics` | `node pipeline/maak_ics.js` |
 | Onderwerpen in het `<noscript>`-blok van `index.html` | `node pipeline/noscript.js` |
 | Versies `?v=<hash>` in `index.html` (na elke wijziging in `assets/`) | `node pipeline/versie.js` |
@@ -90,7 +90,7 @@ het GitHub-issue met label `controle` bij; bij een alarm wordt de run rood en st
 | `data/debatten.json` | Samenvattingen van debatten | Claude |
 | `data/recessen.json` | Recessen van de Kamer (van en tot met; Agenda en vervaldatum van aangehouden moties en aangevraagde debatten) | Claude |
 | `data/agenda.json` | Eigen mijlpalen met bron en citaat (zie "Eigen mijlpalen") | Claude |
-| `data/achtergrond.json` | Vaste documenten met de hand (kabinetsplannen, rapporten, uitspraken en geldende wetten, als reeksen met edities) en de EU-wetten (groep `eu`) | Claude |
+| `data/achtergrond.json` | Vaste documenten met de hand (kabinetsplannen, rapporten, uitspraken en relevante wetten, als reeksen met edities) en de EU-wetten (groep `eu`) | Claude |
 | `data/rapporten.json` | Beoordeling van rapportkandidaten (bijlagen bij Kamerbrieven): ja met uitgever, of nee met reden | Claude |
 | `data/gehoord.json` | Debat op gehoord.de per activiteitnummer (link in de uitgeklapte agenda) | Claude |
 | `data/toezeggingen.json` | Brief bij een toezegging die in het register nog openstaat | Claude |
@@ -106,7 +106,7 @@ het GitHub-issue met label `controle` bij; bij een alarm wordt de run rood en st
 | `assets/ics.js` | De Agenda als agendabestand (.ics): "Download agenda" (`window.MRIcs`) en `data/agenda.ics` (`maak_ics.js`) | |
 | `assets/achtergrond.js` | Pagina's Kabinetsplannen, Begrotingen, Rapporten, Rechtspraak en EU-wetgeving, elk met een eigen adres (`MRTags.ACHTERGROND_PAGINA`; `window.MRAchtergrond`: `achtergrondData`, `achtergrondDef`, `achtergrondDetail`, `EU_DEF`, `euDetail`, `begrotingscyclus`) | |
 | `assets/moties.js` | Pagina's Moties en Amendementen (`window.MRMoties`: `motieDef`, `motieDetail`, `motiePagina`) | |
-| `assets/wetgeving.js` | Pagina's Consultaties, Wetsvoorstellen, Geldende wetten, de pagina per wetsvoorstel en per wet (`window.MRWetgeving`) | |
+| `assets/wetgeving.js` | Pagina's Consultaties, Wetsvoorstellen, Relevante wetten, de pagina per wetsvoorstel en per wet (`window.MRWetgeving`) | |
 | `assets/documenten.js` | Kamervragen, Commissievragen, Kamerbrieven, Debatten, Gesprekken, Position papers, AMvB's, Petities, Woo-besluiten, Initiatiefnota's, Toezeggingen (`window.MRDocumenten`) | |
 | `assets/kamerleden.js` | Pagina Kamerleden en de pagina per Kamerlid (`window.MRKamerleden`) | |
 | `assets/dossiers.js` | Pagina's Dossiers en per Kamerstukdossier; `ONDERDELEN` en `THEMADELEN`, de tabellen in de schakelaar van een dossier en van een thema (`window.MRDossiers`) | |

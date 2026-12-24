@@ -1,4 +1,4 @@
-/* Welke teksten welke geldende wet noemen, met de zin zelf: node pipeline/wetteksten.js (na fetch_tk.py)
+/* Welke teksten welke relevante wet noemen, met de zin zelf: node pipeline/wetteksten.js (na fetch_tk.py)
    Een bestand per wet in data/tk/wetteksten/<id>.json: [{ soort, id, titel?, zinnen: [[zin, spreker?, fractie?, versie?], ...] }]; soort "zaak" (nummer), "ontwerp"
    (een wetsvoorstel in voorbereiding), "stuk" (id) of "debat" (activiteitnummer), titel: true als de titel de wet noemt. De site laadt een bestand pas op de pagina van die wet (#wetgeving/wetten/<id>). */
 const fs = require("fs"), path = require("path");

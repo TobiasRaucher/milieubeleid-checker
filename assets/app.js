@@ -216,7 +216,7 @@
     onderwerpen: { view: onderwerpenPagina, eigenPad: true, titel: (sub) => (sub ? `${S.T.thema(sub)?.label || "Onderwerp niet gevonden"} · Onderwerpen` : "Onderwerpen") },
     dossiers: { view: () => dossiersPagina(tijdlijnPagina), eigenPad: true, titel: (sub) => { const d = sub && S.regels.dossiers().get(decodeURIComponent(sub)); return sub ? `${d ? d.titel : "Dossier niet gevonden"} · Dossiers` : "Dossiers"; } },
     agenda: { view: agenda, titel: "Agenda", eigenPad: true },
-    wetgeving: docPagina(() => wetgeving(tijdlijnPagina), (sub) => (/^\d+$/.test(sub) ? `Kamerstuk ${sub} · Wetsvoorstellen` : sub === "wetten" ? "Geldende wetten" : "Wetsvoorstellen")),
+    wetgeving: docPagina(() => wetgeving(tijdlijnPagina), (sub) => (/^\d+$/.test(sub) ? `Kamerstuk ${sub} · Wetsvoorstellen` : sub === "wetten" ? "Relevante wetten" : "Wetsvoorstellen")),
     moties: docPagina(moties, (sub) => motieTitel(sub, "Moties")),
     amendementen: docPagina(moties, (sub) => motieTitel(sub, "Amendementen")),
     // Kabinetsplannen, Begrotingen, Rapporten, Rechtspraak en EU-wetgeving (achtergrond.js)
@@ -347,7 +347,7 @@
       const richting = isVraag(x) ? "aan " : antwoord || x.soort === "Brief regering" ? "van " : "";
       return feedLi(antwoord ? "Antwoord" : stukSoort(x), datum, feedMeta(x.ministerie ? richting + minKort(x.ministerie) : "ministerie onbekend") + wie + feedMeta(mede && "Medeindiener"), x.onderwerp || x.titel, adres || stukHref(x, slug));
     },
-    // op de pagina van een geldende wet (wetgeving.js): de regel van het stuk zelf, met de zinnen die de wet noemen eronder
+    // op de pagina van een relevante wet (wetgeving.js): de regel van het stuk zelf, met de zinnen die de wet noemen eronder
     Wettekst: ({ bron, x, datum, adres, citaten, ongecorrigeerd }) => (bron === "stuk" ? NET_HTML.Stuk({ stuk: x, datum, adres })
       : bron === "debat" ? feedLi(x.type, datum, feedMeta(esc(x.commissie)) + feedMeta(ongecorrigeerd && "ongecorrigeerd transcript"), x.titel, adres)
       : feedLi(/^(Motie|Amendement)$/.test(x.soort) ? x.soort : "Wetsvoorstel", datum, feedMeta(uitslagPill(/^(Motie|Amendement)$/.test(x.soort) ? x.uitslag : S.regels.wetStatus(x, VANDAAG))) + feedMeta(x.indieners?.length ? indienerKort(x) : "Regering"), /^(Motie|Amendement)$/.test(x.soort) ? onderwerpZin(x) : x.titel || x.onderwerp, adres)).replace(/<\/li>$/, `${citaten}</li>`),
@@ -509,6 +509,7 @@
     const delen = groepen.flatMap((g) => g.delen), openen = (g) => (g.delen.find((d) => d.eerst) || g.delen[0]).param;
     let gevraagd = (q.type || [])[0] || "";
     if (gevraagd === "antwoorden") gevraagd = "kamervragen";
+    if (gevraagd === "geldende-wetten") gevraagd = "relevante-wetten"; // de naam tot 24 dec 2026
     // een commissievraag openen via een link naar kamervragen (Net binnen)
     const heeft = (param, id) => delen.find((d) => d.param === param)?.def().rijen().some((r) => r.id === id);
     if (gevraagd === "kamervragen" && q.open && !heeft("kamervragen", q.open[0]) && heeft("verzoeken", q.open[0])) gevraagd = "verzoeken";

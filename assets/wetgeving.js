@@ -1,4 +1,4 @@
-/* MilieuRadar: Wetgeving (#wetgeving, #wetgeving/wetten, #wetgeving/<Kamerstuk>, #wetgeving/wetten/<id>): de tabellen Wetsvoorstellen en Geldende wetten, de pagina per wetsvoorstel en per wet.
+/* MilieuRadar: Wetgeving (#wetgeving, #wetgeving/wetten, #wetgeving/<Kamerstuk>, #wetgeving/wetten/<id>): de tabellen Wetsvoorstellen en Relevante wetten, de pagina per wetsvoorstel en per wet.
    Laadt na achtergrond.js en moties.js. */
 (function () {
   "use strict";
@@ -23,7 +23,7 @@
     return esc(x.tekst);
   }
   const wetStappen = (z) => S.regels.wetStappen(z, VANDAAG).map((x) => ({ ...x, html: stapHtml(x), label: x.inbreng ? termijn("Sluit", x.datum) : "" }));
-  // de wetten in een titel (MRRegels.wetDelen), met de Geldende wetten
+  // de wetten in een titel (MRRegels.wetDelen), met de Relevante wetten
   const wetDelen = (t) => window.MRRegels.wetDelen(t, achtergrondData().reeksen.filter((d) => d.groep === "wet"));
   // de titel met de wetten (en EU-recht) vet; in een lijst één link naar het wetsvoorstel, zonder href (de pagina zelf) platte tekst.
   // Geen links in een titel (Tobias, 11 dec 2026): die staan onder "Gaat over"
@@ -208,13 +208,13 @@
       ${vragen.length ? `<h2>Mogelijk gerelateerd</h2><p class="wp-uitleg">Kamervragen die het Kamerstuknummer of de titel van dit wetsvoorstel noemen.</p>
         <ul class="mstappen">${vragen.map((q) => `<li><span class="datum">${fmtKort(q.datum)}</span> <a href="#vragen?open=${encodeURIComponent(q.id)}">${esc(q.onderwerp || q.titel)}</a></li>`).join("")}</ul>` : ""}`;
   }
-  // Geldende wetten: de achtergronddocumenten uit groepen met pagina "wetgeving" (Wettelijk kader in data/achtergrond.json)
+  // Relevante wetten: de achtergronddocumenten uit groepen met pagina "wetgeving" (Wettelijk kader in data/achtergrond.json)
   function wettenDef() {
     const K = achtergrondData(), groepen = new Set(K.groepen.filter((g) => g.pagina === "wetgeving").map((g) => g.id));
     return {
-      tab: "wetgeving/wetten", titel: "Geldende wetten", hint: "Zoek op naam of BWBR-nummer",
-      voet: "Geldende wetten die het kader vormen voor het milieubeleid. Elke wet heeft een eigen pagina met de teksten uit de Kamer die hem noemen.",
-      pagina: (d) => geldendHref(d.id), verwijzing: achtergrondVerwijzing, eenheid: "wetten", knopLabel: "Details", gedeeld: ["onderwerp"],
+      tab: "wetgeving/wetten", titel: "Relevante wetten", hint: "Zoek op naam of BWBR-nummer",
+      voet: "Een keuze uit de Nederlandse wetten die nu gelden: de wetten waar het milieubeleid op rust of die in de Kamer worden gewijzigd. Elke wet heeft een eigen pagina met de teksten uit de Kamer die hem noemen.",
+      pagina: (d) => relevantHref(d.id), verwijzing: achtergrondVerwijzing, eenheid: "wetten", knopLabel: "Details", gedeeld: ["onderwerp"],
       // op alfabet (Tobias, 26 nov 2026): zonder datum laat tabelVolgorde deze volgorde staan
       rijen: () => K.reeksen.filter((d) => groepen.has(d.groep)).sort((a, b) => a.titel.localeCompare(b.titel, "nl")),
       datum: () => "", sleutel: (d) => d.id,
@@ -228,7 +228,7 @@
         { kop: "Kenmerk", thCls: "rechts", tdCls: "kamerstuk rechts mono", cel: (d) => (d.kenmerk ? esc(d.kenmerk) : leegCel("Geen kenmerk")) },
       ],
       detail: (d) => `<div data-wet="${esc(d.id)}"><p class="muted">Teksten laden</p></div>
-        ${mlinks(`<a class="knop" href="${esc(geldendHref(d.id))}">Alles over deze wet</a>`, opWetten(d))}`,
+        ${mlinks(`<a class="knop" href="${esc(relevantHref(d.id))}">Alles over deze wet</a>`, opWetten(d))}`,
       naOpen: (el, d) => laadWet(d).then((items) => {
         const nieuw = items.filter((i) => !loopt(i)).slice(0, 3);
         el.querySelector("[data-wet]").outerHTML = lopend(items) + lijstBlok("Laatst genoemd in", nieuw.map((i) => `<span class="datum">${fmtKort(i.datum)}</span> <a href="${esc(i.adres)}">${esc(i.x.onderwerp || i.x.titel)}</a>`))
@@ -237,10 +237,10 @@
     };
   }
 
-  /* ---------- de pagina van een geldende wet (#wetgeving/wetten/<id>, Tobias, 23 dec 2026) ----------
+  /* ---------- de pagina van een relevante wet (#wetgeving/wetten/<id>, Tobias, 23 dec 2026) ----------
      Elke tekst uit de Kamer die de wet noemt, met de zin zelf: wetsvoorstellen, moties, amendementen, brieven, Kamervragen en debatten (data/tk/wetteksten/<id>.json) */
   const NIET_GENOEMD = "Geen teksten gevonden die deze wet noemen.";
-  const geldendHref = (id, vraag = "") => `#wetgeving/wetten/${encodeURIComponent(id)}${vraag}`;
+  const relevantHref = (id, vraag = "") => `#wetgeving/wetten/${encodeURIComponent(id)}${vraag}`;
   const opWetten = (d) => extLink(d.url, "Op wetten.overheid.nl");
   const _wetTeksten = new Map(); // id -> de items, als ze geladen zijn
   const laadWet = async (d) => {
@@ -278,20 +278,20 @@
   }
   const WET_DELEN = [["wetten", "Wetsvoorstellen"], ["moties", "Moties"], ["amendementen", "Amendementen"], ["kamerbrieven", "Kamerbrieven"], ["kamervragen", "Kamervragen"], ["debatten", "Debatten"]];
   let _focusTitel = false; // na een klik op "Alleen in de titel" blijft de focus op die knop
-  function geldendeWetPagina(id, tijdlijn) {
-    const d = achtergrondData().reeksen.find((x) => x.groep === "wet" && x.id === id), terug = kruimel([["Documenten"], ["Geldende wetten", "#wetgeving/wetten"]]);
-    if (!d) return `${terug}<h1>Wet niet gevonden</h1><p>Deze wet staat niet tussen de geldende wetten op deze site.</p>`;
+  function relevanteWetPagina(id, tijdlijn) {
+    const d = achtergrondData().reeksen.find((x) => x.groep === "wet" && x.id === id), terug = kruimel([["Documenten"], ["Relevante wetten", "#wetgeving/wetten"]]);
+    if (!d) return `${terug}<h1>Wet niet gevonden</h1><p>Deze wet staat niet tussen de relevante wetten op deze site.</p>`;
     const kop = (items) => `${terug}
       <h1 class="wp-titel">${esc(d.titel)}</h1>
       ${d.wat ? `<p class="themas-intro">${esc(d.wat)}</p>` : ""}
-      <p class="wp-meta"><span class="mono">${esc(d.kenmerk)}</span>${opWetten(d)}${tagChips(S.TH.achtergrond(d))}${deelKnoppen(geldendHref(id), achtergrondVerwijzing(d))}</p>
+      <p class="wp-meta"><span class="mono">${esc(d.kenmerk)}</span>${opWetten(d)}${tagChips(S.TH.achtergrond(d))}${deelKnoppen(relevantHref(id), achtergrondVerwijzing(d))}</p>
       ${items && items.some(loopt) ? detailKader(lopend(items)) : ""}`;
-    const titel = () => { document.title = `${d.titel} · Geldende wetten · milieuradar`; }, items = _wetTeksten.get(id);
+    const titel = () => { document.title = `${d.titel} · Relevante wetten · milieuradar`; }, items = _wetTeksten.get(id);
     if (!items) return { html: `${kop()}<p class="muted">Teksten laden</p>`, bind: () => { titel(); const hier = location.hash; laadWet(d).then(() => { if (location.hash === hier) window.MRKern.naar(hier); }); } };
     if (!items.length) return { html: `${kop(items)}<p>${NIET_GENOEMD}</p>`, bind: titel };
     const q = hashQuery(), delen = WET_DELEN.filter(([p]) => items.some((i) => i.param === p)), deel = delen.find(([p]) => p === (q.type || [])[0])?.[0], alleenTitel = !!q.titel;
     const hier = items.filter((i) => !deel || i.param === deel), inTitel = hier.filter((i) => i.titel);
-    const adres = (p, t) => geldendHref(id, p || t ? `?${[p && `type=${p}`, t && "titel=1"].filter(Boolean).join("&")}` : "");
+    const adres = (p, t) => relevantHref(id, p || t ? `?${[p && `type=${p}`, t && "titel=1"].filter(Boolean).join("&")}` : "");
     const schak = `<nav class="schakelaar" aria-label="Onderdelen van deze wet">${[["", "Alles"], ...delen].map(([p, l]) => `<a href="${esc(adres(p, alleenTitel))}"${p === (deel || "") ? ' aria-current="page"' : ""}>${l}</a>`).join("")}</nav>
       <button type="button" class="chip" id="wettitel" aria-pressed="${alleenTitel}"${inTitel.length || alleenTitel ? "" : " disabled"}>Alleen in de titel <span class="n">${nl(inTitel.length)}</span></button>`;
     const v = tijdlijn(kop(items), schak, { items: alleenTitel ? inTitel : hier });
@@ -300,7 +300,7 @@
   }
   function wetgeving(tijdlijn) {
     const wet = /^wetgeving\/wetten\/(.+)$/.exec(location.hash.slice(1).split("?")[0]);
-    if (wet) return geldendeWetPagina(decodeURIComponent(wet[1]), tijdlijn);
+    if (wet) return relevanteWetPagina(decodeURIComponent(wet[1]), tijdlijn);
     const los = /^wetgeving\/(\d+)$/.exec(location.hash.slice(1).split("?")[0]);
     if (los) return wetPagina(los[1]);
     if (location.hash.slice(1).split("?")[0] === "wetgeving/wetten") return kolomPagina(wettenDef());

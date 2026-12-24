@@ -139,7 +139,7 @@
   // de wet waar het voorstel over gaat vet (Tobias, 23 nov 2026): elke wet na "wijziging van (de)", anders de citeertitel tussen haakjes aan het eind
   // shortcut: titels als "Goedkeuring van het Verdrag ..." blijven zonder vet
   const WET_RE = /([A-Z][^,()]*?)(?=,|(?<!-) en | in verband| ter | tot | ten | voor | om | met | teneinde | betreffende | houdende | inzake | vanwege |\s*\(|\s*$)/y, CITEER_RE = /\(([^()]*wet[^()]*)\)\s*$/i;
-  // Nederlandse wetten linken naar Geldende wetten, EU-recht naar EUR-Lex; de rest van de titel linkt naar het wetsvoorstel (Tobias, 24 nov 2026)
+  // Nederlandse wetten linken naar Relevante wetten, EU-recht naar EUR-Lex; de rest van de titel linkt naar het wetsvoorstel (Tobias, 24 nov 2026)
   const eurLex = MRTags.EUR_LEX;
   // EU-recht dat titels zonder nummer noemen
   const EU_NAMEN = [[/Nitraatrichtlijn/, "31991L0676"], [/Gasrichtlijn/, "32009L0073"], [/richtlijn milieuaansprakelijkheid/, "32004L0035"], [/Europese klimaatwet/, "32021R1119"],
@@ -156,13 +156,13 @@
     const jaarAchter = jaartal(a) && jaartal(b) ? !/^r/i.test(soort) && !/\(EU\)/.test(tekst) : b.length === 4 && !jaartal(a), [j, n] = jaarAchter && a.length !== 2 ? [b, a] : [a, b];
     return `3${j.length === 2 ? "19" + j : j}${{ r: "L", v: "R", b: "D" }[soort[0].toLowerCase()]}${n.padStart(4, "0")}`;
   };
-  // de wetten in een titel: [begin, eind, adres, "EUR-Lex" | "Geldende wetten"]; zonder adres alleen vet.
-  // wetten: de Geldende wetten ({id, titel, alias}) uit data/achtergrond.json
+  // de wetten in een titel: [begin, eind, adres, "EUR-Lex" | "Relevante wetten"]; zonder adres alleen vet.
+  // wetten: de Relevante wetten ({id, titel, alias}) uit data/achtergrond.json
   function wetDelen(t, wetten) {
-    const geldendeWet = (naam) => wetten.find((d) => [d.titel, ...(d.alias || [])].some((x) => x.toLowerCase() === naam.toLowerCase()));
+    const relevanteWet = (naam) => wetten.find((d) => [d.titel, ...(d.alias || [])].some((x) => x.toLowerCase() === naam.toLowerCase()));
     const uit = [], gehad = new Set(), // elke wet één keer
        voeg = (i, n, href, waar) => { if (n > i && !uit.some((x) => i < x[1] && n > x[0])) uit.push([i, n, href, waar]); };
-    const wet = (i, naam) => { const g = geldendeWet(naam); if (g && gehad.has(g.id)) return; if (g) gehad.add(g.id); voeg(i, i + naam.length, g && `#wetgeving/wetten/${encodeURIComponent(g.id)}`, "Geldende wetten"); };
+    const wet = (i, naam) => { const g = relevanteWet(naam); if (g && gehad.has(g.id)) return; if (g) gehad.add(g.id); voeg(i, i + naam.length, g && `#wetgeving/wetten/${encodeURIComponent(g.id)}`, "Relevante wetten"); };
     // na "wijziging van (de)" en "en van de": het rijtje wetten; een bekende naam mag een komma of "en" bevatten
     const bekend = wetten.flatMap((d) => [d.titel, ...(d.alias || [])]).sort((a, b) => b.length - a.length);
     for (const s of t.matchAll(/(?:wijziging (?:van )?|en van |\) en )(?:de |het )?/gi)) {
@@ -240,7 +240,7 @@
     const nr = nummers.length && new RegExp(`(?<![\\d/])(?:${nummers.join("|")})(?!\\d)`), afk = (d.afkorting || "").length >= 3 && new RegExp(`(?<![\\wë])${veilig(d.afkorting)}(?![\\wë])`);
     return (titel) => { const t = (titel || "").replace(EU_STAART, ""); return naam.test(t) || !!(nr && nr.test(t)) || !!(afk && afk.test(t)); };
   }
-  // waar een tekst een geldende wet noemt (Tobias, 23 dec 2026; pipeline/wetteksten.js en de pagina per wet): [begin, eind, id]. Hele woorden, de langste naam eerst
+  // waar een tekst een relevante wet noemt (Tobias, 23 dec 2026; pipeline/wetteksten.js en de pagina per wet): [begin, eind, id]. Hele woorden, de langste naam eerst
   // ("Aanvullingswet bodem Omgevingswet" is niet de Omgevingswet), afkortingen precies zo geschreven. Niet de klimaatwet van de EU of een ander land.
   const WET_ELDERS = /(?:\b(?:europese|eu|deense|duitse|schotse|britse|franse|spaanse|zweedse|finse|ierse|noorse|belgische|vlaamse)[- ](?:\w+ )?)$/i;
   function wetZoeker(wetten) {
@@ -598,7 +598,7 @@
       return uit;
     })()).get(id);
 
-    // de teksten die een geldende wet noemen (data/tk/wetteksten/<id>.json, pipeline/wetteksten.js), nieuwste eerst. param: het onderdeel op de pagina van de wet
+    // de teksten die een relevante wet noemen (data/tk/wetteksten/<id>.json, pipeline/wetteksten.js), nieuwste eerst. param: het onderdeel op de pagina van de wet
     const wetTeksten = (lijst) => {
       const van = { zaak: new Map(zaken.map((z) => [z.nummer, z])), stuk: new Map((data.stukken || []).map((x) => [x.id, x])), debat: new Map(tijdlijn().vast.filter((i) => i.a).map((i) => [i.a.Nummer, i])) };
       return lijst.map((r) => {

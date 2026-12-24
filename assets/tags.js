@@ -174,7 +174,7 @@
   const STUK_SOORT = { "Brief regering": "Kamerbrief", "Schriftelijke vragen": "Kamervraag", "Mondelinge vragen": "Kamervraag", "Antwoord schriftelijke vragen": "Kamervraag", "Antwoord schriftelijke vragen (nader)": "Kamervraag", "Verslag houdende een lijst van vragen en antwoorden": "Commissievraag", "Verslag van een schriftelijk overleg": "Schriftelijk overleg" };
   const ACHTERGROND_SOORT = { kabinet: "Kabinetsplan", begroting: "Begroting", rapporten: "Rapport", wet: "Wet", rechtspraak: "Rechtspraak", eu: "EU-wetgeving" };
   const achtergrondSoort = (d) => ACHTERGROND_SOORT[d.groep] || d.soort || "Document";
-  // de pagina van een groep uit data/achtergrond.json; de groep wet staat op Geldende wetten
+  // de pagina van een groep uit data/achtergrond.json; de groep wet staat op Relevante wetten
   const ACHTERGROND_PAGINA = { kabinet: "kabinetsplannen", begroting: "begrotingen", rapporten: "rapporten", rechtspraak: "rechtspraak", eu: "eu-wetgeving" };
   const achtergrondHref = (d) => `#${ACHTERGROND_PAGINA[d.groep]}?open=${encodeURIComponent(d.id)}`;
   const stukSoort = (x) => (x.kamer ? `${STUK_SOORT[x.soort]}, ${x.kamer}` : STUK_SOORT[x.soort] || x.soort);
@@ -530,7 +530,7 @@
     return `${z.soort}-${namen}${cs ? " c.s." : ""}, ${stuk}, nr. ${z.volgnummer}`;
   }
 
-  // hetzelfde voor een achtergronddocument, geldende wet, EU-wet of uitspraak; dag is de datum in woorden ("14 sep 2026")
+  // hetzelfde voor een achtergronddocument, relevante wet, EU-wet of uitspraak; dag is de datum in woorden ("14 sep 2026")
   function achtergrondVerwijzing(d, dag) {
     const k = d.kenmerk || d.document || "", nr = k.replace(/^(Kamerstuk \d+) ([A-Z]+)$/, "$1-$2").replace(/^\d{4}D\d+$/, "document $&");
     const delen = d.groep === "rechtspraak" ? [d.uitgever, dag, `${nr} (${d.titel})`] : d.groep === "wet" || d.groep === "eu" ? [d.titel, nr] : [d.uitgever, `"${d.titel}"`, dag, nr];

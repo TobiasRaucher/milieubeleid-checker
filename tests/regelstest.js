@@ -316,7 +316,7 @@ const data = { zaken: lees("data/tk/zaken.json"), activiteiten: lees("data/tk/ac
   is([R.commissieWaarden(d15), R.soortTekst(d15)], [["Plenair"], "Plenaire vergadering"], "plenair: Commissie en soortTekst");
 }
 
-// wetten en EU-recht in een titel: Geldende wetten en EUR-Lex (CELEX: jaar/nummer of, bij oude verordeningen, nummer/jaar)
+// wetten en EU-recht in een titel: Relevante wetten en EUR-Lex (CELEX: jaar/nummer of, bij oude verordeningen, nummer/jaar)
 {
   const celexVan = (t) => R.wetDelen(t, [{ id: "wm", titel: "Wet milieubeheer" }]).map((d) => d[2].replace(/.*CELEX:/, ""));
   is(celexVan("Wijziging van de Wet milieubeheer ter uitvoering van Verordening (EG) nr. 1907/2006, Verordening (EU) nr. 168/2013, richtlijn 2018/2002 en Richtlijn 98/70/EG"),

@@ -22,7 +22,7 @@
   ];
   // de onderdelen van een themapagina: de groepen en pagina's van het menu Documenten (Tobias, 22 dec 2026). param staat in het adres (?type=);
   // eerst: het onderdeel dat opent bij een klik op de groep, dezelfde als onder Net binnen op Overzicht
-  const PARAM = { "wetgeving/wetten": "geldende-wetten", wetgeving: "wetten", brieven: "kamerbrieven", vragen: "kamervragen" };
+  const PARAM = { "wetgeving/wetten": "relevante-wetten", wetgeving: "wetten", brieven: "kamerbrieven", vragen: "kamervragen" };
   const EERST = new Set(["wetgeving", "brieven", "vragen", "rapporten"]);
   const defVan = (route) => route === "wetgeving" ? WET_DEF : route === "wetgeving/wetten" ? wettenDef() : /^(moties|amendementen)$/.test(route) ? motieDef(route)
     : DEFS.find((d) => d.tab === route) || achtergrondDef(Object.keys(ACHTERGROND_PAGINA).find((g) => ACHTERGROND_PAGINA[g] === route));

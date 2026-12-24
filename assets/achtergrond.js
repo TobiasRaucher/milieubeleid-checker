@@ -1,5 +1,5 @@
 /* MilieuRadar: Kabinetsplannen, Begrotingen, Rapporten, Rechtspraak en EU-wetgeving: de tabel per groep, de uitgeklapte rij, en de begrotingscyclus.
-   achtergrondData() leest ook Geldende wetten (wetgeving.js). Laadt na tabel.js en document.js, voor wetgeving.js. */
+   achtergrondData() leest ook Relevante wetten (wetgeving.js). Laadt na tabel.js en document.js, voor wetgeving.js. */
 (function () {
   "use strict";
   const { S, VANDAAG, bronSpan, esc, extLink, fmtKort, hoofd, lijstBlok, motiesEnAmendementen, isVervangen, nl, onderwerpZin, onthoud, stukHref, uniek } = window.MRKern;
@@ -9,7 +9,7 @@
   const { hashQuery, kolomPagina, leegCel, opVolgorde, schakelaar, tagFilter, tagKolom } = window.MRTabel;
   /* Vaste documenten voor beleidsonderzoek (data/achtergrond.json) plus de begrotingsstukken uit de Kamerdata (data/tk/begrotingen.json):
      een pagina per groep (MRTags.ACHTERGROND_PAGINA), in het gewone tabelpatroon. Per reeks de nieuwste editie; eerdere edities staan in de
-     uitgeklapte rij. Begrotingen en jaarverslagen zijn een rij per hoofdstuk. Groepen met pagina "wetgeving" staan op Geldende wetten,
+     uitgeklapte rij. Begrotingen en jaarverslagen zijn een rij per hoofdstuk. Groepen met pagina "wetgeving" staan op Relevante wetten,
      groepen met verborgen: true nergens (dat filtert MRTags.achtergrond al). */
   let _achtergrond = null;
   function achtergrondData() {
