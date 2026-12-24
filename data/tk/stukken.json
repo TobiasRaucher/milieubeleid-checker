@@ -2914,6 +2914,112 @@
   "link": "https://zoek.officielebekendmakingen.nl/kst-1286989.html"
  },
  {
+  "id": "2026D65400",
+  "docId": "34910bba-81bf-4d42-9561-434e81bbcdfa",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-10",
+  "titel": "Vaststelling van de begrotingsstaten van Koninkrijksrelaties (IV) en het BES-fonds (H) voor het jaar 2027",
+  "onderwerp": "Onthouding van goedkeuring begroting 2027 van Bonaire",
+  "zaak": "2026Z28237",
+  "ministerie": "Binnenlandse Zaken en Koninkrijksrelaties",
+  "ondertekenaar": "E. van der Burg",
+  "functie": "staatssecretaris van Binnenlandse Zaken en Koninkrijksrelaties",
+  "kamerstuk": "37020-IV-37",
+  "dossiers": [
+   {
+    "nummer": 37020,
+    "toevoeging": "IV",
+    "titel": "Vaststelling van de begrotingsstaten van Koninkrijksrelaties (IV) en het BES-fonds (H) voor het jaar 2027"
+   }
+  ],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28237&did=2026D65400",
+  "bijlagen": [
+   {
+    "id": "2026D65402",
+    "titel": "Beslisnota bij Kamerbrief over onthouding van goedkeuring begroting 2027 van Bonaire",
+    "bestand": "PDF",
+    "docId": "c08eaa9c-756f-4351-88dc-1aad8bccc8e3",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65402"
+   },
+   {
+    "id": "2026D65401",
+    "titel": "Afschrift brief inzake onthouding van goedkeuring begroting 2027 van Bonaire",
+    "bestand": "DOCX",
+    "docId": "2ea3613d-a96c-4b67-a2a9-e65656aed679",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65401"
+   }
+  ]
+ },
+ {
+  "id": "2026D65391",
+  "docId": "4532a93e-8807-408c-a071-45136c24d467",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-10",
+  "titel": "Evaluatie Schipholbeleid",
+  "onderwerp": "Veertiende voortgangsbrief Programma Omgeving Luchthaven Schiphol",
+  "zaak": "2026Z28235",
+  "ministerie": "Infrastructuur en Waterstaat",
+  "ondertekenaar": "V.P.G. Karremans",
+  "functie": "minister van Infrastructuur en Waterstaat",
+  "kamerstuk": "29665-667",
+  "dossiers": [
+   {
+    "nummer": 29665,
+    "toevoeging": null,
+    "titel": "Evaluatie Schipholbeleid"
+   }
+  ],
+  "sectoren": [
+   "ruimte-mobiliteit"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28235&did=2026D65391",
+  "bijlagen": [
+   {
+    "id": "2026D65395",
+    "titel": "Beslisnota bij Kamerbrief over de veertiende voortgangsbrief Programma Omgeving Luchthaven Schiphol",
+    "bestand": "PDF",
+    "docId": "69e141b8-83c3-44e2-8d6e-3ae91f25ddaa",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65395"
+   },
+   {
+    "id": "2026D65392",
+    "titel": "Balanced Approach Schiphol",
+    "bestand": "PDF",
+    "docId": "5b6c60ee-87e2-4d1b-ba1c-2fed8afe057a",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65392"
+   },
+   {
+    "id": "2026D65393",
+    "titel": "Gebruiksprognose 2027 Schiphol contraexpertise",
+    "bestand": "PDF",
+    "docId": "7cc0364b-a4e9-4fa8-bc06-3897260c378c",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65393"
+   },
+   {
+    "id": "2026D65394",
+    "titel": "Public Consulation on the Evaluation of the Balanced Approach Regulation",
+    "bestand": "PDF",
+    "docId": "046efce0-6f66-4f04-bc2d-586df183a652",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65394"
+   }
+  ],
+  "besluiten": [
+   {
+    "datum": "2026-12-16",
+    "activiteit": "2026A01351",
+    "commissie": "I&W",
+    "teksten": [
+     "Agenderen voor het commissiedebat Luchtvaart op woensdag 14 april 2027."
+    ]
+   }
+  ]
+ },
+ {
   "id": "2026D65377",
   "docId": "77fc00b5-9cd4-49c2-a972-560c4e0f7e30",
   "bestand": "DOCX",
@@ -3066,23 +3172,68 @@
   ]
  },
  {
+  "id": "2026D65380",
+  "docId": "da126540-f3e8-437f-94c3-a6273e169bcd",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-10",
+  "titel": "Internationale klimaatafspraken ",
+  "onderwerp": "Reactie op verzoek commissie over een reactie op het Tussenrapport EU-rapporteur Klimaatadaptatie",
+  "zaak": "2026Z28232",
+  "ministerie": "Infrastructuur en Waterstaat",
+  "ondertekenaar": "V.P.G. Karremans",
+  "functie": "minister van Infrastructuur en Waterstaat",
+  "kamerstuk": "31793-315",
+  "dossiers": [
+   {
+    "nummer": 31793,
+    "toevoeging": null,
+    "titel": "Internationale klimaatafspraken "
+   }
+  ],
+  "sectoren": [
+   "klimaat-energie",
+   "water-adaptatie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28232&did=2026D65380",
+  "bijlagen": [
+   {
+    "id": "2026D65381",
+    "titel": "Beslisnota bij Kamerbrief over reactie op verzoek commissie over een reactie op het Tussenrapport EU-rapporteur Klimaatadaptatie",
+    "bestand": "PDF",
+    "docId": "914c675d-f71c-4c08-9b6c-23e303d1665b",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65381"
+   }
+  ],
+  "besluiten": [
+   {
+    "datum": "2026-12-16",
+    "activiteit": "2026A01351",
+    "commissie": "I&W",
+    "teksten": [
+     "Agenderen voor het notaoverleg Klimaatadaptatie op maandag 8 februari 2027."
+    ]
+   }
+  ]
+ },
+ {
   "id": "2026D65267",
   "docId": "b96ab214-1178-4b3f-89dd-abb3d3e0b2e7",
   "bestand": "DOCX",
   "soort": "Brief regering",
   "datum": "2026-12-10",
-  "titel": "Vaststelling van de begrotingsstaten van het Ministerie van Infrastructuur en Waterstaat (XII) voor het jaar 2027",
+  "titel": "Wijziging van de begrotingsstaten van het Ministerie van Infrastructuur en Waterstaat (XII) voor het jaar 2026 (wijziging samenhangende met de Najaarsnota)",
   "onderwerp": "Voornaamste budgettaire mutaties van het Ministerie van Infrastructuur en Waterstaat sinds de tweede  suppletoire begroting 2026",
   "zaak": "2026Z28190",
   "ministerie": "Infrastructuur en Waterstaat",
   "ondertekenaar": "V.P.G. Karremans",
   "functie": "minister van Infrastructuur en Waterstaat",
-  "kamerstuk": "37020-XII-74",
+  "kamerstuk": "37060-XII-4",
   "dossiers": [
    {
-    "nummer": 37020,
+    "nummer": 37060,
     "toevoeging": "XII",
-    "titel": "Vaststelling van de begrotingsstaten van het Ministerie van Infrastructuur en Waterstaat (XII) voor het jaar 2027"
+    "titel": "Wijziging van de begrotingsstaten van het Ministerie van Infrastructuur en Waterstaat (XII) voor het jaar 2026 (wijziging samenhangende met de Najaarsnota)"
    }
   ],
   "sectoren": [
@@ -3319,100 +3470,6 @@
   "volledig": true
  },
  {
-  "id": "2026D65400",
-  "docId": "34910bba-81bf-4d42-9561-434e81bbcdfa",
-  "bestand": "DOCX",
-  "soort": "Brief regering",
-  "datum": "2026-12-10",
-  "titel": null,
-  "onderwerp": "Onthouding van goedkeuring begroting 2027 van Bonaire",
-  "zaak": "2026Z28237",
-  "ministerie": "Binnenlandse Zaken en Koninkrijksrelaties",
-  "ondertekenaar": "E. van der Burg",
-  "functie": "staatssecretaris van Binnenlandse Zaken en Koninkrijksrelaties",
-  "kamerstuk": null,
-  "dossiers": [],
-  "sectoren": [
-   "klimaat-energie"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28237&did=2026D65400",
-  "bijlagen": [
-   {
-    "id": "2026D65402",
-    "titel": "Beslisnota bij Kamerbrief over onthouding van goedkeuring begroting 2027 van Bonaire",
-    "bestand": "PDF",
-    "docId": "c08eaa9c-756f-4351-88dc-1aad8bccc8e3",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65402"
-   },
-   {
-    "id": "2026D65401",
-    "titel": "Afschrift brief inzake onthouding van goedkeuring begroting 2027 van Bonaire",
-    "bestand": "DOCX",
-    "docId": "2ea3613d-a96c-4b67-a2a9-e65656aed679",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65401"
-   }
-  ]
- },
- {
-  "id": "2026D65391",
-  "docId": "4532a93e-8807-408c-a071-45136c24d467",
-  "bestand": "DOCX",
-  "soort": "Brief regering",
-  "datum": "2026-12-10",
-  "titel": null,
-  "onderwerp": "Veertiende voortgangsbrief Programma Omgeving Luchthaven Schiphol",
-  "zaak": "2026Z28235",
-  "ministerie": "Infrastructuur en Waterstaat",
-  "ondertekenaar": "V.P.G. Karremans",
-  "functie": "minister van Infrastructuur en Waterstaat",
-  "kamerstuk": null,
-  "dossiers": [],
-  "sectoren": [
-   "ruimte-mobiliteit"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28235&did=2026D65391",
-  "bijlagen": [
-   {
-    "id": "2026D65395",
-    "titel": "Beslisnota bij Kamerbrief over de veertiende voortgangsbrief Programma Omgeving Luchthaven Schiphol",
-    "bestand": "PDF",
-    "docId": "69e141b8-83c3-44e2-8d6e-3ae91f25ddaa",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65395"
-   },
-   {
-    "id": "2026D65392",
-    "titel": "Balanced Approach Schiphol",
-    "bestand": "PDF",
-    "docId": "5b6c60ee-87e2-4d1b-ba1c-2fed8afe057a",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65392"
-   },
-   {
-    "id": "2026D65393",
-    "titel": "Gebruiksprognose 2027 Schiphol contraexpertise",
-    "bestand": "PDF",
-    "docId": "7cc0364b-a4e9-4fa8-bc06-3897260c378c",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65393"
-   },
-   {
-    "id": "2026D65394",
-    "titel": "Public Consulation on the Evaluation of the Balanced Approach Regulation",
-    "bestand": "PDF",
-    "docId": "046efce0-6f66-4f04-bc2d-586df183a652",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65394"
-   }
-  ],
-  "besluiten": [
-   {
-    "datum": "2026-12-16",
-    "activiteit": "2026A01351",
-    "commissie": "I&W",
-    "teksten": [
-     "Agenderen voor het commissiedebat Luchtvaart op woensdag 14 april 2027."
-    ]
-   }
-  ]
- },
- {
   "id": "2026D65192",
   "docId": "42f70b57-672f-4cc4-86ae-5c3fc801f659",
   "bestand": "PDF",
@@ -3443,45 +3500,6 @@
   ],
   "publicatie": "kv-tk-2026Z28148",
   "volledig": true
- },
- {
-  "id": "2026D65380",
-  "docId": "da126540-f3e8-437f-94c3-a6273e169bcd",
-  "bestand": "DOCX",
-  "soort": "Brief regering",
-  "datum": "2026-12-10",
-  "titel": null,
-  "onderwerp": "Reactie op verzoek commissie over een reactie op het Tussenrapport EU-rapporteur Klimaatadaptatie",
-  "zaak": "2026Z28232",
-  "ministerie": "Infrastructuur en Waterstaat",
-  "ondertekenaar": "V.P.G. Karremans",
-  "functie": "minister van Infrastructuur en Waterstaat",
-  "kamerstuk": null,
-  "dossiers": [],
-  "sectoren": [
-   "klimaat-energie",
-   "water-adaptatie"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28232&did=2026D65380",
-  "bijlagen": [
-   {
-    "id": "2026D65381",
-    "titel": "Beslisnota bij Kamerbrief over reactie op verzoek commissie over een reactie op het Tussenrapport EU-rapporteur Klimaatadaptatie",
-    "bestand": "PDF",
-    "docId": "914c675d-f71c-4c08-9b6c-23e303d1665b",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65381"
-   }
-  ],
-  "besluiten": [
-   {
-    "datum": "2026-12-16",
-    "activiteit": "2026A01351",
-    "commissie": "I&W",
-    "teksten": [
-     "Agenderen voor het notaoverleg Klimaatadaptatie op maandag 8 februari 2027."
-    ]
-   }
-  ]
  },
  {
   "id": "2026D65384",
@@ -9372,7 +9390,7 @@
    {
     "id": "2026D65405",
     "docId": "2aa431f9-5487-4df4-ae9e-2f135da775dc",
-    "bestand": "DOCX",
+    "bestand": "PDF",
     "datum": "2026-12-10",
     "link": "https://www.tweedekamer.nl/kamerstukken/kamervragen/detail?id=2026Z25667&did=2026D65405"
    }
@@ -13848,7 +13866,7 @@
   ]
  },
  {
-  "id": "kst-1278413",
+  "id": "kst-37003-B",
   "kamer": "Eerste Kamer",
   "soort": "Brief regering",
   "ekSoort": "Verslag",
@@ -13864,13 +13882,13 @@
    {
     "nummer": "37003",
     "toevoeging": null,
-    "titel": "Mededeling van de Commissie aan het Europees Parlement, de Raad, het Europees Economisch en Sociaal Comité en het Comité van de Regio's - AccelerateEU - Energie-unie Betaalbare en veilige energie door versnelde actie"
+    "titel": "Mededeling van de Commissie aan het Europees parlement, de Raad, het Europees Economisch en Sociaal Comité en het Comité van de Regio's – AccelerateEU – Energie-unie Betaalbare en veilige energie door versnelde actie"
    }
   ],
   "sectoren": [
    "klimaat-energie"
   ],
-  "link": "https://zoek.officielebekendmakingen.nl/kst-1278413.html"
+  "link": "https://zoek.officielebekendmakingen.nl/kst-37003-B.html"
  },
  {
   "id": "2026D55239",
@@ -27326,6 +27344,58 @@
   "volledig": true
  },
  {
+  "id": "2026D43466",
+  "docId": "68a20180-f1d1-4ef7-83d5-53c6f0f833ae",
+  "bestand": "PDF",
+  "soort": "Brief regering",
+  "datum": "2026-09-15",
+  "titel": "Voorzienings- en leveringszekerheid energie",
+  "onderwerp": "Reactie op de Monitor Energiearmoede in Nederland 2025",
+  "zaak": "2026Z18880",
+  "ministerie": "Klimaat en Groene Groei",
+  "ondertekenaar": "S. van Veldhoven-van der Meer",
+  "functie": "minister van Klimaat en Groene Groei",
+  "kamerstuk": "29023-729",
+  "dossiers": [
+   {
+    "nummer": 29023,
+    "toevoeging": null,
+    "titel": "Voorzienings- en leveringszekerheid energie"
+   }
+  ],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z18880&did=2026D43466",
+  "bijlagen": [
+   {
+    "id": "2026D43468",
+    "titel": "Beslisnota bij Kamerbrief over reactie op de Monitor Energiearmoede 2025",
+    "bestand": "PDF",
+    "docId": "d96192b0-c313-41d7-b446-1067616f01a9",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D43468"
+   },
+   {
+    "id": "2026D43467",
+    "titel": "Energiearmoede in Nederland 2019 - 2025",
+    "bestand": "PDF",
+    "docId": "4f9e4033-a485-4b5d-a99f-c63bc4897751",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D43467"
+   }
+  ],
+  "publicatie": "kst-29023-729",
+  "besluiten": [
+   {
+    "datum": "2026-09-22",
+    "activiteit": "2026A04780",
+    "commissie": "K&GG",
+    "teksten": [
+     "Agenderen voor het commissiedebat Energie voor huishoudens op 24 september 2026."
+    ]
+   }
+  ]
+ },
+ {
   "id": "2026D43619",
   "docId": "a6a9a0c8-df8e-44f8-97ae-00e639afe8f3",
   "bestand": "PDF",
@@ -27737,57 +27807,6 @@
    }
   ],
   "volledig": true
- },
- {
-  "id": "2026D43466",
-  "docId": "68a20180-f1d1-4ef7-83d5-53c6f0f833ae",
-  "bestand": "DOCX",
-  "soort": "Brief regering",
-  "datum": "2026-09-15",
-  "titel": "Voorzienings- en leveringszekerheid energie",
-  "onderwerp": "Reactie op de Monitor Energiearmoede in Nederland 2025",
-  "zaak": "2026Z18880",
-  "ministerie": "Klimaat en Groene Groei",
-  "ondertekenaar": "S. van Veldhoven-van der Meer",
-  "functie": "minister van Klimaat en Groene Groei",
-  "kamerstuk": "29023-729",
-  "dossiers": [
-   {
-    "nummer": 29023,
-    "toevoeging": null,
-    "titel": "Voorzienings- en leveringszekerheid energie"
-   }
-  ],
-  "sectoren": [
-   "klimaat-energie"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z18880&did=2026D43466",
-  "bijlagen": [
-   {
-    "id": "2026D43468",
-    "titel": "Beslisnota bij Kamerbrief over reactie op de Monitor Energiearmoede 2025",
-    "bestand": "PDF",
-    "docId": "d96192b0-c313-41d7-b446-1067616f01a9",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D43468"
-   },
-   {
-    "id": "2026D43467",
-    "titel": "Energiearmoede in Nederland 2019 - 2025",
-    "bestand": "PDF",
-    "docId": "4f9e4033-a485-4b5d-a99f-c63bc4897751",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D43467"
-   }
-  ],
-  "besluiten": [
-   {
-    "datum": "2026-09-22",
-    "activiteit": "2026A04780",
-    "commissie": "K&GG",
-    "teksten": [
-     "Agenderen voor het commissiedebat Energie voor huishoudens op 24 september 2026."
-    ]
-   }
-  ]
  },
  {
   "id": "2026D43528",
