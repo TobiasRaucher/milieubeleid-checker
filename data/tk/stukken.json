@@ -2913,6 +2913,51 @@
   "link": "https://zoek.officielebekendmakingen.nl/kst-1286989.html"
  },
  {
+  "id": "2026D65035",
+  "docId": "05b56f63-ac49-4042-9e91-6ee0035f8966",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-10",
+  "titel": "Vaststelling van de begrotingsstaten van Volkshuisvesting en Ruimtelijke Ordening (XXII) voor het jaar 2027",
+  "onderwerp": "Appreciatie amendement van de leden Klaver en Dassen over aanvullende middelen voor de verduurzaming van huizen, via het SPUK Lokale Aanpak Isolatie (Kamerstuk 37020-XXII-51)",
+  "zaak": "2026Z28078",
+  "ministerie": "Volkshuisvesting en Ruimtelijke Ordening",
+  "ondertekenaar": "E. Boekholt-O’Sullivan",
+  "functie": "minister van Volkshuisvesting en Ruimtelijke Ordening",
+  "kamerstuk": "37020-XXII-61",
+  "dossiers": [
+   {
+    "nummer": 37020,
+    "toevoeging": "XXII",
+    "titel": "Vaststelling van de begrotingsstaten van Volkshuisvesting en Ruimtelijke Ordening (XXII) voor het jaar 2027"
+   }
+  ],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28078&did=2026D65035",
+  "bijlagen": [
+   {
+    "id": "2026D65036",
+    "titel": "Beslisnota bij Kamerbrief over appreciatie amendement van de leden Klaver en Dassen over aanvullende middelen voor de verduurzaming van huizen, via het SPUK Lokale Aanpak Isolatie (Kamerstuk 37020-XXII-51)",
+    "bestand": "PDF",
+    "docId": "a23ec6a1-fd69-41c2-9982-72fe82e78e36",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65036"
+   }
+  ],
+  "besluiten": [
+   {
+    "datum": "2026-12-15",
+    "activiteit": "2026A02045",
+    "commissie": "VRO",
+    "teksten": [
+     "Betrokken bij de stemming over het amendement (Kamerstuk 37020-XXII-51) op 10 december 2026.",
+     "Ter informatie."
+    ]
+   }
+  ]
+ },
+ {
   "id": "2026D65188",
   "docId": "b611e0c4-90a0-4ec1-a7c0-30950c27a5f3",
   "bestand": "PDF",
@@ -3189,51 +3234,6 @@
   "volledig": true
  },
  {
-  "id": "2026D65035",
-  "docId": "05b56f63-ac49-4042-9e91-6ee0035f8966",
-  "bestand": "DOCX",
-  "soort": "Brief regering",
-  "datum": "2026-12-10",
-  "titel": "Vaststelling van de begrotingsstaten van Volkshuisvesting en Ruimtelijke Ordening (XXII) voor het jaar 2027",
-  "onderwerp": "Appreciatie amendement van de leden Klaver en Dassen over aanvullende middelen voor de verduurzaming van huizen, via het SPUK Lokale Aanpak Isolatie (Kamerstuk 37020-XXII-51)",
-  "zaak": "2026Z28078",
-  "ministerie": "Volkshuisvesting en Ruimtelijke Ordening",
-  "ondertekenaar": "E. Boekholt-O’Sullivan",
-  "functie": "minister van Volkshuisvesting en Ruimtelijke Ordening",
-  "kamerstuk": "37020-XXII-61",
-  "dossiers": [
-   {
-    "nummer": 37020,
-    "toevoeging": "XXII",
-    "titel": "Vaststelling van de begrotingsstaten van Volkshuisvesting en Ruimtelijke Ordening (XXII) voor het jaar 2027"
-   }
-  ],
-  "sectoren": [
-   "klimaat-energie"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28078&did=2026D65035",
-  "bijlagen": [
-   {
-    "id": "2026D65036",
-    "titel": "Beslisnota bij Kamerbrief over appreciatie amendement van de leden Klaver en Dassen over aanvullende middelen voor de verduurzaming van huizen, via het SPUK Lokale Aanpak Isolatie (Kamerstuk 37020-XXII-51)",
-    "bestand": "PDF",
-    "docId": "a23ec6a1-fd69-41c2-9982-72fe82e78e36",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65036"
-   }
-  ],
-  "besluiten": [
-   {
-    "datum": "2026-12-15",
-    "activiteit": "2026A02045",
-    "commissie": "VRO",
-    "teksten": [
-     "Betrokken bij de stemming over het amendement (Kamerstuk 37020-XXII-51) op 10 december 2026.",
-     "Ter informatie."
-    ]
-   }
-  ]
- },
- {
   "id": "2026D65380",
   "docId": "da126540-f3e8-437f-94c3-a6273e169bcd",
   "bestand": "DOCX",
@@ -3398,6 +3398,74 @@
   "link": "https://zoek.officielebekendmakingen.nl/kst-1284849.html"
  },
  {
+  "id": "2026D64997",
+  "docId": "36584551-f61d-4353-95a6-8508ffbed2ae",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-09",
+  "titel": "Vaststelling van de begrotingsstaten van Klimaat en Groene Groei (XXIII) voor het jaar 2027",
+  "onderwerp": "Appreciatie amendementen ingediend bij de Ontwerpbegroting 2027 van Klimaat en Groene Groei XXIII",
+  "zaak": "2026Z28056",
+  "ministerie": "Klimaat en Groene Groei",
+  "ondertekenaar": "S. van Veldhoven-van der Meer",
+  "functie": "minister van Klimaat en Groene Groei",
+  "kamerstuk": "37020-XXIII-69",
+  "dossiers": [
+   {
+    "nummer": 37020,
+    "toevoeging": "XXIII",
+    "titel": "Vaststelling van de begrotingsstaten van Klimaat en Groene Groei (XXIII) voor het jaar 2027"
+   }
+  ],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28056&did=2026D64997",
+  "bijlagen": [
+   {
+    "id": "2026D64998",
+    "titel": "Beslisnota bij Kamerbrief over appreciatie amendementen ingediend bij de Ontwerpbegroting 2027 van Klimaat en Groene Groei XXIII",
+    "bestand": "PDF",
+    "docId": "0379aeff-effa-40d4-8248-178d41d93316",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D64998"
+   }
+  ]
+ },
+ {
+  "id": "2026D64977",
+  "docId": "9aeba5b4-991d-4262-bac2-b583c80fedc7",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-09",
+  "titel": "Migratiebeleid",
+  "onderwerp": "Beleidsreactie op signalering 'In beweging komen. Over de invloed van klimaatverandering op migratie en wat dit betekent voor Nederland' van de Adviesraad Migratie en Wetenschappelijke Klimaatraad",
+  "zaak": "2026Z28046",
+  "ministerie": "Asiel en Migratie",
+  "ondertekenaar": "G. van den Brink",
+  "functie": "minister van Asiel en Migratie",
+  "kamerstuk": "30573-252",
+  "dossiers": [
+   {
+    "nummer": 30573,
+    "toevoeging": null,
+    "titel": "Migratiebeleid"
+   }
+  ],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28046&did=2026D64977",
+  "bijlagen": [
+   {
+    "id": "2026D64978",
+    "titel": "Beslisnota bij Kamerbrief over beleidsreactie op signalering 'In beweging komen. Over de invloed van klimaatverandering op migratie en wat dit betekent voor Nederland' van de Adviesraad Migratie en Wetenschappelijke Klimaatraad",
+    "bestand": "PDF",
+    "docId": "b59228ae-b6b3-4d3e-8175-7bac6853b36e",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D64978"
+   }
+  ]
+ },
+ {
   "id": "2026D64756",
   "docId": "e3b0503d-1b42-4924-a809-bedd530f5a9d",
   "bestand": "DOCX",
@@ -3438,6 +3506,50 @@
     "commissie": "I&W",
     "teksten": [
      "Desgewenst betrokken bij de stemming over de motie-Mathijsen c.s. (Kamerstuk 21501-08, nr. 1069) op woensdag 9 december 2026."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "2026D65014",
+  "docId": "6173f5cd-6834-46f2-8031-e91e7bb6eba0",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-09",
+  "titel": "Vaststelling van de begrotingsstaten van het Ministerie van Landbouw, Visserij, Voedselzekerheid en Natuur (XIV) en het Diergezondheidsfonds (F) voor het jaar 2027",
+  "onderwerp": "Appreciatie amendement van het lid Flach over middelen voor het vervolg op het praktijkprogramma plantgezondheid (Kamerstuk 37020-XIV-90)",
+  "zaak": "2026Z28064",
+  "ministerie": "Landbouw, Visserij, Voedselzekerheid en Natuur",
+  "ondertekenaar": "S.P.A. Erkens",
+  "functie": "staatssecretaris van Landbouw, Visserij, Voedselzekerheid en Natuur",
+  "kamerstuk": "37020-XIV-104",
+  "dossiers": [
+   {
+    "nummer": 37020,
+    "toevoeging": "XIV",
+    "titel": "Vaststelling van de begrotingsstaten van het Ministerie van Landbouw, Visserij, Voedselzekerheid en Natuur (XIV) en het Diergezondheidsfonds (F) voor het jaar 2027"
+   }
+  ],
+  "sectoren": [
+   "natuur-stikstof-landbouw"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28064&did=2026D65014",
+  "bijlagen": [
+   {
+    "id": "2026D65015",
+    "titel": "Beslisnota bij Kamerbrief over appreciatie amendement van het lid Flach over middelen voor het vervolg op het praktijkprogramma plantgezondheid (Kamerstuk 37020-XIV-90)",
+    "bestand": "PDF",
+    "docId": "0d81d901-0fc1-4b03-a163-0258b0aa6a75",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65015"
+   }
+  ],
+  "besluiten": [
+   {
+    "datum": "2026-12-16",
+    "activiteit": "2026A04232",
+    "commissie": "LVVN",
+    "teksten": [
+     "Desgewenst betrokken bij de stemmingen over de Begroting LVVN 2027 op 10 december 2026."
     ]
    }
   ]
@@ -3553,40 +3665,6 @@
   ]
  },
  {
-  "id": "2026D64997",
-  "docId": "36584551-f61d-4353-95a6-8508ffbed2ae",
-  "bestand": "DOCX",
-  "soort": "Brief regering",
-  "datum": "2026-12-09",
-  "titel": "Vaststelling van de begrotingsstaten van Klimaat en Groene Groei (XXIII) voor het jaar 2027",
-  "onderwerp": "Appreciatie amendementen ingediend bij de Ontwerpbegroting 2027 van Klimaat en Groene Groei XXIII",
-  "zaak": "2026Z28056",
-  "ministerie": "Klimaat en Groene Groei",
-  "ondertekenaar": "S. van Veldhoven-van der Meer",
-  "functie": "minister van Klimaat en Groene Groei",
-  "kamerstuk": "37020-XXIII-69",
-  "dossiers": [
-   {
-    "nummer": 37020,
-    "toevoeging": "XXIII",
-    "titel": "Vaststelling van de begrotingsstaten van Klimaat en Groene Groei (XXIII) voor het jaar 2027"
-   }
-  ],
-  "sectoren": [
-   "klimaat-energie"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28056&did=2026D64997",
-  "bijlagen": [
-   {
-    "id": "2026D64998",
-    "titel": "Beslisnota bij Kamerbrief over appreciatie amendementen ingediend bij de Ontwerpbegroting 2027 van Klimaat en Groene Groei XXIII",
-    "bestand": "PDF",
-    "docId": "0379aeff-effa-40d4-8248-178d41d93316",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D64998"
-   }
-  ]
- },
- {
   "id": "2026D64849",
   "docId": "2a945c4f-db2b-42a8-9359-9cddcdb50e12",
   "bestand": "PDF",
@@ -3650,40 +3728,6 @@
   "volledig": true
  },
  {
-  "id": "2026D64977",
-  "docId": "9aeba5b4-991d-4262-bac2-b583c80fedc7",
-  "bestand": "DOCX",
-  "soort": "Brief regering",
-  "datum": "2026-12-09",
-  "titel": "Migratiebeleid",
-  "onderwerp": "Beleidsreactie op signalering 'In beweging komen. Over de invloed van klimaatverandering op migratie en wat dit betekent voor Nederland' van de Adviesraad Migratie en Wetenschappelijke Klimaatraad",
-  "zaak": "2026Z28046",
-  "ministerie": "Asiel en Migratie",
-  "ondertekenaar": "G. van den Brink",
-  "functie": "minister van Asiel en Migratie",
-  "kamerstuk": "30573-252",
-  "dossiers": [
-   {
-    "nummer": 30573,
-    "toevoeging": null,
-    "titel": "Migratiebeleid"
-   }
-  ],
-  "sectoren": [
-   "klimaat-energie"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28046&did=2026D64977",
-  "bijlagen": [
-   {
-    "id": "2026D64978",
-    "titel": "Beslisnota bij Kamerbrief over beleidsreactie op signalering 'In beweging komen. Over de invloed van klimaatverandering op migratie en wat dit betekent voor Nederland' van de Adviesraad Migratie en Wetenschappelijke Klimaatraad",
-    "bestand": "PDF",
-    "docId": "b59228ae-b6b3-4d3e-8175-7bac6853b36e",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D64978"
-   }
-  ]
- },
- {
   "id": "2026D64787",
   "docId": "cca49379-4dff-4e8e-aca2-db24d5ecd3ea",
   "bestand": "PDF",
@@ -3712,50 +3756,6 @@
   ],
   "publicatie": "ah-tk-20262027-864",
   "volledig": true
- },
- {
-  "id": "2026D65014",
-  "docId": "6173f5cd-6834-46f2-8031-e91e7bb6eba0",
-  "bestand": "DOCX",
-  "soort": "Brief regering",
-  "datum": "2026-12-09",
-  "titel": "Vaststelling van de begrotingsstaten van het Ministerie van Landbouw, Visserij, Voedselzekerheid en Natuur (XIV) en het Diergezondheidsfonds (F) voor het jaar 2027",
-  "onderwerp": "Appreciatie amendement van het lid Flach over middelen voor het vervolg op het praktijkprogramma plantgezondheid (Kamerstuk 37020-XIV-90)",
-  "zaak": "2026Z28064",
-  "ministerie": "Landbouw, Visserij, Voedselzekerheid en Natuur",
-  "ondertekenaar": "S.P.A. Erkens",
-  "functie": "staatssecretaris van Landbouw, Visserij, Voedselzekerheid en Natuur",
-  "kamerstuk": "37020-XIV-104",
-  "dossiers": [
-   {
-    "nummer": 37020,
-    "toevoeging": "XIV",
-    "titel": "Vaststelling van de begrotingsstaten van het Ministerie van Landbouw, Visserij, Voedselzekerheid en Natuur (XIV) en het Diergezondheidsfonds (F) voor het jaar 2027"
-   }
-  ],
-  "sectoren": [
-   "natuur-stikstof-landbouw"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28064&did=2026D65014",
-  "bijlagen": [
-   {
-    "id": "2026D65015",
-    "titel": "Beslisnota bij Kamerbrief over appreciatie amendement van het lid Flach over middelen voor het vervolg op het praktijkprogramma plantgezondheid (Kamerstuk 37020-XIV-90)",
-    "bestand": "PDF",
-    "docId": "0d81d901-0fc1-4b03-a163-0258b0aa6a75",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65015"
-   }
-  ],
-  "besluiten": [
-   {
-    "datum": "2026-12-16",
-    "activiteit": "2026A04232",
-    "commissie": "LVVN",
-    "teksten": [
-     "Desgewenst betrokken bij de stemmingen over de Begroting LVVN 2027 op 10 december 2026."
-    ]
-   }
-  ]
  },
  {
   "id": "2026D64603",
@@ -3802,36 +3802,51 @@
   ]
  },
  {
-  "id": "2026D64601",
-  "docId": "8a0a44cf-236d-4596-bdba-c3ca4a2f72ef",
+  "id": "2026D64279",
+  "docId": "fbc14c66-5421-4dd7-bc99-579c0710bfa1",
   "bestand": "DOCX",
   "soort": "Brief regering",
   "datum": "2026-12-08",
-  "titel": "Bodembeleid",
-  "onderwerp": "Koers “gezonde bodems”: Naar een gezonde bodem in Nederland",
-  "zaak": "2026Z27856",
+  "titel": "Milieuraad",
+  "onderwerp": "Non-paper PFAS en onderzoeksrapport over de EU CO2-emmissienormen",
+  "zaak": "2026Z27736",
   "ministerie": "Infrastructuur en Waterstaat",
   "ondertekenaar": "A.W.H. Bertram",
   "functie": "staatssecretaris van Infrastructuur en Waterstaat",
-  "kamerstuk": "30015-155",
+  "kamerstuk": "21501-08-1072",
   "dossiers": [
    {
-    "nummer": 30015,
-    "toevoeging": null,
-    "titel": "Bodembeleid"
+    "nummer": 21501,
+    "toevoeging": "08",
+    "titel": "Milieuraad"
    }
   ],
   "sectoren": [
+   "klimaat-energie",
    "circulair-vervuiling"
   ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z27856&did=2026D64601",
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z27736&did=2026D64279",
   "bijlagen": [
    {
-    "id": "2026D64602",
-    "titel": "Beslisnota bij Kamerbrief over koers “gezonde bodems”: Naar een gezonde bodem in Nederland",
+    "id": "2026D64282",
+    "titel": "Beslisnota bij Kamerbrief over non-paper PFAS en onderzoeksrapport over de EU CO2-emmissienormen",
     "bestand": "PDF",
-    "docId": "6f1d8a74-586d-4980-90f4-b96a598d20dd",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D64602"
+    "docId": "d64177c3-9027-4e38-a2fa-ee49e5bc7083",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D64282"
+   },
+   {
+    "id": "2026D64281",
+    "titel": "Inschatting effecten EU en Nederland bij afzwakking EU-beleid (CO2-norm 2035)",
+    "bestand": "PDF",
+    "docId": "3f5b00cd-e22f-4ff3-aaf4-e255a1dbb2ad",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D64281"
+   },
+   {
+    "id": "2026D64280",
+    "titel": "Non-paper to take action on the PFAS restriction",
+    "bestand": "PDF",
+    "docId": "414086b0-1832-48d3-a9e6-d68fa6b96cf5",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D64280"
    }
   ],
   "besluiten": [
@@ -3840,7 +3855,7 @@
     "activiteit": "2026A01351",
     "commissie": "I&W",
     "teksten": [
-     "Agenderen voor het commissiedebat Leefomgeving op woensdag 10 maart 2027."
+     "Betrokken bij het tweeminutendebat Milieuraad (alleen milieuonderwerpen) op donderdag 8 december 2026."
     ]
    }
   ]
@@ -3907,6 +3922,50 @@
     "commissie": "I&W",
     "teksten": [
      "Desgewenst betrokken bij de inbreng schriftelijk overleg Externe veiligheid op donderdag 10 december 2026."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "2026D64601",
+  "docId": "8a0a44cf-236d-4596-bdba-c3ca4a2f72ef",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-08",
+  "titel": "Bodembeleid",
+  "onderwerp": "Koers “gezonde bodems”: Naar een gezonde bodem in Nederland",
+  "zaak": "2026Z27856",
+  "ministerie": "Infrastructuur en Waterstaat",
+  "ondertekenaar": "A.W.H. Bertram",
+  "functie": "staatssecretaris van Infrastructuur en Waterstaat",
+  "kamerstuk": "30015-155",
+  "dossiers": [
+   {
+    "nummer": 30015,
+    "toevoeging": null,
+    "titel": "Bodembeleid"
+   }
+  ],
+  "sectoren": [
+   "circulair-vervuiling"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z27856&did=2026D64601",
+  "bijlagen": [
+   {
+    "id": "2026D64602",
+    "titel": "Beslisnota bij Kamerbrief over koers “gezonde bodems”: Naar een gezonde bodem in Nederland",
+    "bestand": "PDF",
+    "docId": "6f1d8a74-586d-4980-90f4-b96a598d20dd",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D64602"
+   }
+  ],
+  "besluiten": [
+   {
+    "datum": "2026-12-16",
+    "activiteit": "2026A01351",
+    "commissie": "I&W",
+    "teksten": [
+     "Agenderen voor het commissiedebat Leefomgeving op woensdag 10 maart 2027."
     ]
    }
   ]
@@ -4034,65 +4093,6 @@
     "commissie": "I&W",
     "teksten": [
      "Agenderen voor het commissiedebat Leefomgeving op woensdag 10 maart 2027."
-    ]
-   }
-  ]
- },
- {
-  "id": "2026D64279",
-  "docId": "fbc14c66-5421-4dd7-bc99-579c0710bfa1",
-  "bestand": "DOCX",
-  "soort": "Brief regering",
-  "datum": "2026-12-08",
-  "titel": "Milieuraad",
-  "onderwerp": "Non-paper PFAS en onderzoeksrapport over de EU CO2-emmissienormen",
-  "zaak": "2026Z27736",
-  "ministerie": "Infrastructuur en Waterstaat",
-  "ondertekenaar": "A.W.H. Bertram",
-  "functie": "staatssecretaris van Infrastructuur en Waterstaat",
-  "kamerstuk": "21501-08-1072",
-  "dossiers": [
-   {
-    "nummer": 21501,
-    "toevoeging": "08",
-    "titel": "Milieuraad"
-   }
-  ],
-  "sectoren": [
-   "klimaat-energie",
-   "circulair-vervuiling"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z27736&did=2026D64279",
-  "bijlagen": [
-   {
-    "id": "2026D64282",
-    "titel": "Beslisnota bij Kamerbrief over non-paper PFAS en onderzoeksrapport over de EU CO2-emmissienormen",
-    "bestand": "PDF",
-    "docId": "d64177c3-9027-4e38-a2fa-ee49e5bc7083",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D64282"
-   },
-   {
-    "id": "2026D64281",
-    "titel": "Inschatting effecten EU en Nederland bij afzwakking EU-beleid (CO2-norm 2035)",
-    "bestand": "PDF",
-    "docId": "3f5b00cd-e22f-4ff3-aaf4-e255a1dbb2ad",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D64281"
-   },
-   {
-    "id": "2026D64280",
-    "titel": "Non-paper to take action on the PFAS restriction",
-    "bestand": "PDF",
-    "docId": "414086b0-1832-48d3-a9e6-d68fa6b96cf5",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D64280"
-   }
-  ],
-  "besluiten": [
-   {
-    "datum": "2026-12-16",
-    "activiteit": "2026A01351",
-    "commissie": "I&W",
-    "teksten": [
-     "Betrokken bij het tweeminutendebat Milieuraad (alleen milieuonderwerpen) op donderdag 8 december 2026."
     ]
    }
   ]

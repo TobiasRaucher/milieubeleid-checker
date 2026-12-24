@@ -7399,7 +7399,7 @@
    },
    {
     "volgorde": 2,
-    "onderwerp": "Brievenlijst Particulieren",
+    "onderwerp": "Brievenlijst particulieren",
     "noot": null,
     "zaken": [],
     "besluiten": [],
@@ -7409,7 +7409,7 @@
    },
    {
     "volgorde": 3,
-    "onderwerp": "Brievenlijst Organisaties",
+    "onderwerp": "Brievenlijst organisaties",
     "noot": null,
     "zaken": [],
     "besluiten": [],
@@ -7534,12 +7534,72 @@
     "voorstel": true,
     "stukken": [],
     "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z28687&did=2026D66670"
+   },
+   {
+    "volgorde": 17,
+    "onderwerp": "Kabinetsreactie op het Rli-rapport Grond voor verbetering",
+    "noot": null,
+    "zaken": [
+     "2026Z29204"
+    ],
+    "besluiten": [],
+    "voorstel": true,
+    "stukken": [],
+    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z29204&did=2026D68187"
+   },
+   {
+    "volgorde": 18,
+    "onderwerp": "Energiemonitor glastuinbouw 2025",
+    "noot": null,
+    "zaken": [
+     "2026Z29315"
+    ],
+    "besluiten": [],
+    "voorstel": true,
+    "stukken": [],
+    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z29315&did=2026D68489"
+   },
+   {
+    "volgorde": 20,
+    "onderwerp": "Voortgang innovatie emissiereductie duurzame veehouderij",
+    "noot": null,
+    "zaken": [
+     "2026Z29200"
+    ],
+    "besluiten": [],
+    "voorstel": true,
+    "stukken": [],
+    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z29200&did=2026D68166"
+   },
+   {
+    "volgorde": 22,
+    "onderwerp": "Antwoorden op vragen commissie over ontwerp-AMvB dierwaardige veehouderij (Kamerstuk 28286-1481)",
+    "noot": null,
+    "zaken": [
+     "2026Z29167"
+    ],
+    "besluiten": [],
+    "voorstel": true,
+    "stukken": [],
+    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z29167&did=2026D68038"
+   },
+   {
+    "volgorde": 23,
+    "onderwerp": "Verzamelbrief motie en toezeggingen over dierenwelzijn in de veehouderij",
+    "noot": null,
+    "zaken": [
+     "2026Z29070"
+    ],
+    "besluiten": [],
+    "voorstel": true,
+    "stukken": [],
+    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z29070&did=2026D67802"
    }
   ],
-  "puntenTotaal": 16,
+  "puntenTotaal": 23,
   "bewindspersonen": [],
   "voorzitter": null,
-  "agendaGewijzigd": "2026-12-17",
+  "agendaGewijzigd": "2026-12-24",
   "deelnemers": [],
   "zaal": null,
   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A08984",
