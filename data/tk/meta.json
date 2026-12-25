@@ -1,5 +1,5 @@
 {
- "bijgewerkt": "2026-12-25T02:34:03+00:00",
+ "bijgewerkt": "2026-12-25T03:18:07+00:00",
  "status": "gedeeltelijk",
  "volledigOp": "2026-12-25",
  "aantalZaken": 1761,
@@ -26,9 +26,7 @@
   "pdf": 113
  },
  "fouten": [
-  "Eerste Kamer: Mislukt na 4 pogingen: https://repository.overheid.nl/sru?operation=searchRetrieve&version=2.0&maximumRecords=1000&startRecord=1&query=c.product-area%3D%3Dofficielepublicaties+AND+w.publicatienaam%3D%3DStaatsblad+AND+w.behandeldDossier%3D%3D35215",
-  "AMvB's: Mislukt na 4 pogingen: https://repository.overheid.nl/sru?operation=searchRetrieve&version=2.0&maximumRecords=1000&startRecord=1&query=c.product-area%3D%3Dofficielepublicaties+AND+w.publicatienaam%3D%3DStaatsblad+AND+dt.date%3E%3D2025-11-12",
-  "Wetgevingskalender: Mislukt na 4 pogingen: https://repository.overheid.nl/sru?operation=searchRetrieve&version=2.0&maximumRecords=1000&startRecord=1&query=c.product-area%3D%3Dofficielepublicaties+AND+w.publicatienaam%3D%3DStaatsblad+AND+dt.date%3E%3D2024-12-25"
+  "Eerste Kamer: Mislukt na 4 pogingen: https://repository.overheid.nl/sru?operation=searchRetrieve&version=2.0&maximumRecords=1000&startRecord=1&query=c.product-area%3D%3Dofficielepublicaties+AND+w.publicatienaam%3D%3DKamerstuk+AND+dt.creator%3D%22Eerste+Kamer+der+Staten-Generaal%22+AND+dt.date%3E%3D2025-11-12"
  ],
  "bron": "Tweede Kamer open data (gegevensmagazijn.tweedekamer.nl); Eerste Kamer en Staatsblad via officielebekendmakingen.nl; ontwerpen via de Wetgevingskalender en internetconsultatie.nl; Woo-besluiten via open.overheid.nl; voorstellen voor EU-wetten via EUR-Lex"
 }
