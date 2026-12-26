@@ -687,6 +687,21 @@ gelijk({c: [(x["celex"], x["titel"]) for x in l] for c, l in europa.lopend([
     _v("32008L0098", "52025SC0009", "2025-03-01", "D")], {"C", "52025PC0001"}).items()},
     {"32000L0060": [("52026PC0002", "Nieuw voorstel")], "32008L0098": [("52025PC0004", "Omnibus")]}, "EU: lopende voorstellen")
 
+# EUR-Lex geeft soms maar een deel van de rijen (25 dec 2026): de rijen van alle keren samen, en een voorstel uit de vorige run blijft tot het is aangenomen
+_vraag = europa.vraag
+_beurt = iter(range(99))
+europa.vraag = lambda t: [{"c": "A"}, {"c": "B"}] if next(_beurt) == 2 else [{"c": "A"}]
+gelijk(europa.per_blok({"A", "B"}, "@NUMMERS"), [{"c": "A"}, {"c": "B"}], "EU: rijen van alle keren samen, zonder dubbele")
+_rij = lambda x, p: {"celex": x, "datum": "2025-01-01", "procedure": p, "titel": "T"}
+_oud = {"opgehaald": "2026-01-01", "herzien": {"32000L0060": [_rij("52025PC0001", "P1"), _rij("52025PC0002", "P2")], "39999L0001": [_rij("52025PC0009", "P9")]},
+        "voorstellen": {"52025PC0984": {"datum": "2025-12-10", "procedure": "P3", "aangenomen": ["32026R0001"]}, "52099PC0001": {"datum": "2025-12-10", "procedure": "P4", "aangenomen": []}}}
+europa.vraag = lambda t: ([{"c": "32008L0098", "x": "52025PC0003", "d": "2025-02-01", "p": "P5"}] if "proposes_to_amend" in t
+                          else [{"c": "P2", "a": "32026L0002"}] if "STRSTARTS(STR(?a)" in t else [])
+_nu = europa.europa(_oud)
+gelijk({c: [x["celex"] for x in l] for c, l in _nu["herzien"].items()}, {"32000L0060": ["52025PC0001"], "32008L0098": ["52025PC0003"]}, "EU: verdwenen voorstel blijft, aangenomen gaat weg")
+gelijk(_nu["voorstellen"], {"52025PC0984": _oud["voorstellen"]["52025PC0984"]}, "EU: eigen voorstel blijft, met wat al was aangenomen")
+europa.vraag = _vraag
+
 # Woo-besluiten: onderwerp, deelbesluit en soort uit de titel; documenten bij één besluit samen, hetzelfde onderwerp maanden later apart
 for _titel, _o in {
     "Besluit op Woo-verzoek over EU-klimaatdoel 2040": ("EU-klimaatdoel 2040", "", "Besluit"),

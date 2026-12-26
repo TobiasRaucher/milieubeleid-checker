@@ -31,7 +31,7 @@ const TESTS = [
   ["kev", "klimaat- en energieverkenning", 3],
   // EU-wetgeving: op naam, afkorting, andere naam en nummer
   ["nitraatrichtlijn", "nitraatrichtlijn", 3],
-  ["red iii", "richtlijn hernieuwbare energie", 10],
+  ["red iii", "richtlijn hernieuwbare energie", 20], // ruimer sinds 26 dec 2026: steeds meer brieven met RED III in de titel staan terecht hoger
   ["ets2", "ets2", 5],
   ["verpakkingenverordening", "verpakkingenverordening", 2],
   ["just transition fund", "fonds voor een rechtvaardige transitie", 3],

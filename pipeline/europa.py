@@ -17,6 +17,7 @@ TEKST, DATUM = "^^<http://www.w3.org/2001/XMLSchema#string>", "^^<http://www.w3.
 # shortcut: een voorstel dat de Commissie intrekt blijft staan als lopend; vraag de status van de procedure op zodra dat voorkomt
 VANAF = "2024-06-01"  # begin van de huidige Commissie; een ouder voorstel dat nog loopt is een uitzondering
 BLOK = 45  # de server weigert een vraag met meer nummers
+KEREN = 6  # EUR-Lex gaf op 25 en 26 dec 2026 op dezelfde vraag 13, 15 of 47 rijen, zonder fout: vraag het vaker en neem alle rijen samen
 NL_TITEL = """?e cdm:expression_belongs_to_work ?w ; cdm:expression_title ?t ;
  cdm:expression_uses_language <http://publications.europa.eu/resource/authority/language/NLD> ."""
 MILIEU = re.compile(r"milieu|nitra(?:at|ten)|\bmest|klimaat|energie|natuur|habitat|waterkwal|waterbeleid|emissie|afval|stikstof|luchthaven|luchtkwal|landbouw|visserij|\bbodem|gewasbesch|biocide|pesticide|walstroom", re.I)
@@ -35,7 +36,8 @@ def per_blok(nummers, tekst, soort=TEKST):
     vragen = [tekst.replace("@NUMMERS", "VALUES ?c {\n" + "\n".join(f'"{n}"{s}' for n in nummers[i:i + BLOK] for s in sorted({soort, TEKST})) + "\n}")
               for i in range(0, len(nummers), BLOK)]
     with ThreadPoolExecutor(3) as pool:
-        return [r for rijen in pool.map(vraag, vragen) for r in rijen]
+        rijen = [r for deel in pool.map(vraag, vragen * KEREN) for r in deel]
+    return [dict(r) for r in dict.fromkeys(tuple(r.items()) for r in rijen)]
 
 
 def lopend(voorstellen, aangenomen):
@@ -64,10 +66,15 @@ def europa(vorig):
  OPTIONAL {{ {NL_TITEL.replace("?w ", "?y ")} }} FILTER(?d > "{VANAF}"{DATUM}) }}""")
     if not voorstellen:  # dan klopt het antwoord niet: de stap mislukt en de vorige data blijft staan
         raise RuntimeError("EUR-Lex gaf geen voorstellen")
+    # wat EUR-Lex nu weglaat blijft staan tot het is aangenomen; de nieuwe rijen gaan voor
+    oud = vorig or {}
+    voorstellen = [{"c": c, "x": x["celex"], "d": x["datum"], "p": x["procedure"], "t": x["titel"]} for c, xs in oud.get("herzien", {}).items() if c in acts for x in xs] + voorstellen
     eigen = per_blok(wetten - acts, """SELECT DISTINCT ?c ?d ?p WHERE { @NUMMERS
  ?w cdm:resource_legal_id_celex ?c ; cdm:work_date_document ?d ; cdm:work_part_of_dossier ?o .
  ?o cdm:procedure_code_interinstitutional_reference_procedure ?p }""")
-    af = defaultdict(set)
+    toen = {c: v for c, v in oud.get("voorstellen", {}).items() if c in wetten}
+    eigen = [{"c": c, "d": v["datum"], "p": v["procedure"]} for c, v in toen.items()] + eigen
+    af = defaultdict(set, {c: set(v["aangenomen"]) for c, v in toen.items()})
     for r in per_blok({v["p"] for v in voorstellen + eigen}, """SELECT DISTINCT ?c ?a WHERE { @NUMMERS
  ?o cdm:procedure_code_interinstitutional_reference_procedure ?c . ?y cdm:work_part_of_dossier ?o ; cdm:resource_legal_id_celex ?a .
  FILTER(STRSTARTS(STR(?a),"3")) }""", soort=""):

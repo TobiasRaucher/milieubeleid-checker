@@ -287,7 +287,7 @@ def alleen_toezeggingen():
 
 
 def alleen_europa():
-    print(bewaar("europa.json", "EUR-Lex", europa.europa, []), "velden,", len(FOUTEN), "fouten")
+    print(bewaar("europa.json", "EUR-Lex", europa.europa, dict(vorige("europa.json"), opgehaald="")), "velden,", len(FOUTEN), "fouten")
 
 
 def alleen_rapporten():
