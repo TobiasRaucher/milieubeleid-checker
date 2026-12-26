@@ -1,5 +1,5 @@
 """Zaken uit de open data van de Kamer: wetsvoorstellen, moties en amendementen, welke we volgen en wat erbij hoort
-(debatten, waar een motie is ingediend, Kamerstukken per wetsvoorstel). Draait in fetch_tk.py; zie pipeline/CLAUDE.md."""
+(debatten, waar een motie is ingediend, Kamerstukken per wetsvoorstel). Draait in fetch_tk.py; zie agent_docs/pipeline/zaken.md."""
 import re
 from datetime import date, timedelta
 

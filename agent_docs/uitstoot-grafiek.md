@@ -2,6 +2,7 @@
 
 Vanilla JS en SVG, geen bibliotheek. Het blok gaat alleen over uitstoot die Nederland zelf in de hand heeft, en elke
 weergave toont het doel van de wet die erover gaat. Zes weergaven in twee groepen.
+De volledige grafiek staat op `#uitstoot`; op Overzicht staat alleen een kleine versie die daarheen linkt.
 
 ## Opbouw (sinds 18 nov 2026)
 
@@ -51,3 +52,14 @@ weergave toont het doel van de wet die erover gaat. Zes weergaven in twee groepe
 ## Valkuil
 
 Sleutels in beide CBS-tabellen kunnen met spaties zijn opgevuld: filter met `startswith(...)`, niet met `eq`.
+
+## Ontwerp (vult `DESIGN.md` aan)
+
+- One main chart per screen: the measured series is the only red (2px line, no fill under it, open end point when the last figure is voorlopig).
+- Reference lines stay neutral and never take red: a baseline is a muted hairline with a ring at its start; a target is a solid ink dot at the target year (an open ink ring for a target that is not Dutch law, such as the EU 2040 target), joined by an muted hairline to its label in the right margin when the axis runs past it; a projection is an muted dashed line (4 4) to an open ring. Dashes mean "projection" and nothing else.
+- Reference values are labeled once, in DM Mono 12 in the right margin (`1990 226,6`, `doel 2030 102,0`, `EU 2040 22,7`, `2050 neutraal`, `raming 101`, `KEV 46–53%`); Labels never touch: each sits at least 14px below the one above it. A gap is labeled in words next to a thin bracket (`−36% nodig t.o.v. raming`). Labels get a white halo so they stay legible over lines.
+- The uncertainty of a projection is a neutral band (`.mi-band`: ink at 7%, no edges) that opens from the last measured point through the source's published ranges (KEV: 2030, 2035, 2040); the dashed projection line runs through the source's own middle values, with a small open ring at each of those years. In-between years are not drawn. Never red. Bands for Totaal, CO₂ and CH₄ (KEV has no separate N₂O projection).
+- Every chart has two minimal axis titles in DM Sans 12, muted: the unit above the y-axis labels (`CO₂-eq (miljard kg)`, `kiloton`) and `Jaar` centered under the years. No rotated text.
+- Targets per year (Tobias; simplified the same day): two switchers (`.schakelaar`; `.mi-wetten`, `.mi-jaren`): the law (Klimaatwet, Stikstofwet) on top of the left column, and the target year, year only (Klimaatwet 2030, 2040, 2050; Stikstofwet 2030, 2035), right in the heading row (`.mi-kop`; 8 to the edge of the head; Tobias, to make the card shorter). The year sets the end of the x-axis. No peildatum stamp under the row: the source line under the chart is enough. Keep extra text and sources out of this block unless they are needed.
+- Kans (bottom left, under the latest figure, Tobias): first the target for the chosen year as one line above a hairline (`.mi-doel`), then the chance block (`.mi-kans`: 2px `--accent` edge, 13px label "Kans dat het doel van 2030 wordt gehaald"). Only a published percentage gets the traffic-light dot (`--bad` under 50%, `--warning` 50 to 75%, `--good` above 75%) with the figure in ink and the source's verdict; a verdict without a percentage is quoted with "volgens PBL" and no dot; with nothing published there is no chance block. Never invent a chance.
+- Under the top row: the substance chips (no group label), the latest figure, the target and the chance on the left, the chart on the right.

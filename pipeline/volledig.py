@@ -1,5 +1,5 @@
 """De volledige tekst van gehouden debatten (het verslag van de Kamer), Kamervragen met antwoorden, en Kamerbrieven; een bestand per stuk in
-data/tk/volledig/ (pipeline/CLAUDE.md, "Volledige teksten"). De site laadt zo'n bestand pas als iemand het opent; zoeken gaat via
+data/tk/volledig/ (agent_docs/pipeline/teksten.md, "Volledige teksten"). De site laadt zo'n bestand pas als iemand het opent; zoeken gaat via
 data/tk/woorden/ (pipeline/woorden.js). Draait in fetch_tk.py."""
 import json
 import re

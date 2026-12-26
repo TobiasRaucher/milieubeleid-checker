@@ -1,7 +1,10 @@
 # Elk uur bijwerken
 
+De Action draait `fetch_tk.py`, `maak_ics.js`, `woorden.js`, `wetteksten.js`, `noscript.js` en `versie.js`, en commit het resultaat op `main`.
+Vangnet: het schema van GitHub zelf, 05:17 en 17:17 UTC.
+
 cron-job.org start de Action `update.yml` op werkdagen elk uur van 8 tot en met 19 uur. Reden: GitHub start
-geplande runs (`schedule`) 8 tot 11 uur te laat (gemeten nov 2026). Het schema in `update.yml` blijft als vangnet.
+geplande runs (`schedule`) 8 tot 11 uur te laat (gemeten nov 2026).
 De eerste run van de dag haalt alles op; de andere halen van de langste lijsten alleen wat er is gewijzigd (`bron.wijzigingen()`; de Action bewaart
 de vorige antwoorden in `.cache/odata`). Is die cache weg, dan haalt een run gewoon weer alles op. Tegelijk draaien kan niet (`concurrency`).
 

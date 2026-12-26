@@ -26,6 +26,7 @@ import volledig  # noqa: E402
 import woo  # noqa: E402
 import zaken  # noqa: E402
 
+bron.print = lambda *a, **k: None  # log() stil: alleen de uitslag telt
 fouten = []
 
 

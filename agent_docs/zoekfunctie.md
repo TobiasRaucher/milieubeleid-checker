@@ -59,3 +59,7 @@ document (`2026D61503`) zet dat item voorop (`exact: true` in `zoek()`, `exactDo
 Op de resultatenpagina staat het sinds 22 dec 2026 in een eigen groep "Precies dit nummer" boven Komt eraan. Zo'n item wordt
 niet samengevoegd met moties van dezelfde titel. Test: vier regels in `tests/zoektest.js`.
 - Dossiers (sinds 15 dec 2026) staan in de index op titel en nummer (soort "Dossier"); precies een dossiernummer (`21501-08`) opent het dossier, `dossier water` toont alleen dossiers.
+
+## Ontwerp (vult `DESIGN.md` aan)
+
+- Search results (`#zoeken`, Tobias): a switcher with the result kinds; the period is a filter button ("Periode", a menu with one choice: Alle jaren, Deze Kamerperiode, Afgelopen maand; forest with the chosen period when in use) right on the row of the count line (Tobias); the options have 8 side padding instead of 16 so all nine kinds fit on one row. Always newest first: no sort choice.

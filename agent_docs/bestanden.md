@@ -21,6 +21,13 @@ Nieuw bestand of een andere taak voor een bestand: werk de rij hier bij.
 | `pipeline/volledig.py` | Transcripten van debatten en de volledige tekst van Kamervragen en brieven (`data/tk/volledig/`); draait in `fetch_tk.py` | script |
 | `pipeline/bron.py` | Ophalen bij de bronnen (OData, SRU, documenten) met één beleid voor opnieuw proberen; na de eerste run van de dag alleen wijzigingen (`wijzigingen()`); tekst uit pdf en Word; `tk_link`, `bestandssoort`, `noot_tekst` | |
 | `pipeline/kamerstuk.py` | Kamerstuknummers (`label`, `sleutels`, `is_wet`) | |
+| `pipeline/woorden.js` | Woorden van de volledige teksten, voor het zoeken (`data/tk/woorden/`) | script |
+| `pipeline/wetteksten.js` | Welke teksten welke relevante wet noemen (`data/tk/wetteksten/`) | script |
+| `pipeline/maak_ics.js` | Agendafeed `data/agenda.ics` | script |
+| `pipeline/noscript.js`, `pipeline/versie.js` | Onderwerpenlijst voor wie geen JavaScript heeft, en de versies `?v=<hash>`, in `index.html` | script |
+| `pipeline/controle.py` | Dagelijkse controle: alarm en openstaand werk in het GitHub-issue | |
+| `pipeline/toezeggingbrieven.py`, `pipeline/mijlpaalkandidaten.py` | Kandidaten bij het bijwerken: brieven bij toezeggingen, mijlpalen in Kamerbrieven; wijzigen niets | |
+| `tests/docstest.py` | Noemen de docs alleen functies, klassen en bestanden die bestaan; staat elk bestand in zijn index en in deze tabel | |
 | `pipeline/config.json` | Sectoren, trefwoorden, dossiers, in- en uitsluitingen | Claude/Tobias |
 | `data/tk/*.json` | `activiteiten`, `zaken`, `stukken`, `stemmingen`, `teksten`, `toezeggingen`, `begrotingen`, `wetstukken`, `verzoeken`, `rapportcheck`, `positionpapers`, `verslagen`, `initiatiefnotas`, `amvbs`, `petities`, `kalender` (ontwerpen en consultaties), `europa` (lopende voorstellen voor EU-wetten), `woo` (Woo-besluiten), `kamerleden`, `transcripten` (welke debatten een transcript hebben), `kalendercheck` en `adviescheck` (geheugen van de pipeline), `plenair` (de dinsdagen: vragenuur, stemmingen, regeling van werkzaamheden, met video op Debat Direct), `meta` | alleen script |
 | `data/debatten.json` | Samenvattingen van debatten | Claude |

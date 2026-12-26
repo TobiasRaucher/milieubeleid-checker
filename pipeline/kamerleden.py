@@ -1,4 +1,4 @@
-"""De leden van de Tweede Kamer sinds de startdatum (pipeline/CLAUDE.md, "Kamerleden"): naam, fracties met datums, commissies en de pagina op
+"""De leden van de Tweede Kamer sinds de startdatum (agent_docs/pipeline/dagelijks.md, "Kamerleden"): naam, fracties met datums, commissies en de pagina op
 tweedekamer.nl. Draait één keer per dag in fetch_tk.py. Wat een Kamerlid deed (moties, debatten) telt de site zelf, op naam (`lidWerk()` in assets/regels.js)."""
 import html
 import re

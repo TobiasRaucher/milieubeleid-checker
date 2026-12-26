@@ -1,4 +1,4 @@
-"""Stukken van het kabinet en de Kamer (pipeline/CLAUDE.md, "Stukken"): Kamerbrieven, Kamervragen en antwoorden met hun bijlagen en
+"""Stukken van het kabinet en de Kamer (agent_docs/pipeline/stukken.md, "Stukken"): Kamerbrieven, Kamervragen en antwoorden met hun bijlagen en
 rapporten, uitstelberichten, commissieverzoeken en begrotingsstukken. Draait in fetch_tk.py; de bestanden schrijft fetch_tk.py."""
 import json
 import re

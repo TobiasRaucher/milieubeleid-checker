@@ -8,7 +8,7 @@
 })(typeof self !== "undefined" ? self : this, function () {
   "use strict";
 
-  // De vaste taxonomie. Volgorde is de volgorde op de site. Geen kleur of icoon per thema (DESIGN.md, "Themes").
+  // De vaste taxonomie. Volgorde is de volgorde op de site. Geen kleur of icoon per thema (agent_docs/paginas/onderwerpen.md).
   const THEMAS = Object.freeze([
     { slug: "energie-klimaat", label: "Energie & klimaat", volgorde: 1,
       description: "Klimaatdoelen en de Klimaatwet, uitstoot van broeikasgassen, het energiesysteem, het stroomnet, gas, kernenergie en duurzame energie." },

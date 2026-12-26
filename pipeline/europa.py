@@ -1,4 +1,4 @@
-"""Wat er in Brussel verandert aan de EU-wetten uit data/achtergrond.json (groep eu): voorstellen die een wet wijzigen, voorstellen die zijn
+"""Wat er in Brussel verandert aan de EU-wetten uit data/achtergrond.json (groep eu; agent_docs/pipeline/dagelijks.md): voorstellen die een wet wijzigen, voorstellen die zijn
 aangenomen, de omzettingsdatum van richtlijnen en nieuwe besluiten over Nederland. Uit EUR-Lex (CELLAR, SPARQL, zonder sleutel).
 Hoogstens één keer per dag. Gebruikt door fetch_tk.py (data/tk/europa.json); controle.py meldt wat niet meer klopt."""
 import json

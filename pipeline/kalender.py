@@ -1,4 +1,4 @@
-"""Wat er gebeurt voordat een voorstel bij de Tweede Kamer ligt (pipeline/CLAUDE.md, "Wetgevingskalender"): internetconsultaties bij
+"""Wat er gebeurt voordat een voorstel bij de Tweede Kamer ligt (agent_docs/pipeline/kalender.md, "Wetgevingskalender"): internetconsultaties bij
 wetsvoorstellen, en wetten, AMvB's en ministeriële regelingen die het kabinet nog voorbereidt. Uit de open data van de Wetgevingskalender (CC-0, via SRU) en de
 twee lijsten met open consultaties van internetconsultatie.nl. Gebruikt door fetch_tk.py."""
 import json

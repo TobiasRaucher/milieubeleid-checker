@@ -1,4 +1,4 @@
-"""Woo-besluiten van ministeries op open.overheid.nl (pipeline/CLAUDE.md, "Woo-besluiten"). Een besluit staat daar als losse documenten: het besluit, de lijst
+"""Woo-besluiten van ministeries op open.overheid.nl (agent_docs/pipeline/dagelijks.md, "Woo-besluiten"). Een besluit staat daar als losse documenten: het besluit, de lijst
 van documenten en de openbaar gemaakte documenten, vaak in delen. Hier wordt dat één item per besluit. Draait één keer per dag in fetch_tk.py.
 robots.txt van de site sluit scripts uit; Tobias vraagt toestemming voor dit gebruik (23 dec 2026). Komt er een nee, haal dan de stap uit fetch_tk.py."""
 import json

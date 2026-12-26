@@ -1,5 +1,5 @@
 """Het oordeel (dictum) van de Afdeling advisering van de Raad van State bij wetsvoorstellen en AMvB's, uit de vaste slotzin van het
-advies (pipeline/CLAUDE.md, "Raad van State"). Gebruikt door fetch_tk.py; de site toont het als "Raad van State"."""
+advies (agent_docs/pipeline/raad-van-state-eerste-kamer.md, "Raad van State"). Gebruikt door fetch_tk.py; de site toont het als "Raad van State"."""
 import json
 import re
 from concurrent.futures import ThreadPoolExecutor

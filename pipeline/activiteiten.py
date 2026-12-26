@@ -1,5 +1,5 @@
 """Kameractiviteiten uit de open data van de Kamer: debatten, inbrengtermijnen, procedurevergaderingen, stemmingen en de toezeggingen
-daarbij. Draait in fetch_tk.py; zie pipeline/CLAUDE.md."""
+daarbij. Draait in fetch_tk.py; zie agent_docs/pipeline/activiteiten.md."""
 import re
 from datetime import date, datetime, timedelta, timezone
 from zoneinfo import ZoneInfo

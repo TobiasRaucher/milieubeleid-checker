@@ -6,3 +6,6 @@ graphify-out/
 
 # antwoorden van de Kamer van de vorige run (pipeline/bron.py)
 .cache/
+
+# leeg bestand dat R achterlaat
+.Rhistory

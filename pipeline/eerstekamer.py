@@ -1,5 +1,5 @@
 """Stukken van de Eerste Kamer en de Staatsblad-publicatie van een wet, uit de SRU-zoekdienst van officielebekendmakingen.nl
-(de Eerste Kamer heeft geen OData zoals de Tweede Kamer). Zie pipeline/CLAUDE.md, "Eerste Kamer". Gebruikt door fetch_tk.py."""
+(de Eerste Kamer heeft geen OData zoals de Tweede Kamer). Zie agent_docs/pipeline/raad-van-state-eerste-kamer.md, "Eerste Kamer". Gebruikt door fetch_tk.py."""
 import re
 import urllib.parse
 import xml.etree.ElementTree as ET

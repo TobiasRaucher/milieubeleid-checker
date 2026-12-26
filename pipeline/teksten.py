@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-De tekst van moties en amendementen, voor de uitgeklapte rij op de site (data/tk/teksten.json).
+De tekst van moties en amendementen, voor de uitgeklapte rij op de site (data/tk/teksten.json; agent_docs/pipeline/teksten.md).
 
 Bron, in deze volgorde:
   1. officielebekendmakingen.nl (XML van het Kamerstuk kst-<dossier>[-<toevoeging>]-<volgnummer>):

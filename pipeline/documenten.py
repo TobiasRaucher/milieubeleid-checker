@@ -1,4 +1,4 @@
-"""Losse documentsoorten bij de Kamerdata (sinds 12 dec 2026): position papers, verslagen, initiatiefnota's, AMvB's, petities en
+"""Losse documentsoorten bij de Kamerdata (agent_docs/pipeline/documenten.md): position papers, verslagen, initiatiefnota's, AMvB's, petities en
 de dinsdagen in de plenaire zaal. Elke functie haalt één soort op en geeft een lijst; fetch_tk.py schrijft die naar data/tk/."""
 import json
 import re

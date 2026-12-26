@@ -5,6 +5,7 @@ Statische site zonder build-stap (`index.html`, `assets/`), gevoed door een Pyth
 over de open data van de Tweede Kamer. GitHub Pages publiceert `main`.
 
 <kritiek>
+- Antwoord Tobias in de taal van zijn laatste bericht (Nederlands of Engels), in gewone woorden. De docs zijn Nederlands, `DESIGN.md` en de delen "Ontwerp" Engels; hou dat per bestand zo.
 - Alle inhoud op de site is Nederlands. Alle fracties krijgen gelijk gewicht; neutraal, geen eigen oordeel.
 - Geen gedachtestreepjes (em dashes) in teksten; gebruik haakjes of puntkomma's.
 - Alleen desktop: ontwerp en controleer niets voor telefoonbreedte.
@@ -19,14 +20,15 @@ over de open data van de Tweede Kamer. GitHub Pages publiceert `main`.
 </kritiek>
 
 Meer detail, automatisch geladen in de submap:
-- `pipeline/CLAUDE.md`: welke data de pipeline ophaalt en waarom (sectoren, moties, stukken, teksten).
+- `pipeline/CLAUDE.md`: wat voor de hele pipeline geldt (sectoren, relevantiepoort) en welk bestand in `agent_docs/pipeline/` je per bron eerst leest.
 - `assets/CLAUDE.md`: wat voor alle pagina's geldt (kop, tabelpatroon, documentweergave, adressen) en welk bestand in `agent_docs/paginas/` je per pagina eerst leest.
 
 Naslag (lees bij de taak):
 - `agent_docs/samenvatten.md`: debatten samenvatten met gehoord.de en het formaat van `data/debatten.json`.
-- `agent_docs/uitstoot-grafiek.md`: het blok "Wat Nederland uitstoot" (`assets/milieu.js`).
+- `agent_docs/uitstoot-grafiek.md`: de grafiek "Hoe staan we ervoor?" op `#uitstoot` en klein op Overzicht (`assets/milieu.js`).
 - `agent_docs/zoekfunctie.md`: zoekindex en resultatenpagina (`assets/zoek.js`).
 - `agent_docs/elk-uur.md`: hoe cron-job.org de Action elk uur start.
+- `agent_docs/worktree.md`: werken in een eigen worktree, met voorbeeldserver en opruimen.
 - `agent_docs/rapporten.md`: criteria en werkwijze voor de pagina Rapporten en de kolom "Rapport?" op Kamerbrieven.
 
 ## Samen met andere chats
@@ -35,9 +37,33 @@ Vaak werken meer chats tegelijk in deze map, en de Action commit elk uur op `mai
 - `git pull --rebase` voordat je begint en vlak voordat je pusht. Weigert git door wijzigingen van een andere chat: `git pull --rebase --autostash`.
 - Kijk vooraf met `git status` wat er al openstaat; dat is van een andere chat of van Tobias. Niet meecommitten, niet terugdraaien.
 - Zet alleen je eigen bestanden klaar, met naam (nooit `git add -A` of `git commit -a`).
-- Een grote wijziging (meerdere pagina's, of langer dan een uur werk) doe je in een eigen worktree en branch; voeg die samen met `main` zodra ze klaar en gecontroleerd is.
+- Een grote wijziging (meerdere pagina's, of langer dan een uur werk) doe je in een eigen worktree, zie `agent_docs/worktree.md`.
 - Conflict in de `?v=`-regels van `index.html`: neem de versie van `main` en draai `node pipeline/versie.js`. Conflict in `data/tk/`: neem de versie van `main`.
 - `plan-*.md` zijn voorstellen, geen beschrijving van de site: lees ze alleen als Tobias ernaar vraagt. Is een plan gebouwd, zet de afspraken in de docs en haal het plan weg.
+
+## Klaar is
+
+Een wijziging is pas klaar als dit is gedaan, in deze volgorde:
+1. Alle tests goed (zie Commando's); bij een wijziging in `assets/` eerst `node pipeline/versie.js`.
+2. Zichtbaar op de site: zelf bekeken in Chrome, met een screenshot; de console zonder nieuwe fouten.
+3. De docs kloppen weer (zie hieronder), in dezelfde commit.
+4. Bij code: `/ponytail-review` op de diff.
+5. `git pull --rebase`, commit en push naar `main`, zonder te vragen, tenzij Tobias anders zegt.
+6. In het antwoord: wat er is veranderd, en wat niet is gedaan of niet is gecontroleerd.
+
+## Waar leg je iets vast
+
+| Wat | Waar |
+|---|---|
+| Ontwerp voor de hele site (maat, kleur, knop) | `DESIGN.md` |
+| Lijsten, tabellen, uitgeklapte rijen, documentvenster | `agent_docs/paginas/tabellen.md` |
+| Hoe één pagina werkt of eruitziet | haar bestand in `agent_docs/paginas/` |
+| Welke data binnenkomt en waarom | `agent_docs/pipeline/`; de selectie zelf in `pipeline/config.json` |
+| Iets wat Tobias weg wil en niet terug | "Bewust weg" hieronder |
+| Nieuw bestand, of een andere taak ervoor | `agent_docs/bestanden.md` |
+| Geparkeerd idee of voorkeur van Tobias zonder regel voor de site | geheugen, niet de repo |
+
+Schrijf de regel zoals hij nu is, op één plek, zonder datum of wat het eerst was (dat staat in git); "(Tobias)" erachter als het zijn keuze is. Pas een oude regel aan in plaats van er een onder te zetten.
 
 ## Commando's
 
@@ -51,12 +77,11 @@ Vaak werken meer chats tegelijk in deze map, en de Action commit elk uur op `mai
 | Agendafeed `data/agenda.ics` | `node pipeline/maak_ics.js` |
 | Onderwerpen in het `<noscript>`-blok van `index.html` | `node pipeline/noscript.js` |
 | Versies `?v=<hash>` in `index.html` (na elke wijziging in `assets/`) | `node pipeline/versie.js` |
-| Alle tests (zoeken, ontwerp volgens DESIGN.md, regels van de site, selectie, pipeline; geen netwerk) | `node tests/zoektest.js && node tests/ontwerptest.js && node tests/regelstest.js && python3 tests/verzoektest.py && python3 tests/pipelinetest.py` |
+| Alle tests (zoeken, ontwerp volgens DESIGN.md, regels van de site, selectie, pipeline, docs; geen netwerk) | `node tests/zoektest.js && node tests/ontwerptest.js && node tests/regelstest.js && python3 tests/verzoektest.py && python3 tests/pipelinetest.py && python3 tests/docstest.py` |
 | Aantal items zonder onderwerp | `node pipeline/noscript.js --zonder` |
 | Site lokaal (poort 8765) | `preview_start` met naam `site` (`.claude/launch.json`) |
 
-De Action `.github/workflows/update.yml` draait op werkdagen elk uur van 8 tot 19 (gestart door cron-job.org, zie `agent_docs/elk-uur.md`; GitHub-schema 05:17 en 17:17 UTC als vangnet) `fetch_tk.py`,
-`maak_ics.js`, `woorden.js`, `wetteksten.js`, `noscript.js` en `versie.js`, en commit `data/tk`, `data/agenda.ics` en `index.html`.
+De Action `.github/workflows/update.yml` haalt op werkdagen elk uur de Kamerdata op en commit `data/tk`, `data/agenda.ics` en `index.html` (tijden, start en token: `agent_docs/elk-uur.md`).
 De Action `.github/workflows/controle.yml` draait op werkdagen `controle.py` (data te oud of gekrompen, tests, openstaand werk, namen die bij geen Kamerlid horen, agenda, dode links) en werkt
 het GitHub-issue met label `controle` bij; bij een alarm wordt de run rood en stuurt GitHub een mail.
 `fetch_tk.py` heeft `pypdf` nodig (voorlopige teksten uit pdf).
@@ -96,7 +121,7 @@ die periode voorbij is (`eigenAgenda()` in `tags.js`). `controle.py` meldt items
 - Vanilla JS zonder build-stap of framework; SVG zonder grafiekbibliotheek. Python 3.12 met de standaardbibliotheek (plus `pypdf`).
 - Elk JS-bestand zit in een wrapper met lokale helpers (`const esc = (s) => …`). Hergebruik die; app.js heeft een eigen `esc`.
 - Lijstpagina's volgen één tabelpatroon (`tabelPagina()`/`bindTabel()` met een definitie per pagina); filters, zoekterm
-  en volgorde staan in de URL. Zie `assets/CLAUDE.md` en DESIGN.md, "Tables".
+  en volgorde staan in de URL. Zie `assets/CLAUDE.md`, "Tabelpatroon".
 - Ontwerpwaarden alleen als tokens uit `assets/style.css`; geen inline `style=""`.
 - Links naar documenten gaan naar tweedekamer.nl (`MRTags.tkUrl`), nooit naar `downloads/document` (dat slaat het bestand op).
 - Teksten op de site: datums als `11 nov 2026`, cijfers in Nederlandse notatie (DESIGN.md, Rules, Typography 7).
@@ -106,9 +131,7 @@ die periode voorbij is (`eigenAgenda()` in `tags.js`). `controle.py` meldt items
 **Altijd**
 - Schrijf toe aan de spreker ("volgens PRO") wat geen geverifieerd feit is.
 - Controleer elke URL voordat je hem toevoegt aan `data/agenda.json` of `data/achtergrond.json`.
-- Draai `node pipeline/versie.js` en `node tests/ontwerptest.js` voor elke commit die iets in `assets/` wijzigt.
-- Commit en push naar `main` na elke afgeronde, gecontroleerde wijziging, zonder te vragen, tenzij Tobias anders zegt.
-  Neem `.Rhistory` en `.claude/` niet mee, ook niet `.claude/skills/` (uit de repo sinds 17 dec 2026, Tobias).
+- `.claude/` blijft uit de repo, ook `.claude/skills/` (Tobias).
 - Vindt Tobias iets niet dat er wel is: voeg een synoniem toe in `data/zoeksynoniemen.json` en/of een regel in `tests/zoektest.js`.
 
 **Eerst vragen**
@@ -151,7 +174,7 @@ die periode voorbij is (`eigenAgenda()` in `tags.js`). `controle.py` meldt items
 
 ## Skills
 
-- **ponytail** (niveau full) geldt voor al het codewerk; de plugin laadt de regels zelf. Draai `/ponytail-review` op de diff voordat je zegt dat een wijziging klaar is.
+- **ponytail** (niveau full) geldt voor al het codewerk; de plugin laadt de regels zelf. Na elke wijziging: `/ponytail-review` (zie "Klaar is").
   Hele repo nakijken: `/ponytail-audit`; wat is uitgesteld (`shortcut:`): `/ponytail-debt`.
 - **graphify**, alleen voor code (`assets/*.js`, `pipeline/`, `tests/`): zoek "waar zit X" en verbanden eerst met `graphify query "<vraag>"`, `graphify path "A" "B"` of
   `graphify explain "X"`, en lees dan alleen de aangewezen regels. Regels in de docs en DESIGN.md: grep en Read. Inhoud van de data: de JSON (`python3 -c` of `jq`).

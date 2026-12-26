@@ -1,4 +1,4 @@
-/* MilieuRadar: het tabelpatroon van de lijstpagina's (DESIGN.md, "Tables") en de werkbalk met zoekveld en filters, ook op Agenda.
+/* MilieuRadar: het tabelpatroon van de lijstpagina's (agent_docs/paginas/tabellen.md) en de werkbalk met zoekveld en filters, ook op Agenda.
    Een pagina is een definitie: { tab, titel, voet, hint, rijen(), filters, kolommen, datum, sleutel, zoektekst, detail, knopLabel, eenheid, gedeeld };
    tab is het adres, titel, voet en hint zijn de paginatitel, de regel onder de tabel en de tekst in het zoekveld, detail geeft de inhoud van de uitgeklapte rij.
    tabelPagina(def, ...) geeft { html, bind } voor de router in app.js. Filters en zoekterm staan in de URL. Laadt na kern.js en document.js. */

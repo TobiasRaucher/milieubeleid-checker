@@ -34,7 +34,8 @@ TERUG_DAGEN = 30       # zo ver kijken we terug voor debatten zonder samenvattin
 BRON_DAGEN = 120       # zo lang geldt een gecontroleerde bron van een eigen mijlpaal
 CONSULTATIE_DAGEN = 7  # zo lang staat een nieuwe consultatie die niet is gekozen in het issue
 TESTS = [["node", "tests/zoektest.js"], ["node", "tests/ontwerptest.js"], ["node", "tests/regelstest.js"],
-         [sys.executable, "tests/verzoektest.py"], [sys.executable, "tests/pipelinetest.py"]]
+         [sys.executable, "tests/verzoektest.py"], [sys.executable, "tests/pipelinetest.py"],
+         [sys.executable, "tests/docstest.py"]]
 
 
 def lees(pad):

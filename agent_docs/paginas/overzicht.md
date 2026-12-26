@@ -4,12 +4,11 @@ Geldt naast `assets/CLAUDE.md` (kop, tabelpatroon, documentweergave, adressen) e
 
 ## Overzicht (`#overzicht`)
 
-- Volgorde: korte uitleg (`OV_INTRO`: de `h1` van de pagina, 45/500, en één alinea 18/400 in ink-2 met links naar Wetsvoorstellen,
-  Moties, Debatten en Kamerbrieven; tekst gekozen door Tobias op 26 dec 2026, niet herschrijven zonder te vragen), dan Net binnen (breed, links) en Komt eraan (smal, rechts) met dezelfde onderrand, dan (sinds 23 nov 2026 onderaan)
-  "Hoe staan we er voor?" als kop met kaart (`milieu.js`, zie `agent_docs/uitstoot-grafiek.md`).
-- Komt eraan: de eerstvolgende plenaire stemming (`komendeStemming()`): aantal moties en amendementen zonder uitslag
-  met een stemmingsdatum vanaf vandaag, als link naar die dag op de Agenda; dan agendaregels tot 15, op datum en tijd (`agendaKey()`; de stemming op haar begintijd, zonder tijd achteraan haar dag), na het tekenen ingekort tot de kaart niet langer is dan Net binnen (`passKomtEraan()`). Op een themapagina alleen die van het
-  thema; geen stemming gepland, dan geen regel.
+- Volgorde: bovenaan `OV_INTRO` (de `h1` van de pagina en één alinea met links naar Wetsvoorstellen, Moties, Debatten en Kamerbrieven; tekst van Tobias, 26 dec 2026, niet
+  herschrijven zonder te vragen) met rechts ernaast "Hoe staan we ervoor?" klein (`MI_MINI`, één link naar `#uitstoot`), daaronder Net binnen (breed, links) en Komt eraan (smal, rechts) met dezelfde onderrand (`ovOnder()`).
+  De volledige grafiek staat op `#uitstoot` (`uitstoot()` in `app.js`, `milieu.js`; zie `agent_docs/uitstoot-grafiek.md`).
+- Komt eraan (`S.regels.komend()` in `regels.js`, `komtEraan()` in `agenda.js`): agendaregels tot 15 op datum en tijd, met per dag één regel voor de plenaire stemmingen (`stemItems()`: het aantal moties en amendementen
+  zonder uitslag, als link naar die dag op de Agenda); na het tekenen ingekort tot de lijst niet langer is dan Net binnen (`passKomtEraan()`). Op een themapagina alleen die van het thema.
 - Net binnen (`S.regels.netBinnen(vandaag, slug)` in `regels.js` kiest, groepeert en ordent; `netBinnenHtml()` in `app.js` tekent met `NET_HTML` per soort): de 10 nieuwste items in één chronologische lijst: stukken (`datum`), stemmingen over moties en
   amendementen (`stemtelling.datum`) en wetgeving (`gestartOp`). Alleen ISO-datums op de dag nauwkeurig en niet in de
   toekomst; binnen één dag gaat Wetgeving voor Stemming voor Ingediend voor Stuk.
@@ -29,3 +28,13 @@ Geldt naast `assets/CLAUDE.md` (kop, tabelpatroon, documentweergave, adressen) e
   hele breedte en de labels uit `GRENS_LABEL` (`NIEUW_VANAF`, `grensIndex()`); geen lijn als er niets nieuws is.
 - Elk item volgt de regelopbouw (DESIGN.md, Rules, Typography 6): links de soort in een vaste kolom (`soortKol(soortTag())`, 22 dec 2026; een antwoord op Kamervragen heet daar "Antwoord"), rechts de
   titel met eronder één regel: datum, ministerie, indiener zonder voorletters, Voor/Tegen of Kamerstuk. Voorletters in titels weg (`zonderVoorletters`).
+
+## Ontwerp (vult `DESIGN.md` aan)
+
+- Order: the row `.ov-top` with the intro left and the small chart "Hoe staan we ervoor?" right (`.mi-mini`, a link to `#uitstoot`), 48 below it `.ov-onder` with Net binnen left and Komt eraan right. Both rows are 3fr and 2fr from 1000px, 48 apart, and stack in that order below that.
+- Intro (`.ov-intro`): one `h1` (`.ov-lead`, 40/600 ink) and one paragraph (`.ov-uitleg`, 20/28 muted) with links, 16 between. No accent or frame.
+- The two lists have no card edge, no shadow and no background: a head (`.kaartkop`, 24/600 ink) with a 2px forest line 8 under it, rows with hairlines, and the kaartvoet at the bottom. Both stretch to one bottom edge.
+- The first row of Komt eraan is the next plenary vote when one is planned (`S.regels.stemItems()`): `Stemmingen`, "n moties en n amendementen" as the title, linking to that day on Agenda (opened); no red and no Eerstvolgend badge. Komt eraan leaves out meetings of today whose end time has passed (`komendNu()`), is filled up to 15 rows and then trimmed after drawing (`passKomtEraan()`) until it is no longer than Net binnen.
+- Under the last Net binnen row, `li.nognieuw` counts what is still new but did not fit: one button right-aligned, "Nog 8 nieuw sinds woensdag 2 dec 2026: 5 Kamerbrieven, 3 Kamervragen" at 13 muted with the 16px chevron right of the text (`.klapknop.nogknop`), under a 1px `--line` across the card. A click expands the list in place with those rows (already drawn, hidden; `li[data-extra]`) and turns the chevron; opened the button reads "Inklappen" (Tobias); the text has no links (Tobias). The Komt eraan card is cut to the height of Net binnen (`passKomtEraan()`); its footer is only "Volledige agenda" (Tobias: no count, no link to requested debates). The Net binnen footer on Overzicht: "Alle documenten:" in muted text, then the four Documenten columns as buttons.
+- The theme switcher has only the parts of the theme page; the Agenda for a theme is the footer button of Komt eraan ("Agenda voor dit thema"; the switcher link "Agenda →" left it, because a link that leaves the page does not belong in a switcher).
+- A Net binnen row follows the row rule (Rules, Typography 6): the type on the left ("Kamerbrief"; an answer to Kamervragen reads "Antwoord"), the title, and one meta line: ministry, indiener as surname plus fractie with c.s. (same `indienerKort` as the Moties table), `Voor X / Tegen Y`, the Kamerstuk number (with its title for a stuk). Komt eraan uses the same rows: type with the time under it, title, commissie. Names in titles lose their initials after "het lid" or "de leden". Ministries are written in full ("aan Binnenlandse Zaken en Koninkrijksrelaties", without "Ministerie van"), never as KGG or BZK (Tobias: no abbreviations that not everyone knows; EU, PFAS and NAVO may stay short); texts from the Kamer keep their own wording. A row "n moties ingediend" or "n amendementen ingediend" opens (Tobias): the title is a button (`.klapknop`, weight 500, 16px chevron on the right, rotating 180°) and the row expands with the Agenda accordion (`.klap .body-wrap`, `--d-lang`) into the `.motielijst` of those motions (status, title as a link to its opened row, indiener) and a link "Bekijk alle n in de tabel".
