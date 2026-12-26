@@ -326,8 +326,8 @@ ontbreekt; voetnoten in een kaartje bij het cijfer; vanaf 3 tussenkoppen een inh
 
 ## Overzicht (`#overzicht`)
 
-- Volgorde: korte uitleg (`OV_INTRO`: de `h1` van de pagina, 45/500, en één alinea 18/400 in ink-2 met links naar Onderwerpen, Dossiers,
-  Agenda en de documentpagina's; tekst van Tobias, niet herschrijven zonder te vragen), dan Net binnen (breed, links) en Komt eraan (smal, rechts) met dezelfde onderrand, dan (sinds 23 nov 2026 onderaan)
+- Volgorde: korte uitleg (`OV_INTRO`: de `h1` van de pagina, 45/500, en één alinea 18/400 in ink-2 met links naar Wetsvoorstellen,
+  Moties, Debatten en Kamerbrieven; tekst gekozen door Tobias op 26 dec 2026, niet herschrijven zonder te vragen), dan Net binnen (breed, links) en Komt eraan (smal, rechts) met dezelfde onderrand, dan (sinds 23 nov 2026 onderaan)
   "Hoe staan we er voor?" als kop met kaart (`milieu.js`, zie `agent_docs/uitstoot-grafiek.md`).
 - Komt eraan: de eerstvolgende plenaire stemming (`komendeStemming()`): aantal moties en amendementen zonder uitslag
   met een stemmingsdatum vanaf vandaag, als link naar die dag op de Agenda; dan agendaregels tot 15, op datum en tijd (`agendaKey()`; de stemming op haar begintijd, zonder tijd achteraan haar dag), na het tekenen ingekort tot de kaart niet langer is dan Net binnen (`passKomtEraan()`). Op een themapagina alleen die van het
