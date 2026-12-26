@@ -5,8 +5,8 @@ Geldt naast `assets/CLAUDE.md` (kop, tabelpatroon, documentweergave, adressen) e
 ## Overzicht (`#overzicht`)
 
 - Volgorde: bovenaan een groen vlak (`.ov-top`) met links `OV_INTRO` (de `h1` van de pagina op twee regels, "Nederlandse" begint de tweede, en één alinea zonder links; tekst van Tobias, 26 dec 2026, niet
-  herschrijven zonder te vragen) en rechts `OV_WEG`: twee grote knoppen Agenda en Onderwerpen met elk een korte uitleg en daaronder Documenten als lage balk (Tobias), daaronder Net binnen (breed, links) en Komt eraan (smal, rechts) met dezelfde onderrand (`ovOnder()`).
-  De knop Documenten opent onder zich dezelfde vier kolommen als het menu in de kop (`docKolommen()`, `bindMenu()`), alleen met een klik of pijl omlaag, niet bij aanwijzen.
+  herschrijven zonder te vragen) en rechts twee grote knoppen Agenda en Onderwerpen met elk een korte uitleg, dan over de volle breedte vier kleinere knoppen, één per groep van Documenten (`OV_WEG`; Tobias), daaronder Net binnen (breed, links) en Komt eraan (smal, rechts) met dezelfde onderrand (`ovOnder()`).
+  De naam van een groep komt uit `KOLOMMEN`; de knop opent dezelfde pagina als de knop onder Net binnen (Wetsvoorstellen, Kamerbrieven, Kamervragen, Rapporten), met de andere pagina's van de groep als tabs. In de kop blijft Documenten één menu: zes volle namen passen daar niet (Tobias).
 - Het menu in de kop is verborgen zolang er iets van het groene vlak onder de kop zichtbaar is en komt pas als het hele vlak voorbij is (Tobias): klasse `opening` op `<html>`, `zetOpening()` in `app.js`;
   een regel script bovenin `index.html` zet hem al voor het laden, anders licht het menu even op.
 - De kleine grafiek "Hoe staan we ervoor?" staat niet meer op Overzicht (Tobias); de volledige staat op `#uitstoot` (`uitstoot()` in `app.js`, `milieu.js`; zie `agent_docs/uitstoot-grafiek.md`), voorlopig bereikbaar via de footer tot Tobias een andere plek kiest.

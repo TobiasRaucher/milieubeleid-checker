@@ -181,7 +181,7 @@ nav.tabs:not(.glij) > a.active { background: var(--card); }
 .tab-lijst { position: absolute; z-index: 2; top: calc(100% + 8px); left: 0; width: max-content; display: grid; grid-template-columns: repeat(4, max-content); gap: 8px 16px; align-items: start; padding: 8px; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-card); box-shadow: var(--schaduw-3); transform-origin: top left; opacity: 0; visibility: hidden; transform: translateY(-4px) scale(0.98); transition: opacity var(--d-kort) var(--ease), transform var(--d-kort) var(--ease), visibility 0s linear var(--d-kort); }
 @media (max-width: 959px) { .tab-lijst { grid-template-columns: repeat(2, max-content); } } /* vier kolommen (817) passen dan niet, en ook een dicht menu maakt de pagina breder (22 dec 2026) */
 .tab-lijst::before { content: ""; position: absolute; left: 0; right: 0; top: -16px; height: 16px; } /* brug: hover valt niet weg tussen knop en menu */
-.tab-menu:is(:hover:not(.dicht), .open) .tab-lijst, .ov-doc.open .tab-lijst, .tab-lijst:focus-within { opacity: 1; visibility: visible; transform: none; transition: opacity var(--d-kort) var(--ease), transform var(--d-kort) var(--ease), visibility 0s; }
+.tab-menu:is(:hover:not(.dicht), .open) .tab-lijst, .tab-lijst:focus-within { opacity: 1; visibility: visible; transform: none; transition: opacity var(--d-kort) var(--ease), transform var(--d-kort) var(--ease), visibility 0s; }
 .tab-menu:is(:hover:not(.dicht), .open) .chev { transform: rotate(180deg); }
 .tab-menu:hover:not(.dicht, .open) :is(.tab-lijst, .chev) { transition-delay: 100ms; } /* alleen openen bij aanwijzen wacht even: langs het menu bewegen opent het niet (Tobias, 19 nov 2026) */
 /* vier kolommen naast elkaar, kop klein en grijs, daaronder al zijn pagina's; geen vakjes (Tobias, 11 dec 2026, batch 8; kolommen 13 dec 2026) */
@@ -235,18 +235,16 @@ h3.groepkop { display: flex; align-items: center; gap: 8px; margin: 48px 0 16px;
 @media (min-width: 1280px) { .ov-lead { font-size: var(--t-56); line-height: 64px; letter-spacing: var(--sp-56); } }
 .ov-uitleg { margin: var(--ruimte-kop) 0 0; font-size: var(--t-20); letter-spacing: var(--sp-20); line-height: 28px; text-wrap: pretty; }
 .ov-weg { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-24); margin: 0; padding: 0; }
-.ov-weg > li { position: relative; }
-.ov-weg > li > :is(a, button) { display: flex; flex-direction: column; width: 100%; height: 100%; padding: var(--s-24); border: 0; border-radius: var(--r-control); background: var(--card); color: var(--accent); font: inherit; line-height: 24px; text-align: left; text-decoration: none; cursor: pointer; transition: transform var(--d-kort) var(--ease); }
-.ov-weg > li > :is(a, button):focus-visible { outline-color: var(--card); }
+.ov-weg > li > a { display: flex; flex-direction: column; width: 100%; height: 100%; padding: var(--s-24); border: 0; border-radius: var(--r-control); background: var(--card); color: var(--accent); font: inherit; line-height: 24px; text-align: left; text-decoration: none; cursor: pointer; transition: transform var(--d-kort) var(--ease); }
+.ov-weg > li > a:focus-visible { outline-color: var(--card); }
 .ov-weg b { display: flex; align-items: center; justify-content: space-between; gap: var(--s-8); font-size: var(--t-20); font-weight: 500; letter-spacing: var(--sp-20); line-height: 28px; }
-.ov-weg > li > :is(a, button):hover b { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
-.ov-weg > li > :is(a, button) > span { color: var(--muted); }
-/* Documenten: een lage balk over de volle breedte onder de twee grote knoppen, naam en uitleg op één regel */
-.ov-weg > .ov-doc { grid-column: 1 / -1; }
-.ov-weg > .ov-doc > button { flex-direction: row; align-items: baseline; gap: var(--s-16); padding: var(--s-16) var(--s-24); }
-.ov-doc > button > .ico { align-self: center; margin-left: auto; transition: transform var(--d-lang) var(--ease); }
-.ov-doc.open > button > .ico { transform: rotate(180deg); }
-.ov-doc .tab-lijst { left: auto; right: 0; transform-origin: top right; }
+.ov-weg > li > a:hover b { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.ov-weg > li > a > span { color: var(--muted); }
+/* de vier groepen van Documenten: één rij onder de titel en de grote knoppen, kleiner en lager */
+.ov-weg.klein { grid-column: 1 / -1; }
+@media (min-width: 1160px) { .ov-weg.klein { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.ov-weg.klein > li > a { padding: var(--s-16); font-size: var(--t-13); line-height: 18px; }
+.ov-weg.klein b { font-size: var(--t-16); letter-spacing: 0; line-height: 24px; }
 .mi-sectie { margin-top: var(--ruimte-kop); }
 
 .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--r-card); padding: var(--kaart-pad); transition: border-color var(--d-kort) var(--ease); }

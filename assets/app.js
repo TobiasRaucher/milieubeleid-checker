@@ -13,7 +13,7 @@
   // pagina's per familie (assets/moties.js, wetgeving.js, documenten.js, achtergrond.js) en de gedeelde tabelhelpers (assets/tabel.js)
   const { DEFS, FV_SOORT, SO_SOORT, VRAAG_PAGINAS, vraagPaginaVoor, vragenstellerKort } = window.MRDocumenten;
   const { wetgeving } = window.MRWetgeving;
-  const { KOLOMMEN, hashQuery, kolomPagina, kruimel, tabelPagina } = window.MRTabel;
+  const { KOLOMMEN, hashQuery, kolomPagina, kolomVan, kruimel, tabelPagina } = window.MRTabel;
   const { ingediendNaam, moties } = window.MRMoties;
   const { achtergrondDef, achtergrondPagina } = window.MRAchtergrond;
   const { onderwerpZin } = window.MRKern;
@@ -106,9 +106,8 @@
     _gekozen = nu;
   }).observe($("#view"), { childList: true, subtree: true });
 
-  // de vier kolommen van Documenten: in de kop en onder de knop in de opening van Overzicht (id: de koppen hebben elk een eigen id)
-  const docKolommen = (id) => KOLOMMEN.map((k, i) => `<div class="tab-kolom" role="group" aria-labelledby="${id}${i}"><p class="tab-groepkop" id="${id}${i}">${esc(k.naam)}</p>${k.paginas.map(([r, t]) => `<a href="#${r}" data-sub="${r}">${esc(t)}</a>`).join("")}</div>`).join("");
-  $("#docmenu").innerHTML = docKolommen("kol");
+  // de vier kolommen van Documenten in de kop
+  $("#docmenu").innerHTML = KOLOMMEN.map((k, i) => `<div class="tab-kolom" role="group" aria-labelledby="kol${i}"><p class="tab-groepkop" id="kol${i}">${esc(k.naam)}</p>${k.paginas.map(([r, t]) => `<a href="#${r}" data-sub="${r}">${esc(t)}</a>`).join("")}</div>`).join("");
 
   // Documenten-menu: open met klik, Enter, spatie of pijl omlaag (in de kop ook bij hover, CSS); Escape, klik buiten of een keuze sluit het
   function bindMenu(menu) {
@@ -433,18 +432,19 @@
   }
   const OV_INTRO = `<header><h1 class="ov-lead">Volg, begrijp en beïnvloed het <br>Nederlandse milieubeleid.</h1>
       <p class="ov-uitleg">Van internetconsultatie tot Staatsblad: milieuradar brengt wetten, moties, debatten en Kamerbrieven samen, zodat je ziet wat er speelt en wanneer je invloed kunt uitoefenen.</p></header>`;
-  // de keuzes uit het menu als knoppen: Agenda en Onderwerpen groot, Documenten als balk eronder; een pijl gaat naar een pagina, het pijltje omlaag opent de lijst
+  // Agenda en Onderwerpen als grote knoppen naast de titel, daaronder in één rij de vier groepen van Documenten, kleiner (Tobias); een groep opent dezelfde pagina als onder Net binnen
   const wegTekst = (naam, uitleg) => `<b>${naam}${ico("pijlrechts")}</b><span>${uitleg}</span>`;
   const OV_WEG = `<ul class="ov-weg">
         <li><a href="#agenda">${wegTekst("Agenda", "Debatten, stemmingen en consultaties die eraan komen")}</a></li>
         <li><a href="#onderwerpen">${wegTekst("Onderwerpen", "Alles over een thema, zoals stikstof, of per Kamerdossier")}</a></li>
-        <li class="ov-doc"><button type="button" aria-expanded="false" aria-controls="ovdocmenu"><b>Documenten</b><span>Wetten, moties en meer</span>${ico("chevron")}</button><div class="tab-lijst" id="ovdocmenu">${docKolommen("ovkol")}</div></li>
-      </ul>`;
+      </ul>
+      <ul class="ov-weg klein">${[["wetgeving", "Wetsvoorstellen, moties, consultaties"], ["brieven", "Kamerbrieven, plannen, begrotingen"], ["vragen", "Kamervragen, Kamerleden"], ["rapporten", "Rapporten, rechtspraak, EU-wetgeving"]]
+        .map(([r, uitleg]) => `<li><a href="#${r}">${wegTekst(kolomVan(r).naam, uitleg)}</a></li>`).join("")}</ul>`;
   function overzicht() {
     return { html: `
       <div class="ov-top">${OV_INTRO}${OV_WEG}</div>
       ${ovOnder("", "ov", `<span class="muted">Alle documenten:</span><a class="knop licht" href="#wetgeving">Wetgevingsproces</a><a class="knop licht" href="#brieven">Vanuit het kabinet</a><a class="knop licht" href="#vragen">Vanuit de Kamer</a><a class="knop licht" href="#rapporten">Achtergrond en inbreng</a>`,
-        `<a class="knop licht" href="#agenda">Volledige agenda</a>`)}`, bind: () => bindMenu($(".ov-doc")) };
+        `<a class="knop licht" href="#agenda">Volledige agenda</a>`)}` };
   }
   // de volledige grafiek, zoals hij tot 11 dec 2026 onderaan Overzicht stond
   function uitstoot() {
