@@ -415,7 +415,7 @@
   const ovOnder = (slug, id, voetBinnen, voetKomt, keuze) => `<div class="ov-onder${slug ? " thema-ov" : ""}">
         <section aria-labelledby="${id}-binnen"><div class="card"><div class="kaartkop"><h2 id="${id}-binnen">Net binnen</h2></div><ul class="list dagen">
           ${netBinnenHtml(slug, keuze)}
-        </ul><div class="kaartvoet">${voetBinnen}</div></div></section>
+        </ul>${voetBinnen && `<div class="kaartvoet">${voetBinnen}</div>`}</div></section>
         <section aria-labelledby="${id}-komt"><div class="card"><div class="kaartkop"><h2 id="${id}-komt">Komt eraan</h2></div><ul class="list dagen">
           ${komtEraan(slug, keuze)}
         </ul><div class="kaartvoet">${voetKomt}</div></div></section>
@@ -432,7 +432,7 @@
   }
   const OV_INTRO = `<header><h1 class="ov-lead">Volg, begrijp en beïnvloed het <br>Nederlandse milieubeleid.</h1>
       <p class="ov-uitleg">Van internetconsultatie tot Staatsblad: milieuradar brengt wetten, moties, debatten en Kamerbrieven samen, zodat je ziet wat er speelt en wanneer je invloed kunt uitoefenen.</p></header>`;
-  // Agenda en Onderwerpen als grote knoppen naast de titel, daaronder in één rij de vier groepen van Documenten, kleiner (Tobias); een groep opent dezelfde pagina als onder Net binnen
+  // Agenda en Onderwerpen als grote knoppen naast de titel, daaronder in één rij de vier groepen van Documenten, kleiner (Tobias); een groep opent dezelfde pagina als op een themapagina
   const wegTekst = (naam, uitleg) => `<b>${naam}${ico("pijlrechts")}</b><span>${uitleg}</span>`;
   const OV_WEG = `<ul class="ov-weg">
         <li><a href="#agenda">${wegTekst("Agenda", "Debatten, stemmingen en consultaties die eraan komen")}</a></li>
@@ -443,8 +443,7 @@
   function overzicht() {
     return { html: `
       <div class="ov-top">${OV_INTRO}${OV_WEG}</div>
-      ${ovOnder("", "ov", `<span class="muted">Alle documenten:</span><a class="knop licht" href="#wetgeving">Wetgevingsproces</a><a class="knop licht" href="#brieven">Vanuit het kabinet</a><a class="knop licht" href="#vragen">Vanuit de Kamer</a><a class="knop licht" href="#rapporten">Achtergrond en inbreng</a>`,
-        `<a class="knop licht" href="#agenda">Volledige agenda</a>`)}` };
+      ${ovOnder("", "ov", "", `<a class="knop licht" href="#agenda">Volledige agenda</a>`)}` };
   }
   // de volledige grafiek, zoals hij tot 11 dec 2026 onderaan Overzicht stond
   function uitstoot() {
