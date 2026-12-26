@@ -416,7 +416,7 @@
         <section aria-labelledby="${id}-binnen"><div class="card"><div class="kaartkop"><h2 id="${id}-binnen">Net binnen</h2></div><ul class="list dagen">
           ${netBinnenHtml(slug, keuze)}
         </ul>${voetBinnen && `<div class="kaartvoet">${voetBinnen}</div>`}</div></section>
-        <section aria-labelledby="${id}-komt"><div class="card"><div class="kaartkop"><h2 id="${id}-komt">Komt eraan</h2></div><ul class="list dagen">
+        <section aria-labelledby="${id}-komt"><div class="card"><div class="kaartkop"><h2 id="${id}-komt">Komt eraan</h2></div><ul class="list komt">
           ${komtEraan(slug, keuze)}
         </ul><div class="kaartvoet">${voetKomt}</div></div></section>
       </div>`;
@@ -427,7 +427,6 @@
       // steeds opnieuw gemeten: een kortere pagina kan verschuiven terwijl er regels weggaan (22 dec 2026)
       const onder = (l) => l.lastElementChild.getBoundingClientRect().bottom;
       while (k.children.length > 1 && onder(k) > onder(b) + 8) k.lastElementChild.remove();
-      while (k.children.length > 1 && k.lastElementChild.matches(".dagkop")) k.lastElementChild.remove(); // geen dagkop zonder regels eronder
     }
   }
   const OV_INTRO = `<header><h1 class="ov-lead">Volg, begrijp en beïnvloed het <br>Nederlandse milieubeleid.</h1>

@@ -51,8 +51,10 @@
   const nuVoorbij = (i, nu = new Date()) => i.datum === VANDAAG && !!SOORTEN[i.soort].klaar?.(i, nu);
   const isVoorbij = (i, nu) => !i.gepland || nuVoorbij(i, nu);
   const komendNu = (keuze) => S.regels.komend(VANDAAG, keuze).filter((i) => !nuVoorbij(i));
-  // met een kop per dag, zoals Net binnen; de regels tonen dan alleen nog de tijd
-  const komtEraan = (slug, keuze) => { let vorige = ""; return komendNu(keuze).slice(0, KOMT_MAX).map((i) => (i.datum === vorige ? "" : `<li class="dagkop">${dagKop(vorige = i.datum)}</li>`) + agendaLi(i, slug)).join("") || `<li class="empty">Niets gepland</li>`; };
+  // de datum in een kolom links, zoals op Agenda: alleen bij de eerste regel van een dag (Tobias)
+  // shortcut: zonder jaartal, dus dubbelzinnig vanaf een jaar vooruit; jaar erbij zodra er zo'n item is
+  const komtDag = (d) => (/^\d{4}-\d{2}-\d{2}$/.test(d) && !/^(Vandaag|Morgen)$/.test(dagKop(d)) ? dagKort(d) : dagKop(d));
+  const komtEraan = (slug, keuze) => komendNu(keuze).slice(0, KOMT_MAX).map((i, n, l) => agendaLi(i, slug, i.datum === l[n - 1]?.datum ? "" : komtDag(i.datum))).join("") || `<li class="empty">Niets gepland</li>`;
   /* ---------- Debatten ---------- */
   const activiteitVan = (d) => actVanNr(d.activiteit);
 
@@ -73,12 +75,15 @@
     return `<li>${stem ? `<div class="stukstem">${stem}</div>` : ""}${open}${esc(st.soort || "Document")}${st.kamerstuk ? ` (${esc(st.kamerstuk)})` : ""}</a>${st.datum ? ` d.d. ${fmtDatum(st.datum)}` : ""}${wie}${onderwerp && !herhaalt ? `: ${esc(onderwerp)}` : ""}${alleMoties ? ` ·&nbsp;<a href="#moties?q=${encodeURIComponent(alleMoties)}" aria-label="Alle moties bij Kamerstuk ${esc(alleMoties)}">Alle&nbsp;moties</a>` : ""}</li>`;
   }
   /* ---------- Agenda ---------- */
+  // regel in Komt eraan: links dag en tijd, rechts onder elkaar de soort, de titel en de commissie (Tobias)
   // een Kameractiviteit of stemming opent op de Agenda (op een themapagina met dat filter); een eigen mijlpaal gaat naar zijn bron
-  function agendaLi(i, slug) {
+  function agendaLi(i, slug, dag) {
+    // "Tweeminutendebat Voedselzekerheid": de soort staat er al boven
+    const naam = esc(i.type === "Tweeminutendebat" ? hoofd(i.titel.replace(/^Tweeminutendebat\s+(?=\S)/, "")) : i.titel);
     const hier = SOORTEN[i.soort].anker?.(i);
-    const titel = hier ? `<a class="ltitel" href="#agenda/${esc(hier)}${slug ? `?onderwerp=${esc(slug)}` : ""}">${esc(i.titel)}</a>`
-      : i.url ? `<a class="ltitel" href="${esc(i.url)}"${i.url.startsWith("#") ? "" : ' target="_blank" rel="noopener"'}>${esc(i.titel)}</a>` : `<span class="ltitel">${esc(i.titel)}</span>`;
-    return `<li>${soortKol(i.soort === "stemming" ? soortTag(i.type) : agendaTypeTag(i.type, soortTekst(i)), i.tijd && tijdTekst(i))}${titel}<div class="regelmeta"><span class="datum">${fmtKort(i.datum)}</span>${wieMeta(i)}${i.soort === "mijlpaal" ? bronSpan(i) : ""}</div></li>`;
+    const titel = hier ? `<a class="ltitel" href="#agenda/${esc(hier)}${slug ? `?onderwerp=${esc(slug)}` : ""}">${naam}</a>`
+      : i.url ? `<a class="ltitel" href="${esc(i.url)}"${i.url.startsWith("#") ? "" : ' target="_blank" rel="noopener"'}>${naam}</a>` : `<span class="ltitel">${naam}</span>`;
+    return `<li><div class="datumkol">${dag ? `<span class="dag">${esc(dag)}</span>` : ""}${i.tijd ? `<span>${esc(tijdTekst(i))}</span>` : ""}</div>${i.soort === "stemming" ? soortTag(i.type) : agendaTypeTag(i.type, soortTekst(i))}${titel}<div class="regelmeta">${wieMeta(i)}${i.soort === "mijlpaal" ? bronSpan(i) : ""}</div></li>`;
   }
   const NIET_GESTEMD = "nog niet gestemd";
   const standVan = (z) => { const st = S.regels.stemStand(z, VANDAAG); return st.uitslag ? "" : st.dag || NIET_GESTEMD; };

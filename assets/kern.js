@@ -42,7 +42,7 @@
     const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(d || "");
     return m ? `${+m[3]} ${MAANDEN_KORT[+m[2] - 1]} ${m[1]}` : fmtDatum(d);
   }
-  // kop per dag in Net binnen en Komt eraan (Tobias, 11 dec 2026, UI-plan batch 9): Vandaag, Gisteren, Morgen, anders "Woensdag 9 dec 2026"; een vage datum als "December 2026"
+  // kop per dag in Net binnen (en de namen Vandaag en Morgen in Komt eraan) (Tobias, 11 dec 2026, UI-plan batch 9): Vandaag, Gisteren, Morgen, anders "Woensdag 9 dec 2026"; een vage datum als "December 2026"
   const dagErbij = (n) => { const d = new Date(VANDAAG + "T12:00:00"); d.setDate(d.getDate() + n); return d.toLocaleDateString("sv-SE"); };
   const dagKop = (d) => !/^\d{4}-\d{2}-\d{2}$/.test(d || "") ? hoofd(fmtDatum(d)) : d === VANDAAG ? "Vandaag" : d === dagErbij(-1) ? "Gisteren" : d === dagErbij(1) ? "Morgen"
     : fmtDag(d);
@@ -97,8 +97,8 @@
   const SOORT_PAGINA = { Dossier: "#dossiers", Kamerbrief: "#brieven", Kamervraag: "#vragen", Antwoord: "#vragen", Commissievraag: "#verzoeken", "Schriftelijk overleg": "#debatten?soort=Schriftelijk%20overleg", Motie: "#moties", Amendement: "#amendementen", Wetsvoorstel: "#wetgeving", "Consultatie sluit": "#consultaties", Stemmingen: "#moties",
     Wet: "#wetgeving/wetten", Kabinetsplan: "#kabinetsplannen", Begroting: "#begrotingen", Rapport: "#rapporten", Rechtspraak: "#rechtspraak", "EU-wetgeving": "#eu-wetgeving" };
   const soortTag = (soort, href = SOORT_PAGINA[soort]) => (href ? `<a class="tag" href="${esc(href)}">${esc(soort)}</a>` : `<span class="tag">${esc(soort)}</span>`);
-  // de soort in een vaste kolom links van een regel met verschillende soorten, met de tijd eronder (Tobias, 22 dec 2026)
-  const soortKol = (tag, tijd = "") => `<div class="soortkol">${tag}${tijd ? `<span>${esc(tijd)}</span>` : ""}</div>`;
+  // de soort in een vaste kolom links van een regel met verschillende soorten (Tobias, 22 dec 2026)
+  const soortKol = (tag) => `<div class="soortkol">${tag}</div>`;
 
   // opzoektabel op sleutel, onthouden op de lijst zelf: wordt de data opnieuw geladen, dan is het een andere lijst en bouwt hij opnieuw
   const _per = new WeakMap(), LEEG = new Map();
