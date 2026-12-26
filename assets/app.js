@@ -13,7 +13,7 @@
   // pagina's per familie (assets/moties.js, wetgeving.js, documenten.js, achtergrond.js) en de gedeelde tabelhelpers (assets/tabel.js)
   const { DEFS, FV_SOORT, SO_SOORT, VRAAG_PAGINAS, vraagPaginaVoor, vragenstellerKort } = window.MRDocumenten;
   const { wetgeving } = window.MRWetgeving;
-  const { KOLOMMEN, hashQuery, kolomPagina, kolomVan, kruimel, tabelPagina } = window.MRTabel;
+  const { KOLOMMEN, hashQuery, kolomPagina, kruimel, tabelPagina } = window.MRTabel;
   const { ingediendNaam, moties } = window.MRMoties;
   const { achtergrondDef, achtergrondPagina } = window.MRAchtergrond;
   const { onderwerpZin } = window.MRKern;
@@ -106,8 +106,9 @@
     _gekozen = nu;
   }).observe($("#view"), { childList: true, subtree: true });
 
-  // de vier kolommen van Documenten in de kop
-  $("#docmenu").innerHTML = KOLOMMEN.map((k, i) => `<div class="tab-kolom" role="group" aria-labelledby="kol${i}"><p class="tab-groepkop" id="kol${i}">${esc(k.naam)}</p>${k.paginas.map(([r, t]) => `<a href="#${r}" data-sub="${r}">${esc(t)}</a>`).join("")}</div>`).join("");
+  // de vier kolommen van Documenten, in de kop en onder de knop op Overzicht
+  const docKolommen = (id) => KOLOMMEN.map((k, i) => `<div class="tab-kolom" role="group" aria-labelledby="${id}${i}"><p class="tab-groepkop" id="${id}${i}">${esc(k.naam)}</p>${k.paginas.map(([r, t]) => `<a href="#${r}" data-sub="${r}">${esc(t)}</a>`).join("")}</div>`).join("");
+  $("#docmenu").innerHTML = docKolommen("kol");
 
   // Documenten-menu: open met klik, Enter, spatie of pijl omlaag (in de kop ook bij hover, CSS); Escape, klik buiten of een keuze sluit het
   function bindMenu(menu) {
@@ -431,18 +432,17 @@
   }
   const OV_INTRO = `<header><h1 class="ov-lead">Volg, begrijp en beïnvloed het <br>Nederlandse milieubeleid.</h1>
       <p class="ov-uitleg">Van internetconsultatie tot Staatsblad: milieuradar brengt wetten, moties, debatten en Kamerbrieven samen, zodat je ziet wat er speelt en wanneer je invloed kunt uitoefenen.</p></header>`;
-  // Agenda en Onderwerpen als grote knoppen naast de titel, daaronder in één rij de vier groepen van Documenten, kleiner (Tobias); een groep opent dezelfde pagina als op een themapagina
-  const wegTekst = (naam, uitleg) => `<b>${naam}${ico("pijlrechts")}</b><span>${uitleg}</span>`;
+  // een knop die je ziet indrukken (Tobias): .toets blijft staan met de dikke rand, alleen het witte vlak erin (.dop) beweegt
+  const dop = (naam, uitleg, icoon = "pijlrechts") => `<span class="dop"><b>${naam}</b><span>${uitleg}</span><i>${ico(icoon)}</i></span>`;
   const OV_WEG = `<ul class="ov-weg">
-        <li><a href="#agenda">${wegTekst("Agenda", "Debatten, stemmingen en consultaties die eraan komen")}</a></li>
-        <li><a href="#onderwerpen">${wegTekst("Onderwerpen", "Alles over een thema, zoals stikstof, of per Kamerdossier")}</a></li>
-      </ul>
-      <ul class="ov-weg klein">${[["wetgeving", "Wetsvoorstellen, moties, consultaties"], ["brieven", "Kamerbrieven, plannen, begrotingen"], ["vragen", "Kamervragen, Kamerleden"], ["rapporten", "Rapporten, rechtspraak, EU-wetgeving"]]
-        .map(([r, uitleg]) => `<li><a href="#${r}">${wegTekst(kolomVan(r).naam, uitleg)}</a></li>`).join("")}</ul>`;
+        <li><a class="toets" href="#agenda">${dop("Agenda", "Debatten, stemmingen en consultaties")}</a></li>
+        <li><a class="toets" href="#onderwerpen">${dop("Onderwerpen", "Alles over een thema of Kamerdossier")}</a></li>
+        <li class="ov-doc"><button type="button" class="toets" aria-expanded="false" aria-controls="ovdocmenu">${dop("Documenten", "Wetten, moties, Kamervragen en meer", "chevron")}</button><div class="tab-lijst" id="ovdocmenu">${docKolommen("ovkol")}</div></li>
+      </ul>`;
   function overzicht() {
     return { html: `
       <div class="ov-top">${OV_INTRO}${OV_WEG}</div>
-      ${ovOnder("", "ov", "", `<a class="knop licht" href="#agenda">Volledige agenda</a>`)}` };
+      ${ovOnder("", "ov", "", `<a class="knop licht" href="#agenda">Volledige agenda</a>`)}`, bind: () => bindMenu($(".ov-doc")) };
   }
   // de volledige grafiek, zoals hij tot 11 dec 2026 onderaan Overzicht stond
   function uitstoot() {
@@ -461,7 +461,7 @@
     const sub = (location.hash || "").slice(1).split("?")[0].split("/")[1];
     return sub ? themaDetail(decodeURIComponent(sub)) : `<div class="ondkop"><div class="kop"><h1>Onderwerpen</h1>
       <p>Alles wat de Kamer doet over een thema: debatten, moties, brieven en wat eraan komt.</p></div>
-      <ul class="ov-weg"><li><a href="#dossiers">${wegTekst("Kamerdossiers", "De officiële mappen van de Kamer")}</a></li></ul></div>
+      <ul class="ov-weg"><li><a class="toets" href="#dossiers">${dop("Kamerdossiers", "De officiële mappen van de Kamer")}</a></li></ul></div>
       <div class="themakop"><span>Thema</span><span>Specifieke onderwerpen</span></div>
       <ul class="themalijst">${THEMAS.map(themaKaart).join("")}</ul>`;
   }
