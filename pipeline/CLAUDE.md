@@ -291,4 +291,4 @@ Twee soorten items in één lijst: met `kamerstuk` (de consultatie bij een gevol
   over een zaak die de checker volgt (stuk, commissieverzoek, motie of wet); zonder zulke punten valt de vergadering weg,
   behalve een komende (vandaag of later) van `procedurevergaderingen.komendAltijd` (LVVN, I&W, VRO; sinds 15 dec 2026: de agenda is vaak nog niet gepubliceerd).
 - Genomen besluiten (geen voorstellen) staan ook bij het stuk: `besluiten` in `stukken.json` (`datum`, `activiteit`, `commissie`, `teksten`).
-- Ze worden niet samengevat (root `CLAUDE.md`, stap 2).
+- Ze worden niet samengevat (`agent_docs/bijwerken.md`, stap 2).
