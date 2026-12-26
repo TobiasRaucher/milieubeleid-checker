@@ -6,7 +6,7 @@ Geldt naast de root `CLAUDE.md`. Selectie aanpassen gebeurt in `config.json`, no
 
 - Zeven sectoren: `klimaat-energie`, `water-adaptatie`, `natuur-stikstof-landbouw`, `circulair-vervuiling`, `ruimte-mobiliteit`, `financien`, `europa`.
 - `europa` (sinds 7 dec 2026): alleen activiteiten van de commissie EU met Eurocommissaris Hoekstra en de Raad Algemene Zaken (deregulering, sinds 15 dec 2026); EU-wetten staan op een eigen pagina (`europa.py`).
-  Sectoren bepalen wat de pipeline ophaalt; de site gebruikt thema's (zie `assets/CLAUDE.md`).
+  Sectoren bepalen wat de pipeline ophaalt; de site gebruikt thema's (zie `agent_docs/paginas/onderwerpen.md`).
 - Per sector:
 
 | Sleutel | Waarvoor |

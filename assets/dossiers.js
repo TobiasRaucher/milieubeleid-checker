@@ -1,6 +1,7 @@
 /* MilieuRadar: Dossiers (#dossiers, sinds 15 dec 2026): de tabel met officiële Kamerstukdossiers en de pagina per dossier (#dossiers/<nummer>)
    met dezelfde tabellen als de lijstpagina's. Welke dossiers er zijn: MRTags.dossiers() (via S.regels.dossiers()). Wetsvoorstellen staan
-   op Wetgeving. Laadt na documenten.js, voor app.js; THEMADELEN zijn de onderdelen van een themapagina (app.js). */
+   op Wetgeving. Laadt na documenten.js, voor app.js; THEMADELEN zijn de onderdelen van een themapagina (app.js).
+   Regels per pagina, eerst lezen: agent_docs/paginas/onderwerpen.md. */
 (function () {
   "use strict";
   const { S, deelKnoppen, esc, extLink, fmtKort, lijstBlok, nl, tagChips } = window.MRKern;

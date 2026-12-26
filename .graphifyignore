@@ -1,0 +1,8 @@
+# De graaf is alleen voor code; docs, data en beelden zoek je met grep (CLAUDE.md, "Skills")
+*.md
+*.html
+*.jpg
+*.png
+data/
+assets/vendor/
+.claude/

@@ -9,12 +9,9 @@ over de open data van de Tweede Kamer. GitHub Pages publiceert `main`.
 - Geen gedachtestreepjes (em dashes) in teksten; gebruik haakjes of puntkomma's.
 - Alleen desktop: ontwerp en controleer niets voor telefoonbreedte.
 - Alleen Chrome: test en controleer alleen in Chrome (Tobias, 19 nov 2026); niet in Safari of Firefox.
-- Elke wijziging aan het uiterlijk volgt `DESIGN.md`; dat gaat voor alles, ook voor skills.
-- Nieuwe onderdelen bouw je direct met de maten, lettertypes en klassen uit DESIGN.md, "Standard sizes" (Tobias, 24 nov 2026);
-  kies niets op het oog. Staat het er niet in: neem de rij die er het meest op lijkt, of vraag het en leg het antwoord daar vast.
+- Elke wijziging aan het uiterlijk volgt `DESIGN.md`; dat gaat voor alles, ook voor skills. Maten, letters en klassen komen uit "Standard sizes", niets op het oog.
   Vraagt Tobias een andere maat, pas dan de rij in die tabel aan en voer hem door op alle plekken met hetzelfde onderdeel.
-- Kleur is wit, donkergroen, zwart (Tobias, 24 nov 2026; DESIGN.md, "Colour"): wit is inhoud, zwart is tekst en lijn,
-  bosgroen (`--accent`) is kop, actie of "hier ben je", rood (`--alarm`) is alleen aandacht; enige uitzondering: in de stembalk is voor groen en tegen rood (Tobias, 15 dec 2026). Geen lichtgroen, geen grijze vlakken, geen nieuwe kleuren of tokens zonder te vragen.
+- Kleur is wit, donkergroen, zwart, en rood alleen voor aandacht (DESIGN.md, "Colour"). Geen nieuwe kleuren of tokens zonder te vragen.
 - Zet niets terug wat Tobias heeft laten weghalen (zie "Bewust weg" onder Grenzen) zonder te vragen.
 - Selectie te ruim of te krap: pas `pipeline/config.json` aan, nooit de data in `data/tk/`.
 - Prioriteit: de wijziging van de Klimaatwet na de Klimaatzaak Bonaire. Zolang het wetsvoorstel geen Kamerstuknummer heeft,
@@ -23,7 +20,7 @@ over de open data van de Tweede Kamer. GitHub Pages publiceert `main`.
 
 Meer detail, automatisch geladen in de submap:
 - `pipeline/CLAUDE.md`: welke data de pipeline ophaalt en waarom (sectoren, moties, stukken, teksten).
-- `assets/CLAUDE.md`: pagina's, routes, tabellen en hun functies in `app.js`.
+- `assets/CLAUDE.md`: wat voor alle pagina's geldt (kop, tabelpatroon, documentweergave, adressen) en welk bestand in `agent_docs/paginas/` je per pagina eerst leest.
 
 Naslag (lees bij de taak):
 - `agent_docs/samenvatten.md`: debatten samenvatten met gehoord.de en het formaat van `data/debatten.json`.
@@ -32,29 +29,29 @@ Naslag (lees bij de taak):
 - `agent_docs/elk-uur.md`: hoe cron-job.org de Action elk uur start.
 - `agent_docs/rapporten.md`: criteria en werkwijze voor de pagina Rapporten en de kolom "Rapport?" op Kamerbrieven.
 
+## Samen met andere chats
+
+Vaak werken meer chats tegelijk in deze map, en de Action commit elk uur op `main`.
+- `git pull --rebase` voordat je begint en vlak voordat je pusht. Weigert git door wijzigingen van een andere chat: `git pull --rebase --autostash`.
+- Kijk vooraf met `git status` wat er al openstaat; dat is van een andere chat of van Tobias. Niet meecommitten, niet terugdraaien.
+- Zet alleen je eigen bestanden klaar, met naam (nooit `git add -A` of `git commit -a`).
+- Een grote wijziging (meerdere pagina's, of langer dan een uur werk) doe je in een eigen worktree en branch; voeg die samen met `main` zodra ze klaar en gecontroleerd is.
+- Conflict in de `?v=`-regels van `index.html`: neem de versie van `main` en draai `node pipeline/versie.js`. Conflict in `data/tk/`: neem de versie van `main`.
+- `plan-*.md` zijn voorstellen, geen beschrijving van de site: lees ze alleen als Tobias ernaar vraagt. Is een plan gebouwd, zet de afspraken in de docs en haal het plan weg.
+
 ## Commando's
 
 | Doel | Commando |
 |---|---|
 | Kamerdata ophalen (geen AI) | `python3 pipeline/fetch_tk.py` |
-| Alleen teksten van moties en amendementen | `python3 pipeline/fetch_tk.py --teksten` |
-| Alleen rapporten herkennen aan de inhoud van bijlagen | `python3 pipeline/fetch_tk.py --rapporten` |
-| Alleen toezeggingen | `python3 pipeline/fetch_tk.py --toezeggingen` |
-| Kandidaten: brieven bij openstaande toezeggingen | `python3 pipeline/toezeggingbrieven.py <vanaf JJJJ-MM-DD>` |
-| Kandidaten: zinnen in Kamerbrieven die een mijlpaal aankondigen | `python3 pipeline/mijlpaalkandidaten.py <vanaf JJJJ-MM-DD>` |
+| Alleen één onderdeel ophalen | `python3 pipeline/fetch_tk.py` met `--teksten`, `--rapporten`, `--toezeggingen`, `--europa` of `--begrotingen` |
 | Openstaand werk en alarm (geen AI; zelftest met `--test`) | `python3 pipeline/controle.py <uitvoer.md>` |
-| Alleen lopende voorstellen voor EU-wetten (EUR-Lex) | `python3 pipeline/fetch_tk.py --europa` |
-| Alleen begrotingen (pagina Begrotingen) | `python3 pipeline/fetch_tk.py --begrotingen` |
 | Woorden van de volledige teksten, voor het zoeken (na `fetch_tk.py`) | `node pipeline/woorden.js` |
 | Welke teksten welke relevante wet noemen (na `fetch_tk.py`) | `node pipeline/wetteksten.js` |
 | Agendafeed `data/agenda.ics` | `node pipeline/maak_ics.js` |
 | Onderwerpen in het `<noscript>`-blok van `index.html` | `node pipeline/noscript.js` |
 | Versies `?v=<hash>` in `index.html` (na elke wijziging in `assets/`) | `node pipeline/versie.js` |
-| Zoektest | `node tests/zoektest.js` |
-| Ontwerptest (maten, letters, kleuren volgens DESIGN.md) | `node tests/ontwerptest.js` |
-| Test selectie commissieverzoeken en rapporten | `python3 tests/verzoektest.py` |
-| Test fase en stappen van een wetsvoorstel, moties bij vergaderingen, Agenda en Komt eraan, Kamervragen (`assets/regels.js`) | `node tests/regelstest.js` |
-| Test pipeline-bouwstenen (sectoren, Kamerstuknummers, ministerie, samenvoegen, opnieuw proberen; geen netwerk) | `python3 tests/pipelinetest.py` |
+| Alle tests (zoeken, ontwerp volgens DESIGN.md, regels van de site, selectie, pipeline; geen netwerk) | `node tests/zoektest.js && node tests/ontwerptest.js && node tests/regelstest.js && python3 tests/verzoektest.py && python3 tests/pipelinetest.py` |
 | Aantal items zonder onderwerp | `node pipeline/noscript.js --zonder` |
 | Site lokaal (poort 8765) | `preview_start` met naam `site` (`.claude/launch.json`) |
 
@@ -147,47 +144,21 @@ die periode voorbij is (`eigenAgenda()` in `tags.js`). `controle.py` meldt items
 - Debatten van vóór april 2026 staan niet op gehoord.de; het verslag van de Kamer staat er wel (`data/tk/volledig/<activiteitnummer>.json`).
 - Sleutels in de CBS-tabellen zijn soms met spaties opgevuld: filter met `startswith(...)`, niet met `eq`.
 - De Titel van een motie in de TK-data is de titel van het dossier; zoektermen kijken daarom alleen naar het onderwerp.
-- graphify kent alleen `function`-declaraties: helpers als `const esc = …` (138 in app.js, ook in zoek.js, tags.js,
-  milieu.js) staan niet in de graaf. Zoek die met grep. Verbanden van app.js naar `esc()` in `noscript.js`
-  zijn daardoor fout.
+- graphify kent alleen `function`-declaraties: helpers als `const esc = …` (in alle bestanden van `assets/`) staan niet in de graaf. Zoek die met grep.
+  Verbanden naar `esc()` in `noscript.js` zijn daardoor fout.
 - Zie je een wijziging niet op de site: eerst hard herladen (Cmd+Shift+R); controleer of `versie.js` is gedraaid.
 - `graphify-out/` staat niet in git.
 
-## Skills to use
+## Skills
 
-Use these installed skills whenever the situation fits. You don't need to be asked.
-
-### ponytail: default for all coding work
-- Use ponytail (full level) for every coding task: writing, fixing, refactoring and choosing dependencies.
-- Make the smallest change that fully solves the task. Reuse what's already in the codebase, then the standard library, then dependencies already installed, before writing anything new.
-- Mark any deliberate shortcut with a `shortcut:` comment that says when to come back to it.
-- Before you say a change is done, run `/ponytail-review` on the diff.
-- When asked to review the whole repo or find bloat, use `/ponytail-audit`.
-- When asked what was put off for later, use `/ponytail-debt`.
-
-### graphify: understand the codebase before searching it
-- If `graphify-out/` exists, answer questions about architecture, how files relate, or "where is X" from the graph first (`graphify query`, `graphify path A B`, `graphify explain X`), before you grep or read many files.
-- If `graphify-out/` doesn't exist and the task needs a wide understanding of the codebase, offer to run `/graphify .` first.
-- After big structural changes (new modules, moved files), offer to rebuild the graph.
-- In deze repo (`graphify-out/graph.json`; code in assets/*.js, pipeline/, tests/, de Action, plus CLAUDE.md, DESIGN.md,
-  README.md en index.html; niet `data/tk/`, `assets/vendor/`, `data/debatten.json`):
-  - Code: eerst `graphify query "<vraag>"`, dan alleen de aangewezen regels lezen. Verband: `graphify path "A" "B"`;
-    één begrip: `graphify explain "ingediendBij"`.
-  - Regels uit CLAUDE.md of DESIGN.md: `graphify query` geeft bestand en regel; lees dan alleen dat stuk met Read en offset.
-  - Inhoud van de data (welke moties, welke debatten): niet de graaf, maar de JSON (`python3 -c` of `jq`).
-  - `graphify-out/GRAPH_REPORT.md` alleen voor een breed overzicht.
-  - Bijwerken: de git-hooks werken de code in de graaf na elke commit, merge en checkout bij (gratis). Binnen een sessie
-    na codewijzigingen: `graphify update .`. Na wijzigingen in CLAUDE.md, DESIGN.md, README.md of index.html:
-    `/graphify --update` (kost tokens). Een volledige herbouw is daarom zelden nodig.
-
-### taste-skill: any frontend or web design work
-- Use `taste-skill:design-taste-frontend` whenever you build, redesign, restyle or polish a page or UI, or when a page looks generic or "AI-made".
-- Follow its checker and finish gate before handing over UI work.
-- In deze repo gaat `DESIGN.md` voor: gebruik de skill als controle, niet voor zijn esthetiek (geen foto's, hero-animaties,
-  shader-effecten of marketingopbouw). Spreken ze elkaar tegen, volg dan DESIGN.md.
-
-### find-skills: when a task needs abilities I don't have
-- If a task needs specialized knowledge that none of the skills above cover, use find-skills to look for an existing skill. Suggest it to me with its install count and source, and don't install anything without my OK.
+- **ponytail** (niveau full) geldt voor al het codewerk; de plugin laadt de regels zelf. Draai `/ponytail-review` op de diff voordat je zegt dat een wijziging klaar is.
+  Hele repo nakijken: `/ponytail-audit`; wat is uitgesteld (`shortcut:`): `/ponytail-debt`.
+- **graphify**, alleen voor code (`assets/*.js`, `pipeline/`, `tests/`): zoek "waar zit X" en verbanden eerst met `graphify query "<vraag>"`, `graphify path "A" "B"` of
+  `graphify explain "X"`, en lees dan alleen de aangewezen regels. Regels in de docs en DESIGN.md: grep en Read. Inhoud van de data: de JSON (`python3 -c` of `jq`).
+  De git-hooks werken de graaf na elke commit gratis bij; binnen een sessie `graphify update .`. Draai geen `/graphify --update`: de docs staan er bewust niet in (`.graphifyignore`).
+- **taste-skill** (`taste-skill:design-taste-frontend`): controle bij het bouwen of herontwerpen van een pagina, niet voor zijn esthetiek (geen foto's, hero-animaties,
+  shader-effecten of marketingopbouw). Spreekt hij DESIGN.md tegen, volg dan DESIGN.md.
+- **find-skills**: als een taak kennis vraagt die geen van deze skills heeft. Stel een skill voor met aantal installaties en bron; installeer niets zonder akkoord.
 
 ## Over-engineering voorkomen
 

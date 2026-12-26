@@ -1,5 +1,6 @@
 /* MilieuRadar: Moties en Amendementen (#moties, #amendementen): de tabel, de pagina per motie of amendement en de uitgeklapte rij (motieDetail, ook op de pagina van een wetsvoorstel).
-   Laadt na tabel.js en document.js, voor wetgeving.js. */
+   Laadt na tabel.js en document.js, voor wetgeving.js.
+   Regels per pagina, eerst lezen: agent_docs/paginas/moties.md. */
 (function () {
   "use strict";
   const { $, APPRECIATIES, detailKader, dossierRegel, lijstBlok, S, VANDAAG, appreciatie, dagKort, eersteIndiener, esc, extLink, fmtKort, hoofd, indienerKort, metDeel, motiesEnAmendementen, vergaderNaam, vervangenDoor, eerdereVersies, versieLink, naamFractie, nl, onderwerpKlein, opsomming, stemStatus, tagChips, telwoord, uitslagPill, wetNr, wetsvoorstellenTK, zaakVanNr } = window.MRKern;

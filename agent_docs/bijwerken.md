@@ -3,7 +3,7 @@
 Bij "werk de checker bij" (of "werk MilieuRadar bij"). De grenzen en de regels voor mijlpalen staan in de root `CLAUDE.md`.
 
 0. Lees het issue: `gh issue list --label controle` (wat staat open, dode links, verlopen agenda-items).
-1. `git pull`, dan `python3 pipeline/fetch_tk.py` `node pipeline/maak_ics.js` , `node pipeline/woorden.js` en `node pipeline/wetteksten.js`. Controleer `data/tk/meta.json` op fouten.
+1. `git pull --rebase`, dan `python3 pipeline/fetch_tk.py`, `node pipeline/maak_ics.js`, `node pipeline/woorden.js`, `node pipeline/wetteksten.js`, `node pipeline/noscript.js` en `node pipeline/versie.js` (dezelfde stappen als de Action). Controleer `data/tk/meta.json` op fouten.
 2. Zoek nieuwe debatten: activiteiten met Status `Uitgevoerd` (relevante soorten) in `data/tk/activiteiten.json`
    die nog niet in `data/debatten.json` staan (koppeling op datum + soort). Sla procedurevergaderingen over.
 3. Vat elk nieuw relevant debat samen volgens `agent_docs/samenvatten.md`. Staan er veel open, meld dan aan Tobias hoeveel.
@@ -27,6 +27,6 @@ Bij "werk de checker bij" (of "werk MilieuRadar bij"). De grenzen en de regels v
    - EU-wetgeving: werk de meldingen onder "EU-wetgeving" in het issue af (nieuwe omzettingsdatum, aangenomen voorstel, nieuw besluit over Nederland, plan nalezen): pas de rij in
      `data/achtergrond.json` aan met datum en artikel uit de wet zelf, of zet de sleutel in `data/niet-relevant.json`. Een wetsvoorstel of AMvB die een EU-wet uitvoert zonder hem in de titel te noemen: nummer in `bij`.
    - Nieuwe KEV (september) of nieuwe ERL: werk `assets/milieu.js` bij (zie `agent_docs/uitstoot-grafiek.md`).
-5. Controleer: JSON-validiteit, `node tests/zoektest.js`, de site lokaal met een screenshot;
+5. Controleer: JSON-validiteit, alle tests (root `CLAUDE.md`, "Commando's"), de site lokaal met een screenshot;
    `node pipeline/versie.js` als er iets in `assets/` is gewijzigd.
 6. Commit en push naar `main`.

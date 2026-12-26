@@ -1,6 +1,7 @@
 /* MilieuRadar: Kamerleden (#kamerleden, sinds 23 dec 2026): de tabel met de 150 leden en de pagina per lid (#kamerleden/<nummer>) met zijn tijdlijn en
    dezelfde tabellen als de lijstpagina's. Wie wat deed: lidWerk(), lidVan() en rolVan() in regels.js. Geen rangorde, geen totaal en geen stemgedrag:
-   de Kamer stemt per fractie. Laadt na documenten.js, voor dossiers.js (de tab op een themapagina) en app.js. */
+   de Kamer stemt per fractie. Laadt na documenten.js, voor dossiers.js (de tab op een themapagina) en app.js.
+   Regels per pagina, eerst lezen: agent_docs/paginas/kamerleden.md. */
 (function () {
   "use strict";
   const { S, deelKnoppen, esc, extLink, fmtKort, lidHref, lijstBlok, nl, tagChips } = window.MRKern;

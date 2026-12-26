@@ -1,4 +1,5 @@
-/* MilieuRadar: leest de JSON-bestanden in data/ en tekent de pagina. Geen build-stap nodig. */
+/* MilieuRadar: leest de JSON-bestanden in data/ en tekent de pagina. Geen build-stap nodig.
+   Regels per pagina, eerst lezen: agent_docs/paginas/overzicht.md en onderwerpen.md. */
 (function () {
   "use strict";
   // gedeelde bouwstenen (assets/kern.js)

@@ -29,7 +29,7 @@ The emissions chart ("Wat Nederland uitstoot", CBS and PBL figures against the l
 
 - Desktop only; nothing is designed or checked at phone width.
 - All content is in Dutch.
-- A GitHub Action (05:17 and 17:17 UTC, working days) fetches the Kamer open data; Tobias asks Claude to "werk de checker bij" for summaries, mijlpalen and fixed documents.
+- A GitHub Action (every hour from 8 to 19 on working days) fetches the Kamer open data; Tobias asks Claude to "werk de checker bij" for summaries, mijlpalen and fixed documents.
 - Users cite the official source: links go to the document pages on tweedekamer.nl, and the Handelingen remain the official record.
 
 ## Capabilities and Constraints
@@ -37,7 +37,7 @@ The emissions chart ("Wat Nederland uitstoot", CBS and PBL figures against the l
 - Static site without a build step (`index.html`, `assets/`), published from `main` by GitHub Pages; data from a Python pipeline over the Tweede Kamer open data (`pipeline/`, `data/tk/`).
 - Pages: Overzicht, Agenda, Onderwerpen (ten themes with 38 tags), Dossiers (official Kamerstukdossiers), and under Documenten four columns: Wetgevingsproces, Vanuit het kabinet, Vanuit de Kamer, Achtergrond en inbreng; site-wide search.
 - Priority subject: the change of the Klimaatwet after the Klimaatzaak Bonaire.
-- Removed on purpose and not to be brought back without asking: see "Bewust weg" in `CLAUDE.md` (hand-made dossiers, Toezeggingen and Per fractie pages, kerncijfers on Overzicht, intro texts above tables, EU documents for now).
+- Removed on purpose and not to be brought back without asking: see "Bewust weg" in `CLAUDE.md` (among others hand-made dossiers, the Per fractie page, kerncijfers on Overzicht and intro texts above tables).
 - Undecided: a signature visual for the site (the Meetlint idea was dropped on 17 Nov 2026).
 
 ## Brand Commitments

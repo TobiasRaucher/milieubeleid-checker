@@ -1,5 +1,6 @@
 /* MilieuRadar: Kabinetsplannen, Begrotingen, Rapporten, Rechtspraak en EU-wetgeving: de tabel per groep, de uitgeklapte rij, en de begrotingscyclus.
-   achtergrondData() leest ook Relevante wetten (wetgeving.js). Laadt na tabel.js en document.js, voor wetgeving.js. */
+   achtergrondData() leest ook Relevante wetten (wetgeving.js). Laadt na tabel.js en document.js, voor wetgeving.js.
+   Regels per pagina, eerst lezen: agent_docs/paginas/achtergrond.md. */
 (function () {
   "use strict";
   const { S, VANDAAG, bronSpan, esc, extLink, fmtKort, hoofd, lijstBlok, motiesEnAmendementen, isVervangen, nl, onderwerpZin, onthoud, stukHref, uniek } = window.MRKern;

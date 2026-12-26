@@ -1,5 +1,6 @@
 /* MilieuRadar: Documentpagina's: Kamervragen, Commissievragen, Kamerbrieven, Debatten, Gesprekken, Position papers, AMvB's, Petities en Initiatiefnota's, elk een definitie
-   voor het tabelpatroon (tabel.js) met zijn uitgeklapte rij. Laadt na tabel.js, document.js en wetgeving.js. */
+   voor het tabelpatroon (tabel.js) met zijn uitgeklapte rij. Laadt na tabel.js, document.js en wetgeving.js.
+   Regels per pagina, eerst lezen: agent_docs/paginas/documenten.md. */
 (function () {
   "use strict";
   const { ANTWOORD_TERMIJN, GEEN_ANTWOORD, TOEZEGGING_STATUS, dagenTot, toezeggingStand, isBrief, vraagRijen: maakVraagRijen } = window.MRRegels;

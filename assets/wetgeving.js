@@ -1,5 +1,6 @@
 /* MilieuRadar: Wetgeving (#wetgeving, #wetgeving/wetten, #wetgeving/<Kamerstuk>, #wetgeving/wetten/<id>): de tabellen Wetsvoorstellen en Relevante wetten, de pagina per wetsvoorstel en per wet.
-   Laadt na achtergrond.js en moties.js. */
+   Laadt na achtergrond.js en moties.js.
+   Regels per pagina, eerst lezen: agent_docs/paginas/wetgeving.md. */
 (function () {
   "use strict";
   const { AFGEDAAN, DICTUM, WET_FASEN, WET_STAPPEN, amvbFase, isVraag, tkPlenair, wetZoeker } = window.MRRegels;

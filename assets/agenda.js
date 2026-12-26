@@ -1,6 +1,7 @@
 /* MilieuRadar: de pagina Agenda (#agenda): een tijdlijn van geplande en uitgevoerde vergaderingen met samenvattingen,
    eigen mijlpalen en plenaire stemmingen; plus "Komt eraan" op de voorpagina en de themapagina's.
-   De items komen uit MRRegels (S.regels.tijdlijn); filters zoals de tabellen (assets/tabel.js). Laadt na tabel.js. */
+   De items komen uit MRRegels (S.regels.tijdlijn); filters zoals de tabellen (assets/tabel.js). Laadt na tabel.js.
+   Regels per pagina, eerst lezen: agent_docs/paginas/agenda.md. */
 (function () {
   "use strict";
   const { S, $, LIJST_LINK, esc, VANDAAG, MAANDEN_KORT, WEEKDAGEN, fmtDatum, fmtKort, dagKop, bronSpan, nl, hoofd, uitslagPill, soortTag, soortKol, meld, download, extLink, zaakVanNr, actVanNr, verslagVan, ppVanId, ppBij, minderBeweging, opsomming, telwoord, gaatOverHtml, stemStatus, tagChips, samStempel, statusPill, onthoud, indienerKort, eersteIndiener, naamFractie, appreciatie, stukHref, dagKort, deelKnoppen, vergaderVerwijzing, videoLink, transcriptVan } = window.MRKern;
