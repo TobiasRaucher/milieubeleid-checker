@@ -15,7 +15,7 @@ Method: unslop by Damir Sokolovsky, [@heydamir](https://x.com/heydamir), CC BY 4
 - **Product.** A Dutch monitor of environmental and climate policy in the Tweede Kamer (laws, moties, debates, ministry letters, agenda), shown next to the measurements that policy answers to, for people who read policy for a living.
 - **Character.** Exact, sober, alert.
 - **World.** The measurement desk: monitoring stations, instrument readouts, CBS, PBL and RIVM tables and typeset Kamerstukken.
-- **Moments.** The emissions chart "Hoe staan we ervoor?" (small on Overzicht, in full on `#uitstoot`): the measured line is the only red, and the targets from the Klimaatwet and the stikstofwet sit next to it as quiet reference lines. Below the forest header the chrome stays quiet around it.
+- **Moments.** The emissions chart "Hoe staan we ervoor?" (on `#uitstoot`, linked from the footer): the measured line is the only red, and the targets from the Klimaatwet and the stikstofwet sit next to it as quiet reference lines. Below the forest header the chrome stays quiet around it.
 - **Signature.** The peildatum stamp: every figure carries its source and date in one mono caption, in one format (`Tweede Kamer open data · stand 11 nov 2026`). Red only ever means past the limit, happening now, or a verworpen outcome in the traffic light.
 
 ## Tokens
@@ -37,6 +37,7 @@ White carries the page, black is text and lines, forest is heads, action and "he
 | Card, menu, chart; text on forest | `--card` | `#ffffff` with a `--line` border |
 | Border and hairline | `--line` | ink at 12% (32% with `prefers-contrast: more`) |
 | Border on hover | `--line-sterk` | ink at 50% |
+| Line on forest (under the bar on Overzicht) | `--line-op-accent` | white at 40% |
 | Edge of search fields (at least 3:1) | `--knop-rand` | `#717b75` |
 | Primary text | `--ink` | `#0e1411` (18.6:1 on white) |
 | Everything that describes: meta, captions, secondary text | `--muted` | `#5f6a64` (5.6:1 on white) |
@@ -44,9 +45,9 @@ White carries the page, black is text and lines, forest is heads, action and "he
 - Greens are only these: forest and its hover `#002e1c`. No pale green and no grey fills.
 - States without a fill: hover on a menu option, card, chip or outlined button is a forest edge; a hovered or open row gets a 4px forest strip on its left; a search match is bold with a forest underline; a switcher track, tag, note or chance block has a `--line` edge.
 - `--accent` `#00452a` (11.1:1 on white). Headings, plain column names and resting row titles stay ink; titles turn forest on hover. The one exception to "green is action" is the dot of aangenomen.
-- The header bar is the only large forest area; the table head and the head row of a card are white with ink text and a 2px forest line under it. Elsewhere forest is limited to main buttons, filters in use, the chosen segment of a switcher (a forest fill with white text) or chart option, and text or borders of second-level buttons. The footer stays white.
+- The header bar and the opening of Overzicht under it are the only large forest areas; the table head and the head row of a card are white with ink text and a 2px forest line under it. Elsewhere forest is limited to main buttons, filters in use, the chosen segment of a switcher (a forest fill with white text) or chart option, and text or borders of second-level buttons. The footer stays white.
 - A focused field gets a 2px forest edge (border plus 1px ring); on the header bar the focus ring is white.
-- The document type and badges are ink everywhere, also in the type column of a mixed list (Tobias: a sudden other colour confuses).
+- The document type in the type column of a mixed list is muted at 400, on every page the same, so the title leads (Tobias); badges are ink.
 
 ### Attention and meaning
 
@@ -60,11 +61,11 @@ White carries the page, black is text and lines, forest is heads, action and "he
 - Families: **DM Sans** (400, 500, 600) for everything; **DM Mono** (400, 500) only for source stamps, chart axes, end labels and reference labels, and Kamerstuk, zaak and document numbers. Dates and times are DM Sans with `tabular-nums`.
 - Type scale (Tobias; six steps of about 1.25, `--t-*`):
   - Text: **20** header tabs, menu rows, card heads and the Agenda day and time; **16** every button, filter, filter menu row (Tobias), switcher and field, row titles, and running text; **13** everything that describes: meta, tails, table cells, chips, tags, badges, quiet buttons, help text, footer, back links; **12** only mono source stamps and chart labels.
-  - Headlines: **40** the Overzicht headline; **32** page titles and key figures; **24** section headings (`h2`). The wordmark (45) is a logo, not text.
-- Line height per size (in px, listed next to the `--t-*` tokens): 12/16, 13/18 or 13/20, 16/24 controls and rows, 16/26 running text, 20/28, 24/30, 32/40, 40/48. A rule that sets 12 or 13 also sets its own line height (22 in a table cell); without one it inherits the 26 of running text (`tests/ontwerptest.js` checks it).
+  - Headlines: **56** the Overzicht headline (Tobias; **40** below 1280); **32** page titles and key figures; **24** section headings (`h2`). The wordmark (45) is a logo, not text.
+- Line height per size (in px, listed next to the `--t-*` tokens): 12/16, 13/18 or 13/20, 16/24 controls and rows, 16/26 running text, 20/28, 24/30, 32/40, 40/48, 56/64. A rule that sets 12 or 13 also sets its own line height (22 in a table cell); without one it inherits the 26 of running text (`tests/ontwerptest.js` checks it).
 - Weights: 400 body, 500 row titles, card heads and figures, 600 headings (`h1` to `h5`) and rare emphasis. Never 700.
 - Heading roles inside content, two only: **group head** 16/600 ink, tracking 0 (`h3.groepkop`, `.zkop`, `.tl-weekkop`, `.debat h4`; `.debat h5` is its 13/600 muted sub-level) and **card head** 20/500 `--sp-20` (`.card > h3`, `.themalijst h2`). Search suggestions (`.zsug-titel`) are row titles: 16.
-- Tracking (tokens `--sp-*`): 0 at 16 and below (also when such text sits inside larger text); `--sp-20` −0.005em; `--sp-24` −0.01em; `--sp-32` −0.02em (titles, key figures); `--sp-40` and `--sp-45` −0.025em (headline, wordmark). The larger the type, the tighter.
+- Tracking (tokens `--sp-*`): 0 at 16 and below (also when such text sits inside larger text); `--sp-20` −0.005em; `--sp-24` −0.01em; `--sp-32` −0.02em (titles, key figures); `--sp-40` and `--sp-45` −0.025em (headline below 1280, wordmark); `--sp-56` −0.03em (headline). The larger the type, the tighter.
 
 ### Spacing
 
@@ -73,31 +74,32 @@ White carries the page, black is text and lines, forest is heads, action and "he
 | Role | Token | Value | Where |
 | --- | --- | --- | --- |
 | Heading to its content | `--ruimte-kop` | 16 | `h1` to what follows, `h2` to its content, headline to intro; a toolbar or its active filters to the table, timeline, cards or tiles under it (every page) |
-| Between blocks on a page | `--ruimte-blok` | 48 | above an `h2`, intro to the Overzicht cards |
-| Header bar to the first thing on a page | `--ruimte-boven` | 48 | page title, back link, Agenda and search toolbars, Overzicht headline, the loading skeleton and the load error |
+| Between blocks on a page | `--ruimte-blok` | 48 | above an `h2`, the green opening to the Overzicht lists |
+| Header bar to the first thing on a page | `--ruimte-boven` | 48 | page title, back link, Agenda and search toolbars and the load error (Overzicht starts with the green opening, against the bar) |
 | Last content to the footer | `--ruimte-onder` | 48 (Tobias) | `main` bottom padding |
 | Inside a card | `--kaart-pad` | 24 | card padding, theme tiles, empty states; card head, footer and the red "nieuw" lines bleed to the edge by the same amount |
 
 Proximity is the rule behind the table: what belongs together (meta and title, headline and intro, a head and its rows) is 4 to 16 apart; distinct blocks are 48 to 64 apart, so the page reads without extra dividers. A heading always has more space above than below.
 
-Containers (desktop only): the page is at most `--breedte` 1440 wide including the side margin `--marge` (32 up to about 1370, 48 up to about 1830, then 64: `clamp(32px, round(down, 3.5vw, 16px), 64px)`). Tables use that full width; running text stops at `--leesbreedte` (66ch). The Overzicht intro is exactly as wide as the Net binnen card under it, so both right edges line up.
+Containers (desktop only): the page is at most `--breedte` 1440 wide including the side margin `--marge` (32 up to about 1370, 48 up to about 1830, then 64: `clamp(32px, round(down, 3.5vw, 16px), 64px)`). Tables use that full width; running text stops at `--leesbreedte` (66ch). The two halves of the Overzicht opening have the columns of Net binnen and Komt eraan under them, so the edges line up.
 
 - Also (Tobias):
-  - The header bar is twice the visible height of "milieuradar" (32, top of the l to the baseline): 64.
+  - The header bar is 72: the logo (48) with 12 above and below.
   - Different text sizes on one line share one baseline (`align-items: baseline`; never center), header bar and Agenda date column included. The page title on a title row (`.kopbalk`) is centred on the text in the switcher, filters and search field next to it: the middle of its x-height on the middle of theirs (Tobias).
   - Text of different sizes that belongs together: the space from baseline to capital is the size of the smaller text (title 15 under meta 13: 13; tail 13: 13; Agenda title 15 over meta 13: 13). The line height already gives most of it, so the CSS margin is only 0 to 4px. Lines of one size, links back and text of another context are outside this rule.
   - A heading always has more space above than below.
   - Shadow is layers of small neutral shadows, never one large one: `--schaduw-1` buttons, fields and switchers, `--schaduw-2` cards with a head row (Net binnen, Komt eraan, the chart), document sheets and the header bar once the page scrolls, `--schaduw-3` everything that floats. Borders stay.
 - Inside controls 4 to 16; list rows 16 apart; groups 16 to 24; above a section head 48; page bottom 96; a paragraph without its own margin 16 above and below.
 - Card padding 24, stat cells 16/24, table cells 16 on every side.
-- Loading skeleton (`.skelet` in `index.html`): the Overzicht order with the same roles: the intro and the small chart side by side (`.ov-top`), then the two lists (`.ov-onder`).
+- Loading skeleton (`.skelet` in `index.html`): the Overzicht order: the green opening (`.ov-top`, only when Overzicht loads), then the two lists (`.ov-onder`).
 
 ### Header, menu and footer
 
-- **Bar.** Solid forest across the full window, 64 tall, sticky. On one row, centred on the bar, 24 apart: logo (48, a white tile with forest bars and the red bar), wordmark (45, white; hidden below 1400), the tabs Overzicht, Agenda, Onderwerpen, Dossiers and Documenten (36 at 20; 8 padding below 1160), and the search field, which takes the width that is left (Tobias): 36 tall, text 16, magnifier inside, `/` keycap, always visible, searches the whole site. The active tab is a white block with forest text; the sliding indicator sits under Documenten on every document page.
+- **Bar.** Solid forest across the full window, 72 tall (12 above and below the logo; Tobias), sticky. On one row, centred on the bar, 24 apart: logo (48, a white tile with forest bars and the red bar), wordmark (45, white; hidden below 1400), the tabs Overzicht, Agenda, Onderwerpen, Dossiers and Documenten (36 at 20; 8 padding below 1160), and the search field, which takes the width that is left (Tobias): 36 tall, text 16, magnifier inside, `/` keycap, always visible, searches the whole site. The active tab is a white block with forest text; the sliding indicator sits under Documenten on every document page.
+- **Bar on Overzicht (Tobias).** As long as any of the green opening shows under the bar, the tabs are hidden (their place stays free, so nothing moves), there is no shadow, and a 2px `--line-op-accent` line across the full window separates bar and opening. The four buttons of the opening take the place of the tabs. Once the opening has scrolled past completely the tabs fade in (`--d-menu`). Below 1400 the wordmark stands in the empty place of the tabs meanwhile. State: the class `opening` on `<html>`, `zetOpening()` in app.js.
 - **Documenten menu** (`.tab-lijst`: `--card`, `--line`, radius 8). Opens on hover, click or arrow down, hangs under the bar with its left edge on the first tab, as wide as its content, 8 padding, 16 between columns. Four columns (Tobias) from `KOLOMMEN` in tabel.js, the only source for names and order: each a `role="group"` with a small grey heading (13/600 `--muted`, 4 16) and its pages as plain rows (36 tall, 20/500 ink, 4 16, no lines); hover is forest and underlined; the current page has a forest stripe on the left and 600.
 - **Column pages.** Every document page has the name of its column as title and the pages of that column as the small switcher on the title row (`kolomPagina()` in tabel.js); all tabs of a column always show, even empty ones (Tobias); one page means no switcher. Debatten and Gesprekken en briefings are not in the menu.
-- **Footer.** White, always at the bottom of the window: "Bijgewerkt: 22 dec 2026 14:21." (13 muted; Tobias), one line of sources, the AI disclaimer and "Over milieuradar".
+- **Footer.** White, always at the bottom of the window: "Bijgewerkt: 22 dec 2026 14:21." (13 muted; Tobias), one line of sources, then "Over milieuradar" and the link to the emissions page `#uitstoot` ("Hoe staan we ervoor? Uitstoot en doelen"), 16 apart.
 
 ### Controls
 
@@ -135,10 +137,11 @@ Every new part is built from this table (and "Controls") without asking; do not 
 | Card | `.card` | | | padding 24, radius 8, 1px `--line`; 24 between cards side by side |
 | Card footer with links | `.card > .kaartvoet` with `.knop.licht` | secondary buttons; under Net binnen and Komt eraan 13/500, the size of "Alle documenten:" next to it, so the foot stays on one line from 1280 (Tobias) | 36 (28 there, 0 8) | 24 above; 1px `--line` across the full card; 8 around, but no side padding without a card, so the first item starts at the line's edge; 8 between buttons there, 16 elsewhere |
 | List row (one pattern for Net binnen, Komt eraan, milestones and search results; Agenda keeps title first with its date and time in a column) | `.list li`, `.zoeklijst li` | left the type column, right the title, 16/500 ink; then one meta line 13/400 muted (date first, then status, ministry, person, Kamerstuk), 2 under the title, no tail under it (Tobias); in search one theme chip plus "+n", all on hover (Tobias: people scan the first words of each line) | | 16 above and below, 1px `--line` between rows; 16 between meta parts |
-| Type column (every list with mixed types: Net binnen, Komt eraan, Tijdlijn, Agenda, Aangevraagd, milestones without a fixed day, search results; not in a table with one type) | `.soortkol`, `soortKol(tag, tijd)` in kern.js | the `.tag` at 16/600 ink (Tobias), on the baseline of the title; in Komt eraan the time under it at 13/18 muted; a longer type wraps ("Kamerbrief, Eerste Kamer") | line 24 | 176 wide (fits "Procedurevergadering"), 16 to the title (Tobias) |
+| Type column (every list with mixed types: Net binnen, Komt eraan, Tijdlijn, Agenda, Aangevraagd, milestones without a fixed day, search results; not in a table with one type) | `.soortkol`, `soortKol(tag, tijd)` in kern.js | the `.tag` at 16/400 muted, so the titles lead (Tobias), on the baseline of the title; in Komt eraan the time under it at 13/18 muted; a longer type wraps ("Kamerbrief, Eerste Kamer") | line 24 | 176 wide (fits "Procedurevergadering"), 16 to the title (Tobias) |
 | Day heading in Net binnen and Komt eraan | `.list li.dagkop`, `dagKop()` in kern.js ("Vandaag", "Gisteren", "Morgen", else "Woensdag 9 dec" (year only outside the current year, also in "Nieuw sinds"); a vague milestone date as "December 2026") | 16/600 ink, like the month row in tables; the rows under it leave out the date (Komt eraan has the time in the type column) | line 26 | 8 above and below (so every heading sits 24 under the line above it, the first one too), 1px `--line` under it (Tobias: the forest line of the block is the only heavy one); no `--line` above the first row under it |
 | Search result groups (Precies dit nummer, Komt eraan, Eerder) | `.zsectie`, `.zkop`, `.zmaand` | no card, like Overzicht: group head 24/600 ink with a 2px forest line 8 under it; month head as the day heading (16/600 ink, `--line`) | | 32 from the count line to the first group, 48 between groups, 16 from the head to the first row |
-| "Hoe staan we ervoor?" on Overzicht | `.mi-mini` in `.ov-top` (Tobias's sketch) | head 24/600 ink with a 2px forest line, like Net binnen; the total greenhouse gas line in red from 1990 to the latest year, a dotted muted line at that year, the Klimaatwet target (climate neutral in 2050) as an ink dot on 0; no value labels; years 1990, latest and 2050 only; the forest line ends exactly at the right edge of the target dot; the arrow (28, stroke 2, forest) in a 40 box, centred in the 64 column between the line end and the card edge, and halfway between the forest line and the grey axis; on hover the box fills forest and the arrow turns white | chart 160 | top right next to the intro, in the Komt eraan column; no card: on hover a card edge (`--line`, `--schaduw-2`, radius 8) appears 16 outside the content, the whole block is one link to `#uitstoot` (the full chart, as it was at the bottom of Overzicht) |
+| Opening of Overzicht (Tobias) | `.ov-top` | headline 56/600, intro 20/28, both `--card` on `--accent`, 16 between | as tall as the buttons plus 24 above and below | against the bar, forest to both window edges; two columns from 1160 (3fr and 2fr, 48 apart), under each other below that |
+| Large button in the opening (Tobias) | `.ov-weg > li > a` or `button` | name 20/500 forest with a 16px icon at the right edge (arrow right: a page; chevron: opens the Documenten list under the button), explanation 16/24 muted under it; on hover the name is underlined | all four equal | two by two on `--card`, radius 8; 24 between the buttons and 24 inside |
 | Filter menu with long names (Type and Commissie on Agenda) | `.facet-menu` | 16/24 ink, count 13 muted, checkbox 16 | row 32 | as wide as the longest name (max 640), so no name wraps (Tobias) |
 | Group label in a filter menu | `p.tab-groepkop` in `.facet-menu` (Type on Agenda) | 13/600 muted | row 28 | 4 16, so its left edge lines up with the checkboxes |
 | Theme and its onderwerpen in the Onderwerp filter of a table | `.facet-menu label.kop` (the theme, a choice for the whole theme) and `label.sub` (its onderwerpen) | as every filter menu row (16/24) | row 32 | the onderwerpen indented 48 on the left (32 more than the theme); 8 above every theme but the first; a theme with one onderwerp shows only the theme (Tobias) |
@@ -161,7 +164,7 @@ Every new part is built from this table (and "Controls") without asking; do not 
 | Vote bar (opened motion, motion page) | `.stembalk` | no text: the counts stand in the headings under it (Tobias) | bar 4 | voor `--good`, tegen `--bad` (Tobias), 2 gap; max 640 wide, as wide as the columns under it; no party colour |
 | Vote per fractie | `.fkolommen`, `.fstemmen` | heading 16/500 ink ("Voor 126", "Tegen 24"), fractie ink with seats muted | | voor left, tegen right (Tobias), columns 32 apart, rows 4 0 with a `--line` under each; alphabetical (equal weight); a fractie that voted both ways stands in both with "(verdeeld)"; "Niet deelgenomen: ..." muted under them |
 | Full text on the page of a debate, Kamervraag or brief | `.vt`, `volledigBlok()` in document.js | `h2` with the search field on its row; source line and count 13 muted; left the speaker, question or answer 16/500 ink with fractie and time 13/18 muted under it; right the text 16/26 ink, a heading inside it 500; a match as in search | | left column 176 as the type column, 16 to the text, text at most `--leesbreedte`; 16 0 per part with a `--line` above, 8 between paragraphs |
-| Header bar | `header.top` | tabs 20, search 16; wordmark 45/600 | 64 (twice the visible wordmark); logo 48, current tab 36, search 36 (fills the rest); all centred | 24 between everything (below 960px the search field moves to its own row when less than 240 is left, and the Documenten menu has two columns; no page scrolls sideways from 640 up) |
+| Header bar | `header.top` | tabs 20, search 16; wordmark 45/600 | 72 (logo with 12 above and below); logo 48, current tab 36, search 36 (fills the rest); all centred | 24 between everything (below 960px the search field moves to its own row when less than 240 is left, and the Documenten menu has two columns; no page scrolls sideways from 640 up) |
 | Source line, AI stamp | `.peil`, `.small.muted` | 12/16 DM Mono, or 13 muted in a chart block | | 8 to the text it is about |
 
 Three rules behind the table:
@@ -191,7 +194,7 @@ lucide, inline SVG through `ico()` in `assets/kern.js` (class `.ico`): **16px, s
 - One curve: `--ease` = `cubic-bezier(0.22, 1, 0.36, 1)`.
 - Durations: `--d-kort` 150ms (hover, press, toggles), `--d-menu` 200ms (menus, tooltips), `--d-lang` 320ms (page entrance, expand, tab indicator).
 - Keyboard: the Documenten button is a disclosure (`aria-expanded`, `aria-controls`, no `aria-haspopup`): Enter, Space or arrow down opens it, arrows move through the pages, Escape closes it; a column filter menu closes when focus leaves it with Tab. In search suggestions the option chosen with the arrow keys has a forest edge and the one under the mouse a `--line-sterk` edge, so two never look chosen. The document viewer shows an empty A4 sheet with "Document laden" where the first page will come, so nothing jumps (Tobias).
-- Press: `scale(0.97)` on everything that looks like a button, also filter options, suggestions and back to top (Tobias); not on text links and rows. Menus rise 4px and fade. Page entrance: 8px rise and fade, only when the tab changes.
+- Press: `scale(0.97)` on everything that looks like a button, also filter options, suggestions and back to top (Tobias); not on text links and rows. Menus rise 4px and fade. Page entrance: 8px rise and fade, only when the tab changes; on Overzicht only the content moves, the green stays put.
 - Leave the way you came: an expanded table row, a filter menu and the document viewer fade out (`--d-kort`/`--d-menu`) instead of vanishing. The document viewer grows from the button that opened it (`scale(0.96)`, `--dv-oorsprong`) and shrinks back there. Exit fades use `@starting-style`/`allow-discrete`; browsers without them close instantly.
 - The Documenten menu opens on hover after 100ms (passing over it does not flash it open); a click, Enter or arrow down opens it at once. Any route change closes it.
 - Transition only color, background, border, opacity and transform, each named.
@@ -216,7 +219,7 @@ The standard list (Tobias). Every change to the look follows it: the sections ab
 
 ### Typography and scale
 
-1. One scale (`--t-*`) with fixed line heights in px; no other size and no unitless line height. 20 header tabs and card heads; 16 row titles, body, buttons, filters, switchers and fields; 13 meta, table cells and chips; 12 mono stamps; 24, 32 and 40 for headings.
+1. One scale (`--t-*`) with fixed line heights in px; no other size and no unitless line height. 20 header tabs and card heads; 16 row titles, body, buttons, filters, switchers and fields; 13 meta, table cells and chips; 12 mono stamps; 24, 32, 40 and 56 for headings.
 2. Weights 400, 500 and 600; never 700. Headings 600. Two heading roles inside content: group head 16/600, card head 20/500.
 3. Tracking (`--sp-*`) only at 20 and up, always with its own size; the larger the type, the tighter.
 4. Text of different sizes on one line shares one baseline (`align-items: baseline`, never centre). The page title is centred on the text in the controls next to it, middle of x-height on middle of x-height (`.kopbalk`; the `h1` has no bottom margin, so its box bottom meets the bottom of the 36 controls: title baseline 9 up plus half of its x-height 8 equals control baseline 13 up plus 4; DM Sans x-height 0.5 em, measured).
@@ -232,11 +235,11 @@ The standard list (Tobias). Every change to the look follows it: the sections ab
 3. No fills: no grey surfaces, no coloured row backgrounds, no gradients, gradient text, glows, coloured shadows, washes or blur. Shadows are the layered `--schaduw-*`.
 4. Text at least 4.5:1 on white (ink 18.6, muted 5.6, `--alarm-tekst` 5.9); `--alarm` and `--warning` never as text. Field edges at least 3:1 (`--knop-rand`).
 5. Status is a dot plus a word in sentence case: the dot carries the colour, the word the meaning and stays ink. No colour or icon per theme, sector or category.
-6. Links are forest with a hairline underline (solid on hover); row titles are ink, document kinds in the type column ink, with an underline on hover.
+6. Links are forest with a hairline underline (solid on hover); row titles are ink, document kinds in the type column muted, with an underline on hover.
 
 ### One focal point per viewport
 
-1. Each screen has one thing that is read first: on a list page the title and its search; on Overzicht the headline, then the two lists, then the chart; on Agenda today and Eerstvolgend; on a record page its emphasis block (next step or vote).
+1. Each screen has one thing that is read first: on a list page the title and its search; on Overzicht the headline, then the four buttons, then the two lists; on Agenda today and Eerstvolgend; on a record page its emphasis block (next step or vote).
 2. One main chart per screen, the largest drawn thing; anything else that shows data is smaller and different in kind (a strip of key figures, a vote bar, a table).
 3. One forest main button (`.knop`) per opened row or block; the rest is `.knop.licht` or a text link.
 4. Red once or twice per screen. Never three signals for one fact: no stripes on the left of cards, no double rings, no filled badges or pills.
@@ -251,7 +254,7 @@ The standard list (Tobias). Every change to the look follows it: the sections ab
 4. Motion only on colour, background, border, opacity and transform, each named, with `--ease` and a `--d-*` duration. The summary accordion and the tab indicator are the only size animations. No `transition: all`, no looping or bouncy motion, no hover scale on cards, no number counting up. `prefers-reduced-motion` stops movement and transitions.
 5. Leave the way you came: menus, opened rows and the document viewer fade or shrink back to where they came from.
 6. Past is quieter than coming: past rows have muted titles and past days a grey date. A meeting whose end time has passed counts as past (grey, in Geweest, out of Komt eraan) even while the Kamer still lists it as Gepland.
-7. Icons are lucide through `ico()`, 16px, stroke 1.5. No emoji or Unicode glyphs as icons, no arrows appended to link or button text.
+7. Icons are lucide through `ico()`, 16px, stroke 1.5. No emoji or Unicode glyphs as icons, no arrows appended to link or button text, except on the four large buttons of the Overzicht opening (Tobias).
 
 ### Low-friction navigation
 

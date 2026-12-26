@@ -2,7 +2,7 @@
 
 Vanilla JS en SVG, geen bibliotheek. Het blok gaat alleen over uitstoot die Nederland zelf in de hand heeft, en elke
 weergave toont het doel van de wet die erover gaat. Zes weergaven in twee groepen.
-De volledige grafiek staat op `#uitstoot`; op Overzicht staat alleen een kleine versie die daarheen linkt.
+De grafiek staat op `#uitstoot`, met een link in de footer (Tobias; voorlopig). De kleine versie op Overzicht is weg; de code staat in git (assets/milieu.js, tot 26 dec 2026).
 
 ## Opbouw (sinds 18 nov 2026)
 

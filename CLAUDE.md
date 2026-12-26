@@ -25,7 +25,7 @@ Meer detail, automatisch geladen in de submap:
 
 Naslag (lees bij de taak):
 - `agent_docs/samenvatten.md`: debatten samenvatten met gehoord.de en het formaat van `data/debatten.json`.
-- `agent_docs/uitstoot-grafiek.md`: de grafiek "Hoe staan we ervoor?" op `#uitstoot` en klein op Overzicht (`assets/milieu.js`).
+- `agent_docs/uitstoot-grafiek.md`: de grafiek "Hoe staan we ervoor?" op `#uitstoot` (`assets/milieu.js`).
 - `agent_docs/zoekfunctie.md`: zoekindex en resultatenpagina (`assets/zoek.js`).
 - `agent_docs/elk-uur.md`: hoe cron-job.org de Action elk uur start.
 - `agent_docs/worktree.md`: werken in een eigen worktree, met voorbeeldserver en opruimen.
@@ -145,7 +145,7 @@ die periode voorbij is (`eigenAgenda()` in `tags.js`). `controle.py` meldt items
   samenvattingen. De officiële Kamerstukdossiers hebben sinds 15 dec 2026, op verzoek, een eigen pagina (`#dossiers`).
 - Pagina's of een tab per commissie (15 dec 2026): de Kamer noemt bij moties, amendementen en Kamervragen geen commissie. Het filter Commissie op Agenda blijft.
 - Pagina Per fractie (de pagina Toezeggingen is sinds 22 dec 2026 terug, op verzoek, onder Documenten, "Vanuit het kabinet"), de abonneerknop van de agendafeed, de algemene sectorfilter.
-- Op Overzicht: CO2-band, kerncijfers, Aandachtsdossier, Laatste samenvattingen, planetaire grenzen, Recente stemmingen
+- Op Overzicht: de kleine grafiek "Hoe staan we ervoor?" (Tobias zoekt er een andere plek voor), CO2-band, kerncijfers, Aandachtsdossier, Laatste samenvattingen, planetaire grenzen, Recente stemmingen
   en Nieuwste stukken als losse blokken (met `fetch_milieu.py`). Zie `agent_docs/uitstoot-grafiek.md` voor wat de grafiek bewust weglaat.
 - Introteksten en ondertitels boven tabellen en op Agenda (ondertitels weer weg sinds 23 nov 2026); tellingen en introtekst op `#onderwerpen`. Uitzondering (Tobias, 17 dec 2026): één ondertitel op `#onderwerpen` en `#dossiers` die het verschil uitlegt en naar de ander linkt.
 - Lichtgroen, overal (sinds 24 nov 2026).

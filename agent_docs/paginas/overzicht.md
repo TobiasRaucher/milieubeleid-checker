@@ -4,9 +4,12 @@ Geldt naast `assets/CLAUDE.md` (kop, tabelpatroon, documentweergave, adressen) e
 
 ## Overzicht (`#overzicht`)
 
-- Volgorde: bovenaan `OV_INTRO` (de `h1` van de pagina en één alinea met links naar Wetsvoorstellen, Moties, Debatten en Kamerbrieven; tekst van Tobias, 26 dec 2026, niet
-  herschrijven zonder te vragen) met rechts ernaast "Hoe staan we ervoor?" klein (`MI_MINI`, één link naar `#uitstoot`), daaronder Net binnen (breed, links) en Komt eraan (smal, rechts) met dezelfde onderrand (`ovOnder()`).
-  De volledige grafiek staat op `#uitstoot` (`uitstoot()` in `app.js`, `milieu.js`; zie `agent_docs/uitstoot-grafiek.md`).
+- Volgorde: bovenaan een groen vlak (`.ov-top`) met links `OV_INTRO` (de `h1` van de pagina op twee regels, "Nederlandse" begint de tweede, en één alinea zonder links; tekst van Tobias, 26 dec 2026, niet
+  herschrijven zonder te vragen) en rechts `OV_WEG`: vier even grote knoppen Agenda, Onderwerpen, Dossiers en Documenten met elk een korte uitleg (Tobias), daaronder Net binnen (breed, links) en Komt eraan (smal, rechts) met dezelfde onderrand (`ovOnder()`).
+  De knop Documenten opent onder zich dezelfde vier kolommen als het menu in de kop (`docKolommen()`, `bindMenu()`), alleen met een klik of pijl omlaag, niet bij aanwijzen.
+- Het menu in de kop is verborgen zolang er iets van het groene vlak onder de kop zichtbaar is en komt pas als het hele vlak voorbij is (Tobias): klasse `opening` op `<html>`, `zetOpening()` in `app.js`;
+  een regel script bovenin `index.html` zet hem al voor het laden, anders licht het menu even op.
+- De kleine grafiek "Hoe staan we ervoor?" staat niet meer op Overzicht (Tobias); de volledige staat op `#uitstoot` (`uitstoot()` in `app.js`, `milieu.js`; zie `agent_docs/uitstoot-grafiek.md`), voorlopig bereikbaar via de footer tot Tobias een andere plek kiest.
 - Komt eraan (`S.regels.komend()` in `regels.js`, `komtEraan()` in `agenda.js`): agendaregels tot 15 op datum en tijd, met per dag één regel voor de plenaire stemmingen (`stemItems()`: het aantal moties en amendementen
   zonder uitslag, als link naar die dag op de Agenda); na het tekenen ingekort tot de lijst niet langer is dan Net binnen (`passKomtEraan()`). Op een themapagina alleen die van het thema.
 - Net binnen (`S.regels.netBinnen(vandaag, slug)` in `regels.js` kiest, groepeert en ordent; `netBinnenHtml()` in `app.js` tekent met `NET_HTML` per soort): de 10 nieuwste items in één chronologische lijst: stukken (`datum`), stemmingen over moties en
@@ -31,8 +34,9 @@ Geldt naast `assets/CLAUDE.md` (kop, tabelpatroon, documentweergave, adressen) e
 
 ## Ontwerp (vult `DESIGN.md` aan)
 
-- Order: the row `.ov-top` with the intro left and the small chart "Hoe staan we ervoor?" right (`.mi-mini`, a link to `#uitstoot`), 48 below it `.ov-onder` with Net binnen left and Komt eraan right. Both rows are 3fr and 2fr from 1000px, 48 apart, and stack in that order below that.
-- Intro (`.ov-intro`): one `h1` (`.ov-lead`, 40/600 ink) and one paragraph (`.ov-uitleg`, 20/28 muted) with links, 16 between. No accent or frame.
+- Order: the green opening `.ov-top` straight under the bar, 48 below it `.ov-onder` with Net binnen left and Komt eraan right. Both rows are 3fr and 2fr, 48 apart (the opening from 1160px, the lists from 1000px), and stack below that. Sizes: DESIGN.md, "Standard sizes".
+- The green runs to both window edges with a `border-image` (one paint, so no seam and no sideways scroll). On entrance only the content of the opening fades in, not the green.
+- In print the green and the buttons are left out and the headline is ink.
 - The two lists have no card edge, no shadow and no background: a head (`.kaartkop`, 24/600 ink) with a 2px forest line 8 under it, rows with hairlines, and the kaartvoet at the bottom. Both stretch to one bottom edge.
 - The first row of Komt eraan is the next plenary vote when one is planned (`S.regels.stemItems()`): `Stemmingen`, "n moties en n amendementen" as the title, linking to that day on Agenda (opened); no red and no Eerstvolgend badge. Komt eraan leaves out meetings of today whose end time has passed (`komendNu()`), is filled up to 15 rows and then trimmed after drawing (`passKomtEraan()`) until it is no longer than Net binnen.
 - Under the last Net binnen row, `li.nognieuw` counts what is still new but did not fit: one button right-aligned, "Nog 8 nieuw sinds woensdag 2 dec 2026: 5 Kamerbrieven, 3 Kamervragen" at 13 muted with the 16px chevron right of the text (`.klapknop.nogknop`), under a 1px `--line` across the card. A click expands the list in place with those rows (already drawn, hidden; `li[data-extra]`) and turns the chevron; opened the button reads "Inklappen" (Tobias); the text has no links (Tobias). The Komt eraan card is cut to the height of Net binnen (`passKomtEraan()`); its footer is only "Volledige agenda" (Tobias: no count, no link to requested debates). The Net binnen footer on Overzicht: "Alle documenten:" in muted text, then the four Documenten columns as buttons.

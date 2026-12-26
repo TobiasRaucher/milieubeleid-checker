@@ -14,10 +14,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=DM+Mono:wght@400;500&display=swap">
-  <link rel="stylesheet" href="assets/style.css?v=989a8a0d">
+  <link rel="stylesheet" href="assets/style.css?v=8e3e3633">
   <noscript><style>.skelet { display: none; }</style></noscript>
 </head>
 <body>
+  <script>if (/^(#overzicht\b.*)?$/.test(location.hash)) document.documentElement.classList.add("opening");</script><!-- Overzicht: het menu in de kop wacht tot na het groene vlak (zetOpening() in app.js) -->
   <a class="skiplink" href="#view">Naar de inhoud</a>
   <header class="top">
     <div class="wrap">
@@ -46,7 +47,7 @@
   <main class="wrap">
     <div id="view" tabindex="-1">
       <div class="skelet" aria-hidden="true">
-        <div class="ov-top"><div class="sk sk-intro"></div><div class="sk sk-intro"></div></div>
+        <div class="ov-top"></div>
         <div class="ov-onder"><div class="sk sk-kaart"></div><div class="sk sk-kaart"></div></div>
       </div>
       <noscript>
@@ -75,7 +76,7 @@
     <div class="wrap">
       <p id="stamp"></p>
       <p>Bronnen: <a href="https://opendata.tweedekamer.nl">Tweede Kamer open data</a>, <a href="https://gehoord.de/beraadslagingen">gehoord.de</a>, <a href="https://berthub.eu/tkconv/">OpenTK</a>, <a href="https://opendata.cbs.nl/statline/#/CBS/nl/dataset/85669NED/table">CBS</a>, <a href="https://www.pbl.nl/publicaties/klimaat-en-energieverkenning-2026">PBL</a> en <a href="https://www.rivm.nl/publicaties/gevolgen-uitspraak-greenpeace-voor-doelbereik">RIVM</a></p>
-      <p><a href="#over">Over milieuradar</a></p>
+      <p><a href="#over">Over milieuradar</a> <a href="#uitstoot">Hoe staan we ervoor? Uitstoot en doelen</a></p>
     </div>
   </footer>
   <button type="button" class="naarboven" id="naarboven" aria-label="Terug naar boven" title="Terug naar boven">
@@ -87,7 +88,7 @@
   <script src="assets/regels.js?v=14327733"></script>
   <script src="assets/ics.js?v=8328275c"></script>
   <script src="assets/zoek.js?v=4d38d9b8"></script>
-  <script src="assets/milieu.js?v=f45cd9cd"></script>
+  <script src="assets/milieu.js?v=6e4ded7a"></script>
   <script src="assets/document.js?v=ac703484"></script>
   <script src="assets/tabel.js?v=678715df"></script>
   <script src="assets/agenda.js?v=1f3b9dca"></script>
@@ -98,6 +99,6 @@
   <script src="assets/documenten.js?v=66d6c2a5"></script>
   <script src="assets/kamerleden.js?v=318524af"></script>
   <script src="assets/dossiers.js?v=759accc3"></script>
-  <script src="assets/app.js?v=79fe674d"></script>
+  <script src="assets/app.js?v=ea1ed1cd"></script>
 </body>
 </html>

@@ -49,6 +49,7 @@
     if (!d.zaken.length && !d.activiteiten.length && !debatten.debatten.length) {
       $("#stamp").textContent = "";
       $("#view").innerHTML = `<div class="card empty laadfout"><h2>De gegevens konden niet worden geladen</h2><p>Controleer je verbinding en probeer het opnieuw.</p><button type="button" class="knop" onclick="location.reload()">Opnieuw proberen</button></div>`;
+      zetOpening(); // het menu in de kop komt terug
       return;
     }
     S.T = window.MRTags.maak(d.tagregels);
@@ -105,28 +106,34 @@
     _gekozen = nu;
   }).observe($("#view"), { childList: true, subtree: true });
 
-  $("#docmenu").innerHTML = KOLOMMEN.map((k, i) => `<div class="tab-kolom" role="group" aria-labelledby="kol${i}"><p class="tab-groepkop" id="kol${i}">${esc(k.naam)}</p>${k.paginas.map(([r, t]) => `<a href="#${r}" data-sub="${r}">${esc(t)}</a>`).join("")}</div>`).join("");
+  // de vier kolommen van Documenten: in de kop en onder de knop in de opening van Overzicht (id: de koppen hebben elk een eigen id)
+  const docKolommen = (id) => KOLOMMEN.map((k, i) => `<div class="tab-kolom" role="group" aria-labelledby="${id}${i}"><p class="tab-groepkop" id="${id}${i}">${esc(k.naam)}</p>${k.paginas.map(([r, t]) => `<a href="#${r}" data-sub="${r}">${esc(t)}</a>`).join("")}</div>`).join("");
+  $("#docmenu").innerHTML = docKolommen("kol");
 
-  // Documenten-menu: open bij hover (CSS) of met klik, Enter, spatie of pijl omlaag; Escape, klik buiten of een keuze sluit het
-  const MENU = $(".tab-menu"), MKNOP = $(".tab-knop"), MITEMS = () => [...MENU.querySelectorAll(".tab-lijst a")];
-  const zetMenu = (open) => { MENU.classList.toggle("open", open); MKNOP.setAttribute("aria-expanded", String(open)); if (!open) MENU.classList.add("dicht"); };
+  // Documenten-menu: open met klik, Enter, spatie of pijl omlaag (in de kop ook bij hover, CSS); Escape, klik buiten of een keuze sluit het
+  function bindMenu(menu) {
+    const knop = menu.querySelector("[aria-expanded]"), lijst = menu.querySelector(".tab-lijst"), items = [...lijst.querySelectorAll("a")];
+    const zet = (open) => { menu.classList.toggle("open", open); knop.setAttribute("aria-expanded", String(open)); if (!open) menu.classList.add("dicht"); };
+    knop.addEventListener("click", () => zet(!menu.classList.contains("open")));
+    menu.addEventListener("keydown", (e) => {
+      const i = items.indexOf(document.activeElement);
+      if (e.key === "Escape") { e.preventDefault(); zet(false); knop.focus(); }
+      else if (e.key === "ArrowDown") { e.preventDefault(); zet(true); items[(i + 1) % items.length].focus(); }
+      else if (e.key === "ArrowUp" && i >= 0) { e.preventDefault(); if (i === 0) knop.focus(); else items[i - 1].focus(); }
+    });
+    menu.addEventListener("focusout", (e) => { if (!menu.contains(e.relatedTarget)) { menu.classList.remove("open"); knop.setAttribute("aria-expanded", "false"); } });
+    lijst.addEventListener("click", (e) => { if (e.target.closest("a")) { zet(false); e.target.closest("a").blur(); } });
+    return zet;
+  }
+  const MENU = $(".tab-menu"), zetMenu = bindMenu(MENU);
   MENU.addEventListener("mouseleave", () => MENU.classList.remove("dicht"));
   MENU.addEventListener("mouseenter", () => { if (!MENU.classList.contains("open")) MENU.classList.remove("dicht"); });
-  MKNOP.addEventListener("click", () => zetMenu(!MENU.classList.contains("open")));
   // "Alle …" boven een detailpagina: kwam je van die lijst, dan terug in de geschiedenis, met filters en scrollpositie (3 dec 2026)
   document.addEventListener("click", (e) => {
     const a = e.target.closest(".terug a[href^='#']");
     if (!a || e.metaKey || e.ctrlKey || e.shiftKey || !_hashVoor) return;
     if (_hashVoor.split("?")[0] === a.getAttribute("href").split("?")[0]) { e.preventDefault(); _klik = false; history.back(); } // geen gewone klik: de scrollpositie komt terug
   });
-  MENU.addEventListener("keydown", (e) => {
-    const items = MITEMS(), i = items.indexOf(document.activeElement);
-    if (e.key === "Escape") { e.preventDefault(); zetMenu(false); MKNOP.focus(); }
-    else if (e.key === "ArrowDown") { e.preventDefault(); zetMenu(true); items[(i + 1) % items.length].focus(); }
-    else if (e.key === "ArrowUp" && i >= 0) { e.preventDefault(); if (i === 0) MKNOP.focus(); else items[i - 1].focus(); }
-  });
-  MENU.addEventListener("focusout", (e) => { if (!MENU.contains(e.relatedTarget)) { MENU.classList.remove("open"); MKNOP.setAttribute("aria-expanded", "false"); } });
-  MENU.querySelector(".tab-lijst").addEventListener("click", (e) => { if (e.target.closest("a")) { zetMenu(false); e.target.closest("a").blur(); } });
   document.addEventListener("click", (e) => { if (!MENU.contains(e.target) && MENU.classList.contains("open")) zetMenu(false); });
 
   // Zoeken in de kop: altijd zichtbaar; zoekt in de hele site ("/" zet de cursor erin, Escape op een leeg veld laat los)
@@ -139,13 +146,20 @@
     document.documentElement.style.setProperty("--kop-h", (vast ? k.offsetHeight : 0) + "px");
   }
   let _rsz = null;
-  window.addEventListener("resize", () => { zetGlij(false); clearTimeout(_rsz); _rsz = setTimeout(() => { zetKopHoogte(); if (window.MRMilieu) MRMilieu.herteken(); }, 80); });
+  window.addEventListener("resize", () => { zetGlij(false); clearTimeout(_rsz); _rsz = setTimeout(() => { zetKopHoogte(); zetOpening(); if (window.MRMilieu) MRMilieu.herteken(); }, 80); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { zetKopHoogte(); zetGlij(false); });
 
   // Terug naar boven: verschijnt pas na flink scrollen
   const BOVEN = $("#naarboven");
   const zetBoven = () => BOVEN.classList.toggle("zichtbaar", window.scrollY > Math.max(900, window.innerHeight * 1.2));
   window.addEventListener("scroll", zetBoven, { passive: true });
+  // Zolang het groene vlak van Overzicht onder de kop zichtbaar is, staan de keuzes daar en is het menu in de kop verborgen (Tobias);
+  // index.html zet de klasse al voor het laden, zodat het menu niet even oplicht
+  function zetOpening() {
+    const vlak = $("#view > .ov-top");
+    document.documentElement.classList.toggle("opening", !!vlak && vlak.getBoundingClientRect().bottom > $("header.top").offsetHeight);
+  }
+  window.addEventListener("scroll", zetOpening, { passive: true });
   BOVEN.addEventListener("click", () => { window.scrollTo({ top: 0, behavior: minderBeweging() ? "auto" : "smooth" }); $("#view").focus({ preventScroll: true }); });
 
   // Sneltoets "/" zet de cursor in het zoekveld
@@ -273,7 +287,7 @@
     }
     _vorigPad = pad; _hashVoor = _hashNu; _hashNu = location.hash;
     _klik = false;
-    zetBoven();
+    zetBoven(); zetOpening();
     if (bind) bind();
     passKomtEraan(); document.fonts.ready.then(passKomtEraan); // na het laden van DM Sans veranderen de regelhoogtes
     if (!pagina.eigenPad && sub) { const t = document.getElementById(sub); if (t) { if (t.tagName === "DETAILS") t.open = true; if (t.classList.contains("debat")) t.classList.add("open"); t.scrollIntoView({ behavior: "smooth", block: "start" }); } }
@@ -417,16 +431,21 @@
       while (k.children.length > 1 && k.lastElementChild.matches(".dagkop")) k.lastElementChild.remove(); // geen dagkop zonder regels eronder
     }
   }
-  const OV_INTRO = `<header class="ov-intro"><h1 class="ov-lead">Volg, begrijp en beïnvloed het Nederlandse milieubeleid.</h1>
-      <p class="ov-uitleg">Van internetconsultatie tot Staatsblad: milieuradar brengt <a href="#wetgeving">wetten</a>, <a href="#moties">moties</a>, <a href="#debatten">debatten</a> en <a href="#brieven">Kamerbrieven</a> samen, zodat je ziet wat er speelt en wanneer je invloed kunt uitoefenen.</p></header>`;
-  // "Hoe staan we ervoor?" rechtsboven, boven Komt eraan: klein, zonder kaart, het hele blok is een link naar #uitstoot (Tobias, 11 dec 2026, batch 11)
-  const MI_MINI = `<a class="mi-mini" href="#uitstoot" aria-label="Hoe staan we ervoor? Bekijk de uitstoot en de doelen">
-        <h2 class="mi-mini-kop">Hoe staan we ervoor?</h2><div class="mi-mini-plek"><div class="sk sk-kaart"></div></div><span class="mi-mini-pijl">${ico("pijlrechts")}</span></a>`;
+  const OV_INTRO = `<header><h1 class="ov-lead">Volg, begrijp en beïnvloed het <br>Nederlandse milieubeleid.</h1>
+      <p class="ov-uitleg">Van internetconsultatie tot Staatsblad: milieuradar brengt wetten, moties, debatten en Kamerbrieven samen, zodat je ziet wat er speelt en wanneer je invloed kunt uitoefenen.</p></header>`;
+  // de vier keuzes uit het menu als grote knoppen; een pijl gaat naar een pagina, het pijltje omlaag opent de lijst
+  const wegTekst = (naam, uitleg, icoon) => `<b>${naam}${ico(icoon)}</b><span>${uitleg}</span>`;
+  const OV_WEG = `<ul class="ov-weg">
+        <li><a href="#agenda">${wegTekst("Agenda", "Debatten, stemmingen en consultaties", "pijlrechts")}</a></li>
+        <li><a href="#onderwerpen">${wegTekst("Onderwerpen", "Alles over een thema, zoals stikstof", "pijlrechts")}</a></li>
+        <li><a href="#dossiers">${wegTekst("Dossiers", "De mappen van de Kamer, per plan of begroting", "pijlrechts")}</a></li>
+        <li class="ov-doc"><button type="button" aria-expanded="false" aria-controls="ovdocmenu">${wegTekst("Documenten", "Wetten, moties, Kamervragen en meer", "chevron")}</button><div class="tab-lijst" id="ovdocmenu">${docKolommen("ovkol")}</div></li>
+      </ul>`;
   function overzicht() {
     return { html: `
-      <div class="ov-top">${OV_INTRO}${window.MRMilieu ? MI_MINI : ""}</div>
+      <div class="ov-top">${OV_INTRO}${OV_WEG}</div>
       ${ovOnder("", "ov", `<span class="muted">Alle documenten:</span><a class="knop licht" href="#wetgeving">Wetgevingsproces</a><a class="knop licht" href="#brieven">Vanuit het kabinet</a><a class="knop licht" href="#vragen">Vanuit de Kamer</a><a class="knop licht" href="#rapporten">Achtergrond en inbreng</a>`,
-        `<a class="knop licht" href="#agenda">Volledige agenda</a>`)}`, bind: () => window.MRMilieu && MRMilieu.vul() };
+        `<a class="knop licht" href="#agenda">Volledige agenda</a>`)}`, bind: () => bindMenu($(".ov-doc")) };
   }
   // de volledige grafiek, zoals hij tot 11 dec 2026 onderaan Overzicht stond
   function uitstoot() {
