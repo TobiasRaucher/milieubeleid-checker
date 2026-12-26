@@ -593,6 +593,11 @@ for (const z of wetten) if (!toegestaan.has(M.wetStatus(z))) { fout++; console.l
   const tabellen = [data.zaken.filter((z) => z.soort === "Amendement"), data.zaken.filter((z) => z.soort === "Motie"), stukken.filter(R.isBrief), R.vraagRijen(stukken, [], "2026-12-15")];
   for (const d of ds.values()) { const n = tabellen.flat().filter((x) => T.inDossier(x, d.nr)).length; if (!d.wet && n !== d.aantal) uit.push(`${d.nr}: ${n} in de tabellen, ${d.aantal} geteld`); }
   is(uit, [], "dossiers compleet en aantallen gelijk");
+  // onderwerpen van een dossier: alles van titel en bestanden telt voor het filter; een rij toont die van de titel of van een kwart van de bestanden
+  const kern = T.maak({ tags: { stikstof: { trefwoorden: ["stikstof"] }, mest: { trefwoorden: ["mest"] }, water: { trefwoorden: ["water"] } } });
+  const brief = (id, titel) => ({ id, soort: "Brief regering", titel, onderwerp: titel, dossiers: k(1) }), d5 = { stukken: ["mest", "mest", "mest", "mest", "stikstof"].map((x, i) => brief("D" + i, x)) };
+  const dt = T.tagsVoor(kern, d5), rij = { nr: "1", titel: "Water", officieel: "Water" };
+  is([dt.dossier(rij), dt.alle.dossier(rij).filter((x) => ["stikstof", "mest", "water"].includes(x)).sort()], [["mest", "water"], ["mest", "stikstof", "water"]], "onderwerpen van een dossier uit titel en bestanden");
 }
 
 console.log(fout ? `regelstest: ${fout} fout(en)` : `regelstest: goed (${wetten.length} wetsvoorstellen)`);

@@ -142,12 +142,12 @@ die periode voorbij is (`eigenAgenda()` in `tags.js`). `controle.py` meldt items
 
 **Bewust weg** (op verzoek van Tobias; data blijft soms bestaan)
 - Zelfgemaakte dossiers (sinds 13 nov 2026): geen eigen dossierindeling, -filters, -labels of -kaarten, en geen `dossiers`-veld in
-  samenvattingen. De officiële Kamerstukdossiers hebben sinds 15 dec 2026, op verzoek, een eigen pagina (`#dossiers`).
+  samenvattingen. De officiële Kamerstukdossiers staan, op verzoek, op `#dossiers` (Kamerdossiers, onder Onderwerpen).
 - Pagina's of een tab per commissie (15 dec 2026): de Kamer noemt bij moties, amendementen en Kamervragen geen commissie. Het filter Commissie op Agenda blijft.
 - Pagina Per fractie (de pagina Toezeggingen is sinds 22 dec 2026 terug, op verzoek, onder Documenten, "Vanuit het kabinet"), de abonneerknop van de agendafeed, de algemene sectorfilter.
 - Op Overzicht: de kleine grafiek "Hoe staan we ervoor?" (Tobias zoekt er een andere plek voor), CO2-band, kerncijfers, Aandachtsdossier, Laatste samenvattingen, planetaire grenzen, Recente stemmingen
   en Nieuwste stukken als losse blokken (met `fetch_milieu.py`). Zie `agent_docs/uitstoot-grafiek.md` voor wat de grafiek bewust weglaat.
-- Introteksten en ondertitels boven tabellen en op Agenda (ondertitels weer weg sinds 23 nov 2026); tellingen en introtekst op `#onderwerpen`. Uitzondering (Tobias, 17 dec 2026): één ondertitel op `#onderwerpen` en `#dossiers` die het verschil uitlegt en naar de ander linkt.
+- Introteksten en ondertitels boven tabellen en op Agenda (ondertitels weer weg sinds 23 nov 2026); tellingen en introtekst op `#onderwerpen`. Uitzondering (Tobias): één ondertitel op `#onderwerpen` en `#dossiers` die uitlegt wat er staat.
 - Lichtgroen, overal (sinds 24 nov 2026).
 - Grijze vlakken en het roze vlak onder de uitstootlijn (sinds 23 nov 2026).
 - Het label "Nieuw" op `#onderwerpen` (sinds 23 nov 2026).

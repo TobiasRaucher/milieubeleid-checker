@@ -348,7 +348,7 @@
 
   /* ---------- Dossiers ----------
      De officiële Kamerstukdossiers van alle zaken en stukken op de site, per nummer met toevoeging ("21501-08"): titel, aantal bestanden
-     en de laatste dag met activiteit. wet: het dossier van een wetsvoorstel; dat staat onder Wetgeving en niet op de pagina Dossiers. */
+     en de laatste dag met activiteit. wet: het dossier van een wetsvoorstel; dat staat onder Wetgeving en niet op de pagina Kamerdossiers. */
   // de Eerste Kamer schrijft "37020 XIV", de Tweede Kamer 37020 met toevoeging XIV
   const dossierNr = (d) => kamerstuk(d).replace(/\s+/g, "-");
   // "Vaststelling van de begrotingsstaten van het Ministerie van X (XXIII) voor het jaar 2027" -> "Begroting X 2027"; de rest houdt zijn officiële titel
@@ -434,15 +434,27 @@
   function tagsVoor(T, data) {
     const ds = dossierTekst;
     const onderwerpen = (a) => ((a && a.agendapunten) || []).map((ap) => ap.onderwerp);
-    let actPerNr = null, stukPerZaak = null;
+    let actPerNr = null, stukPerZaak = null, perDossier = null;
     const act = (nr) => (actPerNr ||= new Map((data.activiteiten || []).map((a) => [a.Nummer, a]))).get(nr);
     const V = {
       zaak: onthoud((z) => T.voorstel(korteTitel(z), [], ds(z)), (z) => z.nummer),
       stuk: onthoud((x) => T.voorstel(stukTitel(x), [], ds(x)), (x) => x.id),
       verzoek: onthoud((v) => T.voorstel(verzoekTitel(v), []), (v) => v.id),
       agenda: (i) => T.voorstel(i.titel, []),
-      // een Kamerstukdossier zelf (dossiers()), niet de onderwerpen van al zijn bestanden
-      dossier: onthoud((d) => T.voorstel(d.titel, [], [`${d.nr} ${d.officieel}`]), (d) => d.nr),
+      // een Kamerstukdossier (dossiers()): alle onderwerpen van zijn titel en zijn bestanden; tags (wat een rij toont) alleen die van de titel of van
+      // minstens een kwart van de bestanden, de meest voorkomende eerst
+      dossier: onthoud((d) => {
+        if (!perDossier) {
+          perDossier = new Map();
+          for (const [f, l] of [[V.zaak, data.zaken], [V.stuk, data.stukken]]) for (const x of l || []) for (const nr of new Set((x.dossiers || []).map(dossierNr))) {
+            if (!perDossier.has(nr)) perDossier.set(nr, []);
+            perDossier.get(nr).push(f(x));
+          }
+        }
+        const eigen = T.voorstel(d.titel, [], [`${d.nr} ${d.officieel}`]), l = perDossier.get(d.nr) || [], n = new Map(eigen.tags.map((t) => [t, 0]));
+        for (const v of l) for (const t of v.tags) n.set(t, (n.get(t) || 0) + 1);
+        return { tags: [...n.keys()].filter((t) => eigen.tags.includes(t) || n.get(t) >= l.length / 4).sort((a, b) => n.get(b) - n.get(a)), alle: sorteer([...eigen.alle, ...l.flatMap((v) => v.alle)]) };
+      }, (d) => d.nr),
       // met de hand ingevuld; een thema (sectoroverstijgend) mag ook, maar is geen tag
       achtergrond: (d) => { const l = (d.tags || []).filter((s) => PER_TAG.has(s)); return { tags: sorteer(l.filter((s) => PER_TAG.get(s).thema !== s)), alle: metThemas(l) }; },
       // een procedurevergadering heeft de onderwerpen van de brieven op haar agenda, niet van alle agendapunten bij elkaar

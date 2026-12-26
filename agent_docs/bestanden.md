@@ -52,7 +52,7 @@ Nieuw bestand of een andere taak voor een bestand: werk de rij hier bij.
 | `assets/wetgeving.js` | Pagina's Consultaties, Wetsvoorstellen, Relevante wetten, de pagina per wetsvoorstel en per wet (`window.MRWetgeving`) | |
 | `assets/documenten.js` | Kamervragen, Commissievragen, Kamerbrieven, Debatten, Gesprekken, Position papers, AMvB's, Petities, Woo-besluiten, Initiatiefnota's, Toezeggingen (`window.MRDocumenten`) | |
 | `assets/kamerleden.js` | Pagina Kamerleden en de pagina per Kamerlid (`window.MRKamerleden`) | |
-| `assets/dossiers.js` | Pagina's Dossiers en per Kamerstukdossier; `ONDERDELEN` en `THEMADELEN`, de tabellen in de schakelaar van een dossier en van een thema (`window.MRDossiers`) | |
+| `assets/dossiers.js` | Pagina's Kamerdossiers en per Kamerstukdossier; `ONDERDELEN` en `THEMADELEN`, de tabellen in de schakelaar van een dossier en van een thema (`window.MRDossiers`) | |
 | `assets/document.js` | Documentweergave: pdf en Word in een venster (`docKnop`, `docRegel`, `mlinks`); tekst van moties en amendementen (`tekstBlok`, `vulTeksten`) | |
 | `assets/tags.js` | `THEMAS`, thematoekenning (`tagsVoor`: één bron voor site en zoeken), `MRTags.bronItems`, `tkUrl`, `achtergrond()`; gedeelde helpers (`korteTitel`, `kamerstuk`, `kamerstukLabel`, `stukSoort`, `agendaSleutel`, `eigenAgenda`, `samenvattingPerActiviteit`, `onthoud`, `sortKey`, `achternaam`, `lijstHref`, `motieHref`, `fractie`, `isDebat`, `typeNaam`, `dagNL`) | |
 | `assets/zoek.js` | Zoekindex (MiniSearch); gebruikt `tags.js` en `regels.js` | |

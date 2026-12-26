@@ -1,4 +1,4 @@
-/* MilieuRadar: Dossiers (#dossiers, sinds 15 dec 2026): de tabel met officiële Kamerstukdossiers en de pagina per dossier (#dossiers/<nummer>)
+/* MilieuRadar: Kamerdossiers (#dossiers, onder Onderwerpen): de tabel met officiële Kamerstukdossiers en de pagina per dossier (#dossiers/<nummer>)
    met dezelfde tabellen als de lijstpagina's. Welke dossiers er zijn: MRTags.dossiers() (via S.regels.dossiers()). Wetsvoorstellen staan
    op Wetgeving. Laadt na documenten.js, voor app.js; THEMADELEN zijn de onderdelen van een themapagina (app.js).
    Regels per pagina, eerst lezen: agent_docs/paginas/onderwerpen.md. */
@@ -6,7 +6,7 @@
   "use strict";
   const { S, deelKnoppen, esc, extLink, fmtKort, lijstBlok, nl, tagChips } = window.MRKern;
   const { mlinks } = window.MRDocument;
-  const { ACHTERGROND_PAGINA, OB_DOSSIER, inDossier } = window.MRTags;
+  const { ACHTERGROND_PAGINA, OB_DOSSIER, bevatWoorden, inDossier } = window.MRTags;
   const { KOLOMMEN, hashQuery, kruimel, tabelPagina, tagFilter, tagKolom } = window.MRTabel;
   const { BRIEF_DEF, DEFS, VRAAG_DEF } = window.MRDocumenten;
   const { WET_DEF, wettenDef } = window.MRWetgeving;
@@ -35,8 +35,16 @@
     return { ...o, def, rijen: def.rijen().filter((x) => inDossier(x, nr)) };
   }).filter((o) => o.rijen.length);
 
+  // wetsvoorstellen staan niet in de tabel: vindt de zoekterm alleen die, dan wijst de lege tabel erheen (past er wel een dossier, dan verbergt een filter het)
+  function wetHier(q) {
+    const l = q.trim() ? [...S.regels.dossiers().values()].filter((d) => bevatWoorden(DOSSIER_DEF.zoektekst(d), q)) : [];
+    if (!l.length || l.some((d) => !d.wet)) return "";
+    return l.length === 1 ? `Kamerstuk ${esc(l[0].nr)} is een wetsvoorstel. <a href="#wetgeving/${esc(l[0].nr.split("-")[0])}">Bekijk het wetsvoorstel</a>`
+      : `${nl(l.length)} wetsvoorstellen met deze zoekterm. <a href="#wetgeving?q=${encodeURIComponent(q.trim())}">Bekijk de wetsvoorstellen</a>`;
+  }
+
   const DOSSIER_DEF = {
-    tab: "dossiers", eenheid: "dossiers", knopLabel: "Details", pagina: (d) => href(d.nr), verwijzing: (d) => `${d.titel}, Kamerstuk ${d.nr}`,
+    tab: "dossiers", eenheid: "dossiers", nietGevonden: wetHier, knopLabel: "Details", pagina: (d) => href(d.nr), verwijzing: (d) => `${d.titel}, Kamerstuk ${d.nr}`,
     rijen: () => [...S.regels.dossiers().values()].filter((d) => !d.wet),
     datum: (d) => d.laatste, sleutel: (d) => d.nr,
     zoektekst: (d) => `${d.titel} ${d.officieel} ${d.nr}`,
@@ -57,7 +65,7 @@
 
   // tijdlijn(kop, schak, filter): de pagina met de tijdlijn (app.js); zonder ?type= en met ?type=tijdlijn
   function dossierPagina(nr, tijdlijn) {
-    const d = S.regels.dossiers().get(nr), terug = kruimel([["Dossiers", "#dossiers"]]);
+    const d = S.regels.dossiers().get(nr), terug = kruimel([["Onderwerpen", "#onderwerpen"], ["Kamerdossiers", "#dossiers"]]);
     if (!d) return `${terug}<h1>Dossier niet gevonden</h1><p>Van Kamerstuk ${esc(nr)} staan geen bestanden op deze site. ${extLink(OB_DOSSIER(nr), "Zoek het op officielebekendmakingen.nl")}</p>`;
     const tabs = delen(nr), actief = tabs.find((o) => o.param === (hashQuery().type || [])[0]);
     const def = actief && { ...actief.def, rijen: () => actief.rijen, adres: `dossiers/${encodeURIComponent(nr)}`, vast: `type=${actief.param}` };
@@ -71,7 +79,7 @@
   function dossiersPagina(tijdlijn) {
     const nr = location.hash.slice(1).split("?")[0].split("/")[1];
     if (nr) return dossierPagina(decodeURIComponent(nr), tijdlijn);
-    return tabelPagina(DOSSIER_DEF, `<h1>Dossiers</h1><p>De mappen van de Kamer zelf: alle stukken over één plan of begroting onder één Kamerstuknummer. Zoek je alles over een onderwerp, kijk dan bij <a href="#onderwerpen">Onderwerpen</a>. <a href="#wetgeving">Wetsvoorstellen</a> en <a href="#vragen">Kamervragen</a> hebben een eigen pagina.</p>`, "Officiële Kamerstukdossiers met minstens één bestand op deze site.", "Zoek op titel of Kamerstuknummer");
+    return tabelPagina(DOSSIER_DEF, `${kruimel([["Onderwerpen", "#onderwerpen"]])}<h1>Kamerdossiers</h1><p>De officiële mappen van de Kamer, elk met een eigen Kamerstuknummer. Je ziet de stukken die op milieuradar staan. <a href="#wetgeving">Wetsvoorstellen</a> en <a href="#vragen">Kamervragen</a> hebben een eigen pagina.</p>`, "Officiële Kamerstukdossiers met minstens één bestand op deze site.", "Zoek op titel of Kamerstuknummer");
   }
 
   window.MRDossiers = { THEMADELEN, dossiersPagina };

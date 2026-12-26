@@ -332,7 +332,7 @@
     const tekenMeer = () => { const over = rows.length - eind(); $("#tmeer").hidden = !over; $("#tmeer .n").textContent = `${nl(over)} over`; };
     const tekenRijen = () => {
       $("#mbody").innerHTML = rijenHtml(0)
-        || `<tr><td colspan="${n}" class="empty">${tabelGefilterd(def, st) ? nietsGevonden(`Geen ${def.eenheid} met deze filters`, st.q) : `Geen ${def.eenheid} gevonden`}</td></tr>`;
+        || `<tr><td colspan="${n}" class="empty">${tabelGefilterd(def, st) ? def.nietGevonden?.(st.q) || nietsGevonden(`Geen ${def.eenheid} met deze filters`, st.q) : `Geen ${def.eenheid} gevonden`}</td></tr>`;
       tekenMeer();
     };
     // op een themapagina: eigen adres plus vast deel (type=...)

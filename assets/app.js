@@ -229,7 +229,7 @@
   const PAGINAS = {
     overzicht: { view: overzicht },
     onderwerpen: { view: onderwerpenPagina, eigenPad: true, titel: (sub) => (sub ? `${S.T.thema(sub)?.label || "Onderwerp niet gevonden"} · Onderwerpen` : "Onderwerpen") },
-    dossiers: { view: () => dossiersPagina(tijdlijnPagina), eigenPad: true, titel: (sub) => { const d = sub && S.regels.dossiers().get(decodeURIComponent(sub)); return sub ? `${d ? d.titel : "Dossier niet gevonden"} · Dossiers` : "Dossiers"; } },
+    dossiers: { view: () => dossiersPagina(tijdlijnPagina), eigenPad: true, tab: "onderwerpen", titel: (sub) => { const d = sub && S.regels.dossiers().get(decodeURIComponent(sub)); return sub ? `${d ? d.titel : "Dossier niet gevonden"} · Kamerdossiers` : "Kamerdossiers"; } },
     agenda: { view: agenda, titel: "Agenda", eigenPad: true },
     wetgeving: docPagina(() => wetgeving(tijdlijnPagina), (sub) => (/^\d+$/.test(sub) ? `Kamerstuk ${sub} · Wetsvoorstellen` : sub === "wetten" ? "Relevante wetten" : "Wetsvoorstellen")),
     moties: docPagina(moties, (sub) => motieTitel(sub, "Moties")),
@@ -433,13 +433,12 @@
   }
   const OV_INTRO = `<header><h1 class="ov-lead">Volg, begrijp en beïnvloed het <br>Nederlandse milieubeleid.</h1>
       <p class="ov-uitleg">Van internetconsultatie tot Staatsblad: milieuradar brengt wetten, moties, debatten en Kamerbrieven samen, zodat je ziet wat er speelt en wanneer je invloed kunt uitoefenen.</p></header>`;
-  // de vier keuzes uit het menu als grote knoppen; een pijl gaat naar een pagina, het pijltje omlaag opent de lijst
-  const wegTekst = (naam, uitleg, icoon) => `<b>${naam}${ico(icoon)}</b><span>${uitleg}</span>`;
+  // de keuzes uit het menu als knoppen: Agenda en Onderwerpen groot, Documenten als balk eronder; een pijl gaat naar een pagina, het pijltje omlaag opent de lijst
+  const wegTekst = (naam, uitleg) => `<b>${naam}${ico("pijlrechts")}</b><span>${uitleg}</span>`;
   const OV_WEG = `<ul class="ov-weg">
-        <li><a href="#agenda">${wegTekst("Agenda", "Debatten, stemmingen en consultaties", "pijlrechts")}</a></li>
-        <li><a href="#onderwerpen">${wegTekst("Onderwerpen", "Alles over een thema, zoals stikstof", "pijlrechts")}</a></li>
-        <li><a href="#dossiers">${wegTekst("Dossiers", "De mappen van de Kamer, per plan of begroting", "pijlrechts")}</a></li>
-        <li class="ov-doc"><button type="button" aria-expanded="false" aria-controls="ovdocmenu">${wegTekst("Documenten", "Wetten, moties, Kamervragen en meer", "chevron")}</button><div class="tab-lijst" id="ovdocmenu">${docKolommen("ovkol")}</div></li>
+        <li><a href="#agenda">${wegTekst("Agenda", "Debatten, stemmingen en consultaties die eraan komen")}</a></li>
+        <li><a href="#onderwerpen">${wegTekst("Onderwerpen", "Alles over een thema, zoals stikstof, of per Kamerdossier")}</a></li>
+        <li class="ov-doc"><button type="button" aria-expanded="false" aria-controls="ovdocmenu"><b>Documenten</b><span>Wetten, moties en meer</span>${ico("chevron")}</button><div class="tab-lijst" id="ovdocmenu">${docKolommen("ovkol")}</div></li>
       </ul>`;
   function overzicht() {
     return { html: `
@@ -462,8 +461,9 @@
   };
   function onderwerpenPagina() {
     const sub = (location.hash || "").slice(1).split("?")[0].split("/")[1];
-    return sub ? themaDetail(decodeURIComponent(sub)) : `<h1>Onderwerpen</h1>
-      <p>Alles wat de Kamer doet over een onderwerp, uit alle dossiers samen. Zoek je de stukken onder één Kamerstuknummer, kijk dan bij <a href="#dossiers">Dossiers</a>.</p>
+    return sub ? themaDetail(decodeURIComponent(sub)) : `<div class="ondkop"><div class="kop"><h1>Onderwerpen</h1>
+      <p>Alles wat de Kamer doet over een thema: debatten, moties, brieven en wat eraan komt.</p></div>
+      <ul class="ov-weg"><li><a href="#dossiers">${wegTekst("Kamerdossiers", "De officiële mappen van de Kamer")}</a></li></ul></div>
       <div class="themakop"><span>Thema</span><span>Specifieke onderwerpen</span></div>
       <ul class="themalijst">${THEMAS.map(themaKaart).join("")}</ul>`;
   }
@@ -508,15 +508,27 @@
       <p>Een item krijgt een onderwerp als een van deze termen in de titel staat, ook als deel van een langer woord, of als het bij een Kamerstukdossier over dat onderwerp hoort.</p>
       ${tags.map(regel).join("")}</details>`;
   }
-  // de EU-wetten bij een thema of de gekozen tags in één regel onder de schakelaar van Overzicht: wat in Nederland nog loopt voorop, tot de regel vol is
+  // één regel onder de schakelaar van Overzicht: links ([tekst, adres]) tot de regel vol is, dan een link naar de hele lijst
+  function themaRegel(kop, links, alles, adres) {
+    // shortcut: gemeten in tekens (13 px, 1200 px breed); meet de regel zelf als er een breedte bij komt
+    // een titel van meer dan 50 tekens (een begroting) neemt de hele regel: die staat alleen in de lijst
+    const kort = links.filter(([t]) => t.length <= 50);
+    let tekens = 0, n = 0;
+    while (n < kort.length && (tekens += kort[n][0].length + 4) <= 130) n++;
+    return links.length ? `<p class="wp-meta themaregel"><span>${kop}:</span>${kort.slice(0, n).map(([t, h]) => `<a href="${esc(h)}">${esc(t)}</a>`).join("")}${links.length > n ? `<a href="${adres}">Alle ${nl(links.length)} ${alles}</a>` : ""}</p>` : "";
+  }
+  // de EU-wetten bij een thema of de gekozen tags: wat in Nederland nog loopt voorop
   function themaEu(keuze, alle) {
     const wetten = S.regels.euWetten(VANDAAG).filter((d) => S.TH.alle.achtergrond(d).some((t) => keuze.includes(t)));
-    if (!wetten.length) return "";
-    const loopt = (d) => !S.regels.euStand(d, VANDAAG).length, toon = [];
-    // shortcut: gemeten in tekens (13 px, 1200 px breed); meet de regel zelf als er een breedte bij komt
-    let tekens = 0;
-    for (const d of wetten.sort((a, b) => loopt(a) - loopt(b))) { tekens += d.kort.length + 4; if (tekens > 130) break; toon.push(d); }
-    return `<p class="wp-meta themaeu"><span>EU-wetgeving:</span>${toon.map((d) => `<a href="${alle}&open=${encodeURIComponent(d.id)}">${esc(d.kort)}</a>`).join("")}${wetten.length > toon.length ? `<a href="${alle}">Alle ${nl(wetten.length)} EU-wetten</a>` : ""}</p>`;
+    const loopt = (d) => !S.regels.euStand(d, VANDAAG).length;
+    return themaRegel("EU-wetgeving", wetten.sort((a, b) => loopt(a) - loopt(b)).map((d) => [d.kort, `${alle}&open=${encodeURIComponent(d.id)}`]), "EU-wetten", alle);
+  }
+  // de Kamerdossiers met stukken over een thema of de gekozen tags: de meeste stukken voorop; de hele lijst is de tabel met hetzelfde filter
+  function themaDossiers(keuze) {
+    const past = (tags) => tags.some((t) => keuze.includes(t)), n = new Map();
+    for (const [th, l] of [[S.TH.alle.zaak, S.data.zaken], [S.TH.alle.stuk, S.data.stukken]]) for (const x of l) if (past(th(x))) for (const d of x.dossiers || []) { const nr = MRTags.dossierNr(d); n.set(nr, (n.get(nr) || 0) + 1); }
+    const l = [...S.regels.dossiers().values()].filter((d) => !d.wet && past(S.TH.alle.dossier(d))).sort((a, b) => (n.get(b.nr) || 0) - (n.get(a.nr) || 0));
+    return themaRegel("Kamerdossiers", l.map((d) => [d.titel, S.regels.dossierHref({ nummer: d.nr })]), "dossiers", `#dossiers?onderwerp=${keuze.join(",")}`);
   }
   function themaDetail(slug) {
     const t = THEMAS.find((x) => x.slug === slug);
@@ -561,7 +573,7 @@
     // Overzicht: Net binnen en Komt eraan, zoals op de voorpagina, alleen voor deze keuze
     return `${kop}
       <div class="themaschak">${schak}</div>
-      ${themaEu(keuze, href("eu"))}
+      ${themaEu(keuze, href("eu"))}${themaDossiers(keuze)}
       ${ovOnder(slug, "th", `<span class="muted">Alle documenten:</span>${groepen.map((g) => `<a class="knop licht" href="${href(openen(g))}">${esc(g.naam)}</a>`).join("")}`,
         `<a class="knop licht" href="#agenda?onderwerp=${esc(slug)}">Agenda voor dit thema</a>`, keuze)}${termen}`;
   }
@@ -587,7 +599,7 @@
         <h3>Hoe het werkt</h3>
         <ul>
           <li><b>Automatisch:</b> op werkdagen haalt een script overdag elk uur de nieuwste stukken, stemmingen en vergaderingen op uit de <a href="https://opendata.tweedekamer.nl">open data van de Tweede Kamer</a>. Stukken van de Eerste Kamer en het Staatsblad komen van <a href="https://www.officielebekendmakingen.nl">officielebekendmakingen.nl</a>, ontwerpen van wetten en AMvB's van de <a href="https://wetgevingskalender.overheid.nl">Wetgevingskalender</a> en <a href="https://www.internetconsultatie.nl">internetconsultatie.nl</a>, Woo-besluiten van <a href="https://open.overheid.nl">open.overheid.nl</a> en voorstellen om EU-wetten te wijzigen van <a href="https://eur-lex.europa.eu">EUR-Lex</a>. Vaste trefwoorden en Kamerstukdossiers bepalen wat over milieubeleid gaat; daardoor kan er iets ontbreken.</li>
-          <li><b>Onderwerpen en dossiers:</b> een <a href="#onderwerpen">onderwerp</a> is een indeling van milieuradar zelf, ook op basis van trefwoorden en Kamerstukdossiers. Een <a href="#dossiers">dossier</a> is de officiële indeling van de Kamer.</li>
+          <li><b>Onderwerpen en dossiers:</b> een <a href="#onderwerpen">onderwerp</a> is een indeling van milieuradar zelf, ook op basis van trefwoorden en Kamerstukdossiers. Een <a href="#dossiers">Kamerdossier</a> is de officiële indeling van de Kamer.</li>
           <li><b>Met AI:</b> Claude vat een deel van de debatten samen, op basis van automatische transcripten van <a href="https://gehoord.de/beraadslagingen">gehoord.de</a>. Daar kunnen fouten in zitten: luister na via de links en citeer de Handelingen. Claude beoordeelt ook welke bijlagen bij Kamerbrieven als <a href="#rapporten">rapport</a> op de site komen en zoekt de mijlpalen op.</li>
           <li><b>Mijlpalen:</b> verwachte consultaties, besluiten en termijnen in de <a href="#agenda">agenda</a> zijn geen eigen voorspelling. Bij elke mijlpaal staat de bron.</li>
           <li><b>Privacy:</b> de site gebruikt geen cookies of tracking. Het lettertype wordt geladen van Google Fonts.</li>

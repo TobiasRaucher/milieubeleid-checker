@@ -5,7 +5,7 @@ Geldt naast `assets/CLAUDE.md` (kop, tabelpatroon, documentweergave, adressen) e
 ## Overzicht (`#overzicht`)
 
 - Volgorde: bovenaan een groen vlak (`.ov-top`) met links `OV_INTRO` (de `h1` van de pagina op twee regels, "Nederlandse" begint de tweede, en één alinea zonder links; tekst van Tobias, 26 dec 2026, niet
-  herschrijven zonder te vragen) en rechts `OV_WEG`: vier even grote knoppen Agenda, Onderwerpen, Dossiers en Documenten met elk een korte uitleg (Tobias), daaronder Net binnen (breed, links) en Komt eraan (smal, rechts) met dezelfde onderrand (`ovOnder()`).
+  herschrijven zonder te vragen) en rechts `OV_WEG`: twee grote knoppen Agenda en Onderwerpen met elk een korte uitleg en daaronder Documenten als lage balk (Tobias), daaronder Net binnen (breed, links) en Komt eraan (smal, rechts) met dezelfde onderrand (`ovOnder()`).
   De knop Documenten opent onder zich dezelfde vier kolommen als het menu in de kop (`docKolommen()`, `bindMenu()`), alleen met een klik of pijl omlaag, niet bij aanwijzen.
 - Het menu in de kop is verborgen zolang er iets van het groene vlak onder de kop zichtbaar is en komt pas als het hele vlak voorbij is (Tobias): klasse `opening` op `<html>`, `zetOpening()` in `app.js`;
   een regel script bovenin `index.html` zet hem al voor het laden, anders licht het menu even op.

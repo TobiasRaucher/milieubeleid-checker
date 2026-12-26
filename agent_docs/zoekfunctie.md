@@ -58,7 +58,7 @@ Precies een nummer (3 dec 2026, naar ikregeer.nl): het Kamerstuk van een wetsvoo
 document (`2026D61503`) zet dat item voorop (`exact: true` in `zoek()`, `exactDoc`), en Enter in de kop opent het meteen. Ook als "Kamerstuk 37 052".
 Op de resultatenpagina staat het sinds 22 dec 2026 in een eigen groep "Precies dit nummer" boven Komt eraan. Zo'n item wordt
 niet samengevoegd met moties van dezelfde titel. Test: vier regels in `tests/zoektest.js`.
-- Dossiers (sinds 15 dec 2026) staan in de index op titel en nummer (soort "Dossier"); precies een dossiernummer (`21501-08`) opent het dossier, `dossier water` toont alleen dossiers.
+- Kamerdossiers staan in de index op titel en nummer (soort "Dossier"); precies een dossiernummer (`21501-08`) opent het dossier, `dossier water` toont alleen dossiers.
 
 ## Ontwerp (vult `DESIGN.md` aan)
 
