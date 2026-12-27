@@ -289,9 +289,10 @@
     return `<li class="klap">${soortKol(soortTag(hoofd(LIJST_NAAM[param][1]), `#${param}`))}<button type="button" class="ltitel klapknop" aria-expanded="false">${esc(titel)}${ico("chevron")}</button><div class="regelmeta"><span class="datum">${fmtKort(datum)}</span>${meta}</div><div class="body-wrap"><div class="body">${body}</div></div></li>`;
   }
   document.addEventListener("click", (e) => {
-    const k = e.target.closest(".klapknop");
-    if (!k) return;
-    k.setAttribute("aria-expanded", String(k.closest("li.klap").classList.toggle("open")));
+    // een klik ergens op de regel, zoals op Agenda; niet op een link, in de uitgeklapte lijst of bij het selecteren van tekst
+    const li = e.target.closest("li.klap"), knop = e.target.closest(".klapknop");
+    if (!li || (!knop && (e.target.closest("a, .body-wrap") || String(window.getSelection()).trim()))) return;
+    li.querySelector(".klapknop").setAttribute("aria-expanded", String(li.classList.toggle("open")));
   });
   const feedMeta = (html) => (html ? `<span>${html}</span>` : "");
   const telling = (t) => feedMeta(t.voor + t.tegen ? `Voor ${t.voor} / Tegen ${t.tegen}` : "");
@@ -317,9 +318,10 @@
     // meer moties uit dezelfde vergadering: één regel die uitklapt, zoals bij Ingediend (Tobias, 16 dec 2026)
     Stemming: ({ zaken, bij: samen, datum, param, n }, slug) => {
       if (n > 1) {
-        const per = new Map();
-        for (const z of zaken) per.set(z.uitslag, (per.get(z.uitslag) || 0) + 1);
-        return klapLi(param, datum, samen, `Gestemd over ${aantal(param, n)}: ${[...per].sort((a, b) => b[1] - a[1]).map(([u, k]) => `${nl(k)} ${u}`).join(", ")}`, "", motieBlok(zaken, param, slug, "", true));
+        // "Gestemd over 13 moties: 8 aangenomen, 5 verworpen; 1 ingetrokken": na de puntkomma waar niet over is gestemd
+        const tel = (l) => { const per = new Map(); for (const z of l) { const u = S.regels.stemStand(z, VANDAAG).uitslag || NIET_GESTEMD; per.set(u, (per.get(u) || 0) + 1); } return [...per].sort((a, b) => b[1] - a[1]).map(([u, k]) => `${nl(k)} ${u}`).join(", "); };
+        const wel = zaken.filter((z) => z.stemtelling), niet = zaken.filter((z) => !z.stemtelling);
+        return klapLi(param, datum, samen, `Gestemd over ${aantal(param, wel.length)}: ${tel(wel)}${niet.length ? `; ${tel(niet)}` : ""}`, "", motieBlok(zaken, param, slug, "", true));
       }
       const z = zaken[0], t = z.stemtelling, bij = ingediendNaam(S.regels.ingediendBij(z));
       return feedLi(z.soort, datum, feedMeta(uitslagPill(z.uitslag)) + telling(t) + feedMeta(indienerKort(z)) + feedMeta(bij && `Ingediend bij ${esc(bij)}`), onderwerpZin(z), motieHref(z, slug));

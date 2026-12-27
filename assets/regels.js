@@ -568,6 +568,11 @@
         if (!ingediend.has(k)) { const g = { soort: "Ingediend", datum: z.gestartOp, param: lijst(z), n: 0, zaken: [], bij, mede }; ingediend.set(k, g); items.push(g); }
         const g = ingediend.get(k); g.zaken.push(z); g.n++;
       }
+      // op die dag ook gestemd over moties uit dezelfde vergadering: één regel, ook met wat is ingetrokken, aangehouden of nog niet gestemd (Tobias)
+      for (const g of ingediend.values()) {
+        const s = gestemd.get(`${g.datum}|${g.bij?.act?.Nummer || g.bij?.tekst}|${g.zaken[0].soort}`);
+        if (s) { s.zaken.push(...g.zaken); s.n += g.n; items.splice(items.indexOf(g), 1); }
+      }
       for (const x of data.stukken || []) if (isDag(x.datum) && past("stuk", x)) items.push({ soort: "Stuk", datum: x.datum, param: rijVan(x)[0], n: 1, stuk: x, mede: isMede(x) });
       return items.sort(opFeed);
     }

@@ -157,6 +157,8 @@ is(bij({ ...motie, gestartOp: "2026-12-01" }, [debat]), null, "niets bekend");
   const gestemd = (n, datum, x) => ({ nummer: n, soort: "Motie", gestartOp: dag, dossiers: [], stemtelling: { datum }, ...x });
   const ns = R.maak({ zaken: [gestemd("S1", dag, { ingediendBij: bijA }), gestemd("S2", dag, { ingediendBij: bijA }), gestemd("S3", "2026-12-02", { ingediendBij: bijA }), gestemd("S4", dag), gestemd("S5", dag)], activiteiten: [], stukken: [] }, { ...TH, alle: TH }).netBinnen("2026-12-02");
   is(ns.map((i) => i.zaken.map((z) => z.nummer)), [["S3"], ["S1", "S2"], ["S4"], ["S5"]], "netBinnen: stemmingen per dag en vergadering samen, zonder vergadering apart");
+  const nm = R.maak({ zaken: [{ ...gestemd("T0", dag, { ingediendBij: bijA }), stemtelling: undefined, uitslag: "ingetrokken" }, gestemd("T1", dag, { ingediendBij: bijA }), { ...gestemd("T2", dag, { ingediendBij: bijA }), stemtelling: undefined, soort: "Amendement" }], activiteiten: [], stukken: [] }, { ...TH, alle: TH }).netBinnen("2026-12-02");
+  is(nm.map((i) => [i.soort, i.n, i.zaken.map((z) => z.nummer)]), [["Stemming", 2, ["T1", "T0"]], ["Ingediend", 1, ["T2"]]], "netBinnen: wat die dag niet in stemming kwam staat bij de stemming over dezelfde vergadering");
 }
 
 // Tijdlijn: Net binnen plus gehouden vergaderingen, wetstemmingen, verzoeken en alle edities van achtergronddocumenten; een dossier alleen op nummer

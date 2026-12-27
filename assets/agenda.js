@@ -118,9 +118,9 @@
   const NIET_GESTEMD = "nog niet gestemd";
   const standVan = (z) => { const st = S.regels.stemStand(z, VANDAAG); return st.uitslag ? "" : st.dag || NIET_GESTEMD; };
   // een motie of amendement opent op Moties of Amendementen (slug: op de tabel van dat thema) als opengeklapte rij; ook in Net binnen
-  // titel, indiener en daaronder de stemming of uitslag (Tobias, 9 dec 2026)
+  // de titel, en eronder op één regel, even belangrijk: indiener, stemverhouding, uitslag of stemdag (Tobias)
   // kop: wat al boven de lijst staat, de stemdag of "nog niet gestemd"; telling: met de stemverhouding
-  const motieItems = (ms, slug, kop, telling) => ms.map((z) => `<li><a href="${esc(motieHref(z, slug))}">${esc(hoofd(korteTitel(z)))}</a><span class="small muted">${indienersTekst(z)}${telling && z.stemtelling.voor + z.stemtelling.tegen ? ` · Voor ${z.stemtelling.voor} / Tegen ${z.stemtelling.tegen}` : ""}</span>${kop && kop === standVan(z) ? "" : stemStatus(z.nummer, z.uitslag) || uitslagPill(z.uitslag)}</li>`).join("");
+  const motieItems = (ms, slug, kop, telling) => ms.map((z) => `<li><a href="${esc(motieHref(z, slug))}">${esc(hoofd(korteTitel(z)))}</a><div class="regelmeta"><span>${indienersTekst(z)}</span>${telling && z.stemtelling?.voor + z.stemtelling?.tegen ? `<span>Voor ${z.stemtelling.voor} / Tegen ${z.stemtelling.tegen}</span>` : ""}${kop && kop === standVan(z) ? "" : stemStatus(z.nummer, z.uitslag) || uitslagPill(z.uitslag)}</div></li>`).join("");
   function motieLijst(ms) {
     if (!ms.length) return "";
     const aangenomen = ms.filter((z) => z.uitslag === "aangenomen").length;
@@ -342,8 +342,8 @@
   function stemLijst(zaken, gepland, kop = "h4") { // in een plenaire dag staan de dossiers onder het kopje van het onderdeel (h5)
     const groepen = new Map();
     for (const z of zaken) { const d = z.dossiers[0]?.titel || "Overig"; if (!groepen.has(d)) groepen.set(d, []); groepen.get(d).push(z); }
-    const rij = (z) => { const appr = appreciatie(z); return `<li>${motieA(z, tkUrl(z))}${z.soort === "Amendement" ? "Amendement: " : ""}${esc(hoofd(korteTitel(z)))}</a><span class="small muted">${indienerKort(z)}${appr ? ` · Kabinet: ${esc(appr)}` : ""}</span>${gepland ? "" : uitslagPill(z.uitslag)}</li>`; };
-    return [...groepen].map(([d, zs]) => `<section><${kop}>${esc(d)}</${kop}><ul class="motielijst stemdag">${zs.map(rij).join("")}</ul></section>`).join("");
+    const rij = (z) => { const appr = appreciatie(z); return `<li>${motieA(z, tkUrl(z))}${z.soort === "Amendement" ? "Amendement: " : ""}${esc(hoofd(korteTitel(z)))}</a><div class="regelmeta"><span>${indienerKort(z)}</span>${appr ? `<span>Kabinet: ${esc(appr)}</span>` : ""}${gepland ? "" : uitslagPill(z.uitslag)}</div></li>`; };
+    return [...groepen].map(([d, zs]) => `<section><${kop}>${esc(d)}</${kop}><ul class="motielijst">${zs.map(rij).join("")}</ul></section>`).join("");
   }
   function stemBlok(i) {
     // de aantallen staan al in de titel; met allebei erbij is de knop te breed
@@ -353,8 +353,8 @@
 
   // een vragenuur: de mondelinge vragen over milieu van die dinsdag, met indiener, ministerie en terugkijken op gehoord.de
   function vragenLijst(vragen) {
-    const rij = (x) => { const gh = S.data.vragenuur[x.id], wie = indienerKort({ indieners: x.indieners || [] }); return `<li><a href="${esc(MRTags.lijstHref("kamervragen", x.id))}">${esc(hoofd(x.onderwerp || x.titel))}</a><span class="small muted">${[wie, x.ministerie && `aan ${esc(x.ministerie)}`].filter(Boolean).join(" · ")}</span>${gh ? extLink(`https://gehoord.de/beraadslagingen/${gh}`, "Terugkijken op gehoord.de") : ""}</li>`; };
-    return `<section><ul class="motielijst stemdag">${vragen.map(rij).join("")}</ul></section>`;
+    const rij = (x) => { const gh = S.data.vragenuur[x.id], wie = indienerKort({ indieners: x.indieners || [] }); return `<li><a href="${esc(MRTags.lijstHref("kamervragen", x.id))}">${esc(hoofd(x.onderwerp || x.titel))}</a><div class="regelmeta">${[wie, x.ministerie && `aan ${esc(x.ministerie)}`].filter(Boolean).map((t) => `<span>${t}</span>`).join("")}${gh ? extLink(`https://gehoord.de/beraadslagingen/${gh}`, "Terugkijken op gehoord.de") : ""}</div></li>`; };
+    return `<section><ul class="motielijst">${vragen.map(rij).join("")}</ul></section>`;
   }
   function vragenBlok(i) {
     const n = i.vragen.length, wat = `${n} mondelinge ${n === 1 ? "vraag" : "vragen"}`;
