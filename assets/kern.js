@@ -72,16 +72,18 @@
     kopieer: '<rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
     citeer: '<path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/><path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/>' };
   const ico = (n) => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${ICO[n]}</svg>`;
-  async function load(path, fallback) {
+  async function load(path, fallback, nogEens = true) {
     try {
       const r = await fetch(path, { cache: "no-cache" });
       if (!r.ok) throw new Error(r.status);
       return await r.json();
     } catch (e) {
+      if (nogEens) return load(path, fallback, false); // een verbroken verbinding is vaak meteen weer goed
       console.warn("Kon niet laden:", path, e);
       return fallback;
     }
   }
+  const laadFout = (kop) => `<div class="card empty laadfout"><h2>${kop}</h2><p>Controleer je verbinding en probeer het opnieuw.</p><button type="button" class="knop" onclick="location.reload()">Opnieuw proberen</button></div>`;
 
 
   // status: stip plus woord (de stip draagt de kleur, het woord de betekenis)
@@ -262,8 +264,8 @@
   const metDeel = (html, href, verwijzing) => html.replace(DEEL_PLEK, () => deelKnoppen(href, verwijzing));
   // rechts van de zoekknop, op elke pagina met een lijst: Kopieer link (de lijst zoals hij nu gefilterd is, zonder de rijen die toevallig openstaan) en Download.
   // Download opent eerst een menu dat zegt wat voor bestand het is (#dluitleg, gevuld door de pagina); pas de knop daarin (#dlknop) slaat het op
-  // Kopieer link staat uiterst rechts: die is er altijd, Download niet (Geweest, Aangevraagd, een lege lijst)
-  const lijstKnoppen = (bestand) => `<span class="lijstknoppen"><details class="facet" id="dlmenu"><summary aria-label="${bestand}" title="${bestand}">${ico("download")}</summary><div class="facet-menu rechts"><p id="dluitleg"></p><button type="button" class="knop" id="dlknop">${bestand}</button></div></details><button type="button" class="knop licht" data-deel="link" aria-label="Kopieer link naar deze lijst" title="Kopieer link naar deze lijst">${ico("link")}</button></span>`;
+  // Kopieer link staat uiterst rechts: die is er altijd, Download niet (Geweest, Aangevraagd, een lege lijst; zonder bestand: een Tijdlijn en Overzicht van een thema)
+  const lijstKnoppen = (bestand = "") => `<span class="lijstknoppen">${bestand ? `<details class="facet" id="dlmenu"><summary aria-label="${bestand}" title="${bestand}">${ico("download")}</summary><div class="facet-menu rechts"><p id="dluitleg"></p><button type="button" class="knop" id="dlknop">${bestand}</button></div></details>` : ""}<button type="button" class="knop licht" data-deel="link" aria-label="Kopieer link naar deze lijst" title="Kopieer link naar deze lijst">${ico("link")}</button></span>`;
   const lijstAdres = () => location.href.replace(/([?&])open=[^&]*&?/, "$1").replace(/[?&]$/, "");
   // melding onder in beeld; het vak staat er vanaf het begin, anders leest een schermlezer de eerste melding niet voor
   const MELDING = document.createElement("div");
@@ -300,5 +302,5 @@
     if (b) kopieer(b);
   });
 
-  window.MRKern = Object.assign(K, { zoekInvoer, zetVeld, focusZoek, lidHref, soortKol, meld, download, deelKnoppen, citeerKnop, tekstKnop, DEEL_PLEK, metDeel, vergaderNaam, vergaderVerwijzing, lijstKnoppen, dossierRegel, S, minKort, $, esc, MAANDEN_KORT, MAANDEN, VANDAAG, NIEUW_VANAF, grensIndex, termijn, WEEKDAGEN, GRENS_LABEL, fmtDatum, fmtKort, fmtDag, dagKop, bronSpan, fmtTijdstip, nl, hoofd, klein, ico, sortKey, load, uitslagPill, uniek, soortTag, extLink, zaakVanNr, actVanNr, verslagVan, ppVanId, ppBij, minderBeweging, opsomming, telwoord, gaatOverHtml, detailKader, lijstBlok, per, dagKort, stemStatus, tagChip, tagChips, opAgenda, samStempel, statusPill, onthoud, laadTeksten, laadVolledig, tekstHref, videoLink, transcriptVan, motiesEnAmendementen, vervangenDoor, eerdereVersies, isVervangen, versieLink, eersteIndiener, naamFractie, indienerKort, APPRECIATIES, appreciatie, stukHref, wetsvoorstellenTK, wetNr, onderwerpZin, onderwerpKlein });
+  window.MRKern = Object.assign(K, { zoekInvoer, zetVeld, focusZoek, lidHref, soortKol, meld, download, deelKnoppen, citeerKnop, tekstKnop, DEEL_PLEK, metDeel, vergaderNaam, vergaderVerwijzing, lijstKnoppen, laadFout, dossierRegel, S, minKort, $, esc, MAANDEN_KORT, MAANDEN, VANDAAG, NIEUW_VANAF, grensIndex, termijn, WEEKDAGEN, GRENS_LABEL, fmtDatum, fmtKort, fmtDag, dagKop, bronSpan, fmtTijdstip, nl, hoofd, klein, ico, sortKey, load, uitslagPill, uniek, soortTag, extLink, zaakVanNr, actVanNr, verslagVan, ppVanId, ppBij, minderBeweging, opsomming, telwoord, gaatOverHtml, detailKader, lijstBlok, per, dagKort, stemStatus, tagChip, tagChips, opAgenda, samStempel, statusPill, onthoud, laadTeksten, laadVolledig, tekstHref, videoLink, transcriptVan, motiesEnAmendementen, vervangenDoor, eerdereVersies, isVervangen, versieLink, eersteIndiener, naamFractie, indienerKort, APPRECIATIES, appreciatie, stukHref, wetsvoorstellenTK, wetNr, onderwerpZin, onderwerpKlein });
 })();

@@ -3,7 +3,7 @@
 (function () {
   "use strict";
   // gedeelde bouwstenen (assets/kern.js)
-  const { S, $, esc, VANDAAG, NIEUW_VANAF, GRENS_LABEL, fmtDatum, fmtKort, fmtDag, dagKop, fmtTijdstip, nl, hoofd, ico, load, uitslagPill, uniek, soortTag, soortKol, zaakVanNr, minderBeweging, telwoord, dagKort, minKort, onthoud, indienerKort, stukHref } = window.MRKern;
+  const { S, $, esc, VANDAAG, NIEUW_VANAF, GRENS_LABEL, fmtDatum, fmtKort, fmtDag, dagKop, fmtTijdstip, nl, hoofd, ico, laadFout, lijstKnoppen, load, uitslagPill, uniek, soortTag, soortKol, zaakVanNr, minderBeweging, telwoord, dagKort, minKort, onthoud, indienerKort, stukHref } = window.MRKern;
   // gedeelde regels (assets/tags.js): ook gebruikt door de zoekfunctie en de scripts in pipeline/
   const { THEMAS, bevatWoorden, lijstHref, motieHref, wetHref, korteTitel, stukSoort, kamerstukLabel, wooTitel } = window.MRTags;
   // regels over wetsvoorstellen, moties en vergaderingen (assets/regels.js); de functies met data worden in init() gezet
@@ -48,7 +48,7 @@
     S.data = { ...d, ...window.MRRegels.stemTabellen(stemmingen), debatten: debatten.debatten, agenda: agenda.items, gehoord: gehoord.debatten, vragenuur: gehoord.vragenuur || {}, toezeggingBrieven: toezeggingBrieven.brieven };
     if (!d.zaken.length && !d.activiteiten.length && !debatten.debatten.length) {
       $("#stamp").textContent = "";
-      $("#view").innerHTML = `<div class="card empty laadfout"><h2>De gegevens konden niet worden geladen</h2><p>Controleer je verbinding en probeer het opnieuw.</p><button type="button" class="knop" onclick="location.reload()">Opnieuw proberen</button></div>`;
+      $("#view").innerHTML = laadFout("De gegevens konden niet worden geladen");
       zetOpening(); // het menu in de kop komt terug
       return;
     }
@@ -412,7 +412,7 @@
   function tijdlijnPagina(kop, schak, filter, slug = "") {
     const { html, bind } = dagLijst(filter.items || S.regels.geschiedenis(VANDAAG, filter), slug, { leeg: "Nog niets in deze tijdlijn" });
     return { html: `${kop}
-      <div class="themaschak">${schak}${lijstZoek()}</div>
+      <div class="themaschak">${schak}${lijstZoek()}${lijstKnoppen()}</div>
       <section class="zsectie" aria-label="Tijdlijn"><div class="card">${html}</div></section>`, bind };
   }
   // Komt eraan als strook boven Net binnen, op de voorpagina en (slug: alleen dat thema) op een themapagina
@@ -580,7 +580,7 @@
     // Overzicht: Net binnen en Komt eraan, zoals op de voorpagina, alleen voor deze keuze
     const { html, bind } = ovOnder(slug, "th", `<a class="knop licht" href="#agenda?onderwerp=${esc(slug)}">Agenda voor dit thema</a>`, keuze);
     return metTermen({ html: `${kop}
-      <div class="themaschak">${schak}${filter}</div>
+      <div class="themaschak">${schak}${filter}${lijstKnoppen()}</div>
       ${html}
       ${themaEu(keuze, href("eu"))}${themaDossiers(keuze)}`, bind });
   }

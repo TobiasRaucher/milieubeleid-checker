@@ -385,17 +385,19 @@ button.tchip[aria-pressed="true"] { background: var(--accent); border-color: var
 .wp-meta.themaregel { margin: var(--s-8) 0 0; } /* EU-wetgeving en Kamerdossiers op een themapagina: elk één regel, onder Net binnen (Tobias) */
 .thema-ov + .themaregel { margin-top: var(--s-32); }
 .themaschak > .chip { margin-left: var(--s-16); vertical-align: middle; } /* "Alleen in de titel" op de pagina van een wet */
-.themaschak:has(> .zoekinvoer, > .facet) { display: flex; flex-wrap: wrap; align-items: center; row-gap: var(--s-16); }
+.themaschak:has(> .lijstknoppen, > .facet) { display: flex; flex-wrap: wrap; align-items: center; row-gap: var(--s-16); }
 .themaschak > .facet { margin-left: auto; }
 .themaschak > .facet ~ .zoektel { order: 2; margin-left: 0; }
 .themaschak > .facet ~ .zoektel:has(> :not(:empty)) { flex: 1 0 320px; } /* het aantal treffers op een rij eronder, rechts: het zoekveld blijft op zijn plek */
 .themaschak > .facet ~ .zoekinvoer { margin-left: var(--s-8); }
 .themaschak > .facet ~ .zoekinvoer.open { flex: none; } /* Tijdlijn: open zo breed als de knop, zoals op Agenda, zodat de rij niet verspringt */
 .themaschak > .actieve-filters { flex: 0 1 100%; order: 1; margin: 0; }
-@media (max-width: 1399px) { /* Tijdlijn: het zoekveld past niet meer naast het filter en staat dan eronder, rechts, met de gekozen onderwerpen links op die rij */
+@media (max-width: 1279px) { /* Tijdlijn: het zoekveld past niet meer naast het filter en staat dan eronder, rechts, met de gekozen onderwerpen links op die rij */
   .themaschak > .facet ~ .zoekinvoer { margin-left: auto; }
   .themaschak:has(> .zoekinvoer) > .actieve-filters { flex: 0 1 calc(100% - 320px); order: 0; }
 }
+.themaschak > .lijstknoppen { margin-left: auto; }
+.themaschak > :is(.facet, .zoekinvoer) ~ .lijstknoppen { margin-left: var(--s-8); }
 .themaschak { margin-top: var(--ruimte-kop); } /* Overzicht van een thema: de schakelaar even ver onder de tags als op de tabbladen */
 .kopbalk ~ #agendawrap { margin-top: var(--ruimte-kop); }
 .kopbalk > .actieve-filters { flex-basis: 100%; order: 1; margin: var(--ruimte-kop) 0 0; } /* geen ondermarge: de tabel eronder geeft de 16 */
@@ -410,10 +412,10 @@ button.tchip[aria-pressed="true"] { background: var(--accent); border-color: var
 .zoekinvoer.open { flex: 0 1 280px; min-width: 0; }
 .facetten + .zoekinvoer.open { flex: none; } /* Agenda: de filters ernaast blijven staan */
 .kopnaast:not(#agendaknoppen) ~ .werkbalk { flex-wrap: nowrap; } /* zoeken, Download en Kopieer link blijven op één rij; het open veld geeft mee */
-/* past "Zoek op deze pagina" niet naast de tabs, dan alleen het vergrootglas: Wetten en regels altijd, Vanuit het kabinet onder 1440, de rest onder 1280 */
+/* past "Zoek op deze pagina" niet naast de tabs, dan alleen het vergrootglas: Wetten en regels altijd, Vanuit het kabinet en de Tijdlijn van een thema onder 1440, de rest onder 1280 */
 #view:has(.kopnaast a[href="#consultaties"]) .zoekinvoer > .knop { width: var(--h-klein); padding: 0; > span { display: none; } }
-@media (max-width: 1439px) { #view:has(.kopnaast a[href="#woo"]) .zoekinvoer > .knop { width: var(--h-klein); padding: 0; > span { display: none; } } }
-@media (max-width: 1279px) { #view:has(.kopnaast a[data-tab]) .zoekinvoer > .knop { width: var(--h-klein); padding: 0; > span { display: none; } } }
+@media (max-width: 1439px) { :is(#view:has(.kopnaast a[href="#woo"]), .themaschak:has(> .facet)) .zoekinvoer > .knop { width: var(--h-klein); padding: 0; > span { display: none; } } }
+@media (max-width: 1279px) { :is(#view:has(.kopnaast a[data-tab]), .themaschak) .zoekinvoer > .knop { width: var(--h-klein); padding: 0; > span { display: none; } } }
 .zoektel { margin: 0 0 0 auto; text-align: right; }
 .zoekveld { position: relative; }
 .zoekveld > .ico { position: absolute; left: var(--s-8); top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
@@ -1061,6 +1063,7 @@ details.thematermen > p.termen { color: var(--ink); }
 .sk-kaart:first-child { height: 200px; }
 .laadfout { margin-top: var(--ruimte-boven); padding: var(--s-48) var(--kaart-pad); }
 .laadfout h2 { margin-top: 0; }
+.laadfout p { margin-inline: auto; }
 
 /* ===================== Milieu-indicatoren op #uitstoot (assets/milieu.js) ===================== */
 /* lijngrafieken */
@@ -1173,7 +1176,7 @@ details.thematermen > p.termen { color: var(--ink); }
 /* Afdrukken: alleen de inhoud, alles uitgeklapt */
 @media print {
   header.top { position: static; }
-  nav.tabs, .zoekknop, form.zoek, .filters, .werkbalk, .zoekinvoer, .actieve-filters, .naarboven, .melding, .deel, .mt-voet > .knop, .kruimel, .komtknoppen, .debat .toggle, .skiplink, #agendaknoppen, .mi-tip, .mi-hover, .mi-wetten, .mi-jaren { display: none !important; }
+  nav.tabs, .zoekknop, form.zoek, .filters, .werkbalk, .zoekinvoer, .lijstknoppen, .actieve-filters, .naarboven, .melding, .deel, .mt-voet > .knop, .kruimel, .komtknoppen, .debat .toggle, .skiplink, #agendaknoppen, .mi-tip, .mi-hover, .mi-wetten, .mi-jaren { display: none !important; }
   .debat .body-wrap { grid-template-rows: 1fr; visibility: visible; }
   .card, .tl-dag, tr { break-inside: avoid; }
   a { color: inherit; }

@@ -3,7 +3,7 @@
    Regels per pagina, eerst lezen: agent_docs/paginas/achtergrond.md. */
 (function () {
   "use strict";
-  const { S, VANDAAG, bronSpan, esc, extLink, fmtKort, hoofd, lijstBlok, motiesEnAmendementen, isVervangen, nl, onderwerpZin, onthoud, stukHref, uniek } = window.MRKern;
+  const { S, VANDAAG, bronSpan, esc, extLink, fmtKort, hoofd, laadFout, lijstBlok, motiesEnAmendementen, isVervangen, nl, onderwerpZin, onthoud, stukHref, uniek } = window.MRKern;
   const { EU_GROEPEN, EU_STATUS, comNummer, euGroep, euHerzien, euNoemt, euTermijn, euZoektekst } = window.MRRegels;
   const { ACHTERGROND_PAGINA, EUR_LEX, achtergrondHref, begrotingsMomenten, dagNL, motieHref, stukSoort, typeNaam } = window.MRTags;
   const { docKnop, docRegel, mlinks } = window.MRDocument;
@@ -49,7 +49,7 @@
       { datum: true, kop: "Datum" },
     ];
     return {
-      tab: ACHTERGROND_PAGINA[groep], titel: K.groepen.find((g) => g.id === groep).label, hint: "Zoek op titel, uitgever of kenmerk",
+      tab: ACHTERGROND_PAGINA[groep], titel: K.groepen.find((g) => g.id === groep)?.label || hoofd(EENHEID[groep]), /* de themapagina's vragen dit ook als achtergrond.json niet laadde */ hint: "Zoek op titel, uitgever of kenmerk",
       geenPagina: true, verwijzing: achtergrondVerwijzing, eenheid: EENHEID[groep], knopLabel: "Details",
       rijen: () => K.reeksen.filter((d) => d.groep === groep),
       datum: (d) => d.datum, sleutel: (d) => d.id,
@@ -141,7 +141,7 @@
   // de officiële titel zonder "Voorstel voor een RICHTLIJN VAN HET EUROPEES PARLEMENT EN DE RAAD"
   const euVoorstelTitel = (t) => { const s = (t || "").replace(/^Voorstel voor (?:een )?(?:richtlijn|verordening|besluit) van (?:het europees parlement en )?(?:van )?de raad\s*/i, ""); return s.length <= 200 ? s : s.slice(0, 201).replace(/[,;:]?\s\S*$/, "") + " …"; };
   // elke groep is een eigen pagina (menu Documenten)
-  const achtergrondPagina = (groep) => (groep === "eu" ? euPagina() : kolomPagina(achtergrondDef(groep), groep === "begroting" ? begrotingscyclus() : ""));
+  const achtergrondPagina = (groep) => (!achtergrondData().groepen.length ? laadFout("Deze pagina kon niet worden geladen") : groep === "eu" ? euPagina() : kolomPagina(achtergrondDef(groep), groep === "begroting" ? begrotingscyclus() : ""));
   // Begrotingen: de begrotingscyclus (MRTags.begrotingsMomenten) als een strook met vijf momenten op volgorde: wanneer, wat, en de stukken of debatten die erbij horen.
   // Het eerstvolgende moment is het blok met de groene rand; is de cyclus rond (na de Voorjaarsnota), dan staat de volgende er al
   function begrotingscyclus() {
