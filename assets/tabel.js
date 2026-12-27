@@ -285,7 +285,7 @@
       ${boven}
       ${tel}
       <div class="tablewrap"><table class="motietabel" data-tab="${def.tab}"><thead id="mkop">${tabelKoppen(def, st)}</thead><tbody id="mbody"></tbody></table></div>
-      <div class="kaartvoet" id="tmeer" hidden><button type="button" class="knop licht">Toon meer <span class="n"></span></button></div>
+      <div class="kaartvoet" id="tmeer" hidden><button type="button" class="knop licht"></button></div>
       ${voet ? `<p class="small muted">${voet}</p>` : ""}`, bind: () => bindTabel(def, st) };
   }
   // kruimelpad: waar je bent en hoe je terug gaat, als balk onder de kop (Tobias; route() zet het daar neer). Een stap zonder href is alleen tekst; de laatste is de pagina zelf
@@ -330,7 +330,7 @@
     }), ["Verwijzing", def.verwijzing], ["Link", (z) => basis + itemHref(def, z)]];
     return "\uFEFF" + [kolommen.map(([kop]) => kop), ...rows.map((z) => kolommen.map(([, van]) => van(z)))].map((r) => r.map(csvCel).join(";")).join("\r\n");
   }
-  // _tabelTot: per tabel hoeveel rijen er staan, zodat terug na "Toon meer" op dezelfde plek uitkomt
+  // _tabelTot: per tabel hoeveel rijen er staan, zodat terug na "Toon 100 meer" op dezelfde plek uitkomt
   const TABEL_STAP = 100, _tabelTot = new Map();
   function bindTabel(def, st) {
     const alle = def.rijen();
@@ -344,7 +344,7 @@
     const w = { filters: def.filters, st, rijen: alle, past: (z, behalve) => tabelPast(def, st, z, behalve),
       zoek: (q) => { st.q = q; toepassen(); }, zet: (k, vs) => { st[k] = vs; toepassen(); }, wis };
 
-    // lange lijsten: TABEL_STAP rijen per keer, met "Toon meer" eronder (Tobias, 24 dec 2026); blijft er hooguit een halve stap over, dan meteen alles
+    // lange lijsten: TABEL_STAP rijen per keer, met "Toon 100 meer" eronder (Tobias, 24 dec 2026); blijft er hooguit een halve stap over, dan meteen alles
     const plek = `${def.adres || def.tab}?${def.vast || ""}`;
     let tot = _tabelTot.get(plek) || TABEL_STAP;
     const eind = () => (rows.length <= tot + TABEL_STAP / 2 ? rows.length : tot);
@@ -356,7 +356,7 @@
         + (perMaand && maand(z) !== maand(rows[i - 1]) ? `<tr class="maand"><th colspan="${n}" scope="rowgroup">${maand(z) ? esc(hoofd(fmtDatum(maand(z)))) : "Zonder datum"}</th></tr>` : "")
         + `<tr class="row" data-i="${i}">${def.kolommen.map((c) => tabelCel(def, c, z)).join("")}</tr>`).join("");
     };
-    const tekenMeer = () => { const over = rows.length - eind(); $("#tmeer").hidden = !over; $("#tmeer .n").textContent = `${nl(over)} over`; };
+    const tekenMeer = () => { const over = rows.length - eind(); $("#tmeer").hidden = !over; $("#tmeer button").textContent = `Toon ${nl(over > TABEL_STAP * 1.5 ? TABEL_STAP : over)} meer`; };
     const tekenRijen = () => {
       $("#mbody").innerHTML = rijenHtml(0)
         || `<tr><td colspan="${n}" class="empty">${tabelGefilterd(def, st) ? def.nietGevonden?.(st.q) || nietsGevonden(`Geen ${def.eenheid}`, def, st) : `Geen ${def.eenheid} gevonden`}</td></tr>`;

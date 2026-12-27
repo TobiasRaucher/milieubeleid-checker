@@ -229,10 +229,10 @@ h3.groepkop { display: flex; align-items: center; gap: 8px; margin: 48px 0 16px;
 .ov-onder .kaartkop { align-items: center; background: var(--card); min-height: 0; padding: var(--s-8) 0; margin: -8px 0 var(--s-16); } /* 8 lucht boven de kop, 16 tot de eerste regel */
 .ov-onder > section + section .kaartkop { position: sticky; top: var(--kop-h, 0px); z-index: 1; } /* Net binnen blijft staan onder de kopbalk, zoals de weekkop op Agenda (Tobias) */
 /* bovenaan Overzicht: een groen vlak direct onder de kop, links de titel, rechts drie knoppen onder elkaar (Tobias) */
-.ov-top { position: relative; z-index: 1; display: grid; gap: var(--s-24) var(--s-48); align-items: center; padding: var(--s-24) 0; color: var(--card);
+.ov-top { position: relative; z-index: 1; display: grid; gap: var(--s-24) var(--s-48); align-items: start; padding: var(--s-24) 0; color: var(--card);
   border-image: linear-gradient(var(--accent) 0 0) fill 0 / 0 / 1px 100vw 0; } /* groen tot de randen van het venster zonder de pagina breder te maken; 1 onder de kop tegen een kier */
 @media (min-width: 1160px) { .ov-top { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); } }
-.ov-lead { font-size: var(--t-40); font-weight: 600; line-height: 48px; letter-spacing: var(--sp-40); margin: 0; }
+.ov-lead { text-box: trim-start cap alphabetic; /* de hoofdletters beginnen op de bovenrand van de eerste knop (Tobias) */ font-size: var(--t-40); font-weight: 600; line-height: 48px; letter-spacing: var(--sp-40); margin: 0; }
 @media (min-width: 1280px) { .ov-lead { font-size: var(--t-56); line-height: 64px; letter-spacing: var(--sp-56); } }
 .ov-uitleg { margin: var(--ruimte-kop) 0 0; font-size: var(--t-20); letter-spacing: var(--sp-20); line-height: 28px; text-wrap: pretty; }
 .ov-weg { list-style: none; display: grid; grid-auto-rows: 1fr; gap: var(--s-16); margin: 0; padding: 0; }
@@ -352,7 +352,6 @@ button.tchip[aria-pressed="true"] { background: var(--accent); border-color: var
 .chip.actief { padding-right: var(--s-8); } /* staat onder de schakelaar en het zoekveld: even groot */
 .chip.actief .ico { color: var(--muted); }
 .knop { justify-content: center; }
-.knop .n { font-size: var(--t-13); line-height: 18px; font-weight: 400; color: var(--muted); }
 .linkknop { position: relative; background: none; border: 0; color: var(--muted); font: inherit; font-size: var(--t-13); text-decoration: underline; text-decoration-color: var(--line-sterk); text-underline-offset: 3px; cursor: pointer; padding: 4px; line-height: 18px; transition: transform var(--d-kort) var(--ease); }
 .linkknop:hover { color: var(--accent); text-decoration-color: currentColor; }
 .uitvoet { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 16px; font-size: var(--t-13); line-height: 20px; }

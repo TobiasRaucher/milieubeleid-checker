@@ -154,7 +154,7 @@
   };
   // dezelfde filterstand als de tabellen (assets/tabel.js), plus Terugblik
   const AGENDA_DEF = { filters: AGENDA_FILTERS, zoektekst: (i) => `${i.titel} ${i.commissie} ${i.type}` };
-  // drie weergaven (sinds 12 dec 2026): Komend, Aangevraagd (vergaderingen zonder datum, ?aangevraagd=1) en Geweest (?terugblik=1)
+  // drie weergaven, in deze volgorde (Tobias): Geweest (?terugblik=1), Aangevraagd (vergaderingen zonder datum, ?aangevraagd=1) en Komend (de standaard)
   function leesAF() {
     const q = hashQuery();
     S.af = { ...tabelStaat(AGENDA_DEF), terug: (q.terugblik || [])[0] === "1", aan: (q.aangevraagd || [])[0] === "1" && (q.terugblik || [])[0] !== "1" };
@@ -539,7 +539,7 @@
 
     // de schakelaar staat naast de titel (UI-plan batch 2); de filters gaan mee naar de andere weergave
     $("#agendaknoppen").innerHTML = `<nav class="schakelaar" aria-label="Weergave">
-        ${[["", "Komend"], ["aangevraagd", "Aangevraagd"], ["terug", "Geweest"]].map(([m, naam]) => `<a href="${esc(afUrl(m))}" data-modus="${m}"${m === afModus() ? ' aria-current="page"' : ""}>${naam}</a>`).join("\n        ")}</nav>`;
+        ${[["terug", "Geweest"], ["aangevraagd", "Aangevraagd"], ["", "Komend"]].map(([m, naam]) => `<a href="${esc(afUrl(m))}" data-modus="${m}"${m === afModus() ? ' aria-current="page"' : ""}>${naam}</a>`).join("\n        ")}</nav>`;
     tekenWerkbalk({ ...agendaWerkbalk(), rijen: bereik });
     meldAantal(items.length);
 

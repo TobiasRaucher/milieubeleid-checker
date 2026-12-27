@@ -348,20 +348,17 @@
     Woo: ({ woo: x, datum }, slug) => feedLi("Woo-besluit", datum, feedMeta(esc(x.ministerie)), wooTitel(x), lijstHref("woo", x.id, slug)),
     Wetgeving: ({ zaak: z, datum, mede }) => feedLi("Wetsvoorstel", datum, feedMeta(wetVan(z)) + kamerstukMeta(z) + feedMeta(mede && "Medeindiener"), z.titel || z.onderwerp, wetHref(z)),
   };
-  // Regels met een kop per dag en "Toon meer": Net binnen en elke tijdlijn. _lijstTot: per adres hoeveel regels er staan, zodat terug na "Toon meer" op dezelfde plek uitkomt.
-  // nieuw: zoveel regels zijn nieuw; daaronder komt de rode lijn, en de eerste klik toont ze allemaal. nog: tekst naast de knop tot die klik.
+  // Regels met een kop per dag en "Toon n meer": Net binnen en elke tijdlijn. _lijstTot: per adres hoeveel regels er staan, zodat terug daarna op dezelfde plek uitkomt.
+  // begin: zoveel regels staan er, en zoveel komen er per klik bij. nieuw: zoveel regels zijn nieuw; daaronder komt de rode lijn. nog(tot): tekst naast de knop als er tot regels staan.
   const LIJST_STAP = 50, _lijstTot = new Map();
   // Het zoekveld (lijstZoek(), in de kop erboven) zoekt in de hele lijst, op wat er in een regel staat; de rode lijn en `nog` horen bij de lijst zonder zoekterm.
-  function dagLijst(alle, slug, { leeg, begin = LIJST_STAP, nieuw = 0, nog = "" }) {
+  function dagLijst(alle, slug, { leeg, begin = LIJST_STAP, nieuw = 0, nog = () => "" }) {
     const regel = onthoud((i) => NET_HTML[i.soort](i, slug), (i) => i), tekst = onthoud((i) => platteTekst(regel(i)), (i) => i);
     let q = "", lijst = alle, tot = _lijstTot.get(location.hash) || begin;
     const regels = (van, tot) => lijst.slice(van, tot).map((i, n) => (!q && nieuw && van + n === nieuw ? `<li class="grens" role="separator">${GRENS_LABEL}</li>` : "")
       + (i.datum === lijst[van + n - 1]?.datum ? "" : `<li class="dagkop">${dagKop(i.datum)}</li>`) + regel(i)).join("");
-    const over = () => `${nl(lijst.length - tot)} over`;
-    const inhoud = () => {
-      const meer = lijst.length > tot ? `<button type="button" class="knop licht" id="tlmeer">Toon meer <span class="n">${over()}</span></button>${!q && nog && tot === begin ? `<span class="muted" id="tlnog">${nog}</span>` : ""}` : "";
-      return `<ul class="list dagen">${regels(0, tot) || `<li class="empty">${q ? `Niets in deze lijst met deze woorden.${zoekVerder(q)}` : leeg}</li>`}</ul>${meer ? `<div class="kaartvoet">${meer}</div>` : ""}`;
-    };
+    const voet = () => (lijst.length > tot ? `<div class="kaartvoet"><button type="button" class="knop licht" id="tlmeer">Toon ${nl(Math.min(begin, lijst.length - tot))} meer</button><span class="muted">${q ? "" : nog(tot)}</span></div>` : "");
+    const inhoud = () => `<ul class="list dagen">${regels(0, tot) || `<li class="empty">${q ? `Niets in deze lijst met deze woorden.${zoekVerder(q)}` : leeg}</li>`}</ul>${voet()}`;
     // een regel met moties erin: staat de zoekterm in een paar daarvan, dan klapt hij open met alleen die
     const klapOpen = () => { if (q) document.querySelectorAll("#daglijst li.klap:not(.open)").forEach((li) => {
       const moties = [...li.querySelectorAll(".motielijst > li")], raak = moties.filter((m) => bevatWoorden(m.textContent, q));
@@ -386,24 +383,25 @@
           const knop = e.target.closest("#tlmeer");
           if (!knop) return;
           const ul = $("#daglijst > .list"), laatste = ul.lastElementChild, van = tot;
-          tot = Math.max(tot + LIJST_STAP, q ? 0 : nieuw);
+          tot += begin;
           ul.insertAdjacentHTML("beforeend", regels(van, tot));
           klapOpen();
           _lijstTot.set(location.hash, tot);
-          $("#tlnog")?.remove();
-          if (lijst.length > tot) knop.querySelector(".n").textContent = over(); else knop.parentElement.remove();
+          knop.parentElement.outerHTML = voet();
           for (let li = laatste.nextElementSibling; li; li = li.nextElementSibling) { const t = li.querySelector(".ltitel"); if (t) { t.focus({ preventScroll: true }); break; } }
         });
       } };
   }
-  // slug en keuze: alleen items met dit thema of de gekozen tags (themapagina); zonder slug alles (voorpagina). Wat na de eerste tien nog nieuw is
-  // (vanaf NIEUW_VANAF) staat per lijstpagina geteld naast "Toon meer" (Tobias)
+  // slug en keuze: alleen items met dit thema of de gekozen tags (themapagina); zonder slug alles (voorpagina). Wat onder de getoonde regels nog nieuw is
+  // (vanaf NIEUW_VANAF) staat per lijstpagina geteld naast "Toon 10 meer" (Tobias)
   function netBinnen(slug, keuze) {
     const lijst = S.regels.netBinnen(VANDAAG, keuze), oud = lijst.findIndex((i) => i.datum < NIEUW_VANAF), nieuw = oud < 0 ? lijst.length : oud;
-    const per = new Map();
-    for (const i of lijst.slice(NET_BINNEN_MAX, nieuw)) per.set(i.param, (per.get(i.param) || 0) + i.n);
-    const totaal = [...per.values()].reduce((t, n) => t + n, 0);
-    const nog = totaal ? `Nog ${nl(totaal)} nieuw sinds ${fmtDag(NIEUW_VANAF).toLowerCase()}: ${[...per].sort((a, b) => b[1] - a[1]).map(([param, n]) => aantal(param, n)).join(", ")}` : "";
+    const nog = (tot) => {
+      const per = new Map();
+      for (const i of lijst.slice(tot, nieuw)) per.set(i.param, (per.get(i.param) || 0) + i.n);
+      const totaal = [...per.values()].reduce((t, n) => t + n, 0);
+      return totaal ? `Nog ${nl(totaal)} nieuw sinds ${fmtDag(NIEUW_VANAF).toLowerCase()}: ${[...per].sort((a, b) => b[1] - a[1]).map(([param, n]) => aantal(param, n)).join(", ")}` : "";
+    };
     return dagLijst(lijst, slug, { leeg: "Nog niets binnen", begin: NET_BINNEN_MAX, nieuw, nog });
   }
   // Tijdlijn van een dossier of thema: alle soorten door elkaar, nieuwste eerst, in de regels van Net binnen (Tobias, 22 dec 2026).
@@ -426,9 +424,9 @@
   // een knop die je ziet indrukken (Tobias): .toets blijft staan met de dikke rand, alleen het witte vlak erin (.dop) beweegt
   const dop = (naam, uitleg, icoon = "pijlrechts") => `<span class="dop"><b>${naam}</b><span>${uitleg}</span><i>${ico(icoon)}</i></span>`;
   const OV_WEG = `<ul class="ov-weg">
-        <li><a class="toets" href="#agenda">${dop("Agenda", "Debatten, stemmingen en consultaties")}</a></li>
-        <li><a class="toets" href="#onderwerpen">${dop("Onderwerpen", "Alles over een thema of Kamerdossier")}</a></li>
-        <li class="ov-doc"><button type="button" class="toets" aria-expanded="false" aria-controls="ovdocmenu">${dop("Documenten", "Wetten, moties, Kamervragen en meer", "chevron")}</button><div class="tab-lijst" id="ovdocmenu">${docKolommen("ovkol")}</div></li>
+        <li><a class="toets" href="#agenda">${dop("Agenda", "Vergaderingen: geweest, aangevraagd, komend")}</a></li>
+        <li><a class="toets" href="#onderwerpen">${dop("Onderwerpen", "Alles over stikstof, industrie of een Kamerdossier")}</a></li>
+        <li class="ov-doc"><button type="button" class="toets" aria-expanded="false" aria-controls="ovdocmenu">${dop("Documenten", "Het archief: alle handige bestanden, per soort", "chevron")}</button><div class="tab-lijst" id="ovdocmenu">${docKolommen("ovkol")}</div></li>
       </ul>`;
   function overzicht() {
     const { html, bind } = ovOnder("", "ov", "");
