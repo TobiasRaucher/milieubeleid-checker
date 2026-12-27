@@ -4,7 +4,7 @@ Geldt naast `assets/CLAUDE.md` (kop, tabelpatroon, documentweergave, adressen) e
 
 ## Overzicht (`#overzicht`)
 
-- Volgorde: bovenaan een groen vlak (`.ov-top`) met links `OV_INTRO` (de `h1` van de pagina op twee regels, "Nederlandse" begint de tweede, en één alinea zonder links; tekst van Tobias, 26 dec 2026, niet
+- Volgorde: bovenaan een groen vlak (`.ov-top`) met links `OV_INTRO` (de `h1` van de pagina op twee regels, "Nederlandse" begint de tweede, en één zin met drie punten eronder, zonder links; tekst van Tobias, niet
   herschrijven zonder te vragen) en rechts drie even grote knoppen onder elkaar, Agenda, Onderwerpen en Documenten, met elk een korte uitleg (`OV_WEG`; Tobias), daaronder Komt eraan als strook met vier in beeld en dan Net binnen over de volle breedte (`ovOnder()`; Tobias: één lijst, geen twee kolommen die op elkaar lijken). Komt eraan heeft hier geen knop naar de Agenda: de grote knop Agenda staat er vlak boven (Tobias); op een themapagina wel, "Agenda voor dit thema".
   Documenten opent met een klik dezelfde lijst als in de kop (`docKolommen()`, `bindMenu()`): het groene vlak wordt langer (Tobias). Niet bij aanwijzen: je komt er vaak langs. De knoppen zie je indrukken (`dop()`, `.toets`; DESIGN.md, Motion); Documenten blijft ingedrukt zolang de lijst open is.
 - Het menu in de kop is verborgen zolang er iets van het groene vlak onder de kop zichtbaar is en komt pas als het hele vlak voorbij is (Tobias): klasse `opening` op `<html>`, `zetOpening()` in `app.js`;

@@ -235,6 +235,7 @@ h3.groepkop { display: flex; align-items: center; gap: 8px; margin: 48px 0 16px;
 .ov-lead { text-box: trim-start cap alphabetic; /* de hoofdletters beginnen op de bovenrand van de eerste knop (Tobias) */ font-size: var(--t-40); font-weight: 600; line-height: 48px; letter-spacing: var(--sp-40); margin: 0; }
 @media (min-width: 1280px) { .ov-lead { font-size: var(--t-56); line-height: 64px; letter-spacing: var(--sp-56); } }
 .ov-uitleg { margin: var(--ruimte-kop) 0 0; font-size: var(--t-20); letter-spacing: var(--sp-20); line-height: 28px; text-wrap: pretty; }
+.ov-uitleg ul { margin: var(--s-8) 0 0; padding-left: var(--s-24); }
 .ov-weg { list-style: none; display: grid; grid-auto-rows: 1fr; gap: var(--s-16); margin: 0; padding: 0; }
 .ov-weg > li { position: relative; }
 /* knop die je ziet indrukken (Tobias): .toets staat stil en heeft onderaan een dikke rand, alleen .dop beweegt; zo verspringt er niets onder de muis */

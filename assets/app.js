@@ -420,13 +420,14 @@
       </div>`, bind: () => { bind(); bindKomt(begin); } };
   }
   const OV_INTRO = `<header><h1 class="ov-lead">Volg, begrijp en beïnvloed het <br>Nederlandse milieubeleid.</h1>
-      <p class="ov-uitleg">Van internetconsultatie tot Staatsblad: milieuradar brengt wetten, moties, debatten en Kamerbrieven samen, zodat je ziet wat er speelt en wanneer je invloed kunt uitoefenen.</p></header>`;
+      <div class="ov-uitleg">Milieuradar presenteert overzichtelijk de open data van de Tweede Kamer, de Eerste Kamer en de Europese Unie. Zo:
+        <ul><li>zie je wat er speelt;</li><li>begrijp je het debat beter;</li><li>weet je wanneer je invloed kunt uitoefenen.</li></ul></div></header>`;
   // een knop die je ziet indrukken (Tobias): .toets blijft staan met de dikke rand, alleen het witte vlak erin (.dop) beweegt
   const dop = (naam, uitleg, icoon = "pijlrechts") => `<span class="dop"><b>${naam}</b><span>${uitleg}</span><i>${ico(icoon)}</i></span>`;
   const OV_WEG = `<ul class="ov-weg">
-        <li><a class="toets" href="#agenda">${dop("Agenda", "Vergaderingen: geweest, aangevraagd, komend")}</a></li>
-        <li><a class="toets" href="#onderwerpen">${dop("Onderwerpen", "Alles over stikstof, industrie of een Kamerdossier")}</a></li>
-        <li class="ov-doc"><button type="button" class="toets" aria-expanded="false" aria-controls="ovdocmenu">${dop("Documenten", "Het archief: alle handige bestanden, per soort", "chevron")}</button><div class="tab-lijst" id="ovdocmenu">${docKolommen("ovkol")}</div></li>
+        <li><a class="toets" href="#agenda">${dop("Agenda", "Vergaderingen en consultaties")}</a></li>
+        <li><a class="toets" href="#onderwerpen">${dop("Onderwerpen", "Alles over ‘stikstof’ of ‘industrie’")}</a></li>
+        <li class="ov-doc"><button type="button" class="toets" aria-expanded="false" aria-controls="ovdocmenu">${dop("Documenten", "Alles per soort, zoals moties of Kamerbrieven", "chevron")}</button><div class="tab-lijst" id="ovdocmenu">${docKolommen("ovkol")}</div></li>
       </ul>`;
   function overzicht() {
     const { html, bind } = ovOnder("", "ov", "");
