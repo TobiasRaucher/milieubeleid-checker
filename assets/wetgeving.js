@@ -8,7 +8,7 @@
   const { docKnop, docRegel, mlinks, vulTeksten } = window.MRDocument;
   const { bevatWoorden, kamerstukLabel, motieHref, tkUrl, verwijzing, wetHref } = window.MRTags;
   const { achtergrondData, achtergrondVerwijzing } = window.MRAchtergrond;
-  const { bindLijstZoek, hashQuery, kolomPagina, kruimel, lijstZoek, zoekVerder, leegCel, opVolgorde, tagFilter, tagKolom } = window.MRTabel;
+  const { bindLijstZoek, docPad, hashQuery, kolomPagina, lijstZoek, zoekVerder, leegCel, opVolgorde, tagFilter, tagKolom } = window.MRTabel;
   const { motieDetail, stemmingBlok } = window.MRMoties;
   /* ---------- Wetgeving ---------- */
   // Wetsvoorstellen uit de open data van de Kamer (soort Wetgeving of Initiatiefwetgeving in de gevolgde Kamerstukdossiers).
@@ -172,9 +172,9 @@
     vulTeksten(plek);
   }, true);
   function wetPagina(nr) {
-    const terug = kruimel([["Documenten"], ["Wetsvoorstellen", "#wetgeving"]]);
+    const pad = (naam) => docPad("wetgeving", "Wetsvoorstellen", [naam]);
     const z = wetsvoorstellenTK().find((x) => wetNr(x) === nr);
-    if (!z) return `${terug}<h1>Wetsvoorstel niet gevonden</h1><p>Kamerstuk ${esc(nr)} staat niet tussen de wetsvoorstellen op deze site. ${extLink(tkUrl({ soort: "Wetgeving", dossiers: [{ nummer: nr }] }), "Zoek het op tweedekamer.nl")}</p>`;
+    if (!z) return `${pad("Niet gevonden")}<h1>Wetsvoorstel niet gevonden</h1><p>Kamerstuk ${esc(nr)} staat niet tussen de wetsvoorstellen op deze site. ${extLink(tkUrl({ soort: "Wetgeving", dossiers: [{ nummer: nr }] }), "Zoek het op tweedekamer.nl")}</p>`;
     const mijlpalen = window.MRTags.eigenAgenda(S.data).filter((m) => String(m.kamerstuk || "") === nr && /^\d{4}-\d{2}-\d{2}/.test(m.datum || ""))
       .map((m) => ({ datum: m.datum.slice(0, 10), gepland: m.datum.slice(0, 10) >= VANDAAG, html: `${esc(m.type || "Mijlpaal")}: ${extLink(m.url, m.titel)} (volgens ${esc(m.bron || "bron")} van ${fmtKort(m.brondatum)})` }));
     const items = [...wetStappen(z), ...stemBlokken(z), ...mijlpalen].filter((x) => x.datum).sort((a, b) => a.datum.localeCompare(b.datum));
@@ -205,7 +205,7 @@
       $("#wtlleeg").innerHTML = raak.length ? "" : `Niets in het proces met deze woorden.${zoekVerder(q)}`;
       return raak.length;
     });
-    return { bind, html: `${terug}
+    return { bind, html: `${pad(`Kamerstuk ${nr}`)}
       <h1 class="wp-titel">${wetTitel(z, "")}</h1>
       <p class="wp-meta"><span>Kamerstuk <span class="mono">${esc(kamerstukLabel(z.dossiers))}</span></span><span>ingediend ${fmtKort(z.gestartOp)}</span><span>${door}</span>${tagChips(S.TH.zaak(z))}</p>
       ${wettenInTitel(z)}
@@ -290,9 +290,9 @@
   const WET_DELEN = [["wetten", "Wetsvoorstellen"], ["moties", "Moties"], ["amendementen", "Amendementen"], ["kamerbrieven", "Kamerbrieven"], ["kamervragen", "Kamervragen"], ["debatten", "Debatten"]];
   let _focusTitel = false; // na een klik op "Alleen in de titel" blijft de focus op die knop
   function relevanteWetPagina(id, tijdlijn) {
-    const d = achtergrondData().reeksen.find((x) => x.groep === "wet" && x.id === id), terug = kruimel([["Documenten"], ["Relevante wetten", "#wetgeving/wetten"]]);
-    if (!d) return `${terug}<h1>Wet niet gevonden</h1><p>Deze wet staat niet tussen de relevante wetten op deze site.</p>`;
-    const kop = (items) => `${terug}
+    const d = achtergrondData().reeksen.find((x) => x.groep === "wet" && x.id === id), pad = (...verder) => docPad("wetgeving/wetten", "Relevante wetten", ...verder);
+    if (!d) return `${pad(["Niet gevonden"])}<h1>Wet niet gevonden</h1><p>Deze wet staat niet tussen de relevante wetten op deze site.</p>`;
+    const kop = (items, deel) => `${pad([d.titel, relevantHref(id)], ...(deel ? [[deel]] : []))}
       <h1 class="wp-titel">${esc(d.titel)}</h1>
       ${d.wat ? `<p class="themas-intro">${esc(d.wat)}</p>` : ""}
       <p class="wp-meta"><span class="mono">${esc(d.kenmerk)}</span>${opWetten(d)}${tagChips(S.TH.achtergrond(d))}${deelKnoppen(relevantHref(id), achtergrondVerwijzing(d))}</p>
@@ -305,7 +305,7 @@
     const adres = (p, t) => relevantHref(id, p || t ? `?${[p && `type=${p}`, t && "titel=1"].filter(Boolean).join("&")}` : "");
     const schak = `<nav class="schakelaar" aria-label="Onderdelen van deze wet">${[["", "Alles"], ...delen].map(([p, l]) => `<a href="${esc(adres(p, alleenTitel))}"${p === (deel || "") ? ' aria-current="page"' : ""}>${l}</a>`).join("")}</nav>
       <button type="button" class="chip" id="wettitel" aria-pressed="${alleenTitel}"${inTitel.length || alleenTitel ? "" : " disabled"}>Alleen in de titel <span class="n">${nl(inTitel.length)}</span></button>`;
-    const v = tijdlijn(kop(items), schak, { items: alleenTitel ? inTitel : hier });
+    const v = tijdlijn(kop(items, deel && delen.find(([p]) => p === deel)[1]), schak, { items: alleenTitel ? inTitel : hier });
     return { html: `${v.html}<p class="small muted">Teksten op deze site die deze wet noemen. De volledige tekst van debatten, Kamervragen en brieven doorzoeken we vanaf november 2025; bijlagen en memories van toelichting niet.</p>`,
       bind: () => { v.bind(); titel(); $("#wettitel").addEventListener("click", () => { _focusTitel = true; window.MRKern.naar(adres(deel, !alleenTitel)); }); if (_focusTitel) { _focusTitel = false; $("#wettitel").focus(); } } };
   }

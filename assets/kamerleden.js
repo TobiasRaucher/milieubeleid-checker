@@ -7,7 +7,7 @@
   const { S, deelKnoppen, esc, extLink, fmtKort, lidHref, lijstBlok, nl, tagChips } = window.MRKern;
   const { mlinks } = window.MRDocument;
   const { fractie, isDebat } = window.MRTags;
-  const { hashQuery, kruimel, leegCel, opVolgorde, itemHref, tabelPagina, tagFilter, tagKolom } = window.MRTabel;
+  const { docPad, hashQuery, leegCel, opVolgorde, itemHref, tabelPagina, tagFilter, tagKolom } = window.MRTabel;
   const { DEFS } = window.MRDocumenten;
   const { WET_DEF } = window.MRWetgeving;
   const { motieDef } = window.MRMoties;
@@ -90,10 +90,10 @@
   }
 
   function lidPagina(id, tijdlijn) {
-    const l = (S.data.kamerleden || []).find((x) => x.id === id), terug = kruimel([["Documenten"], ["Kamerleden", "#kamerleden"]]);
-    if (!l) return `${terug}<h1>Niet gevonden</h1><p>Dit Kamerlid staat niet op deze site.</p>`;
+    const l = (S.data.kamerleden || []).find((x) => x.id === id), pad = (...verder) => docPad("kamerleden", "Kamerleden", ...verder);
+    if (!l) return `${pad(["Niet gevonden"])}<h1>Niet gevonden</h1><p>Dit Kamerlid staat niet op deze site.</p>`;
     const tabs = onderdelen(id), actief = tabs.find((o) => o.param === (hashQuery().type || [])[0]);
-    const kop = `${terug}
+    const kop = `${pad([l.volledig, lidHref(l)], ...(actief ? [[actief.label]] : []))}
       <h1 class="wp-titel">${esc(l.volledig)}</h1>
       <p class="wp-meta"><span>${esc(nu(l).fractie)}</span><span>${kamerlid(l)}</span>${tk(l)}${tagChips(lidTags(l, S.TH))}${deelKnoppen(lidHref(l), KAMERLID_DEF.verwijzing(l))}</p>
       ${l.commissies.length ? `<p class="wp-meta"><span>Commissies: ${esc(namen(l))}</span></p>` : ""}

@@ -88,11 +88,12 @@
   const MENU = $(".tab-menu"), zetMenu = bindMenu(MENU);
   MENU.addEventListener("mouseleave", () => MENU.classList.remove("dicht"));
   MENU.addEventListener("mouseenter", () => { if (!MENU.classList.contains("open") && !ZFORM.classList.contains("open")) MENU.classList.remove("dicht"); });
-  // "Alle …" boven een detailpagina: kwam je van die lijst, dan terug in de geschiedenis, met filters en scrollpositie (3 dec 2026)
+  // een stap in het kruimelpad: kwam je van die lijst, dan terug in de geschiedenis, met filters en scrollpositie (3 dec 2026)
   document.addEventListener("click", (e) => {
-    const a = e.target.closest(".terug a[href^='#']");
+    const a = e.target.closest(".kruimel a[href^='#']");
     if (!a || e.metaKey || e.ctrlKey || e.shiftKey || !_hashVoor) return;
-    if (_hashVoor.split("?")[0] === a.getAttribute("href").split("?")[0]) { e.preventDefault(); _klik = false; history.back(); } // geen gewone klik: de scrollpositie komt terug
+    const pad = a.getAttribute("href").split("?")[0]; // een stap binnen dezelfde pagina (Moties naar het hele thema) is een gewone link
+    if (pad !== location.hash.split("?")[0] && _hashVoor.split("?")[0] === pad) { e.preventDefault(); _klik = false; history.back(); } // geen gewone klik: de scrollpositie komt terug
   });
   document.addEventListener("click", (e) => { if (!MENU.contains(e.target) && MENU.classList.contains("open")) zetMenu(false); });
 
@@ -240,6 +241,7 @@
     // een pagina geeft html, of { html, bind } als er na het tekenen nog iets moet gebeuren (tabel vullen, knoppen binden)
     const v = pagina.view(), { html, bind } = typeof v === "string" ? { html: v } : v;
     $("#view").innerHTML = html;
+    $("#pad").replaceChildren(...document.querySelectorAll("#view .kruimel"));
     // de link waarop is geklikt is weg met de vorige pagina: de focus naar de nieuwe titel, zodat een schermlezer die voorleest en Tab daar verdergaat
     if (_vorigeTab !== null && document.activeElement === document.body) { const h = $("#view h1") || $("#view"); h.tabIndex = -1; h.focus({ preventScroll: true }); }
     const tabGewisseld = tab !== _vorigeTab, eerste = _vorigeTab === null;
@@ -345,10 +347,10 @@
     Wetgeving: ({ zaak: z, datum, mede }) => feedLi("Wetsvoorstel", datum, feedMeta(wetVan(z)) + kamerstukMeta(z) + feedMeta(mede && "Medeindiener"), z.titel || z.onderwerp, wetHref(z)),
   };
   // Regels met een kop per dag en "Toon meer": Net binnen en elke tijdlijn. _lijstTot: per adres hoeveel regels er staan, zodat terug na "Toon meer" op dezelfde plek uitkomt.
-  // nieuw: zoveel regels zijn nieuw; daaronder komt de rode lijn, en de eerste klik toont ze allemaal. nog: tekst naast de knop tot die klik. voet: wat er rechts in de voet staat.
+  // nieuw: zoveel regels zijn nieuw; daaronder komt de rode lijn, en de eerste klik toont ze allemaal. nog: tekst naast de knop tot die klik.
   const LIJST_STAP = 50, _lijstTot = new Map();
   // Het zoekveld (lijstZoek(), in de kop erboven) zoekt in de hele lijst, op wat er in een regel staat; de rode lijn en `nog` horen bij de lijst zonder zoekterm.
-  function dagLijst(alle, slug, { leeg, begin = LIJST_STAP, nieuw = 0, nog = "", voet = "" }) {
+  function dagLijst(alle, slug, { leeg, begin = LIJST_STAP, nieuw = 0, nog = "" }) {
     const regel = onthoud((i) => NET_HTML[i.soort](i, slug), (i) => i), tekst = onthoud((i) => platteTekst(regel(i)), (i) => i);
     let q = "", lijst = alle, tot = _lijstTot.get(location.hash) || begin;
     const regels = (van, tot) => lijst.slice(van, tot).map((i, n) => (!q && nieuw && van + n === nieuw ? `<li class="grens" role="separator">${GRENS_LABEL}</li>` : "")
@@ -356,7 +358,7 @@
     const over = () => `${nl(lijst.length - tot)} over`;
     const inhoud = () => {
       const meer = lijst.length > tot ? `<button type="button" class="knop licht" id="tlmeer">Toon meer <span class="n">${over()}</span></button>${!q && nog && tot === begin ? `<span class="muted" id="tlnog">${nog}</span>` : ""}` : "";
-      return `<ul class="list dagen">${regels(0, tot) || `<li class="empty">${q ? `Niets in deze lijst met deze woorden.${zoekVerder(q)}` : leeg}</li>`}</ul>${meer || voet ? `<div class="kaartvoet">${meer}${voet}</div>` : ""}`;
+      return `<ul class="list dagen">${regels(0, tot) || `<li class="empty">${q ? `Niets in deze lijst met deze woorden.${zoekVerder(q)}` : leeg}</li>`}</ul>${meer ? `<div class="kaartvoet">${meer}</div>` : ""}`;
     };
     // een regel met moties erin: staat de zoekterm in een paar daarvan, dan klapt hij open met alleen die
     const klapOpen = () => { if (q) document.querySelectorAll("#daglijst li.klap:not(.open)").forEach((li) => {
@@ -387,20 +389,20 @@
           klapOpen();
           _lijstTot.set(location.hash, tot);
           $("#tlnog")?.remove();
-          if (lijst.length > tot) knop.querySelector(".n").textContent = over(); else (voet ? knop : knop.parentElement).remove();
+          if (lijst.length > tot) knop.querySelector(".n").textContent = over(); else knop.parentElement.remove();
           for (let li = laatste.nextElementSibling; li; li = li.nextElementSibling) { const t = li.querySelector(".ltitel"); if (t) { t.focus({ preventScroll: true }); break; } }
         });
       } };
   }
   // slug en keuze: alleen items met dit thema of de gekozen tags (themapagina); zonder slug alles (voorpagina). Wat na de eerste tien nog nieuw is
   // (vanaf NIEUW_VANAF) staat per lijstpagina geteld naast "Toon meer" (Tobias)
-  function netBinnen(slug, keuze, voet) {
+  function netBinnen(slug, keuze) {
     const lijst = S.regels.netBinnen(VANDAAG, keuze), oud = lijst.findIndex((i) => i.datum < NIEUW_VANAF), nieuw = oud < 0 ? lijst.length : oud;
     const per = new Map();
     for (const i of lijst.slice(NET_BINNEN_MAX, nieuw)) per.set(i.param, (per.get(i.param) || 0) + i.n);
     const totaal = [...per.values()].reduce((t, n) => t + n, 0);
     const nog = totaal ? `Nog ${nl(totaal)} nieuw sinds ${fmtDag(NIEUW_VANAF).toLowerCase()}: ${[...per].sort((a, b) => b[1] - a[1]).map(([param, n]) => aantal(param, n)).join(", ")}` : "";
-    return dagLijst(lijst, slug, { leeg: "Nog niets binnen", begin: NET_BINNEN_MAX, nieuw, nog, voet });
+    return dagLijst(lijst, slug, { leeg: "Nog niets binnen", begin: NET_BINNEN_MAX, nieuw, nog });
   }
   // Tijdlijn van een dossier of thema: alle soorten door elkaar, nieuwste eerst, in de regels van Net binnen (Tobias, 22 dec 2026).
   function tijdlijnPagina(kop, schak, filter, slug = "") {
@@ -410,8 +412,8 @@
       <section class="zsectie" aria-label="Tijdlijn"><div class="card">${html}</div></section>`, bind };
   }
   // Komt eraan als strook boven Net binnen, op de voorpagina en (slug: alleen dat thema) op een themapagina
-  function ovOnder(slug, id, naarAgenda, voet, keuze) {
-    const { html, bind } = netBinnen(slug, keuze, voet), begin = _klik ? 0 : komtBij();
+  function ovOnder(slug, id, naarAgenda, keuze) {
+    const { html, bind } = netBinnen(slug, keuze), begin = _klik ? 0 : komtBij();
     return { html: `<div class="ov-onder${slug ? " thema-ov" : ""}">
         <section aria-labelledby="${id}-komt"><div class="card"><div class="kaartkop"><h2 id="${id}-komt">Komt eraan</h2><div class="komtkop">${naarAgenda}${KOMT_KNOPPEN}</div></div><ul class="list komt">${komtEraan(slug, keuze)}</ul></div></section>
         <section aria-labelledby="${id}-binnen"><div class="card"><div class="kaartkop"><h2 id="${id}-binnen">Net binnen</h2>${lijstZoek("Zoek in Net binnen", "Zoek in Net binnen")}</div>${html}</div></section>
@@ -427,14 +429,14 @@
         <li class="ov-doc"><button type="button" class="toets" aria-expanded="false" aria-controls="ovdocmenu">${dop("Documenten", "Wetten, moties, Kamervragen en meer", "chevron")}</button><div class="tab-lijst" id="ovdocmenu">${docKolommen("ovkol")}</div></li>
       </ul>`;
   function overzicht() {
-    const { html, bind } = ovOnder("", "ov", "", "");
+    const { html, bind } = ovOnder("", "ov", "");
     return { html: `
       <div class="ov-top">${OV_INTRO}${OV_WEG}</div>
       ${html}`, bind: () => { bindMenu($(".ov-doc")); bind(); } };
   }
   // de volledige grafiek, zoals hij tot 11 dec 2026 onderaan Overzicht stond
   function uitstoot() {
-    return { html: `${kruimel([["Overzicht", "#overzicht"]])}<h1>Hoe staan we ervoor?</h1>
+    return { html: `${kruimel([["Overzicht", "#overzicht"], ["Hoe staan we ervoor?"]])}<h1>Hoe staan we ervoor?</h1>
       ${window.MRMilieu ? MRMilieu.sectieHtml() : ""}`, bind: () => window.MRMilieu && MRMilieu.vul() };
   }
 
@@ -463,7 +465,7 @@
       <div class="themakop"><span>Thema</span><div><span>Specifieke onderwerpen</span>${lijstZoek("Zoek op thema, onderwerp of term")}</div></div>
       <ul class="themalijst">${THEMAS.map(themaKaart).join("")}</ul><p id="themaleeg"></p>` };
   }
-  // Themapagina: een rij met de tags van het thema (niets gekozen: het hele thema), een schakelaar met Overzicht (Net binnen en Komt eraan),
+  // Themapagina: een filter met de tags van het thema (niets gekozen: het hele thema), een schakelaar met Overzicht (Net binnen en Komt eraan),
   // Tijdlijn en de groepen van het menu Documenten, en bij een groep eronder een schakelaar met zijn documentsoorten: dezelfde tabellen als op
   // hun eigen pagina, zonder kolom Onderwerp.
   // een tabeldefinitie beperkt tot een thema of een paar tags (keuze): zonder kolom en filter Onderwerp, met het adres van de themapagina
@@ -498,14 +500,14 @@
     return keuze().map((t) => t.replace(/…+/g, "…").replace(/^…|…$/g, "").replace(/\s+/g, " ").trim());
   }
   const termenVan = (t) => uniek(((S.data.tagregels.tags[t.slug] || {}).trefwoorden || []).flatMap(leesbareTermen).filter(Boolean));
-  // uitklapblok onder de beschrijving van een thema: per tag de trefwoorden waarop items hem automatisch krijgen
+  // uitklapblok onderaan een themapagina: per tag de trefwoorden waarop items hem automatisch krijgen
   function themaTermen(tags) {
     const regel = (t) => { const l = termenVan(t); return l.length ? `<p class="termen"><b>${esc(t.label)}:</b> ${l.map(esc).join(", ")}</p>` : ""; };
     return `<details class="meer thematermen"><summary>Welke termen horen bij ${tags.length === 1 ? "dit onderwerp" : "deze onderwerpen"}</summary>
       <p>Een item krijgt een onderwerp als een van deze termen in de titel staat, ook als deel van een langer woord, of als het bij een Kamerstukdossier over dat onderwerp hoort.</p>
       ${tags.map(regel).join("")}</details>`;
   }
-  // één regel onder de schakelaar van Overzicht: links ([tekst, adres]) tot de regel vol is, dan een link naar de hele lijst
+  // één regel onderaan Overzicht van een thema: links ([tekst, adres]) tot de regel vol is, dan een link naar de hele lijst
   function themaRegel(kop, links, alles, adres) {
     // shortcut: gemeten in tekens (13 px, 1200 px breed); meet de regel zelf als er een breedte bij komt
     // een titel van meer dan 50 tekens (een begroting) neemt de hele regel: die staat alleen in de lijst
@@ -531,7 +533,7 @@
     const t = THEMAS.find((x) => x.slug === slug);
     if (!t) return `<h1>Onderwerp niet gevonden</h1><p class="themas-intro">Er is geen onderwerp "${esc(slug)}". <a href="#onderwerpen">Naar alle onderwerpen</a></p>`;
     const tags = S.T.lijst.filter((x) => x.thema === slug), q = hashQuery();
-    // een thema met één tag (Oceanen) heeft geen rij: thema en tag zijn dan hetzelfde
+    // een thema met één tag (Oceanen) heeft geen filter: thema en tag zijn dan hetzelfde
     const gekozen = tags.length > 1 ? tags.filter((x) => (q.onderwerp || []).includes(x.slug)) : [], keuze = gekozen.length ? gekozen.map((x) => x.slug) : [slug];
     // welke onderdelen er zijn hangt af van het hele thema, zodat de schakelaar niet verandert bij een andere keuze
     const groepen = THEMADELEN.map((g) => ({ naam: g.naam, delen: g.delen.filter((d) => themaDef(d.def(), slug, d.param, [slug]).rijen().length) })).filter((g) => g.delen.length);
@@ -553,40 +555,47 @@
         <a href="${href("tijdlijn")}"${tijdlijn ? ' aria-current="page"' : ""}>Tijdlijn</a>
         ${groepen.map((g) => `<a href="${href(openen(g))}"${g === groep ? ' aria-current="page"' : ""}>${esc(g.naam)}</a>`).join("")}
       </nav>`;
-    const rij = tags.length > 1 ? `<div class="themarij" role="group" aria-label="Kies onderwerpen"><span class="small muted">Onderwerp:</span>${tags.map((x) => `<button type="button" class="chip" data-ktag="${esc(x.slug)}" aria-pressed="${gekozen.includes(x)}">${esc(x.label)}</button>`).join("")}</div>` : "";
-    const kop = `${kruimel([["Onderwerpen", "#onderwerpen"]])}
-      <h1>${esc(t.label)}</h1>
-      <p class="themas-intro">${esc(t.description)}</p>${rij}`;
+    // het filter Onderwerp rechts op de rij van de schakelaar (Tobias), met wat gekozen is eronder als chips, zoals bij elk filter
+    const filter = tags.length > 1 ? `<details class="facet"><summary>Onderwerp${gekozen.length ? ` <span class="facet-n">${gekozen.length}</span>` : ""}</summary>
+        <div class="facet-menu rechts" role="group" aria-label="Onderwerp">${tags.map((x) => `<label><input type="checkbox" data-ktag="${esc(x.slug)}"${gekozen.includes(x) ? " checked" : ""}><span>${esc(x.label)}</span></label>`).join("")}</div></details>
+        ${gekozen.length ? `<div class="actieve-filters">${gekozen.map((x) => `<button type="button" class="chip actief" data-ktag="${esc(x.slug)}" aria-label="Filter ${esc(x.label)} wissen">${esc(x.label)}${ico("x")}</button>`).join("")}</div>` : ""}` : "";
+    const deel = actief ? [[groep.naam, href(openen(groep))], [actief.label]] : tijdlijn ? [["Tijdlijn"]] : [];
+    const kop = `${kruimel([["Onderwerpen", "#onderwerpen"], [t.label, href("")], ...deel])}
+      <h1>${esc(t.label)}</h1>`;
     const termen = themaTermen(gekozen.length ? gekozen : tags), metTermen = (v) => ({ ...v, html: v.html + termen }); // onderaan de pagina (Tobias, 23 dec 2026)
     const naam = gekozen.length ? gekozen.map((x) => x.label).join(", ") : t.label;
     if (actief) {
       const basis = actief.def();
       const soorten = `<nav class="soortrij" aria-label="${esc(groep.naam)}">${groep.delen.map((d) => `<a href="${href(d.param)}"${d === actief ? ' aria-current="page"' : ""}>${esc(d.label)}</a>`).join("")}</nav>`;
-      return metTermen(tabelPagina(themaDef(basis, slug, actief.param, keuze), `${kop}<div class="themaschak">${schak}</div>`,
+      return metTermen(tabelPagina(themaDef(basis, slug, actief.param, keuze), `${kop}<div class="themaschak">${schak}${filter}</div>`,
         `${esc(actief.label)} over ${esc(naam)}; dezelfde tabel als op <a href="#${basis.tab}?onderwerp=${keuze.join(",")}">${esc(actief.label)}</a>.`,
         "Zoek in deze lijst", soorten));
     }
-    if (tijdlijn) return metTermen(tijdlijnPagina(kop, schak, { keuze }, slug));
+    if (tijdlijn) return metTermen(tijdlijnPagina(kop, schak + filter, { keuze }, slug));
     // Overzicht: Net binnen en Komt eraan, zoals op de voorpagina, alleen voor deze keuze
-    const { html, bind } = ovOnder(slug, "th", `<a class="knop licht" href="#agenda?onderwerp=${esc(slug)}">Agenda voor dit thema</a>`,
-      `<div class="allesvan"><span class="muted">Alle documenten:</span>${groepen.map((g) => `<a class="knop licht" href="${href(openen(g))}">${esc(g.naam)}</a>`).join("")}</div>`, keuze);
+    const { html, bind } = ovOnder(slug, "th", `<a class="knop licht" href="#agenda?onderwerp=${esc(slug)}">Agenda voor dit thema</a>`, keuze);
     return metTermen({ html: `${kop}
-      <div class="themaschak">${schak}</div>
-      ${themaEu(keuze, href("eu"))}${themaDossiers(keuze)}
-      ${html}`, bind });
+      <div class="themaschak">${schak}${filter}</div>
+      ${html}
+      ${themaEu(keuze, href("eu"))}${themaDossiers(keuze)}`, bind });
   }
   // een tag aan of uit op de themapagina: het adres verandert, onderdeel, zoekterm en andere filters blijven staan
   document.addEventListener("click", (e) => {
     const b = e.target.closest("[data-ktag]");
     if (!b) return;
     const [pad, vraag = ""] = location.hash.split("?"), id = b.dataset.ktag;
-    const aan = [...document.querySelectorAll('[data-ktag][aria-pressed="true"]')].map((x) => x.dataset.ktag);
+    const aan = hashQuery().onderwerp || [], inMenu = b.matches("input");
     const keuze = aan.includes(id) ? aan.filter((x) => x !== id) : [...aan, id];
     const rest = vraag.split("&").filter((x) => x && !/^(onderwerp|open)=/.test(x));
     const v = [...rest, ...(keuze.length ? [`onderwerp=${keuze.join(",")}`] : [])].join("&");
     history.pushState(null, "", pad + (v ? "?" + v : ""));
     route();
-    document.querySelector(`[data-ktag="${id}"]`)?.focus({ preventScroll: true });
+    // het menu blijft open, zodat je er meer kunt kiezen
+    const menu = $(".themaschak > .facet");
+    if (!inMenu) { menu.querySelector("summary").focus({ preventScroll: true }); return; }
+    menu.classList.add("al-open"); menu.open = true;
+    menu.querySelector(`[data-ktag="${id}"]`).focus({ preventScroll: true });
+    requestAnimationFrame(() => requestAnimationFrame(() => menu.classList.remove("al-open")));
   });
 
   function over() {

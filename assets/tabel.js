@@ -288,9 +288,10 @@
       <div class="kaartvoet" id="tmeer" hidden><button type="button" class="knop licht">Toon meer <span class="n"></span></button></div>
       ${voet ? `<p class="small muted">${voet}</p>` : ""}`, bind: () => bindTabel(def, st) };
   }
-  // kruimelpad boven de titel (UI-plan batch 2, 11 dec 2026): waar je bent en hoe je terug gaat; een stap zonder href is alleen tekst
-  const kruimel = (stappen) => `<nav class="terug kruimel" aria-label="Kruimelpad"><ol>${stappen.map(([t, h]) => `<li>${h ? `<a href="${esc(h)}">${esc(t)}</a>` : esc(t)}</li>`).join("")}</ol></nav>`;
-  const paginaKop = (titel, stappen = [["Documenten"]]) => `${kruimel(stappen)}<h1>${esc(titel)}</h1>`;
+  // kruimelpad: waar je bent en hoe je terug gaat, als balk onder de kop (Tobias; route() zet het daar neer). Een stap zonder href is alleen tekst; de laatste is de pagina zelf
+  const kruimel = (stappen) => `<nav class="kruimel" aria-label="Kruimelpad"><ol>${stappen.map(([t, h], i) => (i === stappen.length - 1 ? `<li aria-current="page">${esc(t)}</li>` : `<li>${h ? `<a href="${esc(h)}">${esc(t)}</a>` : esc(t)}</li>`)).join("")}</ol></nav>`;
+  // het pad van een documentpagina, met de namen van het menu: Documenten / Wetten en regels / Wetsvoorstellen / verder
+  const docPad = (tab, titel, ...verder) => { const kol = kolomVan(tab); return kruimel([["Documenten"], ...(kol ? [[kol.naam]] : []), [titel, "#" + tab], ...verder]); };
   const schakelaar = (label, opties, actief) => `<nav class="schakelaar" aria-label="${esc(label)}">
       ${opties.map(([k, l]) => `<a href="#${k}" data-tab="${k}" ${k === actief ? 'aria-current="page"' : ""}>${l}</a>`).join("")}
     </nav>`;
@@ -305,10 +306,10 @@
   }
   // eigen pagina van een rij (#<tab>/<sleutel>) voor wie de site niet kent: titel, datum, thema's, wat het is, de details
   function itemPagina(def, id) {
-    const terug = kruimel([["Documenten"], [def.titel, "#" + def.tab]]), z = def.rijen().find((x) => String(def.sleutel(x)) === id);
-    if (!z) return `${terug}<h1>Niet gevonden</h1><p>Dit stuk staat niet tussen de ${esc(def.eenheid)} op deze site.</p>`;
+    const pad = (naam) => docPad(def.tab, def.titel, [naam]), z = def.rijen().find((x) => String(def.sleutel(x)) === id);
+    if (!z) return `${pad("Niet gevonden")}<h1>Niet gevonden</h1><p>Dit stuk staat niet tussen de ${esc(def.eenheid)} op deze site.</p>`;
     const naam = hoofd(def.kolommen.find((c) => c.titel).tekst(z)), th = def.filters.onderwerp ? def.filters.onderwerp.tags(z) : [];
-    return { html: `${terug}
+    return { html: `${pad(naam)}
       <h1 class="wp-titel">${esc(naam)}</h1>
       <p class="wp-meta">${def.datum(z) ? `<span>${fmtKort(def.datum(z))}</span>` : ""}${tagChips(th)}</p>
       <div class="mp-body">${rijDetail(def, z)}</div>
@@ -475,11 +476,11 @@
     const [pt, pid] = location.hash.slice(1).split("?")[0].split("/");
     if (pid && pt === def.tab && !def.geenPagina) return itemPagina(def, decodeURIComponent(pid));
     const kol = kolomVan(def.tab);
-    if (!kol) return tabelPagina(def, paginaKop(def.titel), def.voet, def.hint, "", false, boven);
-    return tabelPagina(def, paginaKop(kol.naam), def.voet, def.hint, kol.paginas.length > 1 ? schakelaar(kol.naam, kol.paginas.map(([r, t, kort]) => [r, kort || t]), def.tab) : "", true, boven);
+    if (!kol) return tabelPagina(def, `${docPad(def.tab, def.titel)}<h1>${esc(def.titel)}</h1>`, def.voet, def.hint, "", false, boven);
+    return tabelPagina(def, `${docPad(def.tab, def.titel)}<h1>${esc(kol.naam)}</h1>`, def.voet, def.hint, kol.paginas.length > 1 ? schakelaar(kol.naam, kol.paginas.map(([r, t, kort]) => [r, kort || t]), def.tab) : "", true, boven);
   }
   const fractieFilter = (label, indieners) => ({ label, csv: (z) => [...indieners(z)].sort((a, b) => (b.relatie === "Indiener") - (a.relatie === "Indiener")).map((i) => `${i.naam}${i.fractie ? ` (${i.fractie})` : ""}`).join(", "), waarden: (z) => uniek(indieners(z).map((i) => fractie(i.fractie)).filter(Boolean)), orde: opVolgorde([]), tekst: (v) => esc(v) });
 
   window.MRTabel = { nlSort, opVolgorde, leegCel, rijTitel, statusPunt, hashQuery, tagKolom, tagFilter, tagCel, tabelStaat, tabelQuery, tabelPast, tabelGefilterd,
-    werkbalk, tekenWerkbalk, bindWerkbalk, meldAantal, nietsGevonden, zoekVerder, lijstZoek, bindLijstZoek, tabelPagina, paginaKop, kruimel, itemHref, schakelaar, KOLOMMEN, kolomVan, kolomPagina, fractieFilter };
+    werkbalk, tekenWerkbalk, bindWerkbalk, meldAantal, nietsGevonden, zoekVerder, lijstZoek, bindLijstZoek, tabelPagina, kruimel, docPad, itemHref, schakelaar, KOLOMMEN, kolomVan, kolomPagina, fractieFilter };
 })();

@@ -7,7 +7,7 @@
   const { dagNL, kamerstuk, kamerstukLabel, korteTitel, motieHref, tkUrl, verwijzing, wetHref } = window.MRTags;
   const { VERVOLG, dagenTot, vervolgStand } = window.MRRegels;
   const { docKnop, mlinks, tekstBlok, vulTeksten } = window.MRDocument;
-  const { fractieFilter, kolomPagina, kruimel, leegCel, nlSort, opVolgorde, tagFilter, tagKolom } = window.MRTabel;
+  const { docPad, fractieFilter, kolomPagina, leegCel, nlSort, opVolgorde, tagFilter, tagKolom } = window.MRTabel;
   /* ---------- Moties en amendementen ---------- */
   // Eén tabel voor beide soorten: #moties en #amendementen.
   const SOORT_VAN_TAB = { moties: "Motie", amendementen: "Amendement" };
@@ -111,11 +111,11 @@
     : lijstBlok("Vervolg", [`<span class="muted">Geen vervolgbrief gevonden, ${telwoord(dagenTot(z.stemtelling.datum, VANDAAG), "dag", "dagen")} na de stemming</span>`]);
   // eigen pagina van een motie of amendement (#moties/<zaak>, Tobias 2 dec 2026): zelfde opbouw als de pagina van een wetsvoorstel
   function motiePagina(tab, nr) {
-    const terug = kruimel([["Documenten"], [tab === "moties" ? "Moties" : "Amendementen", "#" + tab]]);
+    const pad = (naam) => docPad(tab, tab === "moties" ? "Moties" : "Amendementen", [naam]);
     const z = zaakVanNr(nr);
-    if (!z || !/^(Motie|Amendement)$/.test(z.soort)) return `${terug}<h1>Niet gevonden</h1><p>Zaak ${esc(nr)} staat niet tussen de ${tab} op deze site.</p>`;
+    if (!z || !/^(Motie|Amendement)$/.test(z.soort)) return `${pad("Niet gevonden")}<h1>Niet gevonden</h1><p>Zaak ${esc(nr)} staat niet tussen de ${tab} op deze site.</p>`;
     const eerste = eersteIndiener(z), door = [eerste, ...z.indieners.filter((i) => i !== eerste)].filter(Boolean).map(naamFractie);
-    return { html: `${terug}
+    return { html: `${pad(verwijzing(z))}
       <h1 class="wp-titel">${esc(z.soort)} over ${esc(onderwerpKlein(z))}</h1>
       <p class="wp-meta">${stemStatus(z.nummer, z.uitslag) || uitslagPill(z.uitslag)}${vervangenDoor(z) ? `<span>door ${versieLink(vervangenDoor(z))}</span>` : ""}<span>ingediend ${fmtKort(z.gestartOp)}</span>${z.stemtelling?.datum ? `<span>gestemd ${fmtKort(z.stemtelling.datum)}</span>` : ""}${door.length ? `<span>${opsomming(door)}</span>` : ""}${z.dossiers[0] ? `<span>Kamerstuk <span class="mono">${esc(kamerstukLabel(z.dossiers))}</span></span>` : ""}${tagChips(S.TH.zaak(z))}</p>
       <div class="mp-body">${detailKader(motieDetail(z, true))}</div>`, bind: () => vulTeksten($("#view")) };
