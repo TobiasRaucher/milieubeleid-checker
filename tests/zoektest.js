@@ -8,7 +8,7 @@ const lees = (p) => JSON.parse(fs.readFileSync(path.join(__dirname, "..", p), "u
 const D = {
   debatten: lees("data/debatten.json").debatten, zaken: lees("data/tk/zaken.json"),
   stukken: lees("data/tk/stukken.json"), verzoeken: lees("data/tk/verzoeken.json"), activiteiten: lees("data/tk/activiteiten.json"), agenda: lees("data/agenda.json").items, toezeggingen: lees("data/tk/toezeggingen.json"),
-  achtergrond: lees("data/achtergrond.json"), begrotingen: lees("data/tk/begrotingen.json"), rapporten: lees("data/rapporten.json"), kalender: lees("data/tk/kalender.json"), woo: lees("data/tk/woo.json"), positionpapers: lees("data/tk/positionpapers.json"), petities: lees("data/tk/petities.json"), kamerleden: lees("data/tk/kamerleden.json"), europa: lees("data/tk/europa.json"), teksten: lees("data/tk/teksten.json"),
+  achtergrond: lees("data/achtergrond.json"), begrotingen: lees("data/tk/begrotingen.json"), rapporten: lees("data/rapporten.json"), kalender: lees("data/tk/kalender.json"), woo: lees("data/tk/woo.json"), positionpapers: lees("data/tk/positionpapers.json"), petities: lees("data/tk/petities.json"), amvbs: lees("data/tk/amvbs.json"), kamerleden: lees("data/tk/kamerleden.json"), europa: lees("data/tk/europa.json"), teksten: lees("data/tk/teksten.json"),
   T: T.maak(lees("data/tags.json")),
   woorden: fs.readdirSync(path.join(__dirname, "../data/tk/woorden")).map((f) => lees("data/tk/woorden/" + f)),
 };
@@ -82,6 +82,9 @@ const TESTS = [
   ["vleesnl", "position paper vleesnl", 1],
   ["albert heijn biologische landbouw", "position paper albert heijn", 1],
   ["petitie verzorgingsplaatsen familiebedrijven", "verzorgingsplaatsen voor familiebedrijven", 1],
+  // vastgestelde AMvB's: op naam en Staatsbladnummer
+  ["amvb energiebesluit", "energiemarkten en energiesystemen (energiebesluit)", 5],
+  ["stb 2025 347", "energiemarkten en energiesystemen (energiebesluit)", 1],
   // Financiën (sector financien, 24 nov 2026)
   ["ekv", "exportkrediet", 3],
   ["csrd", "duurzaamheidsrapportering", 5],

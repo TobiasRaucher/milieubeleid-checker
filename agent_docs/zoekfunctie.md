@@ -14,6 +14,7 @@
   `data/tk/woorden/<JJJJ-MM>.json`, samen 1,9 MB met gzip, geladen met `teksten.json` bij de eerste zoekopdracht (`laadWoorden()`). Strenger dan de gewone index (`raakt()`): het woord zelf, of vanaf zes letters
   het begin of eind van een samenstelling; geen tikfouten. `zoek()` geeft die treffers apart, in `tekst`, zonder wat al in `resultaten` staat. Wijzigt `stam()`, `norm()` of de stopwoorden: draai `woorden.js` opnieuw.
 - Position papers en petities (Tobias) op titel, organisatie, gesprek en commissie, onder de knop Achtergrond (zoals het menu: "Achtergrond en inbreng"); ze openen hun rij. "position paper" of "petitie" in de zoekvraag laat alleen die zien.
+- Vastgestelde AMvB's uit het Staatsblad (Tobias) op titel, gewijzigd besluit en Staatsbladnummer (`stb 2025 347`), onder Wetgeving; ze openen hun rij. "amvb" is geen filterwoord: het staat ook in titels van brieven en debatten.
 - Woo-besluiten (sinds 23 dec 2026) op titel en omschrijving, onder een eigen knop; het woord "woo" in de zoekvraag laat alleen die zien.
 - Nederlandse stamvorming, synoniemen, tikfoutcorrectie en titelweging staan in `zoek.js` beschreven.
 - Score: binnen een synoniemgroep telt de beste variant, niet de som; afgeleide woorden (voorvoegsel, tikfout) wegen minder;

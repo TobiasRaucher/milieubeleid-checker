@@ -240,6 +240,11 @@
       tekst: j([x.opschrift, x.id, x.ministerie && "ministerie van " + x.ministerie]), ministerie: x.ministerie, consultatie: !!(x.link || x.stappen.start || x.stappen.eind),
       link: `#${MRRegels.ontwerpTab(x, MRTags.dagNL(new Date()))}/${x.id}`, extern: false,
     });
+    // vastgestelde AMvB's uit het Staatsblad; het woord AMvB staat niet in hun titel
+    for (const x of D.amvbs || []) add({
+      id: "amvb:" + x.id, cat: "wetgeving", menu: "wetgeving", soort: "AMvB", datum: x.datum, titel: hoofdletter(x.onderwerp), tekst: j(["AMvB", x.besluit, x.id]),
+      link: "#amvbs?open=" + x.id, extern: false, tags: TH && TH.stuk(x),
+    });
     // de rij van een stuk op Kamerbrieven of Kamervragen (een vraag en haar antwoorden delen één rij)
     const rij = MRRegels.stukRij(D.stukken || []);
     for (const x of D.stukken || []) {
