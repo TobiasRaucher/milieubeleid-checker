@@ -8,7 +8,7 @@ const lees = (p) => JSON.parse(fs.readFileSync(path.join(__dirname, "..", p), "u
 const D = {
   debatten: lees("data/debatten.json").debatten, zaken: lees("data/tk/zaken.json"),
   stukken: lees("data/tk/stukken.json"), verzoeken: lees("data/tk/verzoeken.json"), activiteiten: lees("data/tk/activiteiten.json"), agenda: lees("data/agenda.json").items, toezeggingen: lees("data/tk/toezeggingen.json"),
-  achtergrond: lees("data/achtergrond.json"), begrotingen: lees("data/tk/begrotingen.json"), rapporten: lees("data/rapporten.json"), kalender: lees("data/tk/kalender.json"), woo: lees("data/tk/woo.json"), kamerleden: lees("data/tk/kamerleden.json"), europa: lees("data/tk/europa.json"), teksten: lees("data/tk/teksten.json"),
+  achtergrond: lees("data/achtergrond.json"), begrotingen: lees("data/tk/begrotingen.json"), rapporten: lees("data/rapporten.json"), kalender: lees("data/tk/kalender.json"), woo: lees("data/tk/woo.json"), positionpapers: lees("data/tk/positionpapers.json"), petities: lees("data/tk/petities.json"), kamerleden: lees("data/tk/kamerleden.json"), europa: lees("data/tk/europa.json"), teksten: lees("data/tk/teksten.json"),
   T: T.maak(lees("data/tags.json")),
   woorden: fs.readdirSync(path.join(__dirname, "../data/tk/woorden")).map((f) => lees("data/tk/woorden/" + f)),
 };
@@ -78,6 +78,10 @@ const TESTS = [
   // commissieverzoeken (in de tabel Kamervragen)
   ["pan nederland natuurherstelverordening", "pan nederland", 3],
   ["greenpeace vonnis klimaatzaak bonaire", "vonnis klimaatzaak bonaire", 3],
+  // inbreng van buiten: op organisatie, gesprek en titel
+  ["vleesnl", "position paper vleesnl", 1],
+  ["albert heijn biologische landbouw", "position paper albert heijn", 1],
+  ["petitie verzorgingsplaatsen familiebedrijven", "verzorgingsplaatsen voor familiebedrijven", 1],
   // Financiën (sector financien, 24 nov 2026)
   ["ekv", "exportkrediet", 3],
   ["csrd", "duurzaamheidsrapportering", 5],
@@ -92,6 +96,8 @@ const SOORT_TESTS = [
   ["commissiedebat water", (d) => /^Commissiedebat/.test(d.soort)],
   ["toezegging drinkwater", (d) => d.soort === "Toezegging"],
   ["kamervragen wolf", (d) => d.soort === "Kamervraag"],
+  ["position papers kaderrichtlijn water", (d) => d.soort === "Position paper" && d.link.startsWith("#positionpapers?open=")],
+  ["petities luchtvaart", (d) => d.soort === "Petitie" && d.link.startsWith("#petities?open=")],
   ["antwoorden wolf", (d) => d.soort === "Kamervraag" && d.antwoord],
 ];
 let fout = 0;
@@ -126,7 +132,7 @@ for (const [q, test] of SOORT_TESTS) {
 const TH = T.tagsVoor(D.T, D);
 const getagd = D.zaken.find((x) => TH.zaak(x).length);
 // documentsoorten: één lijst (tags.js); daarbuiten alleen vergaderingen, eigen mijlpalen en toezeggingen
-const SOORTEN = ["Wetsvoorstel", "AMvB", "Regeling", "Amendement", "Motie", "Kabinetsplan", "Begroting", "Kamerbrief", "Kamervraag", "Commissievraag", "Rapport", "Wet", "Rechtspraak", "EU-wetgeving", "Schriftelijk overleg", "Dossier", "Woo-besluit"];
+const SOORTEN = ["Wetsvoorstel", "AMvB", "Regeling", "Amendement", "Motie", "Kabinetsplan", "Begroting", "Kamerbrief", "Kamervraag", "Commissievraag", "Rapport", "Wet", "Rechtspraak", "EU-wetgeving", "Schriftelijk overleg", "Dossier", "Woo-besluit", "Position paper", "Petitie"];
 const { index } = require("../pipeline/woorden.js");
 // een klein stel volledige teksten, los van de echte data
 const klein = Z.maak({ stukken: [["A1", "Vragen over de haven"], ["A2", "Vragen over het Waddengebied"], ["A3", "Vragen over natuur"]].map(([id, onderwerp]) => ({ id, soort: "Antwoord schriftelijke vragen", zaak: id, onderwerp, datum: "2026-10-01" })),

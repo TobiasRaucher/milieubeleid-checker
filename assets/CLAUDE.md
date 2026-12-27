@@ -62,8 +62,9 @@ Raakt een wijziging meer pagina's, lees ze dan allemaal. Nieuwe afspraken over e
 Wetgeving, Moties, Amendementen, Kamervragen, Kamerbrieven en de achtergrondpagina's gebruiken `tabelPagina()`/`bindTabel()` (`tabel.js`) met
 een definitie per pagina: `WET_DEF`, `wettenDef()`, `motieDef()`, `VRAAG_DEF`, `BRIEF_DEF`, `achtergrondDef()`, `themaDef()` (de definities staan in de bestanden van hun familie; `themaDef()` in app.js).
 Filters, zoekterm en volgorde staan in de URL. Ontwerp: `agent_docs/paginas/tabellen.md`.
-- Een definitie bevat alles van de pagina: `tab` (het adres), `titel`, `voet` (regel onder de tabel), `hint` (tekst in het zoekveld), kolommen, filters en `detail(z)`.
+- Een definitie bevat alles van de pagina: `tab` (het adres), `titel`, `voet` (regel onder de tabel), `hint` (waar het zoekveld op zoekt: bij aanwijzen en voor schermlezers), kolommen, filters en `detail(z)`.
   `kolomPagina(def)` tekent haar. `detail()` geeft alleen de inhoud; `rijDetail()` zet het kader (`detailKader()`) en "Gaat over" eromheen. Een kopje met een lijst is `lijstBlok(kop, regels)` (kern.js).
+- Een lijst die geen tabel is (Net binnen, Tijdlijn, Onderwerpen, het proces van een wetsvoorstel) heeft hetzelfde zoekveld: `lijstZoek()` in de kop en `bindLijstZoek(teken)` (`tabel.js`); een nieuwe lijst ook.
 - Titel en zoekveld op één rij, geen ondertitel (sinds 23 nov 2026). Filters zitten in de kolomkoppen (sinds 23 nov 2026):
   `tabelKoppen()` zet `th.kopf[data-f]`, `tekenWerkbalk()` vult daar de `details.facet` (met trechter); op Agenda staan ze
   in de werkbalk (`#wfacetten`, `werkbalk(…, metFacetten)`). Actieve filters als chips onder de titelrij

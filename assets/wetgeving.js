@@ -6,9 +6,9 @@
   const { AFGEDAAN, DICTUM, WET_FASEN, WET_STAPPEN, amvbFase, isVraag, tkPlenair, wetZoeker } = window.MRRegels;
   const { S, $, VANDAAG, deelKnoppen, detailKader, dagKort, esc, extLink, fmtKort, gaatOverHtml, hoofd, indienerKort, isVervangen, lijstBlok, load, metDeel, motiesEnAmendementen, naamFractie, nl, onderwerpKlein, opsomming, stemStatus, telwoord, stukHref, tekstHref, termijn, tagChips, uitslagPill, wetNr, wetsvoorstellenTK, zaakVanNr } = window.MRKern;
   const { docKnop, docRegel, mlinks, vulTeksten } = window.MRDocument;
-  const { kamerstukLabel, motieHref, tkUrl, verwijzing, wetHref } = window.MRTags;
+  const { bevatWoorden, kamerstukLabel, motieHref, tkUrl, verwijzing, wetHref } = window.MRTags;
   const { achtergrondData, achtergrondVerwijzing } = window.MRAchtergrond;
-  const { hashQuery, kolomPagina, kruimel, leegCel, opVolgorde, tagFilter, tagKolom } = window.MRTabel;
+  const { bindLijstZoek, hashQuery, kolomPagina, kruimel, lijstZoek, zoekVerder, leegCel, opVolgorde, tagFilter, tagKolom } = window.MRTabel;
   const { motieDetail } = window.MRMoties;
   /* ---------- Wetgeving ---------- */
   // Wetsvoorstellen uit de open data van de Kamer (soort Wetgeving of Initiatiefwetgeving in de gevolgde Kamerstukdossiers).
@@ -196,18 +196,27 @@
     const mea = motiesEnAmendementen().filter((x) => !isVervangen(x) && x.dossiers.some((d) => String(d.nummer) === nr)), am = mea.filter((x) => x.soort === "Amendement").length;
     const cijfer = (n, een, meer, href) => `<${href ? `a href="${href}"` : "div"} class="stat"><div class="num">${nl(n)}</div><div class="lbl">${n === 1 ? een : meer}</div></${href ? "a" : "div"}>`;
     const stats = `<div class="stats vier wp-stats">${cijfer(wetStappen(z).filter((x) => x.soort === "stuk").length, "Kamerstuk", "Kamerstukken")}${cijfer(mea.length - am, "motie", "moties", `#moties?q=${nr}`)}${cijfer(am, "amendement", "amendementen", `#amendementen?q=${nr}`)}${cijfer(vragen.length, "Kamervraag", "Kamervragen")}</div>`;
-    return `${terug}
+    // zoeken in het proces: elke stap en elke motie apart; een dag of jaar zonder treffer valt weg
+    const bind = () => bindLijstZoek((q) => {
+      const alle = [...document.querySelectorAll(".wtl-zaken > li, .wtl > li > ul > li:not(:has(.wtl-zaken))")];
+      alle.forEach((li) => { li.hidden = !bevatWoorden(`${li.closest(".wtl > li").firstElementChild.textContent} ${(li.querySelector(".wtl-zaak > summary") || li).textContent}`, q); });
+      const raak = alle.filter((li) => !li.hidden);
+      document.querySelectorAll(".wtl > li > ul > li:has(.wtl-zaken), .wtl > li, .wtl-jaar").forEach((el) => { el.hidden = !raak.some((li) => el.contains(li)); });
+      $("#wtlleeg").innerHTML = raak.length ? "" : `Niets in het proces met deze woorden.${zoekVerder(q)}`;
+      return raak.length;
+    });
+    return { bind, html: `${terug}
       <h1 class="wp-titel">${wetTitel(z, "")}</h1>
       <p class="wp-meta"><span>Kamerstuk <span class="mono">${esc(kamerstukLabel(z.dossiers))}</span></span><span>ingediend ${fmtKort(z.gestartOp)}</span><span>${door}</span>${tagChips(S.TH.zaak(z))}</p>
       ${wettenInTitel(z)}
       ${stats}
       <div class="wp-fase">${faseBlok(z)}</div>
       ${metDeel(mlinks(`${voorstel ? docKnop({ ...voorstel, id: voorstel.document }, "Lees het wetsvoorstel", "") : ""}${adviesKnop(z)}`, extLink(tkUrl(z), "Op tweedekamer.nl"), " wp-links"), wetHref(z), verwijzing(z))}
-      <h2>Wetgevingsproces</h2>
+      <div class="kopbalk procesbalk"><h2>Wetgevingsproces</h2><div class="werkbalk">${lijstZoek("Zoek in het wetgevingsproces")}</div></div><p id="wtlleeg"></p>
       ${[...jaren].map(([j, ds]) => `<section class="wtl-jaar"><h3 class="tl-weekkop">${j}<span class="muted">Kamerstuk ${esc(nr)} · ${WET_FASEN[S.regels.wetFase(z)]}</span></h3>
         <ol class="wtl">${ds.map(([d, xs]) => `<li><span class="datum">${fmtKort(d)}</span><ul>${xs.map((x) => `<li>${x.html}${x.gepland ? ` <span class="muted">(gepland)</span>` : ""}</li>`).join("")}</ul></li>`).join("")}</ol></section>`).join("")}
       ${vragen.length ? `<h2>Mogelijk gerelateerd</h2><p class="wp-uitleg">Kamervragen die het Kamerstuknummer of de titel van dit wetsvoorstel noemen.</p>
-        <ul class="mstappen">${vragen.map((q) => `<li><span class="datum">${fmtKort(q.datum)}</span> <a href="#vragen?open=${encodeURIComponent(q.id)}">${esc(q.onderwerp || q.titel)}</a></li>`).join("")}</ul>` : ""}`;
+        <ul class="mstappen">${vragen.map((q) => `<li><span class="datum">${fmtKort(q.datum)}</span> <a href="#vragen?open=${encodeURIComponent(q.id)}">${esc(q.onderwerp || q.titel)}</a></li>`).join("")}</ul>` : ""}` };
   }
   // Relevante wetten: de achtergronddocumenten uit groepen met pagina "wetgeving" (Wettelijk kader in data/achtergrond.json)
   function wettenDef() {

@@ -5,7 +5,7 @@
   // gedeelde bouwstenen (assets/kern.js)
   const { S, $, esc, VANDAAG, NIEUW_VANAF, GRENS_LABEL, fmtDatum, fmtKort, fmtDag, dagKop, fmtTijdstip, nl, hoofd, ico, load, uitslagPill, uniek, soortTag, soortKol, zaakVanNr, minderBeweging, telwoord, dagKort, minKort, onthoud, indienerKort, stukHref } = window.MRKern;
   // gedeelde regels (assets/tags.js): ook gebruikt door de zoekfunctie en de scripts in pipeline/
-  const { THEMAS, lijstHref, motieHref, wetHref, korteTitel, stukSoort, kamerstukLabel, wooTitel } = window.MRTags;
+  const { THEMAS, bevatWoorden, lijstHref, motieHref, wetHref, korteTitel, stukSoort, kamerstukLabel, wooTitel } = window.MRTags;
   // regels over wetsvoorstellen, moties en vergaderingen (assets/regels.js); de functies met data worden in init() gezet
   const { zonderVoorletters, isVraag } = window.MRRegels;
   const { zoeken, bindZoekveld, zoekVraag } = window.MRZoekpagina;
@@ -13,7 +13,7 @@
   // pagina's per familie (assets/moties.js, wetgeving.js, documenten.js, achtergrond.js) en de gedeelde tabelhelpers (assets/tabel.js)
   const { DEFS, FV_SOORT, SO_SOORT, VRAAG_PAGINAS, vraagPaginaVoor, vragenstellerKort } = window.MRDocumenten;
   const { wetgeving } = window.MRWetgeving;
-  const { KOLOMMEN, hashQuery, kolomPagina, kruimel, tabelPagina } = window.MRTabel;
+  const { KOLOMMEN, bindLijstZoek, hashQuery, kolomPagina, kruimel, lijstZoek, tabelPagina, zoekVerder } = window.MRTabel;
   const { ingediendNaam, moties } = window.MRMoties;
   const { achtergrondDef, achtergrondPagina } = window.MRAchtergrond;
   const { onderwerpZin } = window.MRKern;
@@ -298,6 +298,8 @@
   // Titels linken naar de eigen lijstpagina met die rij(en, gescheiden door een komma) opengeklapt (tweedekamer.nl staat in de rij);
   // op een themapagina naar de tabel van dat thema (#onderwerpen/<slug>?type=<param>&open=<sleutel>)
   const NET_BINNEN_MAX = 10;
+  // de tekst van een stukje html, om in te zoeken; zonder DOM, want een tijdlijn heeft duizenden regels
+  const platteTekst = (html) => html.replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/&#39;/g, "'").replace(/&quot;/g, '"');
   // de lijstpagina's van Net binnen, enkelvoud en meervoud
   const LIJST_NAAM = { moties: ["motie", "moties"], amendementen: ["amendement", "amendementen"], kamervragen: ["Kamervraag", "Kamervragen"], kamerbrieven: ["Kamerbrief", "Kamerbrieven"], wetten: ["wetsvoorstel", "wetsvoorstellen"], debatten: ["verslag van schriftelijk overleg", "verslagen van schriftelijk overleg"] };
   const aantal = (param, n) => telwoord(n, ...LIJST_NAAM[param]);
@@ -374,23 +376,50 @@
   // Regels met een kop per dag en "Toon meer": Net binnen en elke tijdlijn. _lijstTot: per adres hoeveel regels er staan, zodat terug na "Toon meer" op dezelfde plek uitkomt.
   // nieuw: zoveel regels zijn nieuw; daaronder komt de rode lijn, en de eerste klik toont ze allemaal. nog: tekst naast de knop tot die klik. voet: wat er rechts in de voet staat.
   const LIJST_STAP = 50, _lijstTot = new Map();
+  // Het zoekveld (lijstZoek(), in de kop erboven) zoekt in de hele lijst, op wat er in een regel staat; de rode lijn en `nog` horen bij de lijst zonder zoekterm.
   function dagLijst(alle, slug, { leeg, begin = LIJST_STAP, nieuw = 0, nog = "", voet = "" }) {
-    const adres = location.hash;
-    let tot = _lijstTot.get(adres) || begin;
-    const regels = (van, tot) => alle.slice(van, tot).map((i, n) => (nieuw && van + n === nieuw ? `<li class="grens" role="separator">${GRENS_LABEL}</li>` : "")
-      + (i.datum === alle[van + n - 1]?.datum ? "" : `<li class="dagkop">${dagKop(i.datum)}</li>`) + NET_HTML[i.soort](i, slug)).join("");
-    const over = () => `${nl(alle.length - tot)} over`;
-    const meer = alle.length > tot ? `<button type="button" class="knop licht" id="tlmeer">Toon meer <span class="n">${over()}</span></button>${nog && tot === begin ? `<span class="muted" id="tlnog">${nog}</span>` : ""}` : "";
-    return { html: `<ul class="list dagen">${regels(0, tot) || `<li class="empty">${leeg}</li>`}</ul>${meer || voet ? `<div class="kaartvoet">${meer}${voet}</div>` : ""}`,
-      bind: () => $("#tlmeer")?.addEventListener("click", (e) => {
-        const knop = e.currentTarget, ul = $("#view .list.dagen"), laatste = ul.lastElementChild, van = tot;
-        tot = Math.max(tot + LIJST_STAP, nieuw);
-        ul.insertAdjacentHTML("beforeend", regels(van, tot));
-        _lijstTot.set(adres, tot);
-        $("#tlnog")?.remove();
-        if (alle.length > tot) knop.querySelector(".n").textContent = over(); else (voet ? knop : knop.parentElement).remove();
-        for (let li = laatste.nextElementSibling; li; li = li.nextElementSibling) { const t = li.querySelector(".ltitel"); if (t) { t.focus({ preventScroll: true }); break; } }
-      }) };
+    const regel = onthoud((i) => NET_HTML[i.soort](i, slug), (i) => i), tekst = onthoud((i) => platteTekst(regel(i)), (i) => i);
+    let q = "", lijst = alle, tot = _lijstTot.get(location.hash) || begin;
+    const regels = (van, tot) => lijst.slice(van, tot).map((i, n) => (!q && nieuw && van + n === nieuw ? `<li class="grens" role="separator">${GRENS_LABEL}</li>` : "")
+      + (i.datum === lijst[van + n - 1]?.datum ? "" : `<li class="dagkop">${dagKop(i.datum)}</li>`) + regel(i)).join("");
+    const over = () => `${nl(lijst.length - tot)} over`;
+    const inhoud = () => {
+      const meer = lijst.length > tot ? `<button type="button" class="knop licht" id="tlmeer">Toon meer <span class="n">${over()}</span></button>${!q && nog && tot === begin ? `<span class="muted" id="tlnog">${nog}</span>` : ""}` : "";
+      return `<ul class="list dagen">${regels(0, tot) || `<li class="empty">${q ? `Niets in deze lijst met deze woorden.${zoekVerder(q)}` : leeg}</li>`}</ul>${meer || voet ? `<div class="kaartvoet">${meer}${voet}</div>` : ""}`;
+    };
+    // een regel met moties erin: staat de zoekterm in een paar daarvan, dan klapt hij open met alleen die
+    const klapOpen = () => { if (q) document.querySelectorAll("#daglijst li.klap:not(.open)").forEach((li) => {
+      const moties = [...li.querySelectorAll(".motielijst > li")], raak = moties.filter((m) => bevatWoorden(m.textContent, q));
+      if (!raak.length) return;
+      moties.forEach((m) => { m.hidden = !raak.includes(m); });
+      li.classList.add("open"); li.querySelector(".klapknop").setAttribute("aria-expanded", "true");
+    }); };
+    return { html: `<div id="daglijst">${inhoud()}</div>`,
+      bind: () => {
+        bindLijstZoek((vraag) => {
+          q = vraag;
+          lijst = q ? alle.filter((i) => bevatWoorden(tekst(i), q)) : alle;
+          tot = _lijstTot.get(location.hash) || (q ? LIJST_STAP : begin);
+          $("#daglijst").innerHTML = inhoud();
+          klapOpen();
+          // de kop van Net binnen blijft staan: zoek je halverwege de lijst, dan terug naar de eerste treffer
+          const boven = $("#daglijst").closest("section").getBoundingClientRect().top - $("header.top").offsetHeight;
+          if (boven < 0) window.scrollBy(0, boven);
+          return lijst.length;
+        });
+        $("#daglijst").addEventListener("click", (e) => {
+          const knop = e.target.closest("#tlmeer");
+          if (!knop) return;
+          const ul = $("#daglijst > .list"), laatste = ul.lastElementChild, van = tot;
+          tot = Math.max(tot + LIJST_STAP, q ? 0 : nieuw);
+          ul.insertAdjacentHTML("beforeend", regels(van, tot));
+          klapOpen();
+          _lijstTot.set(location.hash, tot);
+          $("#tlnog")?.remove();
+          if (lijst.length > tot) knop.querySelector(".n").textContent = over(); else (voet ? knop : knop.parentElement).remove();
+          for (let li = laatste.nextElementSibling; li; li = li.nextElementSibling) { const t = li.querySelector(".ltitel"); if (t) { t.focus({ preventScroll: true }); break; } }
+        });
+      } };
   }
   // slug en keuze: alleen items met dit thema of de gekozen tags (themapagina); zonder slug alles (voorpagina). Wat na de eerste tien nog nieuw is
   // (vanaf NIEUW_VANAF) staat per lijstpagina geteld naast "Toon meer" (Tobias)
@@ -406,7 +435,7 @@
   function tijdlijnPagina(kop, schak, filter, slug = "") {
     const { html, bind } = dagLijst(filter.items || S.regels.geschiedenis(VANDAAG, filter), slug, { leeg: "Nog niets in deze tijdlijn" });
     return { html: `${kop}
-      <div class="themaschak">${schak}</div>
+      <div class="themaschak">${schak}${lijstZoek()}</div>
       <section class="zsectie" aria-label="Tijdlijn"><div class="card">${html}</div></section>`, bind };
   }
   // Komt eraan als strook boven Net binnen, op de voorpagina en (slug: alleen dat thema) op een themapagina
@@ -414,7 +443,7 @@
     const { html, bind } = netBinnen(slug, keuze, voet);
     return { html: `<div class="ov-onder${slug ? " thema-ov" : ""}">
         <section aria-labelledby="${id}-komt"><div class="card"><div class="kaartkop"><h2 id="${id}-komt">Komt eraan</h2>${naarAgenda}</div><ul class="list komt">${komtEraan(slug, keuze)}</ul></div></section>
-        <section aria-labelledby="${id}-binnen"><div class="card"><div class="kaartkop"><h2 id="${id}-binnen">Net binnen</h2></div>${html}</div></section>
+        <section aria-labelledby="${id}-binnen"><div class="card"><div class="kaartkop"><h2 id="${id}-binnen">Net binnen</h2>${lijstZoek("Zoek in Net binnen")}</div>${html}</div></section>
       </div>`, bind };
   }
   const OV_INTRO = `<header><h1 class="ov-lead">Volg, begrijp en beïnvloed het <br>Nederlandse milieubeleid.</h1>
@@ -447,11 +476,21 @@
   };
   function onderwerpenPagina() {
     const sub = (location.hash || "").slice(1).split("?")[0].split("/")[1];
-    return sub ? themaDetail(decodeURIComponent(sub)) : `<div class="ondkop"><div class="kop"><h1>Onderwerpen</h1>
+    if (sub) return themaDetail(decodeURIComponent(sub));
+    // zoeken op thema, onderwerp en de termen die erbij horen: "pfas" vindt Chemische stoffen
+    const teksten = THEMAS.map((t) => [t.label, t.description, ...S.T.lijst.filter((x) => x.thema === t.slug).flatMap((x) => [x.label, ...termenVan(x)])].join(" "));
+    const bind = () => bindLijstZoek((q) => {
+      const regels = [...document.querySelectorAll(".themalijst > li")];
+      regels.forEach((li, i) => { li.hidden = !bevatWoorden(teksten[i], q); });
+      const n = regels.filter((li) => !li.hidden).length;
+      $("#themaleeg").innerHTML = n ? "" : `Geen onderwerp met deze woorden.${zoekVerder(q)}`;
+      return n;
+    });
+    return { bind, html: `<div class="ondkop"><div class="kop"><h1>Onderwerpen</h1>
       <p>Alles wat de Kamer doet over een thema: debatten, moties, brieven en wat eraan komt.</p></div>
       <ul class="ov-weg"><li><a class="toets" href="#dossiers">${dop("Kamerdossiers", "De officiële mappen van de Kamer")}</a></li></ul></div>
-      <div class="themakop"><span>Thema</span><span>Specifieke onderwerpen</span></div>
-      <ul class="themalijst">${THEMAS.map(themaKaart).join("")}</ul>`;
+      <div class="themakop"><span>Thema</span><div><span>Specifieke onderwerpen</span>${lijstZoek("Zoek op thema, onderwerp of term")}</div></div>
+      <ul class="themalijst">${THEMAS.map(themaKaart).join("")}</ul><p id="themaleeg"></p>` };
   }
   // Themapagina: een rij met de tags van het thema (niets gekozen: het hele thema), een schakelaar met Overzicht (Net binnen en Komt eraan),
   // Tijdlijn en de groepen van het menu Documenten, en bij een groep eronder een schakelaar met zijn documentsoorten: dezelfde tabellen als op
@@ -487,9 +526,10 @@
     }
     return keuze().map((t) => t.replace(/…+/g, "…").replace(/^…|…$/g, "").replace(/\s+/g, " ").trim());
   }
+  const termenVan = (t) => uniek(((S.data.tagregels.tags[t.slug] || {}).trefwoorden || []).flatMap(leesbareTermen).filter(Boolean));
   // uitklapblok onder de beschrijving van een thema: per tag de trefwoorden waarop items hem automatisch krijgen
   function themaTermen(tags) {
-    const regel = (t) => { const tw = (S.data.tagregels.tags[t.slug] || {}).trefwoorden || []; return tw.length ? `<p class="termen"><b>${esc(t.label)}:</b> ${uniek(tw.flatMap(leesbareTermen).filter(Boolean)).map(esc).join(", ")}</p>` : ""; };
+    const regel = (t) => { const l = termenVan(t); return l.length ? `<p class="termen"><b>${esc(t.label)}:</b> ${l.map(esc).join(", ")}</p>` : ""; };
     return `<details class="meer thematermen"><summary>Welke termen horen bij ${tags.length === 1 ? "dit onderwerp" : "deze onderwerpen"}</summary>
       <p>Een item krijgt een onderwerp als een van deze termen in de titel staat, ook als deel van een langer woord, of als het bij een Kamerstukdossier over dat onderwerp hoort.</p>
       ${tags.map(regel).join("")}</details>`;
@@ -553,7 +593,7 @@
       const soorten = `<nav class="soortrij" aria-label="${esc(groep.naam)}">${groep.delen.map((d) => `<a href="${href(d.param)}"${d === actief ? ' aria-current="page"' : ""}>${esc(d.label)}</a>`).join("")}</nav>`;
       return metTermen(tabelPagina(themaDef(basis, slug, actief.param, keuze), `${kop}<div class="themaschak">${schak}</div>`,
         `${esc(actief.label)} over ${esc(naam)}; dezelfde tabel als op <a href="#${basis.tab}?onderwerp=${keuze.join(",")}">${esc(actief.label)}</a>.`,
-        "Zoeken", soorten)); // kort: het veld is hier smal (Tobias, 27 nov 2026)
+        "Zoek in deze lijst", soorten));
     }
     if (tijdlijn) return metTermen(tijdlijnPagina(kop, schak, { keuze }, slug));
     // Overzicht: Net binnen en Komt eraan, zoals op de voorpagina, alleen voor deze keuze

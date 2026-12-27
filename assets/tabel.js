@@ -1,10 +1,10 @@
 /* MilieuRadar: het tabelpatroon van de lijstpagina's (agent_docs/paginas/tabellen.md) en de werkbalk met zoekveld en filters, ook op Agenda.
    Een pagina is een definitie: { tab, titel, voet, hint, rijen(), filters, kolommen, datum, sleutel, zoektekst, detail, knopLabel, eenheid };
-   tab is het adres, titel, voet en hint zijn de paginatitel, de regel onder de tabel en de tekst in het zoekveld, detail geeft de inhoud van de uitgeklapte rij.
+   tab is het adres, titel, voet en hint zijn de paginatitel, de regel onder de tabel en waar het zoekveld op zoekt, detail geeft de inhoud van de uitgeklapte rij.
    tabelPagina(def, ...) geeft { html, bind } voor de router in app.js. Filters en zoekterm staan in de URL. Laadt na kern.js en document.js. */
 (function () {
   "use strict";
-  const { S, $, esc, nl, hoofd, ico, uniek, VANDAAG, fmtKort, fmtDatum, grensIndex, GRENS_LABEL, tagChip, tagChips, gaatOverHtml, detailKader, metDeel, LIJST_LINK, download } = window.MRKern;
+  const { S, $, esc, nl, hoofd, ico, uniek, VANDAAG, fmtKort, fmtDatum, grensIndex, GRENS_LABEL, tagChip, tagChips, gaatOverHtml, detailKader, metDeel, LIJST_LINK, download, zoekInvoer } = window.MRKern;
   const { bindVolledig, volledigBlok, vulTeksten } = window.MRDocument;
   const { fractie, bevatWoorden } = window.MRTags;
   const { plusDagen, leesDatum, inPeriode } = window.MRRegels;
@@ -81,10 +81,11 @@
   // Filters: { k: { label, waarden(rij), orde(set, tel), tekst(v) } }. tekst geeft html.
   // Eén rij op elke pagina (Tobias, 18 nov 2026): links de schakelaar (links), rechts de filters en helemaal rechts het zoekveld.
   // tabelpagina's (metFacetten false): de filters staan in de kolomkoppen (tabelKoppen(); Tobias, 23 nov 2026)
-  const werkbalk = (hint, q, links = "", metFacetten = true) => `<div class="werkbalk">${links}${metFacetten ? `<div class="facetten" id="wfacetten"></div>` : ""}<input type="search" id="wq" placeholder="${esc(hint)}" value="${esc(q)}" aria-label="${esc(hint)}"></div>
+  const werkbalk = (hint, q, links = "", metFacetten = true) => `<div class="werkbalk">${links}${metFacetten ? `<div class="facetten" id="wfacetten"></div>` : ""}${zoekInvoer("wq", hint, q)}</div>
       <div class="actieve-filters" id="wactief" hidden></div><p class="sr-only" id="wstatus" role="status"></p>`;
   // niets gevonden: filters wissen, en met een zoekterm verder in de hele site (die zoekt ook op synoniemen en typefouten)
-  const nietsGevonden = (tekst, q) => `${tekst} <button type="button" class="linkknop" data-wisalles>Filters wissen</button>${q.trim() ? ` <a class="linkknop" href="#zoeken?q=${encodeURIComponent(q.trim())}">Zoek in heel milieuradar</a>` : ""}`;
+  const zoekVerder = (q) => (q.trim() ? ` <a class="linkknop" href="#zoeken?q=${encodeURIComponent(q.trim())}">Zoek in heel milieuradar</a>` : "");
+  const nietsGevonden = (tekst, q) => `${tekst} <button type="button" class="linkknop" data-wisalles>Filters wissen</button>${zoekVerder(q)}`;
   // statusmelding voor schermlezers na zoeken of filteren (WCAG 4.1.3); de eerste tekening van de pagina meldt niets
   let _meldTimer = null;
   function meldAantal(n) {
@@ -93,6 +94,19 @@
     if (!el.dataset.klaar) { el.dataset.klaar = "1"; return; }
     clearTimeout(_meldTimer);
     _meldTimer = setTimeout(() => { el.textContent = n ? `${nl(n)} ${n === 1 ? "resultaat" : "resultaten"}` : "Geen resultaten met deze filters"; }, 400);
+  }
+  // het zoekveld boven een lijst die geen tabel is (Net binnen, Tijdlijn, Onderwerpen, een wetsvoorstel; Tobias, 27 dec 2026): de zoekterm staat als q in het adres
+  const zoekTerm = () => (hashQuery().q || []).join(",").trim();
+  const lijstZoek = (hint = "Zoek in deze lijst") => `${zoekInvoer("wq", hint, zoekTerm())}<p class="sr-only" id="wstatus" data-klaar="1" role="status"></p>`;
+  // teken(q) tekent de lijst en geeft het aantal regels terug
+  function bindLijstZoek(teken) {
+    if (zoekTerm()) teken(zoekTerm());
+    $("#wq").addEventListener("input", (e) => {
+      const q = e.target.value.trim(), [pad, vraag = ""] = location.hash.split("?");
+      const v = [...vraag.split("&").filter((x) => x && !x.startsWith("q=")), ...(q ? [`q=${encodeURIComponent(q)}`] : [])].join("&");
+      history.replaceState(null, "", `${pad || "#overzicht"}${v ? "?" + v : ""}`);
+      meldAantal(teken(q));
+    });
   }
   const periodeTekst = ({ van, tot }) => (van && tot ? `${fmtKort(van)} t/m ${fmtKort(tot)}` : van ? `Vanaf ${fmtKort(van)}` : tot ? `Tot en met ${fmtKort(tot)}` : "");
   // w: { filters, st, rijen, past(rij, behalve), zoek(q), zet(k, waarden), wis() }
@@ -453,5 +467,5 @@
   const fractieFilter = (label, indieners) => ({ label, csv: (z) => [...indieners(z)].sort((a, b) => (b.relatie === "Indiener") - (a.relatie === "Indiener")).map((i) => `${i.naam}${i.fractie ? ` (${i.fractie})` : ""}`).join(", "), waarden: (z) => uniek(indieners(z).map((i) => fractie(i.fractie)).filter(Boolean)), orde: opVolgorde([]), tekst: (v) => esc(v) });
 
   window.MRTabel = { nlSort, opVolgorde, leegCel, rijTitel, statusPunt, hashQuery, tagKolom, tagFilter, tagCel, tabelStaat, tabelQuery, tabelPast, tabelGefilterd,
-    werkbalk, tekenWerkbalk, bindWerkbalk, meldAantal, nietsGevonden, tabelPagina, paginaKop, kruimel, itemHref, schakelaar, KOLOMMEN, kolomVan, kolomPagina, fractieFilter };
+    werkbalk, tekenWerkbalk, bindWerkbalk, meldAantal, nietsGevonden, zoekVerder, lijstZoek, bindLijstZoek, tabelPagina, paginaKop, kruimel, itemHref, schakelaar, KOLOMMEN, kolomVan, kolomPagina, fractieFilter };
 })();

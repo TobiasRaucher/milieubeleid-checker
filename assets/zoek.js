@@ -1,6 +1,6 @@
 /* MilieuRadar: zoekfunctie.
    Bouwt een zoekindex (MiniSearch) over samenvattingen, wetsvoorstellen, moties en amendementen, stukken van ministeries en
-   Kameractiviteiten, toezeggingen, de agenda en de achtergronddocumenten. Werkt in de browser (window.MRZoek) en in Node (tests/zoektest.js).
+   Kameractiviteiten, toezeggingen, position papers, petities, de agenda en de achtergronddocumenten. Werkt in de browser (window.MRZoek) en in Node (tests/zoektest.js).
 
    Wat de zoekfunctie nauwkeurig maakt:
    - normalisatie: kleine letters, geen accenten (energieën = energieen), "co₂" = "co2", "36 169" = "36169", "I&W" = "ienw";
@@ -304,6 +304,18 @@
     for (const w of D.woo || []) add({
       id: "woo:" + w.id, cat: "woo", menu: "woo", soort: "Woo-besluit", datum: w.datum, titel: MRTags.wooTitel(w), tekst: j([w.omschrijving, w.ministerie]), link: "#woo?open=" + encodeURIComponent(w.id), extern: false, tags: TH && TH.stuk(w),
     });
+    // position papers en petities: hun rij op de eigen pagina; onderwerp en commissie van een position paper komen van het gesprek
+    for (const x of D.positionpapers || []) {
+      const a = actPerNr.get(x.activiteit) || {};
+      add({
+        id: "paper:" + x.id, cat: "inbreng", menu: "achtergrond", soort: "Position paper", datum: x.datum, titel: x.onderwerp, tekst: j([a.Onderwerp, a.Voortouwnaam, x.id]), personen: j([x.organisatie, x.persoon].filter((n) => n && !x.onderwerp.includes(n))),
+        link: "#positionpapers?open=" + x.id, extern: false, tags: TH && TH.act(a),
+      });
+    }
+    for (const x of D.petities || []) add({
+      id: "petitie:" + x.id, cat: "inbreng", menu: "achtergrond", soort: "Petitie", datum: x.datum, titel: hoofdletter(x.titel), tekst: j([x.onderwerp, x.commissie, x.id]), personen: x.organisatie || "",
+      link: "#petities?open=" + x.id, extern: false, tags: TH && TH.stuk(x),
+    });
     // dubbele id's (zelfde agendaregel) overslaan
     const gezien = new Set();
     return docs.filter((d) => (gezien.has(d.id) ? false : (gezien.add(d.id), true)));
@@ -329,6 +341,8 @@
     [["internetconsultatie", "internetconsultaties", "consultatie", "consultaties"], "internetconsultaties", (d) => d.consultatie],
     [["dossier", "dossiers"], "dossiers", (d) => d.cat === "dossiers"],
     [["woo", "wob"], "Woo-besluiten", (d) => d.cat === "woo"],
+    [["position", "paper", "papers"], "position papers", (d) => d.soort === "Position paper"],
+    [["petitie", "petities"], "petities", (d) => d.soort === "Petitie"],
     [["agenda"], "agenda", (d) => d.cat === "agenda"],
     [["toezegging", "toezeggingen"], "toezeggingen", (d) => d.cat === "toezeggingen"],
   ];

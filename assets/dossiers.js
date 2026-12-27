@@ -74,7 +74,7 @@
       <p class="wp-meta"><span>Kamerstuk <span class="mono">${esc(nr)}</span></span><span>laatste bestand ${fmtKort(d.laatste)}</span>${bron(d)}${tagChips(S.TH.dossier(d))}${deelKnoppen(href(nr), DOSSIER_DEF.verwijzing(d))}</p>`;
     const schak = `<nav class="schakelaar" aria-label="Onderdelen van dit dossier"><a href="${esc(href(nr))}"${actief ? "" : ' aria-current="page"'}>Tijdlijn</a>${tabs.map((o) => `<a href="${esc(href(nr, o.param))}"${o === actief ? ' aria-current="page"' : ""}>${esc(o.label)}</a>`).join("")}</nav>`;
     if (!actief) return tijdlijn(kop, schak, { nr });
-    return tabelPagina(def, kop, `${esc(actief.label)} bij Kamerstuk ${esc(nr)}; dezelfde tabel als op <a href="#${def.tab}">${esc(actief.alle)}</a>.`, "Zoeken", schak);
+    return tabelPagina(def, kop, `${esc(actief.label)} bij Kamerstuk ${esc(nr)}; dezelfde tabel als op <a href="#${def.tab}">${esc(actief.alle)}</a>.`, "Zoek in deze lijst", schak);
   }
   function dossiersPagina(tijdlijn) {
     const nr = location.hash.slice(1).split("?")[0].split("/")[1];

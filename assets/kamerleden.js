@@ -102,7 +102,7 @@
     const href = (o) => lidHref(l, `?type=${o.param}`);
     const schak = `<nav class="schakelaar" aria-label="Onderdelen van dit Kamerlid"><a href="${esc(lidHref(l))}"${actief ? "" : ' aria-current="page"'}>Tijdlijn</a>${tabs.map((o) => `<a href="${esc(href(o))}"${o === actief ? ' aria-current="page"' : ""}>${esc(o.label)}</a>`).join("")}</nav>`;
     if (!actief) return tijdlijn(kop, schak, { lid: id });
-    return tabelPagina({ ...actief.def, rijen: () => actief.rijen, adres: `kamerleden/${encodeURIComponent(id)}`, vast: `type=${actief.param}` }, kop, "", "Zoeken", schak);
+    return tabelPagina({ ...actief.def, rijen: () => actief.rijen, adres: `kamerleden/${encodeURIComponent(id)}`, vast: `type=${actief.param}` }, kop, "", "Zoek in deze lijst", schak);
   }
   function kamerledenPagina(tijdlijn) {
     const id = location.hash.slice(1).split("?")[0].split("/")[1];

@@ -4,7 +4,7 @@
    amendementen in een uitgeklapte rij (tekstBlok(), vulTeksten(); data/tk/teksten.json). */
 (function () {
   "use strict";
-  const { S, $, esc, nl, fmtKort, ico, extLink, citeerKnop, DEEL_PLEK, laadTeksten, laadVolledig, zaakVanNr } = window.MRKern;
+  const { S, $, esc, nl, fmtKort, ico, extLink, citeerKnop, DEEL_PLEK, laadTeksten, laadVolledig, zaakVanNr, zoekInvoer } = window.MRKern;
 
   // Documentweergave: pdf (pdf.js) en Word (docx-preview) rechtstreeks uit de open data van de Kamer.
   // Het gegevensmagazijn staat ophalen vanaf elke site toe (CORS), maar niet tonen in een iframe.
@@ -476,7 +476,7 @@
      Een definitie met volledig(z) geeft { kop, bron, sleutels } (of niets); itemPagina() in tabel.js zet het blok onder de details. Het zoekveld toont alleen de stukken
      met die woorden, en daarvan alleen de alinea's waar ze in staan, volgens dezelfde regels als de zoekpagina (MRZoek.lezer); "In verband" toont het stuk weer tussen de rest. */
   const volledigBlok = (v) => (v ? `<section class="vt" aria-labelledby="vt-kop"><div class="kopbalk"><h2 id="vt-kop">${esc(v.kop)}</h2>
-      <div class="werkbalk"><input type="search" id="vtq" placeholder="Zoek in deze tekst" aria-label="Zoek in deze tekst"></div></div>
+      <div class="werkbalk">${zoekInvoer("vtq", "Zoek in deze tekst", "", "Zoek in deze tekst")}</div></div>
       <p class="small muted">${v.bron}</p><p class="small muted telregel" id="vtel" role="status"></p><ol class="list vtlijst" id="vtlijst"><li>Tekst laden</li></ol></section>` : "");
   // de delen van een tekst: een spreekbeurt, een vraag of antwoord, of een stuk brief onder één tussenkop
   function delenVan(v) {

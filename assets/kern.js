@@ -63,7 +63,7 @@
   // eerste letter klein, behalve bij een afkorting ("PFAS", "CO2"): daar staat na de eerste letter nog een hoofdletter of cijfer
   const klein = (s) => { s = String(s ?? ""); return /^\S[^\s]*[A-Z0-9]/.test(s.split(" ")[0]) ? s : s.charAt(0).toLowerCase() + s.slice(1); };
   // lucide-iconen, 16px, lijn 1,5 (stijl in .ico)
-  const ICO = { x: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+  const ICO = { zoek: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>', x: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
     chevron: '<path d="m6 9 6 6 6-6"/>', pijlop: '<path d="m5 12 7-7 7 7"/><path d="M12 19V5"/>', pijlneer: '<path d="M12 5v14"/><path d="m19 12-7 7-7-7"/>',
     vorige: '<path d="m15 18-6-6 6-6"/>', volgende: '<path d="m9 18 6-6-6-6"/>',
     pijlrechts: '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>', vink: '<path d="M20 6 9 17l-5-5"/>',
@@ -94,7 +94,7 @@
 
 
   // De soort vooraan een regel (DESIGN.md, "Rows"): een link naar zijn lijstpagina als die bestaat, anders gewone tekst.
-  const SOORT_PAGINA = { Dossier: "#dossiers", Kamerbrief: "#brieven", Kamervraag: "#vragen", Antwoord: "#vragen", Commissievraag: "#verzoeken", "Schriftelijk overleg": "#debatten?soort=Schriftelijk%20overleg", Motie: "#moties", Amendement: "#amendementen", Wetsvoorstel: "#wetgeving", "Consultatie sluit": "#consultaties", Stemmingen: "#moties",
+  const SOORT_PAGINA = { Dossier: "#dossiers", "Position paper": "#positionpapers", Petitie: "#petities", Kamerbrief: "#brieven", Kamervraag: "#vragen", Antwoord: "#vragen", Commissievraag: "#verzoeken", "Schriftelijk overleg": "#debatten?soort=Schriftelijk%20overleg", Motie: "#moties", Amendement: "#amendementen", Wetsvoorstel: "#wetgeving", "Consultatie sluit": "#consultaties", Stemmingen: "#moties",
     Wet: "#wetgeving/wetten", Kabinetsplan: "#kabinetsplannen", Begroting: "#begrotingen", Rapport: "#rapporten", Rechtspraak: "#rechtspraak", "EU-wetgeving": "#eu-wetgeving" };
   const soortTag = (soort, href = SOORT_PAGINA[soort]) => (href ? `<a class="tag" href="${esc(href)}">${esc(soort)}</a>` : `<span class="tag">${esc(soort)}</span>`);
   // de soort in een vaste kolom links van een regel met verschillende soorten (Tobias, 22 dec 2026)
@@ -173,6 +173,8 @@
   // de volledige tekst van één debat, Kamervraag of brief (data/tk/volledig/<sleutel>.json), pas geladen als iemand hem opent
   const _volledig = new Map();
   const laadVolledig = (sleutel) => _volledig.get(sleutel) || _volledig.set(sleutel, load(`data/tk/volledig/${encodeURIComponent(sleutel)}.json`, null)).get(sleutel);
+  // het zoekveld op een pagina zelf, overal even groot (Tobias, 27 dec 2026); hint: waar het op zoekt, bij aanwijzen en voor schermlezers
+  const zoekInvoer = (id, hint, q = "", tekst = "Zoek in deze lijst") => `<span class="zoekinvoer">${ico("zoek")}<input type="search" id="${id}" placeholder="${tekst}" title="${esc(hint)}" aria-label="${esc(hint)}" value="${esc(q)}" autocomplete="off"></span>`;
   // adres van een item met zijn volledige tekst, met het zoekveld daarin al ingevuld
   const tekstHref = (href, q) => `${href}?zoek=${encodeURIComponent(q)}`;
 
@@ -281,5 +283,5 @@
     if (b) kopieer(b);
   });
 
-  window.MRKern = Object.assign(K, { lidHref, soortKol, meld, download, deelKnoppen, citeerKnop, DEEL_PLEK, metDeel, vergaderNaam, vergaderVerwijzing, LIJST_LINK, dossierRegel, S, minKort, $, esc, MAANDEN_KORT, MAANDEN, VANDAAG, NIEUW_VANAF, grensIndex, termijn, WEEKDAGEN, GRENS_LABEL, fmtDatum, fmtKort, fmtDag, dagKop, bronSpan, fmtTijdstip, nl, hoofd, klein, ico, sortKey, load, uitslagPill, uniek, soortTag, extLink, zaakVanNr, actVanNr, verslagVan, ppVanId, ppBij, minderBeweging, opsomming, telwoord, gaatOverHtml, detailKader, lijstBlok, per, dagKort, stemStatus, tagChip, tagChips, opAgenda, samStempel, statusPill, onthoud, laadTeksten, laadVolledig, tekstHref, videoLink, transcriptVan, motiesEnAmendementen, vervangenDoor, eerdereVersies, isVervangen, versieLink, eersteIndiener, naamFractie, indienerKort, APPRECIATIES, appreciatie, stukHref, wetsvoorstellenTK, wetNr, onderwerpZin, onderwerpKlein });
+  window.MRKern = Object.assign(K, { zoekInvoer, lidHref, soortKol, meld, download, deelKnoppen, citeerKnop, DEEL_PLEK, metDeel, vergaderNaam, vergaderVerwijzing, LIJST_LINK, dossierRegel, S, minKort, $, esc, MAANDEN_KORT, MAANDEN, VANDAAG, NIEUW_VANAF, grensIndex, termijn, WEEKDAGEN, GRENS_LABEL, fmtDatum, fmtKort, fmtDag, dagKop, bronSpan, fmtTijdstip, nl, hoofd, klein, ico, sortKey, load, uitslagPill, uniek, soortTag, extLink, zaakVanNr, actVanNr, verslagVan, ppVanId, ppBij, minderBeweging, opsomming, telwoord, gaatOverHtml, detailKader, lijstBlok, per, dagKort, stemStatus, tagChip, tagChips, opAgenda, samStempel, statusPill, onthoud, laadTeksten, laadVolledig, tekstHref, videoLink, transcriptVan, motiesEnAmendementen, vervangenDoor, eerdereVersies, isVervangen, versieLink, eersteIndiener, naamFractie, indienerKort, APPRECIATIES, appreciatie, stukHref, wetsvoorstellenTK, wetNr, onderwerpZin, onderwerpKlein });
 })();
