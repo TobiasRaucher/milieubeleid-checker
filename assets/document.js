@@ -4,7 +4,7 @@
    amendementen in een uitgeklapte rij (tekstBlok(), vulTeksten(); data/tk/teksten.json). */
 (function () {
   "use strict";
-  const { S, $, esc, nl, fmtKort, ico, extLink, citeerKnop, DEEL_PLEK, laadTeksten, laadVolledig, zaakVanNr, zoekInvoer } = window.MRKern;
+  const { S, $, esc, nl, fmtKort, ico, extLink, citeerKnop, DEEL_PLEK, laadTeksten, laadVolledig, zaakVanNr, zoekInvoer, zetVeld } = window.MRKern;
 
   // Documentweergave: pdf (pdf.js) en Word (docx-preview) rechtstreeks uit de open data van de Kamer.
   // Het gegevensmagazijn staat ophalen vanaf elke site toe (CORS), maar niet tonen in een iframe.
@@ -495,6 +495,7 @@
     if (!v) return;
     const lijst = $("#vtlijst"), veld = $("#vtq"), tel = $("#vtel");
     veld.value = new URLSearchParams(location.hash.split("?")[1] || "").get("zoek") || "";
+    zetVeld(veld, !!veld.value);
     Promise.all(v.sleutels.map(laadVolledig)).then((teksten) => {
       if (!lijst.isConnected) return;
       const delen = teksten.filter(Boolean).flatMap(delenVan), M = window.MRZoek;
@@ -510,11 +511,13 @@
         lijst.innerHTML = toon.map(({ d, i, termen }) => `<li data-deel="${i}"><div class="vt-wie">${d.links ? `<b>${esc(d.links)}</b>` : ""}${d.onder ? `<span>${esc(d.onder)}</span>` : ""}${raak.length ? `<button type="button" class="linkknop" data-verband="${i}">In verband</button>` : ""}</div><div class="vt-tekst">${alineas(d, termen)}</div></li>`).join("");
       };
       let timer = null;
-      veld.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(teken, 200); });
+      // de zoekterm staat in het adres, zoals bij een lijst
+      const zetAdres = () => { const [pad, vraag] = location.hash.split("?"), P = new URLSearchParams(vraag), q = veld.value.trim(); if (q) P.set("zoek", q); else P.delete("zoek"); history.replaceState(null, "", pad + (P.size ? `?${P.toString().replace(/\+/g, "%20")}` : "")); };
+      veld.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(() => { if (veld.isConnected) { teken(); zetAdres(); } }, 200); });
       lijst.addEventListener("click", (e) => {
         const b = e.target.closest("[data-verband]");
         if (!b) return;
-        veld.value = ""; teken();
+        veld.value = ""; zetVeld(veld, false); teken(); zetAdres();
         const li = lijst.querySelector(`[data-deel="${b.dataset.verband}"]`);
         li.tabIndex = -1; li.focus({ preventScroll: true }); li.scrollIntoView({ block: "center" });
       });

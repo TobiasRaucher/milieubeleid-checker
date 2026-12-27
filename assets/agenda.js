@@ -12,7 +12,7 @@
   const { dagNL, korteTitel, kamerstuk, tkUrl, motieHref, wetHref, AGENDA_TYPES, AGENDA_TYPE_GROEP, agendaType } = window.MRTags;
   const { plusDagen, weekKoppen, recesNaam, tijdNL, opK, commissieNaam, soortTekst, commissieWaarden, COMMISSIES_VAST } = window.MRRegels;
   const { alsKnop, docRegel } = window.MRDocument;
-  const { nlSort, hashQuery, tabelStaat, tabelQuery, tabelPast, tabelGefilterd, werkbalk, tekenWerkbalk, bindWerkbalk, meldAantal, nietsGevonden } = window.MRTabel;
+  const { nlSort, hashQuery, tabelStaat, tabelQuery, tabelPast, tabelGefilterd, werkbalk, tekenWerkbalk, bindWerkbalk, meldAantal, nietsGevonden, zoekVerder } = window.MRTabel;
   // alleen de Agenda gebruikt deze
   let _stukId = null;
   const stukVanId = (id) => (_stukId ||= new Map((S.data.stukken || []).map((x) => [x.id, x]))).get(id);
@@ -142,7 +142,7 @@
   const afGefilterd = () => tabelGefilterd(AGENDA_DEF, S.af);
   function afToepassen() { history.replaceState(null, "", afUrl()); renderAgenda(); }
   const afPast = (i, behalve) => tabelPast(AGENDA_DEF, S.af, i, behalve);
-  const afWis = () => { for (const f in AGENDA_FILTERS) S.af[f] = []; S.af.q = ""; const v = $("#wq"); if (v) v.value = ""; afToepassen(); };
+  const afWis = (wat) => { if (wat !== "q") for (const f in AGENDA_FILTERS) S.af[f] = []; if (wat !== "filters") S.af.q = $("#wq").value = ""; afToepassen(); };
 
   // uitgeklapte samenvattingen blijven open als de lijst opnieuw wordt getekend (filter, eerder laden)
   const samOpen = new Set();
@@ -202,7 +202,7 @@
       ${werkbalk("Zoek in de agenda", S.af.q)}</div><h2 class="sr-only">Vergaderingen en mijlpalen</h2><div id="agendawrap"></div>`, bind };
   }
   const agendaWerkbalk = () => ({ filters: AGENDA_FILTERS, st: S.af, rijen: [], past: afPast,
-    zoek: (q) => { S.af.q = q; afToepassen(); }, zet: (f, vs) => { S.af[f] = vs; afToepassen(); }, wis: afWis });
+    zoek: (q) => { S.af.q = q; afToepassen(); }, zet: (f, vs) => { S.af[f] = vs; afToepassen(); }, wis: () => afWis() });
 
   // agendapunten met de te behandelen stukken (op Kamerstuknummer); per agendapunt achter het eerste stuk van een Kamerstuk een link naar alle moties daarbij
   // alle agendapunten, ook algemene punten zonder stukken (Tobias, 13 dec 2026: "algemene punten naast milieupunten")
@@ -476,7 +476,7 @@
       const isV = dag === VANDAAG, klaar = isV && l.every((i) => isVoorbij(i, nu)); // rood alleen zolang er vandaag nog iets komt
       return `<div class="tl-dag ${isV ? "vandaag" : ""}${klaar ? " klaar" : ""} ${dag < VANDAAG ? "verleden" : ""}" ${isV ? 'id="vandaag"' : ""}>
             <div class="tl-datum"><span class="dag">${dagKort(dag)}</span>${isV ? `<span class="vandaag-label">Vandaag</span>` : ""}</div>
-            <ul class="tl-lijst">${l.length ? l.sort(opK).map((i) => agendaRegel(i, nu, eerst)).join("") : `<li class="tl-item leeg muted">${afGefilterd() ? "Niets met deze filters vandaag" : "Geen vergaderingen vandaag"}</li>`}</ul>
+            <ul class="tl-lijst">${l.length ? l.sort(opK).map((i) => agendaRegel(i, nu, eerst)).join("") : `<li class="tl-item leeg muted">${afGefilterd() ? "Vandaag niets gevonden" : "Geen vergaderingen vandaag"}</li>`}</ul>
           </div>`;
     };
     return weekKoppen(opDag(weken), recessen).map(({ weken: ws, dagen, reces }) => {
@@ -488,7 +488,8 @@
       </section>`;
     }).join("");
   }
-  const nietsHier = () => nietsGevonden("Niets met deze filters", S.af.q);
+  // elders: hoeveel er met hetzelfde zoekwoord en dezelfde filters in de andere weergave staat (Komend of Geweest)
+  const nietsHier = (elders = 0) => nietsGevonden("Niets", AGENDA_DEF, S.af) + (elders ? ` <a class="linkknop" href="${esc(afUrl(S.af.terug ? "" : "terug"))}" data-modus="${S.af.terug ? "" : "terug"}">${nl(elders)} in ${S.af.terug ? "Komend" : "Geweest"}</a>` : "");
   // Aangevraagd: plenaire debatten die de Kamer heeft aangevraagd en nog niet heeft ingepland, nieuwste aanvraag eerst; daaronder de commissievergaderingen zonder datum
   function aangevraagdHtml(items) {
     const termijnSpan = (i) => (!i.vervalt ? "" : i.vervalt >= VANDAAG ? `<span>vervalt ${fmtKort(i.vervalt)}, tenzij verlengd</span>` : `<span>12 weken voorbij, mogelijk verlengd</span>`);
@@ -505,8 +506,10 @@
     const { terug, aan } = S.af, { vast, vaag } = tijdlijnItems(), nu = new Date(), start = S.data.config.startdatum || "2025-11-12";
     // het zichtbare bereik; daarover gaan ook de aantallen in de filtermenu's.
     // plenaire stemmingen als eigen regel per dag (ook in Geweest); de aantallen volgen het filter Onderwerp, zonder commissie
-    const bereik = aan ? S.regels.aangevraagd() : [...S.regels.stemItems(VANDAAG, S.af.onderwerp, { geweest: terug }), ...vast.filter((i) => (terug ? geweest(i) : i.datum >= VANDAAG))];
+    const weergave = (terug) => [...S.regels.stemItems(VANDAAG, S.af.onderwerp, { geweest: terug }), ...vast.filter((i) => (terug ? geweest(i) : i.datum >= VANDAAG))];
+    const bereik = aan ? S.regels.aangevraagd() : weergave(terug);
     const items = bereik.filter((i) => afPast(i));
+    const niets = () => nietsHier(weergave(!terug).filter((i) => afPast(i)).length);
 
     // de schakelaar staat naast de titel (UI-plan batch 2); de filters gaan mee naar de andere weergave
     $("#agendaknoppen").innerHTML = `<nav class="schakelaar" aria-label="Weergave">
@@ -517,20 +520,19 @@
     _inhoud.clear();
     // één regel boven elke weergave (Tobias, 22 dec 2026): links aantal en links zoals boven elke tabel, rechts wat bij de ene gekozen commissie hoort
     const commissie = S.af.commissie.length === 1 && commissieRegel(S.af.commissie[0]);
-    const telregel = `<div class="telregel tabeltel agendatel small muted"><p>${afGefilterd() ? `${nl(items.length)} van ` : ""}${nl(bereik.length)} ${aan ? "vergaderingen zonder datum" : "items"}${LIJST_LINK}${aan || terug || !items.length ? "" : `<button type="button" class="linkknop" id="agendaics">Download agenda</button>`}</p>${commissie ? `<p>${commissie}</p>` : ""}</div>`;
+    const telregel = `<div class="telregel tabeltel agendatel small muted"><p>${afGefilterd() ? `${nl(items.length)} van ` : ""}${nl(bereik.length)} ${aan ? "vergaderingen zonder datum" : "items"}${LIJST_LINK}${aan || terug || !items.length ? "" : `<button type="button" class="linkknop" id="agendaics">Download agenda</button>`}${items.length ? zoekVerder(S.af.q) : ""}</p>${commissie ? `<p>${commissie}</p>` : ""}</div>`;
     if (aan) el.innerHTML = telregel + aangevraagdHtml(items);
     else {
       const eerst = terug ? null : items.filter((i) => i.gepland && SOORTEN[i.soort].komt?.(i, nu)).sort(opK)[0];
       el.innerHTML = `${telregel}
-      <div class="tijdlijn">${(items.length || !afGefilterd()) && tijdlijnHtml(items, terug, start, nu, eerst) || `<p class="empty">${afGefilterd() ? nietsHier() : "Niets in deze periode"}</p>`}</div>
+      <div class="tijdlijn">${(items.length || !afGefilterd()) && tijdlijnHtml(items, terug, start, nu, eerst) || `<p class="empty">${afGefilterd() ? niets() : "Niets in deze periode"}</p>`}</div>
       ${terug ? `<p class="small muted">Begin van de Kamerperiode (${fmtKort(start)})</p><a class="knop naar-ander" href="${esc(afUrl(""))}" data-modus="">Naar komende vergaderingen</a>` : zonderDagHtml(vaag.filter((i) => afPast(i)))}`;
     }
     $("#agendaics")?.addEventListener("click", () => {
       download(`milieuradar-agenda-${VANDAAG}.ics`, MRIcs.kalender(items.map(MRIcs.item).filter(Boolean)), "text/calendar");
       meld("<span>Agenda gedownload. Verplaatst de Kamer een vergadering, dan verandert die niet mee in je eigen agenda.</span>", 8000);
     });
-    const wisAlles = el.querySelector("[data-wisalles]");
-    if (wisAlles) wisAlles.addEventListener("click", afWis);
+    el.querySelectorAll("[data-wisniets]").forEach((b) => b.addEventListener("click", () => { afWis(b.dataset.wisniets); focusZoek($("#wq")); }));
     document.querySelectorAll("#agendaknoppen [data-modus], #agendawrap [data-modus]").forEach((b) => b.addEventListener("click", (e) => {
       e.preventDefault();
       if (b.dataset.modus === afModus()) return;

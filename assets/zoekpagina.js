@@ -23,7 +23,7 @@
   // de index neemt de motieteksten en die woorden mee zodra ze geladen zijn (samen 2,6 MB met gzip, pas bij de eerste zoekopdracht); daarna opnieuw bouwen
   let _laadt = null;
   const zoekIndex = () => {
-    if (!S.data.woorden) _laadt ||= Promise.all([laadTeksten(), laadWoorden()]).then(() => { _zoek = null; if (location.hash.startsWith("#zoeken")) renderZoekResultaten(); });
+    if (!S.data.woorden) _laadt ||= Promise.all([laadTeksten(), laadWoorden()]).then(() => { _zoek = null; if (location.hash.startsWith("#zoeken")) renderZoekResultaten(); else if (document.activeElement === $("#zoekveld")) $("#zoekveld").dispatchEvent(new Event("input")); });
     return _zoek || (_zoek = window.MRZoek.maak({ ...S.data, T: S.T }, S.data.synoniemen));
   };
   const zoekParams = () => new URLSearchParams(location.hash.split("?")[1] || "");
@@ -139,8 +139,12 @@
       opties = res.slice(0, 6).map(({ doc: d, termen }) => ({ href: d.link, extern: d.extern,
         html: `<span class="zsug-meta"><span class="tag">${esc(d.soort.replace(NIET_SAM, ""))}</span>${zoekDatum(d)}</span><span class="zsug-titel">${Z.markeer(d.titel, termen, esc)}</span>` }));
       opties.unshift(...window.MRZoek.ledenBij(q, S.data.kamerleden).slice(0, 3).map((l) => ({ href: lidHref(l), html: `<span class="zsug-meta"><span class="tag">Kamerlid</span><span>${esc(l.fracties.at(-1).fractie)}</span></span><span class="zsug-titel">${esc(l.volledig)}</span>` })));
+      // de onderwerpen bovenaan: zo leidt zoeken terug naar de pagina's van de site (Tobias)
+      opties.unshift(...window.MRZoek.onderwerpenBij(q, S.T).map((t) => ({ href: window.MRTags.onderwerpHref(t.slug), html: `<span class="zsug-meta"><span class="tag">Onderwerp</span></span><span class="zsug-titel">${esc(t.label)}</span>` })));
+      // hetzelfde aantal als op de zoekpagina: bij weinig treffers ook wat alleen in een volledige tekst staat (een woordgroep telt daar pas na nalezen)
+      const n = res.length + (res.length < window.MRZoek.TEKST_VANAF && !uit.frasen.length ? uit.tekst.length : 0);
       opties.push({ href: "#zoeken?q=" + encodeURIComponent(q), alle: true,
-        html: res.length ? `Toon alle ${nl(res.length)} resultaten voor <b>${esc(q)}</b>` : `Geen directe treffers voor <b>${esc(q)}</b>; open de zoekpagina voor suggesties` });
+        html: n ? `Toon ${n === 1 ? "het resultaat" : `alle ${nl(n)} resultaten`} voor <b>${esc(q)}</b>` : `Geen directe treffers voor <b>${esc(q)}</b>; open de zoekpagina voor suggesties` });
       lijst.innerHTML = opties.map((o, i) => `<div role="option" id="zsug-${i}" class="zsug-optie${o.alle ? " zsug-alle" : ""}" aria-selected="false" data-i="${i}">${o.html}</div>`).join("");
       lijst.hidden = false; veld.setAttribute("aria-expanded", "true"); actief = -1;
     };
@@ -172,7 +176,7 @@
     return { html: `<h1>Zoeken</h1><div id="zoekres" aria-live="polite"></div>`, bind: renderZoekResultaten };
   }
   // dezelfde soorten en namen als het menu Documenten; vergaderingen en toezeggingen vallen onder Agenda
-  const ZOEK_CATS = [["", "Alles"], ["agenda", "Agenda"], ["dossiers", "Kamerdossiers"], ["wetgeving", "Wetgeving"], ["moties", "Moties"], ["amendementen", "Amendementen"], ["kamervragen", "Vragen en antwoorden"], ["kamerbrieven", "Kamerbrieven"], ["achtergrond", "Achtergrond"], ["woo", "Woo-besluiten"]];
+  const ZOEK_CATS = [["", "Alles"], ["agenda", "Agenda"], ["dossiers", "Kamerdossiers"], ["wetgeving", "Wetgeving"], ["moties", "Moties"], ["amendementen", "Amendementen"], ["kamervragen", "Vragen"], ["kamerbrieven", "Kamerbrieven"], ["achtergrond", "Achtergrond"], ["woo", "Woo-besluiten"]];
 
   function renderZoekResultaten() {
     const el = $("#zoekres");
@@ -231,9 +235,12 @@
     if (exact) blokken += `<section class="zsectie" aria-labelledby="zexact"><h3 id="zexact" class="zkop">Precies dit nummer</h3><div class="card">${ul([exact])}</div></section>`;
     const komend = lijst.filter((r) => r !== exact && isKomend(r)).sort((a, b) => zoekWanneer(a.doc).localeCompare(zoekWanneer(b.doc)) || b.score - a.score);
     // Komt eraan: wat vanaf vandaag gepland staat (agenda, vergaderingen, stemmingen), eerstvolgende eerst; agenda zonder datum achteraan.
-    // Daarna de rest, nieuwste eerst (geen keuze voor "Beste treffer" meer, Tobias 18 nov 2026).
-    const komendSet = new Set(komend);
-    rest = lijst.filter((r) => r !== exact && !komendSet.has(r)).sort((a, b) => (b.doc.datum || "").localeCompare(a.doc.datum || "") || b.score - a.score);
+    // Daarna de rest, nieuwste eerst.
+    const komendSet = new Set(komend), geweest = lijst.filter((r) => r !== exact && !komendSet.has(r));
+    // de drie beste treffers staan boven de lijst op datum, en niet nog eens erin (Tobias)
+    const beste = window.MRZoek.beste(uit, geweest);
+    if (beste.length) blokken += `<section class="zsectie" aria-labelledby="zbeste"><h3 id="zbeste" class="zkop">Beste treffers</h3><div class="card">${ul(beste)}</div></section>`;
+    rest = geweest.filter((r) => !beste.includes(r)).sort((a, b) => (b.doc.datum || "").localeCompare(a.doc.datum || "") || b.score - a.score);
     if (komend.length) {
       const toon = S.zoekKomendAlles ? komend : komend.slice(0, 5);
       blokken += `<section class="zsectie" aria-labelledby="zkomend"><h3 id="zkomend" class="zkop">Komt eraan <span class="n">${nl(komend.length)}</span></h3>

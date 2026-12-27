@@ -53,6 +53,7 @@
       return;
     }
     S.T = window.MRTags.maak(d.tagregels);
+    window.MRTags.zetSynoniemen(d.synoniemen.groepen);
     S.TH = window.MRTags.tagsVoor(S.T, S.data);
     S.regels = window.MRRegels.maak(S.data, S.TH);
     // meest recente moment waarop data of samenvattingen zijn bijgewerkt
@@ -109,7 +110,7 @@
   }
   const MENU = $(".tab-menu"), zetMenu = bindMenu(MENU);
   MENU.addEventListener("mouseleave", () => MENU.classList.remove("dicht"));
-  MENU.addEventListener("mouseenter", () => { if (!MENU.classList.contains("open")) MENU.classList.remove("dicht"); });
+  MENU.addEventListener("mouseenter", () => { if (!MENU.classList.contains("open") && !ZFORM.classList.contains("open")) MENU.classList.remove("dicht"); });
   // "Alle …" boven een detailpagina: kwam je van die lijst, dan terug in de geschiedenis, met filters en scrollpositie (3 dec 2026)
   document.addEventListener("click", (e) => {
     const a = e.target.closest(".terug a[href^='#']");
@@ -118,10 +119,20 @@
   });
   document.addEventListener("click", (e) => { if (!MENU.contains(e.target) && MENU.classList.contains("open")) zetMenu(false); });
 
-  // Zoeken in de kop: altijd zichtbaar; zoekt in de hele site ("/" zet de cursor erin, Escape op een leeg veld laat los)
-  const ZVELD = $("#zoekveld");
-  const openZoek = () => { ZVELD.focus(); ZVELD.select(); };
-  ZVELD.addEventListener("keydown", (e) => { if (e.key === "Escape" && !ZVELD.value) ZVELD.blur(); });
+  // Zoeken in de hele site (Tobias): de knop in de kop opent het veld in het groen eronder; op de zoekpagina staat het altijd open (.vast, route()).
+  // "/" opent het ook; Escape, een klik erbuiten of een andere pagina sluit het
+  const ZKNOP = $("#zoekknop"), ZFORM = $("#zoekform"), ZVELD = $("#zoekveld");
+  const isVast = () => ZFORM.classList.contains("vast");
+  function zetZoeken(open) {
+    ZFORM.classList.toggle("open", open); ZKNOP.setAttribute("aria-expanded", String(open));
+    if (open) MENU.classList.add("dicht"); // langs Documenten bewegen opent dat menu nu niet
+    else if (!isVast() && document.activeElement === ZVELD) ZVELD.blur();
+  }
+  const openZoek = () => { if (!isVast()) zetZoeken(true); ZVELD.focus(); ZVELD.select(); };
+  ZKNOP.addEventListener("click", () => { if (ZFORM.classList.contains("open")) zetZoeken(false); else openZoek(); });
+  ZFORM.addEventListener("keydown", (e) => { if (e.key === "Escape" && !isVast()) { zetZoeken(false); ZKNOP.focus(); } });
+  ZFORM.addEventListener("focusout", (e) => { if (e.relatedTarget && e.relatedTarget !== ZKNOP && !ZFORM.contains(e.relatedTarget)) zetZoeken(false); });
+  document.addEventListener("click", (e) => { if (ZFORM.classList.contains("open") && !ZFORM.contains(e.target) && !ZKNOP.contains(e.target)) zetZoeken(false); });
   function zetKopHoogte() {
     const k = $("header.top");
     const vast = getComputedStyle(k).position === "sticky";
@@ -144,7 +155,7 @@
   window.addEventListener("scroll", zetOpening, { passive: true });
   BOVEN.addEventListener("click", () => { window.scrollTo({ top: 0, behavior: minderBeweging() ? "auto" : "smooth" }); $("#view").focus({ preventScroll: true }); });
 
-  // Sneltoets "/" zet de cursor in het zoekveld
+  // Sneltoets "/" opent het zoeken in de hele site
   document.addEventListener("keydown", (e) => {
     if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey) return;
     const t = e.target;
@@ -246,6 +257,7 @@
     }
     const titel = typeof pagina.titel === "function" ? pagina.titel(sub) : pagina.titel;
     document.title = titel ? `${titel} · milieuradar` : "milieuradar";
+    ZFORM.classList.toggle("vast", tab === "zoeken"); zetZoeken(false);
     { const v = $("#zoekveld"); if (tab === "zoeken") { if (document.activeElement !== v) v.value = zoekVraag(); } else v.value = ""; }
     if (MENU.classList.contains("open")) zetMenu(false); // ook bij terug/vooruit of een getypt adres
     // een pagina geeft html, of { html, bind } als er na het tekenen nog iets moet gebeuren (tabel vullen, knoppen binden)
@@ -425,7 +437,7 @@
     const { html, bind } = netBinnen(slug, keuze, voet);
     return { html: `<div class="ov-onder${slug ? " thema-ov" : ""}">
         <section aria-labelledby="${id}-komt"><div class="card"><div class="kaartkop"><h2 id="${id}-komt">Komt eraan</h2>${naarAgenda}</div><ul class="list komt">${komtEraan(slug, keuze)}</ul></div></section>
-        <section aria-labelledby="${id}-binnen"><div class="card"><div class="kaartkop"><h2 id="${id}-binnen">Net binnen</h2>${lijstZoek("Zoek in Net binnen")}</div>${html}</div></section>
+        <section aria-labelledby="${id}-binnen"><div class="card"><div class="kaartkop"><h2 id="${id}-binnen">Net binnen</h2>${lijstZoek("Zoek in Net binnen", "Zoek in Net binnen")}</div>${html}</div></section>
       </div>`, bind };
   }
   const OV_INTRO = `<header><h1 class="ov-lead">Volg, begrijp en beïnvloed het <br>Nederlandse milieubeleid.</h1>

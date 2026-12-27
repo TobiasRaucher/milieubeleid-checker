@@ -212,7 +212,7 @@
       ${stats}
       <div class="wp-fase">${faseBlok(z)}</div>
       ${metDeel(mlinks(`${voorstel ? docKnop({ ...voorstel, id: voorstel.document }, "Lees het wetsvoorstel", "") : ""}${adviesKnop(z)}`, extLink(tkUrl(z), "Op tweedekamer.nl"), " wp-links"), wetHref(z), verwijzing(z))}
-      <div class="kopbalk procesbalk"><h2>Wetgevingsproces</h2><div class="werkbalk">${lijstZoek("Zoek in het wetgevingsproces")}</div></div><p id="wtlleeg"></p>
+      <div class="kopbalk procesbalk"><h2>Wetgevingsproces</h2><div class="werkbalk">${lijstZoek("Zoek in het wetgevingsproces", "Zoek in het wetgevingsproces")}</div></div><p id="wtlleeg"></p>
       ${[...jaren].map(([j, ds]) => `<section class="wtl-jaar"><h3 class="tl-weekkop">${j}<span class="muted">Kamerstuk ${esc(nr)} · ${WET_FASEN[S.regels.wetFase(z)]}</span></h3>
         <ol class="wtl">${ds.map(([d, xs]) => `<li><span class="datum">${fmtKort(d)}</span><ul>${xs.map((x) => `<li>${x.html}${x.gepland ? ` <span class="muted">(gepland)</span>` : ""}</li>`).join("")}</ul></li>`).join("")}</ol></section>`).join("")}
       ${vragen.length ? `<h2>Mogelijk gerelateerd</h2><p class="wp-uitleg">Kamervragen die het Kamerstuknummer of de titel van dit wetsvoorstel noemen.</p>

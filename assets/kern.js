@@ -173,8 +173,19 @@
   // de volledige tekst van één debat, Kamervraag of brief (data/tk/volledig/<sleutel>.json), pas geladen als iemand hem opent
   const _volledig = new Map();
   const laadVolledig = (sleutel) => _volledig.get(sleutel) || _volledig.set(sleutel, load(`data/tk/volledig/${encodeURIComponent(sleutel)}.json`, null)).get(sleutel);
-  // het zoekveld op een pagina zelf, overal even groot (Tobias, 27 dec 2026); hint: waar het op zoekt, bij aanwijzen en voor schermlezers
-  const zoekInvoer = (id, hint, q = "", tekst = "Zoek in deze lijst") => `<span class="zoekinvoer">${ico("zoek")}<input type="search" id="${id}" placeholder="${tekst}" title="${esc(hint)}" aria-label="${esc(hint)}" value="${esc(q)}" autocomplete="off"></span>`;
+  // zoeken op een pagina (Tobias): een knop die op zijn plek een veld wordt; met een zoekterm staat het veld open, leeg gaat het weer dicht. tekst: wat de knop zegt; hint: waarop je zoekt
+  const zoekInvoer = (id, hint, q = "", tekst = "Zoek op deze pagina") => `<span class="zoekinvoer${q ? " open" : ""}"><button type="button" class="knop licht" title="${esc(hint)}">${ico("zoek")}<span>${tekst}</span></button><span class="zoekveld">${ico("zoek")}<input type="search" id="${id}" placeholder="${esc(hoofd(hint.replace(/^Zoek op /, "")))}" title="${esc(hint)}" aria-label="${esc(hint)}" value="${esc(q)}" autocomplete="off"></span></span>`;
+  const zetVeld = (veld, open) => veld.closest(".zoekinvoer").classList.toggle("open", open);
+  // de cursor in het veld, of op de knop als het veld dicht is
+  const focusZoek = (veld) => { const z = veld.closest(".zoekinvoer"); (z.classList.contains("open") ? veld : z.querySelector(".knop")).focus(); };
+  document.addEventListener("click", (e) => { const v = e.target.closest(".zoekinvoer > .knop")?.parentElement.querySelector("input"); if (v) { zetVeld(v, true); v.focus(); } });
+  document.addEventListener("focusout", (e) => { if (e.target.matches?.(".zoekinvoer input") && !e.target.value) zetVeld(e.target, false); });
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape" || !e.target.matches?.(".zoekinvoer input")) return;
+    e.preventDefault();
+    if (e.target.value) { e.target.value = ""; e.target.dispatchEvent(new Event("input", { bubbles: true })); }
+    else { zetVeld(e.target, false); focusZoek(e.target); }
+  });
   // adres van een item met zijn volledige tekst, met het zoekveld daarin al ingevuld
   const tekstHref = (href, q) => `${href}?zoek=${encodeURIComponent(q)}`;
 
@@ -283,5 +294,5 @@
     if (b) kopieer(b);
   });
 
-  window.MRKern = Object.assign(K, { zoekInvoer, lidHref, soortKol, meld, download, deelKnoppen, citeerKnop, DEEL_PLEK, metDeel, vergaderNaam, vergaderVerwijzing, LIJST_LINK, dossierRegel, S, minKort, $, esc, MAANDEN_KORT, MAANDEN, VANDAAG, NIEUW_VANAF, grensIndex, termijn, WEEKDAGEN, GRENS_LABEL, fmtDatum, fmtKort, fmtDag, dagKop, bronSpan, fmtTijdstip, nl, hoofd, klein, ico, sortKey, load, uitslagPill, uniek, soortTag, extLink, zaakVanNr, actVanNr, verslagVan, ppVanId, ppBij, minderBeweging, opsomming, telwoord, gaatOverHtml, detailKader, lijstBlok, per, dagKort, stemStatus, tagChip, tagChips, opAgenda, samStempel, statusPill, onthoud, laadTeksten, laadVolledig, tekstHref, videoLink, transcriptVan, motiesEnAmendementen, vervangenDoor, eerdereVersies, isVervangen, versieLink, eersteIndiener, naamFractie, indienerKort, APPRECIATIES, appreciatie, stukHref, wetsvoorstellenTK, wetNr, onderwerpZin, onderwerpKlein });
+  window.MRKern = Object.assign(K, { zoekInvoer, zetVeld, focusZoek, lidHref, soortKol, meld, download, deelKnoppen, citeerKnop, DEEL_PLEK, metDeel, vergaderNaam, vergaderVerwijzing, LIJST_LINK, dossierRegel, S, minKort, $, esc, MAANDEN_KORT, MAANDEN, VANDAAG, NIEUW_VANAF, grensIndex, termijn, WEEKDAGEN, GRENS_LABEL, fmtDatum, fmtKort, fmtDag, dagKop, bronSpan, fmtTijdstip, nl, hoofd, klein, ico, sortKey, load, uitslagPill, uniek, soortTag, extLink, zaakVanNr, actVanNr, verslagVan, ppVanId, ppBij, minderBeweging, opsomming, telwoord, gaatOverHtml, detailKader, lijstBlok, per, dagKort, stemStatus, tagChip, tagChips, opAgenda, samStempel, statusPill, onthoud, laadTeksten, laadVolledig, tekstHref, videoLink, transcriptVan, motiesEnAmendementen, vervangenDoor, eerdereVersies, isVervangen, versieLink, eersteIndiener, naamFractie, indienerKort, APPRECIATIES, appreciatie, stukHref, wetsvoorstellenTK, wetNr, onderwerpZin, onderwerpKlein });
 })();

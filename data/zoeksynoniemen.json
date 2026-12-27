@@ -1,5 +1,41 @@
 {
-  "_uitleg": "Synoniemen en afkortingen voor de zoekfunctie. Elke groep is een lijst van termen die als gelijk worden behandeld: zoekt iemand op één term, dan vindt de site ook de andere. Termen mogen uit meerdere woorden bestaan. Kleine letters, zonder accenten. Partijnamen staan onderaan; PRO is de voortzetting van GroenLinks-PvdA.",
+  "_uitleg": "Synoniemen en afkortingen voor de zoekfunctie. Elke groep is een lijst van termen die als gelijk worden behandeld: zoekt iemand op één term, dan vindt de site ook de andere. Termen mogen uit meerdere woorden bestaan. Kleine letters, zonder accenten. Partijnamen staan onderaan; PRO is de voortzetting van GroenLinks-PvdA. Bij bewindspersonen staan de roepnaam en achternaam van ministers en staatssecretarissen (bron: rijksoverheid.nl); de stukken noemen alleen voorletters. Bij een nieuw kabinet aanvullen; Kamerleden staan er vanzelf in.",
+  "bewindspersonen": [
+    "Rob Jetten",
+    "Dilan Yeşilgöz",
+    "Bart van den Brink",
+    "Tom Berendsen",
+    "Sjoerd Sjoerdsma",
+    "David van Weel",
+    "Pieter Heerma",
+    "Elanor Boekholt",
+    "Rianne Letschert",
+    "Eelco Heinen",
+    "Vincent Karremans",
+    "Heleen Herbert",
+    "Stientje van Veldhoven",
+    "Jaimi van Essen",
+    "Hans Vijlbrief",
+    "Thierry Aartsen",
+    "Sophie Hermans",
+    "Mirjam Sterk",
+    "Claudia van Bruggen",
+    "Eric van der Burg",
+    "Judith Tielen",
+    "Eelco Eerenberg",
+    "Sandra Palmen",
+    "Derk Boswijk",
+    "Annet Bertram",
+    "Willemijn Aerdts",
+    "Jo-Annes de Bat",
+    "Silvio Erkens",
+    "Robert Tieman",
+    "Femke Wiersma",
+    "Jean Rummenie",
+    "Mona Keijzer",
+    "Eddie van Marum",
+    "Gijs Tuinman"
+  ],
   "groepen": [
     [
       "rapport",
@@ -147,7 +183,14 @@
     ],
     [
       "luchtvaart",
-      "vliegverkeer"
+      "vliegverkeer",
+      "vliegen"
+    ],
+    [
+      "windturbine",
+      "windturbines",
+      "windmolen",
+      "windmolens"
     ],
     [
       "pro",

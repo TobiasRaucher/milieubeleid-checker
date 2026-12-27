@@ -78,8 +78,24 @@
 
   // tekst in kleine letters zonder accenten; de regels in data/tags.json gaan daarvan uit
   const norm = (s) => String(s ?? "").normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase();
-  // zoekveld boven een lijst: elk woord van de zoekterm staat ergens in de tekst; hoofdletters en accenten tellen niet mee ("Kostic" vindt Kostić)
-  const bevatWoorden = (tekst, q) => { const t = norm(tekst); return norm(q).split(/\s+/).every((w) => t.includes(w)); };
+  // zoekveld boven een lijst: elk woord van de zoekterm staat ergens in de tekst; hoofdletters en accenten tellen niet mee ("Kostic" vindt Kostić).
+  // Synoniemen (data/zoeksynoniemen.json, gezet door app.js) tellen mee zoals in de hele site: "KEV" vindt ook Klimaat- en Energieverkenning; een kort synoniem alleen als heel woord (ets niet in fietsen)
+  let synoniemen = [], laatst = { q: null };
+  const zetSynoniemen = (groepen) => { synoniemen = (groepen || []).map((g) => g.map(norm)); laatst = { q: null }; };
+  const syn = (v) => `(?<![a-z0-9])${v.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}${v.length < 5 ? "(?![a-z0-9])" : ""}`;
+  function woordTesten(q) {
+    let rest = ` ${norm(q).trim().split(/\s+/).join(" ")} `;
+    const testen = [];
+    for (const g of synoniemen) {
+      const v = g.filter((x) => rest.includes(` ${x} `)).sort((a, b) => b.length - a.length)[0];
+      if (!v) continue;
+      rest = rest.replace(` ${v} `, " ");
+      const re = new RegExp(g.map(syn).join("|"));
+      testen.push((t) => t.includes(v) || re.test(t));
+    }
+    return testen.concat(rest.split(" ").filter(Boolean).map((w) => (t) => t.includes(w)));
+  }
+  const bevatWoorden = (tekst, q) => { if (laatst.q !== q) laatst = { q, testen: woordTesten(q) }; const t = norm(tekst); return laatst.testen.every((f) => f(t)); };
   // een eigen agendaregel (data/agenda.json) en een Kameractiviteit op dezelfde dag met hetzelfde begin van de titel zijn hetzelfde;
   // zelfde regel in pipeline/controle.py (agenda_sleutel)
   const agendaSleutel = (datum, titel) => `${datum || ""}|${norm(titel).slice(0, 20)}`;
@@ -558,5 +574,5 @@
     return `https://www.tweedekamer.nl/zoeken?q=${encodeURIComponent(z.nummer)}`;
   }
 
-  return { achtergrondVerwijzing, ACHTERGROND_PAGINA, achtergrondHref, THEMAS, TAGS, SOORTEN, maak, tkUrl, achtergrond, achtergrondReeksen, metRapport, norm, lidSleutel, bevatWoorden, agendaSleutel, bronItems, tagsVoor, sortKey, onthoud, samenvattingPerActiviteit, eigenAgenda, begrotingsMomenten, lijstHref, onderwerpHref, motieHref, wetHref, achternaam, verwijzing, korteTitel, stukTitel, wooTitel, stukSoort, achtergrondSoort, kamerstukLabel, verzoekTitel, typeNaam, AGENDA_TYPES, AGENDA_TYPE_GROEP, agendaType, kamerstuk, dossierNr, dossierTitel, dossiers, inDossier, OB_DOSSIER, EUR_LEX, fractie, isDebat, dagNL };
+  return { achtergrondVerwijzing, ACHTERGROND_PAGINA, achtergrondHref, THEMAS, TAGS, SOORTEN, maak, tkUrl, achtergrond, achtergrondReeksen, metRapport, norm, lidSleutel, bevatWoorden, zetSynoniemen, agendaSleutel, bronItems, tagsVoor, sortKey, onthoud, samenvattingPerActiviteit, eigenAgenda, begrotingsMomenten, lijstHref, onderwerpHref, motieHref, wetHref, achternaam, verwijzing, korteTitel, stukTitel, wooTitel, stukSoort, achtergrondSoort, kamerstukLabel, verzoekTitel, typeNaam, AGENDA_TYPES, AGENDA_TYPE_GROEP, agendaType, kamerstuk, dossierNr, dossierTitel, dossiers, inDossier, OB_DOSSIER, EUR_LEX, fractie, isDebat, dagNL };
 });

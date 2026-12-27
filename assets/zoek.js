@@ -252,7 +252,7 @@
         id: "stuk:" + x.id, cat: "stukken", menu: MRRegels.isBrief(x) ? "kamerbrieven" : "kamervragen", soort: MRTags.stukSoort(x), antwoord: /^Antwoord/.test(x.soort), datum: x.datum, sectoren: x.sectoren || [],
         titel: x.onderwerp || x.titel, tekst: j([x.titel !== (x.onderwerp || x.titel) ? x.titel : "", x.kamerstuk, x.id, x.ministerie && "ministerie van " + x.ministerie, ...(x.bijlagen || []).map((b) => b.titel)]),
         dossier: dossierTekst(x.dossiers),
-        personen: j([x.ondertekenaar, x.functie, ...(x.indieners || []).map((i) => `${i.naam} ${i.fractie || ""}`)]), ministerie: x.ministerie,
+        nr: x.kamerstuk, personen: j([x.ondertekenaar, x.functie, ...(x.indieners || []).map((i) => `${i.naam} ${i.fractie || ""}`)]), ministerie: x.ministerie,
         link: MRTags.lijstHref(...rij(x)), extern: false,
         wie: wieVan([...(x.indieners || []).map((i) => i.naam), x.ondertekenaar], (x.indieners || []).map((i) => i.fractie)), zaak: x.zaak, tags: TH && TH.stuk(x),
       });
@@ -341,7 +341,8 @@
     [["tweeminutendebat", "tweeminutendebatten"], "tweeminutendebatten", (d) => /Tweeminutendebat/.test(d.soort)],
     [["briefing", "briefings"], "technische briefings", (d) => /briefing/i.test(d.soort)],
     [["rondetafelgesprek", "rondetafelgesprekken", "rondetafel"], "rondetafelgesprekken", (d) => /Rondetafel/.test(d.soort)],
-    [["debat", "debatten", "vergadering", "vergaderingen"], "vergaderingen", (d) => d.cat === "debatten"],
+    // ook wat nog moet komen: een geplande vergadering, geen consultatie of mijlpaal (Tobias)
+    [["debat", "debatten", "vergadering", "vergaderingen"], "vergaderingen", (d) => d.cat === "debatten" || /^act:/.test(d.id)],
     [["wetsvoorstel", "wetsvoorstellen"], "wetsvoorstellen", (d) => /^Wetsvoorstel/.test(d.soort)],
     [["internetconsultatie", "internetconsultaties", "consultatie", "consultaties"], "internetconsultaties", (d) => d.consultatie],
     [["dossier", "dossiers"], "dossiers", (d) => d.cat === "dossiers"],
@@ -500,12 +501,15 @@
       }).sort((a, b) => b.score - a.score);
     }
 
-    const exactDoc = (nr) => perId.get("dossier:" + nr) || (/^\d{5}$/.test(nr) ? docs.find((d) => d.cat === "wetgeving" && d.link === "#wetgeving/" + nr)
+    // het nummer van een Kamerbrief of antwoord: "32813-1608", ook als "Kamerstuk 32813 nr. 1608"
+    const perNr = new Map(docs.filter((d) => d.nr).reverse().map((d) => [d.nr.toUpperCase(), d]));
+    const exactDoc = (nr) => perId.get("dossier:" + nr) || perNr.get(nr) || (/^\d{5}$/.test(nr) ? docs.find((d) => d.cat === "wetgeving" && d.link === "#wetgeving/" + nr)
       : /^\d{4}Z\d+$/.test(nr) ? perId.get("zaak:" + nr) || docs.find((d) => d.zaak === nr)
       : /^\d{4}D\d+$/.test(nr) ? perId.get("stuk:" + nr) : null);
     // de stukken noemen geen roepnaam: "caroline van der plas" wordt "van der plas"; delen twee leden een achternaam, dan met voorletters ("c.a. jansen")
     const achter = (l) => MRTags.achternaam(l.naam), leden = D.kamerleden || [];
-    const opNaam = leden.map((l) => [tokens(l.volledig), tokens(leden.some((x) => x !== l && achter(x) === achter(l)) ? l.naam : achter(l))]);
+    const opNaam = leden.map((l) => [tokens(l.volledig), tokens(leden.some((x) => x !== l && achter(x) === achter(l)) ? l.naam : achter(l))])
+      .concat(((synoniemen && synoniemen.bewindspersonen) || []).map((n) => [tokens(n), tokens(n).slice(tokens(n.split(" ")[0]).length)]));
     function zonderRoepnaam(tk) {
       for (const [vol, kort] of opNaam) {
         const i = tk.findIndex((_, n) => vol.every((t, k) => tk[n + k] === t));
@@ -513,7 +517,13 @@
       }
       return tk;
     }
+    // een achternaam waarvan de stam een gewoon woord is (Kops: kop, en via koop ook koopwoningen) moet er letterlijk staan
+    const naamWoorden = new Set(leden.map((l) => tokens(achter(l))).filter((t) => t.length === 1 && stam(t[0]) !== t[0] && freq.has(stam(t[0]))).map((t) => t[0]));
     function zoek(q, opts = {}) {
+      // precies een nummer (Kamerstuk van een wetsvoorstel, Kamerbrief, zaak of document): dat item voorop, als "exact" (Enter opent het)
+      // ook zoals de Kamer het schrijft: "Kamerstuk 37 052", "32813, nr. 1608"
+      const nr = String(q).trim().toUpperCase().replace(/^KAMERSTUK\s+/, "").replace(/^(\d{2}) (\d{3})\b/, "$1$2").replace(/^(\d{5}(?:-[IVXLC]+)?)[ ,]+(?:NR\.? ?)?(\d+|[A-Z]+)$/, "$1-$2"), ex = exactDoc(nr);
+      if (ex) q = nr;
       const sector = opts.sector || "alle";
       const frasen = frasenVan(q);
       let tk = zonderRoepnaam(tokens(String(q).replace(/"/g, " ")));
@@ -526,11 +536,13 @@
       }
       // namen: als keuze aangeboden; gekozen (opts.wie) worden ze een filter en geen zoekwoord meer
       const wieOpties = vindWie(tk);
+      const alleenNaam = wieOpties.some((w) => w.len === tk.length); // de hele vraag is een naam: dan springt geen stuk eruit
       const wie = opts.wie ? wieOpties.find((w) => w.k === opts.wie) || null : null;
       // niet gekozen: een naam van meer woorden met nog andere zoekwoorden telt niet als zoekwoord ("dieren" uit Partij voor de Dieren
       // vond dierenwelzijn), maar stukken van die persoon of fractie gaan voor (Tobias, 27 nov 2026)
       const naam = !wie && wieOpties.find((w) => w.len > 1 && w.len < tk.length);
       if (wie || naam) { const w = wie || naam; tk = tk.filter((t, i) => i < w.start || i >= w.start + w.len); }
+      const letterlijk = [...frasen, ...tk.filter((t) => naamWoorden.has(t))];
       const delen = delenVan(tk, groepen);
       const past = (d) => (sector === "alle" || (d.sectoren || []).includes(sector)) && (!typeTest || typeTest(d)) && (!wie || d.wie.includes(wie.k));
       if (!delen.length) {
@@ -542,16 +554,16 @@
       const filter = (r) => {
         const d = perId.get(r.id);
         if (!past(d)) return false;
-        if (frasen.length) {
+        if (letterlijk.length) {
           const t = " " + tokens([d.titel, d.kern, d.tekst, d.volledig, d.dossier, d.personen].join(" ")).join(" ") + " ";
-          if (!frasen.every((f) => t.includes(" " + f + " "))) return false;
+          if (!letterlijk.every((f) => t.includes(" " + f + " "))) return false;
         }
         return true;
       };
       let modus = "AND";
       const maps = delen.map((d) => zoekDeel(d, filter));
       let res = combineer(maps, "AND");
-      const tekst = alleenInTekst(delen, maps, new Set(res.filter((r) => !r.zwak).map((r) => r.id)), past, frasen.length);
+      const tekst = letterlijk.length > frasen.length ? [] : alleenInTekst(delen, maps, new Set(res.filter((r) => !r.zwak).map((r) => r.id)), past, frasen.length);
       if (!res.length && !tekst.length && delen.length > 1) { modus = "OR"; res = combineer(maps, "OR"); }
       // een treffer is "zwak" als een woord uit de vraag alleen via tikfoutcorrectie past (kerncentrales -> kolencentrales,
       // energieverkenning -> energierekening); die tonen we alleen als er niets anders is (de vraag bevat dan zelf een tikfout)
@@ -559,11 +571,11 @@
       const tikfout = !tekst.length && resultaten.length > 0 && resultaten.every((r) => r.zwak);
       if (!tikfout) resultaten = resultaten.filter((r) => !r.zwak);
       if (naam) resultaten.sort((a, b) => b.doc.wie.includes(naam.k) - a.doc.wie.includes(naam.k));
-      // precies een nummer (Kamerstuk van een wetsvoorstel, zaak of document): dat item voorop, als "exact" (Enter opent het)
-      // ook zoals de Kamer het schrijft: "Kamerstuk 37 052"
-      const nr = String(q).trim().toUpperCase().replace(/^KAMERSTUK\s+/, "").replace(/^(\d{2}) (\d{3})\b/, "$1$2"), ex = exactDoc(nr);
+      // wat precies zo heet gaat voor: "omgevingswet" is eerst de Omgevingswet zelf (Tobias)
+      const heet = tokens(q).join(" "), zoHeet = (r) => tokens(r.doc.titel).join(" ") === heet;
+      resultaten.sort((a, b) => zoHeet(b) - zoHeet(a));
       if (ex) resultaten = [{ doc: ex, score: Infinity, termen: new Set([nr.toLowerCase()]), inTitel: false, zwak: false, exact: true }, ...resultaten.filter((r) => r.doc !== ex)];
-      return { modus, frasen, typeFilter, wieOpties, wie, resultaten, tekst: ex ? tekst.filter((r) => r.doc !== ex) : tekst, tikfout };
+      return { modus, frasen, typeFilter, wieOpties, wie, alleenNaam, resultaten, tekst: ex ? tekst.filter((r) => r.doc !== ex) : tekst, tikfout };
     }
 
     // bij nul resultaten: "Bedoelde je ...?" (dichtstbijzijnde bekende woorden) en welke losse woorden wel iets opleveren
@@ -634,5 +646,18 @@
       .sort((a, b) => b.nu - a.nu);
   }
 
-  return { TEKST_VANAF, ledenBij, maak, stam, tokens, norm, stammen, lezer, markeer };
+  // de onderwerpen bij een zoekvraag, voor de suggesties: op naam (precies zo, een heel woord, het begin van een woord), anders zoals een titel zijn onderwerp krijgt ("pfas": Chemische stoffen)
+  function onderwerpenBij(q, T) {
+    const tk = tokens(q).filter((t) => !STOP.has(t));
+    if (!T || tk.join("").length < 3) return [];
+    const plek = (t) => { const l = tokens(t.label); return l.join(" ") === tokens(q).join(" ") ? 0 : tk.every((w) => l.includes(w)) ? 1 : tk.every((w) => l.some((x) => x.startsWith(w))) ? 2 : 3; };
+    const opNaam = [...T.lijst, ...MRTags.THEMAS].filter((t) => plek(t) < 3).sort((a, b) => plek(a) - plek(b));
+    const uit = new Map([...opNaam, ...T.voor(q, []).map((s) => T.lijst.find((t) => t.slug === s))].map((t) => [t.label, t]));
+    return [...uit.values()].slice(0, 2);
+  }
+
+  // de beste treffers boven de lijst op datum (Tobias): de eerste drie, zoals ze uit zoek() komen; niet bij weinig treffers of als de hele vraag een naam is
+  const beste = (uit, lijst) => (lijst.length > 5 && !uit.alleenNaam ? lijst.slice(0, 3) : []);
+
+  return { TEKST_VANAF, beste, onderwerpenBij, ledenBij, maak, stam, tokens, norm, stammen, lezer, markeer };
 });

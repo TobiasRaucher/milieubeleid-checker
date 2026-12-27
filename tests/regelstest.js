@@ -52,6 +52,11 @@ is(["C.A. (Chris) Jansen", "I. Kostić", "S.C. Kröger, fungerend voorzitter van
 
 // zoekveld boven een lijst
 is(["natuur stikstof", "Kostic", " KOSTIĆ  ", "natuur water"].map((q) => T.bevatWoorden("Stikstof en natuur Kostić (PvdD)", q)), [true, true, true, false], "bevatWoorden");
+// met synoniemen: beide kanten op, een woordgroep, een kort synoniem alleen als heel woord, en de andere woorden tellen nog mee
+T.zetSynoniemen([["kev", "klimaat- en energieverkenning"], ["ets", "emissiehandel"]]);
+is([["De Klimaat- en Energieverkenning 2026", "KEV"], ["Reactie op de KEV", "klimaat- en energieverkenning"], ["Fietsen naar het werk", "emissiehandel"], ["Het ETS voor de luchtvaart", "emissiehandel luchtvaart"], ["Het ETS voor de luchtvaart", "emissiehandel water"]]
+  .map(([tekst, q]) => T.bevatWoorden(tekst, q)), [true, true, false, true, false], "bevatWoorden met synoniemen");
+T.zetSynoniemen([]);
 
 // fase van een wetsvoorstel
 const wet = (x) => ({ nummer: "W1", soort: "Wetgeving", dossiers: [{ nummer: 36000 }], besluiten: [], ...x });

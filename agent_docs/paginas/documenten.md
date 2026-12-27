@@ -30,7 +30,7 @@ Geldt naast `assets/CLAUDE.md` (kop, tabelpatroon, documentweergave, adressen) e
 
 - `DEBAT_DEF` in `documenten.js`: gehouden activiteiten (`isDebat` zonder `GESPREK_SOORTEN`, Status Uitgevoerd) uit `activiteiten.json` plus de verslagen van schriftelijk overleg (stukken); filters Soort, Commissie (zonder "vaste commissie voor"; plenair heet "Tweede Kamer (plenair)"), Samenvatting, Onderwerp. De uitgeklapte rij toont de kern (`gist`) en linkt naar de volledige samenvatting op de Agenda (`#agenda/a-<nummer>`), gehoord.de en tweedekamer.nl.
 - Volledige tekst (sinds 22 dec 2026): op de eigen pagina van een debat, Kamervraag of Kamerbrief (`#debatten/<nummer>`, `#vragen/<id>`, `#brieven/<id>`) staat onder de details het transcript of de tekst, met een eigen zoekveld
-  (`volledig(z)` in de definitie geeft kop, bron en bestanden; `volledigBlok()`, `bindVolledig()` in `document.js`; `?zoek=` vult het zoekveld). In de uitgeklapte rij alleen een knop daarheen ("Lees het transcript",
+  (`volledig(z)` in de definitie geeft kop, bron en bestanden; `volledigBlok()`, `bindVolledig()` in `document.js`; `?zoek=` vult het zoekveld en volgt wat je typt). In de uitgeklapte rij alleen een knop daarheen ("Lees het transcript",
   "Zoek in de tekst"), op de Agenda een link in de voet. Bij een debat staat erbij of de Kamer het verslag al heeft gecorrigeerd.
 - "Terugkijken op Debat Direct" (`videoLink()` in kern.js, veld `video`) in de voet op de Agenda en op Debatten en Gesprekken; "Live op Debat Direct" gaat naar hetzelfde adres.
 

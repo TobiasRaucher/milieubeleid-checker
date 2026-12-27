@@ -4,7 +4,7 @@
    tabelPagina(def, ...) geeft { html, bind } voor de router in app.js. Filters en zoekterm staan in de URL. Laadt na kern.js en document.js. */
 (function () {
   "use strict";
-  const { S, $, esc, nl, hoofd, ico, uniek, VANDAAG, fmtKort, fmtDatum, grensIndex, GRENS_LABEL, tagChip, tagChips, gaatOverHtml, detailKader, metDeel, LIJST_LINK, download, zoekInvoer } = window.MRKern;
+  const { S, $, esc, nl, hoofd, ico, uniek, VANDAAG, fmtKort, fmtDatum, grensIndex, GRENS_LABEL, tagChip, tagChips, gaatOverHtml, detailKader, metDeel, LIJST_LINK, download, zoekInvoer, focusZoek } = window.MRKern;
   const { bindVolledig, volledigBlok, vulTeksten } = window.MRDocument;
   const { fractie, bevatWoorden } = window.MRTags;
   const { plusDagen, leesDatum, inPeriode } = window.MRRegels;
@@ -83,9 +83,14 @@
   // tabelpagina's (metFacetten false): de filters staan in de kolomkoppen (tabelKoppen(); Tobias, 23 nov 2026)
   const werkbalk = (hint, q, links = "", metFacetten = true) => `<div class="werkbalk">${links}${metFacetten ? `<div class="facetten" id="wfacetten"></div>` : ""}${zoekInvoer("wq", hint, q)}</div>
       <div class="actieve-filters" id="wactief" hidden></div><p class="sr-only" id="wstatus" role="status"></p>`;
-  // niets gevonden: filters wissen, en met een zoekterm verder in de hele site (die zoekt ook op synoniemen en typefouten)
-  const zoekVerder = (q) => (q.trim() ? ` <a class="linkknop" href="#zoeken?q=${encodeURIComponent(q.trim())}">Zoek in heel milieuradar</a>` : "");
-  const nietsGevonden = (tekst, q) => `${tekst} <button type="button" class="linkknop" data-wisalles>Filters wissen</button>${zoekVerder(q)}`;
+  // met een zoekterm verder in de hele site (die zoekt ook in de volledige teksten en op typefouten)
+  const zoekVerder = (q) => (q.trim() ? ` <a class="linkknop" href="#zoeken?q=${encodeURIComponent(q.trim())}">Zoek "${esc(q.trim())}" in heel milieuradar</a>` : "");
+  // niets gevonden: waardoor (het woord, de filters of allebei), met voor elk een knop die het wist (data-wisniets). wat: "Geen moties"
+  const nietsGevonden = (wat, def, st) => {
+    const q = st.q.trim(), gefilterd = tabelGefilterd(def, { ...st, q: "" });
+    return `${wat} met ${[q && `"${esc(q)}"`, gefilterd && "deze filters"].filter(Boolean).join(" en ")}.${q ? ` <button type="button" class="linkknop" data-wisniets="q">Zoekwoord wissen</button>` : ""}${gefilterd ? ` <button type="button" class="linkknop" data-wisniets="filters">Filters wissen</button>` : ""}${zoekVerder(q)}`;
+  };
+  const telResultaten = (n) => (n ? `${nl(n)} ${n === 1 ? "resultaat" : "resultaten"}` : "Geen resultaten");
   // statusmelding voor schermlezers na zoeken of filteren (WCAG 4.1.3); de eerste tekening van de pagina meldt niets
   let _meldTimer = null;
   function meldAantal(n) {
@@ -93,19 +98,25 @@
     if (!el) return;
     if (!el.dataset.klaar) { el.dataset.klaar = "1"; return; }
     clearTimeout(_meldTimer);
-    _meldTimer = setTimeout(() => { el.textContent = n ? `${nl(n)} ${n === 1 ? "resultaat" : "resultaten"}` : "Geen resultaten met deze filters"; }, 400);
+    _meldTimer = setTimeout(() => { el.textContent = telResultaten(n); }, 400);
   }
   // het zoekveld boven een lijst die geen tabel is (Net binnen, Tijdlijn, Onderwerpen, een wetsvoorstel; Tobias, 27 dec 2026): de zoekterm staat als q in het adres
   const zoekTerm = () => (hashQuery().q || []).join(",").trim();
-  const lijstZoek = (hint = "Zoek in deze lijst") => `${zoekInvoer("wq", hint, zoekTerm())}<p class="sr-only" id="wstatus" data-klaar="1" role="status"></p>`;
+  // ervoor staat bij een zoekterm het aantal, met de weg naar de hele site
+  const lijstZoek = (hint = "Zoek in deze lijst", tekst) => `<p class="small muted zoektel"><span id="wstatus" role="status"></span><span id="wverder"></span></p>${zoekInvoer("wq", hint, zoekTerm(), tekst)}`;
   // teken(q) tekent de lijst en geeft het aantal regels terug
   function bindLijstZoek(teken) {
-    if (zoekTerm()) teken(zoekTerm());
+    const zoek = (q) => {
+      const n = teken(q);
+      $("#wstatus").textContent = q ? telResultaten(n) : "";
+      $("#wverder").innerHTML = n ? zoekVerder(q) : "";
+    };
+    if (zoekTerm()) zoek(zoekTerm());
     $("#wq").addEventListener("input", (e) => {
       const q = e.target.value.trim(), [pad, vraag = ""] = location.hash.split("?");
       const v = [...vraag.split("&").filter((x) => x && !x.startsWith("q=")), ...(q ? [`q=${encodeURIComponent(q)}`] : [])].join("&");
       history.replaceState(null, "", `${pad || "#overzicht"}${v ? "?" + v : ""}`);
-      meldAantal(teken(q));
+      zoek(q);
     });
   }
   const periodeTekst = ({ van, tot }) => (van && tot ? `${fmtKort(van)} t/m ${fmtKort(tot)}` : van ? `Vanaf ${fmtKort(van)}` : tot ? `Tot en met ${fmtKort(tot)}` : "");
@@ -164,7 +175,7 @@
       const b = e.target.closest("[data-rm]");
       if (b) w.zet(b.dataset.rm, w.st[b.dataset.rm].filter((x) => x !== b.dataset.v));
       else if (e.target.closest("[data-wisperiode]")) { w.st.tot = ""; w.zet("van", ""); }
-      else if (e.target.closest("[data-wis]")) { w.wis(); veld.focus(); }
+      else if (e.target.closest("[data-wis]")) { w.wis(); focusZoek(veld); }
     });
   }
   const tabelGefilterd = (def, st) => !!(st.q.trim() || st.van || st.tot) || Object.keys(def.filters).some((k) => st[k].length);
@@ -269,7 +280,7 @@
     // schakelaar op een eigen rij (themapagina): de schakelaar links en het zoekveld rechts op die rij (Tobias, 11 dec 2026)
     // def.soorten: een tweede schakelaar op die plek, onder die van de titelrij (EU-wetgeving)
     const rij2 = links && !opRij ? links : def.soorten, onder = rij2 ? `<div class="kopschakelaar">${rij2}</div>` : "";
-    const tel = `<p class="small muted telregel tabeltel"><span id="wtel"></span>${inConsultatie(def)}${LIJST_LINK}<button type="button" class="linkknop" id="wcsv">Download CSV</button></p>`;
+    const tel = `<p class="small muted telregel tabeltel"><span id="wtel"></span>${inConsultatie(def)}${LIJST_LINK}<button type="button" class="linkknop" id="wcsv">Download CSV</button><span id="wverder"></span></p>`;
     return { html: `<div class="kopbalk"><div class="kop">${kop}</div>${naast}${onder}${werkbalk(zoekhint, st.q, "", false)}</div>
       ${boven}
       ${tel}
@@ -327,9 +338,10 @@
     // lange lijsten krijgen een kop per maand, tenzij bijna elke rij een eigen maand heeft (Wetgeving)
     // def.groep(rij): de naam van de groep waar een rij onder staat, in plaats van de maand (EU-wetgeving op een themapagina); rijen() staat dan al op groep
     const perMaand = def.datum && !def.groep && alle.length >= 100 && alle.length >= 5 * uniek(alle.map((z) => (def.datum(z) || "").slice(0, 7))).length;
-    const wisAlles = () => { st.q = ""; $("#wq").value = ""; st.van = st.tot = ""; for (const k of Object.keys(def.filters)) st[k] = []; toepassen(); };
+    // wat: "q" (het zoekwoord), "filters" of allebei
+    const wis = (wat) => { if (wat !== "filters") st.q = $("#wq").value = ""; if (wat !== "q") { st.van = st.tot = ""; for (const k of Object.keys(def.filters)) st[k] = []; } toepassen(); };
     const w = { filters: def.filters, st, rijen: alle, past: (z, behalve) => tabelPast(def, st, z, behalve),
-      zoek: (q) => { st.q = q; toepassen(); }, zet: (k, vs) => { st[k] = vs; toepassen(); }, wis: () => wisAlles() };
+      zoek: (q) => { st.q = q; toepassen(); }, zet: (k, vs) => { st[k] = vs; toepassen(); }, wis };
 
     // lange lijsten: TABEL_STAP rijen per keer, met "Toon meer" eronder (Tobias, 24 dec 2026); blijft er hooguit een halve stap over, dan meteen alles
     const plek = `${def.adres || def.tab}?${def.vast || ""}`;
@@ -346,7 +358,7 @@
     const tekenMeer = () => { const over = rows.length - eind(); $("#tmeer").hidden = !over; $("#tmeer .n").textContent = `${nl(over)} over`; };
     const tekenRijen = () => {
       $("#mbody").innerHTML = rijenHtml(0)
-        || `<tr><td colspan="${n}" class="empty">${tabelGefilterd(def, st) ? def.nietGevonden?.(st.q) || nietsGevonden(`Geen ${def.eenheid} met deze filters`, st.q) : `Geen ${def.eenheid} gevonden`}</td></tr>`;
+        || `<tr><td colspan="${n}" class="empty">${tabelGefilterd(def, st) ? def.nietGevonden?.(st.q) || nietsGevonden(`Geen ${def.eenheid}`, def, st) : `Geen ${def.eenheid} gevonden`}</td></tr>`;
       tekenMeer();
     };
     // op een themapagina: eigen adres plus vast deel (type=...)
@@ -374,6 +386,7 @@
       // het totaal telt standaard verborgen rijen (def.verborgen) niet mee, tenzij hun filter aan staat
       const v = def.verborgen, totaal = v && !(st[v.filter] || []).length ? alle.filter((z) => !def.filters[v.filter].waarden(z).includes(v.waarde)).length : alle.length;
       $("#wtel").textContent = rows.length === totaal ? `${nl(totaal)} ${eenheid}` : `${nl(rows.length)} van ${nl(totaal)} ${eenheid}`;
+      $("#wverder").innerHTML = rows.length ? zoekVerder(st.q) : "";
       schrijfAdres();
       // de schakelaar van een kolom (KOLOMMEN) neemt het filter Onderwerp mee naar de andere tab
       document.querySelectorAll("#view .schakelaar a[data-tab]").forEach((a) => { const q = tabelQuery(def, st, ["onderwerp"]); a.href = `#${a.dataset.tab}${a.dataset.tab.includes("?") ? q.replace("?", "&") : q}`; });
@@ -399,7 +412,8 @@
     });
     // een klik op de rij klapt de details uit (niet bij tekst selecteren)
     $("#mbody").addEventListener("click", (e) => {
-      if (e.target.closest("[data-wisalles]")) { wisAlles(); $("#wq").focus(); return; }
+      const niets = e.target.closest("[data-wisniets]");
+      if (niets) { wis(niets.dataset.wisniets); focusZoek($("#wq")); return; }
       const tr = e.target.closest("tr.row");
       if (!tr) return;
       const knop = e.target.closest("button.uitklap");

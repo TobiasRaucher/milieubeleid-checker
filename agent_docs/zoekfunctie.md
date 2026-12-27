@@ -20,7 +20,11 @@
 - Score: binnen een synoniemgroep telt de beste variant, niet de som; afgeleide woorden (voorvoegsel, tikfout) wegen minder;
   de titel van het Kamerstukdossier staat in een eigen veld met laag gewicht (`dossier`); dubbele agendapunten tellen één
   keer. Treffers die alleen via tikfoutcorrectie passen, vallen weg zolang er andere zijn.
-- Synoniemen en afkortingen: `data/zoeksynoniemen.json`. Vindt Tobias iets niet terwijl het er wel is: synoniem toevoegen
+- De titel is precies de zoekvraag ("Klimaatwet"): dat item staat voorop.
+- Een Kamerlid met een gewoon woord als achternaam (Kops, naast "kop") telt alleen letterlijk.
+- "debat" of "vergadering" in de zoekvraag laat alleen vergaderingen zien, ook geplande.
+- Bewindspersonen: de stukken noemen alleen voorletters. `bewindspersonen` in `data/zoeksynoniemen.json` heeft de roepnamen (bron: rijksoverheid.nl), zodat "Sophie Hermans" hetzelfde vindt als "Hermans". Bij een nieuw kabinet of een wissel aanvullen.
+- Synoniemen en afkortingen: `data/zoeksynoniemen.json`; ze gelden ook voor het zoeken op een pagina (`bevatWoorden()` in `tags.js`, daar een kort synoniem alleen als heel woord). Vindt Tobias iets niet terwijl het er wel is: synoniem toevoegen
   en/of een regel in `tests/zoektest.js`, en `node tests/zoektest.js` draaien.
 
 ## Resultatenpagina (`renderZoekResultaten()`, sinds 17 nov 2026)
@@ -28,11 +32,12 @@
 Alle keuzes staan in de URL: `#zoeken?q=…&cat=moties&periode=maand&wie=f:pvv`.
 
 - Soorten (`ZOEK_CATS`, sinds 17 nov 2026 gelijk aan het menu Documenten): Alles, Agenda, Wetgeving, Moties, Amendementen,
-  Kamervragen, Kamerbrieven, Achtergrond. `zoek.js` zet die groep per document in `menu` (uit de soort in de data, niet uit
-  het label): vergaderingen en toezeggingen onder Agenda (een tiende soort past niet op één rij), moties en amendementen apart, Kamerbrieven (ook van de Eerste Kamer)
+  Vragen, Kamerbrieven, Achtergrond, Woo-besluiten. `zoek.js` zet die groep per document in `menu` (uit de soort in de data, niet uit
+  het label): vergaderingen en toezeggingen onder Agenda (een elfde soort past niet op één rij), moties en amendementen apart, Kamerbrieven (ook van de Eerste Kamer)
   en Kamervragen (met antwoorden en commissieverzoeken). `cat` blijft voor het gewicht en de soortwoorden.
 
-- Volgorde: altijd nieuwste eerst (de keuze "Nieuwste eerst / Beste treffer" is weg, Tobias 18 nov 2026): bovenaan "Komt eraan" (geplande vergaderingen, agenda en geplande stemmingen over
+- Beste treffers (Tobias; `beste()`): de drie met de hoogste score staan boven de rest en niet nog eens daarin. Niet bij vijf treffers of minder, en niet als de hele vraag een naam is (dan springt geen stuk eruit).
+- Volgorde daaronder: altijd nieuwste eerst, geen keuze (Tobias): eerst "Komt eraan" (geplande vergaderingen, agenda en geplande stemmingen over
   moties en amendementen zonder uitslag, eerstvolgende eerst, vijf zichtbaar; agenda zonder datum achteraan), daaronder
   "Eerder", per maand.
 - Filterrij: een schakelaar met de soorten; daaronder, rechts van de telregel, het filter Periode (`details.facet` met één keuze; 22 dec 2026).
@@ -54,14 +59,15 @@ Alle keuzes staan in de URL: `#zoeken?q=…&cat=moties&periode=maand&wie=f:pvv`.
 
 ## Zoekveld in de kop
 
-Altijd zichtbaar (sinds 17 nov 2026). Buiten de zoekpagina een lijst met zes suggesties en "Toon alle n resultaten" (combobox, pijltjes en Enter); op de
-zoekpagina werkt de pagina direct bij.
+Achter de knop Zoeken, in het groen onder de kop (Tobias; DESIGN.md, "Search in the whole site"). Buiten de zoekpagina een lijst met zes suggesties en "Toon alle n resultaten" (combobox, pijltjes en Enter;
+hetzelfde aantal als op de zoekpagina, dus bij weinig treffers met de volledige teksten erbij); op de zoekpagina werkt de pagina direct bij.
+Bovenaan de suggesties staan hoogstens twee onderwerpen die bij de vraag passen (Tobias; `onderwerpenBij()`): zo leidt zoeken terug naar de pagina's van de site.
 Precies een nummer (3 dec 2026, naar ikregeer.nl): het Kamerstuk van een wetsvoorstel op de site (`37052`), een zaak (`2026Z26588`) of een
-document (`2026D61503`) zet dat item voorop (`exact: true` in `zoek()`, `exactDoc`), en Enter in de kop opent het meteen. Ook als "Kamerstuk 37 052".
+document (`2026D61503`) zet dat item voorop (`exact: true` in `zoek()`, `exactDoc`), en Enter in de kop opent het meteen. Ook als "Kamerstuk 37 052", en een brief bij een dossier als "32813-1608" of "Kamerstuk 32813 nr. 1608".
 Op de resultatenpagina staat het sinds 22 dec 2026 in een eigen groep "Precies dit nummer" boven Komt eraan. Zo'n item wordt
 niet samengevoegd met moties van dezelfde titel. Test: vier regels in `tests/zoektest.js`.
 - Kamerdossiers staan in de index op titel en nummer (soort "Dossier"); precies een dossiernummer (`21501-08`) opent het dossier, `dossier water` toont alleen dossiers.
 
 ## Ontwerp (vult `DESIGN.md` aan)
 
-- Search results (`#zoeken`, Tobias): a switcher with the result kinds; the period is a filter button ("Periode", a menu with one choice: Alle jaren, Deze Kamerperiode, Afgelopen maand; forest with the chosen period when in use) right on the row of the count line (Tobias); the options have 8 side padding instead of 16 so all nine kinds fit on one row. Always newest first: no sort choice.
+- Search results (`#zoeken`, Tobias): a switcher with the result kinds; the period is a filter button ("Periode", a menu with one choice: Alle jaren, Deze Kamerperiode, Afgelopen maand; forest with the chosen period when in use) right on the row of the count line (Tobias); the options have 8 side padding instead of 16, and text 13 below 1400, so all ten kinds fit on one row at 1280. Always newest first: no sort choice.
