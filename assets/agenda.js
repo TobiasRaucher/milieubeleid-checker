@@ -10,7 +10,7 @@
   const tijdHtml = (i) => (i.tijd || "").startsWith("tot ") ? `<span class="tl-pre">uiterlijk</span> ${esc(i.tijd.slice(4))}`
     : esc(i.tijd || "") + (i.tijd && i.eind ? `<span class="tl-eind">–${esc(i.eind)}</span>` : "");
   const { dagNL, korteTitel, kamerstuk, tkUrl, motieHref, wetHref, AGENDA_TYPES, AGENDA_TYPE_GROEP, agendaType } = window.MRTags;
-  const { plusDagen, weekKoppen, recesNaam, tijdNL, opK, commissieNaam, soortTekst, commissieWaarden, COMMISSIES_VAST } = window.MRRegels;
+  const { plusDagen, weekKoppen, recesNaam, recesOp, tijdNL, opK, commissieNaam, soortTekst, commissieWaarden, COMMISSIES_VAST } = window.MRRegels;
   const { alsKnop, docRegel } = window.MRDocument;
   const { nlSort, hashQuery, tabelStaat, tabelQuery, tabelPast, tabelGefilterd, werkbalk, tekenWerkbalk, bindWerkbalk, meldAantal, nietsGevonden, zoekVerder } = window.MRTabel;
   // alleen de Agenda gebruikt deze
@@ -55,6 +55,9 @@
   const komtDag = (d) => (/^\d{4}-\d{2}-\d{2}$/.test(d) && !/^(Vandaag|Morgen)$/.test(dagKop(d)) ? dagKort(d) + (overJaar(d) ? ` ${d.slice(0, 4)}` : "") : dagKop(d));
   // Komt eraan (MRRegels komend()): een strook boven Net binnen met alles wat gepland staat, vier in beeld (Tobias); de pijlen in de kop schuiven hem op
   const komtEraan = (slug, keuze) => komendNu(keuze).map((i) => agendaLi(i, slug)).join("") || `<li class="empty">Niets gepland</li>`;
+  const dagMaand = (d) => `${+d.slice(8)} ${MAANDEN_KORT[+d.slice(5, 7) - 1]}`;
+  // tijdens een reces staat dat naast de kop Komt eraan (Tobias): anders lijkt het of er items ontbreken
+  const komtReces = () => { const r = recesOp(VANDAAG, S.data.recessen?.recessen); return r ? `<span class="muted reces">${esc(r.naam)} t/m ${dagMaand(r.tot)}</span>` : ""; };
   const KOMT_KNOPPEN = `<div class="komtknoppen"><button type="button" class="knop licht" data-stap="-1" aria-label="Terug in Komt eraan" title="Terug">${ico("vorige")}</button><button type="button" class="knop licht" data-stap="1" aria-label="Verder vooruit in Komt eraan" title="Verder vooruit">${ico("volgende")}</button></div>`;
   // een klik schuift op tot het laatste item in beeld het eerste is (Tobias). Per adres onthouden voor terug in de browser; begin: daar beginnen
   const _komtBij = new Map(), komtBij = () => _komtBij.get(location.hash) || 0;
@@ -101,6 +104,7 @@
     return `<li>${stem ? `<div class="stukstem">${stem}</div>` : ""}${open}${esc(st.soort || "Document")}${st.kamerstuk ? ` (${esc(st.kamerstuk)})` : ""}</a>${st.datum ? ` d.d. ${fmtDatum(st.datum)}` : ""}${wie}${onderwerp && !herhaalt ? `: ${esc(onderwerp)}` : ""}${alleMoties ? ` ·&nbsp;<a href="#moties?q=${encodeURIComponent(alleMoties)}" aria-label="Alle moties bij Kamerstuk ${esc(alleMoties)}">Alle&nbsp;moties</a>` : ""}</li>`;
   }
   /* ---------- Agenda ---------- */
+  const beslotenBadge = (i) => (i.soort === "vergadering" && i.a.Besloten ? `<span class="badge stil">Besloten</span>` : "");
   // een item in Komt eraan: dag en tijd, dan onder elkaar de soort, de titel en de commissie (Tobias)
   // een Kameractiviteit of stemming opent op de Agenda (op een themapagina met dat filter); een eigen mijlpaal gaat naar zijn bron
   function agendaLi(i, slug) {
@@ -109,7 +113,7 @@
     const hier = SOORTEN[i.soort].anker?.(i);
     const titel = hier ? `<a class="ltitel" href="#agenda/${esc(hier)}${slug ? `?onderwerp=${esc(slug)}` : ""}">${naam}</a>`
       : i.url ? `<a class="ltitel" href="${esc(i.url)}"${i.url.startsWith("#") ? "" : ' target="_blank" rel="noopener"'}>${naam}</a>` : `<span class="ltitel">${naam}</span>`;
-    return `<li><div class="datumkol"><span class="dag">${esc(komtDag(i.datum))}</span>${i.tijd ? `<span>${esc(tijdTekst(i))}</span>` : ""}</div>${i.soort === "stemming" ? soortTag(i.type) : agendaTypeTag(i.type, soortTekst(i))}${titel}<div class="regelmeta">${wieMeta(i)}${i.soort === "mijlpaal" ? bronSpan(i) : ""}</div></li>`;
+    return `<li><div class="datumkol"><span class="dag">${esc(komtDag(i.datum))}</span>${i.tijd ? `<span>${esc(tijdTekst(i))}</span>` : ""}</div>${i.soort === "stemming" ? soortTag(i.type) : agendaTypeTag(i.type, soortTekst(i))}${titel}<div class="regelmeta">${wieMeta(i)}${i.soort === "mijlpaal" ? bronSpan(i) : ""}${beslotenBadge(i)}</div></li>`;
   }
   const NIET_GESTEMD = "nog niet gestemd";
   const standVan = (z) => { const st = S.regels.stemStand(z, VANDAAG); return st.uitslag ? "" : st.dag || NIET_GESTEMD; };
@@ -475,7 +479,7 @@
         ${soortKol(soortTag(soortTekst(i), ""))}
         <div class="tl-inhoud">
           <div class="tl-titel">${titel}</div>
-          <div class="tl-meta">${wieMeta(i)}${mijlpaal ? bronSpan(i) : ""}${i.soort === "plaatshouder" ? `<span>agenda nog niet gepubliceerd</span>` : ""}${tweeminutenSpan(i.a)}${i.soort === "vergadering" && i.a.Besloten ? `<span class="badge stil">Besloten</span>` : ""}${i.samHier && i.sam.niveau === "kort" ? `<span class="badge stil" title="Korte samenvatting: alleen de hoofdlijn">Kort</span>` : ""}${i.tags.length && i.soort !== "stemming" ? tagChips(i.tags, S.af.onderwerp) : ""}</div>
+          <div class="tl-meta">${wieMeta(i)}${mijlpaal ? bronSpan(i) : ""}${i.soort === "plaatshouder" ? `<span>agenda nog niet gepubliceerd</span>` : ""}${tweeminutenSpan(i.a)}${beslotenBadge(i)}${i.samHier && i.sam.niveau === "kort" ? `<span class="badge stil" title="Korte samenvatting: alleen de hoofdlijn">Kort</span>` : ""}${i.tags.length && i.soort !== "stemming" ? tagChips(i.tags, S.af.onderwerp) : ""}</div>
           ${i.sam && !i.samHier ? `<div class="tl-verwijs small"><a href="#agenda/d-${esc(i.sam.id)}">Samenvatting bij ${esc(i.sam.titel)}</a></div>` : ""}
         </div>
         ${liveLink(i, nu)}
@@ -497,7 +501,6 @@
     }
     const opDag = (m) => [...m].sort(([a], [b]) => (terug ? b.localeCompare(a) : a.localeCompare(b)));
     const LABEL = { [dezeWeek]: "Deze week", [plusDagen(dezeWeek, 7)]: "Volgende week", [plusDagen(dezeWeek, -7)]: "Vorige week" };
-    const dagMaand = (d) => `${+d.slice(8)} ${MAANDEN_KORT[+d.slice(5, 7) - 1]}`;
     const dagHtml = ([dag, l]) => {
       const isV = dag === VANDAAG, klaar = isV && l.every((i) => isVoorbij(i, nu)); // rood alleen zolang er vandaag nog iets komt
       return `<div class="tl-dag ${isV ? "vandaag" : ""}${klaar ? " klaar" : ""} ${dag < VANDAAG ? "verleden" : ""}" ${isV ? 'id="vandaag"' : ""}>
@@ -582,5 +585,5 @@
     if (f && f.getBoundingClientRect().top < 0) f.scrollIntoView({ block: "start", behavior: minderBeweging() ? "auto" : "smooth" });
   }, true);
 
-  window.MRAgenda = { toezeggingBrieven, agenda, komtEraan, KOMT_KNOPPEN, komtBij, bindKomt, motieItems, NIET_GESTEMD };
+  window.MRAgenda = { toezeggingBrieven, agenda, komtEraan, komtReces, KOMT_KNOPPEN, komtBij, bindKomt, motieItems, NIET_GESTEMD };
 })();

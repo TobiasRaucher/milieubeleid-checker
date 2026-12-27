@@ -309,6 +309,19 @@
   const zonderVoorletters = (t) => (/\b(het lid|de leden)\b/i.test(t)
     ? t.replace(/(\b(?:lid|leden|en)\s+|,\s*)(?:[A-ZÀ-Ý][a-z]{0,2}\.)+\s*(?:\([^)]*\)\s*)?(?=\p{Lu}|[a-z]{1,3}\s)/gu, "$1")
     : t);
+  // De naam van een vergadering (ingediendNaam) in een onderwerp voor de titel en de soort met de dag voor eronder:
+  // "Plenair debat (overig): Debat over de Europese top (36915-1) 1e TK, di 16 dec" -> ["Europese top", "Plenair debat, di 16 dec"].
+  // Weg: nummers ("(37052)", "(CD 8/12)") en de fase van de behandeling ("(antwoord 1e termijn en rest)"); een naam als "(MIRT)" of "(formeel)" blijft.
+  // Eindigt een lange titel op de naam van de wet, "(Wet ...)", dan is dat de titel.
+  const vergaderOnderwerp = (naam) => {
+    const [, soort, rest, dag = ""] = /^(Tweeminutendebat(?= )|[^:(]+?(?= \([a-z]+\): |: ))(?: \([a-z]+\))?:? (.+?)(, (?:ma|di|wo|do|vr|za|zo) \d{1,2} [a-z]{3})?$/.exec(naam) || [];
+    if (!rest) return [naam, ""];
+    const t = rest.replace(/^Aansluitend: /, "")
+      .replace(/\s*\((?:CD |Kamerstuk |\d{2} ?\d{3}\b|\d{4}Z\d)[^)]*\)/g, "").replace(/\s*\([^)]*\b(?:termijn|1e TK|voortzet+ing)\b[^)]*\)/gi, "")
+      .replace(/ (?:(?:antwoord )?1e (?:TK|termijn)(?: \+ rest)?|voortzet+ing)$/, "").replace(/^Debat over (?:de |het )?/, "");
+    const wet = /\(((?:[A-Z][a-z]*wet|Wet) [^()]+)\)$/.exec(t);
+    return [(wet ? wet[1] : t).replace(/^./, (c) => c.toUpperCase()), soort + dag];
+  };
   // "Antwoord op vragen van het lid Kostić over ..." -> ["Kostić"] (alleen als de vraag zelf niet in de data staat)
   const vragenstellersUitTitel = (t) => { const m = /vragen van (?:het lid|de leden) (.+?) (?:over|inzake|naar aanleiding van) /i.exec(t || ""); return m ? m[1].split(/,\s*| en /).map((n) => n.trim()).filter(Boolean) : []; };
   // een verzoek heeft geen termijn, en de koppeling met een antwoord is niet volledig: dus nooit "open" of "verstreken"
@@ -877,5 +890,5 @@
     return reces.naam + (begin && eind ? ` ${dag(reces.van)} t/m ${dag(reces.tot)}` : begin ? ` vanaf ${dag(reces.van)}` : eind ? ` t/m ${dag(reces.tot)}` : "");
   }
 
-  return { maak, isInbreng, EU_GROEPEN, euGroep, EU_STATUS, euNoemt, euTermijn, euHerzien, euZoektekst, comNummer, DICTUM, weekKoppen, recesNaam, amvbFase, ontwerpTab, wetZoeker, ONTWERP_FASEN, VOORHANG_DAGEN, soortTekst, commissieWaarden, COMMISSIES_VAST, ENKELVOUD, vervaltAangehouden, naReces, recesOp, volgordeKey, opK, stemTabellen, kamerstukkenVan, plusDagen, leesDatum, inPeriode, tijdNL, actTijd, commissieNaam, tkActLink, tkPlenair, wetDelen, docDelen, verwijzingen, ANTWOORD_TERMIJN, dagenTot, VERVOLG, vervolgStand, TOEZEGGING_STATUS, toezeggingStand, vraagStand, zonderVoorletters, GEEN_ANTWOORD, isVraag, isBrief, vraagRijen, stukRij, WET_FASEN, WET_STAPPEN, AFGEDAAN };
+  return { maak, vergaderOnderwerp, isInbreng, EU_GROEPEN, euGroep, EU_STATUS, euNoemt, euTermijn, euHerzien, euZoektekst, comNummer, DICTUM, weekKoppen, recesNaam, amvbFase, ontwerpTab, wetZoeker, ONTWERP_FASEN, VOORHANG_DAGEN, soortTekst, commissieWaarden, COMMISSIES_VAST, ENKELVOUD, vervaltAangehouden, naReces, recesOp, volgordeKey, opK, stemTabellen, kamerstukkenVan, plusDagen, leesDatum, inPeriode, tijdNL, actTijd, commissieNaam, tkActLink, tkPlenair, wetDelen, docDelen, verwijzingen, ANTWOORD_TERMIJN, dagenTot, VERVOLG, vervolgStand, TOEZEGGING_STATUS, toezeggingStand, vraagStand, zonderVoorletters, GEEN_ANTWOORD, isVraag, isBrief, vraagRijen, stukRij, WET_FASEN, WET_STAPPEN, AFGEDAAN };
 });

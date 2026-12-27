@@ -187,6 +187,17 @@ is(bij({ ...motie, gestartOp: "2026-12-01" }, [debat]), null, "niets bekend");
   is(R.weekKoppen([...weken].reverse(), reces).map((k) => k.weken)[1], ["2026-12-28", "2027-01-04"], "weekKoppen geweest: oudste eerst");
 }
 
+// Net binnen: een groep moties heeft het onderwerp van de vergadering als titel
+for (const [naam, titel, soort] of [
+  ["Plenair debat (overig): Debat over de Europese top van 17 en 18 december 2026, do 10 dec", "Europese top van 17 en 18 december 2026", "Plenair debat, do 10 dec"],
+  ["Plenair debat (wetgeving): Begroting Infrastructuur en Waterstaat (36800-XII) en Mobiliteitsfonds (36800-A) voortzetting", "Begroting Infrastructuur en Waterstaat en Mobiliteitsfonds", "Plenair debat"],
+  ["Plenair debat (wetgeving): Wijziging van de Omgevingswet (spoedwet stikstof) (37052) (antwoord 1e termijn en rest)", "Wijziging van de Omgevingswet (spoedwet stikstof)", "Plenair debat"],
+  ["Wetgevingsoverleg: Wijziging van de Wet milieubeheer (Wet bijmengverplichting groen gas) (voortzetting; tweede termijn)", "Wet bijmengverplichting groen gas", "Wetgevingsoverleg"],
+  ["Tweeminutendebat bestaanszekerheid Caribisch Nederland (CD 23/4), wo 9 sep", "Bestaanszekerheid Caribisch Nederland", "Tweeminutendebat, wo 9 sep"],
+  ["Tweeminutendebat Energieraad (formeel) d.d. 29 oktober 2026", "Energieraad (formeel) d.d. 29 oktober 2026", "Tweeminutendebat"],
+  ["Plenair debat", "Plenair debat", ""], ["", "", ""],
+]) is(R.vergaderOnderwerp(naam), [titel, soort], `vergaderOnderwerp: ${naam}`);
+
 // echte data: elke status bestaat
 const lees = (p) => JSON.parse(fs.readFileSync(path.join(__dirname, "..", p), "utf8"));
 const data = { zaken: lees("data/tk/zaken.json"), activiteiten: lees("data/tk/activiteiten.json"), wetstukken: lees("data/tk/wetstukken.json"), ...R.stemTabellen(lees("data/tk/stemmingen.json")) };

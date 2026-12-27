@@ -262,6 +262,8 @@ h3.groepkop { display: flex; align-items: center; gap: 8px; margin: 48px 0 16px;
 .kaartkop { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s-16); margin: calc(-1 * var(--kaart-pad)) calc(-1 * var(--kaart-pad)) var(--kaart-pad); padding: var(--s-16) var(--kaart-pad); min-height: var(--h-control); box-shadow: inset 0 -2px var(--accent); }
 .kaartkop h2 { margin: 0; font-size: var(--t-24); line-height: 30px; letter-spacing: var(--sp-24); color: var(--ink); }
 .kaartkop .muted { font-size: var(--t-13); line-height: 18px; }
+.kaartkop .reces { margin-right: auto; }
+.kaartkop:has(.reces) h2, .kaartkop .reces { align-self: baseline; }
 .kaartkop:has(.schakelaar) { align-items: center; padding-block: var(--s-8); }
 .card > h3 { font-size: var(--t-20); line-height: 28px; letter-spacing: var(--sp-20); margin: 0 0 8px; }
 .card > p { margin: 16px 0; }

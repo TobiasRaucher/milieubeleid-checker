@@ -7,9 +7,9 @@
   // gedeelde regels (assets/tags.js): ook gebruikt door de zoekfunctie en de scripts in pipeline/
   const { THEMAS, bevatWoorden, lijstHref, motieHref, wetHref, korteTitel, stukSoort, kamerstukLabel, wooTitel } = window.MRTags;
   // regels over wetsvoorstellen, moties en vergaderingen (assets/regels.js); de functies met data worden in init() gezet
-  const { zonderVoorletters, isVraag } = window.MRRegels;
+  const { zonderVoorletters, isVraag, vergaderOnderwerp } = window.MRRegels;
   const { zoeken, bindZoekveld, zoekVraag } = window.MRZoekpagina;
-  const { agenda, komtEraan, KOMT_KNOPPEN, komtBij, bindKomt, motieItems, NIET_GESTEMD } = window.MRAgenda;
+  const { agenda, komtEraan, komtReces, KOMT_KNOPPEN, komtBij, bindKomt, motieItems, NIET_GESTEMD } = window.MRAgenda;
   // pagina's per familie (assets/moties.js, wetgeving.js, documenten.js, achtergrond.js) en de gedeelde tabelhelpers (assets/tabel.js)
   const { DEFS, FV_SOORT, SO_SOORT, VRAAG_PAGINAS, vraagPaginaVoor, vragenstellerKort } = window.MRDocumenten;
   const { wetgeving } = window.MRWetgeving;
@@ -282,8 +282,10 @@
   function feedLi(soort, datum, meta, titel, href) {
     return `<li>${soortKol(soortTag(soort))}<a class="ltitel" href="${esc(href)}">${esc(zonderVoorletters(titel))}</a><div class="regelmeta"><span class="datum">${fmtKort(datum)}</span>${meta}</div></li>`;
   }
-  // een regel die uitklapt: de titel is de knop (pijltje rechts, zoals de uitklapknop in tabellen); body-wrap is de accordeon van de Agenda
-  function klapLi(param, datum, meta, titel, body) {
+  // moties of amendementen uit één vergadering, een regel die uitklapt: de titel is het onderwerp van de vergadering (Tobias), eronder wat ermee is gebeurd en de soort vergadering.
+  // de titel is de knop (pijltje rechts, zoals de uitklapknop in tabellen); body-wrap is de accordeon van de Agenda
+  function klapLi(param, datum, bij, wat, stand, body) {
+    const [onderwerp, soort] = vergaderOnderwerp(ingediendNaam(bij)), titel = onderwerp || wat, meta = feedMeta(onderwerp && esc(wat)) + feedMeta(stand) + feedMeta(esc(soort));
     return `<li class="klap">${soortKol(soortTag(hoofd(LIJST_NAAM[param][1]), `#${param}`))}<button type="button" class="ltitel klapknop" aria-expanded="false">${esc(titel)}${ico("chevron")}</button><div class="regelmeta"><span class="datum">${fmtKort(datum)}</span>${meta}</div><div class="body-wrap"><div class="body">${body}</div></div></li>`;
   }
   document.addEventListener("click", (e) => {
@@ -317,7 +319,7 @@
       if (n > 1) {
         const per = new Map();
         for (const z of zaken) per.set(z.uitslag, (per.get(z.uitslag) || 0) + 1);
-        return klapLi(param, datum, feedMeta(esc(ingediendNaam(samen))), `Gestemd over ${aantal(param, n)}: ${[...per].sort((a, b) => b[1] - a[1]).map(([u, k]) => `${nl(k)} ${u}`).join(", ")}`, motieBlok(zaken, param, slug, "", true));
+        return klapLi(param, datum, samen, `Gestemd over ${aantal(param, n)}: ${[...per].sort((a, b) => b[1] - a[1]).map(([u, k]) => `${nl(k)} ${u}`).join(", ")}`, "", motieBlok(zaken, param, slug, "", true));
       }
       const z = zaken[0], t = z.stemtelling, bij = ingediendNaam(S.regels.ingediendBij(z));
       return feedLi(z.soort, datum, feedMeta(uitslagPill(z.uitslag)) + telling(t) + feedMeta(indienerKort(z)) + feedMeta(bij && `Ingediend bij ${esc(bij)}`), onderwerpZin(z), motieHref(z, slug));
@@ -325,7 +327,7 @@
     // klapt uit tot de moties of amendementen zelf (Tobias, 2 dec 2026); onderaan de link naar precies die rijen in de tabel
     // zonder stemdag of "nog niet gestemd" per motie als dat al in de kop staat (Tobias, 16 dec 2026);
     // met de eerstvolgende stemming zolang die nog moet komen (Tobias, 11 dec 2026)
-    Ingediend: ({ zaken, bij, datum, param, n, mede }, slug) => klapLi(param, datum, feedMeta(esc(ingediendNaam(bij))) + feedMeta(standTekst(stemmingOp(zaken))), `${aantal(param, n)} ${mede ? "mede ingediend" : "ingediend"}`, motieBlok(zaken, param, slug, stemmingOp(zaken))),
+    Ingediend: ({ zaken, bij, datum, param, n, mede }, slug) => klapLi(param, datum, bij, `${aantal(param, n)} ${mede ? "mede ingediend" : "ingediend"}`, standTekst(stemmingOp(zaken)), motieBlok(zaken, param, slug, stemmingOp(zaken))),
     // brieven en antwoorden: welke bewindspersoon (Tobias, 16 dec 2026). Kamervragen: aan welk ministerie, en wie ze stelde (achternaam en fractie, zoals in de tabel)
     Stuk: ({ stuk: x, datum, mede, adres }, slug) => {
       const dossier = (x.dossiers || [])[0], antwoord = /^Antwoord/.test(x.soort);
@@ -415,7 +417,7 @@
   function ovOnder(slug, id, naarAgenda, keuze) {
     const { html, bind } = netBinnen(slug, keuze), begin = _klik ? 0 : komtBij();
     return { html: `<div class="ov-onder${slug ? " thema-ov" : ""}">
-        <section aria-labelledby="${id}-komt"><div class="card"><div class="kaartkop"><h2 id="${id}-komt">Komt eraan</h2><div class="komtkop">${naarAgenda}${KOMT_KNOPPEN}</div></div><ul class="list komt">${komtEraan(slug, keuze)}</ul></div></section>
+        <section aria-labelledby="${id}-komt"><div class="card"><div class="kaartkop"><h2 id="${id}-komt">Komt eraan</h2>${komtReces()}<div class="komtkop">${naarAgenda}${KOMT_KNOPPEN}</div></div><ul class="list komt">${komtEraan(slug, keuze)}</ul></div></section>
         <section aria-labelledby="${id}-binnen"><div class="card"><div class="kaartkop"><h2 id="${id}-binnen">Net binnen</h2>${lijstZoek("Zoek in Net binnen", "Zoek in Net binnen")}</div>${html}</div></section>
       </div>`, bind: () => { bind(); bindKomt(begin); } };
   }
