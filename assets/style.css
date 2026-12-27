@@ -37,7 +37,7 @@
   --muted: #5f6a64;              /* alles wat beschrijft: meta, bijschriften, secundaire tekst (5,6:1 op wit); --ink-2 ging hierin op (11 dec 2026) */
   --line: rgba(14, 20, 17, 0.12);       /* rand en haarlijn: zwart, alleen als lijn (18% tot 3 dec 2026) */
   --line-sterk: rgba(14, 20, 17, 0.5);  /* bij aanwijzen */
-  --knop-rand: #717b75;          /* rand van zoekvelden: 4,3:1 op wit */
+  --knop-rand: var(--accent);    /* rand van zoekvelden, dezelfde lijn als de knoppen ernaast */
 
   /* Hoofdaccent: bosgroen. De kopbalk, hoofdknop, links, gekozen stand, focus. Tekst erop is wit. */
   --accent: #00452a;             /* 11,1:1 op wit; wit erop 11,1:1 */
@@ -59,7 +59,6 @@
   --h-chip: 28px;                /* chips: een keuze of filterwaarde (tekst 13) */
 
   /* Schaduw: laagjes van kleine, neutrale schaduwen, nooit één grote (Tobias, 25 nov 2026) */
-  --schaduw-1: 0 1px 1px rgba(14, 20, 17, 0.06), 0 2px 2px rgba(14, 20, 17, 0.04);   /* knoppen, velden */
   --schaduw-2: 0 1px 1px rgba(14, 20, 17, 0.04), 0 2px 2px rgba(14, 20, 17, 0.04), 0 4px 4px rgba(14, 20, 17, 0.04);   /* kaarten, papier, kop na scrollen */
   --schaduw-3: 0 1px 1px rgba(14, 20, 17, 0.05), 0 2px 2px rgba(14, 20, 17, 0.05), 0 4px 4px rgba(14, 20, 17, 0.05), 0 8px 8px rgba(14, 20, 17, 0.05), 0 16px 16px rgba(14, 20, 17, 0.05);   /* zweeft boven de pagina */
 
@@ -67,8 +66,8 @@
   /* één hoek op de hele site: 8 (Tobias, 11 dec 2026, UI-plan batch 10); alleen iets binnen een kader met 4 ruimte krijgt 8 - 4 = 4 (--r-binnen), zodat de hoeken evenwijdig lopen */
   --r-tag: 8px;                  /* labels */
   --r-control: 8px;              /* knoppen, velden, keuzelijsten */
-  --r-card: 8px;                 /* kaarten, menu's, schakelaars */
-  --r-binnen: calc(var(--r-control) - var(--s-4)); /* gekozen optie in een schakelaar, regel in een menu met 4 ruimte; toetsen */
+  --r-card: 8px;                 /* kaarten, menu's */
+  --r-binnen: calc(var(--r-control) - var(--s-4)); /* regel in een menu met 4 ruimte; toetsen */
 
   /* Ruimte: één schaal van 8 (4 alleen binnen kleine onderdelen; 1 en 2 alleen als bijstelling): 4 8 16 24 32 48 64 96 (3 dec 2026) */
   --s-4: 4px; --s-8: 8px; --s-16: 16px; --s-24: 24px; --s-32: 32px; --s-48: 48px; --s-64: 64px; --s-96: 96px;
@@ -268,7 +267,7 @@ h3.groepkop { display: flex; align-items: center; gap: 8px; margin: 48px 0 16px;
 /* voet van een kaart: haarlijn over de volle breedte, 8 rondom de knoppen (Tobias, 24 nov 2026) */
 :is(.card, #daglijst) > .kaartvoet { margin: var(--s-24) calc(-1 * var(--kaart-pad)) calc(-1 * var(--kaart-pad)); padding: var(--s-8) min(var(--s-8), var(--kaart-pad)); border-top: 1px solid var(--line); } /* zonder kaart (--kaart-pad 0) begint de voet op de rand van de lijst erboven (22 dec 2026) */
 .ov-onder .allesvan { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-8); margin-left: auto; } /* rechts in de voet van Net binnen */
-.ov-onder :is(.kaartkop, .allesvan) .knop.licht { min-height: var(--h-chip); padding: 0 var(--s-8); font-size: var(--t-13); line-height: 20px; } /* tekst even groot als "Alle documenten:"; zo past de voet op één regel (Tobias, 22 dec 2026) */
+.ov-onder :is(.kaartkop, .allesvan) .knop.licht { min-height: calc(var(--h-chip) - var(--dik)); padding: 0 var(--s-8); font-size: var(--t-13); line-height: 20px; } /* tekst even groot als "Alle documenten:"; zo past de voet op één regel (Tobias, 22 dec 2026) */
 .note { border: 1px solid var(--line); border-radius: var(--r-card); padding: 16px 16px; font-size: var(--t-13); line-height: 20px; color: var(--ink); margin: 16px 0; text-wrap: pretty; }
 .empty { font-size: var(--t-16); line-height: 26px; color: var(--muted); padding: var(--kaart-pad); text-align: center; text-wrap: pretty; }
 main.wrap { width: 100%; } /* body is een kolom: zonder breedte krimpt main door margin: auto */
@@ -330,20 +329,25 @@ button.tchip::before, a.tchip::before { content: ""; position: absolute; inset: 
 button.tchip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--card); }
 
 /* ===================== Bediening ===================== */
+/* alles wat je indrukt (Tobias, 27 dec 2026): wit met een bosgroene lijn en onderaan een dikke rand (--dik); --zak is hoe ver het vlak omlaag staat:
+   aanwijzen 1 omhoog, indrukken, open of gekozen omlaag tot 1 van de rand overblijft. Vlak, rand en ondermarge samen zijn --h-klein of --h-chip; ::before houdt de muis vast als het vlak beweegt */
+:is(.knop, .chip, .facet > summary, .schakelaar > :is(a, button)) { --dik: var(--s-4); --zak: 0px; --rand: var(--accent); position: relative; display: inline-flex; align-items: center; gap: var(--s-8); min-height: calc(var(--h-klein) - var(--dik)); margin-bottom: var(--dik); padding: 0 var(--s-16); border: 1px solid var(--accent); border-radius: var(--r-control); background: var(--card); box-shadow: 0 calc(var(--dik) - var(--zak)) 0 var(--rand); color: var(--accent); font: inherit; font-size: var(--t-16); line-height: 24px; font-weight: 500; text-decoration: none; cursor: pointer; transform: translateY(var(--zak)); transition: background-color var(--d-kort) var(--ease), color var(--d-kort) var(--ease), box-shadow var(--d-kort) var(--ease), transform var(--d-kort) var(--ease); }
+:is(.knop, .chip, .facet > summary, .schakelaar > :is(a, button))::before { content: ""; position: absolute; inset: calc(-1 * var(--dik)) 0 calc(-1 * var(--dik) - 1px); }
+:is(.knop, .chip, .facet > summary, .schakelaar > :is(a, button)):hover:not(:disabled) { --zak: -1px; }
+:is(.knop, .chip, .facet > summary, .schakelaar > :is(a, button)):is(:active:not(:disabled), [aria-expanded="true"], [aria-pressed="true"], [aria-current="page"], [open] > summary) { --zak: calc(var(--dik) - 1px); }
+/* bosgroen gevuld: de ene hoofdactie, de gekozen stand, een filter in gebruik */
+.knop:not(.licht, .toggle), :is(.chip, .schakelaar > :is(a, button)):is([aria-pressed="true"], [aria-current="page"]), .facet > summary:has(.facet-n) { --rand: var(--ink); background: var(--accent); color: var(--card); }
+.knop:not(.licht, .toggle):hover { background: var(--accent-hover); }
+:is(.chip, .schakelaar > button):disabled { cursor: not-allowed; opacity: 0.6; }
+/* klein, of vaak onder elkaar: een dunnere rand */
+.chip:not(.actief), .tl-item > .toggle, .ov-onder :is(.kaartkop, .allesvan) .knop { --dik: 2px; }
 /* chip: filterknop of keuze. Geselecteerd = accentvlak; dat is overal de enige selectiestijl. */
-.chip { display: inline-flex; align-items: center; gap: 8px; min-height: var(--h-chip); padding: 0 16px; font: inherit; font-size: var(--t-13); line-height: 20px; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: var(--r-control); box-shadow: var(--schaduw-1); cursor: pointer; text-decoration: none; transition: background-color var(--d-kort) var(--ease), border-color var(--d-kort) var(--ease), color var(--d-kort) var(--ease), transform var(--d-kort) var(--ease); }
-.chip:hover:not(:disabled):not([aria-pressed="true"]) { border-color: var(--accent); color: var(--ink); }
-.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--card); font-weight: 500; }
+.chip:not(.actief) { min-height: calc(var(--h-chip) - var(--dik)); font-size: var(--t-13); line-height: 20px; }
 .chip[aria-pressed="true"] .muted, .chip[aria-pressed="true"] .n { color: var(--card); }
-.chip:disabled { color: var(--muted); cursor: not-allowed; opacity: 0.6; }
 .chip .n { color: var(--muted); }
-.chip.actief { min-height: var(--h-klein); padding: 0 8px 0 16px; font-size: var(--t-16); line-height: 24px; } /* staat onder de schakelaar en het zoekveld: even groot */
+.chip.actief { padding-right: var(--s-8); } /* staat onder de schakelaar en het zoekveld: even groot */
 .chip.actief .ico { color: var(--muted); }
-.knop { display: inline-flex; justify-content: center; align-items: center; gap: 8px; min-height: var(--h-klein); padding: 0 16px; border: 0; border-radius: var(--r-control); box-shadow: var(--schaduw-1); background: var(--accent); color: var(--card); text-decoration: none; font: inherit; font-size: var(--t-16); line-height: 24px; font-weight: 500; cursor: pointer; transition: background-color var(--d-kort) var(--ease), border-color var(--d-kort) var(--ease), color var(--d-kort) var(--ease), transform var(--d-kort) var(--ease); }
-.knop:hover { background: var(--accent-hover); color: var(--card); }
-/* twee knoppen (Tobias, 22 dec 2026): bosgroen gevuld voor de ene hoofdactie; al het andere (tweede acties, uitklappen, bronnen buiten de site) is wit met een dunne rand; van 11 tot 22 dec 2026 was dat onderstreepte tekst */
-.knop.licht, .debat .toggle.knop { padding: 0 16px; border: 1px solid var(--line); background: var(--card); color: var(--ink); }
-.knop.licht:hover, .debat .toggle.knop:hover { border-color: var(--accent); color: var(--accent); }
+.knop { justify-content: center; }
 .knop .n { font-size: var(--t-13); line-height: 18px; font-weight: 400; color: var(--muted); }
 .linkknop { position: relative; background: none; border: 0; color: var(--muted); font: inherit; font-size: var(--t-13); text-decoration: underline; text-decoration-color: var(--line-sterk); text-underline-offset: 3px; cursor: pointer; padding: 4px; line-height: 18px; transition: transform var(--d-kort) var(--ease); }
 .linkknop:hover { color: var(--accent); text-decoration-color: currentColor; }
@@ -385,20 +389,17 @@ button.tchip[aria-pressed="true"] { background: var(--accent); border-color: var
 /* het zoekveld op een pagina zelf: overal 200 breed (Tobias, 27 dec 2026), op elke pagina op dezelfde plek; alleen in een smal venster krimpt het */
 .zoekinvoer { position: relative; flex: 0 1 200px; min-width: 0; }
 .zoekinvoer > .ico { position: absolute; left: var(--s-8); top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
-.zoekinvoer > input { display: block; width: 100%; height: var(--h-klein); box-shadow: var(--schaduw-1); font: inherit; font-size: var(--t-16); font-weight: 400; text-overflow: ellipsis; color: var(--ink); background: var(--page); border: 1px solid var(--knop-rand); border-radius: var(--r-control); padding: 0 var(--s-8) 0 var(--s-32); transition: border-color var(--d-kort) var(--ease), box-shadow var(--d-kort) var(--ease); }
+.zoekinvoer > input { display: block; width: 100%; height: var(--h-klein); font: inherit; font-size: var(--t-16); font-weight: 400; text-overflow: ellipsis; color: var(--ink); background: var(--page); border: 1px solid var(--knop-rand); border-radius: var(--r-control); padding: 0 var(--s-8) 0 var(--s-32); transition: border-color var(--d-kort) var(--ease), box-shadow var(--d-kort) var(--ease); }
 .zoekinvoer > input::placeholder, .pvelden input::placeholder { color: var(--muted); }
 :is(.zoekinvoer > input, .pvelden input):hover { border-color: var(--ink); }
 :is(.zoekinvoer > input, .pvelden input):focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
 .facetten { display: flex; flex-wrap: wrap; gap: 8px; }
 .facet { position: relative; }
-.facet > summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; min-height: var(--h-klein); padding: 0 8px 0 16px; font-size: var(--t-16); line-height: 24px; box-shadow: var(--schaduw-1); background: var(--page); color: var(--ink); border: 1px solid var(--line); border-radius: var(--r-control); user-select: none; transition: border-color var(--d-kort) var(--ease), background-color var(--d-kort) var(--ease), transform var(--d-kort) var(--ease); }
+.facet > summary { list-style: none; padding-right: var(--s-8); user-select: none; }
 .facet > summary::-webkit-details-marker { display: none; }
 .facet > summary::after { content: ""; width: 16px; height: 16px; background: var(--chevron) center / 16px no-repeat; transition: transform var(--d-lang) var(--ease); }
-.facet > summary:hover { border-color: var(--accent); } /* rand en aanwijzen zoals de tweede knop (22 dec 2026) */
 /* een filter in gebruik: bosgroen, zoals elke gekozen stand */
-.facet > summary:has(.facet-n) { background: var(--accent); border-color: var(--accent); color: var(--card); }
 .facet > summary:has(.facet-n)::after { filter: brightness(0) invert(1); }
-.facet[open] > summary { border-color: var(--accent); }
 .facet[open] > summary::after { transform: rotate(180deg); }
 .facet-n { color: inherit; font-size: var(--t-16); font-weight: 500; }
 .facet::details-content { transition: content-visibility var(--d-kort) allow-discrete; } /* blijft zichtbaar tijdens het vervagen bij sluiten */
@@ -422,7 +423,6 @@ button.tchip[aria-pressed="true"] { background: var(--accent); border-color: var
 .facet-menu .status { font-size: inherit; line-height: inherit; }
 /* Datum in een tabelkop (Tobias, 23 dec 2026): volgorde, periode en snelkeuzes; 16 rondom en tussen de delen, alles even breed (370: vier maanden van 84 plus de rand, dus geen naad ertussen). Opent altijd naar links: de kolom staat rechts */
 .facet-menu.periode { left: auto; right: 0; transform-origin: top right; display: grid; gap: 16px; width: 370px; padding: 16px; }
-.periode .schakelaar { box-shadow: none; }
 .periode .schakelaar button { flex: 1; justify-content: center; }
 .pvelden { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 8px; }
 .pvelden label { font-size: var(--t-13); line-height: 18px; color: var(--muted); }
@@ -444,29 +444,23 @@ button.tchip[aria-pressed="true"] { background: var(--accent); border-color: var
 .pmaanden .eind, .pmaanden .eind:hover:not(:disabled) { border-radius: 0 var(--r-control) var(--r-control) 0; }
 .pmaanden .begin.eind, .pmaanden .begin.eind:hover:not(:disabled) { border-radius: var(--r-control); }
 .psnel { display: flex; gap: 8px; }
-.psnel .chip { flex: 1 0 auto; justify-content: center; box-shadow: none; }
+.psnel .chip { flex: 1 0 auto; justify-content: center; }
 .actieve-filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 16px; }
 .actieve-filters[hidden] { display: none; }
 .actieve-filters .status { font-size: inherit; line-height: inherit; }
 .actieve-filters .linkknop { font-size: var(--t-16); line-height: 24px; }
 
-/* de schakelaar (weergave van een pagina, onderdelen van een thema, soort en periode op Zoeken, wet en jaar bij de grafiek): één gesegmenteerde knop, 36 hoog (26 + 2 × 4 + 2 × 1).
-   Rand met 4 binnenruimte, de gekozen stand bosgroen met witte tekst; zo is in een oogopslag te zien dat je kunt wisselen (3 dec 2026) */
-.schakelaar { display: inline-flex; flex-wrap: wrap; gap: var(--s-4); isolation: isolate; max-width: 100%; padding: var(--s-4); margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-card); box-shadow: var(--schaduw-1); }
-.schakelaar :is(a, button) { position: relative; display: inline-flex; align-items: center; gap: var(--s-8); min-height: calc(var(--h-klein) - 10px); padding: 0 var(--s-16); border: 0; border-radius: var(--r-binnen); background: transparent; font: inherit; font-size: var(--t-16); line-height: 24px; font-weight: 500; color: var(--muted); text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color var(--d-kort) var(--ease), color var(--d-kort) var(--ease), box-shadow var(--d-kort) var(--ease), transform var(--d-kort) var(--ease); }
-.schakelaar :is(a, button):hover:not([aria-current], [aria-pressed="true"], :disabled) { color: var(--ink); box-shadow: inset 0 0 0 1px var(--line-sterk); }
-.schakelaar :is([aria-current="page"], [aria-pressed="true"]) { color: var(--card); }
-/* het vlak van de keuze ligt onder de tekst van alle opties, zodat het van de ene naar de andere kan glijden (app.js) */
-.schakelaar :is([aria-current="page"], [aria-pressed="true"])::before { content: ""; position: absolute; z-index: -1; left: 0; top: 0; width: 100%; height: 100%; border-radius: inherit; background: var(--accent); }
-.schakelaar button:disabled { cursor: not-allowed; opacity: 0.6; }
+/* de schakelaar (weergave van een pagina, onderdelen van een thema, soort en periode op Zoeken, wet en jaar bij de grafiek): losse knoppen, 4 uit elkaar; de gekozen knop blijft ingedrukt (Tobias, 27 dec 2026) */
+.schakelaar { display: inline-flex; flex-wrap: wrap; gap: var(--s-4); max-width: 100%; margin: 0; }
+.schakelaar > :is(a, button) { white-space: nowrap; }
 .schakelaar .n { font-size: var(--t-13); line-height: 18px; font-weight: 400; color: inherit; }
 .kopbalk > .kopnaast { max-width: 100%; }
 /* titel, tabs en zoekveld altijd op één rij (Tobias, 24 dec 2026): eerst krimpt het zoekveld (tot 144), en onder 1400 staan titel, tabs en veld dichter op elkaar */
 .kopbalk > .kopnaast:not(#agendaknoppen) ~ .werkbalk { flex-basis: 144px; min-width: 0; }
 @media (max-width: 1399px) {
   .kopnaast .schakelaar a { padding: 0 var(--s-8); }
+  .kopnaast .schakelaar { gap: 2px; } /* zo passen de zes knoppen van Wetten en regels op 1200 naast titel en veld */
   .kopbalk:has(> .kopnaast:not(#agendaknoppen)) { column-gap: var(--s-16); }
-  .kopnaast:not(#agendaknoppen) .schakelaar { gap: 0; }
 }
 
 /* ===================== Lijsten en tabellen ===================== */
@@ -516,8 +510,8 @@ tbody tr.row:hover .ltitel.wet { color: var(--accent); }
 /* een kolom met een filter is een knop: label, aantal en pijltje; in gebruik een wit blokje */
 .motietabel thead th.kopf { padding-left: 0; } /* de knoptekst staat dan op de lijn van de cellen (rand 1 + 15) */
 .motietabel thead th.kopf[data-periode] { padding-right: 0; } /* laatste kolom: knop en menu eindigen op de rand van de tabel */
-.kopf .facet > summary { font-weight: 600; color: var(--ink); background: transparent; border-color: transparent; box-shadow: none; gap: 4px; padding-left: 15px; }
-.kopf .facet > summary:has(.facet-n) { background: var(--accent); color: var(--card); }
+.kopf .facet > summary { font-weight: 600; gap: 4px; padding-left: 15px; }
+.kopf .facet > summary:not(:has(.facet-n)) { --dik: 0px; --zak: 0px; color: var(--ink); background: transparent; border-color: transparent; } /* plat zolang het filter niet in gebruik is (Tobias): zes knoppen op een rij trekken de aandacht van de lijst */
 .kopf .facet > summary > .ico { color: var(--accent); }
 .kopf .facet > summary:has(.facet-n) > .ico { color: inherit; }
 .kopf .facet-menu { font-weight: 400; color: var(--ink); white-space: normal; text-align: left; }
@@ -998,11 +992,12 @@ details.thematermen > p { margin: 8px 0 0; color: var(--muted); }
 details.thematermen > p.termen { color: var(--ink); }
 
 /* ===================== Terug naar boven, laden ===================== */
-.naarboven { position: fixed; right: max(16px, var(--marge)); bottom: max(var(--s-24), env(safe-area-inset-bottom)); z-index: 6; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; cursor: pointer; color: var(--accent); background: var(--card); border: 1px solid var(--line); box-shadow: var(--schaduw-3);
+.naarboven { position: fixed; right: max(16px, var(--marge)); bottom: max(var(--s-24), env(safe-area-inset-bottom)); z-index: 6; width: 44px; height: 44px; border-radius: var(--r-control); display: grid; place-items: center; cursor: pointer; color: var(--accent); background: var(--card); border: 1px solid var(--accent); --zak: 0px; box-shadow: 0 calc(var(--s-4) - var(--zak)) 0 var(--accent);
   opacity: 0; visibility: hidden; transform: translateY(8px);
   transition: opacity var(--d-kort) var(--ease), transform var(--d-lang) var(--ease), visibility 0s linear var(--d-kort), background-color var(--d-kort) var(--ease); }
-.naarboven.zichtbaar { opacity: 1; visibility: visible; transform: none; transition: opacity var(--d-kort) var(--ease), transform var(--d-lang) var(--ease), visibility 0s, background-color var(--d-kort) var(--ease); }
-.naarboven:hover { border-color: var(--accent); }
+.naarboven.zichtbaar { opacity: 1; visibility: visible; transform: translateY(var(--zak)); transition: opacity var(--d-kort) var(--ease), transform var(--d-kort) var(--ease), box-shadow var(--d-kort) var(--ease), visibility 0s; }
+.naarboven:hover { --zak: -1px; }
+.naarboven:active { --zak: 3px; }
 .naarboven .ico { width: 18px; height: 18px; }
 /* laadskelet volgt Overzicht: het groene vlak, dan de strook en de lijst; ongeveer even hoog als de inhoud, zodat er niets verspringt */
 .sk { border: 1px solid var(--line); border-radius: var(--r-card); }
@@ -1083,9 +1078,8 @@ details.thematermen > p.termen { color: var(--ink); }
 @media (hover: none), (max-width: 900px) { .zoek-toets { display: none; } }
 
 /* ===================== Beweging ===================== */
-/* Directe feedback bij indrukken: een kleine schaal omlaag */
-:is(button:not(:disabled, .toets), .chip, .knop, nav.tabs a, .tab-knop, .schakelaar a, .facet > summary, .facet-menu label, .zsug-optie, a.tchip, .debat .toggle):active { transform: scale(0.97); transition-duration: var(--d-kort); }
-.naarboven.zichtbaar:active { transform: scale(0.97); transition-duration: var(--d-kort); }
+/* Directe feedback bij indrukken: een kleine schaal omlaag; knoppen met een dikke rand zakken (zie --zak) */
+:is(button:not(:disabled, .toets, .knop, .chip, .naarboven, .schakelaar > *), nav.tabs a, .tab-knop, .kopf .facet > summary:not(:has(.facet-n)), .facet-menu label, .zsug-optie, a.tchip):active { transform: scale(0.97); transition-duration: var(--d-kort); }
 @keyframes menu-in { from { opacity: 0; transform: translateY(-4px) scale(0.98); } to { opacity: 1; transform: none; } }
 @keyframes binnenkomst { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 @keyframes vervaag { from { opacity: 0; } to { opacity: 1; } }
@@ -1103,7 +1097,8 @@ details.thematermen > p.termen { color: var(--ink); }
 /* Toegankelijkheid */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
-  :is(button:not(:disabled, .toets), .chip, .knop, nav.tabs a, .tab-knop, .schakelaar a, .facet > summary, .facet-menu label, .zsug-optie, a.tchip, .debat .toggle, .naarboven.zichtbaar):active { transform: none; }
+  :is(button:not(:disabled, .toets, .knop, .chip, .naarboven, .schakelaar > *), nav.tabs a, .tab-knop, .kopf .facet > summary:not(:has(.facet-n)), .facet-menu label, .zsug-optie, a.tchip):active { transform: none; }
+  :is(.knop, .chip, .facet > summary, .schakelaar > :is(a, button)) { transition: none; } /* ingedrukt en gekozen blijven te zien, zonder beweging */
   .debat .body-wrap, .debat.open .body-wrap, .klap .body-wrap, .klap.open .body-wrap, .skiplink { transition: none; }
   .klapknop .ico, .uitklap .ico, .facet > summary::after, .debat .toggle .pijltje, details.meer > summary::after { transition: none; }
   .toets .dop { transform: none !important; }

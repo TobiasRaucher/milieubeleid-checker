@@ -88,24 +88,6 @@
     }
   }
 
-  // Schakelaars: het bosgroene vlak glijdt van de vorige naar de nieuwe keuze, zoals in de kop (Tobias, 22 dec 2026). Elke schakelaar wordt na
-  // een keuze opnieuw getekend; daarom onthouden we per schakelaar (naam en opties) welke optie gekozen was, alleen zolang hij op de pagina staat.
-  let _gekozen = new Map();
-  new MutationObserver(() => {
-    const nu = new Map();
-    for (const s of document.querySelectorAll("#view .schakelaar")) {
-      const opties = [...s.children], i = opties.findIndex((o) => o.matches('[aria-current="page"], [aria-pressed="true"]'));
-      if (i < 0) continue;
-      const sleutel = [s.getAttribute("aria-label"), ...opties.map((o) => o.firstChild.textContent.trim())].join("|"), was = opties[_gekozen.get(sleutel)], naar = opties[i];
-      nu.set(sleutel, i);
-      if (!was || was === naar || minderBeweging()) continue;
-      const stijl = getComputedStyle(s), tijd = { duration: parseFloat(stijl.getPropertyValue("--d-lang")), easing: stijl.getPropertyValue("--ease") };
-      naar.animate({ transform: [`translate(${was.offsetLeft - naar.offsetLeft}px, ${was.offsetTop - naar.offsetTop}px)`, "none"], width: [`${was.offsetWidth}px`, `${naar.offsetWidth}px`] }, { ...tijd, pseudoElement: "::before" });
-      naar.animate({ color: [getComputedStyle(was).color, getComputedStyle(naar).color] }, tijd);
-    }
-    _gekozen = nu;
-  }).observe($("#view"), { childList: true, subtree: true });
-
   // de vier kolommen van Documenten, in de kop en onder de knop op Overzicht
   const docKolommen = (id) => KOLOMMEN.map((k, i) => `<div class="tab-kolom" role="group" aria-labelledby="${id}${i}"><p class="tab-groepkop" id="${id}${i}">${esc(k.naam)}</p>${k.paginas.map(([r, t]) => `<a href="#${r}" data-sub="${r}">${esc(t)}</a>`).join("")}</div>`).join("");
   $("#docmenu").innerHTML = docKolommen("kol");
@@ -456,7 +438,7 @@
         <li class="ov-doc"><button type="button" class="toets" aria-expanded="false" aria-controls="ovdocmenu">${dop("Documenten", "Wetten, moties, Kamervragen en meer", "chevron")}</button><div class="tab-lijst" id="ovdocmenu">${docKolommen("ovkol")}</div></li>
       </ul>`;
   function overzicht() {
-    const { html, bind } = ovOnder("", "ov", `<a class="knop licht" href="#agenda">Volledige agenda</a>`, "");
+    const { html, bind } = ovOnder("", "ov", "", "");
     return { html: `
       <div class="ov-top">${OV_INTRO}${OV_WEG}</div>
       ${html}`, bind: () => { bindMenu($(".ov-doc")); bind(); } };
