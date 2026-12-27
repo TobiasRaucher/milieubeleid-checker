@@ -4,10 +4,10 @@
    Regels per pagina, eerst lezen: agent_docs/paginas/onderwerpen.md. */
 (function () {
   "use strict";
-  const { S, deelKnoppen, esc, extLink, fmtKort, lijstBlok, nl, tagChips } = window.MRKern;
+  const { S, deelKnoppen, esc, extLink, fmtKort, hoofd, lijstBlok, nl, tagChips } = window.MRKern;
   const { mlinks } = window.MRDocument;
   const { ACHTERGROND_PAGINA, OB_DOSSIER, bevatWoorden, inDossier } = window.MRTags;
-  const { KOLOMMEN, hashQuery, kruimel, tabelPagina, tagFilter, tagKolom } = window.MRTabel;
+  const { KOLOMMEN, hashQuery, itemHref, kruimel, nlSort, tabelPagina, tabelPast, tabelStaat, tabelVolgorde, tagFilter, tagKolom } = window.MRTabel;
   const { BRIEF_DEF, DEFS, VRAAG_DEF } = window.MRDocumenten;
   const { WET_DEF, wettenDef } = window.MRWetgeving;
   const { motieDef } = window.MRMoties;
@@ -27,7 +27,24 @@
   const EERST = new Set(["wetgeving", "brieven", "vragen", "rapporten"]);
   const defVan = (route) => route === "wetgeving" ? WET_DEF : route === "wetgeving/wetten" ? wettenDef() : /^(moties|amendementen)$/.test(route) ? motieDef(route)
     : DEFS.find((d) => d.tab === route) || achtergrondDef(Object.keys(ACHTERGROND_PAGINA).find((g) => ACHTERGROND_PAGINA[g] === route));
-  const THEMADELEN = KOLOMMEN.map((k) => ({ naam: k.naam, delen: k.paginas.map(([route, label]) => ({ param: PARAM[route] || route, label, eerst: EERST.has(route), def: () => defVan(route) })) }));
+  const THEMADELEN = KOLOMMEN.map((k) => ({ naam: k.naam, delen: k.paginas.map(([route, label]) => ({ route, param: PARAM[route] || route, label, eerst: EERST.has(route), def: () => defVan(route) })) }));
+  // de overzichtspagina van een kolom van het menu (#documenten/<kolom>, Tobias): elke pagina met de drie nieuwste stukken (Consultaties: die het eerst
+  // sluiten); zonder datum de eerste vijf namen, en bij Kamerleden alle fracties
+  function kolomOverzicht(kol) {
+    const link = (h, t) => `<a href="${esc(h)}">${esc(t)}</a>`, namen = (l) => `<div class="thematags">${l.join("")}</div>`;
+    const inhoud = (route, def) => {
+      const st = tabelStaat(def), rijen = def.rijen().filter((z) => tabelPast(def, st, z)).sort(tabelVolgorde(def, st));
+      if (!rijen.length) return `<div class="thematags muted">–</div>`;
+      if (route === "kamerleden") { const f = def.filters.fractie; return namen([...new Set(rijen.flatMap(f.waarden))].sort(nlSort.compare).map((v) => link(`#kamerleden?fractie=${encodeURIComponent(v)}`, v))); }
+      const titel = (z) => hoofd(def.kolommen.find((c) => c.titel).tekst(z));
+      const dag = (z) => (def.datum(z) ? fmtKort(def.datum(z)) : z.stappen?.eind ? `t/m ${fmtKort(z.stappen.eind)}` : "");
+      if (!dag(rijen[0])) return namen([...rijen.slice(0, 5).map((z) => link(itemHref(def, z), titel(z))), link("#" + route, `Alle ${nl(rijen.length)} ${def.eenheid}`)]);
+      return `<ul class="nieuwste">${rijen.slice(0, 3).map((z) => `<li>${link(itemHref(def, z), titel(z))}<span class="datum">${dag(z)}</span></li>`).join("")}</ul>`;
+    };
+    return `${kruimel([["Documenten"], [kol.naam]])}<h1>${esc(kol.naam)}</h1>
+      <div class="themakop"><span>Documenten</span><span>Wat je er vindt</span></div>
+      <ul class="themalijst">${kol.delen.map((d) => `<li><h2>${link("#" + d.route, d.label)}</h2>${inhoud(d.route, d.def())}</li>`).join("")}</ul>`;
+  }
   const href = (nr, param) => `#dossiers/${encodeURIComponent(nr)}${param ? `?type=${param}` : ""}`;
   // de onderdelen met bestanden in dit dossier, met hun rijen
   const delen = (nr) => ONDERDELEN.map((o) => {
@@ -82,5 +99,5 @@
     return tabelPagina(DOSSIER_DEF, `${kruimel([["Onderwerpen", "#onderwerpen"], ["Kamerdossiers"]])}<h1>Kamerdossiers</h1><p>De officiële mappen van de Kamer, elk met een eigen Kamerstuknummer. Je ziet de stukken die op milieuradar staan. <a href="#wetgeving">Wetsvoorstellen</a> en <a href="#vragen">Kamervragen</a> hebben een eigen pagina.</p>`, "Officiële Kamerstukdossiers met minstens één bestand op deze site.", "Zoek op titel of Kamerstuknummer");
   }
 
-  window.MRDossiers = { THEMADELEN, dossiersPagina };
+  window.MRDossiers = { THEMADELEN, dossiersPagina, kolomOverzicht };
 })();

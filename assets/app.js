@@ -13,11 +13,11 @@
   // pagina's per familie (assets/moties.js, wetgeving.js, documenten.js, achtergrond.js) en de gedeelde tabelhelpers (assets/tabel.js)
   const { DEFS, FV_SOORT, SO_SOORT, VRAAG_PAGINAS, vraagPaginaVoor, vragenstellerKort } = window.MRDocumenten;
   const { wetgeving } = window.MRWetgeving;
-  const { KOLOMMEN, bindLijstZoek, hashQuery, kolomPagina, kruimel, lijstZoek, tabelPagina, zoekVerder } = window.MRTabel;
+  const { KOLOMMEN, bindLijstZoek, kolomPad, hashQuery, kolomPagina, kruimel, lijstZoek, tabelPagina, zoekVerder } = window.MRTabel;
   const { ingediendNaam, moties } = window.MRMoties;
   const { achtergrondDef, achtergrondPagina } = window.MRAchtergrond;
   const { onderwerpZin } = window.MRKern;
-  const { THEMADELEN, dossiersPagina } = window.MRDossiers;
+  const { THEMADELEN, dossiersPagina, kolomOverzicht } = window.MRDossiers;
   const { kamerledenPagina } = window.MRKamerleden;
   // S.TH en S.regels worden pas in init() gezet: definities die bij het laden worden gemaakt (WET_DEF in wetgeving.js, BRIEF_DEF in documenten.js) lezen ze daarom in een pijlfunctie
   // S.data.<naam>: het bestand, en wat geldt als het niet laadt
@@ -67,7 +67,8 @@
 
   /* ---------- Kop: menu, zoeken, hoogte van de kop ---------- */
   // de vier kolommen van Documenten, in de kop en onder de knop op Overzicht
-  const docKolommen = (id) => KOLOMMEN.map((k, i) => `<div class="tab-kolom" role="group" aria-labelledby="${id}${i}"><p class="tab-groepkop" id="${id}${i}">${esc(k.naam)}</p>${k.paginas.map(([r, t]) => `<a href="#${r}" data-sub="${r}">${esc(t)}</a>`).join("")}</div>`).join("");
+  const docKolommen = (id) => KOLOMMEN.map((k, i) => `<div class="tab-kolom" role="group" aria-labelledby="${id}${i}"><p class="tab-groepkop" id="${id}${i}"><a href="#${kolomPad(k)}" data-sub="${kolomPad(k)}">${esc(k.naam)}</a></p>${k.paginas.map(([r, t]) => `<a href="#${r}" data-sub="${r}">${esc(t)}</a>`).join("")}</div>`).join("");
+  const kolomBij = (pad) => THEMADELEN.find((k) => kolomPad(k) === pad);
   $("#docmenu").innerHTML = docKolommen("kol");
 
   // Documenten-menu: open met klik, Enter, spatie of pijl omlaag (in de kop ook bij hover, CSS); Escape, klik buiten of een keuze sluit het
@@ -169,7 +170,7 @@
       if (naar !== tab || soort) { if (naar !== "debatten") q.delete("soort"); return `#${naar}${q.toString() ? "?" + q.toString().replace(/\+/g, "%20").replace(/%2C/g, ",") : ""}`; }
     }
     // #documenten/<groep> (tot 17 nov 2026) en #kerndocumenten/<groep> (tot 23 dec 2026); Ramingen en Adviezen zijn sinds 20 nov 2026 samen Rapporten
-    if (tab === "documenten" || tab === "kerndocumenten") {
+    if ((tab === "documenten" && !kolomBij(pad)) || tab === "kerndocumenten") {
       const groep = pad.split("/")[1], naar = /^(ramingen|advies)$/.test(groep) ? "rapporten" : MRTags.ACHTERGROND_PAGINA[groep] || "kabinetsplannen";
       return `#${naar}${location.hash.slice(1 + pad.length)}`;
     }
@@ -198,6 +199,7 @@
   const motieTitel = (sub, lijst) => { const z = sub && zaakVanNr(decodeURIComponent(sub)); return z ? `${hoofd(korteTitel(z))} · ${lijst}` : lijst; };
   const docPagina = (view, titel) => ({ view, titel, doc: true, eigenPad: true });
   const PAGINAS = {
+    documenten: docPagina(() => kolomOverzicht(kolomBij(location.hash.slice(1).split("?")[0])), (sub) => kolomBij(`documenten/${sub}`).naam),
     overzicht: { view: overzicht },
     onderwerpen: { view: onderwerpenPagina, eigenPad: true, titel: (sub) => (sub ? `${S.T.thema(sub)?.label || "Onderwerp niet gevonden"} · Onderwerpen` : "Onderwerpen") },
     dossiers: { view: () => dossiersPagina(tijdlijnPagina), eigenPad: true, tab: "onderwerpen", titel: (sub) => { const d = sub && S.regels.dossiers().get(decodeURIComponent(sub)); return sub ? `${d ? d.titel : "Dossier niet gevonden"} · Kamerdossiers` : "Kamerdossiers"; } },
@@ -227,7 +229,7 @@
     {
       // alle documentpagina's vallen onder het menu Documenten; de menuregel van de pagina krijgt aria-current
       const navTab = pagina.doc ? "documenten" : pagina.tab || tab;
-      const menuSub = pad.startsWith("wetgeving/wetten") ? "wetgeving/wetten" : tab;
+      const menuSub = pad.startsWith("wetgeving/wetten") ? "wetgeving/wetten" : tab === "documenten" ? pad : tab;
       document.querySelectorAll("nav.tabs > a[data-tab], nav.tabs > .tab-menu").forEach((a) => a.classList.toggle("active", a.dataset.tab === navTab));
       document.querySelectorAll("nav.tabs > a[data-tab], nav.tabs .tab-lijst a[data-sub]").forEach((a) => {
         if (a.dataset.sub ? a.dataset.sub === menuSub : a.dataset.tab === navTab) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");

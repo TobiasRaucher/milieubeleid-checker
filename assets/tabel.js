@@ -291,7 +291,7 @@
   // kruimelpad: waar je bent en hoe je terug gaat, als balk onder de kop (Tobias; route() zet het daar neer). Een stap zonder href is alleen tekst; de laatste is de pagina zelf
   const kruimel = (stappen) => `<nav class="kruimel" aria-label="Kruimelpad"><ol>${stappen.map(([t, h], i) => (i === stappen.length - 1 ? `<li aria-current="page">${esc(t)}</li>` : `<li>${h ? `<a href="${esc(h)}">${esc(t)}</a>` : esc(t)}</li>`)).join("")}</ol></nav>`;
   // het pad van een documentpagina, met de namen van het menu: Documenten / Wetten en regels / Wetsvoorstellen / verder
-  const docPad = (tab, titel, ...verder) => { const kol = kolomVan(tab); return kruimel([["Documenten"], ...(kol ? [[kol.naam]] : []), [titel, "#" + tab], ...verder]); };
+  const docPad = (tab, titel, ...verder) => { const kol = kolomVan(tab); return kruimel([["Documenten"], ...(kol ? [[kol.naam, "#" + kolomPad(kol)]] : []), [titel, "#" + tab], ...verder]); };
   const schakelaar = (label, opties, actief) => `<nav class="schakelaar" aria-label="${esc(label)}">
       ${opties.map(([k, l]) => `<a href="#${k}" data-tab="${k}" ${k === actief ? 'aria-current="page"' : ""}>${l}</a>`).join("")}
     </nav>`;
@@ -469,6 +469,8 @@
     // Debatten en Gesprekken staan niet in het menu (Tobias, 12 dec 2026): #debatten en #gesprekken blijven bereikbaar tot ze in Agenda, Geweest opgaan
     { naam: "Achtergrond en inbreng", paginas: [["rechtspraak", "Rechtspraak"], ["rapporten", "Rapporten"], ["positionpapers", "Position papers"], ["petities", "Petities"]] },
   ];
+  // de overzichtspagina van een kolom: #documenten/vanuit-de-kamer (Tobias)
+  const kolomPad = (k) => `documenten/${k.naam.toLowerCase().replace(/ /g, "-")}`;
   const kolomVan = (sleutel) => KOLOMMEN.find((k) => k.paginas.some(([r]) => r === sleutel));
   // Een pagina van een kolom (KOLOMMEN): de titel is de naam van de kolom, de schakelaar met zijn pagina's als tabs staat op de titelrij. Alle tabs van de kolom staan er altijd, ook als ze leeg zijn;
   // heeft de kolom één pagina, dan geen schakelaar. Zonder kolom (Debatten, Gesprekken): gewone titel.
@@ -481,6 +483,6 @@
   }
   const fractieFilter = (label, indieners) => ({ label, csv: (z) => [...indieners(z)].sort((a, b) => (b.relatie === "Indiener") - (a.relatie === "Indiener")).map((i) => `${i.naam}${i.fractie ? ` (${i.fractie})` : ""}`).join(", "), waarden: (z) => uniek(indieners(z).map((i) => fractie(i.fractie)).filter(Boolean)), orde: opVolgorde([]), tekst: (v) => esc(v) });
 
-  window.MRTabel = { nlSort, opVolgorde, leegCel, rijTitel, statusPunt, hashQuery, tagKolom, tagFilter, tagCel, tabelStaat, tabelQuery, tabelPast, tabelGefilterd,
-    werkbalk, tekenWerkbalk, bindWerkbalk, meldAantal, nietsGevonden, zoekVerder, lijstZoek, bindLijstZoek, tabelPagina, kruimel, docPad, itemHref, schakelaar, KOLOMMEN, kolomVan, kolomPagina, fractieFilter };
+  window.MRTabel = { nlSort, opVolgorde, leegCel, rijTitel, statusPunt, hashQuery, tagKolom, tagFilter, tagCel, tabelStaat, tabelQuery, tabelPast, tabelGefilterd, tabelVolgorde,
+    werkbalk, tekenWerkbalk, bindWerkbalk, meldAantal, nietsGevonden, zoekVerder, lijstZoek, bindLijstZoek, tabelPagina, kruimel, docPad, itemHref, schakelaar, KOLOMMEN, kolomPad, kolomVan, kolomPagina, fractieFilter };
 })();
