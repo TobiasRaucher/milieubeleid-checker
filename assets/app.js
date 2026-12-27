@@ -9,7 +9,7 @@
   // regels over wetsvoorstellen, moties en vergaderingen (assets/regels.js); de functies met data worden in init() gezet
   const { zonderVoorletters, isVraag } = window.MRRegels;
   const { zoeken, bindZoekveld, zoekVraag } = window.MRZoekpagina;
-  const { agenda, komtEraan, motieItems, NIET_GESTEMD } = window.MRAgenda;
+  const { agenda, komtEraan, KOMT_KNOPPEN, komtBij, bindKomt, motieItems, NIET_GESTEMD } = window.MRAgenda;
   // pagina's per familie (assets/moties.js, wetgeving.js, documenten.js, achtergrond.js) en de gedeelde tabelhelpers (assets/tabel.js)
   const { DEFS, FV_SOORT, SO_SOORT, VRAAG_PAGINAS, vraagPaginaVoor, vragenstellerKort } = window.MRDocumenten;
   const { wetgeving } = window.MRWetgeving;
@@ -434,11 +434,11 @@
   }
   // Komt eraan als strook boven Net binnen, op de voorpagina en (slug: alleen dat thema) op een themapagina
   function ovOnder(slug, id, naarAgenda, voet, keuze) {
-    const { html, bind } = netBinnen(slug, keuze, voet);
+    const { html, bind } = netBinnen(slug, keuze, voet), begin = _klik ? 0 : komtBij();
     return { html: `<div class="ov-onder${slug ? " thema-ov" : ""}">
-        <section aria-labelledby="${id}-komt"><div class="card"><div class="kaartkop"><h2 id="${id}-komt">Komt eraan</h2>${naarAgenda}</div><ul class="list komt">${komtEraan(slug, keuze)}</ul></div></section>
+        <section aria-labelledby="${id}-komt"><div class="card"><div class="kaartkop"><h2 id="${id}-komt">Komt eraan</h2><div class="komtkop">${naarAgenda}${KOMT_KNOPPEN}</div></div><ul class="list komt">${komtEraan(slug, keuze)}</ul></div></section>
         <section aria-labelledby="${id}-binnen"><div class="card"><div class="kaartkop"><h2 id="${id}-binnen">Net binnen</h2>${lijstZoek("Zoek in Net binnen", "Zoek in Net binnen")}</div>${html}</div></section>
-      </div>`, bind };
+      </div>`, bind: () => { bind(); bindKomt(begin); } };
   }
   const OV_INTRO = `<header><h1 class="ov-lead">Volg, begrijp en beïnvloed het <br>Nederlandse milieubeleid.</h1>
       <p class="ov-uitleg">Van internetconsultatie tot Staatsblad: milieuradar brengt wetten, moties, debatten en Kamerbrieven samen, zodat je ziet wat er speelt en wanneer je invloed kunt uitoefenen.</p></header>`;

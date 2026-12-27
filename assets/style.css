@@ -225,7 +225,7 @@ h3 { font-size: var(--t-16); line-height: 24px; margin: 0 0 4px; }
 h3.groepkop { display: flex; align-items: center; gap: 8px; margin: 48px 0 16px; font-size: var(--t-16); font-weight: 600; color: var(--ink); padding-bottom: 8px; border-bottom: 1px solid var(--line); }
 .telregel { margin: 16px 0; }
 
-/* Overzicht onder het groene vlak: Komt eraan als strook van vier, daaronder Net binnen over de volle breedte (Tobias). Geen kaart: de kop met de bosgroene lijn, rijen met een haarlijn. */
+/* Overzicht onder het groene vlak: Komt eraan als strook, daaronder Net binnen over de volle breedte (Tobias). Geen kaart: de kop met de bosgroene lijn, rijen met een haarlijn. */
 .ov-onder { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-48); margin-top: var(--ruimte-blok); isolation: isolate; } /* isolate: de kop die blijft staan komt nooit over een menu */
 .thema-ov { margin-top: var(--s-32); } /* zonder kaart meer lucht onder de schakelaar (bord F, 11 dec 2026) */
 .ov-onder > section > .card { --kaart-pad: 0px; background: none; border: 0; border-radius: 0; box-shadow: none; }
@@ -346,7 +346,7 @@ button.tchip[aria-pressed="true"] { background: var(--accent); border-color: var
 /* bosgroen gevuld: de ene hoofdactie, de gekozen stand, een filter in gebruik */
 .knop:not(.licht, .toggle), :is(.chip, .schakelaar > :is(a, button)):is([aria-pressed="true"], [aria-current="page"]), .facet > summary:has(.facet-n) { --rand: var(--ink); background: var(--accent); color: var(--card); }
 .knop:not(.licht, .toggle):hover { background: var(--accent-hover); }
-:is(.chip, .schakelaar > button):disabled { cursor: not-allowed; opacity: 0.6; }
+:is(.knop, .chip, .schakelaar > button):disabled { cursor: not-allowed; opacity: 0.6; }
 /* klein, of vaak onder elkaar: een dunnere rand */
 .chip:not(.actief), .tl-item > .toggle, .ov-onder :is(.kaartkop, .allesvan) .knop { --dik: 2px; }
 /* chip: filterknop of keuze. Geselecteerd = accentvlak; dat is overal de enige selectiestijl. */
@@ -619,18 +619,21 @@ tr.grens span:last-child, li.grens span:last-child { padding-top: 4px; text-alig
 .list li.dagkop { padding: 8px 0; border-top: 0; box-shadow: inset 0 -1px var(--line); font-size: var(--t-16); font-weight: 600; line-height: 26px; color: var(--ink); }
 .list li.dagkop + li, .list li.grens + li.dagkop { border-top: 0; }
 .list.dagen > li > .regelmeta > .datum { display: none; }
-/* Komt eraan: vier naast elkaar met een haarlijn ertussen; dag en tijd, dan de soort, de titel (hoogstens drie regels) en de commissie (Tobias) */
-.list.komt { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.list.komt > li { padding: 0 var(--s-24); border-top: 0; border-left: 1px solid var(--line); }
-.list.komt > li:first-child { padding-left: 0; border-left: 0; }
+/* Komt eraan: een strook die opzij schuift, vier in beeld met een haarlijn in de ruimte ertussen; dag en tijd, dan de soort, de titel (hoogstens drie regels) en de commissie (Tobias) */
+.list.komt { --n: 4; display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - (var(--n) - 1) * var(--s-48)) / var(--n)); column-gap: var(--s-48); overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; scroll-snap-type: x mandatory;
+  margin: calc(-1 * var(--s-4)); padding: var(--s-4); scroll-padding: var(--s-4); } /* 4 rondom voor de focusrand */
+.list.komt > li { position: relative; padding: 0; border-top: 0; scroll-snap-align: start; }
+.list.komt > li + li::before { content: ""; position: absolute; inset: 0 auto 0 calc(-1 * var(--s-24)); border-left: 1px solid var(--line); }
 .list.komt > li.empty { grid-column: 1 / -1; text-align: left; }
+.komtkop, .komtknoppen { display: flex; align-items: center; gap: var(--s-8); }
+.komtkop { gap: var(--s-16); }
+.komtknoppen[hidden] { display: none; }
 .datumkol { display: flex; align-items: baseline; gap: var(--s-8); margin-bottom: var(--s-8); font-size: var(--t-13); line-height: 18px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .datumkol > .dag { font-size: var(--t-20); letter-spacing: var(--sp-20); line-height: 28px; font-weight: 500; color: var(--ink); }
 .list.komt .tag { display: block; width: fit-content; white-space: normal; font-size: var(--t-16); line-height: 24px; font-weight: 600; color: var(--ink); }
 .list.komt .ltitel { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; font-weight: 400; }
 @media (max-width: 999px) { /* venster op halve breedte: twee naast elkaar */
-  .list.komt { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--s-24); }
-  .list.komt > li:nth-child(odd) { padding-left: 0; border-left: 0; }
+  .list.komt { --n: 2; }
 }
 tbody tr.row.open td { border-bottom-color: transparent; }
 /* uitklapknop rechts in de titelcel, altijd zichtbaar en in één kolom onder elkaar (Tobias, 23 nov 2026) */
@@ -1139,7 +1142,7 @@ details.thematermen > p.termen { color: var(--ink); }
 /* Afdrukken: alleen de inhoud, alles uitgeklapt */
 @media print {
   header.top { position: static; }
-  nav.tabs, .zoekknop, form.zoek, .filters, .werkbalk, .zoekinvoer, .actieve-filters, .naarboven, .melding, .deel, .kruimel, .debat .toggle, .skiplink, #agendaknoppen, .mi-tip, .mi-hover, .mi-wetten, .mi-jaren { display: none !important; }
+  nav.tabs, .zoekknop, form.zoek, .filters, .werkbalk, .zoekinvoer, .actieve-filters, .naarboven, .melding, .deel, .kruimel, .komtknoppen, .debat .toggle, .skiplink, #agendaknoppen, .mi-tip, .mi-hover, .mi-wetten, .mi-jaren { display: none !important; }
   .debat .body-wrap { grid-template-rows: 1fr; visibility: visible; }
   .card, .tl-dag, tr { break-inside: avoid; }
   a { color: inherit; }

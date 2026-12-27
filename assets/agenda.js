@@ -4,7 +4,7 @@
    Regels per pagina, eerst lezen: agent_docs/paginas/agenda.md. */
 (function () {
   "use strict";
-  const { S, $, LIJST_LINK, esc, VANDAAG, MAANDEN_KORT, WEEKDAGEN, fmtDatum, fmtKort, dagKop, bronSpan, nl, hoofd, uitslagPill, soortTag, soortKol, meld, download, extLink, zaakVanNr, actVanNr, verslagVan, ppVanId, ppBij, minderBeweging, opsomming, telwoord, gaatOverHtml, stemStatus, tagChips, samStempel, statusPill, onthoud, indienerKort, eersteIndiener, naamFractie, appreciatie, stukHref, dagKort, deelKnoppen, vergaderVerwijzing, videoLink, transcriptVan } = window.MRKern;
+  const { S, $, LIJST_LINK, esc, VANDAAG, MAANDEN_KORT, WEEKDAGEN, fmtDatum, ico, fmtKort, dagKop, bronSpan, nl, hoofd, uitslagPill, soortTag, soortKol, meld, download, extLink, zaakVanNr, actVanNr, verslagVan, ppVanId, ppBij, minderBeweging, opsomming, telwoord, gaatOverHtml, stemStatus, tagChips, samStempel, statusPill, onthoud, indienerKort, eersteIndiener, naamFractie, appreciatie, stukHref, dagKort, deelKnoppen, vergaderVerwijzing, videoLink, transcriptVan } = window.MRKern;
   // tijd van een agendaregel: een bereik "10:00–14:00"; een inbrengtermijn ("tot 14:00" in de regels) leest als "uiterlijk 14:00"
   const tijdTekst = (i) => (i.tijd || "").startsWith("tot ") ? "uiterlijk " + i.tijd.slice(4) : (i.tijd || "") + (i.tijd && i.eind ? "–" + i.eind : "");
   const tijdHtml = (i) => (i.tijd || "").startsWith("tot ") ? `<span class="tl-pre">uiterlijk</span> ${esc(i.tijd.slice(4))}`
@@ -45,16 +45,42 @@
   const wieMeta = (i) => (isPlenair(i) ? "" : i.soort === "consultatie" ? i.ministerie.map((m) => `<span>${esc(m)}</span>`).join("") : commissieWaarden(i).filter((t) => !isPV(i) || !i.titel.toLowerCase().includes(t.toLowerCase())).map((t) => `<span>${esc(t)}</span>`).join(""));
   // de soort staat al in de kolom ernaast: "Procedurevergadering commissie Klimaat en Groene Groei" wordt "Commissie Klimaat en Groene Groei"
   const titelVan = (i) => (isPV(i) ? hoofd(i.titel.replace(/^Procedurevergadering\s+(?=\S)/, "")) : i.titel);
-  // Komt eraan (MRRegels komend()): de eerstvolgende vier naast elkaar, een strook boven Net binnen (Tobias)
-  const KOMT_MAX = 4;
   // vandaag en de eindtijd (of het tijdstip van de stemmingen) is voorbij: geweest, ook als de Kamer hem nog op Gepland heeft staan (3 dec 2026)
   const nuVoorbij = (i, nu = new Date()) => i.datum === VANDAAG && !!SOORTEN[i.soort].klaar?.(i, nu);
   const isVoorbij = (i, nu) => !i.gepland || nuVoorbij(i, nu);
   const komendNu = (keuze) => S.regels.komend(VANDAAG, keuze).filter((i) => !nuVoorbij(i));
   // de datum zoals op Agenda, bij elk item
-  // shortcut: zonder jaartal, dus dubbelzinnig vanaf een jaar vooruit; jaar erbij zodra er zo'n item is
-  const komtDag = (d) => (/^\d{4}-\d{2}-\d{2}$/.test(d) && !/^(Vandaag|Morgen)$/.test(dagKop(d)) ? dagKort(d) : dagKop(d));
-  const komtEraan = (slug, keuze) => komendNu(keuze).slice(0, KOMT_MAX).map((i) => agendaLi(i, slug)).join("") || `<li class="empty">Niets gepland</li>`;
+  // met jaartal vanaf een jaar vooruit
+  const overJaar = (d) => d >= +VANDAAG.slice(0, 4) + 1 + VANDAAG.slice(4);
+  const komtDag = (d) => (/^\d{4}-\d{2}-\d{2}$/.test(d) && !/^(Vandaag|Morgen)$/.test(dagKop(d)) ? dagKort(d) + (overJaar(d) ? ` ${d.slice(0, 4)}` : "") : dagKop(d));
+  // Komt eraan (MRRegels komend()): een strook boven Net binnen met alles wat gepland staat, vier in beeld (Tobias); de pijlen in de kop schuiven hem op
+  const komtEraan = (slug, keuze) => komendNu(keuze).map((i) => agendaLi(i, slug)).join("") || `<li class="empty">Niets gepland</li>`;
+  const KOMT_KNOPPEN = `<div class="komtknoppen"><button type="button" class="knop licht" data-stap="-1" aria-label="Terug in Komt eraan" title="Terug">${ico("vorige")}</button><button type="button" class="knop licht" data-stap="1" aria-label="Verder vooruit in Komt eraan" title="Verder vooruit">${ico("volgende")}</button></div>`;
+  // een klik schuift op tot het laatste item in beeld het eerste is (Tobias). Per adres onthouden voor terug in de browser; begin: daar beginnen
+  const _komtBij = new Map(), komtBij = () => _komtBij.get(location.hash) || 0;
+  function bindKomt(begin) {
+    const ul = $(".list.komt"), lis = [...ul.children], knoppen = $(".komtknoppen"), [terug, verder] = knoppen.children;
+    const breed = () => (lis[1] ? lis[1].offsetLeft - lis[0].offsetLeft : ul.clientWidth), inBeeld = () => Math.round(ul.clientWidth / breed());
+    let eerste = begin;
+    const zet = () => {
+      const nu = Math.round(ul.scrollLeft / breed()), n = inBeeld();
+      knoppen.hidden = lis.length <= n;
+      terug.disabled = nu <= 0; verder.disabled = nu + n >= lis.length;
+      lis.forEach((li, i) => { li.inert = i < nu || i >= nu + n; }); // wat buiten beeld is slaat Tab over
+      return nu;
+    };
+    ul.scrollLeft = begin * breed();
+    zet();
+    new ResizeObserver(zet).observe(ul); // in een ander venster past er meer of minder in beeld
+    ul.addEventListener("scroll", () => { _komtBij.set(location.hash, zet()); }, { passive: true });
+    ul.addEventListener("scrollend", () => { eerste = zet(); });
+    knoppen.addEventListener("click", (e) => {
+      const knop = e.target.closest("button"), n = inBeeld();
+      if (!knop) return;
+      eerste = Math.max(0, Math.min(lis.length - n, eerste + knop.dataset.stap * Math.max(1, n - 1)));
+      ul.scrollTo({ left: eerste * breed(), behavior: minderBeweging() ? "auto" : "smooth" });
+    });
+  }
   /* ---------- Debatten ---------- */
   const activiteitVan = (d) => actVanNr(d.activiteit);
 
@@ -556,5 +582,5 @@
     if (f && f.getBoundingClientRect().top < 0) f.scrollIntoView({ block: "start", behavior: minderBeweging() ? "auto" : "smooth" });
   }, true);
 
-  window.MRAgenda = { toezeggingBrieven, agenda, komtEraan, motieItems, NIET_GESTEMD };
+  window.MRAgenda = { toezeggingBrieven, agenda, komtEraan, KOMT_KNOPPEN, komtBij, bindKomt, motieItems, NIET_GESTEMD };
 })();
