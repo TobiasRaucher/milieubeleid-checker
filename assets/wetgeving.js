@@ -215,7 +215,7 @@
     return {
       tab: "wetgeving/wetten", titel: "Relevante wetten", hint: "Zoek op naam of BWBR-nummer",
       voet: "Een keuze uit de Nederlandse wetten die nu gelden: de wetten waar het milieubeleid op rust of die in de Kamer worden gewijzigd. Elke wet heeft een eigen pagina met de teksten uit de Kamer die hem noemen.",
-      pagina: (d) => relevantHref(d.id), verwijzing: achtergrondVerwijzing, eenheid: "wetten", knopLabel: "Details", gedeeld: ["onderwerp"],
+      pagina: (d) => relevantHref(d.id), verwijzing: achtergrondVerwijzing, eenheid: "wetten", knopLabel: "Details",
       // op alfabet (Tobias, 26 nov 2026): zonder datum laat tabelVolgorde deze volgorde staan
       rijen: () => K.reeksen.filter((d) => groepen.has(d.groep)).sort((a, b) => a.titel.localeCompare(b.titel, "nl")),
       datum: () => "", sleutel: (d) => d.id,

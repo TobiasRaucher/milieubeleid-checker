@@ -85,7 +85,7 @@
   const EU_DEF = {
     tab: "eu-wetgeving", titel: "EU-wetgeving", hint: "Zoek op naam of nummer",
     voet: "EU-wetten over milieu waar Nederland zich aan moet houden, met de hand gekozen; bij besluiten en adviezen alleen die over Nederland. Een richtlijn zet Nederland om in eigen regels, een verordening geldt direct. Nu in Nederland: wetsvoorstellen, AMvB's en plannen die nog lopen en die de EU-wet in hun titel noemen of er met de hand aan zijn gekoppeld. Een rode EU-termijn is verstreken terwijl het Nederlandse voorstel nog loopt. Wordt herzien: voorstellen van de Europese Commissie die nog niet zijn aangenomen, uit EUR-Lex.",
-    geenPagina: true, verwijzing: achtergrondVerwijzing, eenheid: "EU-wetten", knopLabel: "Details", gedeeld: ["onderwerp"],
+    geenPagina: true, verwijzing: achtergrondVerwijzing, eenheid: "EU-wetten", knopLabel: "Details",
     rijen: () => S.regels.euWetten(VANDAAG), groep: (d) => EU_GROEPEN[euGroep(d)][1],
     datum: () => "", sleutel: (d) => d.id, // zonder datum laat tabelVolgorde de volgorde van euWetten() staan
     zoektekst: (d) => euZoektekst(d, S.data.europa),

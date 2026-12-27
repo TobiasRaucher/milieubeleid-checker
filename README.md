@@ -11,9 +11,9 @@ Een neutraal, actueel overzicht van Nederlands milieubeleid in de Tweede Kamer: 
 - **Onderwerpen:** tien thema's met 38 onderwerpen eronder (Energie & klimaat, Industrie & circulaire economie, Mobiliteit & infrastructuur, Gebouwde omgeving, Landbouw, natuur & stikstof, Water & bodem, Lucht en gezondheid, Oceanen, Klimaatadaptatie, Sectoroverstijgend). Een onderwerp bundelt alles, uit alle dossiers.
 - **Dossiers:** de officiële Kamerstukdossiers, elk met de stukken onder één Kamerstuknummer.
 - **Documenten**, in vier groepen:
-  - *Wetgevingsproces:* relevante wetten (met een eigen pagina per wet: elke tekst die hem noemt, met de zin zelf), open consultaties, wetsvoorstellen (met een eigen pagina per voorstel), amendementen, moties, AMvB's en regelingen;
+  - *Wetten en regels:* relevante wetten (met een eigen pagina per wet: elke tekst die hem noemt, met de zin zelf), EU-wetgeving, open consultaties, wetsvoorstellen (met een eigen pagina per voorstel), amendementen, AMvB's en regelingen;
   - *Vanuit het kabinet:* kabinetsplannen, begrotingen, Kamerbrieven (ook aan de Eerste Kamer), toezeggingen met hun termijn;
-  - *Vanuit de Kamer:* Kamervragen, commissievragen, initiatiefnota's;
+  - *Vanuit de Kamer:* moties, Kamervragen, commissievragen, initiatiefnota's, Kamerleden;
   - *Achtergrond en inbreng:* rapporten, position papers, rechtspraak, petities.
 - **Hoe staan we ervoor?:** de uitstoot van Nederland tegenover de doelen.
 

@@ -9,7 +9,7 @@
   const { docKnop, mlinks, tekstBlok, vulTeksten } = window.MRDocument;
   const { fractieFilter, kolomPagina, kruimel, leegCel, nlSort, opVolgorde, tagFilter, tagKolom } = window.MRTabel;
   /* ---------- Moties en amendementen ---------- */
-  // Eén tabel voor beide soorten; de schakelaar van de deur wisselt tussen #moties en #amendementen (filters gaan mee).
+  // Eén tabel voor beide soorten: #moties en #amendementen.
   const SOORT_VAN_TAB = { moties: "Motie", amendementen: "Amendement" };
   const motieDatum = (z) => z.stemtelling?.datum || z.gestartOp || "";
   // uitslag (of de stemmingsdatum) met daaronder de stemverhouding in zetels
@@ -23,7 +23,7 @@
     return {
       tab, titel: tab === "moties" ? "Moties" : "Amendementen", hint: "Zoek op onderwerp, Kamerlid of nummer",
       voet: "Alle gegevens komen rechtstreeks uit de open data van de Tweede Kamer." + (metVervolg ? " Vervolg: Kamerbrieven van na de stemming die de Kamer aan de motie koppelt. Een motie kan ook zonder brief zijn uitgevoerd, en een brief bewijst niet dat ze is uitgevoerd." : ""),
-      eenheid: tab, knopLabel: "Stemming per fractie", gedeeld: ["onderwerp", "uitslag", "appreciatie", "fractie"],
+      eenheid: tab, knopLabel: "Stemming per fractie",
       rijen: () => motiesEnAmendementen().filter((z) => z.soort === soort),
       verborgen: { filter: "uitslag", waarde: "vervangen" },
       datum: motieDatum, sleutel: (z) => z.nummer,

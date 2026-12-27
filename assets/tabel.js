@@ -1,5 +1,5 @@
 /* MilieuRadar: het tabelpatroon van de lijstpagina's (agent_docs/paginas/tabellen.md) en de werkbalk met zoekveld en filters, ook op Agenda.
-   Een pagina is een definitie: { tab, titel, voet, hint, rijen(), filters, kolommen, datum, sleutel, zoektekst, detail, knopLabel, eenheid, gedeeld };
+   Een pagina is een definitie: { tab, titel, voet, hint, rijen(), filters, kolommen, datum, sleutel, zoektekst, detail, knopLabel, eenheid };
    tab is het adres, titel, voet en hint zijn de paginatitel, de regel onder de tabel en de tekst in het zoekveld, detail geeft de inhoud van de uitgeklapte rij.
    tabelPagina(def, ...) geeft { html, bind } voor de router in app.js. Filters en zoekterm staan in de URL. Laadt na kern.js en document.js. */
 (function () {
@@ -361,8 +361,8 @@
       const v = def.verborgen, totaal = v && !(st[v.filter] || []).length ? alle.filter((z) => !def.filters[v.filter].waarden(z).includes(v.waarde)).length : alle.length;
       $("#wtel").textContent = rows.length === totaal ? `${nl(totaal)} ${eenheid}` : `${nl(rows.length)} van ${nl(totaal)} ${eenheid}`;
       schrijfAdres();
-      // de schakelaar van een kolom (KOLOMMEN) neemt de gedeelde filters mee naar de andere tab (standaard alleen onderwerp)
-      document.querySelectorAll("#view .schakelaar a[data-tab]").forEach((a) => { const q = tabelQuery(def, st, def.gedeeld || ["onderwerp"]); a.href = `#${a.dataset.tab}${a.dataset.tab.includes("?") ? q.replace("?", "&") : q}`; });
+      // de schakelaar van een kolom (KOLOMMEN) neemt het filter Onderwerp mee naar de andere tab
+      document.querySelectorAll("#view .schakelaar a[data-tab]").forEach((a) => { const q = tabelQuery(def, st, ["onderwerp"]); a.href = `#${a.dataset.tab}${a.dataset.tab.includes("?") ? q.replace("?", "&") : q}`; });
     };
     bindWerkbalk(w);
     tekenDatum = datumMenu(def, st, alle, toepassen);
@@ -431,14 +431,14 @@
     if (d && e.relatedTarget && !d.contains(e.relatedTarget)) d.open = false;
   });
 
-  // Het menu Documenten (13 dec 2026, Tobias; app.js tekent het): vier kolommen, elk met een kleine grijze kop en al zijn pagina's eronder; een pagina is een bestaande route.
+  // Het menu Documenten (13 dec 2026, Tobias; app.js tekent het): vier kolommen, elk met een kop en al zijn pagina's eronder; een pagina is een bestaande route.
   // Een derde waarde is de korte naam in de schakelaar. Dit is de enige bron voor de menuregels, de tabs van de schakelaar op de titelrij en welke regel aria-current heeft.
   const KOLOMMEN = [
-    { naam: "Wetgevingsproces", paginas: [["wetgeving/wetten", "Relevante wetten"], ["consultaties", "Consultaties"], ["wetgeving", "Wetsvoorstellen"], ["amendementen", "Amendementen"], ["moties", "Moties"], ["amvbs", "AMvB's en regelingen", "AMvB's"]] },
+    { naam: "Wetten en regels", paginas: [["wetgeving/wetten", "Relevante wetten"], ["eu-wetgeving", "EU-wetgeving", "EU-wetten"], ["consultaties", "Consultaties"], ["wetgeving", "Wetsvoorstellen"], ["amendementen", "Amendementen"], ["amvbs", "AMvB's en regelingen", "AMvB's"]] },
     { naam: "Vanuit het kabinet", paginas: [["kabinetsplannen", "Kabinetsplannen"], ["begrotingen", "Begrotingen"], ["brieven", "Kamerbrieven"], ["toezeggingen", "Toezeggingen"], ["woo", "Woo-besluiten"]] },
-    { naam: "Vanuit de Kamer", paginas: [["vragen", "Kamervragen"], ["verzoeken", "Commissievragen"], ["initiatiefnotas", "Initiatiefnota's"], ["kamerleden", "Kamerleden"]] },
+    { naam: "Vanuit de Kamer", paginas: [["moties", "Moties"], ["vragen", "Kamervragen"], ["verzoeken", "Commissievragen"], ["initiatiefnotas", "Initiatiefnota's"], ["kamerleden", "Kamerleden"]] },
     // Debatten en Gesprekken staan niet in het menu (Tobias, 12 dec 2026): #debatten en #gesprekken blijven bereikbaar tot ze in Agenda, Geweest opgaan
-    { naam: "Achtergrond en inbreng", paginas: [["eu-wetgeving", "EU-wetgeving"], ["rechtspraak", "Rechtspraak"], ["rapporten", "Rapporten"], ["positionpapers", "Position papers"], ["petities", "Petities"]] },
+    { naam: "Achtergrond en inbreng", paginas: [["rechtspraak", "Rechtspraak"], ["rapporten", "Rapporten"], ["positionpapers", "Position papers"], ["petities", "Petities"]] },
   ];
   const kolomVan = (sleutel) => KOLOMMEN.find((k) => k.paginas.some(([r]) => r === sleutel));
   // Een pagina van een kolom (KOLOMMEN): de titel is de naam van de kolom, de schakelaar met zijn pagina's als tabs staat op de titelrij. Alle tabs van de kolom staan er altijd, ook als ze leeg zijn;

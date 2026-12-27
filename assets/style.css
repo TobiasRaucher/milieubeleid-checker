@@ -175,22 +175,25 @@ nav.tabs > a.active, .tab-menu.active .tab-knop { color: var(--accent); font-wei
 nav.tabs:not(.glij) > a.active { background: var(--card); }
 /* Uitzondering op "geen breedte animeren": de aanduiding staat los van de opmaak (absolute positie), dus het kost niets. Zie DESIGN.md. */
 .tab-glij { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: var(--r-control); background: var(--card); opacity: 0; pointer-events: none; will-change: transform; transition: transform var(--d-lang) var(--ease), width var(--d-lang) var(--ease), opacity var(--d-kort) var(--ease); }
-/* Documenten: een tab met een menu in drie kolommen, per vraag (11 dec 2026) (hover, klik of pijl omlaag; Escape sluit) */
-.tab-menu { position: static; } /* het menu hangt onder de tabbalk (nav.tabs) met zijn linkerrand op de eerste tab: vier kolommen zijn te breed om op Documenten te beginnen (13 dec 2026) */
+/* Documenten: een tab met een lijst in vier kolommen (hover, klik of pijl omlaag; Escape sluit) */
 .tab-knop .chev { vertical-align: 0; color: inherit; transition: transform var(--d-lang) var(--ease); }
-.tab-lijst { position: absolute; z-index: 2; top: calc(100% + 8px); left: 0; width: max-content; display: grid; grid-template-columns: repeat(4, max-content); gap: 8px 16px; align-items: start; padding: 8px; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-card); box-shadow: var(--schaduw-3); transform-origin: top left; opacity: 0; visibility: hidden; transform: translateY(-4px) scale(0.98); transition: opacity var(--d-kort) var(--ease), transform var(--d-kort) var(--ease), visibility 0s linear var(--d-kort); }
-@media (max-width: 959px) { .tab-lijst { grid-template-columns: repeat(2, max-content); } } /* vier kolommen (817) passen dan niet, en ook een dicht menu maakt de pagina breder (22 dec 2026) */
-.tab-lijst::before { content: ""; position: absolute; left: 0; right: 0; top: -16px; height: 16px; } /* brug: hover valt niet weg tussen knop en menu */
-.tab-menu:is(:hover:not(.dicht), .open) .tab-lijst, .ov-doc.open .tab-lijst, .tab-lijst:focus-within { opacity: 1; visibility: visible; transform: none; transition: opacity var(--d-kort) var(--ease), transform var(--d-kort) var(--ease), visibility 0s; }
+/* de lijst is geen los vak: het groen van de kopbalk (of van het vlak op Overzicht) wordt langer, over de volle breedte, met de kolommen in de breedte van de pagina (Tobias) */
+.tab-lijst { position: fixed; z-index: 2; top: var(--kop-h); left: max(var(--marge), calc(50% - var(--breedte) / 2 + var(--marge))); right: max(var(--marge), calc(50% - var(--breedte) / 2 + var(--marge))); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-24) var(--s-32); align-items: start; padding: var(--s-24) 0 var(--s-32); background: var(--accent); color: var(--card);
+  border-image: linear-gradient(var(--accent) 0 0) fill 0 / 0 / 1px 100vw 0; /* zoals .ov-top; 1 erboven tegen een kier */
+  visibility: hidden; clip-path: inset(-16px -100vw 100%); transition: clip-path var(--d-kort) var(--ease), visibility 0s linear var(--d-kort); } /* clip-path: het groen schuift open van boven naar beneden */
+@media (max-width: 1159px) { .tab-lijst { column-gap: var(--s-16); } }
+@media (max-width: 1023px) { .tab-lijst { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.tab-lijst::before { content: ""; position: absolute; left: 0; right: 0; top: -16px; height: 16px; } /* brug: hover valt niet weg tussen knop en lijst */
+.tab-menu:is(:hover:not(.dicht), .open) .tab-lijst, .ov-doc.open .tab-lijst, .tab-lijst:focus-within { visibility: visible; clip-path: inset(-16px -100vw 0); transition: clip-path var(--d-menu) var(--ease), visibility 0s; }
 .tab-menu:is(:hover:not(.dicht), .open) .chev { transform: rotate(180deg); }
 .tab-menu:hover:not(.dicht, .open) :is(.tab-lijst, .chev) { transition-delay: 100ms; } /* alleen openen bij aanwijzen wacht even: langs het menu bewegen opent het niet (Tobias, 19 nov 2026) */
-/* vier kolommen naast elkaar, kop klein en grijs, daaronder al zijn pagina's; geen vakjes (Tobias, 11 dec 2026, batch 8; kolommen 13 dec 2026) */
 .tab-kolom { min-width: 0; }
-.tab-groepkop { margin: 0; padding: 4px 16px; font-size: var(--t-13); font-weight: 600; line-height: 20px; color: var(--muted); white-space: nowrap; }
-.tab-lijst a { display: flex; align-items: center; min-height: var(--h-klein); padding: 4px 16px; font-size: var(--t-20); letter-spacing: var(--sp-20); font-weight: 500; line-height: 28px; color: var(--ink); text-decoration: none; transition: background-color var(--d-kort) var(--ease), color var(--d-kort) var(--ease); }
-.tab-lijst a[aria-current] { box-shadow: inset 4px 0 var(--accent); font-weight: 600; }
-.tab-lijst a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
-.tab-lijst a:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.tab-groepkop { margin: 0; padding: 4px 16px; font-size: var(--t-13); font-weight: 600; line-height: 20px; color: var(--muted); white-space: nowrap; } /* ook in een filtermenu */
+.tab-kolom .tab-groepkop { margin-bottom: 8px; padding: 0 0 8px; font-size: var(--t-20); letter-spacing: var(--sp-20); line-height: 28px; color: inherit; box-shadow: inset 0 -2px var(--line-op-accent); }
+.tab-lijst a { display: block; padding: 4px 0; border-radius: var(--r-binnen); font-size: var(--t-16); font-weight: 500; line-height: 24px; color: inherit; text-decoration: none; text-underline-offset: 4px; }
+.tab-lijst a:hover { text-decoration: underline; }
+.tab-lijst a[aria-current] { font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; }
+.tab-lijst a:focus-visible { outline-color: var(--card); }
 
 /* Zoeken in de kop: altijd zichtbaar, zoekt in de hele site */
 /* het zoekveld is even hoog als de tabs (36) en vult de rest van de balk; "Bijgewerkt" staat in de voet (Tobias, 22 dec 2026) */
@@ -249,7 +252,8 @@ h3.groepkop { display: flex; align-items: center; gap: 8px; margin: 48px 0 16px;
 .toets:hover .dop > i { background: var(--accent-hover); }
 .toets:active .dop, .ov-doc.open .dop { transform: translateY(calc(var(--dik) - 2px)); }
 .ov-doc.open .dop > i .ico { transform: rotate(180deg); }
-.ov-doc .tab-lijst { left: auto; right: 0; transform-origin: top right; }
+.ov-weg > .ov-doc { position: static; } /* de lijst hangt onder het hele groene vlak (.ov-top), niet onder de knop */
+.ov-doc .tab-lijst { position: absolute; top: 100%; left: 0; right: 0; padding-top: var(--s-8); }
 .ov-doc .tab-lijst::before { content: none; } /* opent alleen met een klik, dus geen brug over de knop */
 .mi-sectie { margin-top: var(--ruimte-kop); }
 
@@ -368,7 +372,7 @@ button.tchip[aria-pressed="true"] { background: var(--accent); border-color: var
 .kopbalk > .werkbalk { flex: 1 1 240px; max-width: 100%; margin: 24px 0 0 auto; }
 .kopbalk:has(> .kop > h1 + p):not(:has(> .kopschakelaar)) { align-items: flex-start; } /* met een ondertitel (Kamerdossiers) blijft het zoekveld op de rij van de titel: onderkant 40 onder de bovenkant van de h1, zoals overal */
 .kopbalk:has(> .kop > h1 + p):not(:has(> .kopschakelaar)) > .werkbalk { margin-top: calc(var(--ruimte-boven) + var(--s-4)); }
-.kopbalk > .werkbalk input[type=search] { width: auto; flex: 1 1 240px; max-width: 440px; } /* het zoekveld krimpt tot 240 voordat de werkbalk afbreekt (13 dec 2026: Wetgevingsproces heeft vijf tabs) */
+.kopbalk > .werkbalk input[type=search] { width: auto; flex: 1 1 240px; max-width: 440px; } /* het zoekveld krimpt tot 240 voordat de werkbalk afbreekt */
 .kopbalk:has(> #agendaknoppen) > .werkbalk { flex-basis: 688px; } /* Agenda: de filters met een aantal erin plus het zoekveld van 240; past dat niet naast de schakelaar, dan staat de hele werkbalk eronder, ook zonder filters, zodat er niets verspringt als je er een kiest */
 .kopbalk > .kop:has(~ .kopschakelaar) { flex-basis: 100%; }
 .kopbalk > .kopschakelaar { flex: 0 1 auto; min-width: 0; margin-top: var(--ruimte-kop); } /* themapagina: de schakelaar op een eigen rij onder de titel, het zoekveld rechts op die rij (Tobias, 11 dec 2026) */
@@ -1092,7 +1096,7 @@ details.thematermen > p.termen { color: var(--ink); }
 @keyframes uitgang { to { opacity: 0; } }
 /* Nieuwe pagina: één korte binnenkomst, alleen bij wisselen van tab */
 /* op Overzicht alleen de inhoud: het groene vlak blijft staan, anders flitst het wit */
-#view.binnenkomst:not(:has(> .ov-top)), .binnenkomst > .ov-top > *, .binnenkomst > .ov-top ~ .ov-onder { animation: binnenkomst var(--d-lang) var(--ease) both; }
+#view.binnenkomst:not(:has(> .ov-top)), .binnenkomst > .ov-top > *, .binnenkomst > .ov-top ~ .ov-onder { animation: binnenkomst var(--d-lang) var(--ease) backwards; } /* backwards: na afloop geen transform meer, anders hangt de lijst van Documenten onder de knoppen */
 /* focus met Tab: niet achter wat bovenaan blijft staan (kopbalk, tabelkop en maandkop of weekkop); :where, dus een eigen scroll-margin gaat voor */
 :where(#view :is(a, button, input, summary)) { scroll-margin-top: calc(var(--kop-h) + var(--h-control) + var(--s-48)); }
 :target, .debat, .tl-dag, .card[id] { scroll-margin-top: calc(var(--kop-h) + 16px); }
@@ -1107,7 +1111,7 @@ details.thematermen > p.termen { color: var(--ink); }
   .toets .dop { transform: none !important; }
   .dop > i .ico { transition: none; }
   .tab-glij { transition: opacity var(--d-kort) var(--ease); }
-  .tab-lijst, .tab-menu:is(:hover, .open) .tab-lijst, .ov-doc.open .tab-lijst, .tab-lijst:focus-within { transform: none; }
+  .tab-lijst { clip-path: none !important; }
   form.zoek { transition: none; }
   .naarboven, .naarboven.zichtbaar { transform: none; transition: opacity var(--d-kort) var(--ease), visibility 0s; }
   dialog.docview, dialog.docview[open] { transform: none !important; }

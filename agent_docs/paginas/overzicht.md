@@ -6,7 +6,7 @@ Geldt naast `assets/CLAUDE.md` (kop, tabelpatroon, documentweergave, adressen) e
 
 - Volgorde: bovenaan een groen vlak (`.ov-top`) met links `OV_INTRO` (de `h1` van de pagina op twee regels, "Nederlandse" begint de tweede, en één alinea zonder links; tekst van Tobias, 26 dec 2026, niet
   herschrijven zonder te vragen) en rechts drie even grote knoppen onder elkaar, Agenda, Onderwerpen en Documenten, met elk een korte uitleg (`OV_WEG`; Tobias), daaronder Net binnen (breed, links) en Komt eraan (smal, rechts) met dezelfde onderrand (`ovOnder()`).
-  Documenten opent met een klik dezelfde lijst als in de kop (`docKolommen()`, `bindMenu()`), niet bij aanwijzen: je komt er vaak langs. De knoppen zie je indrukken (`dop()`, `.toets`; DESIGN.md, Motion); Documenten blijft ingedrukt zolang de lijst open is.
+  Documenten opent met een klik dezelfde lijst als in de kop (`docKolommen()`, `bindMenu()`): het groene vlak wordt langer (Tobias). Niet bij aanwijzen: je komt er vaak langs. De knoppen zie je indrukken (`dop()`, `.toets`; DESIGN.md, Motion); Documenten blijft ingedrukt zolang de lijst open is.
 - Het menu in de kop is verborgen zolang er iets van het groene vlak onder de kop zichtbaar is en komt pas als het hele vlak voorbij is (Tobias): klasse `opening` op `<html>`, `zetOpening()` in `app.js`;
   een regel script bovenin `index.html` zet hem al voor het laden, anders licht het menu even op.
 - De kleine grafiek "Hoe staan we ervoor?" staat niet meer op Overzicht (Tobias); de volledige staat op `#uitstoot` (`uitstoot()` in `app.js`, `milieu.js`; zie `agent_docs/uitstoot-grafiek.md`), voorlopig bereikbaar via de footer tot Tobias een andere plek kiest.
