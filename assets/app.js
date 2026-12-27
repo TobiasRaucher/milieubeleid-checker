@@ -424,7 +424,7 @@
       </div>`, bind: () => { bind(); bindKomt(begin); } };
   }
   const OV_INTRO = `<header><h1 class="ov-lead">Volg, begrijp en beïnvloed het <br>Nederlandse milieubeleid.</h1>
-      <div class="ov-uitleg">Milieuradar presenteert overzichtelijk de open data van de Tweede Kamer, de Eerste Kamer en de Europese Unie. Zo:
+      <div class="ov-uitleg">Milieuradar presenteert overzichtelijk de open data van de Tweede Kamer, de&nbsp;Eerste&nbsp;Kamer en de Europese Unie. Zo:
         <ul><li>zie je wat er speelt;</li><li>begrijp je het debat beter;</li><li>weet je wanneer je invloed kunt uitoefenen.</li></ul></div></header>`;
   // een knop die je ziet indrukken (Tobias): .toets blijft staan met de dikke rand, alleen het witte vlak erin (.dop) beweegt
   const dop = (naam, uitleg, icoon = "pijlrechts") => `<span class="dop"><b>${naam}</b><span>${uitleg}</span><i>${ico(icoon)}</i></span>`;
