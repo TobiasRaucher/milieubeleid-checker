@@ -41,7 +41,7 @@ Raakt een wijziging meer pagina's, lees ze dan allemaal. Nieuwe afspraken over e
 - Op alle documentpagina's is Documenten actief en heeft de menuregel `aria-current` (`route()`).
 - Alle knoppen, filters, schakelaars en zoekvelden zijn 36 hoog met tekst 16 (`--h-klein`, sinds 22 dec 2026; DESIGN.md, "Controls"); er is één `.schakelaar`, van losse knoppen. Wat je indrukt heeft onderaan een dikke rand en zakt; gekozen of open blijft ingedrukt (Tobias; één blok in `style.css` met `--dik` en `--zak`, dat kijkt naar `aria-pressed`, `aria-current` en `aria-expanded`: zet die dus altijd).
 - Elke AI-samenvatting (Agenda, Debatten) heeft `samStempel(d)` (kern.js) direct boven de tekst.
-- Tab-aanduiding glijdt mee (`.tab-glij`, `zetGlij()`). `--kop-h` wordt door app.js gezet (tabelkop blijft onder de kop staan).
+- De tabs en Zoeken in de kop zijn dezelfde knoppen die je ziet indrukken, met omgekeerde kleuren (`.tab-knop`; Tobias); de pagina waar je bent is wit en ingedrukt. `--kop-h` wordt door app.js gezet (tabelkop blijft onder de kop staan).
 - Een klik op een tab begint bovenaan; terug/vooruit herstelt de scrollpositie. Knop "terug naar boven", laadskelet in
   `index.html`, foutmelding als de data niet laadt. Een onbekend adres toont "Pagina niet gevonden" (`NIET_GEVONDEN` in app.js, 22 dec 2026). Lijsttitels (`.ltitel`) in inkt met onderstreping bij aanwijzen.
 

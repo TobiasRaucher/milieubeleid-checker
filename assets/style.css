@@ -86,7 +86,7 @@
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --d-kort: 150ms;               /* aanwijzen, indrukken, wisselen */
   --d-menu: 200ms;               /* menu's, tooltips */
-  --d-lang: 320ms;               /* binnenkomen, uitklappen, tab-aanduiding */
+  --d-lang: 320ms;               /* binnenkomen, uitklappen */
 
   /* Pijltje voor keuzelijsten en uitklappers (één bron, overal gebruikt) */
   --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2300452a' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
@@ -135,7 +135,7 @@ header.top { position: sticky; top: 0; z-index: 5; background: var(--accent); co
 /* schaduw onder de kop, pas na scrollen */
 @keyframes kop-schaduw { from { box-shadow: none; } to { box-shadow: var(--schaduw-2); } }
 header.top { animation: kop-schaduw linear both; animation-timeline: scroll(root); animation-range: 0 8px; }
-:is(.merk, nav.tabs > a, .tab-knop):focus-visible { outline-color: var(--card); }
+:is(.merk, .tab-knop):focus-visible { outline-color: var(--card); }
 header.top .wrap { display: flex; align-items: center; align-content: center; gap: 8px 24px; min-height: 72px; /* logo 48 met 12 erboven en eronder (Tobias); alles op het midden */ }
 .merk { display: inline-flex; align-items: center; gap: 16px; text-decoration: none; color: var(--ink); border-radius: var(--r-control); }
 .merk:hover { color: var(--ink); }
@@ -166,15 +166,13 @@ header.top .wrap { display: flex; align-items: center; align-content: center; ga
 .opening nav.tabs { opacity: 0; visibility: hidden; pointer-events: none; }
 @media (max-width: 959px) { header.top .wrap { flex-wrap: wrap; padding-top: 8px; padding-bottom: 8px; } }
 
-/* Hoofdnavigatie: zelfde ronding als het zoekveld; tabs 36 hoog, zoals het zoekveld */
-nav.tabs { position: relative; display: flex; flex: none; margin-left: auto; gap: 4px; border-radius: var(--r-control); overflow: visible; transition: opacity var(--d-menu) var(--ease), visibility var(--d-menu); }
-nav.tabs > a, .tab-knop { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 4px; min-height: var(--h-klein); padding: 0 16px; border: 0; border-radius: var(--r-control); background: transparent; font: inherit; font-size: var(--t-20); letter-spacing: var(--sp-20); line-height: 1; text-decoration: none; color: var(--card); white-space: nowrap; cursor: pointer; transition: color var(--d-kort) var(--ease), background-color var(--d-kort) var(--ease), transform var(--d-kort) var(--ease); }
-@media (max-width: 1159px) { nav.tabs > a, .tab-knop { padding: 0 8px; } }
-nav.tabs > a:hover:not(.active), .tab-menu:not(.active) .tab-knop:hover { background: var(--accent-hover); }
-nav.tabs > a.active, .tab-menu.active .tab-knop { color: var(--accent); font-weight: 500; }
-nav.tabs:not(.glij) > a.active { background: var(--card); }
-/* Uitzondering op "geen breedte animeren": de aanduiding staat los van de opmaak (absolute positie), dus het kost niets. Zie DESIGN.md. */
-.tab-glij { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: var(--r-control); background: var(--card); opacity: 0; pointer-events: none; will-change: transform; transition: transform var(--d-lang) var(--ease), width var(--d-lang) var(--ease), opacity var(--d-kort) var(--ease); }
+/* Hoofdnavigatie: dezelfde knoppen die je ziet indrukken als op de pagina (zie --dik en --zak), op het groen omgekeerd: groen met een witte rand, de pagina waar je bent wit en ingedrukt (Tobias) */
+nav.tabs { position: relative; display: flex; flex: none; margin-left: auto; gap: var(--s-8); transition: opacity var(--d-menu) var(--ease), visibility var(--d-menu); }
+header.top .tab-knop { --rand: var(--card); gap: var(--s-4); border-color: var(--card); background: var(--accent); color: var(--card); font-size: var(--t-20); letter-spacing: var(--sp-20); line-height: 1; white-space: nowrap; }
+@media (max-width: 1159px) { header.top .tab-knop { padding: 0 8px; } }
+header.top .tab-knop:hover { background: var(--accent-hover); }
+header.top .tab-menu.active > .tab-knop { --zak: calc(var(--dik) - 1px); }
+header.top :is(.tab-knop.active, .tab-menu.active > .tab-knop, .zoekknop[aria-expanded="true"]) { --rand: var(--ink); background: var(--card); color: var(--accent); }
 /* Documenten: een tab met een lijst in vier kolommen (hover, klik of pijl omlaag; Escape sluit) */
 .tab-knop .chev { vertical-align: 0; color: inherit; transition: transform var(--d-lang) var(--ease); }
 /* de lijst is geen los vak: het groen van de kopbalk (of van het vlak op Overzicht) wordt langer, over de volle breedte, met de kolommen in de breedte van de pagina (Tobias) */
@@ -196,8 +194,6 @@ nav.tabs:not(.glij) > a.active { background: var(--card); }
 .tab-lijst a:focus-visible { outline-color: var(--card); }
 
 /* Zoeken in de hele site (Tobias): een knop in de kop; het veld staat in het groen eronder, dat langer wordt zoals bij Documenten (.open). Op de zoekpagina staat het altijd open (.vast) */
-.zoekknop[aria-expanded="true"] { background: var(--card); color: var(--accent); }
-.zoekknop:not([aria-expanded="true"]):hover { background: var(--accent-hover); }
 .zoekknop .ico { width: 20px; height: 20px; }
 .zoekknop > .ico > path, .zoekknop[aria-expanded="true"] > .ico > g { display: none; } /* open: een kruisje */
 .zoekknop[aria-expanded="true"] > .ico > path { display: inline; }
@@ -339,10 +335,10 @@ button.tchip[aria-pressed="true"] { background: var(--accent); border-color: var
 /* ===================== Bediening ===================== */
 /* alles wat je indrukt (Tobias, 27 dec 2026): wit met een bosgroene lijn en onderaan een dikke rand (--dik); --zak is hoe ver het vlak omlaag staat:
    aanwijzen 1 omhoog, indrukken, open of gekozen omlaag tot 1 van de rand overblijft. Vlak, rand en ondermarge samen zijn --h-klein of --h-chip; ::before houdt de muis vast als het vlak beweegt */
-:is(.knop, .chip, .facet > summary, .schakelaar > :is(a, button)) { --dik: var(--s-4); --zak: 0px; --rand: var(--accent); position: relative; display: inline-flex; align-items: center; gap: var(--s-8); min-height: calc(var(--h-klein) - var(--dik)); margin-bottom: var(--dik); padding: 0 var(--s-16); border: 1px solid var(--accent); border-radius: var(--r-control); background: var(--card); box-shadow: 0 calc(var(--dik) - var(--zak)) 0 var(--rand); color: var(--accent); font: inherit; font-size: var(--t-16); line-height: 24px; font-weight: 500; text-decoration: none; cursor: pointer; transform: translateY(var(--zak)); transition: background-color var(--d-kort) var(--ease), color var(--d-kort) var(--ease), box-shadow var(--d-kort) var(--ease), transform var(--d-kort) var(--ease); }
-:is(.knop, .chip, .facet > summary, .schakelaar > :is(a, button))::before { content: ""; position: absolute; inset: calc(-1 * var(--dik)) 0 calc(-1 * var(--dik) - 1px); }
-:is(.knop, .chip, .facet > summary, .schakelaar > :is(a, button)):hover:not(:disabled) { --zak: -1px; }
-:is(.knop, .chip, .facet > summary, .schakelaar > :is(a, button)):is(:active:not(:disabled), [aria-expanded="true"], [aria-pressed="true"], [aria-current="page"], [open] > summary) { --zak: calc(var(--dik) - 1px); }
+:is(.knop, .tab-knop, .chip, .facet > summary, .schakelaar > :is(a, button)) { --dik: var(--s-4); --zak: 0px; --rand: var(--accent); position: relative; display: inline-flex; align-items: center; gap: var(--s-8); min-height: calc(var(--h-klein) - var(--dik)); margin-bottom: var(--dik); padding: 0 var(--s-16); border: 1px solid var(--accent); border-radius: var(--r-control); background: var(--card); box-shadow: 0 calc(var(--dik) - var(--zak)) 0 var(--rand); color: var(--accent); font: inherit; font-size: var(--t-16); line-height: 24px; font-weight: 500; text-decoration: none; cursor: pointer; transform: translateY(var(--zak)); transition: background-color var(--d-kort) var(--ease), color var(--d-kort) var(--ease), box-shadow var(--d-kort) var(--ease), transform var(--d-kort) var(--ease); }
+:is(.knop, .tab-knop, .chip, .facet > summary, .schakelaar > :is(a, button))::before { content: ""; position: absolute; inset: calc(-1 * var(--dik)) 0 calc(-1 * var(--dik) - 1px); }
+:is(.knop, .tab-knop, .chip, .facet > summary, .schakelaar > :is(a, button)):hover:not(:disabled) { --zak: -1px; }
+:is(.knop, .tab-knop, .chip, .facet > summary, .schakelaar > :is(a, button)):is(:active:not(:disabled), [aria-expanded="true"], [aria-pressed="true"], [aria-current="page"], [open] > summary) { --zak: calc(var(--dik) - 1px); }
 /* bosgroen gevuld: de ene hoofdactie, de gekozen stand, een filter in gebruik */
 .knop:not(.licht, .toggle), :is(.chip, .schakelaar > :is(a, button)):is([aria-pressed="true"], [aria-current="page"]), .facet > summary:has(.facet-n) { --rand: var(--ink); background: var(--accent); color: var(--card); }
 .knop:not(.licht, .toggle):hover { background: var(--accent-hover); }
@@ -1099,7 +1095,7 @@ details.thematermen > p.termen { color: var(--ink); }
 
 /* ===================== Beweging ===================== */
 /* Directe feedback bij indrukken: een kleine schaal omlaag; knoppen met een dikke rand zakken (zie --zak) */
-:is(button:not(:disabled, .toets, .knop, .chip, .naarboven, .schakelaar > *), nav.tabs a, .tab-knop, .kopf .facet > summary:not(:has(.facet-n)), .facet-menu label, .zsug-optie, a.tchip):active { transform: scale(0.97); transition-duration: var(--d-kort); }
+:is(button:not(:disabled, .toets, .knop, .tab-knop, .chip, .naarboven, .schakelaar > *), .tab-lijst a, .kopf .facet > summary:not(:has(.facet-n)), .facet-menu label, .zsug-optie, a.tchip):active { transform: scale(0.97); transition-duration: var(--d-kort); }
 @keyframes menu-in { from { opacity: 0; transform: translateY(-4px) scale(0.98); } to { opacity: 1; transform: none; } }
 @keyframes binnenkomst { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 @keyframes vervaag { from { opacity: 0; } to { opacity: 1; } }
@@ -1117,13 +1113,12 @@ details.thematermen > p.termen { color: var(--ink); }
 /* Toegankelijkheid */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
-  :is(button:not(:disabled, .toets, .knop, .chip, .naarboven, .schakelaar > *), nav.tabs a, .tab-knop, .kopf .facet > summary:not(:has(.facet-n)), .facet-menu label, .zsug-optie, a.tchip):active { transform: none; }
-  :is(.knop, .chip, .facet > summary, .schakelaar > :is(a, button)) { transition: none; } /* ingedrukt en gekozen blijven te zien, zonder beweging */
+  :is(button:not(:disabled, .toets, .knop, .tab-knop, .chip, .naarboven, .schakelaar > *), .tab-lijst a, .kopf .facet > summary:not(:has(.facet-n)), .facet-menu label, .zsug-optie, a.tchip):active { transform: none; }
+  :is(.knop, .tab-knop, .chip, .facet > summary, .schakelaar > :is(a, button)) { transition: none; } /* ingedrukt en gekozen blijven te zien, zonder beweging */
   .debat .body-wrap, .debat.open .body-wrap, .klap .body-wrap, .klap.open .body-wrap, .skiplink { transition: none; }
   .klapknop .ico, .uitklap .ico, .facet > summary::after, .debat .toggle .pijltje, details.meer > summary::after { transition: none; }
   .toets .dop { transform: none !important; }
   .dop > i .ico { transition: none; }
-  .tab-glij { transition: opacity var(--d-kort) var(--ease); }
   .tab-lijst { clip-path: none !important; }
   form.zoek { clip-path: none !important; }
   .naarboven, .naarboven.zichtbaar { transform: none; transition: opacity var(--d-kort) var(--ease), visibility 0s; }
@@ -1136,7 +1131,6 @@ details.thematermen > p.termen { color: var(--ink); }
 }
 @media (prefers-contrast: more) {
   :root { --line: rgba(14, 20, 17, 0.32); --line-sterk: rgba(14, 20, 17, 0.5); --muted: #46514b; }
-  .tab-glij { box-shadow: 0 0 0 1.5px var(--ink); }
 }
 
 /* Afdrukken: alleen de inhoud, alles uitgeklapt */

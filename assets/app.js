@@ -65,30 +65,7 @@
   }
 
 
-  /* ---------- Kop: glijdende tab-aanduiding, hoogte van de kop, randvervaging ---------- */
-  const NAV = $("nav.tabs");
-  const GLIJ = document.createElement("span");
-  GLIJ.className = "tab-glij"; GLIJ.setAttribute("aria-hidden", "true");
-  NAV.prepend(GLIJ); NAV.classList.add("glij");
-  let _glijGezet = false;
-  // De aanduiding beweegt via een CSS-overgang op transform: die start altijd vanaf de huidige stand, dus snel wisselen blijft vloeiend.
-  function zetGlij(animeer) {
-    const a = NAV.querySelector(":scope > a.active, :scope > .tab-menu.active");
-    if (!a) { GLIJ.style.opacity = "0"; return; }
-    const direct = !animeer || !_glijGezet || GLIJ.style.opacity === "0";
-    if (direct) GLIJ.style.transition = "none";
-    GLIJ.style.width = a.offsetWidth + "px";
-    GLIJ.style.transform = `translateX(${a.offsetLeft}px)`;
-    GLIJ.style.opacity = "1";
-    if (direct) { void GLIJ.offsetWidth; GLIJ.style.transition = ""; }
-    _glijGezet = true;
-    // actieve tab in beeld houden als de tabbalk zelf scrolt (telefoon)
-    if (NAV.scrollWidth > NAV.clientWidth + 1) {
-      const doel = a.offsetLeft - (NAV.clientWidth - a.offsetWidth) / 2;
-      NAV.scrollTo({ left: doel, behavior: animeer && !minderBeweging() ? "smooth" : "auto" });
-    }
-  }
-
+  /* ---------- Kop: menu, zoeken, hoogte van de kop ---------- */
   // de vier kolommen van Documenten, in de kop en onder de knop op Overzicht
   const docKolommen = (id) => KOLOMMEN.map((k, i) => `<div class="tab-kolom" role="group" aria-labelledby="${id}${i}"><p class="tab-groepkop" id="${id}${i}">${esc(k.naam)}</p>${k.paginas.map(([r, t]) => `<a href="#${r}" data-sub="${r}">${esc(t)}</a>`).join("")}</div>`).join("");
   $("#docmenu").innerHTML = docKolommen("kol");
@@ -139,8 +116,8 @@
     document.documentElement.style.setProperty("--kop-h", (vast ? k.offsetHeight : 0) + "px");
   }
   let _rsz = null;
-  window.addEventListener("resize", () => { zetGlij(false); clearTimeout(_rsz); _rsz = setTimeout(() => { zetKopHoogte(); zetOpening(); if (window.MRMilieu) MRMilieu.herteken(); }, 80); });
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { zetKopHoogte(); zetGlij(false); });
+  window.addEventListener("resize", () => { clearTimeout(_rsz); _rsz = setTimeout(() => { zetKopHoogte(); zetOpening(); if (window.MRMilieu) MRMilieu.herteken(); }, 80); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { zetKopHoogte(); });
 
   // Terug naar boven: verschijnt pas na flink scrollen
   const BOVEN = $("#naarboven");
@@ -270,7 +247,7 @@
     // eerste bezoek aan Overzicht na een andere pagina: het radarsignaal speelt nog één keer (bij het laden speelt het vanzelf)
     if (tab === "overzicht" && !_overzichtGezien) { _overzichtGezien = true; if (!eerste) { const w = $(".wm-radar"); w.replaceWith(w.cloneNode(true)); } }
     _vorigeTab = tab;
-    zetKopHoogte(); zetGlij(!eerste);
+    zetKopHoogte();
     // lijst en detail zijn aparte pagina's binnen dezelfde tab, dus ook daartussen bovenaan beginnen (of herstellen bij terug/vooruit);
     // de Agenda niet: daar springt #agenda/<id> zelf naar die vergadering
     const andereSub = pagina.eigenPad && tab !== "agenda" && pad !== _vorigPad && !eerste;
