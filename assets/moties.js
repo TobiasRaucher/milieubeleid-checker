@@ -15,9 +15,9 @@
   // uitslag (of de stemmingsdatum) met daaronder de stemverhouding in zetels
   const uitslagCel = (z) => { const t = z.stemtelling, v = window.MRRegels.vervaltAangehouden(z, S.data.recessen?.recessen); const nw = vervangenDoor(z); return `${stemStatus(z.nummer, z.uitslag) || uitslagPill(z.uitslag)}${nw ? `<span class="cel-staart">door ${versieLink(nw)}</span>` : ""}${t && t.voor + t.tegen ? `<span class="cel-staart">Voor ${nl(t.voor)} / Tegen ${nl(t.tegen)}</span>` : ""}${v >= VANDAAG ? `<span class="cel-staart" title="Een aangehouden motie vervalt als er twaalf weken na het aanhouden niet over is gestemd (Reglement van Orde, art. 8.23); valt dat in een reces, dan de eerste dag erna">vervalt ${fmtKort(v)}</span>` : ""}`; };
   // Kamerbrieven na de stemming (vervolgStand() in regels.js). Nooit "niet uitgevoerd": een motie kan zonder brief zijn uitgevoerd
-  const vervolgCel = (z) => { const v = vervolgStand(z, VANDAAG); return v ? `${esc(v)}${z.vervolg.length ? `<span class="cel-staart">${fmtKort(z.vervolg[0].datum)}${z.vervolg.length > 1 ? ` +${z.vervolg.length - 1}` : ""}</span>` : ""}` : leegCel(z.uitslag !== "aangenomen" ? "Niet aangenomen" : z.vervolg ? "Nog geen brief, minder dan 90 dagen na de stemming" : "Nog niet opgehaald"); };
+  const vervolgCel = (z) => { const v = vervolgStand(z, VANDAAG); return v ? `${esc(v)}${z.vervolg.length ? `<span class="cel-staart">${fmtKort(z.vervolg[0].datum)}${z.vervolg.length > 1 ? ` +${z.vervolg.length - 1}` : ""}</span>` : ""}` : leegCel(z.uitslag !== "aangenomen" ? "Alleen bij aangenomen moties" : z.vervolg ? "Nog geen brief, minder dan 90 dagen na de stemming" : "Nog niet opgehaald"); };
   const VERVOLG_FILTER = { label: "Vervolg", csv: (z) => vervolgStand(z, VANDAAG), waarden: (z) => { const v = vervolgStand(z, VANDAAG); return !v ? [] : v === VERVOLG[2] ? VERVOLG.slice(1) : [v]; }, orde: opVolgorde(VERVOLG), tekst: (v) => esc(v) };
-  const UITSLAG_ORDE = ["aangenomen", "in behandeling", "aangehouden", "verworpen", "ingetrokken", "vervallen", "vervangen"];
+  const UITSLAG_ORDE = ["aangenomen", "overgenomen", "in behandeling", "aangehouden", "verworpen", "ingetrokken", "vervallen", "vervangen"];
   function motieDef(tab) {
     const soort = SOORT_VAN_TAB[tab], metVervolg = tab === "moties";
     return {
@@ -70,7 +70,8 @@
   // stemverhouding in zetels met een balk (voor groen, tegen rood), dan twee kolommen: voor links, tegen rechts, fracties op alfabet (gelijk gewicht)
   function stemmingBlok(z) {
     const b = [...z.besluiten].reverse().find((x) => x.stemmen.length), t = z.stemtelling;
-    if (!b || !t) return S.regels.stemStand(z, VANDAAG).dag ? "" : `<p class="muted">Nog niet gestemd</p>`;
+    const st = S.regels.stemStand(z, VANDAAG);
+    if (!b || !t) return st.uitslag || st.dag ? "" : `<p class="muted">Nog niet gestemd</p>`;
     // per fractie de zetels per stem; bij een hoofdelijke stemming staat elk Kamerlid apart, en een fractie kan verdeeld stemmen
     const per = new Map();
     for (const st of b.stemmen) {
@@ -131,7 +132,8 @@
     if (bij?.opSite) uit.push(`Ingediend bij ${vlink(bij.act)}${bij.cd ? ` (bij ${vlink(bij.cd)})` : ""}`);
     // een vergadering die niet op de site staat: naar tweedekamer.nl; alleen een tekst (gewijzigde motie): zonder link
     else if (bij) uit.push(`Ingediend bij ${bij.act ? extLink(bij.act.tkLink, ingediendNaam(bij)) : esc(ingediendNaam(bij))}`);
-    if (st.dag && !z.stemtelling?.datum) { // de dag van een gehouden stemming staat al in de kolom Datum en in de kop van de pagina
+    // alleen zonder uitslag: de dag van een gehouden stemming staat al in de kolom Datum en in de kop; over een aangehouden, ingetrokken of overgenomen motie is niet gestemd
+    if (st.dag && !st.uitslag) {
       const tekst = `${st.gepland ? "Stemming gepland" : "Gestemd"} ${dagKort(st.dag)}`;
       // een geplande stemming staat op de Agenda: daarheen; een gehouden stemming staat in deze rij (Tobias, 11 dec 2026: links naar MilieuRadar, niet naar de Kamer)
       uit.push(st.gepland && st.dag >= VANDAAG ? `<a href="#agenda/s-${esc(st.dag)}">${esc(tekst)} (plenaire stemmingen)</a>` : esc(tekst));

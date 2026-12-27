@@ -53,7 +53,7 @@ def uitslag(besluiten):
         t = (b.get("tekst") or "").lower()
         for woord, label in [("aangenomen", "aangenomen"), ("verworpen", "verworpen"),
                              ("aangehouden", "aangehouden"), ("ingetrokken", "ingetrokken"),
-                             ("vervallen", "vervallen")]:
+                             ("vervallen", "vervallen"), ("overgenomen", "overgenomen")]:
             if t.startswith(woord) or f" {woord}" in t[:40]:
                 volgorde.append((b.get("datum") or "", label))
                 break

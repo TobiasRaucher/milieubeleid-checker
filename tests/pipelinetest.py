@@ -69,6 +69,7 @@ for _titel, _wel in {
 # uitslag: het laatste besluit met een uitkomst telt
 gelijk(zaken.uitslag([{"tekst": "Aangehouden.", "datum": "2026-10-01"}, {"tekst": "Verworpen.", "datum": "2026-11-17"}]), "verworpen", "uitslag")
 gelijk(zaken.uitslag([]), "in behandeling", "geen uitslag")
+gelijk(zaken.uitslag([{"tekst": "Overgenomen.", "datum": "2026-10-08"}]), "overgenomen", "uitslag: overgenomen door het kabinet")
 
 # stemming: de eerstvolgende geplande gaat voor, anders de laatst gehouden
 v = "2026-11-20"

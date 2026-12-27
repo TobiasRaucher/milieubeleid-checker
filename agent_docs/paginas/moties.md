@@ -19,6 +19,8 @@ Geldt naast `assets/CLAUDE.md` (kop, tabelpatroon, documentweergave, adressen) e
   `besluiten[].stemmen`; een fractie die voor én tegen stemde staat in beide met "(verdeeld)"; bij een hoofdelijke stemming telt elke regel als één zetel); "Hoort bij" (`hoortBij()`: wetsvoorstel op de site, "Ingediend bij" met link naar `#agenda/a-<nummer>` (bij een
   tweeminutendebat ook het commissiedebat); "Stemming gepland" met link naar de plenaire Stemmingen
   (`vergaderRegels()`), alle moties bij het Kamerstuk); zaak- en documentnummer als stempel onderaan.
+- Uitslag "Overgenomen" (open stip; Tobias): het kabinet nam de motie over, dus er komt geen stemming; de Datum is die van indienen. Alleen als de Kamer het als besluit noemt (`uitslag()` in de pipeline),
+  niet bij alleen de appreciatie "Overgenomen". Staat er een uitslag zonder stemming (overgenomen, aangehouden, ingetrokken), dan noemt "Hoort bij" geen stemdag en staat er geen "Nog niet gestemd".
 - Zonder uitslag heet het "Nog niet gestemd" (`uitslagPill()`, grijze stip; tot 2 dec 2026 "In behandeling").
 - Tekst (`tekstBlok()`/`tekstHtml()`): overwegingen in ink-2, het besluitende deel in inkt; bij een amendement eerst de
   Toelichting, de wijziging ingeklapt. `data/tk/teksten.json` wordt pas geladen als iemand een rij openklapt.

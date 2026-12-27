@@ -64,7 +64,7 @@ White carries the page, black is text and lines, forest is heads, action and "he
 
 - `--alarm` `#e5320f` red (lines, marks, borders; 4.4:1 on white, never as text) and `--alarm-tekst` `#c42300` (text, 5.9:1 on white). No red fill anywhere.
 - Red is used for: the tall bar of the logo, today and the next item on Agenda, the measured series in the emissions chart, the "Nieuw sinds" line, deadlines today, the red of the traffic light and tegen in the vote bar (`--bad`, Tobias). Never for selection, buttons, decoration, hover, body text or row backgrounds.
-- Status dots, a traffic light (Tobias): aangenomen/afgedaan/beantwoord `--good` `#00452a`, in behandeling/aangehouden/openstaand `--warning` `#f2b705` (yellow, 1.8:1 on white; Tobias; only ever a dot next to its word), verworpen `--bad` `#e5320f`, ingetrokken/vervallen and a motie or amendement without a vote ("Nog niet gestemd", Tobias) an open dot (white with a 2px `--muted` ring). The dot carries the color, the word carries the meaning; the word stays ink.
+- Status dots, a traffic light (Tobias): aangenomen/afgedaan/beantwoord `--good` `#00452a`, in behandeling/aangehouden/openstaand `--warning` `#f2b705` (yellow, 1.8:1 on white; Tobias; only ever a dot next to its word), verworpen `--bad` `#e5320f`, ingetrokken/vervallen/overgenomen and a motie or amendement without a vote ("Nog niet gestemd", Tobias) an open dot (white with a 2px `--muted` ring). The dot carries the color, the word carries the meaning; the word stays ink.
 - Themes have no color.
 
 ### Type
