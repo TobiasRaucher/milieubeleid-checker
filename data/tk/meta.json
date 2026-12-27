@@ -1,8 +1,8 @@
 {
- "bijgewerkt": "2026-12-25T22:23:43+00:00",
+ "bijgewerkt": "2026-12-27T15:08:33+00:00",
  "status": "ok",
- "volledigOp": "2026-12-25",
- "aantalZaken": 1761,
+ "volledigOp": "2026-12-27",
+ "aantalZaken": 1785,
  "aantalActiviteiten": 844,
  "aantalStukken": 2222,
  "aantalVerzoeken": 143,
@@ -22,7 +22,7 @@
   "verzoeken": 0
  },
  "teksten": {
-  "ob": 1511,
+  "ob": 1535,
   "pdf": 113
  },
  "fouten": [],

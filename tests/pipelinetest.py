@@ -170,8 +170,15 @@ gelijk(K([ap("Moties ingediend bij het tweeminutendebat X", "Stemmingen")]), {"t
 gelijk([K([]), K([ap("Moties ingediend tijdens het debat")])], [None, None], "ingediend bij: niets")
 # alleen agendapunten "Moties ingediend ...": een amendement dat is ingetrokken of een aangehouden motie bij de Regeling niet
 gelijk(K([ap("Ingetrokken amendement", "Plenair debat (wetgeving)"), ap("Opnieuw aanhouden moties", "Regeling van werkzaamheden")]), None, "ingediend bij: ander agendapunt")
-# gewijzigde motie: het origineel uit "(t.v.v. ...)", met of zonder toevoeging
-gelijk([zaken.TVV.search(t).groups() for t in ("over x (t.v.v. 37020-XIV-83)", "over y (t.v.v. 29383-412) ")], [("37020", "XIV", "83"), ("29383", None, "412")], "t.v.v.")
+# gewijzigde motie: het debat van de motie die ze vervangt, uit onze zaken of anders bij de Kamer gevraagd
+_oud_odata = zaken.odata
+zaken.odata = lambda entity, params, **k: [{"Agendapunt": [ap("Moties ingediend tijdens het debat", "Plenair debat", nr="A7")]}] if "'M8'" in params["$filter"] else []
+_tekst = {"tekst": "Moties ingediend bij X"}
+_mos = [{"nummer": "M1", "ingediendBij": {"Nummer": "A1"}}, {"nummer": "M2", "vervangt": "M1", "ingediendBij": _tekst}, {"nummer": "M3", "vervangt": "M8", "ingediendBij": _tekst},
+        {"nummer": "M4", "vervangt": "M9", "ingediendBij": _tekst}, {"nummer": "M5", "ingediendBij": _tekst}]
+zaken.origineel_debat(_mos)
+zaken.odata = _oud_odata
+gelijk([z["ingediendBij"].get("Nummer") for z in _mos], ["A1", "A1", "A7", None, None], "origineel_debat")
 gelijk(bron.tk_link("A1", False), "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=A1", "tk_link commissie")
 
 # status uit het onderwerp: de Kamer past de titel eerder aan dan de Status
@@ -186,6 +193,7 @@ zs = {"Z1": {"nummer": "Z1"}, "Z2": {"nummer": "Z2"}}
 st = [{"id": "D1", "zaak": "Z9", "soort": "Schriftelijke vragen"}, {"id": "D2", "zaak": "Z9", "soort": "Antwoord schriftelijke vragen"}, {"id": "D3", "zaak": "Z8", "soort": "Brief regering"}]
 uit = fetch_tk.relevantiepoort(zs, st, [], {"zaak:Z2", "stuk:D1"})
 gelijk([sorted(uit[0]), [x["id"] for x in uit[1]], uit[3]], [["Z1"], ["D3"], {"zaken": 1, "stukken": 2, "verzoeken": 0}], "relevantiepoort")
+gelijk(list(fetch_tk.relevantiepoort({"b": {"nummer": "B", "vervangt": "A"}, "c": {"nummer": "C"}}, [], [], {"zaak:A"})[0]), ["c"], "relevantiepoort: ook de gewijzigde versie")
 # Sectoren.schoon: namen van indieners tellen niet als trefwoord
 gelijk(S.schoon("Motie van het lid Klimaat over water"), "water", "schoon zonder indiener")
 
@@ -618,24 +626,22 @@ gelijk([(d["datum"], [(x["soort"], x["tijd"], x["eind"], x["aantal"], bool(x["vi
        "plenaire dinsdagen: alleen dinsdag, aantallen en video")
 gelijk([len(x["punten"]) for x in _dg[0]["delen"]], [0, 0, 2], "plenaire dinsdagen: punten alleen bij de regeling")
 
-# gewijzigde amendementen: nr. 13 in hetzelfde Kamerstuk met toevoeging (alle begrotingen zijn 36800 of 37020)
-_am = lambda nr, toev, vnr, ond="", uitslag="in behandeling": {"nummer": nr, "soort": "Amendement", "volgnummer": vnr, "onderwerp": ond,
-                                                              "uitslag": uitslag, "dossiers": [{"nummer": 36800, "toevoeging": toev}]}
-_ams = [_am("XII-13", "XII", 13, uitslag="aangenomen"), _am("XXIII-13", "XXIII", 13), _am("XXIII-20", "XXIII", 20, "Gewijzigd amendement ter vervanging van nr. 13"),
-        _am("XXIII-21", "XXIII", 21, "ter vervanging van nr. 99")]
-gelijk(zaken.markeer_vervangen(_ams), 1, "markeer_vervangen: aantal")
-gelijk([(z["nummer"], z["uitslag"], z.get("vervangt")) for z in _ams],
-       [("XII-13", "aangenomen", None), ("XXIII-13", "vervangen", None), ("XXIII-20", "in behandeling", "XXIII-13"), ("XXIII-21", "in behandeling", None)],
-       "markeer_vervangen: toevoeging telt, ander hoofdstuk niet")
-# gewijzigde moties: "(t.v.v. 36800-XIV-83)"; ook een aangehouden motie is vervangen, een uitslag blijft staan, een amendement met hetzelfde nummer telt niet
-_mo = lambda *a, **k: {**_am(*a, **k), "soort": "Motie"}
-_mos = [_mo("M83", "XIV", 83), _mo("M84", "XIV", 84, uitslag="aangehouden"), _mo("M85", None, 85, uitslag="verworpen"), _am("A83", "XIV", 83),
-        _mo("M90", "XIV", 90, "Gewijzigde motie over x (t.v.v. 36800-XIV-83)", "aangenomen"), _mo("M91", "XIV", 91, "over y (t.v.v. 36800-XIV-84)"),
-        _mo("M92", None, 92, "over z (t.v.v. 36800-85)"), _mo("M93", None, 93, "over q (t.v.v. 36800-83)")]
-gelijk(zaken.markeer_vervangen(_mos), 2, "markeer_vervangen: aantal moties")
-gelijk([(z["nummer"], z["uitslag"], z.get("vervangt")) for z in _mos],
-       [("M83", "vervangen", None), ("M84", "vervangen", None), ("M85", "verworpen", None), ("A83", "in behandeling", None),
-        ("M90", "aangenomen", "M83"), ("M91", "in behandeling", "M84"), ("M92", "in behandeling", "M85"), ("M93", "in behandeling", None)], "markeer_vervangen: moties")
+# gewijzigde moties en amendementen: de Kamer koppelt ze zelf (VervangenVanuit); de titel telt niet, en alleen moties en amendementen
+_nz = lambda soort, van: zaken.normaliseer_zaak({"Id": "i", "Nummer": "N", "Soort": soort, "Onderwerp": "Gewijzigd (37020-A-31)", "VervangenVanuit": van}, "a").get("vervangt")
+gelijk([_nz("Motie", [{"Nummer": "O"}]), _nz("Amendement", [{"Nummer": "O"}]), _nz("Motie", []), _nz("Wetgeving", [{"Nummer": "O"}])], ["O", "O", None, None], "vervangt")
+# open en aangehouden wordt vervangen, een uitslag blijft staan, een onbekende oude versie doet niets
+_mos = [{"nummer": n, "uitslag": u, "vervangt": v} for n, u, v in [("M1", "in behandeling", None), ("M2", "aangehouden", "M1"), ("M3", "aangenomen", "M2"),
+                                                                 ("M4", "verworpen", None), ("M5", "in behandeling", "M4"), ("M6", "in behandeling", "X")]]
+gelijk(zaken.markeer_vervangen(_mos), 2, "markeer_vervangen: aantal")
+gelijk([z["uitslag"] for z in _mos], ["vervangen", "vervangen", "aangenomen", "verworpen", "in behandeling", "in behandeling"], "markeer_vervangen")
+# een gewijzigde versie van een gevolgde motie komt mee zonder trefwoord, ook een versie van een versie, met de sectoren van het origineel
+_ruw = [{"Id": i, "Onderwerp": "zonder trefwoord", "VervangenVanuit": [{"Id": v}] if v else []} for i, v in [("c", "b"), ("b", "a"), ("d", None), ("e", "d")]]
+_oud_w, _oud_v = zaken.wijzigingen, zaken.voeg_gekozen_toe
+zaken.wijzigingen, zaken.voeg_gekozen_toe = lambda *a: _ruw, lambda alle, gekozen: alle.update(gekozen)
+_alle = {"a": {"soort": "Motie", "dossiers": [], "sectoren": ["klimaat-energie"]}}
+zaken.breed_zoeken(_alle, selectie.Sectoren(fetch_tk.CONFIG), set(), "2025-11-01")
+zaken.wijzigingen, zaken.voeg_gekozen_toe = _oud_w, _oud_v
+gelijk({k: v for k, v in _alle.items() if k != "a"}, {"b": ["klimaat-energie"], "c": ["klimaat-energie"]}, "breed_zoeken: gewijzigde versies volgen het origineel")
 
 # tekst van moties en amendementen: officiële XML, en uit pdf-regels alleen met herkenbare opbouw
 _xml = b"""<?xml version="1.0"?><kamerstuk><stuk><stuknr>Nr. 5</stuknr><titel>MOTIE</titel><al>De Kamer,</al><al>gehoord de beraadslaging,</al>

@@ -32,15 +32,16 @@ Geldt naast `pipeline/CLAUDE.md` (sectoren, relevantiepoort, alleen wijzigingen)
 - `ingediendBij` bij elke motie (`ingediend_bij()`, sinds 2 dec 2026): het debat waarbij de Kamer zelf de motie heeft
   ingediend, alleen uit agendapunten "Moties ingediend ..." (niet "Opnieuw aanhouden moties" of "Ingetrokken amendement"), in de vorm van
   een activiteit (`Nummer`, `Soort`, `Onderwerp`, `Datum`, `tkLink`); een gewijzigde motie heeft alleen een agendapunt bij Stemmingen,
-  dan het debat van de motie die ze vervangt ("t.v.v. 37020-XIV-83", `origineel_debat()`, sinds 3 dec 2026: eerst onze zaken, anders bij de Kamer),
+  dan het debat van de motie die ze vervangt (`vervangt`, `origineel_debat()`: eerst onze zaken, anders bij de Kamer),
   en lukt dat niet `{tekst}`; zonder koppeling `null`. Amendementen niet: die hebben zo'n agendapunt niet (6 van 250, en dan het verkeerde). Het staat ook voor debatten die niet in
   `activiteiten.json` staan (bv. een wetgevingsoverleg over een begroting). Wat al bekend was, blijft staan; zaken van de laatste
   14 dagen (zonder koppeling 90 dagen) worden opnieuw gevraagd, omdat de Kamer de koppeling soms later legt. `ingediendBij()` in `regels.js` gaat hierop
   vóór de datumregel; met alleen `{tekst}` gebruikt de site de datumregel niet (die ziet alle begrotingen als dossier 37020).
-- Uitslag `vervangen` (`markeer_vervangen()`): een motie of amendement zonder uitslag of aangehouden, waarvoor een nieuwe versie is ingediend. Daar wordt niet meer over gestemd.
-  Een amendement noemt "ter vervanging van nr. X" in hetzelfde Kamerstuk (met toevoeging: alle begrotingen zijn 37020), een motie het hele nummer "(t.v.v. 37020-XIV-83)".
-  De nieuwe versie krijgt `vervangt` (zaaknummer van de oude); de site leest alleen dat veld (`versies()` in kern.js,
-  `koppeling()` en `ingediendBij()` in regels.js) en kent de regel zelf niet.
+- Gewijzigde versies: de Kamer koppelt een gewijzigde motie of een gewijzigd amendement zelf aan de versie die het vervangt (`VervangenVanuit`). Dat zaaknummer staat in `vervangt`; de titel
+  ("t.v.v. 37020-XIV-83") telt niet, want die is niet altijd volledig. De site leest alleen `vervangt` (`versies()` in kern.js, `koppeling()` en `ingediendBij()` in regels.js).
+  - `breed_zoeken()` volgt ook elke versie die een gevolgde motie of een gevolgd amendement vervangt, zonder trefwoord of gevolgde vergadering, met de sectoren van het origineel. Anders blijft de oude open staan.
+  - Uitslag `vervangen` (`markeer_vervangen()`): de oude versie, als die nog geen uitslag had of was aangehouden. Daar wordt niet meer over gestemd.
+  - Staat de oude in `data/niet-relevant.json`, dan gaat de nieuwe ook weg (`relevantiepoort()`).
 
 ## Kamerstukken per wetsvoorstel (`data/tk/wetstukken.json`, sinds 19 nov 2026)
 

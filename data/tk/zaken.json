@@ -489,6 +489,7 @@
    "tegen": 0,
    "datum": "2026-12-17"
   },
+  "vervangt": "2026Z28383",
   "sectoren": [
    "natuur-stikstof-landbouw"
   ],
@@ -498,8 +499,7 @@
   "volgnummer": 29,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z28896&did=2026D67270",
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z28896",
-  "zoekterm": "stikstof",
-  "vervangt": "2026Z28383"
+  "zoekterm": "stikstof"
  },
  {
   "id": "3f973452-fc1f-435d-9c8b-c59981b011e5",
@@ -1172,6 +1172,7 @@
    "tegen": 136,
    "datum": "2026-12-17"
   },
+  "vervangt": "2026Z28614",
   "sectoren": [
    "natuur-stikstof-landbouw",
    "ruimte-mobiliteit"
@@ -1181,8 +1182,7 @@
   "bestand": "DOCX",
   "volgnummer": 46,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z29055&did=2026D67731",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z29055",
-  "vervangt": "2026Z28614"
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z29055"
  },
  {
   "id": "8bd4beec-7897-4027-aded-1575249f6a1c",
@@ -1919,6 +1919,7 @@
    "tegen": 71,
    "datum": "2026-12-17"
   },
+  "vervangt": "2026Z28965",
   "sectoren": [
    "natuur-stikstof-landbouw",
    "ruimte-mobiliteit"
@@ -1936,8 +1937,7 @@
    "Datum": "2026-12-17T10:16:00+01:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A09593"
   },
-  "vervolg": [],
-  "vervangt": "2026Z28965"
+  "vervolg": []
  },
  {
   "id": "fb225b61-c6b1-469c-be63-4f24a3a32350",
@@ -2884,6 +2884,7 @@
    "tegen": 98,
    "datum": "2026-12-17"
   },
+  "vervangt": "2026Z28978",
   "sectoren": [
    "natuur-stikstof-landbouw",
    "ruimte-mobiliteit"
@@ -2900,8 +2901,7 @@
    "Onderwerp": "Wijziging van de Omgevingswet (spoedwet vervangen omgevingswaarden stikstofdepositie door omgevingswaarden stikstofemissie) (37052) (antwoord 1e termijn en rest)",
    "Datum": "2026-12-17T10:16:00+01:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A09593"
-  },
-  "vervangt": "2026Z28978"
+  }
  },
  {
   "id": "f9dc1fbe-b483-4644-9f4e-80f070883165",
@@ -3693,6 +3693,7 @@
    "tegen": 45,
    "datum": "2026-12-17"
   },
+  "vervangt": "2026Z28527",
   "sectoren": [
    "natuur-stikstof-landbouw",
    "ruimte-mobiliteit"
@@ -3702,8 +3703,7 @@
   "bestand": "DOCX",
   "volgnummer": 30,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z28953&did=2026D67402",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z28953",
-  "vervangt": "2026Z28527"
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z28953"
  },
  {
   "id": "0e069b52-4fc8-4002-b1ba-ca37e476bd5e",
@@ -4221,6 +4221,7 @@
    "tegen": 96,
    "datum": "2026-12-17"
   },
+  "vervangt": "2026Z27188",
   "sectoren": [
    "klimaat-energie"
   ],
@@ -4230,8 +4231,7 @@
   "volgnummer": 781,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z28942&did=2026D67378",
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z28942",
-  "ingediendBij": null,
-  "vervangt": "2026Z27188"
+  "ingediendBij": null
  },
  {
   "id": "29472534-9c1f-45b8-b66d-d80c17249a55",
@@ -4383,6 +4383,7 @@
    "tegen": 101,
    "datum": "2026-12-17"
   },
+  "vervangt": "2026Z28893",
   "sectoren": [
    "natuur-stikstof-landbouw",
    "ruimte-mobiliteit"
@@ -4392,8 +4393,7 @@
   "bestand": "DOCX",
   "volgnummer": 45,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z29002&did=2026D67511",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z29002",
-  "vervangt": "2026Z28893"
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z29002"
  },
  {
   "id": "17c84719-939f-4210-bbeb-dcdf891bd820",
@@ -4540,6 +4540,7 @@
    "tegen": 118,
    "datum": "2026-12-17"
   },
+  "vervangt": "2026Z28992",
   "sectoren": [
    "natuur-stikstof-landbouw",
    "ruimte-mobiliteit"
@@ -4556,8 +4557,7 @@
    "Onderwerp": "Wijziging van de Omgevingswet (spoedwet vervangen omgevingswaarden stikstofdepositie door omgevingswaarden stikstofemissie) (37052) (antwoord 1e termijn en rest)",
    "Datum": "2026-12-17T10:16:00+01:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A09593"
-  },
-  "vervangt": "2026Z28992"
+  }
  },
  {
   "id": "4a2a747b-48af-474a-b4f3-e03e1edcc557",
@@ -5278,6 +5278,7 @@
    "tegen": 22,
    "datum": "2026-12-17"
   },
+  "vervangt": "2026Z28892",
   "sectoren": [
    "natuur-stikstof-landbouw",
    "ruimte-mobiliteit"
@@ -5287,8 +5288,7 @@
   "bestand": "DOCX",
   "volgnummer": 47,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z29074&did=2026D67829",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z29074",
-  "vervangt": "2026Z28892"
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z29074"
  },
  {
   "id": "64d3fef2-48d2-46a7-9e81-fb8b199c361c",
@@ -5651,6 +5651,341 @@
   }
  },
  {
+  "id": "144670ef-30f7-431a-9520-4d53f1da278c",
+  "nummer": "2026Z28929",
+  "soort": "Motie",
+  "titel": "Voorzienings- en leveringszekerheid energie",
+  "onderwerp": "Gewijzigde motie van het lid Van den Berg c.s. over vóór 1 maart 2027 een voorstel voor de strategische gasreserve aan de Kamer sturen (t.v.v. 29023-740)",
+  "citeertitel": null,
+  "gestartOp": "2026-12-17",
+  "vergaderjaar": "2026-2027",
+  "afgedaan": true,
+  "kabinetsappreciatie": "Niet beschikbaar bij gewijzigde moties en/of amendementen",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 29023,
+    "toevoeging": null,
+    "titel": "Voorzienings- en leveringszekerheid energie"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "T.K. Russcher",
+    "fractie": "FVD",
+    "relatie": "Medeindiener"
+   },
+   {
+    "naam": "D.J. van den Berg",
+    "fractie": "JA21",
+    "relatie": "Indiener"
+   },
+   {
+    "naam": "P.A. Grinwis",
+    "fractie": "ChristenUnie",
+    "relatie": "Medeindiener"
+   },
+   {
+    "naam": "A.J. Flach",
+    "fractie": "SGP",
+    "relatie": "Medeindiener"
+   },
+   {
+    "naam": "H. Vermeer",
+    "fractie": "BBB",
+    "relatie": "Medeindiener"
+   }
+  ],
+  "ministerie": null,
+  "besluiten": [
+   {
+    "soort": "Stemmen - aangenomen",
+    "tekst": "Aangenomen.",
+    "stemmingssoort": "Met handopsteken",
+    "datum": "2026-12-17",
+    "stemmen": [
+     {
+      "fractie": "PvdD",
+      "naam": "PvdD",
+      "soort": "Tegen",
+      "zetels": 3
+     },
+     {
+      "fractie": "Volt",
+      "naam": "Volt",
+      "soort": "Tegen",
+      "zetels": 1
+     },
+     {
+      "fractie": "SP",
+      "naam": "SP",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "BBB",
+      "naam": "BBB",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "SGP",
+      "naam": "SGP",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "D66",
+      "naam": "D66",
+      "soort": "Tegen",
+      "zetels": 26
+     },
+     {
+      "fractie": "FVD",
+      "naam": "FVD",
+      "soort": "Voor",
+      "zetels": 7
+     },
+     {
+      "fractie": "Groep Markuszower",
+      "naam": "Groep Markuszower",
+      "soort": "Voor",
+      "zetels": 7
+     },
+     {
+      "fractie": "ChristenUnie",
+      "naam": "ChristenUnie",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "50PLUS",
+      "naam": "50PLUS",
+      "soort": "Voor",
+      "zetels": 2
+     },
+     {
+      "fractie": "PRO",
+      "naam": "PRO",
+      "soort": "Tegen",
+      "zetels": 20
+     },
+     {
+      "fractie": "CDA",
+      "naam": "CDA",
+      "soort": "Voor",
+      "zetels": 18
+     },
+     {
+      "fractie": "PVV",
+      "naam": "PVV",
+      "soort": "Voor",
+      "zetels": 19
+     },
+     {
+      "fractie": "Keijzer",
+      "naam": "Keijzer",
+      "soort": "Voor",
+      "zetels": 1
+     },
+     {
+      "fractie": "JA21",
+      "naam": "JA21",
+      "soort": "Voor",
+      "zetels": 9
+     },
+     {
+      "fractie": "DENK",
+      "naam": "DENK",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "VVD",
+      "naam": "VVD",
+      "soort": "Voor",
+      "zetels": 22
+     }
+    ]
+   }
+  ],
+  "uitslag": "aangenomen",
+  "stemtelling": {
+   "voor": 100,
+   "tegen": 50,
+   "datum": "2026-12-17"
+  },
+  "vervangt": "2026Z22982",
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "document": "2026D67346",
+  "docId": "d15a87ab-f77b-4cc2-a8a4-b224e52552f3",
+  "bestand": "PDF",
+  "volgnummer": 780,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z28929&did=2026D67346",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z28929",
+  "ingediendBij": null,
+  "vervolg": []
+ },
+ {
+  "id": "9336a23b-191e-41ab-b87e-9d24f22f373d",
+  "nummer": "2026Z28940",
+  "soort": "Motie",
+  "titel": "Raad voor Vervoer, Telecommunicatie en Energie",
+  "onderwerp": "Nader gewijzigde motie van het lid Van den Berg over uiterlijk 15 januari 2027 een stresstest voor de gasleveringszekerheid in de winter 2026/2027 aan de Kamer sturen (t.v.v. 21501-33-1273)",
+  "citeertitel": null,
+  "gestartOp": "2026-12-17",
+  "vergaderjaar": "2026-2027",
+  "afgedaan": true,
+  "kabinetsappreciatie": "Niet beschikbaar bij gewijzigde moties en/of amendementen",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 21501,
+    "toevoeging": "33",
+    "titel": "Raad voor Vervoer, Telecommunicatie en Energie"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "D.J. van den Berg",
+    "fractie": "JA21",
+    "relatie": "Indiener"
+   }
+  ],
+  "ministerie": null,
+  "besluiten": [
+   {
+    "soort": "Stemmen - verworpen",
+    "tekst": "Verworpen.",
+    "stemmingssoort": "Met handopsteken",
+    "datum": "2026-12-17",
+    "stemmen": [
+     {
+      "fractie": "DENK",
+      "naam": "DENK",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "PRO",
+      "naam": "PRO",
+      "soort": "Tegen",
+      "zetels": 20
+     },
+     {
+      "fractie": "PVV",
+      "naam": "PVV",
+      "soort": "Voor",
+      "zetels": 19
+     },
+     {
+      "fractie": "VVD",
+      "naam": "VVD",
+      "soort": "Tegen",
+      "zetels": 22
+     },
+     {
+      "fractie": "Keijzer",
+      "naam": "Keijzer",
+      "soort": "Voor",
+      "zetels": 1
+     },
+     {
+      "fractie": "ChristenUnie",
+      "naam": "ChristenUnie",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "SP",
+      "naam": "SP",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "Groep Markuszower",
+      "naam": "Groep Markuszower",
+      "soort": "Voor",
+      "zetels": 7
+     },
+     {
+      "fractie": "D66",
+      "naam": "D66",
+      "soort": "Tegen",
+      "zetels": 26
+     },
+     {
+      "fractie": "FVD",
+      "naam": "FVD",
+      "soort": "Voor",
+      "zetels": 7
+     },
+     {
+      "fractie": "PvdD",
+      "naam": "PvdD",
+      "soort": "Tegen",
+      "zetels": 3
+     },
+     {
+      "fractie": "CDA",
+      "naam": "CDA",
+      "soort": "Tegen",
+      "zetels": 18
+     },
+     {
+      "fractie": "SGP",
+      "naam": "SGP",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "BBB",
+      "naam": "BBB",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "Volt",
+      "naam": "Volt",
+      "soort": "Voor",
+      "zetels": 1
+     },
+     {
+      "fractie": "50PLUS",
+      "naam": "50PLUS",
+      "soort": "Voor",
+      "zetels": 2
+     },
+     {
+      "fractie": "JA21",
+      "naam": "JA21",
+      "soort": "Voor",
+      "zetels": 9
+     }
+    ]
+   }
+  ],
+  "uitslag": "verworpen",
+  "stemtelling": {
+   "voor": 61,
+   "tegen": 89,
+   "datum": "2026-12-17"
+  },
+  "vervangt": "2026Z27182",
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "document": "2026D67368",
+  "docId": "52d159bc-f240-46c5-a14f-7b60120b7285",
+  "bestand": "PDF",
+  "volgnummer": 1280,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z28940&did=2026D67368",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z28940",
+  "ingediendBij": null
+ },
+ {
   "id": "efa2ac6b-50c4-4984-a055-ddc4e45d92ce",
   "nummer": "2026Z28839",
   "soort": "Initiatiefwetgeving",
@@ -6001,6 +6336,7 @@
    "tegen": 101,
    "datum": "2026-12-17"
   },
+  "vervangt": "2026Z28633",
   "sectoren": [
    "natuur-stikstof-landbouw",
    "ruimte-mobiliteit"
@@ -6010,8 +6346,7 @@
   "bestand": "DOCX",
   "volgnummer": 24,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z28891&did=2026D67265",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z28891",
-  "vervangt": "2026Z28633"
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z28891"
  },
  {
   "id": "7e0f8d9b-adf0-4da2-ad79-2288b7304507",
@@ -6089,6 +6424,7 @@
   "besluiten": [],
   "uitslag": "vervangen",
   "stemtelling": null,
+  "vervangt": "2026Z28642",
   "sectoren": [
    "natuur-stikstof-landbouw",
    "ruimte-mobiliteit"
@@ -6098,8 +6434,7 @@
   "bestand": "DOCX",
   "volgnummer": 26,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z28893&did=2026D67267",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z28893",
-  "vervangt": "2026Z28642"
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z28893"
  },
  {
   "id": "d067044a-8f4a-4f47-a86a-9b3a7f016f13",
@@ -6136,6 +6471,7 @@
   "besluiten": [],
   "uitslag": "vervangen",
   "stemtelling": null,
+  "vervangt": "2026Z28784",
   "sectoren": [
    "natuur-stikstof-landbouw",
    "ruimte-mobiliteit"
@@ -6145,8 +6481,7 @@
   "bestand": "DOCX",
   "volgnummer": 25,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z28892&did=2026D67266",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z28892",
-  "vervangt": "2026Z28784"
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z28892"
  },
  {
   "id": "aa1d4738-4062-4730-9c9f-aeefd86bf00d",
@@ -6298,6 +6633,7 @@
    "tegen": 96,
    "datum": "2026-12-17"
   },
+  "vervangt": "2026Z28629",
   "sectoren": [
    "natuur-stikstof-landbouw",
    "ruimte-mobiliteit"
@@ -6307,8 +6643,7 @@
   "bestand": "DOCX",
   "volgnummer": 28,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z28895&did=2026D67269",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z28895",
-  "vervangt": "2026Z28629"
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z28895"
  },
  {
   "id": "2b6cff00-bb55-44e6-9b8c-c6ef4cbd0635",
@@ -6460,6 +6795,7 @@
    "tegen": 25,
    "datum": "2026-12-17"
   },
+  "vervangt": "2026Z28381",
   "sectoren": [
    "natuur-stikstof-landbouw",
    "ruimte-mobiliteit"
@@ -6469,8 +6805,7 @@
   "bestand": "DOCX",
   "volgnummer": 27,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z28894&did=2026D67268",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z28894",
-  "vervangt": "2026Z28381"
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z28894"
  },
  {
   "id": "1be09e20-161f-4a16-925e-d12b24d116c8",
@@ -6617,6 +6952,7 @@
    "tegen": 27,
    "datum": "2026-12-17"
   },
+  "vervangt": "2026Z28628",
   "sectoren": [
    "natuur-stikstof-landbouw",
    "ruimte-mobiliteit"
@@ -6626,8 +6962,7 @@
   "bestand": "DOCX",
   "volgnummer": 23,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z28844&did=2026D67084",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z28844",
-  "vervangt": "2026Z28628"
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z28844"
  },
  {
   "id": "caf64ca0-751d-4051-8537-c7eec8fc96f7",
@@ -6774,6 +7109,7 @@
    "tegen": 72,
    "datum": "2026-12-15"
   },
+  "vervangt": "2026Z24224",
   "sectoren": [
    "klimaat-energie"
   ],
@@ -6784,8 +7120,7 @@
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z28506&did=2026D66161",
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z28506",
   "ingediendBij": null,
-  "vervolg": [],
-  "vervangt": "2026Z24224"
+  "vervolg": []
  },
  {
   "id": "8329a4b6-c75d-426f-bd20-058db3f5f834",
@@ -6858,6 +7193,7 @@
   "besluiten": [],
   "uitslag": "vervangen",
   "stemtelling": null,
+  "vervangt": "2026Z28523",
   "sectoren": [
    "natuur-stikstof-landbouw",
    "ruimte-mobiliteit"
@@ -6867,8 +7203,7 @@
   "bestand": "DOCX",
   "volgnummer": 13,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z28614&did=2026D66430",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z28614",
-  "vervangt": "2026Z28523"
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z28614"
  },
  {
   "id": "c7aabfc5-b9be-4a29-a10e-0e802a0ec0ff",
@@ -7015,6 +7350,7 @@
    "tegen": 73,
    "datum": "2026-12-15"
   },
+  "vervangt": "2026Z28200",
   "sectoren": [
    "financien",
    "klimaat-energie"
@@ -7032,8 +7368,7 @@
    "Datum": "2026-12-10T11:05:00+01:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A08121"
   },
-  "vervolg": [],
-  "vervangt": "2026Z28200"
+  "vervolg": []
  },
  {
   "id": "aa0d125c-23b1-420d-af9c-16c2a536a439",
@@ -7262,6 +7597,7 @@
    "tegen": 101,
    "datum": "2026-12-17"
   },
+  "vervangt": "2026Z28626",
   "sectoren": [
    "natuur-stikstof-landbouw",
    "ruimte-mobiliteit"
@@ -7271,8 +7607,7 @@
   "bestand": "DOCX",
   "volgnummer": 20,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z28648&did=2026D66569",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z28648",
-  "vervangt": "2026Z28626"
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z28648"
  },
  {
   "id": "a2e34a4d-ecc9-4650-adae-4cfac1e757ec",
@@ -7350,6 +7685,7 @@
   "besluiten": [],
   "uitslag": "vervangen",
   "stemtelling": null,
+  "vervangt": "2026Z28532",
   "sectoren": [
    "natuur-stikstof-landbouw",
    "ruimte-mobiliteit"
@@ -7359,8 +7695,7 @@
   "bestand": "DOCX",
   "volgnummer": 19,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z28642&did=2026D66545",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z28642",
-  "vervangt": "2026Z28532"
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z28642"
  },
  {
   "id": "f575dfbb-e9e8-4687-84fd-9ebb2120115d",
@@ -7507,6 +7842,7 @@
    "tegen": 30,
    "datum": "2026-12-15"
   },
+  "vervangt": "2026Z27713",
   "sectoren": [
    "water-adaptatie"
   ],
@@ -7517,7 +7853,11 @@
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z28562&did=2026D66327",
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z28562",
   "ingediendBij": {
-   "tekst": "Moties ingediend bij het notaoverleg over het MIRT"
+   "Nummer": "2026A02983",
+   "Soort": "Notaoverleg",
+   "Onderwerp": "Meerjarenprogramma Infrastructuur, Ruimte en Transport (MIRT)",
+   "Datum": "2026-12-07T10:00:00+01:00",
+   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A02983"
   },
   "vervolg": []
  },
@@ -7651,6 +7991,169 @@
   "volgnummer": 15,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z28626&did=2026D66513",
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z28626"
+ },
+ {
+  "id": "2a187db3-a153-4f26-a714-bb2f5869fb58",
+  "nummer": "2026Z28504",
+  "soort": "Motie",
+  "titel": "Voorzienings- en leveringszekerheid energie",
+  "onderwerp": "Gewijzigde motie van de leden Van Oosterhout en Kathmann over extra afspraken en eisen vastleggen in de nationale geïntegreerde aanpak datacenters (t.v.v. 29023-739)",
+  "citeertitel": null,
+  "gestartOp": "2026-12-15",
+  "vergaderjaar": "2026-2027",
+  "afgedaan": true,
+  "kabinetsappreciatie": "Oordeel Kamer",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 29023,
+    "toevoeging": null,
+    "titel": "Voorzienings- en leveringszekerheid energie"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "B.C. Kathmann",
+    "fractie": "PRO",
+    "relatie": "Medeindiener"
+   },
+   {
+    "naam": "A.S. van Oosterhout",
+    "fractie": "PRO",
+    "relatie": "Indiener"
+   }
+  ],
+  "ministerie": null,
+  "besluiten": [
+   {
+    "soort": "Stemmen - aangenomen",
+    "tekst": "Aangenomen.",
+    "stemmingssoort": "Met handopsteken",
+    "datum": "2026-12-15",
+    "stemmen": [
+     {
+      "fractie": "VVD",
+      "naam": "VVD",
+      "soort": "Tegen",
+      "zetels": 22
+     },
+     {
+      "fractie": "DENK",
+      "naam": "DENK",
+      "soort": "Tegen",
+      "zetels": 3
+     },
+     {
+      "fractie": "ChristenUnie",
+      "naam": "ChristenUnie",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "Keijzer",
+      "naam": "Keijzer",
+      "soort": "Voor",
+      "zetels": 1
+     },
+     {
+      "fractie": "PRO",
+      "naam": "PRO",
+      "soort": "Voor",
+      "zetels": 20
+     },
+     {
+      "fractie": "SGP",
+      "naam": "SGP",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "PvdD",
+      "naam": "PvdD",
+      "soort": "Tegen",
+      "zetels": 3
+     },
+     {
+      "fractie": "Volt",
+      "naam": "Volt",
+      "soort": "Voor",
+      "zetels": 1
+     },
+     {
+      "fractie": "PVV",
+      "naam": "PVV",
+      "soort": "Tegen",
+      "zetels": 19
+     },
+     {
+      "fractie": "SP",
+      "naam": "SP",
+      "soort": "Tegen",
+      "zetels": 3
+     },
+     {
+      "fractie": "D66",
+      "naam": "D66",
+      "soort": "Voor",
+      "zetels": 26
+     },
+     {
+      "fractie": "BBB",
+      "naam": "BBB",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "CDA",
+      "naam": "CDA",
+      "soort": "Voor",
+      "zetels": 18
+     },
+     {
+      "fractie": "50PLUS",
+      "naam": "50PLUS",
+      "soort": "Voor",
+      "zetels": 2
+     },
+     {
+      "fractie": "JA21",
+      "naam": "JA21",
+      "soort": "Tegen",
+      "zetels": 9
+     },
+     {
+      "fractie": "FVD",
+      "naam": "FVD",
+      "soort": "Tegen",
+      "zetels": 7
+     },
+     {
+      "fractie": "Groep Markuszower",
+      "naam": "Groep Markuszower",
+      "soort": "Tegen",
+      "zetels": 7
+     }
+    ]
+   }
+  ],
+  "uitslag": "aangenomen",
+  "stemtelling": {
+   "voor": 77,
+   "tegen": 73,
+   "datum": "2026-12-15"
+  },
+  "vervangt": "2026Z22981",
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "document": "2026D66156",
+  "docId": "0658a8ec-c911-4140-ac86-d41e2e3ce831",
+  "bestand": "PDF",
+  "volgnummer": 758,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z28504&did=2026D66156",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z28504",
+  "ingediendBij": null,
+  "vervolg": []
  },
  {
   "id": "fc19a7fb-471e-4624-8455-dbc4950651f3",
@@ -9855,6 +10358,7 @@
    "tegen": 29,
    "datum": "2026-12-10"
   },
+  "vervangt": "2026Z26744",
   "sectoren": [
    "klimaat-energie"
   ],
@@ -9863,8 +10367,7 @@
   "bestand": "DOCX",
   "volgnummer": 65,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z28019&did=2026D64933",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z28019",
-  "vervangt": "2026Z26744"
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z28019"
  },
  {
   "id": "07a577c3-5be2-4d83-94e3-6022a1410158",
@@ -12045,6 +12548,7 @@
   ],
   "uitslag": "vervangen",
   "stemtelling": null,
+  "vervangt": "2026Z22984",
   "sectoren": [
    "klimaat-energie"
   ],
@@ -12054,8 +12558,7 @@
   "volgnummer": 760,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z27188&did=2026D63071",
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z27188",
-  "ingediendBij": null,
-  "vervangt": "2026Z22984"
+  "ingediendBij": null
  },
  {
   "id": "62db0f62-475d-491e-b523-80aefeae68ab",
@@ -12196,6 +12699,7 @@
    "tegen": 56,
    "datum": "2026-12-08"
   },
+  "vervangt": "2026Z25620",
   "sectoren": [
    "klimaat-energie"
   ],
@@ -12206,8 +12710,7 @@
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z27604&did=2026D63957",
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z27604",
   "ingediendBij": null,
-  "vervolg": [],
-  "vervangt": "2026Z25620"
+  "vervolg": []
  },
  {
   "id": "285afcb3-995a-4fc7-aaa3-ae079afb5a41",
@@ -12556,6 +13059,7 @@
    "tegen": 42,
    "datum": "2026-12-08"
   },
+  "vervangt": "2026Z27338",
   "sectoren": [
    "klimaat-energie"
   ],
@@ -12572,8 +13076,57 @@
    "Datum": "2026-12-03T15:30:00+01:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A08909"
   },
-  "vervolg": [],
-  "vervangt": "2026Z27338"
+  "vervolg": []
+ },
+ {
+  "id": "9315f004-6c1c-44d5-8df4-0f206a9321b4",
+  "nummer": "2026Z27182",
+  "soort": "Motie",
+  "titel": "Raad voor Vervoer, Telecommunicatie en Energie",
+  "onderwerp": "Gewijzigde motie van het lid Van den Berg over uiterlijk 15 januari 2027 een stresstest voor de gasleveringszekerheid in de winter 2026/2027 aan de Kamer sturen (t.v.v. 21501-33-1247)",
+  "citeertitel": null,
+  "gestartOp": "2026-12-08",
+  "vergaderjaar": "2026-2027",
+  "afgedaan": true,
+  "kabinetsappreciatie": "Niet beschikbaar bij gewijzigde moties en/of amendementen",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 21501,
+    "toevoeging": "33",
+    "titel": "Raad voor Vervoer, Telecommunicatie en Energie"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "D.J. van den Berg",
+    "fractie": "JA21",
+    "relatie": "Indiener"
+   }
+  ],
+  "ministerie": null,
+  "besluiten": [
+   {
+    "soort": "Stemmen - aangehouden",
+    "tekst": "Aangehouden.",
+    "stemmingssoort": null,
+    "datum": "2026-12-08",
+    "stemmen": []
+   }
+  ],
+  "uitslag": "vervangen",
+  "stemtelling": null,
+  "vervangt": "2026Z19794",
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "document": "2026D63062",
+  "docId": "cac3d0aa-0490-4f5a-85cd-54e5c2901e27",
+  "bestand": "PDF",
+  "volgnummer": 1273,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z27182&did=2026D63062",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z27182",
+  "ingediendBij": null
  },
  {
   "id": "6f6a4065-3744-4713-90ae-001df723e81c",
@@ -15400,7 +15953,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "aangehouden",
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "water-adaptatie"
@@ -15724,6 +16277,7 @@
    "tegen": 133,
    "datum": "2026-12-10"
   },
+  "vervangt": "2026Z26992",
   "sectoren": [
    "klimaat-energie"
   ],
@@ -15732,8 +16286,7 @@
   "bestand": "DOCX",
   "volgnummer": 62,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z27273&did=2026D63230",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z27273",
-  "vervangt": "2026Z26992"
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z27273"
  },
  {
   "id": "70546f53-6ae6-4ab1-bb5c-54f2b14c1e21",
@@ -15885,6 +16438,7 @@
    "tegen": 102,
    "datum": "2026-12-10"
   },
+  "vervangt": "2026Z26854",
   "sectoren": [
    "klimaat-energie"
   ],
@@ -15893,8 +16447,7 @@
   "bestand": "DOCX",
   "volgnummer": 61,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z27147&did=2026D62983",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z27147",
-  "vervangt": "2026Z26854"
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z27147"
  },
  {
   "id": "0a6fba80-a11d-4b44-b8c6-7dc92670fda4",
@@ -16226,6 +16779,7 @@
    "tegen": 114,
    "datum": "2026-12-10"
   },
+  "vervangt": "2026Z26993",
   "sectoren": [
    "klimaat-energie"
   ],
@@ -16234,8 +16788,7 @@
   "bestand": "DOCX",
   "volgnummer": 48,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z27272&did=2026D63229",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z27272",
-  "vervangt": "2026Z26993"
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z27272"
  },
  {
   "id": "b0e7745a-516c-4096-a2f6-4c268d42bdd8",
@@ -16836,6 +17389,7 @@
    "tegen": 27,
    "datum": "2026-12-10"
   },
+  "vervangt": "2026Z27052",
   "sectoren": [
    "ruimte-mobiliteit"
   ],
@@ -16844,8 +17398,7 @@
   "bestand": "DOCX",
   "volgnummer": 18,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z27209&did=2026D63116",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z27209",
-  "vervangt": "2026Z27052"
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z27209"
  },
  {
   "id": "933d87fe-c114-475d-88e5-f09073bbf23c",
@@ -17162,6 +17715,7 @@
    "tegen": 19,
    "datum": "2026-12-10"
   },
+  "vervangt": "2026Z24792",
   "sectoren": [
    "klimaat-energie"
   ],
@@ -17170,8 +17724,7 @@
   "bestand": "DOCX",
   "volgnummer": 60,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z27133&did=2026D62946",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z27133",
-  "vervangt": "2026Z24792"
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z27133"
  },
  {
   "id": "36351fe8-74f4-45e7-8517-a2284969b127",
@@ -17328,6 +17881,7 @@
    "tegen": 36,
    "datum": "2026-12-10"
   },
+  "vervangt": "2026Z23957",
   "sectoren": [
    "klimaat-energie"
   ],
@@ -17336,8 +17890,7 @@
   "bestand": "DOCX",
   "volgnummer": 59,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z27132&did=2026D62945",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z27132",
-  "vervangt": "2026Z23957"
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z27132"
  },
  {
   "id": "86d48cf8-de96-4cf7-afd2-8560f329d8e0",
@@ -17574,6 +18127,7 @@
    "tegen": 3,
    "datum": "2026-12-01"
   },
+  "vervangt": "2026Z26133",
   "sectoren": [
    "water-adaptatie"
   ],
@@ -17590,8 +18144,7 @@
    "Datum": "2026-11-24T16:30:00+01:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A08674"
   },
-  "vervolg": [],
-  "vervangt": "2026Z26133"
+  "vervolg": []
  },
  {
   "id": "8639b60a-8f01-4f41-a47f-6aea685b63cd",
@@ -17638,6 +18191,7 @@
   ],
   "uitslag": "aangehouden",
   "stemtelling": null,
+  "vervangt": "2026Z26554",
   "sectoren": [
    "natuur-stikstof-landbouw"
   ],
@@ -17653,8 +18207,7 @@
    "Onderwerp": "Begroting Landbouw, Visserij, Voedselzekerheid en Natuur (voortzetting)",
    "Datum": "2026-11-26T15:30:00+01:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A08637"
-  },
-  "vervangt": "2026Z26554"
+  }
  },
  {
   "id": "a04447c3-5185-447a-af6f-d9c166f11b76",
@@ -17801,6 +18354,7 @@
    "tegen": 82,
    "datum": "2026-12-01"
   },
+  "vervangt": "2026Z26547",
   "sectoren": [
    "water-adaptatie"
   ],
@@ -17816,8 +18370,7 @@
    "Onderwerp": "Begroting Landbouw, Visserij, Voedselzekerheid en Natuur (voortzetting)",
    "Datum": "2026-11-26T15:30:00+01:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A08637"
-  },
-  "vervangt": "2026Z26547"
+  }
  },
  {
   "id": "2623e258-d89d-44c0-9079-e83ddaa4a17d",
@@ -17865,6 +18418,164 @@
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z26993"
  },
  {
+  "id": "a2529ef7-92ce-4dc0-821d-142cbc98e657",
+  "nummer": "2026Z26838",
+  "soort": "Motie",
+  "titel": "Kernenergie",
+  "onderwerp": "Gewijzigde motie van het lid Van den Berg over een SMR- of AMR-projectafspraak sluiten met de regio (t.v.v. 32645-180)",
+  "citeertitel": null,
+  "gestartOp": "2026-12-01",
+  "vergaderjaar": "2026-2027",
+  "afgedaan": true,
+  "kabinetsappreciatie": "Oordeel Kamer",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 32645,
+    "toevoeging": null,
+    "titel": "Kernenergie"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "D.J. van den Berg",
+    "fractie": "JA21",
+    "relatie": "Indiener"
+   }
+  ],
+  "ministerie": null,
+  "besluiten": [
+   {
+    "soort": "Stemmen - aangenomen",
+    "tekst": "Aangenomen.",
+    "stemmingssoort": "Met handopsteken",
+    "datum": "2026-12-01",
+    "stemmen": [
+     {
+      "fractie": "50PLUS",
+      "naam": "50PLUS",
+      "soort": "Voor",
+      "zetels": 2
+     },
+     {
+      "fractie": "CDA",
+      "naam": "CDA",
+      "soort": "Voor",
+      "zetels": 18
+     },
+     {
+      "fractie": "SP",
+      "naam": "SP",
+      "soort": "Tegen",
+      "zetels": 3
+     },
+     {
+      "fractie": "PvdD",
+      "naam": "PvdD",
+      "soort": "Tegen",
+      "zetels": 3
+     },
+     {
+      "fractie": "ChristenUnie",
+      "naam": "ChristenUnie",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "Groep Markuszower",
+      "naam": "Groep Markuszower",
+      "soort": "Voor",
+      "zetels": 7
+     },
+     {
+      "fractie": "PRO",
+      "naam": "PRO",
+      "soort": "Tegen",
+      "zetels": 20
+     },
+     {
+      "fractie": "Volt",
+      "naam": "Volt",
+      "soort": "Niet deelgenomen",
+      "zetels": 1
+     },
+     {
+      "fractie": "JA21",
+      "naam": "JA21",
+      "soort": "Voor",
+      "zetels": 9
+     },
+     {
+      "fractie": "Keijzer",
+      "naam": "Keijzer",
+      "soort": "Voor",
+      "zetels": 1
+     },
+     {
+      "fractie": "FVD",
+      "naam": "FVD",
+      "soort": "Voor",
+      "zetels": 7
+     },
+     {
+      "fractie": "DENK",
+      "naam": "DENK",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "PVV",
+      "naam": "PVV",
+      "soort": "Voor",
+      "zetels": 19
+     },
+     {
+      "fractie": "VVD",
+      "naam": "VVD",
+      "soort": "Voor",
+      "zetels": 22
+     },
+     {
+      "fractie": "D66",
+      "naam": "D66",
+      "soort": "Voor",
+      "zetels": 26
+     },
+     {
+      "fractie": "BBB",
+      "naam": "BBB",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "SGP",
+      "naam": "SGP",
+      "soort": "Voor",
+      "zetels": 3
+     }
+    ]
+   }
+  ],
+  "uitslag": "aangenomen",
+  "stemtelling": {
+   "voor": 123,
+   "tegen": 26,
+   "datum": "2026-12-01"
+  },
+  "vervangt": "2026Z25368",
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "document": "2026D62165",
+  "docId": "8afcd9fb-cae1-430e-9daf-c41f4bafa017",
+  "bestand": "PDF",
+  "volgnummer": 198,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z26838&did=2026D62165",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z26838",
+  "ingediendBij": null,
+  "vervolg": []
+ },
+ {
   "id": "48b78155-91b4-418b-b8a8-3b09d15e6459",
   "nummer": "2026Z26744",
   "soort": "Amendement",
@@ -17899,6 +18610,7 @@
   "besluiten": [],
   "uitslag": "vervangen",
   "stemtelling": null,
+  "vervangt": "2026Z23914",
   "sectoren": [
    "klimaat-energie"
   ],
@@ -17907,8 +18619,7 @@
   "bestand": "PDF",
   "volgnummer": 55,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z26744&did=2026D61936",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z26744",
-  "vervangt": "2026Z23914"
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z26744"
  },
  {
   "id": "915b183a-7d5e-4644-a471-4cc880f5c35a",
@@ -20376,6 +21087,7 @@
    "tegen": 12,
    "datum": "2026-11-26"
   },
+  "vervangt": "2026Z26164",
   "sectoren": [
    "klimaat-energie"
   ],
@@ -20392,8 +21104,7 @@
    "Datum": "2026-11-25T10:15:00+01:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A07457"
   },
-  "vervolg": [],
-  "vervangt": "2026Z26164"
+  "vervolg": []
  },
  {
   "id": "37866715-cbd5-4308-b9dd-98b2200c289d",
@@ -27673,7 +28384,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "aangehouden",
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "klimaat-energie"
@@ -34379,6 +35090,7 @@
    "tegen": 101,
    "datum": "2026-11-12"
   },
+  "vervangt": "2026Z24763",
   "sectoren": [
    "klimaat-energie"
   ],
@@ -34387,8 +35099,7 @@
   "bestand": "DOCX",
   "volgnummer": 76,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z24857&did=2026D57376",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z24857",
-  "vervangt": "2026Z24763"
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z24857"
  },
  {
   "id": "272c7696-9cc8-47c0-bd90-3e71c784e834",
@@ -35060,6 +35771,7 @@
    "tegen": 71,
    "datum": "2026-11-12"
   },
+  "vervangt": "2026Z24051",
   "sectoren": [
    "financien"
   ],
@@ -35068,8 +35780,7 @@
   "bestand": "DOCX",
   "volgnummer": 80,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z24909&did=2026D57504",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z24909",
-  "vervangt": "2026Z24051"
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z24909"
  },
  {
   "id": "dc5f6c25-32bf-4d11-a62b-fa70af69395b",
@@ -35221,6 +35932,7 @@
    "tegen": 49,
    "datum": "2026-11-12"
   },
+  "vervangt": "2026Z24048",
   "sectoren": [
    "financien"
   ],
@@ -35229,8 +35941,7 @@
   "bestand": "DOCX",
   "volgnummer": 78,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z24864&did=2026D57391",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z24864",
-  "vervangt": "2026Z24048"
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z24864"
  },
  {
   "id": "5802c80b-de8b-4728-a349-fc4b7a3306df",
@@ -36340,6 +37051,7 @@
    "tegen": 71,
    "datum": "2026-11-10"
   },
+  "vervangt": "2026Z24247",
   "sectoren": [
    "klimaat-energie"
   ],
@@ -36363,8 +37075,7 @@
     "titel": "Antwoorden op vragen commissie over o.a. geannoteerde agenda Landbouw- en Visserijraad 23 en 24 november 2026 (Kamerstuk 21501-32-1859)",
     "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z25482&did=2026D58915"
    }
-  ],
-  "vervangt": "2026Z24247"
+  ]
  },
  {
   "id": "578d49a4-7c7f-450a-85fe-b3525e461838",
@@ -36546,6 +37257,7 @@
    "tegen": 3,
    "datum": "2026-11-10"
   },
+  "vervangt": "2026Z24250",
   "sectoren": [
    "klimaat-energie"
   ],
@@ -36562,8 +37274,7 @@
    "Datum": "2026-11-05T16:00:00+01:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A07995"
   },
-  "vervolg": [],
-  "vervangt": "2026Z24250"
+  "vervolg": []
  },
  {
   "id": "b3a5905a-24d3-4095-aab9-cb11aa4f1a1c",
@@ -36715,6 +37426,7 @@
    "tegen": 32,
    "datum": "2026-11-10"
   },
+  "vervangt": "2026Z24244",
   "sectoren": [
    "klimaat-energie"
   ],
@@ -36731,8 +37443,7 @@
    "Datum": "2026-11-05T16:00:00+01:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A07995"
   },
-  "vervolg": [],
-  "vervangt": "2026Z24244"
+  "vervolg": []
  },
  {
   "id": "b4218889-7697-489f-b347-e45089452fbd",
@@ -36894,6 +37605,7 @@
    "tegen": 32,
    "datum": "2026-11-10"
   },
+  "vervangt": "2026Z24238",
   "sectoren": [
    "klimaat-energie"
   ],
@@ -36910,8 +37622,7 @@
    "Datum": "2026-11-05T16:00:00+01:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A07995"
   },
-  "vervolg": [],
-  "vervangt": "2026Z24238"
+  "vervolg": []
  },
  {
   "id": "c04c623e-8ed7-4b42-bfca-03411554de1a",
@@ -37063,6 +37774,7 @@
    "tegen": 34,
    "datum": "2026-11-10"
   },
+  "vervangt": "2026Z23547",
   "sectoren": [
    "circulair-vervuiling"
   ],
@@ -37074,8 +37786,7 @@
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z24130",
   "zoekterm": "PFAS",
   "ingediendBij": null,
-  "vervolg": [],
-  "vervangt": "2026Z23547"
+  "vervolg": []
  },
  {
   "id": "9d2f7314-a5a1-4aaa-bfcd-06a1141de6a1",
@@ -37574,6 +38285,7 @@
    "tegen": 71,
    "datum": "2026-11-12"
   },
+  "vervangt": "2026Z24010",
   "sectoren": [
    "ruimte-mobiliteit"
   ],
@@ -37582,8 +38294,7 @@
   "bestand": "DOCX",
   "volgnummer": 47,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z24625&did=2026D56821",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z24625",
-  "vervangt": "2026Z24010"
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z24625"
  },
  {
   "id": "e6ce9503-c91f-401c-a5bb-1dbc73bfec3b",
@@ -42044,6 +42755,7 @@
    "tegen": 27,
    "datum": "2026-11-12"
   },
+  "vervangt": "2026Z23660",
   "sectoren": [
    "financien"
   ],
@@ -42052,8 +42764,7 @@
   "bestand": "DOCX",
   "volgnummer": 42,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z24442&did=2026D56417",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z24442",
-  "vervangt": "2026Z23660"
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z24442"
  },
  {
   "id": "040fc307-e94f-47de-b614-6b90b9679199",
@@ -42665,6 +43376,7 @@
    "tegen": 118,
    "datum": "2026-11-12"
   },
+  "vervangt": "2026Z24009",
   "sectoren": [
    "ruimte-mobiliteit"
   ],
@@ -42673,8 +43385,7 @@
   "bestand": "DOCX",
   "volgnummer": 45,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z24565&did=2026D56705",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z24565",
-  "vervangt": "2026Z24009"
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z24565"
  },
  {
   "id": "8da6c83a-91b7-46f6-8394-4e8c8563b8f8",
@@ -49351,6 +50062,7 @@
    "tegen": 27,
    "datum": "2026-12-10"
   },
+  "vervangt": "2026Z23865",
   "sectoren": [
    "klimaat-energie"
   ],
@@ -49359,8 +50071,7 @@
   "bestand": "PDF",
   "volgnummer": 9,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z23949&did=2026D55296",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z23949",
-  "vervangt": "2026Z23865"
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z23949"
  },
  {
   "id": "770b61f5-355f-4efb-bb27-01af571a27fc",
@@ -49842,6 +50553,7 @@
   "besluiten": [],
   "uitslag": "vervangen",
   "stemtelling": null,
+  "vervangt": "2026Z19092",
   "sectoren": [
    "financien"
   ],
@@ -49850,8 +50562,7 @@
   "bestand": "DOCX",
   "volgnummer": 34,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z24048&did=2026D55588",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z24048",
-  "vervangt": "2026Z19092"
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z24048"
  },
  {
   "id": "be26f671-f0ff-4f61-9645-d60552370b9c",
@@ -50128,6 +50839,7 @@
   "besluiten": [],
   "uitslag": "vervangen",
   "stemtelling": null,
+  "vervangt": "2026Z23891",
   "sectoren": [
    "klimaat-energie"
   ],
@@ -50136,8 +50848,7 @@
   "bestand": "PDF",
   "volgnummer": 8,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z23914&did=2026D55230",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z23914",
-  "vervangt": "2026Z23891"
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z23914"
  },
  {
   "id": "915f1af6-c0a7-4867-9b3d-a3c2ce3e9c47",
@@ -50284,6 +50995,7 @@
    "tegen": 89,
    "datum": "2026-11-03"
   },
+  "vervangt": "2026Z21696",
   "sectoren": [
    "circulair-vervuiling",
    "water-adaptatie"
@@ -50294,8 +51006,7 @@
   "volgnummer": 761,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z23332&did=2026D53808",
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z23332",
-  "ingediendBij": null,
-  "vervangt": "2026Z21696"
+  "ingediendBij": null
  },
  {
   "id": "3b8329c2-1057-4e52-90f6-193eb6396c98",
@@ -50541,6 +51252,170 @@
   ]
  },
  {
+  "id": "628d2049-89ba-4c11-ab08-bbd938c81e62",
+  "nummer": "2026Z23823",
+  "soort": "Motie",
+  "titel": "Voorzienings- en leveringszekerheid energie",
+  "onderwerp": "Gewijzigde motie van het lid Jumelet over naast het NPE een concrete en toetsbare uitvoeringsagenda opstellen (t.v.v. 29023-743)",
+  "citeertitel": null,
+  "gestartOp": "2026-11-03",
+  "vergaderjaar": "2026-2027",
+  "afgedaan": true,
+  "kabinetsappreciatie": "Oordeel Kamer",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 29023,
+    "toevoeging": null,
+    "titel": "Voorzienings- en leveringszekerheid energie"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "H.G. Jumelet",
+    "fractie": "CDA",
+    "relatie": "Indiener"
+   }
+  ],
+  "ministerie": null,
+  "besluiten": [
+   {
+    "soort": "Stemmen - aangenomen",
+    "tekst": "Aangenomen.",
+    "stemmingssoort": "Met handopsteken",
+    "datum": "2026-11-03",
+    "stemmen": [
+     {
+      "fractie": "FVD",
+      "naam": "FVD",
+      "soort": "Tegen",
+      "zetels": 7
+     },
+     {
+      "fractie": "PvdD",
+      "naam": "PvdD",
+      "soort": "Tegen",
+      "zetels": 3
+     },
+     {
+      "fractie": "SP",
+      "naam": "SP",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "Groep Markuszower",
+      "naam": "Groep Markuszower",
+      "soort": "Voor",
+      "zetels": 7
+     },
+     {
+      "fractie": "ChristenUnie",
+      "naam": "ChristenUnie",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "D66",
+      "naam": "D66",
+      "soort": "Voor",
+      "zetels": 26
+     },
+     {
+      "fractie": "SGP",
+      "naam": "SGP",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "BBB",
+      "naam": "BBB",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "50PLUS",
+      "naam": "50PLUS",
+      "soort": "Voor",
+      "zetels": 2
+     },
+     {
+      "fractie": "PRO",
+      "naam": "PRO",
+      "soort": "Voor",
+      "zetels": 20
+     },
+     {
+      "fractie": "JA21",
+      "naam": "JA21",
+      "soort": "Voor",
+      "zetels": 9
+     },
+     {
+      "fractie": "DENK",
+      "naam": "DENK",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "PVV",
+      "naam": "PVV",
+      "soort": "Tegen",
+      "zetels": 19
+     },
+     {
+      "fractie": "CDA",
+      "naam": "CDA",
+      "soort": "Voor",
+      "zetels": 18
+     },
+     {
+      "fractie": "Volt",
+      "naam": "Volt",
+      "soort": "Voor",
+      "zetels": 1
+     },
+     {
+      "fractie": "VVD",
+      "naam": "VVD",
+      "soort": "Voor",
+      "zetels": 22
+     },
+     {
+      "fractie": "Keijzer",
+      "naam": "Keijzer",
+      "soort": "Voor",
+      "zetels": 1
+     }
+    ]
+   }
+  ],
+  "uitslag": "aangenomen",
+  "stemtelling": {
+   "voor": 121,
+   "tegen": 29,
+   "datum": "2026-11-03"
+  },
+  "vervangt": "2026Z22985",
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "document": "2026D54975",
+  "docId": "606905b2-3e15-4ccb-8dae-b450b52ed553",
+  "bestand": "PDF",
+  "volgnummer": 749,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z23823&did=2026D54975",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z23823",
+  "ingediendBij": {
+   "Nummer": "2026A05143",
+   "Soort": "Notaoverleg",
+   "Onderwerp": "Energiesysteem",
+   "Datum": "2026-10-26T10:00:00+01:00",
+   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A05143"
+  },
+  "vervolg": []
+ },
+ {
   "id": "08099425-1336-4d25-9b3c-e2a5b200d50a",
   "nummer": "2026Z23805",
   "soort": "Motie",
@@ -50750,6 +51625,7 @@
   "besluiten": [],
   "uitslag": "vervangen",
   "stemtelling": null,
+  "vervangt": "2026Z19033",
   "sectoren": [
    "financien"
   ],
@@ -50758,8 +51634,7 @@
   "bestand": "DOCX",
   "volgnummer": 27,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z23660&did=2026D54514",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z23660",
-  "vervangt": "2026Z19033"
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z23660"
  },
  {
   "id": "7920c336-126b-41b3-baae-fb4e3cf3c89b",
@@ -52500,6 +53375,7 @@
    "tegen": 37,
    "datum": "2026-12-10"
   },
+  "vervangt": "2026Z23296",
   "sectoren": [
    "circulair-vervuiling"
   ],
@@ -52508,8 +53384,7 @@
   "bestand": "DOCX",
   "volgnummer": 20,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z23522&did=2026D54234",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z23522",
-  "vervangt": "2026Z23296"
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z23522"
  },
  {
   "id": "1615c8b1-c4ea-42f4-bed7-6bed0808fc1a",
@@ -53754,6 +54629,7 @@
    "tegen": 48,
    "datum": "2026-10-27"
   },
+  "vervangt": "2026Z21958",
   "sectoren": [
    "natuur-stikstof-landbouw"
   ],
@@ -53770,8 +54646,170 @@
    "Datum": "2026-10-12T10:00:00+02:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A04255"
   },
-  "vervolg": [],
-  "vervangt": "2026Z21958"
+  "vervolg": []
+ },
+ {
+  "id": "d461faf2-2e8b-4387-a842-7d9774a6bc46",
+  "nummer": "2026Z22342",
+  "soort": "Motie",
+  "titel": "Raad voor Vervoer, Telecommunicatie en Energie",
+  "onderwerp": "Gewijzigde motie van de leden Kostic en Teunissen over zich inzetten voor verplichte, gestandaardiseerde en zo veel mogelijk publiek toegankelijke rapportage door datacenters en andere digitale infrastructuur (t.v.v. 21501-33-1245)",
+  "citeertitel": null,
+  "gestartOp": "2026-10-27",
+  "vergaderjaar": "2026-2027",
+  "afgedaan": true,
+  "kabinetsappreciatie": "Oordeel Kamer",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 21501,
+    "toevoeging": "33",
+    "titel": "Raad voor Vervoer, Telecommunicatie en Energie"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "C. Teunissen",
+    "fractie": "PvdD",
+    "relatie": "Medeindiener"
+   },
+   {
+    "naam": "I. Kostić",
+    "fractie": "PvdD",
+    "relatie": "Indiener"
+   }
+  ],
+  "ministerie": null,
+  "besluiten": [
+   {
+    "soort": "Stemmen - aangenomen",
+    "tekst": "Aangenomen.",
+    "stemmingssoort": "Met handopsteken",
+    "datum": "2026-10-27",
+    "stemmen": [
+     {
+      "fractie": "ChristenUnie",
+      "naam": "ChristenUnie",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "FVD",
+      "naam": "FVD",
+      "soort": "Tegen",
+      "zetels": 7
+     },
+     {
+      "fractie": "Keijzer",
+      "naam": "Keijzer",
+      "soort": "Voor",
+      "zetels": 1
+     },
+     {
+      "fractie": "CDA",
+      "naam": "CDA",
+      "soort": "Voor",
+      "zetels": 18
+     },
+     {
+      "fractie": "Volt",
+      "naam": "Volt",
+      "soort": "Voor",
+      "zetels": 1
+     },
+     {
+      "fractie": "VVD",
+      "naam": "VVD",
+      "soort": "Tegen",
+      "zetels": 22
+     },
+     {
+      "fractie": "SP",
+      "naam": "SP",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "Groep Markuszower",
+      "naam": "Groep Markuszower",
+      "soort": "Tegen",
+      "zetels": 7
+     },
+     {
+      "fractie": "SGP",
+      "naam": "SGP",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "JA21",
+      "naam": "JA21",
+      "soort": "Tegen",
+      "zetels": 9
+     },
+     {
+      "fractie": "D66",
+      "naam": "D66",
+      "soort": "Voor",
+      "zetels": 26
+     },
+     {
+      "fractie": "PVV",
+      "naam": "PVV",
+      "soort": "Tegen",
+      "zetels": 19
+     },
+     {
+      "fractie": "PRO",
+      "naam": "PRO",
+      "soort": "Voor",
+      "zetels": 20
+     },
+     {
+      "fractie": "BBB",
+      "naam": "BBB",
+      "soort": "Tegen",
+      "zetels": 3
+     },
+     {
+      "fractie": "DENK",
+      "naam": "DENK",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "50PLUS",
+      "naam": "50PLUS",
+      "soort": "Voor",
+      "zetels": 2
+     },
+     {
+      "fractie": "PvdD",
+      "naam": "PvdD",
+      "soort": "Voor",
+      "zetels": 3
+     }
+    ]
+   }
+  ],
+  "uitslag": "aangenomen",
+  "stemtelling": {
+   "voor": 83,
+   "tegen": 67,
+   "datum": "2026-10-27"
+  },
+  "vervangt": "2026Z19791",
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "document": "2026D51388",
+  "docId": "091f3aa1-0c78-441d-9791-1539485eb8e3",
+  "bestand": "PDF",
+  "volgnummer": 1256,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z22342&did=2026D51388",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z22342",
+  "ingediendBij": null,
+  "vervolg": []
  },
  {
   "id": "44cdc839-ff61-4af4-a622-33c006a84a42",
@@ -53821,7 +54859,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "aangehouden",
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "klimaat-energie"
@@ -54239,7 +55277,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "aangehouden",
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "klimaat-energie"
@@ -55087,7 +56125,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "klimaat-energie"
@@ -55258,6 +56296,7 @@
    "tegen": 89,
    "datum": "2026-11-03"
   },
+  "vervangt": "2026Z21853",
   "sectoren": [
    "circulair-vervuiling"
   ],
@@ -55266,8 +56305,7 @@
   "bestand": "PDF",
   "volgnummer": 24,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z22906&did=2026D52698",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z22906",
-  "vervangt": "2026Z21853"
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z22906"
  },
  {
   "id": "3c66347a-5e67-4e94-bc9a-0a936d45f480",
@@ -56651,6 +57689,7 @@
   ],
   "uitslag": "ingetrokken",
   "stemtelling": null,
+  "vervangt": "2026Z21813",
   "sectoren": [
    "financien"
   ],
@@ -56659,8 +57698,7 @@
   "bestand": "DOCX",
   "volgnummer": 18,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z22345&did=2026D51392",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z22345",
-  "vervangt": "2026Z21813"
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z22345"
  },
  {
   "id": "73a1a87f-4a73-48cf-90e1-d696192dec0b",
@@ -56967,6 +58005,7 @@
    "tegen": 58,
    "datum": "2026-10-13"
   },
+  "vervangt": "2026Z20427",
   "sectoren": [
    "natuur-stikstof-landbouw"
   ],
@@ -56977,8 +58016,7 @@
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z21917&did=2026D50446",
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z21917",
   "ingediendBij": null,
-  "vervolg": [],
-  "vervangt": "2026Z20427"
+  "vervolg": []
  },
  {
   "id": "3eadf6e0-a727-45b0-97b8-d934fb301972",
@@ -57295,6 +58333,7 @@
    "tegen": 6,
    "datum": "2026-10-13"
   },
+  "vervangt": "2026Z18438",
   "sectoren": [
    "natuur-stikstof-landbouw"
   ],
@@ -57305,8 +58344,7 @@
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z22029&did=2026D50742",
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z22029",
   "ingediendBij": null,
-  "vervolg": [],
-  "vervangt": "2026Z18438"
+  "vervolg": []
  },
  {
   "id": "53ab62bd-b316-4cbc-8a97-c8338f491395",
@@ -57791,6 +58829,7 @@
    "tegen": 113,
    "datum": "2026-11-12"
   },
+  "vervangt": "2026Z19942",
   "sectoren": [
    "financien"
   ],
@@ -57799,8 +58838,7 @@
   "bestand": "DOCX",
   "volgnummer": 15,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z22115&did=2026D50966",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z22115",
-  "vervangt": "2026Z19942"
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z22115"
  },
  {
   "id": "94f41318-8d4f-4462-a43b-03c7f2543e9f",
@@ -61508,6 +62546,7 @@
    "tegen": 53,
    "datum": "2026-10-08"
   },
+  "vervangt": "2026Z21382",
   "sectoren": [
    "klimaat-energie"
   ],
@@ -61524,8 +62563,7 @@
    "Datum": "2026-10-07T13:05:00+02:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A07374"
   },
-  "vervolg": [],
-  "vervangt": "2026Z21382"
+  "vervolg": []
  },
  {
   "id": "f36f9d94-1bf4-4e81-9918-006dcb2a80ce",
@@ -64754,6 +65792,7 @@
    "tegen": 34,
    "datum": "2026-10-06"
   },
+  "vervangt": "2026Z20866",
   "sectoren": [
    "water-adaptatie"
   ],
@@ -64778,8 +65817,7 @@
     "titel": "Moties en toezeggingen Soedan",
     "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z25858&did=2026D59861"
    }
-  ],
-  "vervangt": "2026Z20866"
+  ]
  },
  {
   "id": "27881a1d-549f-485c-8efc-1d7457a53395",
@@ -64926,6 +65964,7 @@
    "tegen": 55,
    "datum": "2026-10-06"
   },
+  "vervangt": "2026Z20434",
   "sectoren": [
    "natuur-stikstof-landbouw"
   ],
@@ -64949,8 +65988,7 @@
     "titel": "Voortgang Groen in en om de stad 2026 (GIOS)",
     "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z29023&did=2026D67574"
    }
-  ],
-  "vervangt": "2026Z20434"
+  ]
  },
  {
   "id": "77ee93e7-6df3-40f2-b0f6-bd4e53a8395c",
@@ -65097,6 +66135,7 @@
    "tegen": 22,
    "datum": "2026-10-06"
   },
+  "vervangt": "2026Z20437",
   "sectoren": [
    "natuur-stikstof-landbouw"
   ],
@@ -65113,8 +66152,7 @@
    "Datum": "2026-09-29T16:50:00+02:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A06333"
   },
-  "vervolg": [],
-  "vervangt": "2026Z20437"
+  "vervolg": []
  },
  {
   "id": "e202c232-f87a-4bcc-9e9f-4131f23e55ab",
@@ -65266,6 +66304,7 @@
    "tegen": 8,
    "datum": "2026-10-06"
   },
+  "vervangt": "2026Z20836",
   "sectoren": [
    "water-adaptatie"
   ],
@@ -65289,8 +66328,7 @@
     "titel": "Verzamelbrief vastgoed en leefomgeving",
     "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z27005&did=2026D62552"
    }
-  ],
-  "vervangt": "2026Z20836"
+  ]
  },
  {
   "id": "ee50aeea-498e-4581-817b-10b5c12a5569",
@@ -65437,6 +66475,7 @@
    "tegen": 8,
    "datum": "2026-10-06"
   },
+  "vervangt": "2026Z20668",
   "sectoren": [
    "klimaat-energie"
   ],
@@ -65445,8 +66484,7 @@
   "bestand": "PDF",
   "volgnummer": 46,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z21036&did=2026D48532",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z21036",
-  "vervangt": "2026Z20668"
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z21036"
  },
  {
   "id": "1f4952a6-4852-4d67-91e2-b424f926d0f5",
@@ -65593,6 +66631,7 @@
    "tegen": 99,
    "datum": "2026-10-06"
   },
+  "vervangt": "2026Z19423",
   "sectoren": [
    "klimaat-energie"
   ],
@@ -65601,8 +66640,7 @@
   "bestand": "PDF",
   "volgnummer": 45,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z21030&did=2026D48508",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z21030",
-  "vervangt": "2026Z19423"
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z21030"
  },
  {
   "id": "aa8ae715-753c-47a4-972f-da559f640b11",
@@ -68309,6 +69347,7 @@
    "tegen": 58,
    "datum": "2026-09-29"
   },
+  "vervangt": "2026Z19443",
   "sectoren": [
    "klimaat-energie"
   ],
@@ -68338,8 +69377,7 @@
     "titel": "Uitvoering ETS2 opt-in glastuinbouw",
     "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z26693&did=2026D61806"
    }
-  ],
-  "vervangt": "2026Z19443"
+  ]
  },
  {
   "id": "42fc3f99-318d-42a3-be23-226572b20f05",
@@ -74293,6 +75331,7 @@
    "tegen": 96,
    "datum": "2026-10-06"
   },
+  "vervangt": "2026Z17885",
   "sectoren": [
    "klimaat-energie"
   ],
@@ -74301,8 +75340,7 @@
   "bestand": "PDF",
   "volgnummer": 42,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z20003&did=2026D46205",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z20003",
-  "vervangt": "2026Z17885"
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z20003"
  },
  {
   "id": "dee1dda6-44f7-4765-adea-6443dda78955",
@@ -75462,7 +76500,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "aangehouden",
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "klimaat-energie"
@@ -75693,7 +76731,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "aangehouden",
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "klimaat-energie"
@@ -78568,6 +79606,7 @@
    "tegen": 108,
    "datum": "2026-09-22"
   },
+  "vervangt": "2026Z15325",
   "sectoren": [
    "natuur-stikstof-landbouw"
   ],
@@ -78577,8 +79616,7 @@
   "volgnummer": 481,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z19479&did=2026D45178",
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z19479",
-  "ingediendBij": null,
-  "vervangt": "2026Z15325"
+  "ingediendBij": null
  },
  {
   "id": "ec98618b-9137-47f9-a4d4-531256e279e9",
@@ -78725,6 +79763,7 @@
    "tegen": 54,
    "datum": "2026-09-22"
   },
+  "vervangt": "2026Z18488",
   "sectoren": [
    "klimaat-energie"
   ],
@@ -78741,8 +79780,7 @@
    "Datum": "2026-09-09T17:55:00+02:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A03365"
   },
-  "vervolg": [],
-  "vervangt": "2026Z18488"
+  "vervolg": []
  },
  {
   "id": "420b2fd0-fa31-4cab-96ea-60968ba29620",
@@ -78896,6 +79934,7 @@
    "tegen": 40,
    "datum": "2026-09-22"
   },
+  "vervangt": "2026Z19577",
   "sectoren": [
    "circulair-vervuiling"
   ],
@@ -79064,6 +80103,7 @@
    "tegen": 62,
    "datum": "2026-10-06"
   },
+  "vervangt": "2026Z18069",
   "sectoren": [
    "ruimte-mobiliteit"
   ],
@@ -79072,8 +80112,7 @@
   "bestand": "DOCX",
   "volgnummer": 27,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z19487&did=2026D45204",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z19487",
-  "vervangt": "2026Z18069"
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z19487"
  },
  {
   "id": "9d3f62d4-ed7b-43da-877b-b83aad84a9ee",
@@ -79408,6 +80447,7 @@
    "tegen": 0,
    "datum": "2026-10-06"
   },
+  "vervangt": "2026Z17955",
   "sectoren": [
    "klimaat-energie"
   ],
@@ -79416,8 +80456,7 @@
   "bestand": "PDF",
   "volgnummer": 21,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z19373&did=2026D44868",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z19373",
-  "vervangt": "2026Z17955"
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z19373"
  },
  {
   "id": "12fd31bb-83e7-4646-b10d-360fce680fcc",
@@ -80079,6 +81118,7 @@
    "tegen": 0,
    "datum": "2026-10-06"
   },
+  "vervangt": "2026Z19363",
   "sectoren": [
    "klimaat-energie"
   ],
@@ -80087,8 +81127,7 @@
   "bestand": "PDF",
   "volgnummer": 22,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z19418&did=2026D45029",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z19418",
-  "vervangt": "2026Z19363"
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z19418"
  },
  {
   "id": "b53b53a0-de76-4fe3-b5ce-5904dcdacc71",
@@ -81402,6 +82441,7 @@
   "besluiten": [],
   "uitslag": "vervangen",
   "stemtelling": null,
+  "vervangt": "2026Z17983",
   "sectoren": [
    "klimaat-energie"
   ],
@@ -81410,8 +82450,7 @@
   "bestand": "PDF",
   "volgnummer": 20,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z19363&did=2026D44839",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z19363",
-  "vervangt": "2026Z17983"
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z19363"
  },
  {
   "id": "2338676b-2eb7-4020-a83c-bfb76a5aad4a",
@@ -88348,6 +89387,7 @@
    "tegen": 114,
    "datum": "2026-10-06"
   },
+  "vervangt": "2026Z18226",
   "sectoren": [
    "ruimte-mobiliteit"
   ],
@@ -88356,8 +89396,7 @@
   "bestand": "DOCX",
   "volgnummer": 21,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z18232&did=2026D41707",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z18232",
-  "vervangt": "2026Z18226"
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z18232"
  },
  {
   "id": "271c31ed-d809-4032-811a-362d85da5c26",
@@ -89877,6 +90916,7 @@
   ],
   "uitslag": "vervallen",
   "stemtelling": null,
+  "vervangt": "2026Z18221",
   "sectoren": [
    "ruimte-mobiliteit"
   ],
@@ -89885,8 +90925,7 @@
   "bestand": "DOCX",
   "volgnummer": 26,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z18277&did=2026D41891",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z18277",
-  "vervangt": "2026Z18221"
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z18277"
  },
  {
   "id": "a4981016-9e2b-44e2-b4d7-e9ff0c084a8d",
@@ -90242,6 +91281,7 @@
    "tegen": 98,
    "datum": "2026-10-06"
   },
+  "vervangt": "2026Z17990",
   "sectoren": [
    "klimaat-energie"
   ],
@@ -90250,8 +91290,7 @@
   "bestand": "PDF",
   "volgnummer": 18,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z18050&did=2026D41224",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z18050",
-  "vervangt": "2026Z17990"
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z18050"
  },
  {
   "id": "359cebc3-7811-465b-b69c-dae6898edc8a",
@@ -90471,6 +91510,7 @@
    "tegen": 52,
    "datum": "2026-10-06"
   },
+  "vervangt": "2025Z12301",
   "sectoren": [
    "ruimte-mobiliteit"
   ],
@@ -91111,6 +92151,7 @@
   "besluiten": [],
   "uitslag": "vervangen",
   "stemtelling": null,
+  "vervangt": "2026Z17922",
   "sectoren": [
    "klimaat-energie"
   ],
@@ -91119,8 +92160,7 @@
   "bestand": "PDF",
   "volgnummer": 15,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z17983&did=2026D41000",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z17983",
-  "vervangt": "2026Z17922"
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z17983"
  },
  {
   "id": "a9b3d518-cdd8-4252-8291-38397c6ff07a",
@@ -97539,6 +98579,7 @@
    "tegen": 26,
    "datum": "2026-07-02"
   },
+  "vervangt": "2026Z12520",
   "sectoren": [
    "klimaat-energie"
   ],
@@ -97549,8 +98590,7 @@
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z15371&did=2026D34533",
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z15371",
   "ingediendBij": null,
-  "vervolg": [],
-  "vervangt": "2026Z12520"
+  "vervolg": []
  },
  {
   "id": "6e8c28b5-aa5e-4be8-ab10-27cad15c5da6",
@@ -97722,6 +98762,7 @@
    "tegen": 96,
    "datum": "2026-07-02"
   },
+  "vervangt": "2026Z13252",
   "sectoren": [
    "natuur-stikstof-landbouw"
   ],
@@ -97731,8 +98772,7 @@
   "volgnummer": 511,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z15261&did=2026D34242",
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z15261",
-  "ingediendBij": null,
-  "vervangt": "2026Z13252"
+  "ingediendBij": null
  },
  {
   "id": "64f0af54-cbe0-4495-9d3b-1c2cd2bb3927",
@@ -98224,6 +99264,7 @@
    "tegen": 26,
    "datum": "2026-07-02"
   },
+  "vervangt": "2026Z14557",
   "sectoren": [
    "ruimte-mobiliteit"
   ],
@@ -98241,8 +99282,7 @@
     "titel": "Nota Ruimte: Nederland wordt niet groter, wel ruimer",
     "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z25082&did=2026D57925"
    }
-  ],
-  "vervangt": "2026Z14557"
+  ]
  },
  {
   "id": "841c5511-2ea2-4946-87a7-33e251f70e9f",
@@ -99030,6 +100070,822 @@
    "Datum": "2026-07-02T18:40:00+02:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A05529"
   }
+ },
+ {
+  "id": "2ca4175a-a890-41dd-bd2b-849b100b5b6c",
+  "nummer": "2026Z15211",
+  "soort": "Motie",
+  "titel": "Evaluatie Schipholbeleid",
+  "onderwerp": "Gewijzigde motie van de leden Kröger en Kostić over de meest actuele RIVM-data gebruiken bij de herziening van de MER (t.v.v. 29665-605)",
+  "citeertitel": null,
+  "gestartOp": "2026-07-02",
+  "vergaderjaar": "2025-2026",
+  "afgedaan": true,
+  "kabinetsappreciatie": "Niet beschikbaar bij gewijzigde moties en/of amendementen",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 29665,
+    "toevoeging": null,
+    "titel": "Evaluatie Schipholbeleid"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "S.C. Kröger",
+    "fractie": "PRO",
+    "relatie": "Indiener"
+   },
+   {
+    "naam": "I. Kostić",
+    "fractie": "PvdD",
+    "relatie": "Medeindiener"
+   }
+  ],
+  "ministerie": null,
+  "besluiten": [
+   {
+    "soort": "Stemmen - aangenomen",
+    "tekst": "Aangenomen.",
+    "stemmingssoort": "Met handopsteken",
+    "datum": "2026-07-02",
+    "stemmen": [
+     {
+      "fractie": "Keijzer",
+      "naam": "Keijzer",
+      "soort": "Tegen",
+      "zetels": 1
+     },
+     {
+      "fractie": "JA21",
+      "naam": "JA21",
+      "soort": "Voor",
+      "zetels": 9
+     },
+     {
+      "fractie": "50PLUS",
+      "naam": "50PLUS",
+      "soort": "Voor",
+      "zetels": 2
+     },
+     {
+      "fractie": "BBB",
+      "naam": "BBB",
+      "soort": "Tegen",
+      "zetels": 3
+     },
+     {
+      "fractie": "PVV",
+      "naam": "PVV",
+      "soort": "Tegen",
+      "zetels": 19
+     },
+     {
+      "fractie": "VVD",
+      "naam": "VVD",
+      "soort": "Voor",
+      "zetels": 22
+     },
+     {
+      "fractie": "Volt",
+      "naam": "Volt",
+      "soort": "Voor",
+      "zetels": 1
+     },
+     {
+      "fractie": "Groep Markuszower",
+      "naam": "Groep Markuszower",
+      "soort": "Tegen",
+      "zetels": 7
+     },
+     {
+      "fractie": "SP",
+      "naam": "SP",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "ChristenUnie",
+      "naam": "ChristenUnie",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "D66",
+      "naam": "D66",
+      "soort": "Voor",
+      "zetels": 26
+     },
+     {
+      "fractie": "CDA",
+      "naam": "CDA",
+      "soort": "Voor",
+      "zetels": 18
+     },
+     {
+      "fractie": "FVD",
+      "naam": "FVD",
+      "soort": "Tegen",
+      "zetels": 7
+     },
+     {
+      "fractie": "PRO",
+      "naam": "PRO",
+      "soort": "Voor",
+      "zetels": 20
+     },
+     {
+      "fractie": "SGP",
+      "naam": "SGP",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "DENK",
+      "naam": "DENK",
+      "soort": "Tegen",
+      "zetels": 3
+     },
+     {
+      "fractie": "PvdD",
+      "naam": "PvdD",
+      "soort": "Voor",
+      "zetels": 3
+     }
+    ]
+   }
+  ],
+  "uitslag": "aangenomen",
+  "stemtelling": {
+   "voor": 110,
+   "tegen": 40,
+   "datum": "2026-07-02"
+  },
+  "vervangt": "2026Z15158",
+  "sectoren": [
+   "ruimte-mobiliteit"
+  ],
+  "document": "2026D34144",
+  "docId": "b25c16b5-532a-4926-be60-2f07a6ffcc68",
+  "bestand": "PDF",
+  "volgnummer": 629,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z15211&did=2026D34144",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z15211",
+  "ingediendBij": null,
+  "vervolg": []
+ },
+ {
+  "id": "1421accf-6afd-4ac7-b08b-912a52458acb",
+  "nummer": "2026Z15213",
+  "soort": "Motie",
+  "titel": "Evaluatie Schipholbeleid",
+  "onderwerp": "Gewijzigde motie van de leden Kröger en Kostić over een nachtsluiting als volwaardig scenario uitwerken en op effecten vergelijken (t.v.v. 29665-606)",
+  "citeertitel": null,
+  "gestartOp": "2026-07-02",
+  "vergaderjaar": "2025-2026",
+  "afgedaan": true,
+  "kabinetsappreciatie": "Niet beschikbaar bij gewijzigde moties en/of amendementen",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 29665,
+    "toevoeging": null,
+    "titel": "Evaluatie Schipholbeleid"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "S.C. Kröger",
+    "fractie": "PRO",
+    "relatie": "Indiener"
+   },
+   {
+    "naam": "I. Kostić",
+    "fractie": "PvdD",
+    "relatie": "Medeindiener"
+   }
+  ],
+  "ministerie": null,
+  "besluiten": [
+   {
+    "soort": "Stemmen - verworpen",
+    "tekst": "Verworpen.",
+    "stemmingssoort": "Met handopsteken",
+    "datum": "2026-07-02",
+    "stemmen": [
+     {
+      "fractie": "CDA",
+      "naam": "CDA",
+      "soort": "Tegen",
+      "zetels": 18
+     },
+     {
+      "fractie": "50PLUS",
+      "naam": "50PLUS",
+      "soort": "Tegen",
+      "zetels": 2
+     },
+     {
+      "fractie": "Groep Markuszower",
+      "naam": "Groep Markuszower",
+      "soort": "Tegen",
+      "zetels": 7
+     },
+     {
+      "fractie": "BBB",
+      "naam": "BBB",
+      "soort": "Tegen",
+      "zetels": 3
+     },
+     {
+      "fractie": "D66",
+      "naam": "D66",
+      "soort": "Tegen",
+      "zetels": 26
+     },
+     {
+      "fractie": "PvdD",
+      "naam": "PvdD",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "PVV",
+      "naam": "PVV",
+      "soort": "Tegen",
+      "zetels": 19
+     },
+     {
+      "fractie": "Keijzer",
+      "naam": "Keijzer",
+      "soort": "Tegen",
+      "zetels": 1
+     },
+     {
+      "fractie": "VVD",
+      "naam": "VVD",
+      "soort": "Tegen",
+      "zetels": 22
+     },
+     {
+      "fractie": "SP",
+      "naam": "SP",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "DENK",
+      "naam": "DENK",
+      "soort": "Tegen",
+      "zetels": 3
+     },
+     {
+      "fractie": "Volt",
+      "naam": "Volt",
+      "soort": "Voor",
+      "zetels": 1
+     },
+     {
+      "fractie": "SGP",
+      "naam": "SGP",
+      "soort": "Tegen",
+      "zetels": 3
+     },
+     {
+      "fractie": "ChristenUnie",
+      "naam": "ChristenUnie",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "JA21",
+      "naam": "JA21",
+      "soort": "Tegen",
+      "zetels": 9
+     },
+     {
+      "fractie": "PRO",
+      "naam": "PRO",
+      "soort": "Voor",
+      "zetels": 20
+     },
+     {
+      "fractie": "FVD",
+      "naam": "FVD",
+      "soort": "Tegen",
+      "zetels": 7
+     }
+    ]
+   }
+  ],
+  "uitslag": "verworpen",
+  "stemtelling": {
+   "voor": 30,
+   "tegen": 120,
+   "datum": "2026-07-02"
+  },
+  "vervangt": "2026Z15159",
+  "sectoren": [
+   "ruimte-mobiliteit"
+  ],
+  "document": "2026D34147",
+  "docId": "2efcf653-c7e7-46a2-ab88-e248150631aa",
+  "bestand": "PDF",
+  "volgnummer": 630,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z15213&did=2026D34147",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z15213",
+  "ingediendBij": null
+ },
+ {
+  "id": "64db5eb1-4ad8-4ee1-88c5-9960d34d6423",
+  "nummer": "2026Z15215",
+  "soort": "Motie",
+  "titel": "Evaluatie Schipholbeleid",
+  "onderwerp": "Gewijzigde motie van de leden Kröger en Kostić over de MER na aanpassing ter advisering voorleggen aan de Commissie mer (t.v.v. 29665-607)",
+  "citeertitel": null,
+  "gestartOp": "2026-07-02",
+  "vergaderjaar": "2025-2026",
+  "afgedaan": true,
+  "kabinetsappreciatie": "Niet beschikbaar bij gewijzigde moties en/of amendementen",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 29665,
+    "toevoeging": null,
+    "titel": "Evaluatie Schipholbeleid"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "I. Kostić",
+    "fractie": "PvdD",
+    "relatie": "Medeindiener"
+   },
+   {
+    "naam": "S.C. Kröger",
+    "fractie": "PRO",
+    "relatie": "Indiener"
+   }
+  ],
+  "ministerie": null,
+  "besluiten": [
+   {
+    "soort": "Stemmen - verworpen",
+    "tekst": "Verworpen.",
+    "stemmingssoort": "Met handopsteken",
+    "datum": "2026-07-02",
+    "stemmen": [
+     {
+      "fractie": "PRO",
+      "naam": "PRO",
+      "soort": "Voor",
+      "zetels": 20
+     },
+     {
+      "fractie": "SP",
+      "naam": "SP",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "DENK",
+      "naam": "DENK",
+      "soort": "Tegen",
+      "zetels": 3
+     },
+     {
+      "fractie": "JA21",
+      "naam": "JA21",
+      "soort": "Tegen",
+      "zetels": 9
+     },
+     {
+      "fractie": "BBB",
+      "naam": "BBB",
+      "soort": "Tegen",
+      "zetels": 3
+     },
+     {
+      "fractie": "SGP",
+      "naam": "SGP",
+      "soort": "Tegen",
+      "zetels": 3
+     },
+     {
+      "fractie": "VVD",
+      "naam": "VVD",
+      "soort": "Tegen",
+      "zetels": 22
+     },
+     {
+      "fractie": "D66",
+      "naam": "D66",
+      "soort": "Tegen",
+      "zetels": 26
+     },
+     {
+      "fractie": "CDA",
+      "naam": "CDA",
+      "soort": "Tegen",
+      "zetels": 18
+     },
+     {
+      "fractie": "50PLUS",
+      "naam": "50PLUS",
+      "soort": "Voor",
+      "zetels": 2
+     },
+     {
+      "fractie": "PvdD",
+      "naam": "PvdD",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "Groep Markuszower",
+      "naam": "Groep Markuszower",
+      "soort": "Tegen",
+      "zetels": 7
+     },
+     {
+      "fractie": "Volt",
+      "naam": "Volt",
+      "soort": "Voor",
+      "zetels": 1
+     },
+     {
+      "fractie": "FVD",
+      "naam": "FVD",
+      "soort": "Tegen",
+      "zetels": 7
+     },
+     {
+      "fractie": "Keijzer",
+      "naam": "Keijzer",
+      "soort": "Tegen",
+      "zetels": 1
+     },
+     {
+      "fractie": "PVV",
+      "naam": "PVV",
+      "soort": "Tegen",
+      "zetels": 19
+     },
+     {
+      "fractie": "ChristenUnie",
+      "naam": "ChristenUnie",
+      "soort": "Voor",
+      "zetels": 3
+     }
+    ]
+   }
+  ],
+  "uitslag": "verworpen",
+  "stemtelling": {
+   "voor": 32,
+   "tegen": 118,
+   "datum": "2026-07-02"
+  },
+  "vervangt": "2026Z15161",
+  "sectoren": [
+   "ruimte-mobiliteit"
+  ],
+  "document": "2026D34153",
+  "docId": "e3aa6a4d-9e1e-431b-9a13-7fb6085d13df",
+  "bestand": "PDF",
+  "volgnummer": 631,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z15215&did=2026D34153",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z15215",
+  "ingediendBij": null
+ },
+ {
+  "id": "1b286f6e-2ac3-4b3c-85a2-a0a8e7e007ae",
+  "nummer": "2026Z15381",
+  "soort": "Motie",
+  "titel": "Evaluatie Schipholbeleid",
+  "onderwerp": "Gewijzigde motie van het lid Köse over ook toewerken naar concrete mijlpalen na 2030 (t.v.v. 29665-626)",
+  "citeertitel": null,
+  "gestartOp": "2026-07-02",
+  "vergaderjaar": "2025-2026",
+  "afgedaan": true,
+  "kabinetsappreciatie": "Niet beschikbaar bij gewijzigde moties en/of amendementen",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 29665,
+    "toevoeging": null,
+    "titel": "Evaluatie Schipholbeleid"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "U.I. Köse",
+    "fractie": "D66",
+    "relatie": "Indiener"
+   }
+  ],
+  "ministerie": null,
+  "besluiten": [
+   {
+    "soort": "Stemmen - aangenomen",
+    "tekst": "Aangenomen.",
+    "stemmingssoort": "Met handopsteken",
+    "datum": "2026-07-02",
+    "stemmen": [
+     {
+      "fractie": "JA21",
+      "naam": "JA21",
+      "soort": "Tegen",
+      "zetels": 9
+     },
+     {
+      "fractie": "SP",
+      "naam": "SP",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "VVD",
+      "naam": "VVD",
+      "soort": "Voor",
+      "zetels": 22
+     },
+     {
+      "fractie": "SGP",
+      "naam": "SGP",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "PVV",
+      "naam": "PVV",
+      "soort": "Tegen",
+      "zetels": 19
+     },
+     {
+      "fractie": "Keijzer",
+      "naam": "Keijzer",
+      "soort": "Tegen",
+      "zetels": 1
+     },
+     {
+      "fractie": "DENK",
+      "naam": "DENK",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "Volt",
+      "naam": "Volt",
+      "soort": "Voor",
+      "zetels": 1
+     },
+     {
+      "fractie": "PvdD",
+      "naam": "PvdD",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "ChristenUnie",
+      "naam": "ChristenUnie",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "FVD",
+      "naam": "FVD",
+      "soort": "Tegen",
+      "zetels": 7
+     },
+     {
+      "fractie": "D66",
+      "naam": "D66",
+      "soort": "Voor",
+      "zetels": 26
+     },
+     {
+      "fractie": "Groep Markuszower",
+      "naam": "Groep Markuszower",
+      "soort": "Tegen",
+      "zetels": 7
+     },
+     {
+      "fractie": "50PLUS",
+      "naam": "50PLUS",
+      "soort": "Voor",
+      "zetels": 2
+     },
+     {
+      "fractie": "BBB",
+      "naam": "BBB",
+      "soort": "Tegen",
+      "zetels": 3
+     },
+     {
+      "fractie": "CDA",
+      "naam": "CDA",
+      "soort": "Voor",
+      "zetels": 18
+     },
+     {
+      "fractie": "PRO",
+      "naam": "PRO",
+      "soort": "Voor",
+      "zetels": 20
+     }
+    ]
+   }
+  ],
+  "uitslag": "aangenomen",
+  "stemtelling": {
+   "voor": 104,
+   "tegen": 46,
+   "datum": "2026-07-02"
+  },
+  "vervangt": "2026Z15183",
+  "sectoren": [
+   "ruimte-mobiliteit"
+  ],
+  "document": "2026D34550",
+  "docId": "04279abf-3d1b-4cb7-87f0-5be8a6ef5a4d",
+  "bestand": "PDF",
+  "volgnummer": 632,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z15381&did=2026D34550",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z15381",
+  "ingediendBij": null,
+  "vervolg": [
+   {
+    "id": "2026D56295",
+    "datum": "2026-11-06",
+    "titel": "Aanpak verduurzaming luchtvaart",
+    "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z24364&did=2026D56295"
+   }
+  ]
+ },
+ {
+  "id": "b2d70fdb-6c9f-4d43-b43b-abe873625859",
+  "nummer": "2026Z15550",
+  "soort": "Motie",
+  "titel": "Voorzienings- en leveringszekerheid energie",
+  "onderwerp": "Gewijzigde motie van de leden Boomsma en Van den Berg over de-industrialisering en weglek monitoren (t.v.v. 29023-673)",
+  "citeertitel": null,
+  "gestartOp": "2026-07-02",
+  "vergaderjaar": "2025-2026",
+  "afgedaan": true,
+  "kabinetsappreciatie": "Oordeel Kamer",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 29023,
+    "toevoeging": null,
+    "titel": "Voorzienings- en leveringszekerheid energie"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "D.J. van den Berg",
+    "fractie": "JA21",
+    "relatie": "Medeindiener"
+   },
+   {
+    "naam": "D.T. Boomsma",
+    "fractie": "JA21",
+    "relatie": "Indiener"
+   }
+  ],
+  "ministerie": null,
+  "besluiten": [
+   {
+    "soort": "Stemmen - aangenomen",
+    "tekst": "Aangenomen.",
+    "stemmingssoort": "Met handopsteken",
+    "datum": "2026-07-02",
+    "stemmen": [
+     {
+      "fractie": "BBB",
+      "naam": "BBB",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "VVD",
+      "naam": "VVD",
+      "soort": "Voor",
+      "zetels": 22
+     },
+     {
+      "fractie": "Keijzer",
+      "naam": "Keijzer",
+      "soort": "Voor",
+      "zetels": 1
+     },
+     {
+      "fractie": "50PLUS",
+      "naam": "50PLUS",
+      "soort": "Tegen",
+      "zetels": 2
+     },
+     {
+      "fractie": "Volt",
+      "naam": "Volt",
+      "soort": "Tegen",
+      "zetels": 1
+     },
+     {
+      "fractie": "SGP",
+      "naam": "SGP",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "SP",
+      "naam": "SP",
+      "soort": "Tegen",
+      "zetels": 3
+     },
+     {
+      "fractie": "PRO",
+      "naam": "PRO",
+      "soort": "Tegen",
+      "zetels": 20
+     },
+     {
+      "fractie": "JA21",
+      "naam": "JA21",
+      "soort": "Voor",
+      "zetels": 9
+     },
+     {
+      "fractie": "D66",
+      "naam": "D66",
+      "soort": "Voor",
+      "zetels": 26
+     },
+     {
+      "fractie": "ChristenUnie",
+      "naam": "ChristenUnie",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "CDA",
+      "naam": "CDA",
+      "soort": "Voor",
+      "zetels": 18
+     },
+     {
+      "fractie": "PVV",
+      "naam": "PVV",
+      "soort": "Tegen",
+      "zetels": 19
+     },
+     {
+      "fractie": "DENK",
+      "naam": "DENK",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "FVD",
+      "naam": "FVD",
+      "soort": "Voor",
+      "zetels": 7
+     },
+     {
+      "fractie": "Groep Markuszower",
+      "naam": "Groep Markuszower",
+      "soort": "Voor",
+      "zetels": 7
+     },
+     {
+      "fractie": "PvdD",
+      "naam": "PvdD",
+      "soort": "Tegen",
+      "zetels": 3
+     }
+    ]
+   }
+  ],
+  "uitslag": "aangenomen",
+  "stemtelling": {
+   "voor": 102,
+   "tegen": 48,
+   "datum": "2026-07-02"
+  },
+  "vervangt": "2026Z11938",
+  "sectoren": [
+   "klimaat-energie",
+   "water-adaptatie"
+  ],
+  "document": "2026D34837",
+  "docId": "a5e455d8-42b7-4795-91fa-d391d2df619d",
+  "bestand": "PDF",
+  "volgnummer": 715,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z15550&did=2026D34837",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z15550",
+  "ingediendBij": null,
+  "vervolg": []
  },
  {
   "id": "0ba6e062-52ef-4b70-9b39-0b48cb064334",
@@ -105529,6 +107385,7 @@
    "tegen": 3,
    "datum": "2026-06-30"
   },
+  "vervangt": "2026Z14552",
   "sectoren": [
    "ruimte-mobiliteit"
   ],
@@ -105545,8 +107402,7 @@
    "Datum": "2026-06-25T10:16:00+02:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A05044"
   },
-  "vervolg": [],
-  "vervangt": "2026Z14552"
+  "vervolg": []
  },
  {
   "id": "c6109f11-30cc-459d-bce3-4e20abeae2f2",
@@ -105693,6 +107549,7 @@
    "tegen": 117,
    "datum": "2026-06-30"
   },
+  "vervangt": "2026Z14541",
   "sectoren": [
    "ruimte-mobiliteit"
   ],
@@ -105708,8 +107565,7 @@
    "Onderwerp": "Tweeminutendebat Ruimtelijke Ordening (CD 11/6)",
    "Datum": "2026-06-25T10:16:00+02:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A05044"
-  },
-  "vervangt": "2026Z14541"
+  }
  },
  {
   "id": "cda4ce1e-a492-455c-9fa1-145a8564008a",
@@ -107040,6 +108896,7 @@
    "tegen": 92,
    "datum": "2026-06-30"
   },
+  "vervangt": "2025Z20506",
   "sectoren": [
    "financien"
   ],
@@ -107049,8 +108906,7 @@
   "volgnummer": 132,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z14411&did=2026D32258",
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z14411",
-  "ingediendBij": null,
-  "vervangt": "2025Z20506"
+  "ingediendBij": null
  },
  {
   "id": "f833afb7-09a8-4d3a-92e9-3b842b5b946d",
@@ -107093,7 +108949,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "ruimte-mobiliteit"
@@ -108721,7 +110577,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "ruimte-mobiliteit"
@@ -109224,6 +111080,7 @@
    "tegen": 11,
    "datum": "2026-07-02"
   },
+  "vervangt": "2026Z10115",
   "sectoren": [
    "ruimte-mobiliteit"
   ],
@@ -109232,8 +111089,7 @@
   "bestand": "PDF",
   "volgnummer": 12,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z15049&did=2026D33849",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z15049",
-  "vervangt": "2026Z10115"
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z15049"
  },
  {
   "id": "bc091ada-f35b-4eec-a54f-aed64e0e4008",
@@ -109955,7 +111811,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "ruimte-mobiliteit"
@@ -110701,7 +112557,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "ruimte-mobiliteit"
@@ -118248,6 +120104,7 @@
    "tegen": 29,
    "datum": "2026-06-23"
   },
+  "vervangt": "2026Z13272",
   "sectoren": [
    "natuur-stikstof-landbouw"
   ],
@@ -118264,8 +120121,7 @@
    "Datum": "2026-06-16T16:40:00+02:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A04798"
   },
-  "vervolg": [],
-  "vervangt": "2026Z13272"
+  "vervolg": []
  },
  {
   "id": "89b5d62f-df6c-4e66-994a-cd3d74e88269",
@@ -118412,6 +120268,7 @@
    "tegen": 29,
    "datum": "2026-06-23"
   },
+  "vervangt": "2026Z13262",
   "sectoren": [
    "natuur-stikstof-landbouw"
   ],
@@ -118428,8 +120285,7 @@
    "Datum": "2026-06-16T16:40:00+02:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A04798"
   },
-  "vervolg": [],
-  "vervangt": "2026Z13262"
+  "vervolg": []
  },
  {
   "id": "fa0e6514-1b10-4b9b-afec-2a562ae86271",
@@ -118581,6 +120437,7 @@
    "tegen": 99,
    "datum": "2026-06-23"
   },
+  "vervangt": "2026Z13778",
   "sectoren": [
    "natuur-stikstof-landbouw"
   ],
@@ -118596,8 +120453,7 @@
    "Onderwerp": "Tweeminutendebat Voortgang bedrijfsgerichte doelsturing (30252-209)",
    "Datum": "2026-06-18T19:20:00+02:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A04501"
-  },
-  "vervangt": "2026Z13778"
+  }
  },
  {
   "id": "290f7c71-edc1-45a3-b3fc-913d36c7f48b",
@@ -118749,6 +120605,7 @@
    "tegen": 77,
    "datum": "2026-06-23"
   },
+  "vervangt": "2026Z13562",
   "sectoren": [
    "circulair-vervuiling"
   ],
@@ -118764,8 +120621,7 @@
    "Onderwerp": "Tweeminutendebat Externe veiligheid (CD 10/6)",
    "Datum": "2026-06-17T20:25:00+02:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A04955"
-  },
-  "vervangt": "2026Z13562"
+  }
  },
  {
   "id": "d4b75c6b-3bcb-40b6-aad1-bb10c2fb6eaa",
@@ -118912,6 +120768,7 @@
    "tegen": 73,
    "datum": "2026-06-23"
   },
+  "vervangt": "2026Z13556",
   "sectoren": [
    "circulair-vervuiling"
   ],
@@ -118928,8 +120785,7 @@
    "Datum": "2026-06-17T20:00:00+02:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A04107"
   },
-  "vervolg": [],
-  "vervangt": "2026Z13556"
+  "vervolg": []
  },
  {
   "id": "d335183f-f5c0-4d15-8b7d-eb3b5ba711bf",
@@ -119029,6 +120885,149 @@
     "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A09456"
    }
   ]
+ },
+ {
+  "id": "b09a46c5-6267-48e5-89c8-14648ea54061",
+  "nummer": "2026Z13887",
+  "soort": "Motie",
+  "titel": "Raad voor Vervoer, Telecommunicatie en Energie",
+  "onderwerp": "Gewijzigde motie van de leden Klos en Oualhadj over een inventarisatie van de mogelijke rol van de ECB in het aanjagen van groene investeringen (t.v.v. 21501-33-1229)",
+  "citeertitel": null,
+  "gestartOp": "2026-06-23",
+  "vergaderjaar": "2025-2026",
+  "afgedaan": true,
+  "kabinetsappreciatie": "Niet beschikbaar bij gewijzigde moties en/of amendementen",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 21501,
+    "toevoeging": "33",
+    "titel": "Raad voor Vervoer, Telecommunicatie en Energie"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "F.C.O. Klos",
+    "fractie": "D66",
+    "relatie": "Indiener"
+   },
+   {
+    "naam": "A. Oualhadj",
+    "fractie": "D66",
+    "relatie": "Medeindiener"
+   }
+  ],
+  "ministerie": null,
+  "besluiten": [
+   {
+    "soort": "Stemmen - aangehouden",
+    "tekst": "Aangehouden.",
+    "stemmingssoort": null,
+    "datum": "2026-06-23",
+    "stemmen": []
+   },
+   {
+    "soort": "Termijn - vervallen in verband met verstrijken termijn",
+    "tekst": "Vervallen in verband met verstrijken termijn.",
+    "stemmingssoort": null,
+    "datum": "2026-09-17",
+    "stemmen": []
+   }
+  ],
+  "uitslag": "vervallen",
+  "stemtelling": null,
+  "vervangt": "2026Z13776",
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "document": "2026D31135",
+  "docId": "d6e2201f-374d-4145-96ff-e2c9f56cd0a3",
+  "bestand": "PDF",
+  "volgnummer": 1232,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z13887&did=2026D31135",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z13887",
+  "ingediendBij": {
+   "Nummer": "2026A05058",
+   "Soort": "Plenair debat (tweeminutendebat)",
+   "Onderwerp": "Tweeminutendebat Energieraad (formeel) d.d. 26 juni 2026 (CD 18/6)",
+   "Datum": "2026-06-18T19:00:00+02:00",
+   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A05058"
+  }
+ },
+ {
+  "id": "b3ba3ba6-e3f5-46b7-b2bc-6cb5e42a00d5",
+  "nummer": "2026Z13878",
+  "soort": "Motie",
+  "titel": "Raad voor Vervoer, Telecommunicatie en Energie",
+  "onderwerp": "Gewijzigde motie van de leden Teunissen en Van Oosterhout over het aanspreken van Allseas op plannen die in strijd zijn met het VN-Zeerechtverdrag (t.v.v. 21501-33-1225)",
+  "citeertitel": null,
+  "gestartOp": "2026-06-23",
+  "vergaderjaar": "2025-2026",
+  "afgedaan": false,
+  "kabinetsappreciatie": "Niet beschikbaar bij gewijzigde moties en/of amendementen",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 21501,
+    "toevoeging": "33",
+    "titel": "Raad voor Vervoer, Telecommunicatie en Energie"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "A.S. van Oosterhout",
+    "fractie": "PRO",
+    "relatie": "Medeindiener"
+   },
+   {
+    "naam": "C. Teunissen",
+    "fractie": "PvdD",
+    "relatie": "Indiener"
+   }
+  ],
+  "ministerie": null,
+  "besluiten": [
+   {
+    "soort": "Stemmen - aangehouden",
+    "tekst": "Aangehouden.",
+    "stemmingssoort": null,
+    "datum": "2026-12-08",
+    "stemmen": []
+   },
+   {
+    "soort": "Stemmen - aangehouden",
+    "tekst": "Aangehouden.",
+    "stemmingssoort": null,
+    "datum": "2026-09-10",
+    "stemmen": []
+   },
+   {
+    "soort": "Stemmen - aangehouden",
+    "tekst": "Aangehouden.",
+    "stemmingssoort": null,
+    "datum": "2026-06-23",
+    "stemmen": []
+   }
+  ],
+  "uitslag": "aangehouden",
+  "stemtelling": null,
+  "vervangt": "2026Z13772",
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "document": "2026D31126",
+  "docId": "262971c2-544c-4c7f-91a7-c20f2d525ef7",
+  "bestand": "PDF",
+  "volgnummer": 1233,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z13878&did=2026D31126",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z13878",
+  "ingediendBij": {
+   "Nummer": "2026A05058",
+   "Soort": "Plenair debat (tweeminutendebat)",
+   "Onderwerp": "Tweeminutendebat Energieraad (formeel) d.d. 26 juni 2026 (CD 18/6)",
+   "Datum": "2026-06-18T19:00:00+02:00",
+   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A05058"
+  }
  },
  {
   "id": "ce7e4355-0577-4971-8860-457340476076",
@@ -122811,7 +124810,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "klimaat-energie"
@@ -122871,7 +124870,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "klimaat-energie"
@@ -126653,6 +128652,7 @@
    "tegen": 32,
    "datum": "2026-06-17"
   },
+  "vervangt": "2026Z13302",
   "sectoren": [
    "natuur-stikstof-landbouw",
    "water-adaptatie"
@@ -126670,8 +128670,7 @@
    "Datum": "2026-06-16T17:30:00+02:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A03830"
   },
-  "vervolg": [],
-  "vervangt": "2026Z13302"
+  "vervolg": []
  },
  {
   "id": "9ff1215b-8603-482e-a9af-abc7d8d88d34",
@@ -126995,6 +128994,7 @@
    "tegen": 35,
    "datum": "2026-06-16"
   },
+  "vervangt": "2026Z12527",
   "sectoren": [
    "klimaat-energie"
   ],
@@ -127011,8 +129011,7 @@
    "Datum": "2026-06-09T18:30:00+02:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A04318"
   },
-  "vervolg": [],
-  "vervangt": "2026Z12527"
+  "vervolg": []
  },
  {
   "id": "6a120614-054d-4684-a902-bcdee5c6bf2a",
@@ -127159,6 +129158,7 @@
    "tegen": 89,
    "datum": "2026-06-16"
   },
+  "vervangt": "2026Z12519",
   "sectoren": [
    "klimaat-energie"
   ],
@@ -127174,8 +129174,7 @@
    "Onderwerp": "Wijziging van de Kernenergiewet ten behoeve van bedrijfsduurverlenging van kerncentrale Borssele (36847) antwoord 1e termijn + rest",
    "Datum": "2026-06-09T18:30:00+02:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A04318"
-  },
-  "vervangt": "2026Z12519"
+  }
  },
  {
   "id": "babc6bf7-f4a8-477c-bc7c-0374dc282c0a",
@@ -131795,6 +133794,7 @@
    "tegen": 115,
    "datum": "2026-06-11"
   },
+  "vervangt": "2026Z12800",
   "sectoren": [
    "natuur-stikstof-landbouw"
   ],
@@ -131810,8 +133810,7 @@
    "Onderwerp": "Gewasbeschermingsmiddelen",
    "Datum": "2026-06-11T10:00:00+02:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A00694"
-  },
-  "vervangt": "2026Z12800"
+  }
  },
  {
   "id": "64dd603b-d35e-4915-9c8d-1867fba1f10e",
@@ -132490,6 +134489,7 @@
    "tegen": 10,
    "datum": "2026-06-11"
   },
+  "vervangt": "2026Z12803",
   "sectoren": [
    "natuur-stikstof-landbouw"
   ],
@@ -132513,8 +134513,7 @@
     "titel": "Stand van zaken gewasbescherming",
     "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z21059&did=2026D48563"
    }
-  ],
-  "vervangt": "2026Z12803"
+  ]
  },
  {
   "id": "174463d3-37be-40f0-bc83-286f6db47163",
@@ -133214,6 +135213,7 @@
    "tegen": 120,
    "datum": "2026-06-11"
   },
+  "vervangt": "2026Z12801",
   "sectoren": [
    "natuur-stikstof-landbouw"
   ],
@@ -133229,8 +135229,7 @@
    "Onderwerp": "Gewasbeschermingsmiddelen",
    "Datum": "2026-06-11T10:00:00+02:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A00694"
-  },
-  "vervangt": "2026Z12801"
+  }
  },
  {
   "id": "c1892865-9540-4b69-9905-91cf78473d0b",
@@ -135970,6 +137969,7 @@
    "tegen": 23,
    "datum": "2026-06-09"
   },
+  "vervangt": "2026Z11937",
   "sectoren": [
    "klimaat-energie"
   ],
@@ -135986,8 +137986,7 @@
    "Datum": "2026-06-03T20:50:00+02:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A01875"
   },
-  "vervolg": [],
-  "vervangt": "2026Z11937"
+  "vervolg": []
  },
  {
   "id": "4cab5a90-eb13-47f8-a827-6fc3f5724a76",
@@ -136139,6 +138138,7 @@
    "tegen": 4,
    "datum": "2026-06-09"
   },
+  "vervangt": "2026Z11967",
   "sectoren": [
    "klimaat-energie"
   ],
@@ -136174,8 +138174,7 @@
     "titel": "Beantwoording vragen commissie over het Nationaal Plan Energiesysteem Actualisatie 2026 (bijlage bij Prinsjesdagbrief Klimaat en Energie) (Kamerstuk 32813-1576)",
     "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z22742&did=2026D52393"
    }
-  ],
-  "vervangt": "2026Z11967"
+  ]
  },
  {
   "id": "1c5167ae-4623-4901-81a8-7753e65bd38c",
@@ -136322,6 +138321,7 @@
    "tegen": 71,
    "datum": "2026-06-09"
   },
+  "vervangt": "2026Z11972",
   "sectoren": [
    "klimaat-energie"
   ],
@@ -136338,8 +138338,7 @@
    "Datum": "2026-06-03T21:50:00+02:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A03355"
   },
-  "vervolg": [],
-  "vervangt": "2026Z11972"
+  "vervolg": []
  },
  {
   "id": "c4db82f6-f706-4450-8e6e-dbade04a18c2",
@@ -136491,6 +138490,7 @@
    "tegen": 61,
    "datum": "2026-06-09"
   },
+  "vervangt": "2026Z11975",
   "sectoren": [
    "klimaat-energie",
    "water-adaptatie"
@@ -136508,8 +138508,7 @@
    "Datum": "2026-06-03T21:50:00+02:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A03355"
   },
-  "vervolg": [],
-  "vervangt": "2026Z11975"
+  "vervolg": []
  },
  {
   "id": "051f790d-9b5e-4c97-87d5-f4e156481b9b",
@@ -136661,6 +138660,7 @@
    "tegen": 26,
    "datum": "2026-06-09"
   },
+  "vervangt": "2026Z11155",
   "sectoren": [
    "circulair-vervuiling"
   ],
@@ -136690,8 +138690,354 @@
     "titel": "Antwoorden op vragen commissie over o.a. voortgang implementatie Asbestrichtlijn (Kamerstuk 25834-203)",
     "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z27565&did=2026D63875"
    }
+  ]
+ },
+ {
+  "id": "f19e3e3e-ba85-4124-a5bf-1748aede800f",
+  "nummer": "2026Z12273",
+  "soort": "Motie",
+  "titel": "Raad voor Vervoer, Telecommunicatie en Energie",
+  "onderwerp": "Gewijzigde motie van de leden Van den Berg en Boomsma  over bij de strategischgasbeleidbrief een uitvoeringstabel voegen (t.v.v. 21501-33-1207)",
+  "citeertitel": null,
+  "gestartOp": "2026-06-09",
+  "vergaderjaar": "2025-2026",
+  "afgedaan": true,
+  "kabinetsappreciatie": "Oordeel Kamer",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 21501,
+    "toevoeging": "33",
+    "titel": "Raad voor Vervoer, Telecommunicatie en Energie"
+   }
   ],
-  "vervangt": "2026Z11155"
+  "indieners": [
+   {
+    "naam": "D.J. van den Berg",
+    "fractie": "JA21",
+    "relatie": "Indiener"
+   },
+   {
+    "naam": "D.T. Boomsma",
+    "fractie": "JA21",
+    "relatie": "Medeindiener"
+   }
+  ],
+  "ministerie": null,
+  "besluiten": [
+   {
+    "soort": "Stemmen - aangenomen",
+    "tekst": "Aangenomen.",
+    "stemmingssoort": "Met handopsteken",
+    "datum": "2026-06-09",
+    "stemmen": [
+     {
+      "fractie": "VVD",
+      "naam": "VVD",
+      "soort": "Voor",
+      "zetels": 22
+     },
+     {
+      "fractie": "PVV",
+      "naam": "PVV",
+      "soort": "Tegen",
+      "zetels": 19
+     },
+     {
+      "fractie": "Volt",
+      "naam": "Volt",
+      "soort": "Tegen",
+      "zetels": 1
+     },
+     {
+      "fractie": "PvdD",
+      "naam": "PvdD",
+      "soort": "Tegen",
+      "zetels": 3
+     },
+     {
+      "fractie": "CDA",
+      "naam": "CDA",
+      "soort": "Voor",
+      "zetels": 18
+     },
+     {
+      "fractie": "GroenLinks-PvdA",
+      "naam": "GroenLinks-PvdA",
+      "soort": "Tegen",
+      "zetels": 20
+     },
+     {
+      "fractie": "Groep Markuszower",
+      "naam": "Groep Markuszower",
+      "soort": "Voor",
+      "zetels": 7
+     },
+     {
+      "fractie": "ChristenUnie",
+      "naam": "ChristenUnie",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "BBB",
+      "naam": "BBB",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "Keijzer",
+      "naam": "Keijzer",
+      "soort": "Voor",
+      "zetels": 1
+     },
+     {
+      "fractie": "D66",
+      "naam": "D66",
+      "soort": "Voor",
+      "zetels": 26
+     },
+     {
+      "fractie": "SGP",
+      "naam": "SGP",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "JA21",
+      "naam": "JA21",
+      "soort": "Voor",
+      "zetels": 9
+     },
+     {
+      "fractie": "DENK",
+      "naam": "DENK",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "SP",
+      "naam": "SP",
+      "soort": "Tegen",
+      "zetels": 3
+     },
+     {
+      "fractie": "FVD",
+      "naam": "FVD",
+      "soort": "Voor",
+      "zetels": 7
+     },
+     {
+      "fractie": "50PLUS",
+      "naam": "50PLUS",
+      "soort": "Voor",
+      "zetels": 2
+     }
+    ]
+   }
+  ],
+  "uitslag": "aangenomen",
+  "stemtelling": {
+   "voor": 104,
+   "tegen": 46,
+   "datum": "2026-06-09"
+  },
+  "vervangt": "2026Z11944",
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "document": "2026D27859",
+  "docId": "be7a447f-838c-438f-a0c1-0a4a6171ec63",
+  "bestand": "PDF",
+  "volgnummer": 1213,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z12273&did=2026D27859",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z12273",
+  "ingediendBij": {
+   "Nummer": "2026A01983",
+   "Soort": "Plenair debat (tweeminutendebat)",
+   "Onderwerp": "Tweeminutendebat Energieraad (CD 5/3)",
+   "Datum": "2026-06-03T21:10:00+02:00",
+   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A01983"
+  },
+  "vervolg": [
+   {
+    "id": "2026D45797",
+    "datum": "2026-09-24",
+    "titel": "Antwoorden op vragen commissie over de geannoteerde agenda Energieraad (informeel) 28-29 september 2026",
+    "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z19783&did=2026D45797"
+   },
+   {
+    "id": "2026D51039",
+    "datum": "2026-10-13",
+    "titel": "Verslag van de informele Energieraad van 28-29 september 2026 en antwoorden op resterende vragen commissie over de geannoteerde agenda Energieraad (informeel) 28-29 september 2026 (Kamerstuk 21501-33-1242)",
+    "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z22140&did=2026D51039"
+   }
+  ]
+ },
+ {
+  "id": "dd87d9d8-aedf-457f-93df-c96cd2c6dfc4",
+  "nummer": "2026Z12216",
+  "soort": "Motie",
+  "titel": "Voorzienings- en leveringszekerheid energie",
+  "onderwerp": "Gewijzigde motie van het lid Flach bezien wat de knelpunten zijn bij inzet van ijzerpoeder als duurzame brandstof (t.v.v. 29023-674) ",
+  "citeertitel": null,
+  "gestartOp": "2026-06-09",
+  "vergaderjaar": "2025-2026",
+  "afgedaan": true,
+  "kabinetsappreciatie": "Oordeel Kamer",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 29023,
+    "toevoeging": null,
+    "titel": "Voorzienings- en leveringszekerheid energie"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "A.J. Flach",
+    "fractie": "SGP",
+    "relatie": "Indiener"
+   }
+  ],
+  "ministerie": null,
+  "besluiten": [
+   {
+    "soort": "Stemmen - aangenomen",
+    "tekst": "Aangenomen.",
+    "stemmingssoort": "Met handopsteken",
+    "datum": "2026-06-09",
+    "stemmen": [
+     {
+      "fractie": "JA21",
+      "naam": "JA21",
+      "soort": "Voor",
+      "zetels": 9
+     },
+     {
+      "fractie": "SP",
+      "naam": "SP",
+      "soort": "Tegen",
+      "zetels": 3
+     },
+     {
+      "fractie": "PVV",
+      "naam": "PVV",
+      "soort": "Tegen",
+      "zetels": 19
+     },
+     {
+      "fractie": "Groep Markuszower",
+      "naam": "Groep Markuszower",
+      "soort": "Voor",
+      "zetels": 7
+     },
+     {
+      "fractie": "50PLUS",
+      "naam": "50PLUS",
+      "soort": "Voor",
+      "zetels": 2
+     },
+     {
+      "fractie": "SGP",
+      "naam": "SGP",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "ChristenUnie",
+      "naam": "ChristenUnie",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "FVD",
+      "naam": "FVD",
+      "soort": "Tegen",
+      "zetels": 7
+     },
+     {
+      "fractie": "DENK",
+      "naam": "DENK",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "D66",
+      "naam": "D66",
+      "soort": "Voor",
+      "zetels": 26
+     },
+     {
+      "fractie": "PvdD",
+      "naam": "PvdD",
+      "soort": "Tegen",
+      "zetels": 3
+     },
+     {
+      "fractie": "CDA",
+      "naam": "CDA",
+      "soort": "Voor",
+      "zetels": 18
+     },
+     {
+      "fractie": "BBB",
+      "naam": "BBB",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "Keijzer",
+      "naam": "Keijzer",
+      "soort": "Voor",
+      "zetels": 1
+     },
+     {
+      "fractie": "Volt",
+      "naam": "Volt",
+      "soort": "Voor",
+      "zetels": 1
+     },
+     {
+      "fractie": "VVD",
+      "naam": "VVD",
+      "soort": "Voor",
+      "zetels": 22
+     },
+     {
+      "fractie": "GroenLinks-PvdA",
+      "naam": "GroenLinks-PvdA",
+      "soort": "Voor",
+      "zetels": 20
+     }
+    ]
+   }
+  ],
+  "uitslag": "aangenomen",
+  "stemtelling": {
+   "voor": 118,
+   "tegen": 32,
+   "datum": "2026-06-09"
+  },
+  "vervangt": "2026Z11939",
+  "sectoren": [
+   "klimaat-energie",
+   "water-adaptatie"
+  ],
+  "document": "2026D27723",
+  "docId": "97a5a492-2e7d-4ea5-8da1-f762165e83b0",
+  "bestand": "PDF",
+  "volgnummer": 703,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z12216&did=2026D27723",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z12216",
+  "ingediendBij": {
+   "Nummer": "2026A01875",
+   "Soort": "Plenair debat (tweeminutendebat)",
+   "Onderwerp": "Tweeminutendebat Waterstof, groen gas en andere energiedragers (CD 4/3)",
+   "Datum": "2026-06-03T20:50:00+02:00",
+   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A01875"
+  },
+  "vervolg": []
  },
  {
   "id": "6d390e67-e18c-4719-b90d-1dbdf147d7c6",
@@ -140360,7 +142706,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "klimaat-energie",
@@ -140428,7 +142774,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "aangehouden",
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "klimaat-energie",
@@ -145417,7 +147763,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "klimaat-energie"
@@ -147241,6 +149587,7 @@
   "besluiten": [],
   "uitslag": "vervangen",
   "stemtelling": null,
+  "vervangt": "2026Z10956",
   "sectoren": [
    "circulair-vervuiling"
   ],
@@ -147249,8 +149596,7 @@
   "bestand": "PDF",
   "volgnummer": 9,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z11070&did=2026D25082",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z11070",
-  "vervangt": "2026Z10956"
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z11070"
  },
  {
   "id": "6bebd53c-e1eb-45a5-b74e-55da5b44696f",
@@ -147584,6 +149930,7 @@
    "tegen": 111,
    "datum": "2026-06-09"
   },
+  "vervangt": "2026Z11070",
   "sectoren": [
    "circulair-vervuiling"
   ],
@@ -147592,8 +149939,7 @@
   "bestand": "PDF",
   "volgnummer": 15,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z11157&did=2026D25342",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z11157",
-  "vervangt": "2026Z11070"
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z11157"
  },
  {
   "id": "e7517c5b-8127-4dc2-9edf-6659d7ea4db2",
@@ -151882,6 +154228,7 @@
    "tegen": 49,
    "datum": "2026-05-19"
   },
+  "vervangt": "2026Z09689",
   "sectoren": [
    "water-adaptatie"
   ],
@@ -151899,8 +154246,7 @@
    "Datum": "2026-05-12T19:45:00+02:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A02767"
   },
-  "vervolg": [],
-  "vervangt": "2026Z09689"
+  "vervolg": []
  },
  {
   "id": "3fbe3924-d62a-4e72-ba64-d16fd0f65d39",
@@ -152798,6 +155144,7 @@
   "besluiten": [],
   "uitslag": "vervangen",
   "stemtelling": null,
+  "vervangt": "2026Z10074",
   "sectoren": [
    "ruimte-mobiliteit"
   ],
@@ -152806,8 +155153,7 @@
   "bestand": "PDF",
   "volgnummer": 11,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z10115&did=2026D22740",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z10115",
-  "vervangt": "2026Z10074"
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z10115"
  },
  {
   "id": "77a37747-a9ca-41e4-ab0d-e6509efbf597",
@@ -152887,6 +155233,7 @@
   ],
   "uitslag": "ingetrokken",
   "stemtelling": null,
+  "vervangt": "2026Z10076",
   "sectoren": [
    "ruimte-mobiliteit"
   ],
@@ -152895,8 +155242,7 @@
   "bestand": "PDF",
   "volgnummer": 10,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z10114&did=2026D22739",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z10114",
-  "vervangt": "2026Z10076"
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z10114"
  },
  {
   "id": "6bc09093-69ae-4227-a416-f02b0895191d",
@@ -159406,6 +161752,7 @@
    "tegen": 38,
    "datum": "2026-04-23"
   },
+  "vervangt": "2026Z08801",
   "sectoren": [
    "klimaat-energie"
   ],
@@ -159422,8 +161769,7 @@
    "Datum": "2026-04-22T11:10:00+02:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A02996"
   },
-  "vervolg": [],
-  "vervangt": "2026Z08801"
+  "vervolg": []
  },
  {
   "id": "4d14390d-551a-46bb-8648-8c3172dfd81b",
@@ -159984,7 +162330,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "natuur-stikstof-landbouw"
@@ -161730,6 +164076,215 @@
    "Datum": "2026-04-23T11:10:00+02:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A01765"
   }
+ },
+ {
+  "id": "aebfcca4-4708-4b04-954b-057b7c97d8df",
+  "nummer": "2026Z08859",
+  "soort": "Motie",
+  "titel": "Landbouw- en Visserijraad",
+  "onderwerp": "Gewijzigde motie van het lid Koorevaar c.s. over beschikkingen die hebben geleid tot substantiële verlagingen of afkeuringen van vergoedingen binnen de ecoregeling met prioriteit opnieuw beoordelen (t.v.v. 21501-32-1781)",
+  "citeertitel": null,
+  "gestartOp": "2026-04-23",
+  "vergaderjaar": "2025-2026",
+  "afgedaan": true,
+  "kabinetsappreciatie": "Niet beschikbaar bij gewijzigde moties en/of amendementen",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 21501,
+    "toevoeging": "32",
+    "titel": "Landbouw- en Visserijraad"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "P.A. Grinwis",
+    "fractie": "ChristenUnie",
+    "relatie": "Medeindiener"
+   },
+   {
+    "naam": "W.J.H. Meulenkamp",
+    "fractie": "VVD",
+    "relatie": "Medeindiener"
+   },
+   {
+    "naam": "A.J. Flach",
+    "fractie": "SGP",
+    "relatie": "Medeindiener"
+   },
+   {
+    "naam": "J.C. Koorevaar",
+    "fractie": "CDA",
+    "relatie": "Indiener"
+   },
+   {
+    "naam": "J.B. Lohman",
+    "fractie": "CDA",
+    "relatie": "Medeindiener"
+   }
+  ],
+  "ministerie": null,
+  "besluiten": [
+   {
+    "soort": "Stemmen - aangenomen",
+    "tekst": "Aangenomen.",
+    "stemmingssoort": "Met handopsteken",
+    "datum": "2026-04-23",
+    "stemmen": [
+     {
+      "fractie": "FVD",
+      "naam": "FVD",
+      "soort": "Tegen",
+      "zetels": 7
+     },
+     {
+      "fractie": "CDA",
+      "naam": "CDA",
+      "soort": "Voor",
+      "zetels": 18
+     },
+     {
+      "fractie": "Keijzer",
+      "naam": "Keijzer",
+      "soort": "Voor",
+      "zetels": 1
+     },
+     {
+      "fractie": "GroenLinks-PvdA",
+      "naam": "GroenLinks-PvdA",
+      "soort": "Voor",
+      "zetels": 20
+     },
+     {
+      "fractie": "JA21",
+      "naam": "JA21",
+      "soort": "Voor",
+      "zetels": 9
+     },
+     {
+      "fractie": "D66",
+      "naam": "D66",
+      "soort": "Voor",
+      "zetels": 26
+     },
+     {
+      "fractie": "BBB",
+      "naam": "BBB",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "SP",
+      "naam": "SP",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "Volt",
+      "naam": "Volt",
+      "soort": "Voor",
+      "zetels": 1
+     },
+     {
+      "fractie": "Groep Markuszower",
+      "naam": "Groep Markuszower",
+      "soort": "Voor",
+      "zetels": 7
+     },
+     {
+      "fractie": "ChristenUnie",
+      "naam": "ChristenUnie",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "DENK",
+      "naam": "DENK",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "PVV",
+      "naam": "PVV",
+      "soort": "Voor",
+      "zetels": 19
+     },
+     {
+      "fractie": "SGP",
+      "naam": "SGP",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "PvdD",
+      "naam": "PvdD",
+      "soort": "Tegen",
+      "zetels": 3
+     },
+     {
+      "fractie": "50PLUS",
+      "naam": "50PLUS",
+      "soort": "Voor",
+      "zetels": 2
+     },
+     {
+      "fractie": "VVD",
+      "naam": "VVD",
+      "soort": "Voor",
+      "zetels": 22
+     }
+    ]
+   }
+  ],
+  "uitslag": "aangenomen",
+  "stemtelling": {
+   "voor": 140,
+   "tegen": 10,
+   "datum": "2026-04-23"
+  },
+  "vervangt": "2026Z08841",
+  "sectoren": [
+   "natuur-stikstof-landbouw"
+  ],
+  "document": "2026D19762",
+  "docId": "b0d3dee6-b779-4689-95d9-dde74b6495a3",
+  "bestand": "PDF",
+  "volgnummer": 1789,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z08859&did=2026D19762",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z08859",
+  "ingediendBij": {
+   "Nummer": "2026A03460",
+   "Soort": "Plenair debat (tweeminutendebat)",
+   "Onderwerp": "Tweeminutendebat Landbouw- en Visserijraad 27 april 2026",
+   "Datum": "2026-04-23T10:16:00+02:00",
+   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A03460"
+  },
+  "vervolg": [
+   {
+    "id": "2026D21696",
+    "datum": "2026-05-12",
+    "titel": "Stand van zaken Eco-regeling",
+    "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z09609&did=2026D21696"
+   },
+   {
+    "id": "2026D22579",
+    "datum": "2026-05-15",
+    "titel": "Verslag informele Landbouw- en Visserijraad van 3-5 mei 2026, jaarrapportage GLB-NSP en sectoroverleg over de eco-regelingen",
+    "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z10015&did=2026D22579"
+   },
+   {
+    "id": "2026D27620",
+    "datum": "2026-06-05",
+    "titel": "Ecoregeling en gecombineerde opgave 2026",
+    "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z12180&did=2026D27620"
+   },
+   {
+    "id": "2026D35275",
+    "datum": "2026-07-03",
+    "titel": "Beantwoording vragen commissie over LVVN-inzet in de EU (Kamerstuk 21501-32-1812)",
+    "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z15733&did=2026D35275"
+   }
+  ]
  },
  {
   "id": "b98def5c-9ddc-40e5-ad10-0180b84de5f7",
@@ -164188,6 +166743,7 @@
    "tegen": 96,
    "datum": "2026-06-18"
   },
+  "vervangt": "2026Z08346",
   "sectoren": [
    "natuur-stikstof-landbouw"
   ],
@@ -164196,8 +166752,7 @@
   "bestand": "PDF",
   "volgnummer": 4,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z08760&did=2026D19577",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z08760",
-  "vervangt": "2026Z08346"
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z08760"
  },
  {
   "id": "7fe36034-eb89-4ae7-ae97-d307ee466bef",
@@ -165268,6 +167823,7 @@
    "tegen": 49,
    "datum": "2026-04-21"
   },
+  "vervangt": "2026Z06507",
   "sectoren": [
    "ruimte-mobiliteit"
   ],
@@ -165291,8 +167847,7 @@
     "titel": "Nota Ruimte: Nederland wordt niet groter, wel ruimer",
     "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z25082&did=2026D57925"
    }
-  ],
-  "vervangt": "2026Z06507"
+  ]
  },
  {
   "id": "821af990-e2bc-40ad-9b07-f488349b76db",
@@ -165444,6 +167999,7 @@
    "tegen": 0,
    "datum": "2026-04-21"
   },
+  "vervangt": "2026Z07398",
   "sectoren": [
    "klimaat-energie"
   ],
@@ -165467,8 +168023,7 @@
     "titel": "Stand van zaken Herstel Groningen",
     "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z09572&did=2026D21591"
    }
-  ],
-  "vervangt": "2026Z07398"
+  ]
  },
  {
   "id": "d132158c-424a-4494-82da-f69e610854fd",
@@ -165620,6 +168175,7 @@
    "tegen": 7,
    "datum": "2026-04-21"
   },
+  "vervangt": "2026Z07395",
   "sectoren": [
    "klimaat-energie"
   ],
@@ -165643,8 +168199,7 @@
     "titel": "Kabinetsreactie op de Staat van Groningen en Noord-Drenthe (SvGND)",
     "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z16088&did=2026D36392"
    }
-  ],
-  "vervangt": "2026Z07395"
+  ]
  },
  {
   "id": "3c5f4f8f-c673-4350-8ff0-986dfd7b6a77",
@@ -165836,6 +168391,7 @@
    "tegen": 120,
    "datum": "2026-04-15"
   },
+  "vervangt": "2026Z07232",
   "sectoren": [
    "circulair-vervuiling"
   ],
@@ -165852,8 +168408,7 @@
    "Onderwerp": "Debat over de intentieverklaring met Tata Steel",
    "Datum": "2026-04-07T17:20:00+02:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2025A07367"
-  },
-  "vervangt": "2026Z07232"
+  }
  },
  {
   "id": "1cfe1e40-be6d-46ca-9df2-31d5b599e55f",
@@ -166005,6 +168560,7 @@
    "tegen": 85,
    "datum": "2026-04-21"
   },
+  "vervangt": "2026Z07328",
   "sectoren": [
    "klimaat-energie"
   ],
@@ -166013,8 +168569,7 @@
   "bestand": "PDF",
   "volgnummer": 55,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z07882&did=2026D17788",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z07882",
-  "vervangt": "2026Z07328"
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z07882"
  },
  {
   "id": "79fc5d07-eb21-41f9-9ddf-a4cf92ff2c46",
@@ -166166,6 +168721,7 @@
    "tegen": 16,
    "datum": "2026-04-21"
   },
+  "vervangt": "2026Z06852",
   "sectoren": [
    "klimaat-energie"
   ],
@@ -166174,8 +168730,7 @@
   "bestand": "PDF",
   "volgnummer": 54,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z07859&did=2026D17725",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z07859",
-  "vervangt": "2026Z06852"
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z07859"
  },
  {
   "id": "04ae3765-d27f-4cf3-bd34-cba284900202",
@@ -166327,6 +168882,7 @@
    "tegen": 7,
    "datum": "2026-04-21"
   },
+  "vervangt": "2026Z07261",
   "sectoren": [
    "klimaat-energie"
   ],
@@ -166335,8 +168891,7 @@
   "bestand": "PDF",
   "volgnummer": 57,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z07929&did=2026D17895",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z07929",
-  "vervangt": "2026Z07261"
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z07929"
  },
  {
   "id": "f02f1fe6-f318-45b8-a865-fc6971fea9f0",
@@ -166488,6 +169043,7 @@
    "tegen": 82,
    "datum": "2026-04-21"
   },
+  "vervangt": "2026Z07259",
   "sectoren": [
    "klimaat-energie"
   ],
@@ -166496,8 +169052,178 @@
   "bestand": "PDF",
   "volgnummer": 56,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z07924&did=2026D17859",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z07924",
-  "vervangt": "2026Z07259"
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z07924"
+ },
+ {
+  "id": "86a8e4a5-7e56-4f75-bf7e-acdc3ed60c48",
+  "nummer": "2026Z07606",
+  "soort": "Motie",
+  "titel": "Integrale visie op de woningmarkt",
+  "onderwerp": "Gewijzigde motie van het lid Nobel over onderzoeken hoe strenger handhaven op afschaffing van lokale duurzaamheidseisen kan bijdragen aan hogere en uniformere duurzaamheidsambities  (t.v.v. 32847-1438)",
+  "citeertitel": null,
+  "gestartOp": "2026-04-15",
+  "vergaderjaar": "2025-2026",
+  "afgedaan": true,
+  "kabinetsappreciatie": "Niet beschikbaar bij gewijzigde moties en/of amendementen",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 32847,
+    "toevoeging": null,
+    "titel": "Integrale visie op de woningmarkt"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "J.N.J. Nobel",
+    "fractie": "VVD",
+    "relatie": "Indiener"
+   }
+  ],
+  "ministerie": null,
+  "besluiten": [
+   {
+    "soort": "Stemmen - aangenomen",
+    "tekst": "Aangenomen.",
+    "stemmingssoort": "Met handopsteken",
+    "datum": "2026-04-15",
+    "stemmen": [
+     {
+      "fractie": "VVD",
+      "naam": "VVD",
+      "soort": "Tegen",
+      "zetels": 22
+     },
+     {
+      "fractie": "PvdD",
+      "naam": "PvdD",
+      "soort": "Tegen",
+      "zetels": 3
+     },
+     {
+      "fractie": "PVV",
+      "naam": "PVV",
+      "soort": "Voor",
+      "zetels": 19
+     },
+     {
+      "fractie": "BBB",
+      "naam": "BBB",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "CDA",
+      "naam": "CDA",
+      "soort": "Voor",
+      "zetels": 18
+     },
+     {
+      "fractie": "Keijzer",
+      "naam": "Keijzer",
+      "soort": "Voor",
+      "zetels": 1
+     },
+     {
+      "fractie": "JA21",
+      "naam": "JA21",
+      "soort": "Voor",
+      "zetels": 9
+     },
+     {
+      "fractie": "50PLUS",
+      "naam": "50PLUS",
+      "soort": "Voor",
+      "zetels": 2
+     },
+     {
+      "fractie": "SGP",
+      "naam": "SGP",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "GroenLinks-PvdA",
+      "naam": "GroenLinks-PvdA",
+      "soort": "Tegen",
+      "zetels": 20
+     },
+     {
+      "fractie": "DENK",
+      "naam": "DENK",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "FVD",
+      "naam": "FVD",
+      "soort": "Tegen",
+      "zetels": 7
+     },
+     {
+      "fractie": "ChristenUnie",
+      "naam": "ChristenUnie",
+      "soort": "Tegen",
+      "zetels": 3
+     },
+     {
+      "fractie": "Groep Markuszower",
+      "naam": "Groep Markuszower",
+      "soort": "Voor",
+      "zetels": 7
+     },
+     {
+      "fractie": "Volt",
+      "naam": "Volt",
+      "soort": "Tegen",
+      "zetels": 1
+     },
+     {
+      "fractie": "SP",
+      "naam": "SP",
+      "soort": "Tegen",
+      "zetels": 3
+     },
+     {
+      "fractie": "D66",
+      "naam": "D66",
+      "soort": "Voor",
+      "zetels": 26
+     }
+    ]
+   }
+  ],
+  "uitslag": "aangenomen",
+  "stemtelling": {
+   "voor": 91,
+   "tegen": 59,
+   "datum": "2026-04-15"
+  },
+  "vervangt": "2026Z07451",
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "document": "2026D17025",
+  "docId": "3d1c0ab6-fc85-420c-930f-dc2e1a807370",
+  "bestand": "PDF",
+  "volgnummer": 1444,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z07606&did=2026D17025",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z07606",
+  "ingediendBij": {
+   "Nummer": "2026A02614",
+   "Soort": "Plenair debat (tweeminutendebat)",
+   "Onderwerp": "Tweeminutendebat Klimaatbeleid gebouwde omgeving (CD 25/3)",
+   "Datum": "2026-04-09T10:15:00+02:00",
+   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A02614"
+  },
+  "vervolg": [
+   {
+    "id": "2026D61751",
+    "datum": "2026-11-27",
+    "titel": "Klimaatbewuster doorbouwen met Routekaart wlc-gwp (whole-life-cycle global-warming-potential)",
+    "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z26677&did=2026D61751"
+   }
+  ]
  },
  {
   "id": "5172c8a2-9e69-4e14-a377-aecffd15e62d",
@@ -168718,7 +171444,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "klimaat-energie"
@@ -170556,6 +173282,7 @@
    "tegen": 15,
    "datum": "2026-04-21"
   },
+  "vervangt": "2026Z07320",
   "sectoren": [
    "klimaat-energie"
   ],
@@ -170564,8 +173291,7 @@
   "bestand": "PDF",
   "volgnummer": 38,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z07393&did=2026D16571",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z07393",
-  "vervangt": "2026Z07320"
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z07393"
  },
  {
   "id": "e11cc158-df20-4842-92fd-0ed291954ffe",
@@ -170941,6 +173667,7 @@
   "besluiten": [],
   "uitslag": "vervangen",
   "stemtelling": null,
+  "vervangt": "2026Z07209",
   "sectoren": [
    "klimaat-energie"
   ],
@@ -170949,8 +173676,7 @@
   "bestand": "PDF",
   "volgnummer": 36,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z07328&did=2026D16447",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z07328",
-  "vervangt": "2026Z07209"
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z07328"
  },
  {
   "id": "0d2cfbdb-e4a3-40fd-8a37-32373617d301",
@@ -171441,6 +174167,7 @@
    "tegen": 89,
    "datum": "2026-04-21"
   },
+  "vervangt": "2026Z07120",
   "sectoren": [
    "klimaat-energie"
   ],
@@ -171449,8 +174176,7 @@
   "bestand": "PDF",
   "volgnummer": 29,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z07316&did=2026D16431",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z07316",
-  "vervangt": "2026Z07120"
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z07316"
  },
  {
   "id": "c18eec26-c293-476c-842a-672e443b7505",
@@ -171602,6 +174328,7 @@
    "tegen": 1,
    "datum": "2026-04-21"
   },
+  "vervangt": "2026Z07116",
   "sectoren": [
    "klimaat-energie"
   ],
@@ -171610,8 +174337,7 @@
   "bestand": "PDF",
   "volgnummer": 35,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z07327&did=2026D16446",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z07327",
-  "vervangt": "2026Z07116"
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z07327"
  },
  {
   "id": "50130877-81e0-444b-9eb4-6a24fb8b0fd6",
@@ -171978,6 +174704,7 @@
    "tegen": 104,
    "datum": "2026-04-21"
   },
+  "vervangt": "2026Z06773",
   "sectoren": [
    "klimaat-energie"
   ],
@@ -171986,8 +174713,7 @@
   "bestand": "PDF",
   "volgnummer": 33,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z07323&did=2026D16441",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z07323",
-  "vervangt": "2026Z06773"
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z07323"
  },
  {
   "id": "d23f0f04-925e-4af5-b89a-7230713d8859",
@@ -172032,6 +174758,7 @@
   ],
   "uitslag": "ingetrokken",
   "stemtelling": null,
+  "vervangt": "2026Z07125",
   "sectoren": [
    "klimaat-energie"
   ],
@@ -172040,8 +174767,7 @@
   "bestand": "PDF",
   "volgnummer": 30,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z07318&did=2026D16433",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z07318",
-  "vervangt": "2026Z07125"
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z07318"
  },
  {
   "id": "602c816b-cfe2-4dc0-8e3e-81d0fd3ffe3d",
@@ -173246,6 +175972,7 @@
    "tegen": 85,
    "datum": "2026-04-21"
   },
+  "vervangt": "2026Z04884",
   "sectoren": [
    "klimaat-energie"
   ],
@@ -173254,8 +175981,7 @@
   "bestand": "PDF",
   "volgnummer": 28,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z07314&did=2026D16427",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z07314",
-  "vervangt": "2026Z04884"
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z07314"
  },
  {
   "id": "36ade67b-bd4a-4e34-8b2b-b924d439f6d8",
@@ -173739,6 +176465,7 @@
    "tegen": 1,
    "datum": "2026-04-21"
   },
+  "vervangt": "2026Z07115",
   "sectoren": [
    "klimaat-energie"
   ],
@@ -173747,8 +176474,7 @@
   "bestand": "PDF",
   "volgnummer": 32,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z07321&did=2026D16438",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z07321",
-  "vervangt": "2026Z07115"
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z07321"
  },
  {
   "id": "89579fe3-d671-4da1-a293-d3824fbdcfa0",
@@ -173900,6 +176626,7 @@
    "tegen": 89,
    "datum": "2026-04-21"
   },
+  "vervangt": "2026Z06749",
   "sectoren": [
    "klimaat-energie"
   ],
@@ -173908,8 +176635,7 @@
   "bestand": "PDF",
   "volgnummer": 37,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z07392&did=2026D16570",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z07392",
-  "vervangt": "2026Z06749"
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z07392"
  },
  {
   "id": "2f3c768a-d903-4409-9eab-dac56e4a2e5f",
@@ -173946,6 +176672,7 @@
   "besluiten": [],
   "uitslag": "vervangen",
   "stemtelling": null,
+  "vervangt": "2026Z06751",
   "sectoren": [
    "klimaat-energie"
   ],
@@ -173954,8 +176681,7 @@
   "bestand": "PDF",
   "volgnummer": 31,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z07320&did=2026D16437",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z07320",
-  "vervangt": "2026Z06751"
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z07320"
  },
  {
   "id": "d9911e40-b37f-4114-9154-db95e19ee0ec",
@@ -174107,6 +176833,7 @@
    "tegen": 94,
    "datum": "2026-04-21"
   },
+  "vervangt": "2026Z06800",
   "sectoren": [
    "klimaat-energie"
   ],
@@ -174115,8 +176842,7 @@
   "bestand": "PDF",
   "volgnummer": 34,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z07326&did=2026D16445",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z07326",
-  "vervangt": "2026Z06800"
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z07326"
  },
  {
   "id": "a172c635-9096-4de0-b38e-f90cafb82ee2",
@@ -176376,6 +179102,7 @@
    "tegen": 101,
    "datum": "2026-04-07"
   },
+  "vervangt": "2026Z06529",
   "sectoren": [
    "ruimte-mobiliteit"
   ],
@@ -176391,8 +179118,7 @@
    "Onderwerp": "Ontwerp-Nota Ruimte",
    "Datum": "2026-03-30T14:00:00+02:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A02026"
-  },
-  "vervangt": "2026Z06529"
+  }
  },
  {
   "id": "850ef96c-cf1b-4556-a20c-b4b48a339540",
@@ -176549,6 +179275,7 @@
    "tegen": 96,
    "datum": "2026-04-07"
   },
+  "vervangt": "2026Z06519",
   "sectoren": [
    "ruimte-mobiliteit"
   ],
@@ -176564,8 +179291,7 @@
    "Onderwerp": "Ontwerp-Nota Ruimte",
    "Datum": "2026-03-30T14:00:00+02:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A02026"
-  },
-  "vervangt": "2026Z06519"
+  }
  },
  {
   "id": "a2eacb92-127a-4011-b7f2-02d3bdeb8f3b",
@@ -176766,6 +179492,7 @@
   "besluiten": [],
   "uitslag": "vervangen",
   "stemtelling": null,
+  "vervangt": "2026Z06706",
   "sectoren": [
    "klimaat-energie"
   ],
@@ -176774,8 +179501,7 @@
   "bestand": "PDF",
   "volgnummer": 23,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z07125&did=2026D16075",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z07125",
-  "vervangt": "2026Z06706"
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z07125"
  },
  {
   "id": "a720b8c6-330c-4853-8356-247b5bc1c62c",
@@ -177007,6 +179733,7 @@
   "besluiten": [],
   "uitslag": "vervangen",
   "stemtelling": null,
+  "vervangt": "2026Z04889",
   "sectoren": [
    "klimaat-energie"
   ],
@@ -177015,8 +179742,7 @@
   "bestand": "PDF",
   "volgnummer": 22,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z07120&did=2026D16066",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z07120",
-  "vervangt": "2026Z04889"
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z07120"
  },
  {
   "id": "965fde4f-5d43-44f6-ac16-3c8a997e9e5e",
@@ -177432,6 +180158,7 @@
   "besluiten": [],
   "uitslag": "vervangen",
   "stemtelling": null,
+  "vervangt": "2026Z06754",
   "sectoren": [
    "klimaat-energie"
   ],
@@ -177440,8 +180167,7 @@
   "bestand": "PDF",
   "volgnummer": 20,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z07115&did=2026D16060",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z07115",
-  "vervangt": "2026Z06754"
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z07115"
  },
  {
   "id": "26ac06d7-d690-44ba-a0b8-b3c6b07f3563",
@@ -177652,6 +180378,7 @@
   "besluiten": [],
   "uitslag": "vervangen",
   "stemtelling": null,
+  "vervangt": "2026Z06851",
   "sectoren": [
    "klimaat-energie"
   ],
@@ -177660,8 +180387,7 @@
   "bestand": "PDF",
   "volgnummer": 21,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z07116&did=2026D16061",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z07116",
-  "vervangt": "2026Z06851"
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z07116"
  },
  {
   "id": "c712891f-988d-4663-9e6e-19fe2c1a0aa6",
@@ -187552,6 +190278,7 @@
    "tegen": 3,
    "datum": "2026-03-26"
   },
+  "vervangt": "2026Z06224",
   "sectoren": [
    "klimaat-energie"
   ],
@@ -187575,8 +190302,7 @@
     "titel": "Diverse visserijonderwerpen",
     "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z13022&did=2026D29380"
    }
-  ],
-  "vervangt": "2026Z06224"
+  ]
  },
  {
   "id": "09ddccb4-0797-4b65-8430-5de71dd221fb",
@@ -192321,6 +195047,7 @@
    "tegen": 40,
    "datum": "2026-03-24"
   },
+  "vervangt": "2026Z05324",
   "sectoren": [
    "natuur-stikstof-landbouw"
   ],
@@ -192337,8 +195064,7 @@
    "Datum": "2026-03-17T17:00:00+01:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A01631"
   },
-  "vervolg": [],
-  "vervangt": "2026Z05324"
+  "vervolg": []
  },
  {
   "id": "ae8f6217-6693-4574-9e0b-53ceeffacb99",
@@ -192485,6 +195211,7 @@
    "tegen": 49,
    "datum": "2026-03-24"
   },
+  "vervangt": "2026Z05487",
   "sectoren": [
    "natuur-stikstof-landbouw"
   ],
@@ -192502,8 +195229,7 @@
    "Datum": "2026-03-19T10:16:00+01:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A01912"
   },
-  "vervolg": [],
-  "vervangt": "2026Z05487"
+  "vervolg": []
  },
  {
   "id": "f590676c-bcb0-4784-aca2-28145a795ce6",
@@ -192670,6 +195396,7 @@
    "tegen": 29,
    "datum": "2026-03-24"
   },
+  "vervangt": "2026Z05505",
   "sectoren": [
    "natuur-stikstof-landbouw"
   ],
@@ -192686,8 +195413,7 @@
    "Datum": "2026-03-19T10:16:00+01:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A01912"
   },
-  "vervolg": [],
-  "vervangt": "2026Z05505"
+  "vervolg": []
  },
  {
   "id": "fd66b7e7-5ebd-49d6-af66-ea4e745a8a24",
@@ -192741,6 +195467,7 @@
   ],
   "uitslag": "vervallen",
   "stemtelling": null,
+  "vervangt": "2026Z05516",
   "sectoren": [
    "circulair-vervuiling"
   ],
@@ -192756,8 +195483,7 @@
    "Onderwerp": "Begroting Landbouw, Visserij, Voedselzekerheid en Natuur (36800-XIV) antwoord 1e termijn + rest",
    "Datum": "2026-03-19T10:16:00+01:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A01912"
-  },
-  "vervangt": "2026Z05516"
+  }
  },
  {
   "id": "3615575f-562f-45d8-8753-73952ce1bfe8",
@@ -199351,6 +202077,7 @@
    "tegen": 68,
    "datum": "2026-03-17"
   },
+  "vervangt": "2026Z04200",
   "sectoren": [
    "circulair-vervuiling"
   ],
@@ -199368,8 +202095,7 @@
     "titel": "Kabinetsaanpak van de situatie rond afvalverwerker Selibon op Bonaire",
     "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z10965&did=2026D24881"
    }
-  ],
-  "vervangt": "2026Z04200"
+  ]
  },
  {
   "id": "11fa5dac-5a37-4206-a46f-7a3562140124",
@@ -202141,6 +204867,7 @@
    "tegen": 46,
    "datum": "2026-03-03"
   },
+  "vervangt": "2026Z03132",
   "sectoren": [
    "klimaat-energie"
   ],
@@ -202164,8 +204891,7 @@
     "titel": "Reactie op de gewijzigde motie van het lid Flach c.s. over bezien wat nationaal op korte termijn gedaan kan worden om onnodige CBAM-kosten te vermijden (t.v.v. Kamerstuk 36800-XXIII-43) (KAmerstuk 36800-XXIII-55)",
     "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z15078&did=2026D33940"
    }
-  ],
-  "vervangt": "2026Z03132"
+  ]
  },
  {
   "id": "4028c7fa-07e9-4a23-a158-7dbd67a3645a",
@@ -202317,6 +205043,7 @@
    "tegen": 97,
    "datum": "2026-03-03"
   },
+  "vervangt": "2026Z03142",
   "sectoren": [
    "klimaat-energie"
   ],
@@ -202332,8 +205059,7 @@
    "Onderwerp": "Begroting Klimaat en Groene Groei (36800-XXIII) (antwoord 1e termijn + rest)",
    "Datum": "2026-02-12T10:25:00+01:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A01221"
-  },
-  "vervangt": "2026Z03142"
+  }
  },
  {
   "id": "898d13ac-d3d0-4c19-8066-d5d3928113b8",
@@ -202500,6 +205226,7 @@
    "tegen": 43,
    "datum": "2026-03-03"
   },
+  "vervangt": "2026Z03106",
   "sectoren": [
    "klimaat-energie"
   ],
@@ -202516,8 +205243,7 @@
    "Datum": "2026-02-12T10:25:00+01:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A01221"
   },
-  "vervolg": [],
-  "vervangt": "2026Z03106"
+  "vervolg": []
  },
  {
   "id": "da3ee04a-3bae-4ef8-97a6-e283c789a51c",
@@ -202674,6 +205400,7 @@
    "tegen": 64,
    "datum": "2026-03-03"
   },
+  "vervangt": "2026Z03129",
   "sectoren": [
    "klimaat-energie"
   ],
@@ -202697,8 +205424,7 @@
     "titel": "Actuele ontwikkelingen Diepe Ondergrond",
     "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z11279&did=2026D25646"
    }
-  ],
-  "vervangt": "2026Z03129"
+  ]
  },
  {
   "id": "faa3fab7-0c07-4587-b19a-33cbf38ff1b4",
@@ -202855,6 +205581,7 @@
    "tegen": 27,
    "datum": "2026-03-03"
   },
+  "vervangt": "2026Z02734",
   "sectoren": [
    "klimaat-energie"
   ],
@@ -202871,8 +205598,7 @@
    "Datum": "2026-02-09T10:00:00+01:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2025A06438"
   },
-  "vervolg": [],
-  "vervangt": "2026Z02734"
+  "vervolg": []
  },
  {
   "id": "81a55b8e-7413-47ec-89ba-94020173f6a3",
@@ -205075,6 +207801,7 @@
    "tegen": 45,
    "datum": "2026-03-24"
   },
+  "vervangt": "2026Z03005",
   "sectoren": [
    "klimaat-energie"
   ],
@@ -205083,8 +207810,7 @@
   "bestand": "PDF",
   "volgnummer": 20,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z03102&did=2026D06904",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z03102",
-  "vervangt": "2026Z03005"
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z03102"
  },
  {
   "id": "0f3bc6d7-7bdc-41af-9796-3c340953f522",
@@ -209137,6 +211863,7 @@
    "tegen": 38,
    "datum": "2026-03-24"
   },
+  "vervangt": "2026Z02915",
   "sectoren": [
    "klimaat-energie"
   ],
@@ -209145,8 +211872,7 @@
   "bestand": "PDF",
   "volgnummer": 18,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z03018&did=2026D06765",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z03018",
-  "vervangt": "2026Z02915"
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z03018"
  },
  {
   "id": "3cd09fd3-0195-4474-abaa-8d6a3dd0eb5a",
@@ -209348,6 +212074,7 @@
   "besluiten": [],
   "uitslag": "vervangen",
   "stemtelling": null,
+  "vervangt": "2026Z02603",
   "sectoren": [
    "klimaat-energie"
   ],
@@ -209356,8 +212083,7 @@
   "bestand": "PDF",
   "volgnummer": 17,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z03005&did=2026D06741",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z03005",
-  "vervangt": "2026Z02603"
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z03005"
  },
  {
   "id": "fa400a1e-f294-45fa-928f-f11e0682a2bb",
@@ -209402,6 +212128,7 @@
   ],
   "uitslag": "ingetrokken",
   "stemtelling": null,
+  "vervangt": "2026Z02599",
   "sectoren": [
    "klimaat-energie"
   ],
@@ -209410,8 +212137,7 @@
   "bestand": "PDF",
   "volgnummer": 16,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z03004&did=2026D06739",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z03004",
-  "vervangt": "2026Z02599"
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z03004"
  },
  {
   "id": "3bdea93d-f69d-45df-b680-5d7adcf9f027",
@@ -209453,6 +212179,7 @@
   "besluiten": [],
   "uitslag": "vervangen",
   "stemtelling": null,
+  "vervangt": "2026Z02727",
   "sectoren": [
    "klimaat-energie"
   ],
@@ -209461,8 +212188,7 @@
   "bestand": "PDF",
   "volgnummer": 15,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z02915&did=2026D06539",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z02915",
-  "vervangt": "2026Z02727"
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z02915"
  },
  {
   "id": "f7bc56c0-c1ba-4395-ae05-3928c894e11a",
@@ -210739,6 +213465,7 @@
    "tegen": 56,
    "datum": "2026-02-10"
   },
+  "vervangt": "2026Z02101",
   "sectoren": [
    "water-adaptatie"
   ],
@@ -210763,8 +213490,7 @@
     "titel": "Voortgang Kaderrichtlijn Water",
     "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z13961&did=2026D31314"
    }
-  ],
-  "vervangt": "2026Z02101"
+  ]
  },
  {
   "id": "f3476df2-a327-4ce0-bd48-43b289b81604",
@@ -214735,6 +217461,186 @@
   }
  },
  {
+  "id": "79bf5f9d-5bcc-4fa2-8142-aa3727b339ad",
+  "nummer": "2026Z02439",
+  "soort": "Motie",
+  "titel": "Vaststelling van de begrotingsstaat van het Deltafonds voor het jaar 2026",
+  "onderwerp": "Gewijzigde motie van het lid Vellinga-Beemsterboer c.s. over wachten met de voorgenomen herziening van de dijknormeringen (t.v.v. 36800-J-9)",
+  "citeertitel": null,
+  "gestartOp": "2026-02-10",
+  "vergaderjaar": "2025-2026",
+  "afgedaan": true,
+  "kabinetsappreciatie": "Niet beschikbaar bij gewijzigde moties en/of amendementen",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 36800,
+    "toevoeging": "J",
+    "titel": "Vaststelling van de begrotingsstaat van het Deltafonds voor het jaar 2026"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "L. Boelsma-Hoekstra",
+    "fractie": "CDA",
+    "relatie": "Medeindiener"
+   },
+   {
+    "naam": "L. Bromet",
+    "fractie": "GroenLinks-PvdA",
+    "relatie": "Medeindiener"
+   },
+   {
+    "naam": "M.C.A. Vellinga-Beemsterboer",
+    "fractie": "D66",
+    "relatie": "Indiener"
+   },
+   {
+    "naam": "B.A. Schutz",
+    "fractie": "VVD",
+    "relatie": "Medeindiener"
+   }
+  ],
+  "ministerie": null,
+  "besluiten": [
+   {
+    "soort": "Stemmen - aangenomen",
+    "tekst": "Aangenomen.",
+    "stemmingssoort": "Met handopsteken",
+    "datum": "2026-02-10",
+    "stemmen": [
+     {
+      "fractie": "GroenLinks-PvdA",
+      "naam": "GroenLinks-PvdA",
+      "soort": "Voor",
+      "zetels": 20
+     },
+     {
+      "fractie": "PVV",
+      "naam": "PVV",
+      "soort": "Voor",
+      "zetels": 19
+     },
+     {
+      "fractie": "BBB",
+      "naam": "BBB",
+      "soort": "Voor",
+      "zetels": 4
+     },
+     {
+      "fractie": "Volt",
+      "naam": "Volt",
+      "soort": "Voor",
+      "zetels": 1
+     },
+     {
+      "fractie": "FVD",
+      "naam": "FVD",
+      "soort": "Voor",
+      "zetels": 7
+     },
+     {
+      "fractie": "JA21",
+      "naam": "JA21",
+      "soort": "Voor",
+      "zetels": 9
+     },
+     {
+      "fractie": "PvdD",
+      "naam": "PvdD",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "VVD",
+      "naam": "VVD",
+      "soort": "Voor",
+      "zetels": 22
+     },
+     {
+      "fractie": "SP",
+      "naam": "SP",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "ChristenUnie",
+      "naam": "ChristenUnie",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "50PLUS",
+      "naam": "50PLUS",
+      "soort": "Voor",
+      "zetels": 2
+     },
+     {
+      "fractie": "CDA",
+      "naam": "CDA",
+      "soort": "Voor",
+      "zetels": 18
+     },
+     {
+      "fractie": "D66",
+      "naam": "D66",
+      "soort": "Voor",
+      "zetels": 26
+     },
+     {
+      "fractie": "DENK",
+      "naam": "DENK",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "SGP",
+      "naam": "SGP",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "Groep Markuszower",
+      "naam": "Groep Markuszower",
+      "soort": "Tegen",
+      "zetels": 7
+     }
+    ]
+   }
+  ],
+  "uitslag": "aangenomen",
+  "stemtelling": {
+   "voor": 143,
+   "tegen": 7,
+   "datum": "2026-02-10"
+  },
+  "vervangt": "2026Z02096",
+  "sectoren": [
+   "water-adaptatie"
+  ],
+  "document": "2026D05498",
+  "docId": "2fdd7348-63c4-408a-918a-ff9cab9da3f1",
+  "bestand": "PDF",
+  "volgnummer": 25,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z02439&did=2026D05498",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z02439",
+  "ingediendBij": {
+   "Nummer": "2025A06411",
+   "Soort": "Wetgevingsoverleg",
+   "Onderwerp": "Water",
+   "Datum": "2026-02-02T10:00:00+01:00",
+   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2025A06411"
+  },
+  "vervolg": [
+   {
+    "id": "2026D31287",
+    "datum": "2026-06-19",
+    "titel": "Stand van zaken normering primaire keringen",
+    "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z13952&did=2026D31287"
+   }
+  ]
+ },
+ {
   "id": "5ad6f000-e0d2-4ace-891c-8a85d770f4d1",
   "nummer": "2026Z02727",
   "soort": "Amendement",
@@ -215075,6 +217981,173 @@
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z02599"
  },
  {
+  "id": "29789475-ebf7-40ab-8216-9827f93a66bb",
+  "nummer": "2026Z02221",
+  "soort": "Motie",
+  "titel": "Vaststelling van de begrotingsstaat van het Mobiliteitsfonds voor het jaar 2026",
+  "onderwerp": "Gewijzigde motie van het lid Goudzwaard c.s. over de middelen voor de Lelylijn als aparte, expliciet geoormerkte reservering in het Mobiliteitsfonds opnemen (t.v.v. 36800-A-31)",
+  "citeertitel": null,
+  "gestartOp": "2026-02-04",
+  "vergaderjaar": "2025-2026",
+  "afgedaan": true,
+  "kabinetsappreciatie": "Niet beschikbaar bij gewijzigde moties en/of amendementen",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 36800,
+    "toevoeging": "A",
+    "titel": "Vaststelling van de begrotingsstaat van het Mobiliteitsfonds voor het jaar 2026"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "P.A. Grinwis",
+    "fractie": "ChristenUnie",
+    "relatie": "Medeindiener"
+   },
+   {
+    "naam": "M. Goudzwaard",
+    "fractie": "JA21",
+    "relatie": "Indiener"
+   },
+   {
+    "naam": "H.E. de Hoop",
+    "fractie": "GroenLinks-PvdA",
+    "relatie": "Medeindiener"
+   }
+  ],
+  "ministerie": null,
+  "besluiten": [
+   {
+    "soort": "Stemmen - verworpen",
+    "tekst": "Verworpen.",
+    "stemmingssoort": "Met handopsteken",
+    "datum": "2026-02-04",
+    "stemmen": [
+     {
+      "fractie": "BBB",
+      "naam": "BBB",
+      "soort": "Voor",
+      "zetels": 4
+     },
+     {
+      "fractie": "SGP",
+      "naam": "SGP",
+      "soort": "Tegen",
+      "zetels": 3
+     },
+     {
+      "fractie": "50PLUS",
+      "naam": "50PLUS",
+      "soort": "Voor",
+      "zetels": 2
+     },
+     {
+      "fractie": "PVV",
+      "naam": "PVV",
+      "soort": "Tegen",
+      "zetels": 19
+     },
+     {
+      "fractie": "VVD",
+      "naam": "VVD",
+      "soort": "Tegen",
+      "zetels": 22
+     },
+     {
+      "fractie": "D66",
+      "naam": "D66",
+      "soort": "Tegen",
+      "zetels": 26
+     },
+     {
+      "fractie": "Volt",
+      "naam": "Volt",
+      "soort": "Voor",
+      "zetels": 1
+     },
+     {
+      "fractie": "FVD",
+      "naam": "FVD",
+      "soort": "Voor",
+      "zetels": 7
+     },
+     {
+      "fractie": "CDA",
+      "naam": "CDA",
+      "soort": "Tegen",
+      "zetels": 18
+     },
+     {
+      "fractie": "DENK",
+      "naam": "DENK",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "ChristenUnie",
+      "naam": "ChristenUnie",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "JA21",
+      "naam": "JA21",
+      "soort": "Voor",
+      "zetels": 9
+     },
+     {
+      "fractie": "PvdD",
+      "naam": "PvdD",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "SP",
+      "naam": "SP",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "Groep Markuszower",
+      "naam": "Groep Markuszower",
+      "soort": "Tegen",
+      "zetels": 7
+     },
+     {
+      "fractie": "GroenLinks-PvdA",
+      "naam": "GroenLinks-PvdA",
+      "soort": "Voor",
+      "zetels": 20
+     }
+    ]
+   }
+  ],
+  "uitslag": "verworpen",
+  "stemtelling": {
+   "voor": 55,
+   "tegen": 95,
+   "datum": "2026-02-04"
+  },
+  "vervangt": "2026Z01442",
+  "sectoren": [
+   "ruimte-mobiliteit"
+  ],
+  "document": "2026D05094",
+  "docId": "0878122c-17f8-4692-a230-ed6ba5caa510",
+  "bestand": "PDF",
+  "volgnummer": 37,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z02221&did=2026D05094",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z02221",
+  "ingediendBij": {
+   "Nummer": "2025A06067",
+   "Soort": "Notaoverleg",
+   "Onderwerp": "Meerjarenprogramma Infrastructuur, Ruimte en Transport (MIRT)",
+   "Datum": "2026-01-26T10:00:00+01:00",
+   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2025A06067"
+  }
+ },
+ {
   "id": "45b4351e-a109-4e8a-a22d-431c81e09d80",
   "nummer": "2026Z02098",
   "soort": "Motie",
@@ -215295,6 +218368,7 @@
    "tegen": 30,
    "datum": "2026-02-10"
   },
+  "vervangt": "2026Z02097",
   "sectoren": [
    "water-adaptatie"
   ],
@@ -215319,8 +218393,7 @@
     "titel": "Reactie op de tussenrapportage van de rapporteur 'Herziening Kaderrichtlijn Water in verband met het RESourceEU actieplan' en inzet met betrekking tot de herziening van de Kaderrichtlijn Water",
     "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z11482&did=2026D26166"
    }
-  ],
-  "vervangt": "2026Z02097"
+  ]
  },
  {
   "id": "98be2181-4277-4d68-a0f3-8c181e204a72",
@@ -216130,7 +219203,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "water-adaptatie"
@@ -216622,6 +219695,7 @@
    "tegen": 71,
    "datum": "2026-02-10"
   },
+  "vervangt": "2026Z02117",
   "sectoren": [
    "water-adaptatie"
   ],
@@ -216651,8 +219725,7 @@
     "titel": "Moties en toezeggingen naar aanleiding van het commissiedebat Water van 25 juni 2026",
     "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z21269&did=2026D49131"
    }
-  ],
-  "vervangt": "2026Z02117"
+  ]
  },
  {
   "id": "510ee9a8-c62e-49df-ae98-846b5b761c6e",
@@ -220835,7 +223908,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "ruimte-mobiliteit"
@@ -223984,6 +227057,7 @@
    "tegen": 0,
    "datum": "2026-03-24"
   },
+  "vervangt": "2026Z00932",
   "sectoren": [
    "water-adaptatie"
   ],
@@ -223992,8 +227066,7 @@
   "bestand": "PDF",
   "volgnummer": 18,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z01139&did=2026D02688",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z01139",
-  "vervangt": "2026Z00932"
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z01139"
  },
  {
   "id": "5fdd0908-b91f-44e7-9042-6cab5408568e",
@@ -224652,6 +227725,7 @@
    "tegen": 0,
    "datum": "2026-03-24"
   },
+  "vervangt": "2026Z00931",
   "sectoren": [
    "water-adaptatie"
   ],
@@ -224660,8 +227734,7 @@
   "bestand": "PDF",
   "volgnummer": 17,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z01136&did=2026D02687",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z01136",
-  "vervangt": "2026Z00931"
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z01136"
  },
  {
   "id": "926029bb-1b0b-4456-99dd-dd403cefd408",
@@ -225013,6 +228086,212 @@
     "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z18916&did=2026D43619"
    }
   ]
+ },
+ {
+  "id": "b22d8d51-6570-473a-8c0a-22470ab127a8",
+  "nummer": "2026Z01152",
+  "soort": "Motie",
+  "titel": "Landbouw- en Visserijraad",
+  "onderwerp": "Gewijzigde motie van de leden Boomsma en Van der Plas over losplaatsen waar de afgelopen vijf jaar zonder problemen is gelost aanmerken als erkende losplaatsen (t.v.v. 21501-32-1752)",
+  "citeertitel": null,
+  "gestartOp": "2026-01-22",
+  "vergaderjaar": "2025-2026",
+  "afgedaan": true,
+  "kabinetsappreciatie": "Niet beschikbaar bij gewijzigde moties en/of amendementen",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 21501,
+    "toevoeging": "32",
+    "titel": "Landbouw- en Visserijraad"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "C.A.M. van der Plas",
+    "fractie": "BBB",
+    "relatie": "Medeindiener"
+   },
+   {
+    "naam": "D.T. Boomsma",
+    "fractie": "JA21",
+    "relatie": "Indiener"
+   }
+  ],
+  "ministerie": null,
+  "besluiten": [],
+  "uitslag": "vervangen",
+  "stemtelling": null,
+  "vervangt": "2026Z01099",
+  "sectoren": [
+   "natuur-stikstof-landbouw"
+  ],
+  "document": "2026D02722",
+  "docId": "28072fd8-23a4-4c39-b524-b810aa71122f",
+  "bestand": "PDF",
+  "volgnummer": 1754,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z01152&did=2026D02722",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z01152",
+  "ingediendBij": null
+ },
+ {
+  "id": "4107040c-9365-4027-8784-c4ea63a5eb2a",
+  "nummer": "2026Z01187",
+  "soort": "Motie",
+  "titel": "Landbouw- en Visserijraad",
+  "onderwerp": "Nader gewijzigde motie van de leden Boomsma en Van der Plas over losplaatsen waar de afgelopen vijf jaar zonder problemen is gelost aanmerken als erkende losplaatsen (t.v.v. 21501-32-1754)",
+  "citeertitel": null,
+  "gestartOp": "2026-01-22",
+  "vergaderjaar": "2025-2026",
+  "afgedaan": true,
+  "kabinetsappreciatie": "Niet beschikbaar bij gewijzigde moties en/of amendementen",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 21501,
+    "toevoeging": "32",
+    "titel": "Landbouw- en Visserijraad"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "C.A.M. van der Plas",
+    "fractie": "BBB",
+    "relatie": "Medeindiener"
+   },
+   {
+    "naam": "D.T. Boomsma",
+    "fractie": "JA21",
+    "relatie": "Indiener"
+   }
+  ],
+  "ministerie": null,
+  "besluiten": [
+   {
+    "soort": "Stemmen - aangenomen",
+    "tekst": "Aangenomen.",
+    "stemmingssoort": "Met handopsteken",
+    "datum": "2026-01-22",
+    "stemmen": [
+     {
+      "fractie": "PVV",
+      "naam": "PVV",
+      "soort": "Voor",
+      "zetels": 19
+     },
+     {
+      "fractie": "BBB",
+      "naam": "BBB",
+      "soort": "Voor",
+      "zetels": 4
+     },
+     {
+      "fractie": "ChristenUnie",
+      "naam": "ChristenUnie",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "SGP",
+      "naam": "SGP",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "GroenLinks-PvdA",
+      "naam": "GroenLinks-PvdA",
+      "soort": "Tegen",
+      "zetels": 20
+     },
+     {
+      "fractie": "CDA",
+      "naam": "CDA",
+      "soort": "Voor",
+      "zetels": 18
+     },
+     {
+      "fractie": "DENK",
+      "naam": "DENK",
+      "soort": "Tegen",
+      "zetels": 3
+     },
+     {
+      "fractie": "FVD",
+      "naam": "FVD",
+      "soort": "Voor",
+      "zetels": 7
+     },
+     {
+      "fractie": "Volt",
+      "naam": "Volt",
+      "soort": "Niet deelgenomen",
+      "zetels": 1
+     },
+     {
+      "fractie": "SP",
+      "naam": "SP",
+      "soort": "Tegen",
+      "zetels": 3
+     },
+     {
+      "fractie": "PvdD",
+      "naam": "PvdD",
+      "soort": "Tegen",
+      "zetels": 3
+     },
+     {
+      "fractie": "JA21",
+      "naam": "JA21",
+      "soort": "Voor",
+      "zetels": 9
+     },
+     {
+      "fractie": "50PLUS",
+      "naam": "50PLUS",
+      "soort": "Voor",
+      "zetels": 2
+     },
+     {
+      "fractie": "Groep Markuszower",
+      "naam": "Groep Markuszower",
+      "soort": "Voor",
+      "zetels": 7
+     },
+     {
+      "fractie": "D66",
+      "naam": "D66",
+      "soort": "Voor",
+      "zetels": 26
+     },
+     {
+      "fractie": "VVD",
+      "naam": "VVD",
+      "soort": "Voor",
+      "zetels": 22
+     }
+    ]
+   }
+  ],
+  "uitslag": "aangenomen",
+  "stemtelling": {
+   "voor": 120,
+   "tegen": 29,
+   "datum": "2026-01-22"
+  },
+  "vervangt": "2026Z01152",
+  "sectoren": [
+   "natuur-stikstof-landbouw"
+  ],
+  "document": "2026D02823",
+  "docId": "90788854-78cc-43a2-8bd4-acfeaa161aee",
+  "bestand": "PDF",
+  "volgnummer": 1755,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z01187&did=2026D02823",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z01187",
+  "ingediendBij": {
+   "tekst": "Moties ingediend bij het tweeminutendebat Landbouw- en Visserijraad van 26 januari 2026"
+  },
+  "vervolg": []
  },
  {
   "id": "e25399fa-ca0d-4fe4-bf00-296498fbe59e",
@@ -225740,7 +229019,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "natuur-stikstof-landbouw"
@@ -225898,6 +229177,7 @@
    "tegen": 0,
    "datum": "2026-01-20"
   },
+  "vervangt": "2026Z00404",
   "sectoren": [
    "klimaat-energie",
    "ruimte-mobiliteit"
@@ -225915,8 +229195,7 @@
    "Datum": "2026-01-13T16:35:00+01:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2025A07394"
   },
-  "vervolg": [],
-  "vervangt": "2026Z00404"
+  "vervolg": []
  },
  {
   "id": "a7aed52f-e9c2-4c85-a6ee-2ffb4d973047",
@@ -228974,6 +232253,7 @@
    "tegen": 49,
    "datum": "2025-12-18"
   },
+  "vervangt": "2025Z22373",
   "sectoren": [
    "natuur-stikstof-landbouw"
   ],
@@ -229027,8 +232307,7 @@
     "titel": "Antwoorden op vragen commissie over fiche: Mededeling EU-strategie voor de veehouderij (Kamerstuk 22112-4440)",
     "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z24362&did=2026D56285"
    }
-  ],
-  "vervangt": "2025Z22373"
+  ]
  },
  {
   "id": "37bd1540-5701-48ae-9182-4d818d6a4d6e",
@@ -230342,6 +233621,7 @@
    "tegen": 79,
    "datum": "2025-12-18"
   },
+  "vervangt": "2025Z22266",
   "sectoren": [
    "klimaat-energie"
   ],
@@ -230350,8 +233630,7 @@
   "bestand": "PDF",
   "volgnummer": 7,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2025Z22505&did=2025D53411",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2025Z22505",
-  "vervangt": "2025Z22266"
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2025Z22505"
  },
  {
   "id": "2eff01b2-266a-4888-a793-1a8d19f20f4a",
@@ -232685,7 +235964,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "klimaat-energie"
@@ -233157,6 +236436,7 @@
    "tegen": 84,
    "datum": "2025-12-18"
   },
+  "vervangt": "2025Z22336",
   "sectoren": [
    "klimaat-energie"
   ],
@@ -233166,8 +236446,7 @@
   "volgnummer": 9,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2025Z22509&did=2025D53419",
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2025Z22509",
-  "ingediendBij": null,
-  "vervangt": "2025Z22336"
+  "ingediendBij": null
  },
  {
   "id": "dd11796e-1135-4ea7-b89d-f298bc1079f1",
@@ -233513,6 +236792,365 @@
    "Datum": "2025-12-18T19:15:00+01:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2025A07633"
   }
+ },
+ {
+  "id": "c284447e-ead3-4f5c-89e8-2cb6c11f39f9",
+  "nummer": "2025Z22515",
+  "soort": "Motie",
+  "titel": "Vaststelling van de begrotingsstaten van Koninkrijksrelaties (IV) en het BES-fonds (H) voor het jaar 2026",
+  "onderwerp": "Gewijzigde motie van het lid Ceder over met betrokken ministeries verkennen op welke wijze de hoogte van de subsidie zodanig ingezet kan worden dat de tarieven voor inwoners van Caribisch Nederland niet explosief stijgen (t.v.v. 36800-IV-39)",
+  "citeertitel": null,
+  "gestartOp": "2025-12-18",
+  "vergaderjaar": "2025-2026",
+  "afgedaan": true,
+  "kabinetsappreciatie": "Niet beschikbaar bij gewijzigde moties en/of amendementen",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 36800,
+    "toevoeging": "IV",
+    "titel": "Vaststelling van de begrotingsstaten van Koninkrijksrelaties (IV) en het BES-fonds (H) voor het jaar 2026"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "D.G.M. Ceder",
+    "fractie": "ChristenUnie",
+    "relatie": "Indiener"
+   }
+  ],
+  "ministerie": null,
+  "besluiten": [
+   {
+    "soort": "Stemmen - aangenomen",
+    "tekst": "Aangenomen.",
+    "stemmingssoort": "Met handopsteken",
+    "datum": "2025-12-18",
+    "stemmen": [
+     {
+      "fractie": "CDA",
+      "naam": "CDA",
+      "soort": "Voor",
+      "zetels": 18
+     },
+     {
+      "fractie": "D66",
+      "naam": "D66",
+      "soort": "Voor",
+      "zetels": 26
+     },
+     {
+      "fractie": "Volt",
+      "naam": "Volt",
+      "soort": "Voor",
+      "zetels": 1
+     },
+     {
+      "fractie": "SGP",
+      "naam": "SGP",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "JA21",
+      "naam": "JA21",
+      "soort": "Tegen",
+      "zetels": 9
+     },
+     {
+      "fractie": "PvdD",
+      "naam": "PvdD",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "50PLUS",
+      "naam": "50PLUS",
+      "soort": "Voor",
+      "zetels": 2
+     },
+     {
+      "fractie": "FVD",
+      "naam": "FVD",
+      "soort": "Tegen",
+      "zetels": 7
+     },
+     {
+      "fractie": "DENK",
+      "naam": "DENK",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "BBB",
+      "naam": "BBB",
+      "soort": "Tegen",
+      "zetels": 4
+     },
+     {
+      "fractie": "PVV",
+      "naam": "PVV",
+      "soort": "Tegen",
+      "zetels": 26
+     },
+     {
+      "fractie": "ChristenUnie",
+      "naam": "ChristenUnie",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "SP",
+      "naam": "SP",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "GroenLinks-PvdA",
+      "naam": "GroenLinks-PvdA",
+      "soort": "Voor",
+      "zetels": 20
+     },
+     {
+      "fractie": "VVD",
+      "naam": "VVD",
+      "soort": "Tegen",
+      "zetels": 22
+     }
+    ]
+   }
+  ],
+  "uitslag": "aangenomen",
+  "stemtelling": {
+   "voor": 82,
+   "tegen": 68,
+   "datum": "2025-12-18"
+  },
+  "vervangt": "2025Z22487",
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "document": "2025D53431",
+  "docId": "b716451a-7be3-4a33-8acd-6d2264351eab",
+  "bestand": "PDF",
+  "volgnummer": 40,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2025Z22515&did=2025D53431",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2025Z22515",
+  "ingediendBij": {
+   "Nummer": "2025A08115",
+   "Soort": "Plenair debat (wetgeving)",
+   "Onderwerp": "Begroting Koninkrijksrelaties (36800-IV) antwoord 1e termijn + rest",
+   "Datum": "2025-12-18T16:15:00+01:00",
+   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2025A08115"
+  },
+  "vervolg": [
+   {
+    "id": "2026D04888",
+    "datum": "2026-02-02",
+    "titel": "Uitvoering van de motie van het lid Ceder over met betrokken ministeries verkennen op welke wijze de hoogte van de subsidie zodanig ingezet kan worden dat de tarieven voor inwoners van Caribisch Nederland niet explosief stijgen (Kamerstuk 36800-IV-40)",
+    "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z02106&did=2026D04888"
+   }
+  ]
+ },
+ {
+  "id": "39cf58a9-514f-4b66-9850-64b42db44f4e",
+  "nummer": "2025Z22475",
+  "soort": "Motie",
+  "titel": "Landbouw- en Visserijraad",
+  "onderwerp": "Gewijzigde motie van de leden Podt en Bromet over bij de Europese Commissie pleiten voor voorstellen die de toelating van laag-risicomiddelen bevorderen (t.v.v 21501-32-1741)",
+  "citeertitel": null,
+  "gestartOp": "2025-12-18",
+  "vergaderjaar": "2025-2026",
+  "afgedaan": true,
+  "kabinetsappreciatie": "Niet beschikbaar bij gewijzigde moties en/of amendementen",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 21501,
+    "toevoeging": "32",
+    "titel": "Landbouw- en Visserijraad"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "L. Bromet",
+    "fractie": "GroenLinks-PvdA",
+    "relatie": "Medeindiener"
+   },
+   {
+    "naam": "A. Podt",
+    "fractie": "D66",
+    "relatie": "Indiener"
+   }
+  ],
+  "ministerie": null,
+  "besluiten": [
+   {
+    "soort": "Stemmen - aangenomen",
+    "tekst": "Aangenomen.",
+    "stemmingssoort": "Met handopsteken",
+    "datum": "2025-12-18",
+    "stemmen": [
+     {
+      "fractie": "DENK",
+      "naam": "DENK",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "VVD",
+      "naam": "VVD",
+      "soort": "Voor",
+      "zetels": 22
+     },
+     {
+      "fractie": "CDA",
+      "naam": "CDA",
+      "soort": "Tegen",
+      "zetels": 18
+     },
+     {
+      "fractie": "BBB",
+      "naam": "BBB",
+      "soort": "Tegen",
+      "zetels": 4
+     },
+     {
+      "fractie": "FVD",
+      "naam": "FVD",
+      "soort": "Tegen",
+      "zetels": 7
+     },
+     {
+      "fractie": "Volt",
+      "naam": "Volt",
+      "soort": "Voor",
+      "zetels": 1
+     },
+     {
+      "fractie": "SGP",
+      "naam": "SGP",
+      "soort": "Tegen",
+      "zetels": 3
+     },
+     {
+      "fractie": "GroenLinks-PvdA",
+      "naam": "GroenLinks-PvdA",
+      "soort": "Voor",
+      "zetels": 20
+     },
+     {
+      "fractie": "SP",
+      "naam": "SP",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "50PLUS",
+      "naam": "50PLUS",
+      "soort": "Voor",
+      "zetels": 2
+     },
+     {
+      "fractie": "PVV",
+      "naam": "PVV",
+      "soort": "Tegen",
+      "zetels": 26
+     },
+     {
+      "fractie": "ChristenUnie",
+      "naam": "ChristenUnie",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "JA21",
+      "naam": "JA21",
+      "soort": "Tegen",
+      "zetels": 9
+     },
+     {
+      "fractie": "D66",
+      "naam": "D66",
+      "soort": "Voor",
+      "zetels": 26
+     },
+     {
+      "fractie": "PvdD",
+      "naam": "PvdD",
+      "soort": "Voor",
+      "zetels": 3
+     }
+    ]
+   }
+  ],
+  "uitslag": "aangenomen",
+  "stemtelling": {
+   "voor": 83,
+   "tegen": 67,
+   "datum": "2025-12-18"
+  },
+  "vervangt": "2025Z21519",
+  "sectoren": [
+   "natuur-stikstof-landbouw"
+  ],
+  "document": "2025D53285",
+  "docId": "6e4332b7-e7c4-4aaf-911f-4e80c8ef383a",
+  "bestand": "PDF",
+  "volgnummer": 1744,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2025Z22475&did=2025D53285",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2025Z22475",
+  "ingediendBij": null,
+  "vervolg": [
+   {
+    "id": "2026D02547",
+    "datum": "2026-01-21",
+    "titel": "Antwoorden op vragen commissie over de geannoteerde agenda Landbouw- en Visserijraad van 26 januari 2026 (Kamerstuk 21501-32-1747)",
+    "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z01055&did=2026D02547"
+   },
+   {
+    "id": "2026D05209",
+    "datum": "2026-02-04",
+    "titel": "Stand van zaken en voortgang gewasbeschermingsbeleid",
+    "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z02277&did=2026D05209"
+   },
+   {
+    "id": "2026D05987",
+    "datum": "2026-02-06",
+    "titel": "Fiche: Omnibuspakket veiligheid van voedsel en diervoeder",
+    "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z02668&did=2026D05987"
+   },
+   {
+    "id": "2026D06412",
+    "datum": "2026-02-10",
+    "titel": "Uitvoering van de gewijzigde motie van de leden Podt en Bromet over bij de Europese Commissie pleiten voor voorstellen die de toelating van laag-risicomiddelen bevorderen (Kamerstuk 21501-32-1744)",
+    "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z02850&did=2026D06412"
+   },
+   {
+    "id": "2026D17244",
+    "datum": "2026-04-10",
+    "titel": "Antwoorden op vragen commissie over o.a. het Fiche: Omnibuspakket veiligheid van voedsel en diervoeder (Kamerstuk 22112-4261)",
+    "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z07687&did=2026D17244"
+   },
+   {
+    "id": "2026D20767",
+    "datum": "2026-05-01",
+    "titel": "Antwoorden op vragen commissie over de geannoteerde agenda informele Landbouw en Visserijraad van 3 tot en met 5 mei 2026 (Kamerstuk 21501-32-1777)",
+    "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z09253&did=2026D20767"
+   },
+   {
+    "id": "2026D21262",
+    "datum": "2026-05-08",
+    "titel": "Reactie op de wetenschapstoets over het Omnibus voorstel voor de veiligheid van voedsel en diervoeder",
+    "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z09449&did=2026D21262"
+   },
+   {
+    "id": "2026D27946",
+    "datum": "2026-06-08",
+    "titel": "LVVN-inzet in de EU",
+    "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z12308&did=2026D27946"
+   }
+  ]
  },
  {
   "id": "25b953ef-1535-4c30-90c3-2214957f02fd",
@@ -234164,6 +237802,7 @@
   "besluiten": [],
   "uitslag": "vervangen",
   "stemtelling": null,
+  "vervangt": "2025Z22199",
   "sectoren": [
    "klimaat-energie"
   ],
@@ -234172,8 +237811,7 @@
   "bestand": "PDF",
   "volgnummer": 5,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2025Z22266&did=2025D52663",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2025Z22266",
-  "vervangt": "2025Z22199"
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2025Z22266"
  },
  {
   "id": "75335eb4-420b-409a-beda-1897fe209bb4",
@@ -234308,6 +237946,7 @@
    "tegen": 20,
    "datum": "2025-12-16"
   },
+  "vervangt": "2025Z21580",
   "sectoren": [
    "water-adaptatie"
   ],
@@ -234343,8 +237982,7 @@
     "titel": "Aanpak uitheemse rivierkreeften",
     "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z15808&did=2026D35510"
    }
-  ],
-  "vervangt": "2025Z21580"
+  ]
  },
  {
   "id": "eabf3bcb-0f8c-4727-8f9e-abd09c69d631",
@@ -235081,6 +238719,7 @@
    "tegen": 71,
    "datum": "2025-12-10"
   },
+  "vervangt": "2025Z21604",
   "sectoren": [
    "klimaat-energie"
   ],
@@ -235128,8 +238767,7 @@
     "titel": "Antwoorden op vragen commissie o.a. de geannoteerde Agenda Informele bijeenkomst van Milieuministers van 23 en 24 juli 2026",
     "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z16450&did=2026D37311"
    }
-  ],
-  "vervangt": "2025Z21604"
+  ]
  },
  {
   "id": "4b36c9c7-8db6-4e04-8628-587cbeafb619",
@@ -238397,6 +242035,7 @@
    "tegen": 94,
    "datum": "2025-12-09"
   },
+  "vervangt": "2025Z21448",
   "sectoren": [
    "klimaat-energie",
    "natuur-stikstof-landbouw"
@@ -238413,8 +242052,7 @@
    "Onderwerp": "Incidentele suppletoire begroting inzake Ternaard  (Kamerstuk 36861)",
    "Datum": "2025-12-08T16:30:00+01:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2025A07482"
-  },
-  "vervangt": "2025Z21448"
+  }
  },
  {
   "id": "99e8d0d3-385e-4bc8-908c-3afbff321550",
@@ -238826,7 +242464,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "aangehouden",
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "natuur-stikstof-landbouw"
@@ -240454,6 +244092,7 @@
    "tegen": 54,
    "datum": "2025-11-27"
   },
+  "vervangt": "2025Z20228",
   "sectoren": [
    "financien"
   ],
@@ -240462,8 +244101,7 @@
   "bestand": "PDF",
   "volgnummer": 109,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2025Z20645&did=2025D48600",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2025Z20645",
-  "vervangt": "2025Z20228"
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2025Z20645"
  },
  {
   "id": "86c552b8-8f73-421d-8aa0-826c19257b72",
@@ -240628,6 +244266,7 @@
    "tegen": 5,
    "datum": "2025-11-27"
   },
+  "vervangt": "2025Z20511",
   "sectoren": [
    "klimaat-energie"
   ],
@@ -240644,8 +244283,7 @@
    "Datum": "2025-11-25T16:35:00+01:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2025A07146"
   },
-  "vervolg": [],
-  "vervangt": "2025Z20511"
+  "vervolg": []
  },
  {
   "id": "499fb65f-598f-4fad-979e-c327e3d9cd4c",
@@ -240780,6 +244418,7 @@
    "tegen": 56,
    "datum": "2025-11-27"
   },
+  "vervangt": "2025Z20502",
   "sectoren": [
    "ruimte-mobiliteit"
   ],
@@ -240809,8 +244448,7 @@
     "titel": "Actualisatie onderzoek naar de beleidseffecten van de differentiatie van het tarief van de vliegbelasting naar aanleiding van de motie van het lid Hoogeveen (Kamerstuk 36812-111)",
     "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z20949&did=2026D48251"
    }
-  ],
-  "vervangt": "2025Z20502"
+  ]
  },
  {
   "id": "1fbea297-d62a-427a-9e71-d2558e70e6d4",
@@ -240945,6 +244583,7 @@
    "tegen": 102,
    "datum": "2025-11-27"
   },
+  "vervangt": "2025Z20537",
   "sectoren": [
    "financien"
   ],
@@ -240953,8 +244592,7 @@
   "bestand": "PDF",
   "volgnummer": 110,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2025Z20648&did=2025D48614",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2025Z20648",
-  "vervangt": "2025Z20537"
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2025Z20648"
  },
  {
   "id": "874f5553-a8ea-45ac-8306-ca758a2fd040",
@@ -241152,6 +244790,7 @@
   ],
   "uitslag": "vervallen",
   "stemtelling": null,
+  "vervangt": "2025Z19545",
   "sectoren": [
    "financien"
   ],
@@ -241448,6 +245087,7 @@
    "tegen": 95,
    "datum": "2025-11-27"
   },
+  "vervangt": "2025Z20450",
   "sectoren": [
    "financien"
   ],
@@ -241456,8 +245096,7 @@
   "bestand": "PDF",
   "volgnummer": 104,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2025Z20574&did=2025D48425",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2025Z20574",
-  "vervangt": "2025Z20450"
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2025Z20574"
  },
  {
   "id": "0b242bf4-943e-427c-8dc4-6a5d9d462a0e",
@@ -241592,6 +245231,7 @@
    "tegen": 77,
    "datum": "2025-11-27"
   },
+  "vervangt": "2025Z20475",
   "sectoren": [
    "financien"
   ],
@@ -241600,8 +245240,7 @@
   "bestand": "PDF",
   "volgnummer": 100,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2025Z20535&did=2025D48358",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2025Z20535",
-  "vervangt": "2025Z20475"
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2025Z20535"
  },
  {
   "id": "d944fa87-332a-449d-a6f6-c995d93b9178",
@@ -241741,6 +245380,7 @@
    "tegen": 73,
    "datum": "2025-11-27"
   },
+  "vervangt": "2025Z20345",
   "sectoren": [
    "financien"
   ],
@@ -241749,8 +245389,7 @@
   "bestand": "PDF",
   "volgnummer": 102,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2025Z20538&did=2025D48366",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2025Z20538",
-  "vervangt": "2025Z20345"
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2025Z20538"
  },
  {
   "id": "51d0f6d5-4a54-438c-8a6e-d858636e942c",
@@ -241782,6 +245421,7 @@
   "besluiten": [],
   "uitslag": "vervangen",
   "stemtelling": null,
+  "vervangt": "2025Z20489",
   "sectoren": [
    "financien"
   ],
@@ -241790,8 +245430,7 @@
   "bestand": "PDF",
   "volgnummer": 101,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2025Z20537&did=2025D48363",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2025Z20537",
-  "vervangt": "2025Z20489"
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2025Z20537"
  },
  {
   "id": "2981b580-6f0b-4209-be2b-f1b156cffa15",
@@ -241926,6 +245565,7 @@
    "tegen": 120,
    "datum": "2025-11-27"
   },
+  "vervangt": "2025Z20411",
   "sectoren": [
    "financien"
   ],
@@ -241934,8 +245574,7 @@
   "bestand": "PDF",
   "volgnummer": 106,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2025Z20590&did=2025D48450",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2025Z20590",
-  "vervangt": "2025Z20411"
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2025Z20590"
  },
  {
   "id": "44af2789-7676-4cf6-80fb-f9c4ac3c1e2f",
@@ -242070,6 +245709,7 @@
    "tegen": 88,
    "datum": "2025-11-27"
   },
+  "vervangt": "2025Z20431",
   "sectoren": [
    "financien"
   ],
@@ -242078,8 +245718,7 @@
   "bestand": "PDF",
   "volgnummer": 107,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2025Z20622&did=2025D48545",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2025Z20622",
-  "vervangt": "2025Z20431"
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2025Z20622"
  },
  {
   "id": "61370af5-21d1-4b76-883b-2d04da66db47",
@@ -243285,6 +246924,7 @@
    "tegen": 113,
    "datum": "2025-11-27"
   },
+  "vervangt": "2025Z20273",
   "sectoren": [
    "circulair-vervuiling",
    "klimaat-energie"
@@ -243294,8 +246934,7 @@
   "bestand": "PDF",
   "volgnummer": 63,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2025Z20433&did=2025D48133",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2025Z20433",
-  "vervangt": "2025Z20273"
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2025Z20433"
  },
  {
   "id": "c5285cde-0c3f-4132-adff-3c04ca126eea",
@@ -244071,6 +247710,7 @@
   "besluiten": [],
   "uitslag": "vervangen",
   "stemtelling": null,
+  "vervangt": "2025Z20385",
   "sectoren": [
    "financien"
   ],
@@ -244079,8 +247719,7 @@
   "bestand": "PDF",
   "volgnummer": 62,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2025Z20431&did=2025D48129",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2025Z20431",
-  "vervangt": "2025Z20385"
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2025Z20431"
  },
  {
   "id": "dcb17a72-99be-436c-b196-55e1e3ab6af5",
@@ -245432,6 +249071,7 @@
    "tegen": 134,
    "datum": "2025-11-27"
   },
+  "vervangt": "2025Z20226",
   "sectoren": [
    "financien"
   ],
@@ -245440,8 +249080,7 @@
   "bestand": "PDF",
   "volgnummer": 74,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2025Z20488&did=2025D48273",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2025Z20488",
-  "vervangt": "2025Z20226"
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2025Z20488"
  },
  {
   "id": "8c473d28-aa69-467b-9c43-8d6679bd310a",
@@ -245473,6 +249112,7 @@
   "besluiten": [],
   "uitslag": "vervangen",
   "stemtelling": null,
+  "vervangt": "2025Z20336",
   "sectoren": [
    "financien"
   ],
@@ -245481,8 +249121,7 @@
   "bestand": "PDF",
   "volgnummer": 75,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2025Z20489&did=2025D48274",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2025Z20489",
-  "vervangt": "2025Z20336"
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2025Z20489"
  },
  {
   "id": "449d58c1-a5ef-4de8-824b-8e4134950d35",
@@ -247713,6 +251352,7 @@
    "tegen": 91,
    "datum": "2025-11-27"
   },
+  "vervangt": "2025Z18324",
   "sectoren": [
    "financien"
   ],
@@ -248097,6 +251737,7 @@
    "tegen": 68,
    "datum": "2025-11-27"
   },
+  "vervangt": "2025Z20117",
   "sectoren": [
    "circulair-vervuiling",
    "ruimte-mobiliteit"
@@ -248106,8 +251747,7 @@
   "bestand": "PDF",
   "volgnummer": 13,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2025Z20471&did=2025D48245",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2025Z20471",
-  "vervangt": "2025Z20117"
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2025Z20471"
  },
  {
   "id": "eb2dad8b-3b97-4d98-93cc-ff61e021e83e",
@@ -248519,6 +252159,7 @@
    "tegen": 18,
    "datum": "2025-11-27"
   },
+  "vervangt": "2025Z20212",
   "sectoren": [
    "financien"
   ],
@@ -248527,8 +252168,7 @@
   "bestand": "PDF",
   "volgnummer": 50,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2025Z20305&did=2025D47778",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2025Z20305",
-  "vervangt": "2025Z20212"
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2025Z20305"
  },
  {
   "id": "8a253df5-68ca-4ea7-b422-d97586bd58d1",
@@ -249007,6 +252647,7 @@
    "tegen": 71,
    "datum": "2025-11-27"
   },
+  "vervangt": "2025Z20215",
   "sectoren": [
    "financien"
   ],
@@ -249015,8 +252656,7 @@
   "bestand": "PDF",
   "volgnummer": 47,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2025Z20247&did=2025D47615",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2025Z20247",
-  "vervangt": "2025Z20215"
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2025Z20247"
  },
  {
   "id": "724278ae-0220-43c2-b3c0-be774111c9a5",
@@ -249048,6 +252688,7 @@
   "besluiten": [],
   "uitslag": "vervangen",
   "stemtelling": null,
+  "vervangt": "2025Z19843",
   "sectoren": [
    "circulair-vervuiling",
    "klimaat-energie"
@@ -249057,8 +252698,7 @@
   "bestand": "PDF",
   "volgnummer": 48,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2025Z20273&did=2025D47664",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2025Z20273",
-  "vervangt": "2025Z19843"
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2025Z20273"
  },
  {
   "id": "27f86a79-8a7e-47e7-aa57-40df5b34ca32",
@@ -249095,6 +252735,7 @@
   "besluiten": [],
   "uitslag": "vervangen",
   "stemtelling": null,
+  "vervangt": "2025Z20046",
   "sectoren": [
    "financien"
   ],
@@ -249103,8 +252744,7 @@
   "bestand": "PDF",
   "volgnummer": 43,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2025Z20223&did=2025D47548",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2025Z20223",
-  "vervangt": "2025Z20046"
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2025Z20223"
  },
  {
   "id": "6fefabb5-8ae6-4afb-87ee-7c7268ec166f",
@@ -249567,6 +253207,7 @@
   "besluiten": [],
   "uitslag": "vervangen",
   "stemtelling": null,
+  "vervangt": "2025Z20223",
   "sectoren": [
    "financien"
   ],
@@ -249575,8 +253216,7 @@
   "bestand": "PDF",
   "volgnummer": 44,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2025Z20226&did=2025D47560",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2025Z20226",
-  "vervangt": "2025Z20223"
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2025Z20226"
  },
  {
   "id": "e8aec2b1-fda0-40c2-bef4-f9b6167e89fe",
@@ -249721,6 +253361,7 @@
    "tegen": 121,
    "datum": "2025-11-27"
   },
+  "vervangt": "2025Z20056",
   "sectoren": [
    "financien"
   ],
@@ -249729,8 +253370,7 @@
   "bestand": "PDF",
   "volgnummer": 41,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2025Z20214&did=2025D47511",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2025Z20214",
-  "vervangt": "2025Z20056"
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2025Z20214"
  },
  {
   "id": "41d03204-48a0-484a-b3d6-17aa7e77f280",
@@ -250009,6 +253649,7 @@
    "tegen": 120,
    "datum": "2025-11-27"
   },
+  "vervangt": "2025Z19953",
   "sectoren": [
    "ruimte-mobiliteit"
   ],
@@ -250017,8 +253658,7 @@
   "bestand": "PDF",
   "volgnummer": 11,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2025Z20134&did=2025D47316",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2025Z20134",
-  "vervangt": "2025Z19953"
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2025Z20134"
  },
  {
   "id": "3706940a-e5fd-4c85-84d6-644e0ae924bb",
@@ -250856,6 +254496,7 @@
    "tegen": 120,
    "datum": "2025-11-27"
   },
+  "vervangt": "2025Z19667",
   "sectoren": [
    "financien"
   ],

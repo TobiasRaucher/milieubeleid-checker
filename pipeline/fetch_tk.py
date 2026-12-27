@@ -50,8 +50,8 @@ ROOT = Path(__file__).resolve().parent.parent
 
 def relevantiepoort(alle_zaken, stuk_lijst, verzoek_lijst, weg):
     """Items die niet over milieubeleid gaan (weg: sleutels uit data/niet-relevant.json) gaan eruit.
-    Een Kamervraag en haar antwoord gaan samen."""
-    zaken_uit = {i: z for i, z in alle_zaken.items() if f"zaak:{z['nummer']}" not in weg}
+    Een Kamervraag en haar antwoord gaan samen, en een motie met de gewijzigde versie."""
+    zaken_uit = {i: z for i, z in alle_zaken.items() if not {f"zaak:{z['nummer']}", f"zaak:{z.get('vervangt')}"} & weg}
     weg_zaken = {s["zaak"] for s in stuk_lijst if f"stuk:{s['id']}" in weg and s.get("zaak") and vraag_of_antwoord(s["soort"])}
     stukken_uit = [s for s in stuk_lijst if f"stuk:{s['id']}" not in weg and s.get("zaak") not in weg_zaken]
     verzoeken_uit = [v for v in verzoek_lijst if f"verzoek:{v['id']}" not in weg]

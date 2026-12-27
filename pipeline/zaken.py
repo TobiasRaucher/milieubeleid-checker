@@ -16,6 +16,7 @@ EXPAND_VOL = (
     "Document($filter=Verwijderd eq false;$select=Id,DocumentNummer,Soort,Datum,Volgnummer,ContentType),"
     "ZaakActor($filter=Verwijderd eq false),"
     "Kamerstukdossier($select=Nummer,Toevoeging,Titel),"
+    "VervangenVanuit($filter=Verwijderd eq false;$select=Nummer),"
     "Besluit($filter=Verwijderd eq false;$expand=Stemming($filter=Verwijderd eq false),"
     "Agendapunt($select=Id;$expand=Activiteit($select=Datum,Soort,Onderwerp)))"
 )
@@ -23,6 +24,7 @@ EXPAND_SIMPEL = (
     "Document($filter=Verwijderd eq false;$select=Id,DocumentNummer,Soort,Datum,Volgnummer,ContentType),"
     "ZaakActor($filter=Verwijderd eq false),"
     "Kamerstukdossier($select=Nummer,Toevoeging,Titel),"
+    "VervangenVanuit($filter=Verwijderd eq false;$select=Nummer),"
     "Besluit($filter=Verwijderd eq false;$expand=Stemming($filter=Verwijderd eq false))"
 )
 
@@ -131,6 +133,8 @@ def normaliseer_zaak(z, sector):
         "besluiten": besluiten,
         "uitslag": uitslag(besluiten),
         "stemtelling": telling,
+        # een gewijzigde motie of een gewijzigd amendement: het zaaknummer van de versie die het vervangt, zoals de Kamer het zelf koppelt
+        **({"vervangt": z["VervangenVanuit"][0]["Nummer"]} if pad and z.get("VervangenVanuit") else {}),
         "sectoren": [sector],
         "document": dnr,
         # voor de tekst en de documentweergave op de site (gegevensmagazijn: Document/<docId>/resource)
@@ -208,15 +212,15 @@ def voeg_gekozen_toe(alle_zaken, gekozen):
 
 def breed_zoeken(alle_zaken, sect, wet_dossiers, start, act_sectoren=None):
     """Alle moties en amendementen vanaf de startdatum: binnen als het onderwerp een trefwoord van een sector heeft,
-    als ze bij een gevolgd wetsvoorstel horen (amendementen en moties bij de behandeling), of als ze zijn ingediend
-    tijdens een gevolgde activiteit (act_sectoren: activiteit-Id -> sectoren), bv. moties bij een wetgevingsoverleg
+    als ze bij een gevolgd wetsvoorstel horen (amendementen en moties bij de behandeling), als ze een gevolgde motie of een
+    gevolgd amendement vervangen, of als ze zijn ingediend tijdens een gevolgde activiteit (act_sectoren: activiteit-Id -> sectoren), bv. moties bij een wetgevingsoverleg
     over stikstof waarvan het onderwerp zelf geen trefwoord heeft."""
     act_sectoren = act_sectoren or {}
     uit = {str(x) for x in (CONFIG.get("wetgeving") or {}).get("uitsluiten", [])}
     ruw = wijzigingen("Zaak", {
         "$filter": f"Verwijderd eq false and (Soort eq 'Motie' or Soort eq 'Amendement') and GestartOp ge {start}T00:00:00Z",
         "$select": LICHT_SELECT,
-        "$expand": "Kamerstukdossier($select=Nummer,Toevoeging),"
+        "$expand": "Kamerstukdossier($select=Nummer,Toevoeging),VervangenVanuit($filter=Verwijderd eq false;$select=Id),"
                    "Agendapunt($filter=Verwijderd eq false;$select=Id;$expand=Activiteit($select=Id))",
     }, "GestartOp")
     via_act = 0
@@ -241,33 +245,23 @@ def breed_zoeken(alle_zaken, sect, wet_dossiers, start, act_sectoren=None):
             via_act += bool(sectoren)
         if sectoren:
             gekozen[z["Id"]] = sectoren
+    # een gewijzigde versie hoort bij wat ze vervangt, ook zonder trefwoord of gevolgde vergadering: anders blijft de oude versie open staan.
+    # Tot er niets meer bij komt: ook een gewijzigde versie wordt soms weer vervangen
+    volgt = {i: z["sectoren"] for i, z in alle_zaken.items()} | gekozen
+    while nieuw := {z["Id"]: volgt[o["Id"]] for z in ruw if z["Id"] not in volgt for o in z.get("VervangenVanuit") or [] if o["Id"] in volgt}:
+        volgt |= nieuw
+        gekozen |= nieuw
     voeg_gekozen_toe(alle_zaken, gekozen)
     log(f"== moties en amendementen: {len(ruw)} bekeken, {len(gekozen)} erbij ({via_act} via een gevolgde vergadering)")
 
 
-_VERVANGT = re.compile(r"ter vervanging van (?:\w+ )?nr\.? ?(\d+)", re.I)
-# "(t.v.v. 37020-XIV-83)" in het onderwerp van een gewijzigde motie: dossier, toevoeging (kan ontbreken) en volgnummer van het origineel
-TVV = re.compile(r"t\.v\.v\.\s*(\d+)-(?:([A-Za-z0-9]+)-)?(\d+)")
-
-
 def markeer_vervangen(zaken_lijst):
-    """Een amendement 'ter vervanging van nr. 13' vervangt nr. 13 in hetzelfde Kamerstuk, met toevoeging (alle begrotingen zijn 37020);
-    een motie '(t.v.v. 37020-XIV-83)' noemt het hele nummer. Het nieuwe krijgt `vervangt` (zaaknummer van het oude; de enige plek met deze
-    regel, de site leest het veld); het oude dat nog open of aangehouden is krijgt 'vervangen': daar komt geen stemming meer over.
-    Geeft het aantal vervangen moties en amendementen terug."""
-    per_nr = {(z["soort"], kamerstuk.label(d, z.get("volgnummer"))): z for z in zaken_lijst if z["soort"] in ("Motie", "Amendement") for d in z["dossiers"]}
-    n = 0
+    """Een motie of amendement dat nog open of aangehouden is en waarvoor een gewijzigde versie is ingediend (`vervangt`), krijgt de uitslag
+    'vervangen': daar komt geen stemming meer over. Geeft het aantal terug."""
+    per_nr, n = {z["nummer"]: z for z in zaken_lijst}, 0
     for z in zaken_lijst:
-        regel = {"Motie": TVV, "Amendement": _VERVANGT}.get(z["soort"])
-        m = regel and regel.search(z.get("onderwerp") or "")
-        if not m:
-            continue
-        nrs = ["-".join(filter(None, m.groups()))] if z["soort"] == "Motie" else [kamerstuk.label(d, m[1]) for d in z["dossiers"]]
-        oud = next((o for nr in nrs if (o := per_nr.get((z["soort"], nr))) and o is not z), None)
-        if not oud:
-            continue
-        z["vervangt"] = oud["nummer"]
-        if oud["uitslag"] in ("in behandeling", "aangehouden"):
+        oud = per_nr.get(z.get("vervangt"))
+        if oud and oud["uitslag"] in ("in behandeling", "aangehouden"):
             oud["uitslag"] = "vervangen"
             n += 1
     return n
@@ -372,20 +366,16 @@ def vervolg(zaken_lijst, batch=15):  # meer geeft HTTP 400
 
 def origineel_debat(zaken_lijst):
     """Een gewijzigde motie heeft alleen een agendapunt bij de Stemmingen ({tekst}); het debat is dat van de motie die ze vervangt
-    (t.v.v. in het onderwerp). Eerst onze eigen zaken, anders die motie bij de Kamer opvragen. Lukt het niet, dan blijft de tekst."""
-    eigen = {(d["nummer"], d.get("toevoeging"), z.get("volgnummer")): z for z in zaken_lijst for d in z.get("dossiers") or []}
+    (`vervangt`). Eerst onze eigen zaken, anders die motie bij de Kamer opvragen. Lukt het niet, dan blijft de tekst."""
+    eigen = {z["nummer"]: z for z in zaken_lijst}
     for z in zaken_lijst:
-        m = TVV.search(z.get("onderwerp") or "")
-        if not m or "tekst" not in (z.get("ingediendBij") or {}):
+        if not z.get("vervangt") or "tekst" not in (z.get("ingediendBij") or {}):
             continue
-        nr, toev, vnr = int(m[1]), m[2], int(m[3])
-        b = (eigen.get((nr, toev, vnr)) or {}).get("ingediendBij")
+        b = (eigen.get(z["vervangt"]) or {}).get("ingediendBij")
         if not (b or {}).get("Nummer"):
-            dos = f"k/Nummer eq {nr} and " + (f"k/Toevoeging eq '{toev}'" if toev else "k/Toevoeging eq null")
-            b = next((kies_ingediend_bij(zk.get("Agendapunt") or []) for d in odata("Document", {
-                "$filter": f"Verwijderd eq false and Volgnummer eq {vnr} and Kamerstukdossier/any(k: {dos})", "$select": "Id",
-                "$expand": "Zaak($select=Id;$expand=Agendapunt($filter=Verwijderd eq false;$select=Onderwerp;$expand=Activiteit($select=Nummer,Soort,Onderwerp,Datum)))"})
-                for zk in d.get("Zaak") or []), None)
+            b = next((kies_ingediend_bij(o.get("Agendapunt") or []) for o in odata("Zaak", {
+                "$filter": f"Verwijderd eq false and Nummer eq '{z['vervangt']}'", "$select": "Id",
+                "$expand": "Agendapunt($filter=Verwijderd eq false;$select=Onderwerp;$expand=Activiteit($select=Nummer,Soort,Onderwerp,Datum))"})), None)
         if (b or {}).get("Nummer"):
             z["ingediendBij"] = b
 
