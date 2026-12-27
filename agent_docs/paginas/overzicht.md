@@ -26,7 +26,7 @@ Geldt naast `assets/CLAUDE.md` (kop, tabelpatroon, documentweergave, adressen) e
 - "Toon meer" onder Net binnen (Tobias; `dagLijst()` in `app.js`, dezelfde code als Tijdlijn): 50 regels per klik (`LIJST_STAP`), en de eerste klik toont in elk geval alles wat nieuw is (vanaf `NIEUW_VANAF`).
   Is er na de eerste tien nog iets nieuw, dan staat dat naast de knop per soort geteld (`param`, `n`): "Nog 23 nieuw sinds dinsdag 1 dec: 12 moties, 6 Kamervragen"; na de klik is die tekst weg.
   `_lijstTot` onthoudt per adres hoeveel regels er staan, zodat terug op dezelfde plek uitkomt. Nog geen filters op Net binnen (Tobias).
-- Zoekveld rechts in de kop van Net binnen (Tobias; `lijstZoek()` en `bindLijstZoek()` in `tabel.js`, `?q=` in het adres; ook op een themapagina en een Tijdlijn): zoekt in de hele lijst, ook onder "Toon meer", op de tekst van de regels.
+- Zoekknop rechts in de kop van Net binnen (Tobias; wordt een veld, DESIGN.md, "Controls"; `lijstZoek()` en `bindLijstZoek()` in `tabel.js`, `?q=` in het adres; ook op een themapagina en een Tijdlijn): zoekt in de hele lijst, ook onder "Toon meer", op de tekst van de regels.
   Staat het woord in moties onder een uitklapregel, dan klapt die open met alleen die moties. Met een zoekterm geen rode lijn en geen tekst over wat nog nieuw is.
 - De kop Net binnen blijft staan onder de kopbalk (Tobias), ook op een themapagina; de kop Komt eraan niet.
 - Titels in Net binnen en Komt eraan linken naar de eigen site (`lijstHref()`, `agendaLi()`): een motie, brief of vraag naar

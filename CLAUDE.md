@@ -10,7 +10,7 @@ over de open data van de Tweede Kamer. GitHub Pages publiceert `main`.
 - Geen gedachtestreepjes (em dashes) in teksten; gebruik haakjes of puntkomma's.
 - Alleen desktop: ontwerp en controleer niets voor telefoonbreedte.
 - Alleen Chrome: test en controleer alleen in Chrome (Tobias, 19 nov 2026); niet in Safari of Firefox.
-- Elke wijziging aan het uiterlijk volgt `DESIGN.md`; dat gaat voor alles, ook voor skills. Maten, letters en klassen komen uit "Standard sizes", niets op het oog.
+- Elke wijziging aan het uiterlijk volgt `DESIGN.md`; dat gaat voor alles, ook voor skills. Lees vooraf "Adding or changing something" (de stijl in het kort, en wanneer je eerst een proefbeeld laat zien). Maten, letters en klassen komen uit "Standard sizes", niets op het oog.
   Vraagt Tobias een andere maat, pas dan de rij in die tabel aan en voer hem door op alle plekken met hetzelfde onderdeel.
 - Kleur is wit, donkergroen, zwart, en rood alleen voor aandacht (DESIGN.md, "Colour"). Geen nieuwe kleuren of tokens zonder te vragen.
 - Zet niets terug wat Tobias heeft laten weghalen (zie "Bewust weg" onder Grenzen) zonder te vragen.
@@ -152,6 +152,7 @@ die periode voorbij is (`eigenAgenda()` in `tags.js`). `controle.py` meldt items
 - Grijze vlakken en het roze vlak onder de uitstootlijn (sinds 23 nov 2026).
 - Het label "Nieuw" op `#onderwerpen` (sinds 23 nov 2026).
 - De knop "Eerdere vergaderingen" op Agenda (sinds 23 nov 2026).
+- Een bosgroene footer (geprobeerd; Tobias houdt hem wit).
 - De labels "Sluit over n dagen", "Stemming vandaag" en "Gesloten" op Agenda en in Komt eraan (sinds 24 nov 2026).
 - De knoppen "Delen" en "Bekijk op OpenTK", en kopieerknoppen met alleen een icoon (22 dec 2026).
 - De knop "Agenda inklappen" (en "Samenvatting", "Lijst inklappen") onderaan een uitgeklapte regel, en de 38 onderwerpen in het filter Onderwerp op Agenda: daar alleen de tien thema's (15 dec 2026).
