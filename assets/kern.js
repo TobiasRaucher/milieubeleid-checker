@@ -67,6 +67,8 @@
     chevron: '<path d="m6 9 6 6 6-6"/>', pijlop: '<path d="m5 12 7-7 7 7"/><path d="M12 19V5"/>', pijlneer: '<path d="M12 5v14"/><path d="m19 12-7 7-7-7"/>',
     vorige: '<path d="m15 18-6-6 6-6"/>', volgende: '<path d="m9 18 6-6-6-6"/>',
     pijlrechts: '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>', vink: '<path d="M20 6 9 17l-5-5"/>',
+    download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/>',
+    link: '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',
     kopieer: '<rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
     citeer: '<path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/><path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/>' };
   const ico = (n) => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${ICO[n]}</svg>`;
@@ -252,12 +254,16 @@
   // Kopieer verwijzing en Kopieer link, altijd met het woord erbij (Tobias, 22 dec 2026): href is het vaste adres van het stuk (#moties/<zaak>), verwijzing de tekst om te citeren
   const deelKnop = (doe, woord, data) => `<button type="button" class="knop licht" data-deel="${doe}" ${data}>${ico(doe)}<span>${woord}</span></button>`;
   const citeerKnop = (verwijzing) => deelKnop("citeer", "Kopieer verwijzing", `data-tekst="${esc(verwijzing)}"`);
-  const deelKnoppen = (href, verwijzing) => `<span class="deel">${citeerKnop(verwijzing)}${deelKnop("kopieer", "Kopieer link", `data-url="${esc(location.origin + location.pathname + href)}"`)}</span>`;
+  // de tekst zelf (moties en amendementen, tekstHtml() in document.js): het kopieericoon is alleen hiervoor, een link heeft de schakel (Tobias)
+  const tekstKnop = (tekst) => deelKnop("kopieer", "Kopieer tekst", `data-tekst="${esc(tekst)}"`);
+  const deelKnoppen = (href, verwijzing) => `<span class="deel">${citeerKnop(verwijzing)}${deelKnop("link", "Kopieer link", `data-url="${esc(location.origin + location.pathname + href)}"`)}</span>`;
   // mlinks() (document.js) laat in de knoppenrij een plek open voor die twee: na de knoppen van MilieuRadar, voor de andere links
   const DEEL_PLEK = "<!--deel-->";
   const metDeel = (html, href, verwijzing) => html.replace(DEEL_PLEK, () => deelKnoppen(href, verwijzing));
-  // op de telregel boven een lijst: de link naar de lijst zoals hij nu gefilterd is, zonder de rijen die toevallig openstaan
-  const LIJST_LINK = `<button type="button" class="linkknop" data-deel="lijst">Kopieer link</button>`;
+  // rechts van de zoekknop, op elke pagina met een lijst: Kopieer link (de lijst zoals hij nu gefilterd is, zonder de rijen die toevallig openstaan) en Download.
+  // Download opent eerst een menu dat zegt wat voor bestand het is (#dluitleg, gevuld door de pagina); pas de knop daarin (#dlknop) slaat het op
+  // Kopieer link staat uiterst rechts: die is er altijd, Download niet (Geweest, Aangevraagd, een lege lijst)
+  const lijstKnoppen = (bestand) => `<span class="lijstknoppen"><details class="facet" id="dlmenu"><summary aria-label="${bestand}" title="${bestand}">${ico("download")}</summary><div class="facet-menu rechts"><p id="dluitleg"></p><button type="button" class="knop" id="dlknop">${bestand}</button></div></details><button type="button" class="knop licht" data-deel="link" aria-label="Kopieer link naar deze lijst" title="Kopieer link naar deze lijst">${ico("link")}</button></span>`;
   const lijstAdres = () => location.href.replace(/([?&])open=[^&]*&?/, "$1").replace(/[?&]$/, "");
   // melding onder in beeld; het vak staat er vanaf het begin, anders leest een schermlezer de eerste melding niet voor
   const MELDING = document.createElement("div");
@@ -284,15 +290,15 @@
     try {
       await navigator.clipboard.writeText(tekst || url); // zonder https of toestemming: een fout
       icoon("vink"); setTimeout(() => icoon(doe), 2000);
-      meld(`${ico("vink")}<span>${tekst ? "Verwijzing" : "Link"} gekopieerd naar het klembord</span>`, 3000);
+      meld(`${ico("vink")}<span>${{ citeer: "Verwijzing", kopieer: "Tekst" }[doe] || "Link"} gekopieerd naar het klembord</span>`, 3000);
     } catch (e) {
-      meld(tekst ? `<span>Kopiëren lukte niet. Selecteer de tekst zelf: ${esc(tekst)}</span>` : `<span>Kopiëren lukte niet. <a href="${esc(url)}">Open de pagina</a> en kopieer het adres uit de adresbalk.</span>`, 10000);
+      meld(doe === "kopieer" ? "<span>Kopiëren lukte niet. Selecteer de tekst zelf.</span>" : tekst ? `<span>Kopiëren lukte niet. Selecteer de tekst zelf: ${esc(tekst)}</span>` : `<span>Kopiëren lukte niet. <a href="${esc(url)}">Open de pagina</a> en kopieer het adres uit de adresbalk.</span>`, 10000);
     }
   }
   document.addEventListener("click", (e) => {
-    const b = e.target.closest("[data-deel]");
+    const b = e.target.closest("button[data-deel]"); // button: een deel van een volledige tekst heeft ook data-deel
     if (b) kopieer(b);
   });
 
-  window.MRKern = Object.assign(K, { zoekInvoer, zetVeld, focusZoek, lidHref, soortKol, meld, download, deelKnoppen, citeerKnop, DEEL_PLEK, metDeel, vergaderNaam, vergaderVerwijzing, LIJST_LINK, dossierRegel, S, minKort, $, esc, MAANDEN_KORT, MAANDEN, VANDAAG, NIEUW_VANAF, grensIndex, termijn, WEEKDAGEN, GRENS_LABEL, fmtDatum, fmtKort, fmtDag, dagKop, bronSpan, fmtTijdstip, nl, hoofd, klein, ico, sortKey, load, uitslagPill, uniek, soortTag, extLink, zaakVanNr, actVanNr, verslagVan, ppVanId, ppBij, minderBeweging, opsomming, telwoord, gaatOverHtml, detailKader, lijstBlok, per, dagKort, stemStatus, tagChip, tagChips, opAgenda, samStempel, statusPill, onthoud, laadTeksten, laadVolledig, tekstHref, videoLink, transcriptVan, motiesEnAmendementen, vervangenDoor, eerdereVersies, isVervangen, versieLink, eersteIndiener, naamFractie, indienerKort, APPRECIATIES, appreciatie, stukHref, wetsvoorstellenTK, wetNr, onderwerpZin, onderwerpKlein });
+  window.MRKern = Object.assign(K, { zoekInvoer, zetVeld, focusZoek, lidHref, soortKol, meld, download, deelKnoppen, citeerKnop, tekstKnop, DEEL_PLEK, metDeel, vergaderNaam, vergaderVerwijzing, lijstKnoppen, dossierRegel, S, minKort, $, esc, MAANDEN_KORT, MAANDEN, VANDAAG, NIEUW_VANAF, grensIndex, termijn, WEEKDAGEN, GRENS_LABEL, fmtDatum, fmtKort, fmtDag, dagKop, bronSpan, fmtTijdstip, nl, hoofd, klein, ico, sortKey, load, uitslagPill, uniek, soortTag, extLink, zaakVanNr, actVanNr, verslagVan, ppVanId, ppBij, minderBeweging, opsomming, telwoord, gaatOverHtml, detailKader, lijstBlok, per, dagKort, stemStatus, tagChip, tagChips, opAgenda, samStempel, statusPill, onthoud, laadTeksten, laadVolledig, tekstHref, videoLink, transcriptVan, motiesEnAmendementen, vervangenDoor, eerdereVersies, isVervangen, versieLink, eersteIndiener, naamFractie, indienerKort, APPRECIATIES, appreciatie, stukHref, wetsvoorstellenTK, wetNr, onderwerpZin, onderwerpKlein });
 })();

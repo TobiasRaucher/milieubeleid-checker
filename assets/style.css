@@ -376,7 +376,7 @@ button.tchip[aria-pressed="true"] { background: var(--accent); border-color: var
 .kopbalk > .werkbalk { flex: 1 1 200px; max-width: 100%; margin: 24px 0 0 auto; }
 .kopbalk:has(> .kop > h1 + p):not(:has(> .kopschakelaar)) { align-items: flex-start; } /* met een ondertitel (Kamerdossiers) blijft het zoekveld op de rij van de titel: onderkant 40 onder de bovenkant van de h1, zoals overal */
 .kopbalk:has(> .kop > h1 + p):not(:has(> .kopschakelaar)) > .werkbalk { margin-top: calc(var(--ruimte-boven) + var(--s-4)); }
-.kopbalk:has(> #agendaknoppen) > .werkbalk { flex-basis: 661px; } /* Agenda: de filters met een aantal erin plus de zoekknop van 213; past dat niet naast de schakelaar, dan staat de hele werkbalk eronder, ook zonder filters, zodat er niets verspringt als je er een kiest */
+.kopbalk:has(> #agendaknoppen) > .werkbalk { flex-basis: 749px; } /* Agenda: de filters met een aantal erin plus de zoekknop van 213 en Download en Kopieer link (88); past dat niet naast de schakelaar, dan staat de hele werkbalk eronder, ook zonder filters, zodat er niets verspringt als je er een kiest */
 .kopbalk > .kop:has(~ .kopschakelaar) { flex-basis: 100%; }
 .kopbalk > .kopschakelaar { flex: 0 1 auto; min-width: 0; margin-top: var(--ruimte-kop); } /* themapagina: de schakelaar op een eigen rij onder de titel, het zoekveld rechts op die rij (Tobias, 11 dec 2026) */
 .kopbalk > .kop:has(+ .kopnaast) { flex: 0 0 auto; } /* Agenda en Wetgeving: titel, schakelaar en zoekveld op één rij (Tobias, 11 dec 2026) */
@@ -399,7 +399,7 @@ button.tchip[aria-pressed="true"] { background: var(--accent); border-color: var
 .themaschak { margin-top: var(--ruimte-kop); } /* Overzicht van een thema: de schakelaar even ver onder de tags als op de tabbladen */
 .kopbalk ~ #agendawrap { margin-top: var(--ruimte-kop); }
 .kopbalk > .actieve-filters { flex-basis: 100%; order: 1; margin: var(--ruimte-kop) 0 0; } /* geen ondermarge: de tabel eronder geeft de 16 */
-.kopbalk + .tablewrap { margin-top: var(--ruimte-kop); } /* werkbalk of actieve filters tot de inhoud: 16 op elke pagina */
+.kopbalk ~ .tablewrap { margin-top: var(--ruimte-kop); } /* werkbalk of actieve filters tot de inhoud: 16 op elke pagina */
 .facetten:empty { display: none; }
 /* zoeken op de pagina zelf (Tobias): een knop die op zijn plek een veld wordt (.open, zoekInvoer() in kern.js). Knop en veld liggen op elkaar, dus de rij verspringt niet; open is het 280 breed als dat past */
 .zoekinvoer { display: inline-grid; grid-template-columns: minmax(0, 1fr); align-items: center; flex: 0 0 auto; }
@@ -409,7 +409,11 @@ button.tchip[aria-pressed="true"] { background: var(--accent); border-color: var
 .zoekinvoer:not(.open) > .zoekveld { width: 0; } /* dicht bepaalt de knop de breedte */
 .zoekinvoer.open { flex: 0 1 280px; min-width: 0; }
 .facetten + .zoekinvoer.open { flex: none; } /* Agenda: de filters ernaast blijven staan */
-@media (max-width: 1279px) { #view:has(.schakelaar a[href="#consultaties"]) .zoekinvoer > .knop > span { display: none; } } /* Wetten en regels: zes tabs op de titelrij, dan alleen het vergrootglas */
+.kopnaast:not(#agendaknoppen) ~ .werkbalk { flex-wrap: nowrap; } /* zoeken, Download en Kopieer link blijven op één rij; het open veld geeft mee */
+/* past "Zoek op deze pagina" niet naast de tabs, dan alleen het vergrootglas: Wetten en regels altijd, Vanuit het kabinet onder 1440, de rest onder 1280 */
+#view:has(.kopnaast a[href="#consultaties"]) .zoekinvoer > .knop { width: var(--h-klein); padding: 0; > span { display: none; } }
+@media (max-width: 1439px) { #view:has(.kopnaast a[href="#woo"]) .zoekinvoer > .knop { width: var(--h-klein); padding: 0; > span { display: none; } } }
+@media (max-width: 1279px) { #view:has(.kopnaast a[data-tab]) .zoekinvoer > .knop { width: var(--h-klein); padding: 0; > span { display: none; } } }
 .zoektel { margin: 0 0 0 auto; text-align: right; }
 .zoekveld { position: relative; }
 .zoekveld > .ico { position: absolute; left: var(--s-8); top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
@@ -747,7 +751,9 @@ tr.detail .wp-stap { background: var(--page); }
 .mt-tekst .mt-wijz { color: var(--ink); }
 .mt-plek details.meer { margin-top: 8px; }
 .mt-plek details.meer .mt-tekst { margin-top: 8px; }
-.mt-bron { margin-top: 8px !important; font-size: var(--t-13); line-height: 18px; color: var(--muted); }
+.mt-voet { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-8) var(--s-16); margin-top: var(--s-16); }
+.mt-voet > .knop { margin-left: auto; }
+.mt-bron { font-size: var(--t-13); line-height: 18px; color: var(--muted); }
 
 /* Documentweergave: pdf- en Word-bestanden van de Kamer in een venster boven de pagina */
 html.dv-open { overflow: hidden; }
@@ -940,7 +946,16 @@ ul.zook li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px;
 .agendatel { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; }
 .agendatel p { margin: 0; }
 .agendatel p + p { display: flex; flex-wrap: wrap; gap: 8px 16px; }
-.tabeltel .linkknop { margin-left: 16px; } /* Kopieer link en Download CSV achter het aantal */
+.tabeltel, .agendatel p:first-child { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-8) var(--s-16); }
+.tabeltel > :empty { display: none; }
+.tabeltel:not(:has(> :not(:empty))) { display: none; }
+/* Kopieer link en Download: alleen het icoon, rechts van de zoekknop, op elke lijst */
+.lijstknoppen { display: inline-flex; gap: var(--s-8); }
+.lijstknoppen > .knop, .lijstknoppen > .facet > summary { width: var(--h-klein); padding: 0; justify-content: center; }
+.lijstknoppen > .facet > summary::after { display: none; }
+.lijstknoppen .facet-menu { padding: var(--s-16); font-size: var(--t-16); line-height: 24px; color: var(--ink); }
+.lijstknoppen .facet-menu p { margin: 0 0 var(--s-16); }
+.zoekinvoer + .lijstknoppen { margin-left: calc(-1 * var(--s-8)); }
 .zleeg { text-align: left; }
 .zleeg p { margin: 0 0 16px; }
 .zleeg .filters { margin: 0; }
@@ -1158,7 +1173,7 @@ details.thematermen > p.termen { color: var(--ink); }
 /* Afdrukken: alleen de inhoud, alles uitgeklapt */
 @media print {
   header.top { position: static; }
-  nav.tabs, .zoekknop, form.zoek, .filters, .werkbalk, .zoekinvoer, .actieve-filters, .naarboven, .melding, .deel, .kruimel, .komtknoppen, .debat .toggle, .skiplink, #agendaknoppen, .mi-tip, .mi-hover, .mi-wetten, .mi-jaren { display: none !important; }
+  nav.tabs, .zoekknop, form.zoek, .filters, .werkbalk, .zoekinvoer, .actieve-filters, .naarboven, .melding, .deel, .mt-voet > .knop, .kruimel, .komtknoppen, .debat .toggle, .skiplink, #agendaknoppen, .mi-tip, .mi-hover, .mi-wetten, .mi-jaren { display: none !important; }
   .debat .body-wrap { grid-template-rows: 1fr; visibility: visible; }
   .card, .tl-dag, tr { break-inside: avoid; }
   a { color: inherit; }

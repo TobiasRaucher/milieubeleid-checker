@@ -4,7 +4,7 @@
    amendementen in een uitgeklapte rij (tekstBlok(), vulTeksten(); data/tk/teksten.json). */
 (function () {
   "use strict";
-  const { S, $, esc, nl, fmtKort, ico, extLink, citeerKnop, DEEL_PLEK, laadTeksten, laadVolledig, zaakVanNr, zoekInvoer, zetVeld } = window.MRKern;
+  const { S, $, esc, nl, fmtKort, ico, extLink, citeerKnop, tekstKnop, DEEL_PLEK, laadTeksten, laadVolledig, zaakVanNr, zoekInvoer, zetVeld } = window.MRKern;
 
   // Documentweergave: pdf (pdf.js) en Word (docx-preview) rechtstreeks uit de open data van de Kamer.
   // Het gegevensmagazijn staat ophalen vanaf elke site toe (CORS), maar niet tonen in een iframe.
@@ -18,7 +18,7 @@
   const docKnop = (d, label, stijl) => (leesbaar(d) ? `<button type="button" class="doclees knop ${stijl}" ${docData(d)}>${esc(label)}</button>` : "");
   // document in een lijst: de link opent het venster, het woord Download erachter slaat het bestand op; zonder leesbaar document een gewone link
   const docRegel = (d, label, na = "") => (leesbaar(d)
-    ? `<a class="doclees" href="${esc(d.link || DOC_URL(d.docId))}" aria-haspopup="dialog" ${docData(d)}>${esc(label)}</a>${na} <a class="download" href="${esc(downloadUrl(d))}" target="_blank" rel="noopener" aria-label="Download ${esc(d.titel || label)}">Download</a>`
+    ? `<a class="doclees" href="${esc(d.link || DOC_URL(d.docId))}" aria-haspopup="dialog" ${docData(d)}>${esc(label)}</a>${na} <a class="download" href="${esc(downloadUrl(d))}" target="_blank" rel="noopener" aria-label="Download ${esc(d.titel || label)}" title="Download">${ico("download")}</a>`
     : `${extLink(d.link, label)}${na}`);
   // knoppenrij in de details: precies één bosgroene knop (stijl "" bij docKnop); zonder leesbaar document is dat de eerste link
   const alsKnop = (links) => links.replaceAll("<a ", `<a class="knop licht" `); // de andere links zijn tweede knoppen (Tobias, 22 dec 2026)
@@ -457,7 +457,7 @@
     return `<div class="mt-tekst">${zicht.map(blok).join("")}</div>
       ${rest.length ? inklap(`Toon de rest (${nl(rest.length)} ${rest.length === 1 ? "alinea" : "alinea's"})`, rest) : ""}
       ${wijziging.length ? inklap("Toon de wijziging zelf", wijziging) : ""}
-      ${bron ? `<p class="mt-bron">${bron}</p>` : ""}`;
+      <div class="mt-voet">${bron ? `<p class="mt-bron">${bron}</p>` : ""}${tekstKnop([...t.blokken.map(([, x]) => x), `${window.MRTags.verwijzing(z)}\n${location.origin + location.pathname + window.MRTags.motieHref(z)}`].join("\n\n"))}</div>`;
   }
   function vulTeksten(el) {
     const plekken = [...el.querySelectorAll("[data-tekst]")];

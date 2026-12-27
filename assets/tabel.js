@@ -4,7 +4,7 @@
    tabelPagina(def, ...) geeft { html, bind } voor de router in app.js. Filters en zoekterm staan in de URL. Laadt na kern.js en document.js. */
 (function () {
   "use strict";
-  const { S, $, esc, nl, hoofd, ico, uniek, VANDAAG, fmtKort, fmtDatum, grensIndex, GRENS_LABEL, tagChip, tagChips, gaatOverHtml, detailKader, metDeel, LIJST_LINK, download, zoekInvoer, focusZoek } = window.MRKern;
+  const { S, $, esc, nl, hoofd, ico, uniek, VANDAAG, fmtKort, fmtDatum, grensIndex, GRENS_LABEL, tagChip, tagChips, gaatOverHtml, detailKader, metDeel, lijstKnoppen, download, zoekInvoer, focusZoek } = window.MRKern;
   const { bindVolledig, volledigBlok, vulTeksten } = window.MRDocument;
   const { fractie, bevatWoorden } = window.MRTags;
   const { plusDagen, leesDatum, inPeriode } = window.MRRegels;
@@ -81,14 +81,14 @@
   // Filters: { k: { label, waarden(rij), orde(set, tel), tekst(v) } }. tekst geeft html.
   // Eén rij op elke pagina (Tobias, 18 nov 2026): links de schakelaar (links), rechts de filters en helemaal rechts het zoekveld.
   // tabelpagina's (metFacetten false): de filters staan in de kolomkoppen (tabelKoppen(); Tobias, 23 nov 2026)
-  const werkbalk = (hint, q, links = "", metFacetten = true) => `<div class="werkbalk">${links}${metFacetten ? `<div class="facetten" id="wfacetten"></div>` : ""}${zoekInvoer("wq", hint, q)}</div>
+  const werkbalk = (hint, q, links = "", metFacetten = true, bestand = "Download CSV") => `<div class="werkbalk">${links}${metFacetten ? `<div class="facetten" id="wfacetten"></div>` : ""}${zoekInvoer("wq", hint, q)}${lijstKnoppen(bestand)}</div>
       <div class="actieve-filters" id="wactief" hidden></div><p class="sr-only" id="wstatus" role="status"></p>`;
   // met een zoekterm verder in de hele site (die zoekt ook in de volledige teksten en op typefouten)
   const zoekVerder = (q) => (q.trim() ? ` <a class="linkknop" href="#zoeken?q=${encodeURIComponent(q.trim())}">Zoek "${esc(q.trim())}" in heel milieuradar</a>` : "");
   // niets gevonden: waardoor (het woord, de filters of allebei), met voor elk een knop die het wist (data-wisniets). wat: "Geen moties"
   const nietsGevonden = (wat, def, st) => {
     const q = st.q.trim(), gefilterd = tabelGefilterd(def, { ...st, q: "" });
-    return `${wat} met ${[q && `"${esc(q)}"`, gefilterd && "deze filters"].filter(Boolean).join(" en ")}.${q ? ` <button type="button" class="linkknop" data-wisniets="q">Zoekwoord wissen</button>` : ""}${gefilterd ? ` <button type="button" class="linkknop" data-wisniets="filters">Filters wissen</button>` : ""}${zoekVerder(q)}`;
+    return `${wat} met ${[q && `"${esc(q)}"`, gefilterd && "deze filters"].filter(Boolean).join(" en ")}.${q ? ` <button type="button" class="chip" data-wisniets="q">${ico("x")}Zoekwoord wissen</button>` : ""}${gefilterd ? ` <button type="button" class="chip" data-wisniets="filters">${ico("x")}Filters wissen</button>` : ""}${zoekVerder(q)}`;
   };
   const telResultaten = (n) => (n ? `${nl(n)} ${n === 1 ? "resultaat" : "resultaten"}` : "Geen resultaten");
   // statusmelding voor schermlezers na zoeken of filteren (WCAG 4.1.3); de eerste tekening van de pagina meldt niets
@@ -143,7 +143,7 @@
       `<button type="button" class="chip actief" data-rm="${k}" data-v="${esc(v)}" aria-label="Filter ${f.tekst(v).replace(/<[^>]+>/g, "")} wissen">${f.tekst(v)}${ico("x")}</button>`));
     const periode = periodeTekst(w.st);
     if (periode) chips.push(`<button type="button" class="chip actief" data-wisperiode aria-label="Periode ${periode} wissen">${periode}${ico("x")}</button>`);
-    ae.innerHTML = chips.length ? `${chips.join("")}<button type="button" class="linkknop" data-wis>Alles wissen</button>` : "";
+    ae.innerHTML = chips.length ? `${chips.join("")}<button type="button" class="knop licht" data-wis>${ico("x")}Alles wissen</button>` : "";
     ae.hidden = !chips.length;
     // een menu dat open bleef bij opnieuw tekenen komt niet opnieuw binnen; daarna mag het weer vervagen bij sluiten
     menuKant(fe);
@@ -280,7 +280,7 @@
     // schakelaar op een eigen rij (themapagina): de schakelaar links en het zoekveld rechts op die rij (Tobias, 11 dec 2026)
     // def.soorten: een tweede schakelaar op die plek, onder die van de titelrij (EU-wetgeving)
     const rij2 = links && !opRij ? links : def.soorten, onder = rij2 ? `<div class="kopschakelaar">${rij2}</div>` : "";
-    const tel = `<p class="small muted telregel tabeltel"><span id="wtel"></span>${inConsultatie(def)}${LIJST_LINK}<button type="button" class="linkknop" id="wcsv">Download CSV</button><span id="wverder"></span></p>`;
+    const tel = `<p class="small muted telregel tabeltel"><span id="wtel"></span>${inConsultatie(def)}<span id="wverder"></span></p>`;
     return { html: `<div class="kopbalk"><div class="kop">${kop}</div>${naast}${onder}${werkbalk(zoekhint, st.q, "", false)}</div>
       ${boven}
       ${tel}
@@ -386,7 +386,9 @@
       const eenheid = def.eenheid.replace(/^Vragen/, "vragen");
       // het totaal telt standaard verborgen rijen (def.verborgen) niet mee, tenzij hun filter aan staat
       const v = def.verborgen, totaal = v && !(st[v.filter] || []).length ? alle.filter((z) => !def.filters[v.filter].waarden(z).includes(v.waarde)).length : alle.length;
-      $("#wtel").textContent = rows.length === totaal ? `${nl(totaal)} ${eenheid}` : `${nl(rows.length)} van ${nl(totaal)} ${eenheid}`;
+      $("#wtel").textContent = !rows.length || rows.length === totaal ? "" : `${nl(rows.length)} van ${nl(totaal)} ${eenheid}`;
+      $("#dlmenu").hidden = !rows.length;
+      $("#dluitleg").textContent = `${nl(rows.length)} ${eenheid} als CSV-bestand, voor Excel of Google Sheets.`;
       $("#wverder").innerHTML = rows.length ? zoekVerder(st.q) : "";
       schrijfAdres();
       // de schakelaar van een kolom (KOLOMMEN) neemt het filter Onderwerp mee naar de andere tab
@@ -394,7 +396,7 @@
     };
     bindWerkbalk(w);
     tekenDatum = datumMenu(def, st, alle, toepassen);
-    $("#wcsv").addEventListener("click", () => download(`milieuradar-${(def.adres || def.tab).replace(/\W+/g, "-")}-${VANDAAG}.csv`, tabelCsv(def, rows), "text/csv"));
+    $("#dlknop").addEventListener("click", () => download(`milieuradar-${(def.adres || def.tab).replace(/\W+/g, "-")}-${VANDAAG}.csv`, tabelCsv(def, rows), "text/csv"));
 
     $("#tmeer button").addEventListener("click", () => {
       const van = eind();
@@ -451,7 +453,7 @@
     if (open) { open.open = false; open.querySelector("summary").focus(); }
   });
   document.addEventListener("click", (e) => {
-    if (e.target.closest("details.facet")) return;
+    if (e.target.closest("details.facet") && !e.target.closest("#dlknop")) return; // na Download gaat het menu ook dicht
     document.querySelectorAll("details.facet[open]").forEach((d) => { d.open = false; });
   });
   // met Tab uit het menu: dicht, zodat het niet over de tabel blijft hangen (3 dec 2026)
