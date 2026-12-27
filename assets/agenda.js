@@ -45,16 +45,16 @@
   const wieMeta = (i) => (isPlenair(i) ? "" : i.soort === "consultatie" ? i.ministerie.map((m) => `<span>${esc(m)}</span>`).join("") : commissieWaarden(i).filter((t) => !isPV(i) || !i.titel.toLowerCase().includes(t.toLowerCase())).map((t) => `<span>${esc(t)}</span>`).join(""));
   // de soort staat al in de kolom ernaast: "Procedurevergadering commissie Klimaat en Groene Groei" wordt "Commissie Klimaat en Groene Groei"
   const titelVan = (i) => (isPV(i) ? hoofd(i.titel.replace(/^Procedurevergadering\s+(?=\S)/, "")) : i.titel);
-  // Komt eraan (MRRegels komend()): ruim gevuld (KOMT_MAX); na het tekenen haalt passKomtEraan() regels weg tot de kaart niet langer is dan Net binnen.
-  const KOMT_MAX = 15;
+  // Komt eraan (MRRegels komend()): de eerstvolgende vier naast elkaar, een strook boven Net binnen (Tobias)
+  const KOMT_MAX = 4;
   // vandaag en de eindtijd (of het tijdstip van de stemmingen) is voorbij: geweest, ook als de Kamer hem nog op Gepland heeft staan (3 dec 2026)
   const nuVoorbij = (i, nu = new Date()) => i.datum === VANDAAG && !!SOORTEN[i.soort].klaar?.(i, nu);
   const isVoorbij = (i, nu) => !i.gepland || nuVoorbij(i, nu);
   const komendNu = (keuze) => S.regels.komend(VANDAAG, keuze).filter((i) => !nuVoorbij(i));
-  // de datum in een kolom links, zoals op Agenda: alleen bij de eerste regel van een dag (Tobias)
+  // de datum zoals op Agenda, bij elk item
   // shortcut: zonder jaartal, dus dubbelzinnig vanaf een jaar vooruit; jaar erbij zodra er zo'n item is
   const komtDag = (d) => (/^\d{4}-\d{2}-\d{2}$/.test(d) && !/^(Vandaag|Morgen)$/.test(dagKop(d)) ? dagKort(d) : dagKop(d));
-  const komtEraan = (slug, keuze) => komendNu(keuze).slice(0, KOMT_MAX).map((i, n, l) => agendaLi(i, slug, i.datum === l[n - 1]?.datum ? "" : komtDag(i.datum))).join("") || `<li class="empty">Niets gepland</li>`;
+  const komtEraan = (slug, keuze) => komendNu(keuze).slice(0, KOMT_MAX).map((i) => agendaLi(i, slug)).join("") || `<li class="empty">Niets gepland</li>`;
   /* ---------- Debatten ---------- */
   const activiteitVan = (d) => actVanNr(d.activiteit);
 
@@ -75,15 +75,15 @@
     return `<li>${stem ? `<div class="stukstem">${stem}</div>` : ""}${open}${esc(st.soort || "Document")}${st.kamerstuk ? ` (${esc(st.kamerstuk)})` : ""}</a>${st.datum ? ` d.d. ${fmtDatum(st.datum)}` : ""}${wie}${onderwerp && !herhaalt ? `: ${esc(onderwerp)}` : ""}${alleMoties ? ` ·&nbsp;<a href="#moties?q=${encodeURIComponent(alleMoties)}" aria-label="Alle moties bij Kamerstuk ${esc(alleMoties)}">Alle&nbsp;moties</a>` : ""}</li>`;
   }
   /* ---------- Agenda ---------- */
-  // regel in Komt eraan: links dag en tijd, rechts onder elkaar de soort, de titel en de commissie (Tobias)
+  // een item in Komt eraan: dag en tijd, dan onder elkaar de soort, de titel en de commissie (Tobias)
   // een Kameractiviteit of stemming opent op de Agenda (op een themapagina met dat filter); een eigen mijlpaal gaat naar zijn bron
-  function agendaLi(i, slug, dag) {
+  function agendaLi(i, slug) {
     // "Tweeminutendebat Voedselzekerheid": de soort staat er al boven
     const naam = esc(i.type === "Tweeminutendebat" ? hoofd(i.titel.replace(/^Tweeminutendebat\s+(?=\S)/, "")) : i.titel);
     const hier = SOORTEN[i.soort].anker?.(i);
     const titel = hier ? `<a class="ltitel" href="#agenda/${esc(hier)}${slug ? `?onderwerp=${esc(slug)}` : ""}">${naam}</a>`
       : i.url ? `<a class="ltitel" href="${esc(i.url)}"${i.url.startsWith("#") ? "" : ' target="_blank" rel="noopener"'}>${naam}</a>` : `<span class="ltitel">${naam}</span>`;
-    return `<li><div class="datumkol">${dag ? `<span class="dag">${esc(dag)}</span>` : ""}${i.tijd ? `<span>${esc(tijdTekst(i))}</span>` : ""}</div>${i.soort === "stemming" ? soortTag(i.type) : agendaTypeTag(i.type, soortTekst(i))}${titel}<div class="regelmeta">${wieMeta(i)}${i.soort === "mijlpaal" ? bronSpan(i) : ""}</div></li>`;
+    return `<li><div class="datumkol"><span class="dag">${esc(komtDag(i.datum))}</span>${i.tijd ? `<span>${esc(tijdTekst(i))}</span>` : ""}</div>${i.soort === "stemming" ? soortTag(i.type) : agendaTypeTag(i.type, soortTekst(i))}${titel}<div class="regelmeta">${wieMeta(i)}${i.soort === "mijlpaal" ? bronSpan(i) : ""}</div></li>`;
   }
   const NIET_GESTEMD = "nog niet gestemd";
   const standVan = (z) => { const st = S.regels.stemStand(z, VANDAAG); return st.uitslag ? "" : st.dag || NIET_GESTEMD; };

@@ -18,7 +18,7 @@ Geldt naast `assets/CLAUDE.md` (kop, tabelpatroon, documentweergave, adressen) e
   nieuwste eerst. De filters gaan mee. Schakelaar, filters en zoekveld op één rij (geen knop
   "Eerdere vergaderingen" sinds 23 nov 2026); "Naar komende vergaderingen" onder Geweest.
 - Datumkolom: de dag op één regel (`dagKort()`, "do 3 dec"), vandaag rood met "Vandaag" eronder (sinds 3 dec 2026); grijs (`.klaar`) zodra de laatste vergadering van vandaag voorbij is.
-- Voorbij is ook een vergadering van vandaag waarvan de eindtijd verstreken is, terwijl de Kamer nog "Gepland" zegt (`nuVoorbij()`): grijs, in Geweest, niet meer in Komt eraan (`komendNu()`, ook voor de telling in de voetknop).
+- Voorbij is ook een vergadering van vandaag waarvan de eindtijd verstreken is, terwijl de Kamer nog "Gepland" zegt (`nuVoorbij()`): grijs, in Geweest, niet meer in Komt eraan (`komendNu()`).
 - Regel in drie kolommen: tijd (als bereik "10:00–14:00" via `tijdHtml()`, een inbrengtermijn als "uiterlijk 14:00"; de regels houden "tot 14:00"; "Eerstvolgend" eronder (eerstvolgende vergadering, stemming of inbrengtermijn, op tijd)), inhoud (titel 18/500, daaronder meta met themalabels),
   rechts één uitklapknop (verticaal in het midden; de inhoud wordt pas getekend bij het openen of afdrukken: `uitklapBlok()` krijgt een functie, `vulInhoud()`, 22 dec 2026) en "Live op Debat Direct". Weekkop blijft staan bij scrollen. Alle lijnen even
   breed en overal 16px tussen lijn en tekst; binnen een dag op tijd, een inbrengtermijn bij gelijke tijd eerst.

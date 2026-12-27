@@ -289,7 +289,6 @@
     _klik = false;
     zetBoven(); zetOpening();
     if (bind) bind();
-    passKomtEraan(); document.fonts.ready.then(passKomtEraan); // na het laden van DM Sans veranderen de regelhoogtes
     if (!pagina.eigenPad && sub) { const t = document.getElementById(sub); if (t) { if (t.tagName === "DETAILS") t.open = true; if (t.classList.contains("debat")) t.classList.add("open"); t.scrollIntoView({ behavior: "smooth", block: "start" }); } }
   }
 
@@ -313,9 +312,7 @@
   document.addEventListener("click", (e) => {
     const k = e.target.closest(".klapknop");
     if (!k) return;
-    const nog = k.matches(".nogknop"), open = k.closest("li.klap, ul.list").classList.toggle(nog ? "alles" : "open");
-    k.setAttribute("aria-expanded", String(open));
-    if (nog && !open) k.scrollIntoView({ block: "nearest" }); // de lijst wordt korter: de knop blijft in beeld
+    k.setAttribute("aria-expanded", String(k.closest("li.klap").classList.toggle("open")));
   });
   const feedMeta = (html) => (html ? `<span>${html}</span>` : "");
   const telling = (t) => feedMeta(t.voor + t.tegen ? `Voor ${t.voor} / Tegen ${t.tegen}` : "");
@@ -374,61 +371,51 @@
     Woo: ({ woo: x, datum }, slug) => feedLi("Woo-besluit", datum, feedMeta(esc(x.ministerie)), wooTitel(x), lijstHref("woo", x.id, slug)),
     Wetgeving: ({ zaak: z, datum, mede }) => feedLi("Wetsvoorstel", datum, feedMeta(wetVan(z)) + kamerstukMeta(z) + feedMeta(mede && "Medeindiener"), z.titel || z.onderwerp, wetHref(z)),
   };
-  // slug en keuze: alleen items met dit thema of de gekozen tags (themapagina); zonder slug alles (voorpagina). De rode lijn staat boven het eerste item van vóór
-  // NIEUW_VANAF; wat daarna nog nieuw is maar na de eerste tien valt, telt de laatste regel op per lijstpagina (Tobias, 2 dec 2026)
-  function netBinnenHtml(slug, keuze) {
-    const lijst = S.regels.netBinnen(VANDAAG, keuze), items = lijst.slice(0, NET_BINNEN_MAX);
-    const oud = lijst.findIndex((i) => i.datum < NIEUW_VANAF), rest = lijst.slice(NET_BINNEN_MAX, oud < 0 ? lijst.length : oud);
-    const per = new Map();
-    for (const i of rest) per.set(i.param, (per.get(i.param) || 0) + i.n);
-    const totaal = rest.reduce((t, i) => t + i.n, 0);
-    // de rest staat er al, verborgen; de knop rechtsonder klapt hem uit en de lijst wordt langer (3 dec 2026)
-    // een kop per dag, zoals de maandrij in tabellen (Tobias, 11 dec 2026, UI-plan batch 9); de datum staat dan niet meer in elke regel
-    let vorige = "";
-    const dag = (i, x = "") => { if (i.datum === vorige) return ""; vorige = i.datum; return `<li class="dagkop"${x}>${dagKop(i.datum)}</li>`; };
-    const zichtbaar = items.map((i, n) => (oud > 0 && n === oud ? `<li class="grens" role="separator">${GRENS_LABEL}</li>` : "") + dag(i) + NET_HTML[i.soort](i, slug)).join("");
-    const extra = rest.map((i) => dag(i, " data-extra") + NET_HTML[i.soort](i, slug).replace(/^<li/, "<li data-extra")).join("");
-    const meer = totaal ? `<li class="nognieuw"><button type="button" class="klapknop nogknop" aria-expanded="false"><span class="dicht">Nog ${nl(totaal)} nieuw sinds ${fmtDag(NIEUW_VANAF).toLowerCase()}: ${
-      [...per].sort((a, b) => b[1] - a[1]).map(([param, n]) => aantal(param, n)).join(", ")}</span><span class="opn">Inklappen</span>${ico("chevron")}</button></li>` : "";
-    return zichtbaar + extra + meer || `<li class="empty">Nog niets binnen</li>`;
-  }
-  // Tijdlijn van een dossier of thema: alle soorten door elkaar, nieuwste eerst, in de regels van Net binnen (Tobias, 22 dec 2026).
-  // _tijdlijnTot: per adres hoeveel regels er staan, zodat terug na "Toon meer" op dezelfde plek uitkomt.
-  const TIJDLIJN_STAP = 50, _tijdlijnTot = new Map();
-  function tijdlijnPagina(kop, schak, filter, slug = "") {
-    const alle = filter.items || S.regels.geschiedenis(VANDAAG, filter), adres = location.hash;
-    let tot = _tijdlijnTot.get(adres) || TIJDLIJN_STAP;
-    const regels = (van, tot) => alle.slice(van, tot).map((i, n) => (i.datum === alle[van + n - 1]?.datum ? "" : `<li class="dagkop">${dagKop(i.datum)}</li>`) + NET_HTML[i.soort](i, slug)).join("");
+  // Regels met een kop per dag en "Toon meer": Net binnen en elke tijdlijn. _lijstTot: per adres hoeveel regels er staan, zodat terug na "Toon meer" op dezelfde plek uitkomt.
+  // nieuw: zoveel regels zijn nieuw; daaronder komt de rode lijn, en de eerste klik toont ze allemaal. nog: tekst naast de knop tot die klik. voet: wat er rechts in de voet staat.
+  const LIJST_STAP = 50, _lijstTot = new Map();
+  function dagLijst(alle, slug, { leeg, begin = LIJST_STAP, nieuw = 0, nog = "", voet = "" }) {
+    const adres = location.hash;
+    let tot = _lijstTot.get(adres) || begin;
+    const regels = (van, tot) => alle.slice(van, tot).map((i, n) => (nieuw && van + n === nieuw ? `<li class="grens" role="separator">${GRENS_LABEL}</li>` : "")
+      + (i.datum === alle[van + n - 1]?.datum ? "" : `<li class="dagkop">${dagKop(i.datum)}</li>`) + NET_HTML[i.soort](i, slug)).join("");
     const over = () => `${nl(alle.length - tot)} over`;
-    return { html: `${kop}
-      <div class="themaschak">${schak}</div>
-      <section class="zsectie" aria-label="Tijdlijn"><div class="card"><ul class="list dagen">${regels(0, tot) || `<li class="empty">Nog niets in deze tijdlijn</li>`}</ul>
-        ${alle.length > tot ? `<div class="kaartvoet"><button type="button" class="knop licht" id="tlmeer">Toon meer <span class="n">${over()}</span></button></div>` : ""}</div></section>`,
+    const meer = alle.length > tot ? `<button type="button" class="knop licht" id="tlmeer">Toon meer <span class="n">${over()}</span></button>${nog && tot === begin ? `<span class="muted" id="tlnog">${nog}</span>` : ""}` : "";
+    return { html: `<ul class="list dagen">${regels(0, tot) || `<li class="empty">${leeg}</li>`}</ul>${meer || voet ? `<div class="kaartvoet">${meer}${voet}</div>` : ""}`,
       bind: () => $("#tlmeer")?.addEventListener("click", (e) => {
-        const knop = e.currentTarget, ul = $("#view .list.dagen"), laatste = ul.lastElementChild;
-        ul.insertAdjacentHTML("beforeend", regels(tot, tot += TIJDLIJN_STAP));
-        _tijdlijnTot.set(adres, tot);
-        if (alle.length > tot) knop.querySelector(".n").textContent = over(); else knop.parentElement.remove();
+        const knop = e.currentTarget, ul = $("#view .list.dagen"), laatste = ul.lastElementChild, van = tot;
+        tot = Math.max(tot + LIJST_STAP, nieuw);
+        ul.insertAdjacentHTML("beforeend", regels(van, tot));
+        _lijstTot.set(adres, tot);
+        $("#tlnog")?.remove();
+        if (alle.length > tot) knop.querySelector(".n").textContent = over(); else (voet ? knop : knop.parentElement).remove();
         for (let li = laatste.nextElementSibling; li; li = li.nextElementSibling) { const t = li.querySelector(".ltitel"); if (t) { t.focus({ preventScroll: true }); break; } }
       }) };
   }
-  // Net binnen en Komt eraan naast elkaar, op de voorpagina en (slug: alleen dat thema) op een themapagina
-  const ovOnder = (slug, id, voetBinnen, voetKomt, keuze) => `<div class="ov-onder${slug ? " thema-ov" : ""}">
-        <section aria-labelledby="${id}-binnen"><div class="card"><div class="kaartkop"><h2 id="${id}-binnen">Net binnen</h2></div><ul class="list dagen">
-          ${netBinnenHtml(slug, keuze)}
-        </ul>${voetBinnen && `<div class="kaartvoet">${voetBinnen}</div>`}</div></section>
-        <section aria-labelledby="${id}-komt"><div class="card"><div class="kaartkop"><h2 id="${id}-komt">Komt eraan</h2></div><ul class="list komt">
-          ${komtEraan(slug, keuze)}
-        </ul><div class="kaartvoet">${voetKomt}</div></div></section>
-      </div>`;
-  function passKomtEraan() {
-    for (const rij of document.querySelectorAll(".ov-onder")) {
-      const [b, k] = rij.querySelectorAll(":scope > section > .card > .list");
-      if (!b || !k || !b.lastElementChild) continue;
-      // steeds opnieuw gemeten: een kortere pagina kan verschuiven terwijl er regels weggaan (22 dec 2026)
-      const onder = (l) => l.lastElementChild.getBoundingClientRect().bottom;
-      while (k.children.length > 1 && onder(k) > onder(b) + 8) k.lastElementChild.remove();
-    }
+  // slug en keuze: alleen items met dit thema of de gekozen tags (themapagina); zonder slug alles (voorpagina). Wat na de eerste tien nog nieuw is
+  // (vanaf NIEUW_VANAF) staat per lijstpagina geteld naast "Toon meer" (Tobias)
+  function netBinnen(slug, keuze, voet) {
+    const lijst = S.regels.netBinnen(VANDAAG, keuze), oud = lijst.findIndex((i) => i.datum < NIEUW_VANAF), nieuw = oud < 0 ? lijst.length : oud;
+    const per = new Map();
+    for (const i of lijst.slice(NET_BINNEN_MAX, nieuw)) per.set(i.param, (per.get(i.param) || 0) + i.n);
+    const totaal = [...per.values()].reduce((t, n) => t + n, 0);
+    const nog = totaal ? `Nog ${nl(totaal)} nieuw sinds ${fmtDag(NIEUW_VANAF).toLowerCase()}: ${[...per].sort((a, b) => b[1] - a[1]).map(([param, n]) => aantal(param, n)).join(", ")}` : "";
+    return dagLijst(lijst, slug, { leeg: "Nog niets binnen", begin: NET_BINNEN_MAX, nieuw, nog, voet });
+  }
+  // Tijdlijn van een dossier of thema: alle soorten door elkaar, nieuwste eerst, in de regels van Net binnen (Tobias, 22 dec 2026).
+  function tijdlijnPagina(kop, schak, filter, slug = "") {
+    const { html, bind } = dagLijst(filter.items || S.regels.geschiedenis(VANDAAG, filter), slug, { leeg: "Nog niets in deze tijdlijn" });
+    return { html: `${kop}
+      <div class="themaschak">${schak}</div>
+      <section class="zsectie" aria-label="Tijdlijn"><div class="card">${html}</div></section>`, bind };
+  }
+  // Komt eraan als strook boven Net binnen, op de voorpagina en (slug: alleen dat thema) op een themapagina
+  function ovOnder(slug, id, naarAgenda, voet, keuze) {
+    const { html, bind } = netBinnen(slug, keuze, voet);
+    return { html: `<div class="ov-onder${slug ? " thema-ov" : ""}">
+        <section aria-labelledby="${id}-komt"><div class="card"><div class="kaartkop"><h2 id="${id}-komt">Komt eraan</h2>${naarAgenda}</div><ul class="list komt">${komtEraan(slug, keuze)}</ul></div></section>
+        <section aria-labelledby="${id}-binnen"><div class="card"><div class="kaartkop"><h2 id="${id}-binnen">Net binnen</h2></div>${html}</div></section>
+      </div>`, bind };
   }
   const OV_INTRO = `<header><h1 class="ov-lead">Volg, begrijp en beïnvloed het <br>Nederlandse milieubeleid.</h1>
       <p class="ov-uitleg">Van internetconsultatie tot Staatsblad: milieuradar brengt wetten, moties, debatten en Kamerbrieven samen, zodat je ziet wat er speelt en wanneer je invloed kunt uitoefenen.</p></header>`;
@@ -440,9 +427,10 @@
         <li class="ov-doc"><button type="button" class="toets" aria-expanded="false" aria-controls="ovdocmenu">${dop("Documenten", "Wetten, moties, Kamervragen en meer", "chevron")}</button><div class="tab-lijst" id="ovdocmenu">${docKolommen("ovkol")}</div></li>
       </ul>`;
   function overzicht() {
+    const { html, bind } = ovOnder("", "ov", `<a class="knop licht" href="#agenda">Volledige agenda</a>`, "");
     return { html: `
       <div class="ov-top">${OV_INTRO}${OV_WEG}</div>
-      ${ovOnder("", "ov", "", `<a class="knop licht" href="#agenda">Volledige agenda</a>`)}`, bind: () => bindMenu($(".ov-doc")) };
+      ${html}`, bind: () => { bindMenu($(".ov-doc")); bind(); } };
   }
   // de volledige grafiek, zoals hij tot 11 dec 2026 onderaan Overzicht stond
   function uitstoot() {
@@ -569,11 +557,12 @@
     }
     if (tijdlijn) return metTermen(tijdlijnPagina(kop, schak, { keuze }, slug));
     // Overzicht: Net binnen en Komt eraan, zoals op de voorpagina, alleen voor deze keuze
-    return `${kop}
+    const { html, bind } = ovOnder(slug, "th", `<a class="knop licht" href="#agenda?onderwerp=${esc(slug)}">Agenda voor dit thema</a>`,
+      `<div class="allesvan"><span class="muted">Alle documenten:</span>${groepen.map((g) => `<a class="knop licht" href="${href(openen(g))}">${esc(g.naam)}</a>`).join("")}</div>`, keuze);
+    return metTermen({ html: `${kop}
       <div class="themaschak">${schak}</div>
       ${themaEu(keuze, href("eu"))}${themaDossiers(keuze)}
-      ${ovOnder(slug, "th", `<span class="muted">Alle documenten:</span>${groepen.map((g) => `<a class="knop licht" href="${href(openen(g))}">${esc(g.naam)}</a>`).join("")}`,
-        `<a class="knop licht" href="#agenda?onderwerp=${esc(slug)}">Agenda voor dit thema</a>`, keuze)}${termen}`;
+      ${html}`, bind });
   }
   // een tag aan of uit op de themapagina: het adres verandert, onderdeel, zoekterm en andere filters blijven staan
   document.addEventListener("click", (e) => {
