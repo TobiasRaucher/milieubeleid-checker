@@ -194,7 +194,7 @@
 
   /* ---------- moties en amendementen in een regel (tabellen, Net binnen, Agenda) ---------- */
   const motiesEnAmendementen = () => S.data.zaken.filter((z) => (z.soort === "Motie" || z.soort === "Amendement"));
-  // gewijzigde amendementen (Tobias, 17 dec 2026): de pipeline zet `vervangt` bij het nieuwe en uitslag "vervangen" bij het oude (markeer_vervangen()).
+  // gewijzigde moties en amendementen (Tobias): de pipeline zet `vervangt` bij het nieuwe en uitslag "vervangen" bij het oude (markeer_vervangen()).
   // Lijsten tonen alleen de nieuwste versie; die noemt de eerdere versies, een vervangen versie noemt de nieuwste.
   let _versies = null;
   const versies = () => _versies ||= (() => {
@@ -210,8 +210,8 @@
   })();
   const vervangenDoor = (z) => versies().nieuwste(z), eerdereVersies = (z) => versies().eerder(z);
   const isVervangen = (z) => z.uitslag === "vervangen";
-  // "nr. 24" als link naar het amendement
-  const versieLink = (z) => `<a href="#amendementen/${encodeURIComponent(z.nummer)}">nr. ${esc(z.volgnummer)}</a>`;
+  // "nr. 24" als link naar de motie of het amendement
+  const versieLink = (z) => `<a href="${esc(MRTags.motieHref(z))}">nr. ${esc(z.volgnummer)}</a>`;
   // "J. de Vries (PVV)", met een link naar de pagina van het Kamerlid als die er is; geeft html, dus niet in een titel van een lijst of een attribuut
   const lidHref = (l, vraag = "") => `#kamerleden/${encodeURIComponent(l.id)}${vraag}`;
   const naamFractie = (i) => { const l = S.regels.lidVan(i); return `${l ? `<a href="${lidHref(l)}">${esc(i.naam)}</a>` : esc(i.naam)}${i.fractie ? ` (${esc(i.fractie)})` : ""}`; };

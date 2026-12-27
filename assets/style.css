@@ -653,7 +653,7 @@ tr.detail.weg { animation: uitgang var(--d-kort) var(--ease) both; pointer-event
 .mdetail .peil { margin-bottom: 8px; }
 .mstemming { display: grid; gap: 8px; }
 .mtelling { color: var(--ink); font-weight: 500; font-variant-numeric: tabular-nums; }
-.gaatover > .mtelling { margin: 0; } /* label direct boven de lijst, geen losse alinea (13 dec 2026) */
+.gaatover > .mtelling, .wp-fase > .mtelling { margin: 0; } /* label direct boven de lijst, geen losse alinea (13 dec 2026) */
 /* lijstje in een uitgeklapte rij: laatste stappen (Wetgeving), antwoorden (Kamervragen), Kamerstuk (Kamerbrieven) */
 /* stemming: de verhouding in zetels als balk (voor groen, tegen rood; Tobias, 15 dec 2026), dan twee kolommen: voor links, tegen rechts */
 .stembalk { display: flex; gap: 2px; max-width: 640px; height: 4px; }

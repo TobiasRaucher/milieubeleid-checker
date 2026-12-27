@@ -24,8 +24,8 @@ Geldt naast `assets/CLAUDE.md` (kop, tabelpatroon, documentweergave, adressen) e
   Kamer en nog niet in het Staatsblad (`wetStb()`); de Eerste Kamer-stukken en de Staatsblad-publicatie staan in de tijdlijn.
   Uitgeklapte rij: kenmerken, fasebalk met zes stappen (`WET_STAPPEN` in regels.js; index = `wetFase()` + 1; de tabelstatus `WET_FASEN` heeft dezelfde namen), "Volgende stap" (`faseBlok()`), links "Alles over dit wetsvoorstel" en tweedekamer.nl.
 - Pagina per wetsvoorstel (`#wetgeving/<Kamerstuk>`, `wetPagina()`, sinds 19 nov 2026, ontworpen met Tobias): de titel in de
-  tabel, Net binnen en de zoekresultaten gaan erheen. Kop (titel, Kamerstuk, ingediend, indiener, thema's), fase, links naar
-  tweedekamer.nl, dan het Wetgevingsproces als tijdlijn per dag, oudste boven, per jaar onder een kop die blijft staan (met Kamerstuk en fase):
+  tabel, Net binnen en de zoekresultaten gaan erheen. Kop (titel, Kamerstuk, ingediend, indiener, thema's), fase, na de stemming de stemverhouding
+  per fractie (`stemmingBlok()` van Moties; Tobias), links naar tweedekamer.nl, dan het Wetgevingsproces als tijdlijn per dag, oudste boven, per jaar onder een kop die blijft staan (met Kamerstuk en fase):
   - stappen in gewone taal (`wetStappen()` met `STAP_WEG`, `STAP_TEKST` in `regels.js`; `stapHtml()` tekent ze) en vergaderingen (`wetActiviteiten()`);
   - Kamerstukken uit `data/tk/wetstukken.json` (titel naar tweedekamer.nl, nummer `37052-3`, Lees);
   - moties en amendementen per stemdag (of indiendag zonder stemming) als één blok (`stemBlokken()`); een regel klapt open

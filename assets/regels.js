@@ -463,12 +463,17 @@
         const hit = z.ingediendBij ? [actNr.get(z.ingediendBij.Nummer)].filter(Boolean) : opDatum(z);
         if (hit.length !== 1) continue;
         actVanZaak.set(z.nummer, hit[0]);
-        // de motielijst van een vergadering: alleen moties (een amendement staat bij zijn wetsvoorstel)
-        if (z.soort === "Motie") { if (!perAct.has(hit[0].Nummer)) perAct.set(hit[0].Nummer, []); perAct.get(hit[0].Nummer).push(z); }
       }
-      // een gewijzigd amendement zonder eigen vergadering hoort bij die van het amendement dat het vervangt (`vervangt` uit de pipeline)
+      // een gewijzigde motie of een gewijzigd amendement zonder eigen vergadering hoort bij die van de versie die het vervangt (`vervangt` uit de pipeline)
       for (const z of zaken) {
         if (z.vervangt && !actVanZaak.has(z.nummer) && actVanZaak.has(z.vervangt)) actVanZaak.set(z.nummer, actVanZaak.get(z.vervangt));
+      }
+      // de motielijst van een vergadering: alleen moties (een amendement staat bij zijn wetsvoorstel). Een vervangen motie alleen als de nieuwe versie
+      // niet bij dezelfde vergadering hoort (aangehouden en bij een later debat gewijzigd): anders telt ze dubbel
+      const nieuwere = new Map(zaken.filter((z) => z.vervangt).map((z) => [z.vervangt, z.nummer]));
+      for (const z of zaken) {
+        const a = z.soort === "Motie" && actVanZaak.get(z.nummer);
+        if (a && !(z.uitslag === "vervangen" && actVanZaak.get(nieuwere.get(z.nummer)) === a)) { if (!perAct.has(a.Nummer)) perAct.set(a.Nummer, []); perAct.get(a.Nummer).push(z); }
       }
       // tweeminutendebat -> commissiedebat
       const tmdNaarCd = new Map(), cdNaarTmd = new Map();
@@ -492,9 +497,8 @@
       if (a) return { act: a, opSite: true, cd: k.tmdNaarCd.get(a.Nummer) || null };
       if (b?.Nummer) return { act: b, opSite: false };
       if (b?.tekst) return { tekst: b.tekst };
-      // een gewijzigde motie "(t.v.v. 21501-32-1855)" zonder eigen vergadering hoort bij die van de motie die ze vervangt
-      const m = z.soort === "Motie" && /t\.v\.v\. (\d+)(?:-([A-Z0-9]+))?-(\d+)\)/.exec(z.onderwerp || "");
-      const org = m && zaken.find((o) => o !== z && String(o.volgnummer) === m[3] && o.dossiers.some((d) => String(d.nummer) === m[1] && String(d.toevoeging || "") === (m[2] || "")));
+      // de vergadering van de vervangen versie staat niet op de site: haar eigen gegevens
+      const org = z.vervangt && zaken.find((o) => o.nummer === z.vervangt);
       return org ? ingediendBij(org) : null;
     }
     // de moties die bij deze vergaderingen zijn ingediend; bij een commissiedebat ook die van zijn tweeminutendebatten
@@ -520,7 +524,7 @@
     const rijVan = (x) => (_rij ||= stukRij(data.stukken || []))(x);
 
     // Net binnen: wat er net is gebeurd, nieuwste eerst. Alleen datums op de dag nauwkeurig en niet in de toekomst; geen tijden in de data,
-    // dus binnen één dag Wetgeving, Stemming, Ingediend, Stuk. Ingediende moties en amendementen zonder stemming: één item per
+    // dus binnen één dag Wetgeving, Wetstemming, Stemming, Ingediend, Stuk (FEED_ORDE). Ingediende moties en amendementen zonder stemming: één item per
     // vergadering (of dag) en soort (Tobias, 24 nov 2026). param: de lijstpagina (lijstHref); n: hoeveel het item telt. keuze: alleen deze tags of thema's.
     const opKeuze = (keuze) => (soort, x) => !keuze.length || TH.alle[soort](x).some((t) => keuze.includes(t));
     const netBinnen = (vandaag, keuze = []) => gebeurd(vandaag, opKeuze(keuze));
@@ -533,7 +537,9 @@
       const items = [], ingediend = new Map(), gestemd = new Map();
       for (const z of zaken) {
         if (z.soort === "Wetgeving" || z.soort === "Initiatiefwetgeving") {
-          if (isDag(z.gestartOp) && past("zaak", z)) items.push({ soort: "Wetgeving", datum: z.gestartOp, param: "wetten", n: 1, zaak: z, mede: isMede(z) });
+          if (!past("zaak", z)) continue;
+          if (isDag(z.gestartOp)) items.push({ soort: "Wetgeving", datum: z.gestartOp, param: "wetten", n: 1, zaak: z, mede: isMede(z) });
+          if (!lid && isDag(z.stemtelling?.datum)) items.push({ soort: "Wetstemming", datum: z.stemtelling.datum, param: "wetten", n: 1, zaak: z });
           continue;
         }
         if ((z.soort !== "Motie" && z.soort !== "Amendement") || z.uitslag === "vervangen" || !past("zaak", z)) continue;
@@ -554,7 +560,7 @@
     }
     const opFeed = (a, b) => b.datum.localeCompare(a.datum) || FEED_ORDE[a.soort] - FEED_ORDE[b.soort];
     // Tijdlijn van een thema (keuze: tags of thema's) of een Kamerstukdossier (nr): Net binnen zonder einde, plus wat daar niet in staat: gehouden
-    // vergaderingen (geen procedurevergaderingen), stemmingen over wetsvoorstellen, commissieverzoeken en achtergronddocumenten met alle edities
+    // vergaderingen (geen procedurevergaderingen), commissieverzoeken en achtergronddocumenten met alle edities
     // (Tobias, 22 dec 2026). Een dossier heeft alleen wat zijn nummer noemt; bij een vergadering is dat de agenda (dossierOpAgenda).
     // Van een Kamerlid (lid): wat het indiende of meetekende, op de dag van indienen, en de vergaderingen waar het deelnemer was. Geen stemmingen: de Kamer stemt per fractie.
     function geschiedenis(vandaag, { keuze = [], nr = "", lid = "" }) {
@@ -565,7 +571,6 @@
         if (i.gepland || !isDag(i.datum) || (i.soort !== "vergadering" && i.soort !== "samenvatting") || i.a?.Soort === "Procedurevergadering") continue;
         if (lid ? neemtDeel(i.a, lid) : nr ? i.a && dossierOpAgenda(kamerstukkenVan(i.a), { nummer, toevoeging }) : i.onderwerpen.some((t) => keuze.includes(t))) items.push({ soort: "Vergadering", datum: i.datum, vergadering: i });
       }
-      if (!lid) for (const z of zaken) if (/wetgeving/i.test(z.soort) && isDag(z.stemtelling?.datum) && past("zaak", z)) items.push({ soort: "Wetstemming", datum: z.stemtelling.datum, zaak: z });
       if (!nr && !lid) {
         for (const w of data.woo || []) if (isDag(w.datum) && past("stuk", w)) items.push({ soort: "Woo", datum: w.datum, woo: w });
         for (const v of data.verzoeken || []) if (isDag(v.datum) && past("verzoek", v)) items.push({ soort: "Verzoek", datum: v.datum, verzoek: v });

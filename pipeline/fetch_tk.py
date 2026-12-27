@@ -200,7 +200,7 @@ def main():
     stap("procedurevergaderingen", procedure, vorig=procedure_vorig)
 
     zaken_lijst = sorted(alle_zaken.values(), key=lambda z: z["gestartOp"] or "", reverse=True)
-    log(f"== {markeer_vervangen(zaken_lijst)} amendementen vervangen door een gewijzigde versie")
+    log(f"== {markeer_vervangen(zaken_lijst)} moties en amendementen vervangen door een gewijzigde versie")
     stap("debatten bij wetsvoorstellen", wet_debatten, zaken_lijst, vorig=lambda: vul_veld(zaken_lijst, "zaken.json", "id", "debatten"))
     stap("ingediend bij", ingediend_bij, zaken_lijst, vorig=lambda: vul_veld(zaken_lijst, "zaken.json", "id", "ingediendBij"))
     stap("vervolg op moties", vervolg, zaken_lijst, vorig=lambda: vul_veld(zaken_lijst, "zaken.json", "id", "vervolg"))

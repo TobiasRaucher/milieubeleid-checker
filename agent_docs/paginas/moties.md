@@ -22,7 +22,7 @@ Geldt naast `assets/CLAUDE.md` (kop, tabelpatroon, documentweergave, adressen) e
 - Zonder uitslag heet het "Nog niet gestemd" (`uitslagPill()`, grijze stip; tot 2 dec 2026 "In behandeling").
 - Tekst (`tekstBlok()`/`tekstHtml()`): overwegingen in ink-2, het besluitende deel in inkt; bij een amendement eerst de
   Toelichting, de wijziging ingeklapt. `data/tk/teksten.json` wordt pas geladen als iemand een rij openklapt.
-- Uitslag "Vervangen" (sinds 19 nov 2026, grijze stip): een amendement dat door een gewijzigde versie is vervangen (pipeline). Sinds 17 dec 2026 staan alleen de nieuwste versies in lijsten en tellingen (tabel via `verborgen` in de definitie, tenzij het filter Uitslag aan staat; wetsvoorstel, Net binnen, themapagina's); een vervangen versie toont "door nr. 25", de nieuwste "Eerdere versies" onder Hoort bij (`vervangenDoor()`, `eerdereVersies()` in kern.js).
+- Uitslag "Vervangen" (grijze stip): een motie of amendement dat door een gewijzigde versie is vervangen (pipeline). Sinds 17 dec 2026 staan alleen de nieuwste versies in lijsten en tellingen (tabel via `verborgen` in de definitie, tenzij het filter Uitslag aan staat; wetsvoorstel, Net binnen, themapagina's); een vervangen versie toont "door nr. 25", de nieuwste "Eerdere versies" onder Hoort bij (`vervangenDoor()`, `eerdereVersies()` in kern.js).
 - Moties zonder uitslag tonen de stemmingsdatum ("Stemming di 17 nov"): `S.regels.stemStand(z, vandaag)` (`uitslag`, "in behandeling" telt niet;
   `dag`, `gestemd`, `gepland`, `activiteit`) is de enige plek die dat bepaalt; `stemStatus()`, `vergaderRegels()`, zoeken en Agenda lezen het.
 - Koppeling aan vergaderingen (`ingediendBij(z)` in `regels.js`: `{ act, opSite, cd }`, `{ tekst }` of `null`; de vijf tabellen erachter blijven in `regels.js`):
@@ -31,10 +31,11 @@ Geldt naast `assets/CLAUDE.md` (kop, tabelpatroon, documentweergave, adressen) e
   - Anders moties: op datum (dag zelf, anders de dag ervoor) plus Kamerstukdossier op de agenda; tweeminutendebat "X (CD d/m)" aan commissiedebat X (`cd`).
   - Amendementen (alleen voor "Ingediend bij", niet in de motielijst van een vergadering): de eerste plenaire vergadering,
     wetgevings- of notaoverleg vanaf de dag voor indienen tot en met de stemming met het Kamerstukdossier op de agenda,
-    alleen als er op die dag precies één is. Een gewijzigd amendement ("ter vervanging van nr. 52") zonder eigen vergadering krijgt die van nr. 52.
+    alleen als er op die dag precies één is.
+  - Een gewijzigde motie of een gewijzigd amendement zonder eigen vergadering krijgt die van de versie die het vervangt (`vervangt`).
   - De datumregel kijkt naar het dossier met toevoeging (`dossierOpAgenda()`; sinds 3 dec 2026): alle begrotingen zijn 37020, dus een
     KGG-amendement (37020-XXIII) hoort niet bij de begroting VRO (37020-XXII). Noemt een vergadering alleen het nummer, dan telt dat.
-  - `motiesBij(nummers)`: de moties bij vergaderingen, bij een commissiedebat ook die van zijn tweeminutendebatten (Agenda).
+  - `motiesBij(nummers)`: de moties bij vergaderingen (een vervangen motie alleen als de nieuwe versie bij een andere vergadering hoort), bij een commissiedebat ook die van zijn tweeminutendebatten (Agenda).
 
 ## Ontwerp (vult `DESIGN.md` aan)
 

@@ -115,8 +115,13 @@ is(koppel([debat], { ...motie, soort: "Amendement", gestartOp: "2026-11-01" }), 
 // een gewijzigde motie zonder eigen vergadering: die van de motie die ze vervangt (ook als die alleen bij de Kamer staat)
 {
   const org = { ...motie, nummer: "M0", volgnummer: 1855, dossiers: [{ nummer: 21501, toevoeging: "32" }], ingediendBij: { Nummer: "A9", tkLink: "https://x" } };
-  const gew = { ...org, nummer: "M2", gestartOp: "2026-12-08", volgnummer: 1861, ingediendBij: null, onderwerp: "Gewijzigde motie van het lid X over Y (t.v.v. 21501-32-1855)" };
+  const gew = { ...org, nummer: "M2", gestartOp: "2026-12-08", volgnummer: 1861, ingediendBij: null, onderwerp: "Gewijzigde motie van het lid X over Y (t.v.v. 21501-32-1855)", vervangt: "M0" };
   is(R.maak({ zaken: [org, gew], activiteiten: [], stemmingen: {} }).ingediendBij(gew)?.act?.Nummer, "A9", "gewijzigde motie: vergadering van het origineel");
+  // de motielijst van een vergadering: alleen de nieuwste versie, ook als alleen het origineel aan de vergadering hangt
+  const oud = { ...motie, nummer: "M0", uitslag: "vervangen" }, nieuw = { ...motie, nummer: "M2", gestartOp: "2026-12-08", uitslag: "aangenomen", vervangt: "M0" };
+  is(R.maak({ zaken: [nieuw, oud], activiteiten: [debat], stemmingen: {} }).motiesBij(["A1"]).map((z) => z.nummer), ["M2"], "motielijst: nieuwste versie");
+  const later = { ...debat, Nummer: "A2", Datum: "2026-12-08T10:00:00+01:00" }, r = R.maak({ zaken: [{ ...nieuw, ingediendBij: later }, oud], activiteiten: [debat, later], stemmingen: {} });
+  is(["A1", "A2"].map((a) => r.motiesBij([a]).map((z) => z.nummer)), [["M0"], ["M2"]], "motielijst: bij een later debat gewijzigd, dan blijft de oude bij het eerste debat");
 }
 // waar de Kamer zelf zegt dat de motie is ingediend gaat voor de datum; staat die vergadering niet op de site, dan haar eigen gegevens
 const extern = { Nummer: "A9", Soort: "Wetgevingsoverleg", Onderwerp: "Begroting", Datum: "2026-11-10T10:00:00+01:00", tkLink: "https://x" };
@@ -167,6 +172,7 @@ is(bij({ ...motie, gestartOp: "2026-12-01" }, [debat]), null, "niets bekend");
   const kort = (l) => l.map((i) => `${i.soort} ${i.vergadering?.a.Nummer || i.zaak?.nummer || i.stuk?.id || i.verzoek?.id || i.doc.id}`);
   is(kort(r.geschiedenis("2026-12-10", { keuze: ["water"] })), ["Verzoek V1", "Stuk D1", "Wetstemming W1", "Vergadering A1", "Vergadering A2", "Wetgeving W1", "Achtergrond k26", "Achtergrond k25"], "tijdlijn van een thema");
   is(kort(r.geschiedenis("2026-12-10", { nr: "37020-XIV" })), ["Stuk D1", "Vergadering A1"], "tijdlijn van een dossier: met toevoeging");
+  is(kort(r.netBinnen("2026-12-10", ["water"])), ["Stuk D1", "Wetstemming W1", "Wetgeving W1"], "netBinnen: ook de stemming over een wetsvoorstel");
 }
 // Agenda: opeenvolgende lege weken in hetzelfde reces zijn één kop; een week met items of buiten het reces niet
 {

@@ -1405,7 +1405,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "natuur-stikstof-landbouw",
@@ -1936,7 +1936,8 @@
    "Datum": "2026-12-17T10:16:00+01:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A09593"
   },
-  "vervolg": []
+  "vervolg": [],
+  "vervangt": "2026Z28965"
  },
  {
   "id": "fb225b61-c6b1-469c-be63-4f24a3a32350",
@@ -2164,7 +2165,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "natuur-stikstof-landbouw",
@@ -2899,7 +2900,8 @@
    "Onderwerp": "Wijziging van de Omgevingswet (spoedwet vervangen omgevingswaarden stikstofdepositie door omgevingswaarden stikstofemissie) (37052) (antwoord 1e termijn en rest)",
    "Datum": "2026-12-17T10:16:00+01:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A09593"
-  }
+  },
+  "vervangt": "2026Z28978"
  },
  {
   "id": "f9dc1fbe-b483-4644-9f4e-80f070883165",
@@ -3345,7 +3347,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "natuur-stikstof-landbouw",
@@ -4228,7 +4230,8 @@
   "volgnummer": 781,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z28942&did=2026D67378",
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z28942",
-  "ingediendBij": null
+  "ingediendBij": null,
+  "vervangt": "2026Z27188"
  },
  {
   "id": "29472534-9c1f-45b8-b66d-d80c17249a55",
@@ -4553,7 +4556,8 @@
    "Onderwerp": "Wijziging van de Omgevingswet (spoedwet vervangen omgevingswaarden stikstofdepositie door omgevingswaarden stikstofemissie) (37052) (antwoord 1e termijn en rest)",
    "Datum": "2026-12-17T10:16:00+01:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A09593"
-  }
+  },
+  "vervangt": "2026Z28992"
  },
  {
   "id": "4a2a747b-48af-474a-b4f3-e03e1edcc557",
@@ -6780,7 +6784,8 @@
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z28506&did=2026D66161",
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z28506",
   "ingediendBij": null,
-  "vervolg": []
+  "vervolg": [],
+  "vervangt": "2026Z24224"
  },
  {
   "id": "8329a4b6-c75d-426f-bd20-058db3f5f834",
@@ -7027,7 +7032,8 @@
    "Datum": "2026-12-10T11:05:00+01:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A08121"
   },
-  "vervolg": []
+  "vervolg": [],
+  "vervangt": "2026Z28200"
  },
  {
   "id": "aa0d125c-23b1-420d-af9c-16c2a536a439",
@@ -9510,7 +9516,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "financien",
@@ -12037,7 +12043,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "aangehouden",
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "klimaat-energie"
@@ -12048,7 +12054,8 @@
   "volgnummer": 760,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z27188&did=2026D63071",
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z27188",
-  "ingediendBij": null
+  "ingediendBij": null,
+  "vervangt": "2026Z22984"
  },
  {
   "id": "62db0f62-475d-491e-b523-80aefeae68ab",
@@ -12199,7 +12206,8 @@
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z27604&did=2026D63957",
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z27604",
   "ingediendBij": null,
-  "vervolg": []
+  "vervolg": [],
+  "vervangt": "2026Z25620"
  },
  {
   "id": "285afcb3-995a-4fc7-aaa3-ae079afb5a41",
@@ -12564,7 +12572,8 @@
    "Datum": "2026-12-03T15:30:00+01:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A08909"
   },
-  "vervolg": []
+  "vervolg": [],
+  "vervangt": "2026Z27338"
  },
  {
   "id": "6f6a4065-3744-4713-90ae-001df723e81c",
@@ -16479,7 +16488,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "klimaat-energie"
@@ -17581,7 +17590,8 @@
    "Datum": "2026-11-24T16:30:00+01:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A08674"
   },
-  "vervolg": []
+  "vervolg": [],
+  "vervangt": "2026Z26133"
  },
  {
   "id": "8639b60a-8f01-4f41-a47f-6aea685b63cd",
@@ -17643,7 +17653,8 @@
    "Onderwerp": "Begroting Landbouw, Visserij, Voedselzekerheid en Natuur (voortzetting)",
    "Datum": "2026-11-26T15:30:00+01:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A08637"
-  }
+  },
+  "vervangt": "2026Z26554"
  },
  {
   "id": "a04447c3-5185-447a-af6f-d9c166f11b76",
@@ -17805,7 +17816,8 @@
    "Onderwerp": "Begroting Landbouw, Visserij, Voedselzekerheid en Natuur (voortzetting)",
    "Datum": "2026-11-26T15:30:00+01:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A08637"
-  }
+  },
+  "vervangt": "2026Z26547"
  },
  {
   "id": "2623e258-d89d-44c0-9079-e83ddaa4a17d",
@@ -19224,7 +19236,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "aangehouden",
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "natuur-stikstof-landbouw"
@@ -20380,7 +20392,8 @@
    "Datum": "2026-11-25T10:15:00+01:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A07457"
   },
-  "vervolg": []
+  "vervolg": [],
+  "vervangt": "2026Z26164"
  },
  {
   "id": "37866715-cbd5-4308-b9dd-98b2200c289d",
@@ -20598,7 +20611,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "water-adaptatie"
@@ -22055,7 +22068,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "klimaat-energie"
@@ -24946,7 +24959,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "aangehouden",
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "water-adaptatie"
@@ -25943,7 +25956,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "aangehouden",
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "klimaat-energie"
@@ -36350,7 +36363,8 @@
     "titel": "Antwoorden op vragen commissie over o.a. geannoteerde agenda Landbouw- en Visserijraad 23 en 24 november 2026 (Kamerstuk 21501-32-1859)",
     "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z25482&did=2026D58915"
    }
-  ]
+  ],
+  "vervangt": "2026Z24247"
  },
  {
   "id": "578d49a4-7c7f-450a-85fe-b3525e461838",
@@ -36548,7 +36562,8 @@
    "Datum": "2026-11-05T16:00:00+01:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A07995"
   },
-  "vervolg": []
+  "vervolg": [],
+  "vervangt": "2026Z24250"
  },
  {
   "id": "b3a5905a-24d3-4095-aab9-cb11aa4f1a1c",
@@ -36716,7 +36731,8 @@
    "Datum": "2026-11-05T16:00:00+01:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A07995"
   },
-  "vervolg": []
+  "vervolg": [],
+  "vervangt": "2026Z24244"
  },
  {
   "id": "b4218889-7697-489f-b347-e45089452fbd",
@@ -36894,7 +36910,8 @@
    "Datum": "2026-11-05T16:00:00+01:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A07995"
   },
-  "vervolg": []
+  "vervolg": [],
+  "vervangt": "2026Z24238"
  },
  {
   "id": "c04c623e-8ed7-4b42-bfca-03411554de1a",
@@ -37057,7 +37074,8 @@
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z24130",
   "zoekterm": "PFAS",
   "ingediendBij": null,
-  "vervolg": []
+  "vervolg": [],
+  "vervangt": "2026Z23547"
  },
  {
   "id": "9d2f7314-a5a1-4aaa-bfcd-06a1141de6a1",
@@ -46597,7 +46615,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "klimaat-energie"
@@ -46657,7 +46675,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "klimaat-energie"
@@ -46887,7 +46905,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "aangehouden",
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "klimaat-energie"
@@ -46957,7 +46975,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "aangehouden",
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "klimaat-energie"
@@ -47938,7 +47956,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "aangehouden",
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "klimaat-energie"
@@ -50276,7 +50294,8 @@
   "volgnummer": 761,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z23332&did=2026D53808",
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z23332",
-  "ingediendBij": null
+  "ingediendBij": null,
+  "vervangt": "2026Z21696"
  },
  {
   "id": "3b8329c2-1057-4e52-90f6-193eb6396c98",
@@ -50790,7 +50809,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "aangehouden",
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "circulair-vervuiling"
@@ -53751,7 +53770,8 @@
    "Datum": "2026-10-12T10:00:00+02:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A04255"
   },
-  "vervolg": []
+  "vervolg": [],
+  "vervangt": "2026Z21958"
  },
  {
   "id": "44cdc839-ff61-4af4-a622-33c006a84a42",
@@ -53878,7 +53898,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "aangehouden",
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "klimaat-energie"
@@ -56957,7 +56977,8 @@
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z21917&did=2026D50446",
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z21917",
   "ingediendBij": null,
-  "vervolg": []
+  "vervolg": [],
+  "vervangt": "2026Z20427"
  },
  {
   "id": "3eadf6e0-a727-45b0-97b8-d934fb301972",
@@ -57284,7 +57305,8 @@
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z22029&did=2026D50742",
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z22029",
   "ingediendBij": null,
-  "vervolg": []
+  "vervolg": [],
+  "vervangt": "2026Z18438"
  },
  {
   "id": "53ab62bd-b316-4cbc-8a97-c8338f491395",
@@ -59884,7 +59906,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "natuur-stikstof-landbouw"
@@ -61502,7 +61524,8 @@
    "Datum": "2026-10-07T13:05:00+02:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A07374"
   },
-  "vervolg": []
+  "vervolg": [],
+  "vervangt": "2026Z21382"
  },
  {
   "id": "f36f9d94-1bf4-4e81-9918-006dcb2a80ce",
@@ -62079,7 +62102,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "aangehouden",
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "circulair-vervuiling",
@@ -64562,7 +64585,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "klimaat-energie"
@@ -64755,7 +64778,8 @@
     "titel": "Moties en toezeggingen Soedan",
     "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z25858&did=2026D59861"
    }
-  ]
+  ],
+  "vervangt": "2026Z20866"
  },
  {
   "id": "27881a1d-549f-485c-8efc-1d7457a53395",
@@ -64925,7 +64949,8 @@
     "titel": "Voortgang Groen in en om de stad 2026 (GIOS)",
     "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z29023&did=2026D67574"
    }
-  ]
+  ],
+  "vervangt": "2026Z20434"
  },
  {
   "id": "77ee93e7-6df3-40f2-b0f6-bd4e53a8395c",
@@ -65088,7 +65113,8 @@
    "Datum": "2026-09-29T16:50:00+02:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A06333"
   },
-  "vervolg": []
+  "vervolg": [],
+  "vervangt": "2026Z20437"
  },
  {
   "id": "e202c232-f87a-4bcc-9e9f-4131f23e55ab",
@@ -65263,7 +65289,8 @@
     "titel": "Verzamelbrief vastgoed en leefomgeving",
     "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z27005&did=2026D62552"
    }
-  ]
+  ],
+  "vervangt": "2026Z20836"
  },
  {
   "id": "ee50aeea-498e-4581-817b-10b5c12a5569",
@@ -67021,7 +67048,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "water-adaptatie"
@@ -67765,7 +67792,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "water-adaptatie"
@@ -68311,7 +68338,8 @@
     "titel": "Uitvoering ETS2 opt-in glastuinbouw",
     "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z26693&did=2026D61806"
    }
-  ]
+  ],
+  "vervangt": "2026Z19443"
  },
  {
   "id": "42fc3f99-318d-42a3-be23-226572b20f05",
@@ -70503,7 +70531,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "aangehouden",
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "natuur-stikstof-landbouw"
@@ -70964,7 +70992,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "natuur-stikstof-landbouw"
@@ -71082,7 +71110,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "aangehouden",
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "natuur-stikstof-landbouw"
@@ -78549,7 +78577,8 @@
   "volgnummer": 481,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z19479&did=2026D45178",
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z19479",
-  "ingediendBij": null
+  "ingediendBij": null,
+  "vervangt": "2026Z15325"
  },
  {
   "id": "ec98618b-9137-47f9-a4d4-531256e279e9",
@@ -78712,7 +78741,8 @@
    "Datum": "2026-09-09T17:55:00+02:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A03365"
   },
-  "vervolg": []
+  "vervolg": [],
+  "vervangt": "2026Z18488"
  },
  {
   "id": "420b2fd0-fa31-4cab-96ea-60968ba29620",
@@ -82364,7 +82394,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "klimaat-energie"
@@ -86421,7 +86451,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "aangehouden",
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "natuur-stikstof-landbouw"
@@ -87165,7 +87195,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "klimaat-energie"
@@ -97519,7 +97549,8 @@
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z15371&did=2026D34533",
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z15371",
   "ingediendBij": null,
-  "vervolg": []
+  "vervolg": [],
+  "vervangt": "2026Z12520"
  },
  {
   "id": "6e8c28b5-aa5e-4be8-ab10-27cad15c5da6",
@@ -97700,7 +97731,8 @@
   "volgnummer": 511,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z15261&did=2026D34242",
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z15261",
-  "ingediendBij": null
+  "ingediendBij": null,
+  "vervangt": "2026Z13252"
  },
  {
   "id": "64f0af54-cbe0-4495-9d3b-1c2cd2bb3927",
@@ -98209,7 +98241,8 @@
     "titel": "Nota Ruimte: Nederland wordt niet groter, wel ruimer",
     "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z25082&did=2026D57925"
    }
-  ]
+  ],
+  "vervangt": "2026Z14557"
  },
  {
   "id": "841c5511-2ea2-4946-87a7-33e251f70e9f",
@@ -102208,7 +102241,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "aangehouden",
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "natuur-stikstof-landbouw"
@@ -105512,7 +105545,8 @@
    "Datum": "2026-06-25T10:16:00+02:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A05044"
   },
-  "vervolg": []
+  "vervolg": [],
+  "vervangt": "2026Z14552"
  },
  {
   "id": "c6109f11-30cc-459d-bce3-4e20abeae2f2",
@@ -105674,7 +105708,8 @@
    "Onderwerp": "Tweeminutendebat Ruimtelijke Ordening (CD 11/6)",
    "Datum": "2026-06-25T10:16:00+02:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A05044"
-  }
+  },
+  "vervangt": "2026Z14541"
  },
  {
   "id": "cda4ce1e-a492-455c-9fa1-145a8564008a",
@@ -107014,7 +107049,8 @@
   "volgnummer": 132,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z14411&did=2026D32258",
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z14411",
-  "ingediendBij": null
+  "ingediendBij": null,
+  "vervangt": "2025Z20506"
  },
  {
   "id": "f833afb7-09a8-4d3a-92e9-3b842b5b946d",
@@ -115378,7 +115414,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "ruimte-mobiliteit"
@@ -115443,7 +115479,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "ruimte-mobiliteit"
@@ -117134,7 +117170,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "aangehouden",
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "ruimte-mobiliteit"
@@ -118228,7 +118264,8 @@
    "Datum": "2026-06-16T16:40:00+02:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A04798"
   },
-  "vervolg": []
+  "vervolg": [],
+  "vervangt": "2026Z13272"
  },
  {
   "id": "89b5d62f-df6c-4e66-994a-cd3d74e88269",
@@ -118391,7 +118428,8 @@
    "Datum": "2026-06-16T16:40:00+02:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A04798"
   },
-  "vervolg": []
+  "vervolg": [],
+  "vervangt": "2026Z13262"
  },
  {
   "id": "fa0e6514-1b10-4b9b-afec-2a562ae86271",
@@ -118558,7 +118596,8 @@
    "Onderwerp": "Tweeminutendebat Voortgang bedrijfsgerichte doelsturing (30252-209)",
    "Datum": "2026-06-18T19:20:00+02:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A04501"
-  }
+  },
+  "vervangt": "2026Z13778"
  },
  {
   "id": "290f7c71-edc1-45a3-b3fc-913d36c7f48b",
@@ -118725,7 +118764,8 @@
    "Onderwerp": "Tweeminutendebat Externe veiligheid (CD 10/6)",
    "Datum": "2026-06-17T20:25:00+02:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A04955"
-  }
+  },
+  "vervangt": "2026Z13562"
  },
  {
   "id": "d4b75c6b-3bcb-40b6-aad1-bb10c2fb6eaa",
@@ -118888,7 +118928,8 @@
    "Datum": "2026-06-17T20:00:00+02:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A04107"
   },
-  "vervolg": []
+  "vervolg": [],
+  "vervangt": "2026Z13556"
  },
  {
   "id": "d335183f-f5c0-4d15-8b7d-eb3b5ba711bf",
@@ -121109,7 +121150,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "natuur-stikstof-landbouw"
@@ -123223,7 +123264,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "circulair-vervuiling"
@@ -125833,7 +125874,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "circulair-vervuiling"
@@ -126629,7 +126670,8 @@
    "Datum": "2026-06-16T17:30:00+02:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A03830"
   },
-  "vervolg": []
+  "vervolg": [],
+  "vervangt": "2026Z13302"
  },
  {
   "id": "9ff1215b-8603-482e-a9af-abc7d8d88d34",
@@ -126969,7 +127011,8 @@
    "Datum": "2026-06-09T18:30:00+02:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A04318"
   },
-  "vervolg": []
+  "vervolg": [],
+  "vervangt": "2026Z12527"
  },
  {
   "id": "6a120614-054d-4684-a902-bcdee5c6bf2a",
@@ -127131,7 +127174,8 @@
    "Onderwerp": "Wijziging van de Kernenergiewet ten behoeve van bedrijfsduurverlenging van kerncentrale Borssele (36847) antwoord 1e termijn + rest",
    "Datum": "2026-06-09T18:30:00+02:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A04318"
-  }
+  },
+  "vervangt": "2026Z12519"
  },
  {
   "id": "babc6bf7-f4a8-477c-bc7c-0374dc282c0a",
@@ -128284,7 +128328,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "natuur-stikstof-landbouw"
@@ -128371,7 +128415,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "aangehouden",
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "natuur-stikstof-landbouw"
@@ -129045,7 +129089,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "natuur-stikstof-landbouw"
@@ -129994,7 +130038,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "natuur-stikstof-landbouw",
@@ -131766,7 +131810,8 @@
    "Onderwerp": "Gewasbeschermingsmiddelen",
    "Datum": "2026-06-11T10:00:00+02:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A00694"
-  }
+  },
+  "vervangt": "2026Z12800"
  },
  {
   "id": "64dd603b-d35e-4915-9c8d-1867fba1f10e",
@@ -132468,7 +132513,8 @@
     "titel": "Stand van zaken gewasbescherming",
     "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z21059&did=2026D48563"
    }
-  ]
+  ],
+  "vervangt": "2026Z12803"
  },
  {
   "id": "174463d3-37be-40f0-bc83-286f6db47163",
@@ -133183,7 +133229,8 @@
    "Onderwerp": "Gewasbeschermingsmiddelen",
    "Datum": "2026-06-11T10:00:00+02:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A00694"
-  }
+  },
+  "vervangt": "2026Z12801"
  },
  {
   "id": "c1892865-9540-4b69-9905-91cf78473d0b",
@@ -133221,7 +133268,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "natuur-stikstof-landbouw"
@@ -133276,7 +133323,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "natuur-stikstof-landbouw"
@@ -133500,7 +133547,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "natuur-stikstof-landbouw"
@@ -134954,7 +135001,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "aangehouden",
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "klimaat-energie"
@@ -135184,7 +135231,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "klimaat-energie"
@@ -135239,7 +135286,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "klimaat-energie"
@@ -135939,7 +135986,8 @@
    "Datum": "2026-06-03T20:50:00+02:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A01875"
   },
-  "vervolg": []
+  "vervolg": [],
+  "vervangt": "2026Z11937"
  },
  {
   "id": "4cab5a90-eb13-47f8-a827-6fc3f5724a76",
@@ -136126,7 +136174,8 @@
     "titel": "Beantwoording vragen commissie over het Nationaal Plan Energiesysteem Actualisatie 2026 (bijlage bij Prinsjesdagbrief Klimaat en Energie) (Kamerstuk 32813-1576)",
     "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z22742&did=2026D52393"
    }
-  ]
+  ],
+  "vervangt": "2026Z11967"
  },
  {
   "id": "1c5167ae-4623-4901-81a8-7753e65bd38c",
@@ -136289,7 +136338,8 @@
    "Datum": "2026-06-03T21:50:00+02:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A03355"
   },
-  "vervolg": []
+  "vervolg": [],
+  "vervangt": "2026Z11972"
  },
  {
   "id": "c4db82f6-f706-4450-8e6e-dbade04a18c2",
@@ -136458,7 +136508,8 @@
    "Datum": "2026-06-03T21:50:00+02:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A03355"
   },
-  "vervolg": []
+  "vervolg": [],
+  "vervangt": "2026Z11975"
  },
  {
   "id": "051f790d-9b5e-4c97-87d5-f4e156481b9b",
@@ -136639,7 +136690,8 @@
     "titel": "Antwoorden op vragen commissie over o.a. voortgang implementatie Asbestrichtlijn (Kamerstuk 25834-203)",
     "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z27565&did=2026D63875"
    }
-  ]
+  ],
+  "vervangt": "2026Z11155"
  },
  {
   "id": "6d390e67-e18c-4719-b90d-1dbdf147d7c6",
@@ -139842,7 +139894,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "klimaat-energie"
@@ -139902,7 +139954,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "klimaat-energie",
@@ -142577,7 +142629,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "klimaat-energie"
@@ -145135,7 +145187,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "klimaat-energie"
@@ -146965,7 +147017,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "aangehouden",
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "ruimte-mobiliteit"
@@ -151847,7 +151899,8 @@
    "Datum": "2026-05-12T19:45:00+02:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A02767"
   },
-  "vervolg": []
+  "vervolg": [],
+  "vervangt": "2026Z09689"
  },
  {
   "id": "3fbe3924-d62a-4e72-ba64-d16fd0f65d39",
@@ -153055,7 +153108,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "water-adaptatie"
@@ -159369,7 +159422,8 @@
    "Datum": "2026-04-22T11:10:00+02:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A02996"
   },
-  "vervolg": []
+  "vervolg": [],
+  "vervangt": "2026Z08801"
  },
  {
   "id": "4d14390d-551a-46bb-8648-8c3172dfd81b",
@@ -164364,7 +164418,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "klimaat-energie"
@@ -165237,7 +165291,8 @@
     "titel": "Nota Ruimte: Nederland wordt niet groter, wel ruimer",
     "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z25082&did=2026D57925"
    }
-  ]
+  ],
+  "vervangt": "2026Z06507"
  },
  {
   "id": "821af990-e2bc-40ad-9b07-f488349b76db",
@@ -165412,7 +165467,8 @@
     "titel": "Stand van zaken Herstel Groningen",
     "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z09572&did=2026D21591"
    }
-  ]
+  ],
+  "vervangt": "2026Z07398"
  },
  {
   "id": "d132158c-424a-4494-82da-f69e610854fd",
@@ -165587,7 +165643,8 @@
     "titel": "Kabinetsreactie op de Staat van Groningen en Noord-Drenthe (SvGND)",
     "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z16088&did=2026D36392"
    }
-  ]
+  ],
+  "vervangt": "2026Z07395"
  },
  {
   "id": "3c5f4f8f-c673-4350-8ff0-986dfd7b6a77",
@@ -165795,7 +165852,8 @@
    "Onderwerp": "Debat over de intentieverklaring met Tata Steel",
    "Datum": "2026-04-07T17:20:00+02:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2025A07367"
-  }
+  },
+  "vervangt": "2026Z07232"
  },
  {
   "id": "1cfe1e40-be6d-46ca-9df2-31d5b599e55f",
@@ -170550,7 +170608,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "klimaat-energie"
@@ -170829,7 +170887,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "klimaat-energie"
@@ -175792,7 +175850,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "circulair-vervuiling"
@@ -176333,7 +176391,8 @@
    "Onderwerp": "Ontwerp-Nota Ruimte",
    "Datum": "2026-03-30T14:00:00+02:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A02026"
-  }
+  },
+  "vervangt": "2026Z06529"
  },
  {
   "id": "850ef96c-cf1b-4556-a20c-b4b48a339540",
@@ -176505,7 +176564,8 @@
    "Onderwerp": "Ontwerp-Nota Ruimte",
    "Datum": "2026-03-30T14:00:00+02:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A02026"
-  }
+  },
+  "vervangt": "2026Z06519"
  },
  {
   "id": "a2eacb92-127a-4011-b7f2-02d3bdeb8f3b",
@@ -180090,7 +180150,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "ruimte-mobiliteit"
@@ -182672,7 +182732,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "ruimte-mobiliteit"
@@ -183566,7 +183626,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "aangehouden",
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "ruimte-mobiliteit"
@@ -187328,7 +187388,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "klimaat-energie"
@@ -187515,7 +187575,8 @@
     "titel": "Diverse visserijonderwerpen",
     "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z13022&did=2026D29380"
    }
-  ]
+  ],
+  "vervangt": "2026Z06224"
  },
  {
   "id": "09ddccb4-0797-4b65-8430-5de71dd221fb",
@@ -192276,7 +192337,8 @@
    "Datum": "2026-03-17T17:00:00+01:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A01631"
   },
-  "vervolg": []
+  "vervolg": [],
+  "vervangt": "2026Z05324"
  },
  {
   "id": "ae8f6217-6693-4574-9e0b-53ceeffacb99",
@@ -192440,7 +192502,8 @@
    "Datum": "2026-03-19T10:16:00+01:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A01912"
   },
-  "vervolg": []
+  "vervolg": [],
+  "vervangt": "2026Z05487"
  },
  {
   "id": "f590676c-bcb0-4784-aca2-28145a795ce6",
@@ -192623,7 +192686,8 @@
    "Datum": "2026-03-19T10:16:00+01:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A01912"
   },
-  "vervolg": []
+  "vervolg": [],
+  "vervangt": "2026Z05505"
  },
  {
   "id": "fd66b7e7-5ebd-49d6-af66-ea4e745a8a24",
@@ -192692,7 +192756,8 @@
    "Onderwerp": "Begroting Landbouw, Visserij, Voedselzekerheid en Natuur (36800-XIV) antwoord 1e termijn + rest",
    "Datum": "2026-03-19T10:16:00+01:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A01912"
-  }
+  },
+  "vervangt": "2026Z05516"
  },
  {
   "id": "3615575f-562f-45d8-8753-73952ce1bfe8",
@@ -193050,7 +193115,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "natuur-stikstof-landbouw"
@@ -195246,7 +195311,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "natuur-stikstof-landbouw"
@@ -195493,7 +195558,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "circulair-vervuiling"
@@ -197999,7 +198064,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "natuur-stikstof-landbouw"
@@ -199303,7 +199368,8 @@
     "titel": "Kabinetsaanpak van de situatie rond afvalverwerker Selibon op Bonaire",
     "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z10965&did=2026D24881"
    }
-  ]
+  ],
+  "vervangt": "2026Z04200"
  },
  {
   "id": "11fa5dac-5a37-4206-a46f-7a3562140124",
@@ -201506,7 +201572,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "aangehouden",
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "circulair-vervuiling"
@@ -202098,7 +202164,8 @@
     "titel": "Reactie op de gewijzigde motie van het lid Flach c.s. over bezien wat nationaal op korte termijn gedaan kan worden om onnodige CBAM-kosten te vermijden (t.v.v. Kamerstuk 36800-XXIII-43) (KAmerstuk 36800-XXIII-55)",
     "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z15078&did=2026D33940"
    }
-  ]
+  ],
+  "vervangt": "2026Z03132"
  },
  {
   "id": "4028c7fa-07e9-4a23-a158-7dbd67a3645a",
@@ -202265,7 +202332,8 @@
    "Onderwerp": "Begroting Klimaat en Groene Groei (36800-XXIII) (antwoord 1e termijn + rest)",
    "Datum": "2026-02-12T10:25:00+01:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A01221"
-  }
+  },
+  "vervangt": "2026Z03142"
  },
  {
   "id": "898d13ac-d3d0-4c19-8066-d5d3928113b8",
@@ -202448,7 +202516,8 @@
    "Datum": "2026-02-12T10:25:00+01:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A01221"
   },
-  "vervolg": []
+  "vervolg": [],
+  "vervangt": "2026Z03106"
  },
  {
   "id": "da3ee04a-3bae-4ef8-97a6-e283c789a51c",
@@ -202628,7 +202697,8 @@
     "titel": "Actuele ontwikkelingen Diepe Ondergrond",
     "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z11279&did=2026D25646"
    }
-  ]
+  ],
+  "vervangt": "2026Z03129"
  },
  {
   "id": "faa3fab7-0c07-4587-b19a-33cbf38ff1b4",
@@ -202801,7 +202871,8 @@
    "Datum": "2026-02-09T10:00:00+01:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2025A06438"
   },
-  "vervolg": []
+  "vervolg": [],
+  "vervangt": "2026Z02734"
  },
  {
   "id": "81a55b8e-7413-47ec-89ba-94020173f6a3",
@@ -205061,7 +205132,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "klimaat-energie"
@@ -207445,7 +207516,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "klimaat-energie"
@@ -207859,7 +207930,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "klimaat-energie"
@@ -208142,7 +208213,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "klimaat-energie"
@@ -210692,7 +210763,8 @@
     "titel": "Voortgang Kaderrichtlijn Water",
     "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z13961&did=2026D31314"
    }
-  ]
+  ],
+  "vervangt": "2026Z02101"
  },
  {
   "id": "f3476df2-a327-4ce0-bd48-43b289b81604",
@@ -214748,7 +214820,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "klimaat-energie"
@@ -215247,7 +215319,8 @@
     "titel": "Reactie op de tussenrapportage van de rapporteur 'Herziening Kaderrichtlijn Water in verband met het RESourceEU actieplan' en inzet met betrekking tot de herziening van de Kaderrichtlijn Water",
     "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z11482&did=2026D26166"
    }
-  ]
+  ],
+  "vervangt": "2026Z02097"
  },
  {
   "id": "98be2181-4277-4d68-a0f3-8c181e204a72",
@@ -215285,7 +215358,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "water-adaptatie"
@@ -215346,7 +215419,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "water-adaptatie"
@@ -215992,7 +216065,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "water-adaptatie"
@@ -216578,7 +216651,8 @@
     "titel": "Moties en toezeggingen naar aanleiding van het commissiedebat Water van 25 juni 2026",
     "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z21269&did=2026D49131"
    }
-  ]
+  ],
+  "vervangt": "2026Z02117"
  },
  {
   "id": "510ee9a8-c62e-49df-ae98-846b5b761c6e",
@@ -225841,7 +225915,8 @@
    "Datum": "2026-01-13T16:35:00+01:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2025A07394"
   },
-  "vervolg": []
+  "vervolg": [],
+  "vervangt": "2026Z00404"
  },
  {
   "id": "a7aed52f-e9c2-4c85-a6ee-2ffb4d973047",
@@ -227233,7 +227308,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "klimaat-energie",
@@ -228952,7 +229027,8 @@
     "titel": "Antwoorden op vragen commissie over fiche: Mededeling EU-strategie voor de veehouderij (Kamerstuk 22112-4440)",
     "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z24362&did=2026D56285"
    }
-  ]
+  ],
+  "vervangt": "2025Z22373"
  },
  {
   "id": "37bd1540-5701-48ae-9182-4d818d6a4d6e",
@@ -233090,7 +233166,8 @@
   "volgnummer": 9,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2025Z22509&did=2025D53419",
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2025Z22509",
-  "ingediendBij": null
+  "ingediendBij": null,
+  "vervangt": "2025Z22336"
  },
  {
   "id": "dd11796e-1135-4ea7-b89d-f298bc1079f1",
@@ -233978,7 +234055,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "natuur-stikstof-landbouw"
@@ -234033,7 +234110,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "klimaat-energie"
@@ -234266,7 +234343,8 @@
     "titel": "Aanpak uitheemse rivierkreeften",
     "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z15808&did=2026D35510"
    }
-  ]
+  ],
+  "vervangt": "2025Z21580"
  },
  {
   "id": "eabf3bcb-0f8c-4727-8f9e-abd09c69d631",
@@ -234851,7 +234929,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "klimaat-energie"
@@ -235050,7 +235128,8 @@
     "titel": "Antwoorden op vragen commissie o.a. de geannoteerde Agenda Informele bijeenkomst van Milieuministers van 23 en 24 juli 2026",
     "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z16450&did=2026D37311"
    }
-  ]
+  ],
+  "vervangt": "2025Z21604"
  },
  {
   "id": "4b36c9c7-8db6-4e04-8628-587cbeafb619",
@@ -235854,7 +235933,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "water-adaptatie"
@@ -238334,7 +238413,8 @@
    "Onderwerp": "Incidentele suppletoire begroting inzake Ternaard  (Kamerstuk 36861)",
    "Datum": "2025-12-08T16:30:00+01:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2025A07482"
-  }
+  },
+  "vervangt": "2025Z21448"
  },
  {
   "id": "99e8d0d3-385e-4bc8-908c-3afbff321550",
@@ -239818,7 +239898,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "klimaat-energie"
@@ -240564,7 +240644,8 @@
    "Datum": "2025-11-25T16:35:00+01:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2025A07146"
   },
-  "vervolg": []
+  "vervolg": [],
+  "vervangt": "2025Z20511"
  },
  {
   "id": "499fb65f-598f-4fad-979e-c327e3d9cd4c",
@@ -240728,7 +240809,8 @@
     "titel": "Actualisatie onderzoek naar de beleidseffecten van de differentiatie van het tarief van de vliegbelasting naar aanleiding van de motie van het lid Hoogeveen (Kamerstuk 36812-111)",
     "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z20949&did=2026D48251"
    }
-  ]
+  ],
+  "vervangt": "2025Z20502"
  },
  {
   "id": "1fbea297-d62a-427a-9e71-d2558e70e6d4",
@@ -242568,7 +242650,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "ruimte-mobiliteit"
@@ -243281,7 +243363,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "in behandeling",
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "klimaat-energie"
@@ -246027,7 +246109,7 @@
     "stemmen": []
    }
   ],
-  "uitslag": "aangehouden",
+  "uitslag": "vervangen",
   "stemtelling": null,
   "sectoren": [
    "financien"

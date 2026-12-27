@@ -627,6 +627,15 @@ gelijk(zaken.markeer_vervangen(_ams), 1, "markeer_vervangen: aantal")
 gelijk([(z["nummer"], z["uitslag"], z.get("vervangt")) for z in _ams],
        [("XII-13", "aangenomen", None), ("XXIII-13", "vervangen", None), ("XXIII-20", "in behandeling", "XXIII-13"), ("XXIII-21", "in behandeling", None)],
        "markeer_vervangen: toevoeging telt, ander hoofdstuk niet")
+# gewijzigde moties: "(t.v.v. 36800-XIV-83)"; ook een aangehouden motie is vervangen, een uitslag blijft staan, een amendement met hetzelfde nummer telt niet
+_mo = lambda *a, **k: {**_am(*a, **k), "soort": "Motie"}
+_mos = [_mo("M83", "XIV", 83), _mo("M84", "XIV", 84, uitslag="aangehouden"), _mo("M85", None, 85, uitslag="verworpen"), _am("A83", "XIV", 83),
+        _mo("M90", "XIV", 90, "Gewijzigde motie over x (t.v.v. 36800-XIV-83)", "aangenomen"), _mo("M91", "XIV", 91, "over y (t.v.v. 36800-XIV-84)"),
+        _mo("M92", None, 92, "over z (t.v.v. 36800-85)"), _mo("M93", None, 93, "over q (t.v.v. 36800-83)")]
+gelijk(zaken.markeer_vervangen(_mos), 2, "markeer_vervangen: aantal moties")
+gelijk([(z["nummer"], z["uitslag"], z.get("vervangt")) for z in _mos],
+       [("M83", "vervangen", None), ("M84", "vervangen", None), ("M85", "verworpen", None), ("A83", "in behandeling", None),
+        ("M90", "aangenomen", "M83"), ("M91", "in behandeling", "M84"), ("M92", "in behandeling", "M85"), ("M93", "in behandeling", None)], "markeer_vervangen: moties")
 
 # tekst van moties en amendementen: officiële XML, en uit pdf-regels alleen met herkenbare opbouw
 _xml = b"""<?xml version="1.0"?><kamerstuk><stuk><stuknr>Nr. 5</stuknr><titel>MOTIE</titel><al>De Kamer,</al><al>gehoord de beraadslaging,</al>

@@ -16,8 +16,8 @@ Geldt naast `assets/CLAUDE.md` (kop, tabelpatroon, documentweergave, adressen) e
   De pijlen rechts in de kop schuiven de strook op tot het laatste item in beeld het eerste is (Tobias; `bindKomt()` in `agenda.js`): drie nieuwe per klik, aan het eind zoveel als er nog zijn. Geen pijlen als alles al in beeld is.
   Terug in de browser komt op dezelfde plek uit; een klik op een link begint vooraan. Tab slaat over wat buiten beeld is. Een datum een jaar of verder vooruit krijgt het jaartal.
 - Net binnen (`S.regels.netBinnen(vandaag, slug)` in `regels.js` kiest, groepeert en ordent; `netBinnen()` in `app.js` tekent met `dagLijst()` en `NET_HTML` per soort): de 10 nieuwste items in één chronologische lijst: stukken (`datum`), stemmingen over moties en
-  amendementen (`stemtelling.datum`) en wetgeving (`gestartOp`). Alleen ISO-datums op de dag nauwkeurig en niet in de
-  toekomst; binnen één dag gaat Wetgeving voor Stemming voor Ingediend voor Stuk.
+  amendementen (`stemtelling.datum`) en wetgeving (`gestartOp`, en de stemming in de Tweede Kamer op `stemtelling.datum`, met uitslag en Voor/Tegen; Tobias). Alleen ISO-datums op de dag nauwkeurig en niet in de
+  toekomst; binnen één dag gaat Wetgeving voor de stemming over een wet, dan Stemming, Ingediend, Stuk.
 - Ingediende moties en amendementen zonder stemming (sinds 20 nov 2026): één regel per vergadering (of dag) en soort,
   "19 moties ingediend". Sinds 2 dec 2026 klapt de regel uit (`klapLi()`, `.klapknop`; één luisteraar op `document`) tot de moties zelf
   (`MRAgenda.motieItems()`, links naar hun opengeklapte rij) en een link naar precies die rijen, opengeklapt in de tabel

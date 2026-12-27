@@ -9,7 +9,7 @@
   const { bevatWoorden, kamerstukLabel, motieHref, tkUrl, verwijzing, wetHref } = window.MRTags;
   const { achtergrondData, achtergrondVerwijzing } = window.MRAchtergrond;
   const { bindLijstZoek, hashQuery, kolomPagina, kruimel, lijstZoek, zoekVerder, leegCel, opVolgorde, tagFilter, tagKolom } = window.MRTabel;
-  const { motieDetail } = window.MRMoties;
+  const { motieDetail, stemmingBlok } = window.MRMoties;
   /* ---------- Wetgeving ---------- */
   // Wetsvoorstellen uit de open data van de Kamer (soort Wetgeving of Initiatiefwetgeving in de gevolgde Kamerstukdossiers).
   const wetSoort = (z) => (z.soort === "Initiatiefwetgeving" ? "Initiatiefwetsvoorstel" : "Regering");
@@ -211,6 +211,7 @@
       ${wettenInTitel(z)}
       ${stats}
       <div class="wp-fase">${faseBlok(z)}</div>
+      ${z.stemtelling ? `<div class="wp-fase mstemming"><p class="mtelling">Stemming Tweede Kamer, ${fmtKort(z.stemtelling.datum)}</p>${stemmingBlok(z)}</div>` : ""}
       ${metDeel(mlinks(`${voorstel ? docKnop({ ...voorstel, id: voorstel.document }, "Lees het wetsvoorstel", "") : ""}${adviesKnop(z)}`, extLink(tkUrl(z), "Op tweedekamer.nl"), " wp-links"), wetHref(z), verwijzing(z))}
       <div class="kopbalk procesbalk"><h2>Wetgevingsproces</h2><div class="werkbalk">${lijstZoek("Zoek in het wetgevingsproces", "Zoek in het wetgevingsproces")}</div></div><p id="wtlleeg"></p>
       ${[...jaren].map(([j, ds]) => `<section class="wtl-jaar"><h3 class="tl-weekkop">${j}<span class="muted">Kamerstuk ${esc(nr)} · ${WET_FASEN[S.regels.wetFase(z)]}</span></h3>

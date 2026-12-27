@@ -139,5 +139,5 @@
     return uit;
   }
 
-  window.MRMoties = { motieDef, moties, motieDetail, ingediendNaam };
+  window.MRMoties = { motieDef, moties, motieDetail, stemmingBlok, ingediendNaam };
 })();

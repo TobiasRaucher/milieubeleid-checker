@@ -246,22 +246,28 @@ def breed_zoeken(alle_zaken, sect, wet_dossiers, start, act_sectoren=None):
 
 
 _VERVANGT = re.compile(r"ter vervanging van (?:\w+ )?nr\.? ?(\d+)", re.I)
+# "(t.v.v. 37020-XIV-83)" in het onderwerp van een gewijzigde motie: dossier, toevoeging (kan ontbreken) en volgnummer van het origineel
+TVV = re.compile(r"t\.v\.v\.\s*(\d+)-(?:([A-Za-z0-9]+)-)?(\d+)")
 
 
 def markeer_vervangen(zaken_lijst):
-    """Een amendement 'ter vervanging van nr. 13' vervangt nr. 13 in hetzelfde Kamerstuk, met toevoeging (alle begrotingen zijn 37020).
-    Het nieuwe krijgt `vervangt` (zaaknummer van het oude; de enige plek met deze regel, de site leest het veld); het oude zonder
-    uitslag krijgt 'vervangen': daar komt geen stemming meer over. Geeft het aantal vervangen amendementen terug."""
-    am = [z for z in zaken_lijst if z["soort"] == "Amendement"]
-    per_nr = {(kamerstuk.label(d), z.get("volgnummer")): z for z in am for d in z["dossiers"]}
+    """Een amendement 'ter vervanging van nr. 13' vervangt nr. 13 in hetzelfde Kamerstuk, met toevoeging (alle begrotingen zijn 37020);
+    een motie '(t.v.v. 37020-XIV-83)' noemt het hele nummer. Het nieuwe krijgt `vervangt` (zaaknummer van het oude; de enige plek met deze
+    regel, de site leest het veld); het oude dat nog open of aangehouden is krijgt 'vervangen': daar komt geen stemming meer over.
+    Geeft het aantal vervangen moties en amendementen terug."""
+    per_nr = {(z["soort"], kamerstuk.label(d, z.get("volgnummer"))): z for z in zaken_lijst if z["soort"] in ("Motie", "Amendement") for d in z["dossiers"]}
     n = 0
-    for z in am:
-        m = _VERVANGT.search(z.get("onderwerp") or "")
-        oud = m and next((o for d in z["dossiers"] if (o := per_nr.get((kamerstuk.label(d), int(m[1])))) and o is not z), None)
+    for z in zaken_lijst:
+        regel = {"Motie": TVV, "Amendement": _VERVANGT}.get(z["soort"])
+        m = regel and regel.search(z.get("onderwerp") or "")
+        if not m:
+            continue
+        nrs = ["-".join(filter(None, m.groups()))] if z["soort"] == "Motie" else [kamerstuk.label(d, m[1]) for d in z["dossiers"]]
+        oud = next((o for nr in nrs if (o := per_nr.get((z["soort"], nr))) and o is not z), None)
         if not oud:
             continue
         z["vervangt"] = oud["nummer"]
-        if oud["uitslag"] == "in behandeling":
+        if oud["uitslag"] in ("in behandeling", "aangehouden"):
             oud["uitslag"] = "vervangen"
             n += 1
     return n
@@ -362,10 +368,6 @@ def vervolg(zaken_lijst, batch=15):  # meer geeft HTTP 400
             if z["id"] in rec:
                 z["vervolg"] = kies_vervolg(rec[z["id"]], z["stemtelling"]["datum"])
     log(f"== vervolg: {sum(1 for z in todo if z.get('vervolg'))} van {len(todo)} aangenomen moties met een Kamerbrief na de stemming")
-
-
-# "(t.v.v. 37020-XIV-83)" in het onderwerp van een gewijzigde motie: dossier, toevoeging (kan ontbreken) en volgnummer van het origineel
-TVV = re.compile(r"t\.v\.v\.\s*(\d+)-(?:([A-Za-z0-9]+)-)?(\d+)")
 
 
 def origineel_debat(zaken_lijst):

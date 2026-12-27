@@ -22,7 +22,7 @@ Geldt naast `pipeline/CLAUDE.md` (sectoren, relevantiepoort, alleen wijzigingen)
   tellen alleen samen met een trefwoord.
 - Een wetsvoorstel zonder trefwoord volgen: Kamerstuknummer in `wetgeving.insluiten`; onterecht: in `wetgeving.uitsluiten`.
 
-## Debatten en vervangen amendementen (`zaken.json`, sinds 19 nov 2026)
+## Debatten, vervangen moties en amendementen (`zaken.json`, sinds 19 nov 2026)
 
 - `debatten` bij elk wetsvoorstel (`wet_debatten()`): plenaire debatten, wetgevings- en notaoverleggen met die zaak op de
   agenda, alle datums en commissies (`Nummer`, `Soort`, `Datum`, `Status`, `tkLink`). Voor de fase op Wetgeving; `activiteiten.json`
@@ -37,10 +37,10 @@ Geldt naast `pipeline/CLAUDE.md` (sectoren, relevantiepoort, alleen wijzigingen)
   `activiteiten.json` staan (bv. een wetgevingsoverleg over een begroting). Wat al bekend was, blijft staan; zaken van de laatste
   14 dagen (zonder koppeling 90 dagen) worden opnieuw gevraagd, omdat de Kamer de koppeling soms later legt. `ingediendBij()` in `regels.js` gaat hierop
   vóór de datumregel; met alleen `{tekst}` gebruikt de site de datumregel niet (die ziet alle begrotingen als dossier 37020).
-- Uitslag `vervangen` (`markeer_vervangen()`): een amendement zonder uitslag waarvoor een later amendement "ter vervanging van
-  nr. X" in hetzelfde Kamerstuk (met toevoeging: alle begrotingen zijn 37020) is ingediend. Daar wordt niet meer over gestemd.
-  Het nieuwe amendement krijgt `vervangt` (zaaknummer van het oude, sinds 17 dec 2026); de site leest alleen dat veld (`versies()` in kern.js,
-  `koppeling()` in regels.js) en kent de regel zelf niet.
+- Uitslag `vervangen` (`markeer_vervangen()`): een motie of amendement zonder uitslag of aangehouden, waarvoor een nieuwe versie is ingediend. Daar wordt niet meer over gestemd.
+  Een amendement noemt "ter vervanging van nr. X" in hetzelfde Kamerstuk (met toevoeging: alle begrotingen zijn 37020), een motie het hele nummer "(t.v.v. 37020-XIV-83)".
+  De nieuwe versie krijgt `vervangt` (zaaknummer van de oude); de site leest alleen dat veld (`versies()` in kern.js,
+  `koppeling()` en `ingediendBij()` in regels.js) en kent de regel zelf niet.
 
 ## Kamerstukken per wetsvoorstel (`data/tk/wetstukken.json`, sinds 19 nov 2026)
 

@@ -336,7 +336,7 @@
     Wettekst: ({ bron, x, datum, adres, citaten, ongecorrigeerd }) => (bron === "stuk" ? NET_HTML.Stuk({ stuk: x, datum, adres })
       : bron === "debat" ? feedLi(x.type, datum, feedMeta(esc(x.commissie)) + feedMeta(ongecorrigeerd && "ongecorrigeerd transcript"), x.titel, adres)
       : feedLi(/^(Motie|Amendement)$/.test(x.soort) ? x.soort : "Wetsvoorstel", datum, feedMeta(uitslagPill(/^(Motie|Amendement)$/.test(x.soort) ? x.uitslag : S.regels.wetStatus(x, VANDAAG))) + feedMeta(x.indieners?.length ? indienerKort(x) : "Regering"), /^(Motie|Amendement)$/.test(x.soort) ? onderwerpZin(x) : x.titel || x.onderwerp, adres)).replace(/<\/li>$/, `${citaten}</li>`),
-    // de vier soorten hieronder staan alleen in de tijdlijn (S.regels.geschiedenis)
+    // Vergadering, Verzoek, Achtergrond en Woo staan alleen in de tijdlijn (S.regels.geschiedenis)
     Vergadering: ({ vergadering: i, datum }, slug) => feedLi(i.type, datum, feedMeta(esc(i.commissie)) + feedMeta(i.samHier && "Met samenvatting"), i.titel, `#agenda/${encodeURIComponent(i.id)}${slug ? `?onderwerp=${esc(slug)}` : ""}`),
     Wetstemming: ({ zaak: z, datum }) => feedLi("Wetsvoorstel", datum, feedMeta(uitslagPill(z.uitslag)) + telling(z.stemtelling) + kamerstukMeta(z), z.titel || z.onderwerp, wetHref(z)),
     Verzoek: ({ verzoek: v, datum }, slug) => feedLi("Commissievraag", datum, feedMeta(v.ministeries[0] ? `aan ${minKort(v.ministeries[0])}` : ""), MRTags.verzoekTitel(v), lijstHref("kamervragen", v.id, slug)),
