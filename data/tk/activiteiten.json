@@ -7147,11 +7147,85 @@
     "onderwerp": "Geannoteerde agenda Raad Algemene Zaken 26 januari 2027",
     "noot": "Nog te ontvangen.",
     "stukken": []
+   },
+   {
+    "volgorde": 2,
+    "onderwerp": "EU-toetreding Montenegro - onder voorbehoud sluiten hoofdstukken 23, 24 en 35",
+    "noot": null,
+    "stukken": [
+     {
+      "kamerstuk": "23987-420",
+      "soort": "Brief regering",
+      "datum": "2026-12-11",
+      "onderwerp": "EU-toetreding Montenegro - onder voorbehoud sluiten hoofdstukken 23, 24 en 35",
+      "ondertekenaar": "T.B.W. Berendsen",
+      "functie": "minister van Buitenlandse Zaken",
+      "zaak": "2026Z28363",
+      "document": "2026D65741",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z28363&did=2026D65741"
+     }
+    ]
+   },
+   {
+    "volgorde": 3,
+    "onderwerp": "Kabinetsappreciatie uitbreidingspakket 2026",
+    "noot": null,
+    "stukken": [
+     {
+      "kamerstuk": "23987-418",
+      "soort": "Brief regering",
+      "datum": "2026-12-04",
+      "onderwerp": "Kabinetsappreciatie uitbreidingspakket 2026",
+      "ondertekenaar": "T.B.W. Berendsen",
+      "functie": "minister van Buitenlandse Zaken",
+      "zaak": "2026Z27471",
+      "document": "2026D63632",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z27471&did=2026D63632"
+     }
+    ]
+   },
+   {
+    "volgorde": 4,
+    "onderwerp": "EU-uitbreiding - sluiting hoofdstukken Montenegro en Albanië",
+    "noot": null,
+    "stukken": [
+     {
+      "kamerstuk": "21501-02-3528",
+      "soort": "Brief regering",
+      "datum": "2026-12-04",
+      "onderwerp": "EU-uitbreiding - sluiting hoofdstukken Montenegro en Albanië",
+      "ondertekenaar": "T.B.W. Berendsen",
+      "functie": "minister van Buitenlandse Zaken",
+      "zaak": "2026Z27473",
+      "document": "2026D63636",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z27473&did=2026D63636"
+     }
+    ]
+   },
+   {
+    "volgorde": 5,
+    "onderwerp": "Opvolging toezeggingen, gedaan tijdens het commissiedebat op 26 november 2026, over EU-uitbreiding ",
+    "noot": null,
+    "stukken": [
+     {
+      "kamerstuk": "23987-419",
+      "soort": "Brief regering",
+      "datum": "2026-12-09",
+      "onderwerp": "Opvolging toezeggingen, gedaan tijdens het commissiedebat op 26 november 2026, over EU-uitbreiding ",
+      "ondertekenaar": "T.B.W. Berendsen",
+      "functie": "minister van Buitenlandse Zaken",
+      "zaak": "2026Z27972",
+      "document": "2026D64809",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z27972&did=2026D64809"
+     }
+    ]
    }
   ],
-  "agendaGewijzigd": "2026-10-19",
+  "agendaGewijzigd": "2026-12-28",
   "bewindspersonen": [],
-  "ministeries": [],
+  "ministeries": [
+   "Buitenlandse Zaken"
+  ],
   "voorzitter": {
    "naam": "R.F. van Meetelen",
    "fractie": "PVV"

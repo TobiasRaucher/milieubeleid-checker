@@ -2514,37 +2514,6 @@
   ]
  },
  {
-  "id": "2026D65592",
-  "docId": "02f0dc5b-6eb9-4b61-8244-01949afb57ac",
-  "bestand": "PDF",
-  "soort": "Schriftelijke vragen",
-  "datum": "2026-12-11",
-  "titel": null,
-  "onderwerp": "Nieuwe problemen met de fiscus door verduurzamingsmaatregelen Nij Begun",
-  "zaak": "2026Z28278",
-  "ministerie": "Binnenlandse Zaken en Koninkrijksrelaties",
-  "ondertekenaar": "P.E. Heerma",
-  "functie": "minister van Binnenlandse Zaken en Koninkrijksrelaties",
-  "kamerstuk": null,
-  "dossiers": [],
-  "sectoren": [
-   "klimaat-energie"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/kamervragen/detail?id=2026Z28278&did=2026D65592",
-  "ministeries": [
-   "Binnenlandse Zaken en Koninkrijksrelaties"
-  ],
-  "indieners": [
-   {
-    "naam": "S.M. Beckerman",
-    "fractie": "SP",
-    "relatie": "Eerste ondertekenaar"
-   }
-  ],
-  "publicatie": "kv-tk-2026Z28278",
-  "volledig": true
- },
- {
   "id": "2026D65651",
   "docId": "11b068a7-09c6-4eb0-9d8a-232af1a5a45f",
   "bestand": "DOCX",
@@ -2585,6 +2554,115 @@
     "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65652"
    }
   ]
+ },
+ {
+  "id": "2026D65676",
+  "docId": "6e190bfb-182c-44f1-9ab1-d83c04dae5ea",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-11",
+  "titel": "Wijziging van de Tijdelijke wet Groningen en de Mijnbouwwet in verband met de uitvoering van diverse maatregelen uit de kabinetsreactie op het rapport van de parlementaire enquêtecommissie aardgaswinning Groningen ",
+  "onderwerp": "Reactie op de motie van het lid Clemminck over rapporteren over de toegekende en uitgekeerde schadevergoedingen en over het bedrag dat op de NAM is verhaald (Kamerstuk 36836-46)",
+  "zaak": "2026Z28337",
+  "ministerie": "Binnenlandse Zaken en Koninkrijksrelaties",
+  "ondertekenaar": "P.E. Heerma",
+  "functie": "minister van Binnenlandse Zaken en Koninkrijksrelaties",
+  "kamerstuk": "36836-63",
+  "dossiers": [
+   {
+    "nummer": 36836,
+    "toevoeging": null,
+    "titel": "Wijziging van de Tijdelijke wet Groningen en de Mijnbouwwet in verband met de uitvoering van diverse maatregelen uit de kabinetsreactie op het rapport van de parlementaire enquêtecommissie aardgaswinning Groningen "
+   }
+  ],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28337&did=2026D65676",
+  "bijlagen": [
+   {
+    "id": "2026D65677",
+    "titel": "Beslisnota bij Kamerbrief met reactie op de motie van het lid Clemminck over rapporteren over de toegekende en uitgekeerde schadevergoedingen en over het bedrag dat op de NAM is verhaald (Kamerstuk 36836-46)",
+    "bestand": "PDF",
+    "docId": "31671aab-cc5f-4c05-b089-e2252026ea18",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65677"
+   }
+  ],
+  "besluiten": [
+   {
+    "datum": "2026-12-17",
+    "activiteit": "2026A00241",
+    "commissie": "BiZa",
+    "teksten": [
+     "Agenderen voor het commissiedebat Herstel Groningen op 14 april 2027."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "2026D65663",
+  "docId": "92f50d5c-1260-4b20-a969-e00faca184cf",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-11",
+  "titel": "Kernenergie",
+  "onderwerp": "Volgende stap locatiekeuze kernenergie",
+  "zaak": "2026Z28331",
+  "ministerie": "Economische Zaken en Klimaat",
+  "ondertekenaar": "J. de Bat",
+  "functie": "staatssecretaris van Economische Zaken en Klimaat",
+  "kamerstuk": "32645-200",
+  "dossiers": [
+   {
+    "nummer": 32645,
+    "toevoeging": null,
+    "titel": "Kernenergie"
+   }
+  ],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28331&did=2026D65663",
+  "bijlagen": [
+   {
+    "id": "2026D65664",
+    "titel": "Beslisnota bij Kamerbrief over volgende stap locatiekeuze kernenergie",
+    "bestand": "PDF",
+    "docId": "7e44a62a-5c72-4a3b-b085-e85190f4c302",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65664"
+   }
+  ]
+ },
+ {
+  "id": "2026D65592",
+  "docId": "02f0dc5b-6eb9-4b61-8244-01949afb57ac",
+  "bestand": "PDF",
+  "soort": "Schriftelijke vragen",
+  "datum": "2026-12-11",
+  "titel": null,
+  "onderwerp": "Nieuwe problemen met de fiscus door verduurzamingsmaatregelen Nij Begun",
+  "zaak": "2026Z28278",
+  "ministerie": "Binnenlandse Zaken en Koninkrijksrelaties",
+  "ondertekenaar": "P.E. Heerma",
+  "functie": "minister van Binnenlandse Zaken en Koninkrijksrelaties",
+  "kamerstuk": null,
+  "dossiers": [],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/kamervragen/detail?id=2026Z28278&did=2026D65592",
+  "ministeries": [
+   "Binnenlandse Zaken en Koninkrijksrelaties"
+  ],
+  "indieners": [
+   {
+    "naam": "S.M. Beckerman",
+    "fractie": "SP",
+    "relatie": "Eerste ondertekenaar"
+   }
+  ],
+  "publicatie": "kv-tk-2026Z28278",
+  "volledig": true
  },
  {
   "id": "2026D65655",
@@ -2869,84 +2947,6 @@
   ]
  },
  {
-  "id": "2026D65676",
-  "docId": "6e190bfb-182c-44f1-9ab1-d83c04dae5ea",
-  "bestand": "DOCX",
-  "soort": "Brief regering",
-  "datum": "2026-12-11",
-  "titel": "Wijziging van de Tijdelijke wet Groningen en de Mijnbouwwet in verband met de uitvoering van diverse maatregelen uit de kabinetsreactie op het rapport van de parlementaire enquêtecommissie aardgaswinning Groningen ",
-  "onderwerp": "Reactie op de motie van het lid Clemminck over rapporteren over de toegekende en uitgekeerde schadevergoedingen en over het bedrag dat op de NAM is verhaald (Kamerstuk 36836-46)",
-  "zaak": "2026Z28337",
-  "ministerie": "Binnenlandse Zaken en Koninkrijksrelaties",
-  "ondertekenaar": "P.E. Heerma",
-  "functie": "minister van Binnenlandse Zaken en Koninkrijksrelaties",
-  "kamerstuk": "36836-63",
-  "dossiers": [
-   {
-    "nummer": 36836,
-    "toevoeging": null,
-    "titel": "Wijziging van de Tijdelijke wet Groningen en de Mijnbouwwet in verband met de uitvoering van diverse maatregelen uit de kabinetsreactie op het rapport van de parlementaire enquêtecommissie aardgaswinning Groningen "
-   }
-  ],
-  "sectoren": [
-   "klimaat-energie"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28337&did=2026D65676",
-  "bijlagen": [
-   {
-    "id": "2026D65677",
-    "titel": "Beslisnota bij Kamerbrief met reactie op de motie van het lid Clemminck over rapporteren over de toegekende en uitgekeerde schadevergoedingen en over het bedrag dat op de NAM is verhaald (Kamerstuk 36836-46)",
-    "bestand": "PDF",
-    "docId": "31671aab-cc5f-4c05-b089-e2252026ea18",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65677"
-   }
-  ],
-  "besluiten": [
-   {
-    "datum": "2026-12-17",
-    "activiteit": "2026A00241",
-    "commissie": "BiZa",
-    "teksten": [
-     "Agenderen voor het commissiedebat Herstel Groningen op 14 april 2027."
-    ]
-   }
-  ]
- },
- {
-  "id": "2026D65663",
-  "docId": "92f50d5c-1260-4b20-a969-e00faca184cf",
-  "bestand": "DOCX",
-  "soort": "Brief regering",
-  "datum": "2026-12-11",
-  "titel": "Kernenergie",
-  "onderwerp": "Volgende stap locatiekeuze kernenergie",
-  "zaak": "2026Z28331",
-  "ministerie": "Economische Zaken en Klimaat",
-  "ondertekenaar": "J. de Bat",
-  "functie": "staatssecretaris van Economische Zaken en Klimaat",
-  "kamerstuk": "32645-200",
-  "dossiers": [
-   {
-    "nummer": 32645,
-    "toevoeging": null,
-    "titel": "Kernenergie"
-   }
-  ],
-  "sectoren": [
-   "klimaat-energie"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28331&did=2026D65663",
-  "bijlagen": [
-   {
-    "id": "2026D65664",
-    "titel": "Beslisnota bij Kamerbrief over volgende stap locatiekeuze kernenergie",
-    "bestand": "PDF",
-    "docId": "7e44a62a-5c72-4a3b-b085-e85190f4c302",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65664"
-   }
-  ]
- },
- {
   "id": "2026D65595",
   "docId": "0c35d5e8-c3b0-4176-b4ea-ff57729bb57b",
   "bestand": "PDF",
@@ -3029,38 +3029,6 @@
   "link": "https://zoek.officielebekendmakingen.nl/kst-1286989.html"
  },
  {
-  "id": "2026D65188",
-  "docId": "b611e0c4-90a0-4ec1-a7c0-30950c27a5f3",
-  "bestand": "PDF",
-  "soort": "Schriftelijke vragen",
-  "datum": "2026-12-10",
-  "titel": null,
-  "onderwerp": "‘gerommel en gesjoemel’ met inleverpunten voor statiegeld",
-  "zaak": "2026Z28145",
-  "ministerie": "Klimaat en Groene Groei",
-  "ondertekenaar": "S. van Veldhoven-van der Meer",
-  "functie": "minister van Klimaat en Groene Groei",
-  "kamerstuk": null,
-  "dossiers": [],
-  "sectoren": [
-   "circulair-vervuiling",
-   "klimaat-energie"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/kamervragen/detail?id=2026Z28145&did=2026D65188",
-  "ministeries": [
-   "Klimaat en Groene Groei"
-  ],
-  "indieners": [
-   {
-    "naam": "A. Zalinyan",
-    "fractie": "PRO",
-    "relatie": "Eerste ondertekenaar"
-   }
-  ],
-  "publicatie": "kv-tk-2026Z28145",
-  "volledig": true
- },
- {
   "id": "2026D65400",
   "docId": "34910bba-81bf-4d42-9561-434e81bbcdfa",
   "bestand": "DOCX",
@@ -3100,6 +3068,38 @@
     "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65401"
    }
   ]
+ },
+ {
+  "id": "2026D65188",
+  "docId": "b611e0c4-90a0-4ec1-a7c0-30950c27a5f3",
+  "bestand": "PDF",
+  "soort": "Schriftelijke vragen",
+  "datum": "2026-12-10",
+  "titel": null,
+  "onderwerp": "‘gerommel en gesjoemel’ met inleverpunten voor statiegeld",
+  "zaak": "2026Z28145",
+  "ministerie": "Klimaat en Groene Groei",
+  "ondertekenaar": "S. van Veldhoven-van der Meer",
+  "functie": "minister van Klimaat en Groene Groei",
+  "kamerstuk": null,
+  "dossiers": [],
+  "sectoren": [
+   "circulair-vervuiling",
+   "klimaat-energie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/kamervragen/detail?id=2026Z28145&did=2026D65188",
+  "ministeries": [
+   "Klimaat en Groene Groei"
+  ],
+  "indieners": [
+   {
+    "naam": "A. Zalinyan",
+    "fractie": "PRO",
+    "relatie": "Eerste ondertekenaar"
+   }
+  ],
+  "publicatie": "kv-tk-2026Z28145",
+  "volledig": true
  },
  {
   "id": "2026D65391",
