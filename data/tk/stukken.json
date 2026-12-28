@@ -3185,6 +3185,50 @@
   "link": "https://zoek.officielebekendmakingen.nl/kst-1286989.html"
  },
  {
+  "id": "2026D65267",
+  "docId": "b96ab214-1178-4b3f-89dd-abb3d3e0b2e7",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-10",
+  "titel": "Vaststelling van de begrotingsstaten van het Ministerie van Infrastructuur en Waterstaat (XII) voor het jaar 2027",
+  "onderwerp": "Voornaamste budgettaire mutaties van het Ministerie van Infrastructuur en Waterstaat sinds de tweede  suppletoire begroting 2026",
+  "zaak": "2026Z28190",
+  "ministerie": "Infrastructuur en Waterstaat",
+  "ondertekenaar": "V.P.G. Karremans",
+  "functie": "minister van Infrastructuur en Waterstaat",
+  "kamerstuk": "37020-XII-75",
+  "dossiers": [
+   {
+    "nummer": 37020,
+    "toevoeging": "XII",
+    "titel": "Vaststelling van de begrotingsstaten van het Ministerie van Infrastructuur en Waterstaat (XII) voor het jaar 2027"
+   }
+  ],
+  "sectoren": [
+   "water-adaptatie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28190&did=2026D65267",
+  "bijlagen": [
+   {
+    "id": "2026D65268",
+    "titel": "Beslisnota bij voornaamste budgettaire mutaties van het Ministerie van Infrastructuur en Waterstaat sinds de tweede suppletoire begroting 2026",
+    "bestand": "PDF",
+    "docId": "1c06b637-4f7a-41d3-96ed-e757322ea7cd",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65268"
+   }
+  ],
+  "besluiten": [
+   {
+    "datum": "2026-12-16",
+    "activiteit": "2026A01351",
+    "commissie": "I&W",
+    "teksten": [
+     "Voor kennisgeving aangenomen."
+    ]
+   }
+  ]
+ },
+ {
   "id": "2026D65384",
   "docId": "758ee0ee-dd54-4faf-9923-c39545aa7d88",
   "bestand": "DOCX",
@@ -8078,7 +8122,7 @@
    {
     "id": "2026D67450",
     "docId": "6229bb34-4812-49a1-9a8a-f9c9f475513c",
-    "bestand": "DOCX",
+    "bestand": "PDF",
     "datum": "2026-12-17",
     "link": "https://www.tweedekamer.nl/kamerstukken/kamervragen/detail?id=2026Z26221&did=2026D67450"
    }
