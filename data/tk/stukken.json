@@ -2273,6 +2273,47 @@
   "link": "https://zoek.officielebekendmakingen.nl/kst-1286402.html"
  },
  {
+  "id": "2026D66095",
+  "docId": "a989b61c-63eb-4e81-b560-fad95fbcc01d",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-14",
+  "titel": "Vaststelling van de begrotingsstaten van Koninkrijksrelaties (IV) en het BES-fonds (H) voor het jaar 2027",
+  "onderwerp": "Goed en slagvaardig bestuur Bonaire, Sint Eustatius en Saba",
+  "zaak": "2026Z28481",
+  "ministerie": "Binnenlandse Zaken en Koninkrijksrelaties",
+  "ondertekenaar": "E. van der Burg",
+  "functie": "staatssecretaris van Binnenlandse Zaken en Koninkrijksrelaties",
+  "kamerstuk": "37020-IV-41",
+  "dossiers": [
+   {
+    "nummer": 37020,
+    "toevoeging": "IV",
+    "titel": "Vaststelling van de begrotingsstaten van Koninkrijksrelaties (IV) en het BES-fonds (H) voor het jaar 2027"
+   }
+  ],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28481&did=2026D66095",
+  "bijlagen": [
+   {
+    "id": "2026D66097",
+    "titel": "Beslisnota bij Kamerbrief over goed en slagvaardig bestuur Bonaire, Sint Eustatius en Saba",
+    "bestand": "PDF",
+    "docId": "81ff8925-d9b0-40bb-9172-9d0afb40d940",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D66097"
+   },
+   {
+    "id": "2026D66096",
+    "titel": "Overzicht ondersteuningsinitiatieven uitvoeringscapaciteit",
+    "bestand": "PDF",
+    "docId": "856c35e4-7e5e-417a-8642-9eb90c3d005c",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D66096"
+   }
+  ]
+ },
+ {
   "id": "2026D65958",
   "docId": "f30cd27a-28eb-4d58-8550-6872655d5955",
   "bestand": "DOCX",
@@ -2515,37 +2556,44 @@
   ]
  },
  {
-  "id": "2026D66095",
-  "docId": "a989b61c-63eb-4e81-b560-fad95fbcc01d",
+  "id": "2026D65759",
+  "docId": "c7426a85-8beb-4ce3-85e1-5e83e4d1f6a5",
   "bestand": "DOCX",
   "soort": "Brief regering",
-  "datum": "2026-12-14",
-  "titel": null,
-  "onderwerp": "Goed en slagvaardig bestuur Bonaire, Sint Eustatius en Saba",
-  "zaak": "2026Z28481",
-  "ministerie": "Binnenlandse Zaken en Koninkrijksrelaties",
-  "ondertekenaar": "E. van der Burg",
-  "functie": "staatssecretaris van Binnenlandse Zaken en Koninkrijksrelaties",
-  "kamerstuk": null,
-  "dossiers": [],
+  "datum": "2026-12-11",
+  "titel": "Regels omtrent productie, transport en levering van warmte (Wet collectieve warmte)",
+  "onderwerp": "De voortgang van collectieve warmte eind 2026",
+  "zaak": "2026Z28370",
+  "ministerie": "Klimaat en Groene Groei",
+  "ondertekenaar": "S. van Veldhoven-van der Meer",
+  "functie": "minister van Klimaat en Groene Groei",
+  "kamerstuk": "36576-125",
+  "dossiers": [
+   {
+    "nummer": 36576,
+    "toevoeging": null,
+    "titel": "Regels omtrent productie, transport en levering van warmte (Wet collectieve warmte)"
+   }
+  ],
   "sectoren": [
    "klimaat-energie"
   ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28481&did=2026D66095",
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28370&did=2026D65759",
   "bijlagen": [
    {
-    "id": "2026D66097",
-    "titel": "Beslisnota bij Kamerbrief over goed en slagvaardig bestuur Bonaire, Sint Eustatius en Saba",
+    "id": "2026D65761",
+    "titel": "Beslisnota bij Kamerbrief over de voortgang van collectieve warmte eind 2026",
     "bestand": "PDF",
-    "docId": "81ff8925-d9b0-40bb-9172-9d0afb40d940",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D66097"
+    "docId": "eea514f9-afc9-4761-b5e6-d8cde9a686fc",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65761"
    },
    {
-    "id": "2026D66096",
-    "titel": "Overzicht ondersteuningsinitiatieven uitvoeringscapaciteit",
+    "id": "2026D65760",
+    "titel": "Eerste verkenning robuuste warmtenetten",
     "bestand": "PDF",
-    "docId": "856c35e4-7e5e-417a-8642-9eb90c3d005c",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D66096"
+    "docId": "dd197076-4a81-40bf-a0ca-97470c7b935f",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65760",
+    "rapport": true
    }
   ]
  },
@@ -2748,42 +2796,6 @@
     "teksten": [
      "Agenderen voor het commissiedebat Duurzaam vervoer op woensdag 27 januari 2027."
     ]
-   }
-  ]
- },
- {
-  "id": "2026D65759",
-  "docId": "c7426a85-8beb-4ce3-85e1-5e83e4d1f6a5",
-  "bestand": "DOCX",
-  "soort": "Brief regering",
-  "datum": "2026-12-11",
-  "titel": null,
-  "onderwerp": "De voortgang van collectieve warmte eind 2026",
-  "zaak": "2026Z28370",
-  "ministerie": "Klimaat en Groene Groei",
-  "ondertekenaar": "S. van Veldhoven-van der Meer",
-  "functie": "minister van Klimaat en Groene Groei",
-  "kamerstuk": null,
-  "dossiers": [],
-  "sectoren": [
-   "klimaat-energie"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28370&did=2026D65759",
-  "bijlagen": [
-   {
-    "id": "2026D65761",
-    "titel": "Beslisnota bij Kamerbrief over de voortgang van collectieve warmte eind 2026",
-    "bestand": "PDF",
-    "docId": "eea514f9-afc9-4761-b5e6-d8cde9a686fc",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65761"
-   },
-   {
-    "id": "2026D65760",
-    "titel": "Eerste verkenning robuuste warmtenetten",
-    "bestand": "PDF",
-    "docId": "dd197076-4a81-40bf-a0ca-97470c7b935f",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65760",
-    "rapport": true
    }
   ]
  },
@@ -5855,6 +5867,50 @@
   "link": "https://zoek.officielebekendmakingen.nl/kst-1284204.html"
  },
  {
+  "id": "2026D63265",
+  "docId": "95cc173e-28f7-4a03-b55a-51f67587175b",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-03",
+  "titel": "Natuurbeleid",
+  "onderwerp": "Planning definitief Natuurplan",
+  "zaak": "2026Z27282",
+  "ministerie": "Landbouw, Visserij, Voedselzekerheid en Natuur",
+  "ondertekenaar": "J. van Essen",
+  "functie": "minister van Landbouw, Visserij, Voedselzekerheid en Natuur",
+  "kamerstuk": "33576-584",
+  "dossiers": [
+   {
+    "nummer": 33576,
+    "toevoeging": null,
+    "titel": "Natuurbeleid"
+   }
+  ],
+  "sectoren": [
+   "natuur-stikstof-landbouw"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z27282&did=2026D63265",
+  "bijlagen": [
+   {
+    "id": "2026D63266",
+    "titel": "Beslisnota bij Kamerbrief over planning definitief Natuurplan",
+    "bestand": "PDF",
+    "docId": "7a3bb9ca-31a4-4ee5-8ace-6aac758cd3bb",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D63266"
+   }
+  ],
+  "besluiten": [
+   {
+    "datum": "2026-12-16",
+    "activiteit": "2026A04232",
+    "commissie": "LVVN",
+    "teksten": [
+     "Reeds geagendeerd voor het commissiedebat 9 december 2026"
+    ]
+   }
+  ]
+ },
+ {
   "id": "2026D63259",
   "docId": "1e94cdaa-4fa8-4131-8b90-01fdd52d244c",
   "bestand": "DOCX",
@@ -5945,50 +6001,6 @@
     "commissie": "LVVN",
     "teksten": [
      "Reeds geagendeerd voor het schriftelijk overleg Landbouw- en Visserijraad (december) op 7 december 2026."
-    ]
-   }
-  ]
- },
- {
-  "id": "2026D63265",
-  "docId": "95cc173e-28f7-4a03-b55a-51f67587175b",
-  "bestand": "DOCX",
-  "soort": "Brief regering",
-  "datum": "2026-12-03",
-  "titel": "Natuurbeleid",
-  "onderwerp": "Planning definitief Natuurplan",
-  "zaak": "2026Z27282",
-  "ministerie": "Landbouw, Visserij, Voedselzekerheid en Natuur",
-  "ondertekenaar": "J. van Essen",
-  "functie": "minister van Landbouw, Visserij, Voedselzekerheid en Natuur",
-  "kamerstuk": "33576-584",
-  "dossiers": [
-   {
-    "nummer": 33576,
-    "toevoeging": null,
-    "titel": "Natuurbeleid"
-   }
-  ],
-  "sectoren": [
-   "natuur-stikstof-landbouw"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z27282&did=2026D63265",
-  "bijlagen": [
-   {
-    "id": "2026D63266",
-    "titel": "Beslisnota bij Kamerbrief over planning definitief Natuurplan",
-    "bestand": "PDF",
-    "docId": "7a3bb9ca-31a4-4ee5-8ace-6aac758cd3bb",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D63266"
-   }
-  ],
-  "besluiten": [
-   {
-    "datum": "2026-12-16",
-    "activiteit": "2026A04232",
-    "commissie": "LVVN",
-    "teksten": [
-     "Reeds geagendeerd voor het commissiedebat 9 december 2026"
     ]
    }
   ]
