@@ -2271,6 +2271,35 @@
   "link": "https://zoek.officielebekendmakingen.nl/kst-1286402.html"
  },
  {
+  "id": "2026D66137",
+  "docId": "42fc1395-4fd7-4117-8c42-d630fb4d4087",
+  "bestand": "PDF",
+  "soort": "Antwoord schriftelijke vragen",
+  "datum": "2026-12-14",
+  "titel": null,
+  "onderwerp": "Antwoord op vragen van het lid Den Hollander over de beoordeling van Groene Braak in de Eco-regeling",
+  "zaak": "2026Z23731",
+  "ministerie": "Landbouw, Visserij, Voedselzekerheid en Natuur",
+  "ondertekenaar": "J. van Essen",
+  "functie": "minister van Landbouw, Visserij, Voedselzekerheid en Natuur",
+  "kamerstuk": null,
+  "dossiers": [],
+  "sectoren": [
+   "natuur-stikstof-landbouw"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/kamervragen/detail?id=2026Z23731&did=2026D66137",
+  "bijlagen": [
+   {
+    "id": "2026D66138",
+    "titel": "Beslisnota bij antwoord op vragen van het lid Den Hollander over de beoordeling van Groene Braak in de Eco-regeling",
+    "bestand": "PDF",
+    "docId": "f9eca897-613c-4476-8a0b-2c321b890023",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D66138"
+   }
+  ],
+  "publicatie": "ah-tk-20262027-901"
+ },
+ {
   "id": "2026D66196",
   "docId": "7fb5ea8d-cce6-4a2c-96a6-5907c87e5ae1",
   "bestand": "DOCX",
@@ -2418,34 +2447,6 @@
     "bestand": "PDF",
     "docId": "3d70b113-91c6-4d71-8edd-134b51c411a1",
     "link": "https://www.tweedekamer.nl/downloads/document?id=2026D66194"
-   }
-  ]
- },
- {
-  "id": "2026D66137",
-  "docId": "42fc1395-4fd7-4117-8c42-d630fb4d4087",
-  "bestand": "DOCX",
-  "soort": "Antwoord schriftelijke vragen",
-  "datum": "2026-12-14",
-  "titel": null,
-  "onderwerp": "Antwoord op vragen van het lid Den Hollander over de beoordeling van Groene Braak in de Eco-regeling",
-  "zaak": "2026Z23731",
-  "ministerie": "Landbouw, Visserij, Voedselzekerheid en Natuur",
-  "ondertekenaar": "J. van Essen",
-  "functie": "minister van Landbouw, Visserij, Voedselzekerheid en Natuur",
-  "kamerstuk": null,
-  "dossiers": [],
-  "sectoren": [
-   "natuur-stikstof-landbouw"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/kamervragen/detail?id=2026Z23731&did=2026D66137",
-  "bijlagen": [
-   {
-    "id": "2026D66138",
-    "titel": "Beslisnota bij antwoord op vragen van het lid Den Hollander over de beoordeling van Groene Braak in de Eco-regeling",
-    "bestand": "PDF",
-    "docId": "f9eca897-613c-4476-8a0b-2c321b890023",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D66138"
    }
   ]
  },
@@ -9544,7 +9545,7 @@
    {
     "id": "2026D66189",
     "docId": "620c2567-129a-47e4-9b6f-8172e9eb026e",
-    "bestand": "DOCX",
+    "bestand": "PDF",
     "datum": "2026-12-14",
     "link": "https://www.tweedekamer.nl/kamerstukken/kamervragen/detail?id=2026Z25666&did=2026D66189"
    }
