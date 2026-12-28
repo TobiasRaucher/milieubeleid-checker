@@ -5917,12 +5917,22 @@
     "voorstel": true,
     "stukken": [],
     "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z29034&did=2026D67674"
+   },
+   {
+    "volgorde": 18,
+    "onderwerp": "Brievenlijst organisaties",
+    "noot": null,
+    "zaken": [],
+    "besluiten": [],
+    "voorstel": true,
+    "stukken": [],
+    "link": null
    }
   ],
-  "puntenTotaal": 15,
+  "puntenTotaal": 18,
   "bewindspersonen": [],
   "voorzitter": null,
-  "agendaGewijzigd": "2026-12-22",
+  "agendaGewijzigd": "2026-12-28",
   "deelnemers": [],
   "zaal": null,
   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A05839",
@@ -5985,6 +5995,18 @@
     "voorstel": true,
     "stukken": [],
     "link": null
+   },
+   {
+    "volgorde": 7,
+    "onderwerp": "Brief met reactie op een burgerbrief over een voorstel voor een 'Bonus Mobiliteitspas 2.1'",
+    "noot": null,
+    "zaken": [
+     "2026Z28514"
+    ],
+    "besluiten": [],
+    "voorstel": true,
+    "stukken": [],
+    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z28514&did=2026D66187"
    },
    {
     "volgorde": 13,

@@ -493,6 +493,47 @@
   "volledig": true
  },
  {
+  "id": "2026D68101",
+  "docId": "9b52906a-ebe8-4313-8b6c-a22a29cb45bf",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-18",
+  "titel": "Internationale klimaatafspraken ",
+  "onderwerp": "Verslag COP31 2026",
+  "zaak": "2026Z29183",
+  "ministerie": "Klimaat en Groene Groei",
+  "ondertekenaar": "S. van Veldhoven-van der Meer",
+  "functie": "minister van Klimaat en Groene Groei",
+  "kamerstuk": "31793-314",
+  "dossiers": [
+   {
+    "nummer": 31793,
+    "toevoeging": null,
+    "titel": "Internationale klimaatafspraken "
+   }
+  ],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z29183&did=2026D68101",
+  "bijlagen": [
+   {
+    "id": "2026D68103",
+    "titel": "Beslisnota bij Kamerbrief over verslag COP31 2026",
+    "bestand": "PDF",
+    "docId": "46302568-ad95-49b3-822e-09dd68dc55fe",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D68103"
+   },
+   {
+    "id": "2026D68102",
+    "titel": "Second Biennial Transparency Report and Ninth National Communication of the Netherlands 2026",
+    "bestand": "PDF",
+    "docId": "c8ec573a-855b-4ff9-8f01-529dd5001f04",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D68102"
+   }
+  ]
+ },
+ {
   "id": "2026D67931",
   "docId": "ddee1833-8e10-4f20-b478-0564a0c260a2",
   "bestand": "PDF",
@@ -826,47 +867,6 @@
     "bestand": "PDF",
     "docId": "f6cc88a2-755b-4cb1-b072-078cea8d241a",
     "link": "https://www.tweedekamer.nl/downloads/document?id=2026D68269"
-   }
-  ]
- },
- {
-  "id": "2026D68101",
-  "docId": "9b52906a-ebe8-4313-8b6c-a22a29cb45bf",
-  "bestand": "DOCX",
-  "soort": "Brief regering",
-  "datum": "2026-12-18",
-  "titel": "Internationale klimaatafspraken ",
-  "onderwerp": "Verslag COP31 2026",
-  "zaak": "2026Z29183",
-  "ministerie": "Klimaat en Groene Groei",
-  "ondertekenaar": "S. van Veldhoven-van der Meer",
-  "functie": "minister van Klimaat en Groene Groei",
-  "kamerstuk": "31793-314",
-  "dossiers": [
-   {
-    "nummer": 31793,
-    "toevoeging": null,
-    "titel": "Internationale klimaatafspraken "
-   }
-  ],
-  "sectoren": [
-   "klimaat-energie"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z29183&did=2026D68101",
-  "bijlagen": [
-   {
-    "id": "2026D68103",
-    "titel": "Beslisnota bij Kamerbrief over verslag COP31 2026",
-    "bestand": "PDF",
-    "docId": "46302568-ad95-49b3-822e-09dd68dc55fe",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D68103"
-   },
-   {
-    "id": "2026D68102",
-    "titel": "Second Biennial Transparency Report and Ninth National Communication of the Netherlands 2026",
-    "bestand": "PDF",
-    "docId": "c8ec573a-855b-4ff9-8f01-529dd5001f04",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D68102"
    }
   ]
  },
@@ -1218,7 +1218,7 @@
  {
   "id": "2026D67319",
   "docId": "b1b22b43-fd04-49ed-aacf-19512a9780dc",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "soort": "Antwoord schriftelijke vragen",
   "datum": "2026-12-17",
   "titel": null,
@@ -1242,7 +1242,8 @@
     "docId": "4f8a7737-10e9-47d2-bd34-64d472b7ca8d",
     "link": "https://www.tweedekamer.nl/downloads/document?id=2026D67320"
    }
-  ]
+  ],
+  "publicatie": "ah-tk-20262027-925"
  },
  {
   "id": "2026D67695",
@@ -2274,6 +2275,48 @@
   "link": "https://zoek.officielebekendmakingen.nl/kst-1286402.html"
  },
  {
+  "id": "2026D66143",
+  "docId": "2b207088-3ce5-4b57-a85e-64814e82c915",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-14",
+  "titel": "Problematiek rondom stikstof en PFAS",
+  "onderwerp": "Afschrift reactie op statement van Vereniging Vruchtbare Kringloop Oost (VK-Oost) over uitwerking stikstofbeleid",
+  "zaak": "2026Z28500",
+  "ministerie": "Landbouw, Visserij, Voedselzekerheid en Natuur",
+  "ondertekenaar": "J. van Essen",
+  "functie": "minister van Landbouw, Visserij, Voedselzekerheid en Natuur",
+  "kamerstuk": "35334-498",
+  "dossiers": [
+   {
+    "nummer": 35334,
+    "toevoeging": null,
+    "titel": "Problematiek rondom stikstof en PFAS"
+   }
+  ],
+  "sectoren": [
+   "natuur-stikstof-landbouw",
+   "circulair-vervuiling"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28500&did=2026D66143",
+  "bijlagen": [
+   {
+    "id": "2026D66145",
+    "titel": "Beslisnota bij afschrift reactie op statement van Vereniging Vruchtbare Kringloop Oost (VK-Oost) over uitwerking stikstofbeleid",
+    "bestand": "PDF",
+    "docId": "8e996e1d-d5d5-471c-b630-0970914e557d",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D66145"
+   },
+   {
+    "id": "2026D66144",
+    "titel": "Reactie op statement VK-Oost m.b.t. uitwerking stikstofbeleid",
+    "bestand": "PDF",
+    "docId": "387ca0ba-de64-4651-b38b-1c492a026d94",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D66144"
+   }
+  ]
+ },
+ {
   "id": "2026D66113",
   "docId": "b4755330-9632-49d5-bfc0-85236825e370",
   "bestand": "DOCX",
@@ -2304,6 +2347,97 @@
     "bestand": "PDF",
     "docId": "c0e3da62-e189-4394-b026-94bf025b7f6b",
     "link": "https://www.tweedekamer.nl/downloads/document?id=2026D66114"
+   }
+  ]
+ },
+ {
+  "id": "2026D66191",
+  "docId": "d940d4fa-9510-41f6-a65b-cbfa2ec9dc22",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-14",
+  "titel": "Gemeenschappelijk Visserijbeleid",
+  "onderwerp": "Diverse onderwerpen visserijbeleid",
+  "zaak": "2026Z28515",
+  "ministerie": "Landbouw, Visserij, Voedselzekerheid en Natuur",
+  "ondertekenaar": "S.P.A. Erkens",
+  "functie": "staatssecretaris van Landbouw, Visserij, Voedselzekerheid en Natuur",
+  "kamerstuk": "26737-14",
+  "dossiers": [
+   {
+    "nummer": 26737,
+    "toevoeging": null,
+    "titel": "Gemeenschappelijk Visserijbeleid"
+   }
+  ],
+  "sectoren": [
+   "natuur-stikstof-landbouw"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28515&did=2026D66191",
+  "bijlagen": [
+   {
+    "id": "2026D66195",
+    "titel": "Beslisnota bij Kamerbrief over diverse onderwerpen visserijbeleid",
+    "bestand": "PDF",
+    "docId": "2c19e565-7f04-4a34-a8de-30632b4e907c",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D66195"
+   },
+   {
+    "id": "2026D66192",
+    "titel": "Rapport Evaluatie BAR",
+    "bestand": "PDF",
+    "docId": "6da38f01-a17d-4989-b45b-5b27a5cbe760",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D66192",
+    "rapport": true
+   },
+   {
+    "id": "2026D66193",
+    "titel": "Rapport inkomenseffecten crisis Midden-Oosten",
+    "bestand": "PDF",
+    "docId": "8fa767cf-766c-4d12-803d-b71db95d185c",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D66193",
+    "rapport": true
+   },
+   {
+    "id": "2026D66194",
+    "titel": "Voortgangsrapportage Uitvoering afspraken mosselconvenant 2025",
+    "bestand": "PDF",
+    "docId": "3d70b113-91c6-4d71-8edd-134b51c411a1",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D66194"
+   }
+  ]
+ },
+ {
+  "id": "2026D66187",
+  "docId": "6d32b32d-11ba-4039-be65-d31b504f1b01",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-14",
+  "titel": "Noodpakket energie, mobiliteit en economie",
+  "onderwerp": "Reactie op een burgerbrief over een voorstel voor een 'Bonus Mobiliteitspas 2.1'",
+  "zaak": "2026Z28514",
+  "ministerie": "Financiën",
+  "ondertekenaar": "E. Heinen",
+  "functie": "minister van Financiën",
+  "kamerstuk": "36933-48",
+  "dossiers": [
+   {
+    "nummer": 36933,
+    "toevoeging": null,
+    "titel": "Noodpakket energie, mobiliteit en economie"
+   }
+  ],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28514&did=2026D66187",
+  "bijlagen": [
+   {
+    "id": "2026D66188",
+    "titel": "Nota Kamerbrief mobiliteitspas",
+    "bestand": "PDF",
+    "docId": "46c3c582-03d1-4c18-8960-c346e413238c",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D66188"
    }
   ]
  },
@@ -2440,41 +2574,6 @@
   ]
  },
  {
-  "id": "2026D66143",
-  "docId": "2b207088-3ce5-4b57-a85e-64814e82c915",
-  "bestand": "DOCX",
-  "soort": "Brief regering",
-  "datum": "2026-12-14",
-  "titel": null,
-  "onderwerp": "Afschrift reactie op statement van Vereniging Vruchtbare Kringloop Oost (VK-Oost) over uitwerking stikstofbeleid",
-  "zaak": "2026Z28500",
-  "ministerie": "Landbouw, Visserij, Voedselzekerheid en Natuur",
-  "ondertekenaar": "J. van Essen",
-  "functie": "minister van Landbouw, Visserij, Voedselzekerheid en Natuur",
-  "kamerstuk": null,
-  "dossiers": [],
-  "sectoren": [
-   "natuur-stikstof-landbouw"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28500&did=2026D66143",
-  "bijlagen": [
-   {
-    "id": "2026D66145",
-    "titel": "Beslisnota bij afschrift reactie op statement van Vereniging Vruchtbare Kringloop Oost (VK-Oost) over uitwerking stikstofbeleid",
-    "bestand": "PDF",
-    "docId": "8e996e1d-d5d5-471c-b630-0970914e557d",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D66145"
-   },
-   {
-    "id": "2026D66144",
-    "titel": "Reactie op statement VK-Oost m.b.t. uitwerking stikstofbeleid",
-    "bestand": "PDF",
-    "docId": "387ca0ba-de64-4651-b38b-1c492a026d94",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D66144"
-   }
-  ]
- },
- {
   "id": "2026D65949",
   "docId": "99f6d733-c9ef-4883-a472-93657bce0d82",
   "bestand": "PDF",
@@ -2510,57 +2609,6 @@
   ],
   "publicatie": "kv-tk-2026Z28432",
   "volledig": true
- },
- {
-  "id": "2026D66191",
-  "docId": "d940d4fa-9510-41f6-a65b-cbfa2ec9dc22",
-  "bestand": "DOCX",
-  "soort": "Brief regering",
-  "datum": "2026-12-14",
-  "titel": null,
-  "onderwerp": "Diverse onderwerpen visserijbeleid",
-  "zaak": "2026Z28515",
-  "ministerie": "Landbouw, Visserij, Voedselzekerheid en Natuur",
-  "ondertekenaar": "S.P.A. Erkens",
-  "functie": "staatssecretaris van Landbouw, Visserij, Voedselzekerheid en Natuur",
-  "kamerstuk": null,
-  "dossiers": [],
-  "sectoren": [
-   "natuur-stikstof-landbouw"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28515&did=2026D66191",
-  "bijlagen": [
-   {
-    "id": "2026D66195",
-    "titel": "Beslisnota bij Kamerbrief over diverse onderwerpen visserijbeleid",
-    "bestand": "PDF",
-    "docId": "2c19e565-7f04-4a34-a8de-30632b4e907c",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D66195"
-   },
-   {
-    "id": "2026D66192",
-    "titel": "Rapport Evaluatie BAR",
-    "bestand": "PDF",
-    "docId": "6da38f01-a17d-4989-b45b-5b27a5cbe760",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D66192",
-    "rapport": true
-   },
-   {
-    "id": "2026D66193",
-    "titel": "Rapport inkomenseffecten crisis Midden-Oosten",
-    "bestand": "PDF",
-    "docId": "8fa767cf-766c-4d12-803d-b71db95d185c",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D66193",
-    "rapport": true
-   },
-   {
-    "id": "2026D66194",
-    "titel": "Voortgangsrapportage Uitvoering afspraken mosselconvenant 2025",
-    "bestand": "PDF",
-    "docId": "3d70b113-91c6-4d71-8edd-134b51c411a1",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D66194"
-   }
-  ]
  },
  {
   "id": "2026D66201",
@@ -8436,7 +8484,7 @@
    {
     "id": "2026D66833",
     "docId": "18d73fd0-c382-452d-b888-886ec613efff",
-    "bestand": "DOCX",
+    "bestand": "PDF",
     "datum": "2026-12-16",
     "link": "https://www.tweedekamer.nl/kamerstukken/kamervragen/detail?id=2026Z26038&did=2026D66833"
    }
