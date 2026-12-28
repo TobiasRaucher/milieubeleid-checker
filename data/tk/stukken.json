@@ -26122,6 +26122,51 @@
   "volledig": true
  },
  {
+  "id": "2026D44677",
+  "docId": "e6ded6bc-d8f3-4803-8a6c-b81164a80dbd",
+  "bestand": "PDF",
+  "soort": "Brief regering",
+  "datum": "2026-09-18",
+  "titel": "Nieuwe Commissievoorstellen en initiatieven van de lidstaten van de Europese Unie",
+  "onderwerp": "Fiche: Verordening Netwerktarieven en Energiebelasting",
+  "zaak": "2026Z19297",
+  "ministerie": "Buitenlandse Zaken",
+  "ondertekenaar": "T.B.W. Berendsen",
+  "functie": "minister van Buitenlandse Zaken",
+  "kamerstuk": "22112-4444",
+  "dossiers": [
+   {
+    "nummer": 22112,
+    "toevoeging": null,
+    "titel": "Nieuwe Commissievoorstellen en initiatieven van de lidstaten van de Europese Unie"
+   }
+  ],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z19297&did=2026D44677",
+  "bijlagen": [
+   {
+    "id": "2026D44678",
+    "titel": "Beslisnota bij Fiche: Verordening Netwerktarieven en Energiebelasting",
+    "bestand": "PDF",
+    "docId": "77441943-5ccd-4e26-9798-28f8e5878ecb",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D44678"
+   }
+  ],
+  "publicatie": "kst-22112-4444",
+  "besluiten": [
+   {
+    "datum": "2026-10-06",
+    "activiteit": "2026A04781",
+    "commissie": "K&GG",
+    "teksten": [
+     "Agenderen voor het commissiedebat over de formele Energieraad (d.d. 29 oktober 2026) op 14 oktober 2026."
+    ]
+   }
+  ]
+ },
+ {
   "id": "2026D44500",
   "docId": "fd4cb338-443d-4652-9cca-03b62ada934b",
   "bestand": "PDF",
@@ -27044,50 +27089,6 @@
    }
   ],
   "volledig": true
- },
- {
-  "id": "2026D44677",
-  "docId": "e6ded6bc-d8f3-4803-8a6c-b81164a80dbd",
-  "bestand": "DOCX",
-  "soort": "Brief regering",
-  "datum": "2026-09-18",
-  "titel": "Nieuwe Commissievoorstellen en initiatieven van de lidstaten van de Europese Unie",
-  "onderwerp": "Fiche: Verordening Netwerktarieven en Energiebelasting",
-  "zaak": "2026Z19297",
-  "ministerie": "Buitenlandse Zaken",
-  "ondertekenaar": "T.B.W. Berendsen",
-  "functie": "minister van Buitenlandse Zaken",
-  "kamerstuk": "22112-4444",
-  "dossiers": [
-   {
-    "nummer": 22112,
-    "toevoeging": null,
-    "titel": "Nieuwe Commissievoorstellen en initiatieven van de lidstaten van de Europese Unie"
-   }
-  ],
-  "sectoren": [
-   "klimaat-energie"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z19297&did=2026D44677",
-  "bijlagen": [
-   {
-    "id": "2026D44678",
-    "titel": "Beslisnota bij Fiche: Verordening Netwerktarieven en Energiebelasting",
-    "bestand": "PDF",
-    "docId": "77441943-5ccd-4e26-9798-28f8e5878ecb",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D44678"
-   }
-  ],
-  "besluiten": [
-   {
-    "datum": "2026-10-06",
-    "activiteit": "2026A04781",
-    "commissie": "K&GG",
-    "teksten": [
-     "Agenderen voor het commissiedebat over de formele Energieraad (d.d. 29 oktober 2026) op 14 oktober 2026."
-    ]
-   }
-  ]
  },
  {
   "id": "2026D44520",
