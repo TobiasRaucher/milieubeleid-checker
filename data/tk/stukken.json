@@ -31,7 +31,7 @@
  {
   "id": "2026D68580",
   "docId": "9c9e7208-6f05-4363-9d4e-149753342119",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "soort": "Schriftelijke vragen",
   "datum": "2026-12-22",
   "titel": null,
@@ -55,7 +55,8 @@
     "fractie": "PRO",
     "relatie": "Eerste ondertekenaar"
    }
-  ]
+  ],
+  "publicatie": "kv-tk-2026Z29336"
  },
  {
   "id": "2026D68564",
@@ -26167,6 +26168,58 @@
   ]
  },
  {
+  "id": "2026D44668",
+  "docId": "46600f94-8cea-4326-addc-fa77d5d94acb",
+  "bestand": "PDF",
+  "soort": "Brief regering",
+  "datum": "2026-09-18",
+  "titel": "Nieuwe Commissievoorstellen en initiatieven van de lidstaten van de Europese Unie",
+  "onderwerp": "Fiche: Herziening Richtlijn EU ETS, Herziening MSR",
+  "zaak": "2026Z19293",
+  "ministerie": "Buitenlandse Zaken",
+  "ondertekenaar": "T.B.W. Berendsen",
+  "functie": "minister van Buitenlandse Zaken",
+  "kamerstuk": "22112-4443",
+  "dossiers": [
+   {
+    "nummer": 22112,
+    "toevoeging": null,
+    "titel": "Nieuwe Commissievoorstellen en initiatieven van de lidstaten van de Europese Unie"
+   }
+  ],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z19293&did=2026D44668",
+  "bijlagen": [
+   {
+    "id": "2026D44670",
+    "titel": "Beslisnota bij Fiche: Herziening Richtlijn EU ETS, Herziening MSR",
+    "bestand": "PDF",
+    "docId": "64c8a3ab-4c2e-4faf-b19f-ea594ee58f7c",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D44670"
+   },
+   {
+    "id": "2026D44669",
+    "titel": "Aanbiedingsbrief",
+    "bestand": "DOCX",
+    "docId": "727cdf20-ff0f-43ce-8ee3-41a0298d397e",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D44669"
+   }
+  ],
+  "publicatie": "kst-22112-4443",
+  "besluiten": [
+   {
+    "datum": "2026-10-06",
+    "activiteit": "2026A04781",
+    "commissie": "K&GG",
+    "teksten": [
+     "​Agenderen voor het commissiedebat over de formele Energieraad (d.d. 29 oktober 2026) op 14 oktober 2026."
+    ]
+   }
+  ]
+ },
+ {
   "id": "2026D44500",
   "docId": "fd4cb338-443d-4652-9cca-03b62ada934b",
   "bestand": "PDF",
@@ -27316,57 +27369,6 @@
    }
   ],
   "volledig": true
- },
- {
-  "id": "2026D44668",
-  "docId": "46600f94-8cea-4326-addc-fa77d5d94acb",
-  "bestand": "DOCX",
-  "soort": "Brief regering",
-  "datum": "2026-09-18",
-  "titel": "Nieuwe Commissievoorstellen en initiatieven van de lidstaten van de Europese Unie",
-  "onderwerp": "Fiche: Herziening Richtlijn EU ETS, Herziening MSR",
-  "zaak": "2026Z19293",
-  "ministerie": "Buitenlandse Zaken",
-  "ondertekenaar": "T.B.W. Berendsen",
-  "functie": "minister van Buitenlandse Zaken",
-  "kamerstuk": "22112-4443",
-  "dossiers": [
-   {
-    "nummer": 22112,
-    "toevoeging": null,
-    "titel": "Nieuwe Commissievoorstellen en initiatieven van de lidstaten van de Europese Unie"
-   }
-  ],
-  "sectoren": [
-   "klimaat-energie"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z19293&did=2026D44668",
-  "bijlagen": [
-   {
-    "id": "2026D44670",
-    "titel": "Beslisnota bij Fiche: Herziening Richtlijn EU ETS, Herziening MSR",
-    "bestand": "PDF",
-    "docId": "64c8a3ab-4c2e-4faf-b19f-ea594ee58f7c",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D44670"
-   },
-   {
-    "id": "2026D44669",
-    "titel": "Aanbiedingsbrief",
-    "bestand": "DOCX",
-    "docId": "727cdf20-ff0f-43ce-8ee3-41a0298d397e",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D44669"
-   }
-  ],
-  "besluiten": [
-   {
-    "datum": "2026-10-06",
-    "activiteit": "2026A04781",
-    "commissie": "K&GG",
-    "teksten": [
-     "​Agenderen voor het commissiedebat over de formele Energieraad (d.d. 29 oktober 2026) op 14 oktober 2026."
-    ]
-   }
-  ]
  },
  {
   "id": "kst-37020-IV-A",
