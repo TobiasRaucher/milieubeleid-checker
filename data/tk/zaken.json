@@ -139040,6 +139040,340 @@
   "vervolg": []
  },
  {
+  "id": "0d1e2fda-973a-494c-b971-503456233c9a",
+  "nummer": "2026Z12330",
+  "soort": "Motie",
+  "titel": "Wijziging van de Omgevingswet, de Wet milieubeheer en de Wet belastingen op milieugrondslag in verband met de implementatie van de herziening van de Richtlijn industriële emissies en de uitvoering van de PIE-verordening",
+  "onderwerp": "Motie van het lid Kostić over het overwegen van de aanbevelingen van het EEB voor een ambitieuze nationale implementatie van de herziene RIE ",
+  "citeertitel": null,
+  "gestartOp": "2026-06-08",
+  "vergaderjaar": "2025-2026",
+  "afgedaan": true,
+  "kabinetsappreciatie": "Oordeel Kamer",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 36864,
+    "toevoeging": null,
+    "titel": "Wijziging van de Omgevingswet, de Wet milieubeheer en de Wet belastingen op milieugrondslag in verband met de implementatie van de herziening van de Richtlijn industriële emissies en de uitvoering van de PIE-verordening"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "I. Kostić",
+    "fractie": "PvdD",
+    "relatie": "Indiener"
+   }
+  ],
+  "ministerie": null,
+  "besluiten": [
+   {
+    "soort": "Ingediend",
+    "tekst": "Ingediend",
+    "stemmingssoort": null,
+    "datum": "2026-06-08",
+    "stemmen": []
+   },
+   {
+    "soort": "Stemmen - aangenomen",
+    "tekst": "Aangenomen.",
+    "stemmingssoort": "Met handopsteken",
+    "datum": "2026-06-16",
+    "stemmen": [
+     {
+      "fractie": "ChristenUnie",
+      "naam": "ChristenUnie",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "D66",
+      "naam": "D66",
+      "soort": "Voor",
+      "zetels": 26
+     },
+     {
+      "fractie": "Groep Markuszower",
+      "naam": "Groep Markuszower",
+      "soort": "Tegen",
+      "zetels": 7
+     },
+     {
+      "fractie": "DENK",
+      "naam": "DENK",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "PRO",
+      "naam": "PRO",
+      "soort": "Voor",
+      "zetels": 20
+     },
+     {
+      "fractie": "BBB",
+      "naam": "BBB",
+      "soort": "Tegen",
+      "zetels": 3
+     },
+     {
+      "fractie": "CDA",
+      "naam": "CDA",
+      "soort": "Voor",
+      "zetels": 18
+     },
+     {
+      "fractie": "Volt",
+      "naam": "Volt",
+      "soort": "Voor",
+      "zetels": 1
+     },
+     {
+      "fractie": "Keijzer",
+      "naam": "Keijzer",
+      "soort": "Tegen",
+      "zetels": 1
+     },
+     {
+      "fractie": "PVV",
+      "naam": "PVV",
+      "soort": "Tegen",
+      "zetels": 19
+     },
+     {
+      "fractie": "JA21",
+      "naam": "JA21",
+      "soort": "Voor",
+      "zetels": 9
+     },
+     {
+      "fractie": "VVD",
+      "naam": "VVD",
+      "soort": "Tegen",
+      "zetels": 22
+     },
+     {
+      "fractie": "SP",
+      "naam": "SP",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "FVD",
+      "naam": "FVD",
+      "soort": "Tegen",
+      "zetels": 7
+     },
+     {
+      "fractie": "50PLUS",
+      "naam": "50PLUS",
+      "soort": "Voor",
+      "zetels": 2
+     },
+     {
+      "fractie": "PvdD",
+      "naam": "PvdD",
+      "soort": "Voor",
+      "zetels": 3
+     }
+    ]
+   }
+  ],
+  "uitslag": "aangenomen",
+  "stemtelling": {
+   "voor": 88,
+   "tegen": 59,
+   "datum": "2026-06-16"
+  },
+  "sectoren": [
+   "ruimte-mobiliteit"
+  ],
+  "document": "2026D28028",
+  "docId": "dabea622-6a4a-413b-9cb5-e28798b16b36",
+  "bestand": "PDF",
+  "volgnummer": 13,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z12330&did=2026D28028",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z12330",
+  "ingediendBij": {
+   "Nummer": "2026A03497",
+   "Soort": "Wetgevingsoverleg",
+   "Onderwerp": "Wijziging van de Omgevingswet, de Wet milieubeheer en de Wet belastingen op milieugrondslag in verband met de implementatie van de herziening van de Richtlijn industriële emissies en de uitvoering van de PIE-verordening",
+   "Datum": "2026-06-08T14:00:00+02:00",
+   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A03497"
+  },
+  "vervolg": []
+ },
+ {
+  "id": "690ac145-d4e4-4f26-b3d3-df6b93d89d6d",
+  "nummer": "2026Z12325",
+  "soort": "Motie",
+  "titel": "Wijziging van de Omgevingswet, de Wet milieubeheer en de Wet belastingen op milieugrondslag in verband met de implementatie van de herziening van de Richtlijn industriële emissies en de uitvoering van de PIE-verordening",
+  "onderwerp": "Motie van het lid Bikkers over de AMvB die voortvloeit uit het wetsvoorstel zodanig vormgeven dat de administratieve lasten en nalevingskosten voor bedrijven worden beperkt",
+  "citeertitel": null,
+  "gestartOp": "2026-06-08",
+  "vergaderjaar": "2025-2026",
+  "afgedaan": true,
+  "kabinetsappreciatie": "Oordeel Kamer",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 36864,
+    "toevoeging": null,
+    "titel": "Wijziging van de Omgevingswet, de Wet milieubeheer en de Wet belastingen op milieugrondslag in verband met de implementatie van de herziening van de Richtlijn industriële emissies en de uitvoering van de PIE-verordening"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "B.T. Bikkers",
+    "fractie": "VVD",
+    "relatie": "Indiener"
+   }
+  ],
+  "ministerie": null,
+  "besluiten": [
+   {
+    "soort": "Stemmen - aangenomen",
+    "tekst": "Aangenomen.",
+    "stemmingssoort": "Met handopsteken",
+    "datum": "2026-06-16",
+    "stemmen": [
+     {
+      "fractie": "JA21",
+      "naam": "JA21",
+      "soort": "Voor",
+      "zetels": 9
+     },
+     {
+      "fractie": "PvdD",
+      "naam": "PvdD",
+      "soort": "Tegen",
+      "zetels": 3
+     },
+     {
+      "fractie": "SGP",
+      "naam": "SGP",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "ChristenUnie",
+      "naam": "ChristenUnie",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "SP",
+      "naam": "SP",
+      "soort": "Tegen",
+      "zetels": 3
+     },
+     {
+      "fractie": "CDA",
+      "naam": "CDA",
+      "soort": "Voor",
+      "zetels": 18
+     },
+     {
+      "fractie": "PRO",
+      "naam": "PRO",
+      "soort": "Tegen",
+      "zetels": 20
+     },
+     {
+      "fractie": "PVV",
+      "naam": "PVV",
+      "soort": "Voor",
+      "zetels": 19
+     },
+     {
+      "fractie": "VVD",
+      "naam": "VVD",
+      "soort": "Voor",
+      "zetels": 22
+     },
+     {
+      "fractie": "Keijzer",
+      "naam": "Keijzer",
+      "soort": "Voor",
+      "zetels": 1
+     },
+     {
+      "fractie": "Groep Markuszower",
+      "naam": "Groep Markuszower",
+      "soort": "Voor",
+      "zetels": 7
+     },
+     {
+      "fractie": "FVD",
+      "naam": "FVD",
+      "soort": "Voor",
+      "zetels": 7
+     },
+     {
+      "fractie": "BBB",
+      "naam": "BBB",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "DENK",
+      "naam": "DENK",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "50PLUS",
+      "naam": "50PLUS",
+      "soort": "Voor",
+      "zetels": 2
+     },
+     {
+      "fractie": "Volt",
+      "naam": "Volt",
+      "soort": "Voor",
+      "zetels": 1
+     },
+     {
+      "fractie": "D66",
+      "naam": "D66",
+      "soort": "Voor",
+      "zetels": 26
+     }
+    ]
+   },
+   {
+    "soort": "Ingediend",
+    "tekst": "Ingediend",
+    "stemmingssoort": null,
+    "datum": "2026-06-08",
+    "stemmen": []
+   }
+  ],
+  "uitslag": "aangenomen",
+  "stemtelling": {
+   "voor": 124,
+   "tegen": 26,
+   "datum": "2026-06-16"
+  },
+  "sectoren": [
+   "ruimte-mobiliteit"
+  ],
+  "document": "2026D28022",
+  "docId": "cf4bf72f-9439-4a82-b537-dfd6927eca84",
+  "bestand": "PDF",
+  "volgnummer": 10,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z12325&did=2026D28022",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z12325",
+  "ingediendBij": {
+   "Nummer": "2026A03497",
+   "Soort": "Wetgevingsoverleg",
+   "Onderwerp": "Wijziging van de Omgevingswet, de Wet milieubeheer en de Wet belastingen op milieugrondslag in verband met de implementatie van de herziening van de Richtlijn industriële emissies en de uitvoering van de PIE-verordening",
+   "Datum": "2026-06-08T14:00:00+02:00",
+   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A03497"
+  },
+  "vervolg": []
+ },
+ {
   "id": "6d390e67-e18c-4719-b90d-1dbdf147d7c6",
   "nummer": "2026Z12331",
   "soort": "Motie",
@@ -139376,170 +139710,6 @@
    "Datum": "2026-06-08T14:00:00+02:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A03497"
   }
- },
- {
-  "id": "0d1e2fda-973a-494c-b971-503456233c9a",
-  "nummer": "2026Z12330",
-  "soort": "Motie",
-  "titel": "Wijziging van de Omgevingswet, de Wet milieubeheer en de Wet belastingen op milieugrondslag in verband met de implementatie van de herziening van de Richtlijn industriële emissies en de uitvoering van de PIE-verordening",
-  "onderwerp": "Motie van het lid Kostić over het overwegen van de aanbevelingen van het EEB voor een ambitieuze nationale implementatie van de herziene RIE ",
-  "citeertitel": null,
-  "gestartOp": "2026-06-08",
-  "vergaderjaar": "2025-2026",
-  "afgedaan": true,
-  "kabinetsappreciatie": "Oordeel Kamer",
-  "behandelstatus": null,
-  "dossiers": [
-   {
-    "nummer": 36864,
-    "toevoeging": null,
-    "titel": "Wijziging van de Omgevingswet, de Wet milieubeheer en de Wet belastingen op milieugrondslag in verband met de implementatie van de herziening van de Richtlijn industriële emissies en de uitvoering van de PIE-verordening"
-   }
-  ],
-  "indieners": [
-   {
-    "naam": "I. Kostić",
-    "fractie": "PvdD",
-    "relatie": "Indiener"
-   }
-  ],
-  "ministerie": null,
-  "besluiten": [
-   {
-    "soort": "Ingediend",
-    "tekst": "Ingediend",
-    "stemmingssoort": null,
-    "datum": "2026-06-08",
-    "stemmen": []
-   },
-   {
-    "soort": "Stemmen - aangenomen",
-    "tekst": "Aangenomen.",
-    "stemmingssoort": "Met handopsteken",
-    "datum": "2026-06-16",
-    "stemmen": [
-     {
-      "fractie": "ChristenUnie",
-      "naam": "ChristenUnie",
-      "soort": "Voor",
-      "zetels": 3
-     },
-     {
-      "fractie": "D66",
-      "naam": "D66",
-      "soort": "Voor",
-      "zetels": 26
-     },
-     {
-      "fractie": "Groep Markuszower",
-      "naam": "Groep Markuszower",
-      "soort": "Tegen",
-      "zetels": 7
-     },
-     {
-      "fractie": "DENK",
-      "naam": "DENK",
-      "soort": "Voor",
-      "zetels": 3
-     },
-     {
-      "fractie": "PRO",
-      "naam": "PRO",
-      "soort": "Voor",
-      "zetels": 20
-     },
-     {
-      "fractie": "BBB",
-      "naam": "BBB",
-      "soort": "Tegen",
-      "zetels": 3
-     },
-     {
-      "fractie": "CDA",
-      "naam": "CDA",
-      "soort": "Voor",
-      "zetels": 18
-     },
-     {
-      "fractie": "Volt",
-      "naam": "Volt",
-      "soort": "Voor",
-      "zetels": 1
-     },
-     {
-      "fractie": "Keijzer",
-      "naam": "Keijzer",
-      "soort": "Tegen",
-      "zetels": 1
-     },
-     {
-      "fractie": "PVV",
-      "naam": "PVV",
-      "soort": "Tegen",
-      "zetels": 19
-     },
-     {
-      "fractie": "JA21",
-      "naam": "JA21",
-      "soort": "Voor",
-      "zetels": 9
-     },
-     {
-      "fractie": "VVD",
-      "naam": "VVD",
-      "soort": "Tegen",
-      "zetels": 22
-     },
-     {
-      "fractie": "SP",
-      "naam": "SP",
-      "soort": "Voor",
-      "zetels": 3
-     },
-     {
-      "fractie": "FVD",
-      "naam": "FVD",
-      "soort": "Tegen",
-      "zetels": 7
-     },
-     {
-      "fractie": "50PLUS",
-      "naam": "50PLUS",
-      "soort": "Voor",
-      "zetels": 2
-     },
-     {
-      "fractie": "PvdD",
-      "naam": "PvdD",
-      "soort": "Voor",
-      "zetels": 3
-     }
-    ]
-   }
-  ],
-  "uitslag": "aangenomen",
-  "stemtelling": {
-   "voor": 88,
-   "tegen": 59,
-   "datum": "2026-06-16"
-  },
-  "sectoren": [
-   "ruimte-mobiliteit"
-  ],
-  "document": "2026D28028",
-  "docId": "dabea622-6a4a-413b-9cb5-e28798b16b36",
-  "bestand": "PDF",
-  "volgnummer": 13,
-  "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z12330&did=2026D28028",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z12330",
-  "ingediendBij": {
-   "Nummer": "2026A03497",
-   "Soort": "Wetgevingsoverleg",
-   "Onderwerp": "Wijziging van de Omgevingswet, de Wet milieubeheer en de Wet belastingen op milieugrondslag in verband met de implementatie van de herziening van de Richtlijn industriële emissies en de uitvoering van de PIE-verordening",
-   "Datum": "2026-06-08T14:00:00+02:00",
-   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A03497"
-  },
-  "vervolg": []
  },
  {
   "id": "1788232f-26b8-4a9b-9310-865ec2c2bce8",
@@ -139919,176 +140089,6 @@
   "volgnummer": 9,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z12304&did=2026D27925",
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z12304"
- },
- {
-  "id": "690ac145-d4e4-4f26-b3d3-df6b93d89d6d",
-  "nummer": "2026Z12325",
-  "soort": "Motie",
-  "titel": "Wijziging van de Omgevingswet, de Wet milieubeheer en de Wet belastingen op milieugrondslag in verband met de implementatie van de herziening van de Richtlijn industriële emissies en de uitvoering van de PIE-verordening",
-  "onderwerp": "Motie van het lid Bikkers over de AMvB die voortvloeit uit het wetsvoorstel zodanig vormgeven dat de administratieve lasten en nalevingskosten voor bedrijven worden beperkt",
-  "citeertitel": null,
-  "gestartOp": "2026-06-08",
-  "vergaderjaar": "2025-2026",
-  "afgedaan": true,
-  "kabinetsappreciatie": "Oordeel Kamer",
-  "behandelstatus": null,
-  "dossiers": [
-   {
-    "nummer": 36864,
-    "toevoeging": null,
-    "titel": "Wijziging van de Omgevingswet, de Wet milieubeheer en de Wet belastingen op milieugrondslag in verband met de implementatie van de herziening van de Richtlijn industriële emissies en de uitvoering van de PIE-verordening"
-   }
-  ],
-  "indieners": [
-   {
-    "naam": "B.T. Bikkers",
-    "fractie": "VVD",
-    "relatie": "Indiener"
-   }
-  ],
-  "ministerie": null,
-  "besluiten": [
-   {
-    "soort": "Stemmen - aangenomen",
-    "tekst": "Aangenomen.",
-    "stemmingssoort": "Met handopsteken",
-    "datum": "2026-06-16",
-    "stemmen": [
-     {
-      "fractie": "JA21",
-      "naam": "JA21",
-      "soort": "Voor",
-      "zetels": 9
-     },
-     {
-      "fractie": "PvdD",
-      "naam": "PvdD",
-      "soort": "Tegen",
-      "zetels": 3
-     },
-     {
-      "fractie": "SGP",
-      "naam": "SGP",
-      "soort": "Voor",
-      "zetels": 3
-     },
-     {
-      "fractie": "ChristenUnie",
-      "naam": "ChristenUnie",
-      "soort": "Voor",
-      "zetels": 3
-     },
-     {
-      "fractie": "SP",
-      "naam": "SP",
-      "soort": "Tegen",
-      "zetels": 3
-     },
-     {
-      "fractie": "CDA",
-      "naam": "CDA",
-      "soort": "Voor",
-      "zetels": 18
-     },
-     {
-      "fractie": "PRO",
-      "naam": "PRO",
-      "soort": "Tegen",
-      "zetels": 20
-     },
-     {
-      "fractie": "PVV",
-      "naam": "PVV",
-      "soort": "Voor",
-      "zetels": 19
-     },
-     {
-      "fractie": "VVD",
-      "naam": "VVD",
-      "soort": "Voor",
-      "zetels": 22
-     },
-     {
-      "fractie": "Keijzer",
-      "naam": "Keijzer",
-      "soort": "Voor",
-      "zetels": 1
-     },
-     {
-      "fractie": "Groep Markuszower",
-      "naam": "Groep Markuszower",
-      "soort": "Voor",
-      "zetels": 7
-     },
-     {
-      "fractie": "FVD",
-      "naam": "FVD",
-      "soort": "Voor",
-      "zetels": 7
-     },
-     {
-      "fractie": "BBB",
-      "naam": "BBB",
-      "soort": "Voor",
-      "zetels": 3
-     },
-     {
-      "fractie": "DENK",
-      "naam": "DENK",
-      "soort": "Voor",
-      "zetels": 3
-     },
-     {
-      "fractie": "50PLUS",
-      "naam": "50PLUS",
-      "soort": "Voor",
-      "zetels": 2
-     },
-     {
-      "fractie": "Volt",
-      "naam": "Volt",
-      "soort": "Voor",
-      "zetels": 1
-     },
-     {
-      "fractie": "D66",
-      "naam": "D66",
-      "soort": "Voor",
-      "zetels": 26
-     }
-    ]
-   },
-   {
-    "soort": "Ingediend",
-    "tekst": "Ingediend",
-    "stemmingssoort": null,
-    "datum": "2026-06-08",
-    "stemmen": []
-   }
-  ],
-  "uitslag": "aangenomen",
-  "stemtelling": {
-   "voor": 124,
-   "tegen": 26,
-   "datum": "2026-06-16"
-  },
-  "sectoren": [
-   "ruimte-mobiliteit"
-  ],
-  "document": "2026D28022",
-  "docId": "cf4bf72f-9439-4a82-b537-dfd6927eca84",
-  "bestand": "PDF",
-  "volgnummer": 10,
-  "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z12325&did=2026D28022",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z12325",
-  "ingediendBij": {
-   "Nummer": "2026A03497",
-   "Soort": "Wetgevingsoverleg",
-   "Onderwerp": "Wijziging van de Omgevingswet, de Wet milieubeheer en de Wet belastingen op milieugrondslag in verband met de implementatie van de herziening van de Richtlijn industriële emissies en de uitvoering van de PIE-verordening",
-   "Datum": "2026-06-08T14:00:00+02:00",
-   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A03497"
-  },
-  "vervolg": []
  },
  {
   "id": "de01afa3-d98e-4b60-b4ff-1a6388f90a14",
