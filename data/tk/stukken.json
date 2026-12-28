@@ -23052,6 +23052,59 @@
   "volledig": true
  },
  {
+  "id": "2026D47386",
+  "docId": "f50afc92-36c1-44e0-9be6-fe79673a587b",
+  "bestand": "PDF",
+  "soort": "Brief regering",
+  "datum": "2026-09-30",
+  "titel": "Landbouw- en Visserijraad",
+  "onderwerp": "Diverse visserijonderwerpen",
+  "zaak": "2026Z20501",
+  "ministerie": "Landbouw, Visserij, Voedselzekerheid en Natuur",
+  "ondertekenaar": "S.P.A. Erkens",
+  "functie": "staatssecretaris van Landbouw, Visserij, Voedselzekerheid en Natuur",
+  "kamerstuk": "21501-32-1851",
+  "dossiers": [
+   {
+    "nummer": 21501,
+    "toevoeging": "32",
+    "titel": "Landbouw- en Visserijraad"
+   }
+  ],
+  "sectoren": [
+   "natuur-stikstof-landbouw"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z20501&did=2026D47386",
+  "bijlagen": [
+   {
+    "id": "2026D47388",
+    "titel": "Beslisnota bij Kamerbrief over diverse visserijonderwerpen",
+    "bestand": "PDF",
+    "docId": "c7ac310e-8810-48d9-a77b-a4418e330504",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D47388"
+   },
+   {
+    "id": "2026D47387",
+    "titel": "WUR rapport; Spatial distribution and commercial catch composition of Noth Sea whiting and haddock",
+    "bestand": "PDF",
+    "docId": "5f08b426-f7f6-40c8-b52f-1fbd4d1e10b4",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D47387",
+    "rapport": true
+   }
+  ],
+  "publicatie": "kst-21501-32-1851",
+  "besluiten": [
+   {
+    "datum": "2026-10-07",
+    "activiteit": "2026A04228",
+    "commissie": "LVVN",
+    "teksten": [
+     "Agenderen voor een te plannen commissiedebat Visserij."
+    ]
+   }
+  ]
+ },
+ {
   "id": "2026D47478",
   "docId": "70e367f7-534e-49ab-9d25-126ed4d1833f",
   "bestand": "PDF",
@@ -23216,58 +23269,6 @@
    }
   ],
   "volledig": true
- },
- {
-  "id": "2026D47386",
-  "docId": "f50afc92-36c1-44e0-9be6-fe79673a587b",
-  "bestand": "DOCX",
-  "soort": "Brief regering",
-  "datum": "2026-09-30",
-  "titel": "Landbouw- en Visserijraad",
-  "onderwerp": "Diverse visserijonderwerpen",
-  "zaak": "2026Z20501",
-  "ministerie": "Landbouw, Visserij, Voedselzekerheid en Natuur",
-  "ondertekenaar": "S.P.A. Erkens",
-  "functie": "staatssecretaris van Landbouw, Visserij, Voedselzekerheid en Natuur",
-  "kamerstuk": "21501-32-1851",
-  "dossiers": [
-   {
-    "nummer": 21501,
-    "toevoeging": "32",
-    "titel": "Landbouw- en Visserijraad"
-   }
-  ],
-  "sectoren": [
-   "natuur-stikstof-landbouw"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z20501&did=2026D47386",
-  "bijlagen": [
-   {
-    "id": "2026D47388",
-    "titel": "Beslisnota bij Kamerbrief over diverse visserijonderwerpen",
-    "bestand": "PDF",
-    "docId": "c7ac310e-8810-48d9-a77b-a4418e330504",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D47388"
-   },
-   {
-    "id": "2026D47387",
-    "titel": "WUR rapport; Spatial distribution and commercial catch composition of Noth Sea whiting and haddock",
-    "bestand": "PDF",
-    "docId": "5f08b426-f7f6-40c8-b52f-1fbd4d1e10b4",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D47387",
-    "rapport": true
-   }
-  ],
-  "besluiten": [
-   {
-    "datum": "2026-10-07",
-    "activiteit": "2026A04228",
-    "commissie": "LVVN",
-    "teksten": [
-     "Agenderen voor een te plannen commissiedebat Visserij."
-    ]
-   }
-  ]
  },
  {
   "id": "kst-36842-A",
