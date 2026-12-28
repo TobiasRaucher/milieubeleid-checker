@@ -20167,6 +20167,51 @@
   ]
  },
  {
+  "id": "2026D49107",
+  "docId": "f9abd9ed-8976-4e9e-981a-15292dc68b3b",
+  "bestand": "PDF",
+  "soort": "Brief regering",
+  "datum": "2026-10-07",
+  "titel": "Kabinetsaanpak Klimaatbeleid",
+  "onderwerp": "Voorgenomen normering slimme hybride warmtepompen",
+  "zaak": "2026Z21266",
+  "ministerie": "Volkshuisvesting en Ruimtelijke Ordening",
+  "ondertekenaar": "E. Boekholt-O’Sullivan",
+  "functie": "minister van Volkshuisvesting en Ruimtelijke Ordening",
+  "kamerstuk": "32813-1586",
+  "dossiers": [
+   {
+    "nummer": 32813,
+    "toevoeging": null,
+    "titel": "Kabinetsaanpak Klimaatbeleid"
+   }
+  ],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z21266&did=2026D49107",
+  "bijlagen": [
+   {
+    "id": "2026D49108",
+    "titel": "Beslisnota bij Kamerbrief over voorgenomen normering slimme hybride warmtepompen",
+    "bestand": "PDF",
+    "docId": "407f956c-c747-4830-be99-43108cd10d09",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D49108"
+   }
+  ],
+  "publicatie": "kst-32813-1586",
+  "besluiten": [
+   {
+    "datum": "2026-10-13",
+    "activiteit": "2026A02035",
+    "commissie": "VRO",
+    "teksten": [
+     "Reeds geagendeerd voor het commissiedebat Klimaatbeleid gebouwde omgeving op 14 oktober 2026."
+    ]
+   }
+  ]
+ },
+ {
   "id": "2026D49281",
   "docId": "e6729a78-996b-431d-a199-0fd167d628b3",
   "bestand": "PDF",
@@ -20211,50 +20256,6 @@
    }
   ],
   "volledig": true
- },
- {
-  "id": "2026D49107",
-  "docId": "f9abd9ed-8976-4e9e-981a-15292dc68b3b",
-  "bestand": "DOCX",
-  "soort": "Brief regering",
-  "datum": "2026-10-07",
-  "titel": "Kabinetsaanpak Klimaatbeleid",
-  "onderwerp": "Voorgenomen normering slimme hybride warmtepompen",
-  "zaak": "2026Z21266",
-  "ministerie": "Volkshuisvesting en Ruimtelijke Ordening",
-  "ondertekenaar": "E. Boekholt-O’Sullivan",
-  "functie": "minister van Volkshuisvesting en Ruimtelijke Ordening",
-  "kamerstuk": "32813-1586",
-  "dossiers": [
-   {
-    "nummer": 32813,
-    "toevoeging": null,
-    "titel": "Kabinetsaanpak Klimaatbeleid"
-   }
-  ],
-  "sectoren": [
-   "klimaat-energie"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z21266&did=2026D49107",
-  "bijlagen": [
-   {
-    "id": "2026D49108",
-    "titel": "Beslisnota bij Kamerbrief over voorgenomen normering slimme hybride warmtepompen",
-    "bestand": "PDF",
-    "docId": "407f956c-c747-4830-be99-43108cd10d09",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D49108"
-   }
-  ],
-  "besluiten": [
-   {
-    "datum": "2026-10-13",
-    "activiteit": "2026A02035",
-    "commissie": "VRO",
-    "teksten": [
-     "Reeds geagendeerd voor het commissiedebat Klimaatbeleid gebouwde omgeving op 14 oktober 2026."
-    ]
-   }
-  ]
  },
  {
   "id": "2026D49330",
