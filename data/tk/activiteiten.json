@@ -3168,7 +3168,7 @@
     "noot": null,
     "stukken": [
      {
-      "kamerstuk": null,
+      "kamerstuk": "29383-452",
       "soort": "Brief regering",
       "datum": "2026-12-08",
       "onderwerp": "Toezegging stand van zaken milieuvergunningen Defensie",
@@ -6123,6 +6123,18 @@
     "voorstel": true,
     "stukken": [],
     "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z28796&did=2026D66892"
+   },
+   {
+    "volgorde": 7,
+    "onderwerp": "Melding Financiële integriteitsschending bij JenV",
+    "noot": null,
+    "zaken": [
+     "2026Z28444"
+    ],
+    "besluiten": [],
+    "voorstel": true,
+    "stukken": [],
+    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z28444&did=2026D65958"
    },
    {
     "volgorde": 16,
