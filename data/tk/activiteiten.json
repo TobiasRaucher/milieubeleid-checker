@@ -6002,7 +6002,7 @@
   "puntenTotaal": 29,
   "bewindspersonen": [],
   "voorzitter": null,
-  "agendaGewijzigd": "2026-12-22",
+  "agendaGewijzigd": "2026-12-28",
   "deelnemers": [],
   "zaal": null,
   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A07994",
@@ -7408,6 +7408,18 @@
     "voorstel": true,
     "stukken": [],
     "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z28839&did=2026D67076"
+   },
+   {
+    "volgorde": 11,
+    "onderwerp": "Inzet rijksgronden voor nationale doelen in fysieke leefomgeving",
+    "noot": null,
+    "zaken": [
+     "2026Z28488"
+    ],
+    "besluiten": [],
+    "voorstel": true,
+    "stukken": [],
+    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z28488&did=2026D66113"
    },
    {
     "volgorde": 15,

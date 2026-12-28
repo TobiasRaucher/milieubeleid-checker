@@ -1947,6 +1947,35 @@
   ]
  },
  {
+  "id": "2026D66666",
+  "docId": "9ad81183-d263-4904-b549-fb411d12f4a6",
+  "bestand": "PDF",
+  "soort": "Antwoord schriftelijke vragen",
+  "datum": "2026-12-15",
+  "titel": null,
+  "onderwerp": "Antwoord op vragen van het lid Kostić over de uitspraken aangaande het meer en sneller afschieten van wolven",
+  "zaak": "2026Z24283",
+  "ministerie": "Landbouw, Visserij, Voedselzekerheid en Natuur",
+  "ondertekenaar": "S.P.A. Erkens",
+  "functie": "staatssecretaris van Landbouw, Visserij, Voedselzekerheid en Natuur",
+  "kamerstuk": null,
+  "dossiers": [],
+  "sectoren": [
+   "natuur-stikstof-landbouw"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/kamervragen/detail?id=2026Z24283&did=2026D66666",
+  "bijlagen": [
+   {
+    "id": "2026D66667",
+    "titel": "Beslisnota bij antwoord op vragen van het lid Kostić over de uitspraken aangaande het meer en sneller afschieten van wolven",
+    "bestand": "PDF",
+    "docId": "1f53bb45-3e5a-404c-9128-83d5d7baaadb",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D66667"
+   }
+  ],
+  "publicatie": "ah-tk-20262027-915"
+ },
+ {
   "id": "2026D66232",
   "docId": "01a5975c-ddd5-4695-84c7-1234fd940c13",
   "bestand": "PDF",
@@ -2220,34 +2249,6 @@
   ]
  },
  {
-  "id": "2026D66666",
-  "docId": "9ad81183-d263-4904-b549-fb411d12f4a6",
-  "bestand": "DOCX",
-  "soort": "Antwoord schriftelijke vragen",
-  "datum": "2026-12-15",
-  "titel": null,
-  "onderwerp": "Antwoord op vragen van het lid Kostić over de uitspraken aangaande het meer en sneller afschieten van wolven",
-  "zaak": "2026Z24283",
-  "ministerie": "Landbouw, Visserij, Voedselzekerheid en Natuur",
-  "ondertekenaar": "S.P.A. Erkens",
-  "functie": "staatssecretaris van Landbouw, Visserij, Voedselzekerheid en Natuur",
-  "kamerstuk": null,
-  "dossiers": [],
-  "sectoren": [
-   "natuur-stikstof-landbouw"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/kamervragen/detail?id=2026Z24283&did=2026D66666",
-  "bijlagen": [
-   {
-    "id": "2026D66667",
-    "titel": "Beslisnota bij antwoord op vragen van het lid Kostić over de uitspraken aangaande het meer en sneller afschieten van wolven",
-    "bestand": "PDF",
-    "docId": "1f53bb45-3e5a-404c-9128-83d5d7baaadb",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D66667"
-   }
-  ]
- },
- {
   "id": "kst-1286402",
   "kamer": "Eerste Kamer",
   "soort": "Brief regering",
@@ -2271,6 +2272,40 @@
    "klimaat-energie"
   ],
   "link": "https://zoek.officielebekendmakingen.nl/kst-1286402.html"
+ },
+ {
+  "id": "2026D66113",
+  "docId": "b4755330-9632-49d5-bfc0-85236825e370",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-14",
+  "titel": "Nationale Omgevingsvisie",
+  "onderwerp": "Inzet rijksgronden voor nationale doelen in fysieke leefomgeving",
+  "zaak": "2026Z28488",
+  "ministerie": "Volkshuisvesting en Ruimtelijke Ordening",
+  "ondertekenaar": "E. Boekholt-O’Sullivan",
+  "functie": "minister van Volkshuisvesting en Ruimtelijke Ordening",
+  "kamerstuk": "34682-261",
+  "dossiers": [
+   {
+    "nummer": 34682,
+    "toevoeging": null,
+    "titel": "Nationale Omgevingsvisie"
+   }
+  ],
+  "sectoren": [
+   "ruimte-mobiliteit"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28488&did=2026D66113",
+  "bijlagen": [
+   {
+    "id": "2026D66114",
+    "titel": "Beslisnota bij Kamerbrief over inzet rijksgronden voor nationale doelen in fysieke leefomgeving",
+    "bestand": "PDF",
+    "docId": "c0e3da62-e189-4394-b026-94bf025b7f6b",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D66114"
+   }
+  ]
  },
  {
   "id": "2026D66095",
@@ -2552,6 +2587,40 @@
     "bestand": "PDF",
     "docId": "fdb10ac0-7687-440e-af28-430b850121c1",
     "link": "https://www.tweedekamer.nl/downloads/document?id=2026D66202"
+   }
+  ]
+ },
+ {
+  "id": "2026D65762",
+  "docId": "d8db5a58-3dd8-48f5-8d17-a6de44c8f86b",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-11",
+  "titel": "Voedingsbeleid",
+  "onderwerp": "Voortgangsbrief Voedselzekerheidsagenda",
+  "zaak": "2026Z28371",
+  "ministerie": "Landbouw, Visserij, Voedselzekerheid en Natuur",
+  "ondertekenaar": "S.P.A. Erkens",
+  "functie": "staatssecretaris van Landbouw, Visserij, Voedselzekerheid en Natuur",
+  "kamerstuk": "31532-318",
+  "dossiers": [
+   {
+    "nummer": 31532,
+    "toevoeging": null,
+    "titel": "Voedingsbeleid"
+   }
+  ],
+  "sectoren": [
+   "natuur-stikstof-landbouw"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28371&did=2026D65762",
+  "bijlagen": [
+   {
+    "id": "2026D65763",
+    "titel": "Beslisnota bij Kamerbrief over voortgangsbrief Voedselzekerheidsagenda",
+    "bestand": "PDF",
+    "docId": "cfc3b793-1169-43db-8bac-db9530d1f2cf",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65763"
    }
   ]
  },
@@ -2867,34 +2936,6 @@
     "bestand": "PDF",
     "docId": "d7f67448-ba71-46c1-a210-c83aa106b98e",
     "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65688"
-   }
-  ]
- },
- {
-  "id": "2026D65762",
-  "docId": "d8db5a58-3dd8-48f5-8d17-a6de44c8f86b",
-  "bestand": "DOCX",
-  "soort": "Brief regering",
-  "datum": "2026-12-11",
-  "titel": null,
-  "onderwerp": "Voortgangsbrief Voedselzekerheidsagenda",
-  "zaak": "2026Z28371",
-  "ministerie": "Landbouw, Visserij, Voedselzekerheid en Natuur",
-  "ondertekenaar": "S.P.A. Erkens",
-  "functie": "staatssecretaris van Landbouw, Visserij, Voedselzekerheid en Natuur",
-  "kamerstuk": null,
-  "dossiers": [],
-  "sectoren": [
-   "natuur-stikstof-landbouw"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28371&did=2026D65762",
-  "bijlagen": [
-   {
-    "id": "2026D65763",
-    "titel": "Beslisnota bij Kamerbrief over voortgangsbrief Voedselzekerheidsagenda",
-    "bestand": "PDF",
-    "docId": "cfc3b793-1169-43db-8bac-db9530d1f2cf",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65763"
    }
   ]
  },
@@ -5327,6 +5368,50 @@
   "link": "https://zoek.officielebekendmakingen.nl/kst-1284308.html"
  },
  {
+  "id": "2026D63739",
+  "docId": "38d898d7-dda1-46f0-8855-b26ff591f13f",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-04",
+  "titel": "Biodiversiteit",
+  "onderwerp": "Uitkomsten van de 17e Conferentie van Partijen van het  VN-Biodiversiteitsverdrag ",
+  "zaak": "2026Z27514",
+  "ministerie": "Landbouw, Visserij, Voedselzekerheid en Natuur",
+  "ondertekenaar": "J. van Essen",
+  "functie": "minister van Landbouw, Visserij, Voedselzekerheid en Natuur",
+  "kamerstuk": "26407-170",
+  "dossiers": [
+   {
+    "nummer": 26407,
+    "toevoeging": null,
+    "titel": "Biodiversiteit"
+   }
+  ],
+  "sectoren": [
+   "natuur-stikstof-landbouw"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z27514&did=2026D63739",
+  "bijlagen": [
+   {
+    "id": "2026D63740",
+    "titel": "Beslisnota bij Kamerbrief over uitkomsten van de 17e Conferentie van Partijen van het VN-Biodiversiteitsverdrag",
+    "bestand": "PDF",
+    "docId": "bb337fa1-4545-4f13-a419-7be665345e76",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D63740"
+   }
+  ],
+  "besluiten": [
+   {
+    "datum": "2026-12-16",
+    "activiteit": "2026A04232",
+    "commissie": "LVVN",
+    "teksten": [
+     "Betrokken bij het commissiedebat Natuur op 9 december 2026."
+    ]
+   }
+  ]
+ },
+ {
   "id": "2026D63690",
   "docId": "540af04f-3ceb-4b47-90c3-0f94f9894f47",
   "bestand": "DOCX",
@@ -5631,50 +5716,6 @@
     "commissie": "FIN",
     "teksten": [
      "Agenderen voor het te zijner tijd te houden commissiedebat Fiscaliteit - Milieu en Klimaat."
-    ]
-   }
-  ]
- },
- {
-  "id": "2026D63739",
-  "docId": "38d898d7-dda1-46f0-8855-b26ff591f13f",
-  "bestand": "DOCX",
-  "soort": "Brief regering",
-  "datum": "2026-12-04",
-  "titel": "Biodiversiteit",
-  "onderwerp": "Uitkomsten van de 17e Conferentie van Partijen van het  VN-Biodiversiteitsverdrag ",
-  "zaak": "2026Z27514",
-  "ministerie": "Landbouw, Visserij, Voedselzekerheid en Natuur",
-  "ondertekenaar": "J. van Essen",
-  "functie": "minister van Landbouw, Visserij, Voedselzekerheid en Natuur",
-  "kamerstuk": "26407-170",
-  "dossiers": [
-   {
-    "nummer": 26407,
-    "toevoeging": null,
-    "titel": "Biodiversiteit"
-   }
-  ],
-  "sectoren": [
-   "natuur-stikstof-landbouw"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z27514&did=2026D63739",
-  "bijlagen": [
-   {
-    "id": "2026D63740",
-    "titel": "Beslisnota bij Kamerbrief over uitkomsten van de 17e Conferentie van Partijen van het VN-Biodiversiteitsverdrag",
-    "bestand": "PDF",
-    "docId": "bb337fa1-4545-4f13-a419-7be665345e76",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D63740"
-   }
-  ],
-  "besluiten": [
-   {
-    "datum": "2026-12-16",
-    "activiteit": "2026A04232",
-    "commissie": "LVVN",
-    "teksten": [
-     "Betrokken bij het commissiedebat Natuur op 9 december 2026."
     ]
    }
   ]
