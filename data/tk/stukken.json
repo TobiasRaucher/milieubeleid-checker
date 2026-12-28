@@ -2275,78 +2275,36 @@
   "link": "https://zoek.officielebekendmakingen.nl/kst-1286402.html"
  },
  {
-  "id": "2026D66143",
-  "docId": "2b207088-3ce5-4b57-a85e-64814e82c915",
+  "id": "2026D66196",
+  "docId": "7fb5ea8d-cce6-4a2c-96a6-5907c87e5ae1",
   "bestand": "DOCX",
-  "soort": "Brief regering",
+  "soort": "Verslag van een schriftelijk overleg",
   "datum": "2026-12-14",
-  "titel": "Problematiek rondom stikstof en PFAS",
-  "onderwerp": "Afschrift reactie op statement van Vereniging Vruchtbare Kringloop Oost (VK-Oost) over uitwerking stikstofbeleid",
-  "zaak": "2026Z28500",
-  "ministerie": "Landbouw, Visserij, Voedselzekerheid en Natuur",
-  "ondertekenaar": "J. van Essen",
-  "functie": "minister van Landbouw, Visserij, Voedselzekerheid en Natuur",
-  "kamerstuk": "35334-498",
+  "titel": "Gezondheid en milieu",
+  "onderwerp": "Het derde advies van de Expertgroep Gezondheid IJmond (Kamerstuk 28089-377)",
+  "zaak": "2026Z28516",
+  "ministerie": "Infrastructuur en Waterstaat",
+  "ondertekenaar": "A.W.H. Bertram",
+  "functie": "staatssecretaris van Infrastructuur en Waterstaat",
+  "kamerstuk": "28089-383",
   "dossiers": [
    {
-    "nummer": 35334,
+    "nummer": 28089,
     "toevoeging": null,
-    "titel": "Problematiek rondom stikstof en PFAS"
+    "titel": "Gezondheid en milieu"
    }
   ],
   "sectoren": [
-   "natuur-stikstof-landbouw",
    "circulair-vervuiling"
   ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28500&did=2026D66143",
+  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z28516&did=2026D66196",
   "bijlagen": [
    {
-    "id": "2026D66145",
-    "titel": "Beslisnota bij afschrift reactie op statement van Vereniging Vruchtbare Kringloop Oost (VK-Oost) over uitwerking stikstofbeleid",
+    "id": "2026D66197",
+    "titel": "Beslisnota bij Kamerbrief over verslag van een schriftelijk overleg over het derde advies van de Expertgroep Gezondheid IJmond (Kamerstuk 28089-377)",
     "bestand": "PDF",
-    "docId": "8e996e1d-d5d5-471c-b630-0970914e557d",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D66145"
-   },
-   {
-    "id": "2026D66144",
-    "titel": "Reactie op statement VK-Oost m.b.t. uitwerking stikstofbeleid",
-    "bestand": "PDF",
-    "docId": "387ca0ba-de64-4651-b38b-1c492a026d94",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D66144"
-   }
-  ]
- },
- {
-  "id": "2026D66113",
-  "docId": "b4755330-9632-49d5-bfc0-85236825e370",
-  "bestand": "DOCX",
-  "soort": "Brief regering",
-  "datum": "2026-12-14",
-  "titel": "Nationale Omgevingsvisie",
-  "onderwerp": "Inzet rijksgronden voor nationale doelen in fysieke leefomgeving",
-  "zaak": "2026Z28488",
-  "ministerie": "Volkshuisvesting en Ruimtelijke Ordening",
-  "ondertekenaar": "E. Boekholt-O’Sullivan",
-  "functie": "minister van Volkshuisvesting en Ruimtelijke Ordening",
-  "kamerstuk": "34682-261",
-  "dossiers": [
-   {
-    "nummer": 34682,
-    "toevoeging": null,
-    "titel": "Nationale Omgevingsvisie"
-   }
-  ],
-  "sectoren": [
-   "ruimte-mobiliteit"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28488&did=2026D66113",
-  "bijlagen": [
-   {
-    "id": "2026D66114",
-    "titel": "Beslisnota bij Kamerbrief over inzet rijksgronden voor nationale doelen in fysieke leefomgeving",
-    "bestand": "PDF",
-    "docId": "c0e3da62-e189-4394-b026-94bf025b7f6b",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D66114"
+    "docId": "192d211a-8637-4d36-9dda-34d73966713d",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D66197"
    }
   ]
  },
@@ -2438,6 +2396,116 @@
     "bestand": "PDF",
     "docId": "46c3c582-03d1-4c18-8960-c346e413238c",
     "link": "https://www.tweedekamer.nl/downloads/document?id=2026D66188"
+   }
+  ]
+ },
+ {
+  "id": "2026D66201",
+  "docId": "29612b1c-f2e6-444f-b782-f0d5feb05ae1",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-14",
+  "titel": "Gewasbeschermingsbeleid",
+  "onderwerp": "Reactie op de brief van Meten=Weten over de mogelijke gevolgen van het gebruik van gewasbeschermingsmiddelen voor de volksgezondheid en de natuur",
+  "zaak": "2026Z28518",
+  "ministerie": "Landbouw, Visserij, Voedselzekerheid en Natuur",
+  "ondertekenaar": "S.P.A. Erkens",
+  "functie": "staatssecretaris van Landbouw, Visserij, Voedselzekerheid en Natuur",
+  "kamerstuk": "27858-781",
+  "dossiers": [
+   {
+    "nummer": 27858,
+    "toevoeging": null,
+    "titel": "Gewasbeschermingsbeleid"
+   }
+  ],
+  "sectoren": [
+   "natuur-stikstof-landbouw"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28518&did=2026D66201",
+  "bijlagen": [
+   {
+    "id": "2026D66202",
+    "titel": "Beslisnota bij Kamerbrief met reactie op de brief van Meten=Weten over de mogelijke gevolgen van het gebruik van gewasbeschermingsmiddelen voor de volksgezondheid en de natuur",
+    "bestand": "PDF",
+    "docId": "fdb10ac0-7687-440e-af28-430b850121c1",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D66202"
+   }
+  ]
+ },
+ {
+  "id": "2026D66143",
+  "docId": "2b207088-3ce5-4b57-a85e-64814e82c915",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-14",
+  "titel": "Problematiek rondom stikstof en PFAS",
+  "onderwerp": "Afschrift reactie op statement van Vereniging Vruchtbare Kringloop Oost (VK-Oost) over uitwerking stikstofbeleid",
+  "zaak": "2026Z28500",
+  "ministerie": "Landbouw, Visserij, Voedselzekerheid en Natuur",
+  "ondertekenaar": "J. van Essen",
+  "functie": "minister van Landbouw, Visserij, Voedselzekerheid en Natuur",
+  "kamerstuk": "35334-498",
+  "dossiers": [
+   {
+    "nummer": 35334,
+    "toevoeging": null,
+    "titel": "Problematiek rondom stikstof en PFAS"
+   }
+  ],
+  "sectoren": [
+   "natuur-stikstof-landbouw",
+   "circulair-vervuiling"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28500&did=2026D66143",
+  "bijlagen": [
+   {
+    "id": "2026D66145",
+    "titel": "Beslisnota bij afschrift reactie op statement van Vereniging Vruchtbare Kringloop Oost (VK-Oost) over uitwerking stikstofbeleid",
+    "bestand": "PDF",
+    "docId": "8e996e1d-d5d5-471c-b630-0970914e557d",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D66145"
+   },
+   {
+    "id": "2026D66144",
+    "titel": "Reactie op statement VK-Oost m.b.t. uitwerking stikstofbeleid",
+    "bestand": "PDF",
+    "docId": "387ca0ba-de64-4651-b38b-1c492a026d94",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D66144"
+   }
+  ]
+ },
+ {
+  "id": "2026D66113",
+  "docId": "b4755330-9632-49d5-bfc0-85236825e370",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-14",
+  "titel": "Nationale Omgevingsvisie",
+  "onderwerp": "Inzet rijksgronden voor nationale doelen in fysieke leefomgeving",
+  "zaak": "2026Z28488",
+  "ministerie": "Volkshuisvesting en Ruimtelijke Ordening",
+  "ondertekenaar": "E. Boekholt-O’Sullivan",
+  "functie": "minister van Volkshuisvesting en Ruimtelijke Ordening",
+  "kamerstuk": "34682-261",
+  "dossiers": [
+   {
+    "nummer": 34682,
+    "toevoeging": null,
+    "titel": "Nationale Omgevingsvisie"
+   }
+  ],
+  "sectoren": [
+   "ruimte-mobiliteit"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28488&did=2026D66113",
+  "bijlagen": [
+   {
+    "id": "2026D66114",
+    "titel": "Beslisnota bij Kamerbrief over inzet rijksgronden voor nationale doelen in fysieke leefomgeving",
+    "bestand": "PDF",
+    "docId": "c0e3da62-e189-4394-b026-94bf025b7f6b",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D66114"
    }
   ]
  },
@@ -2546,34 +2614,6 @@
   "publicatie": "ah-tk-20262027-901"
  },
  {
-  "id": "2026D66196",
-  "docId": "7fb5ea8d-cce6-4a2c-96a6-5907c87e5ae1",
-  "bestand": "DOCX",
-  "soort": "Verslag van een schriftelijk overleg",
-  "datum": "2026-12-14",
-  "titel": null,
-  "onderwerp": "Het derde advies van de Expertgroep Gezondheid IJmond (Kamerstuk 28089-377)",
-  "zaak": "2026Z28516",
-  "ministerie": "Infrastructuur en Waterstaat",
-  "ondertekenaar": "A.W.H. Bertram",
-  "functie": "staatssecretaris van Infrastructuur en Waterstaat",
-  "kamerstuk": null,
-  "dossiers": [],
-  "sectoren": [
-   "circulair-vervuiling"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z28516&did=2026D66196",
-  "bijlagen": [
-   {
-    "id": "2026D66197",
-    "titel": "Beslisnota bij Kamerbrief over verslag van een schriftelijk overleg over het derde advies van de Expertgroep Gezondheid IJmond (Kamerstuk 28089-377)",
-    "bestand": "PDF",
-    "docId": "192d211a-8637-4d36-9dda-34d73966713d",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D66197"
-   }
-  ]
- },
- {
   "id": "2026D65949",
   "docId": "99f6d733-c9ef-4883-a472-93657bce0d82",
   "bestand": "PDF",
@@ -2609,34 +2649,6 @@
   ],
   "publicatie": "kv-tk-2026Z28432",
   "volledig": true
- },
- {
-  "id": "2026D66201",
-  "docId": "29612b1c-f2e6-444f-b782-f0d5feb05ae1",
-  "bestand": "DOCX",
-  "soort": "Brief regering",
-  "datum": "2026-12-14",
-  "titel": null,
-  "onderwerp": "Reactie op de brief van Meten=Weten over de mogelijke gevolgen van het gebruik van gewasbeschermingsmiddelen voor de volksgezondheid en de natuur",
-  "zaak": "2026Z28518",
-  "ministerie": "Landbouw, Visserij, Voedselzekerheid en Natuur",
-  "ondertekenaar": "S.P.A. Erkens",
-  "functie": "staatssecretaris van Landbouw, Visserij, Voedselzekerheid en Natuur",
-  "kamerstuk": null,
-  "dossiers": [],
-  "sectoren": [
-   "natuur-stikstof-landbouw"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28518&did=2026D66201",
-  "bijlagen": [
-   {
-    "id": "2026D66202",
-    "titel": "Beslisnota bij Kamerbrief met reactie op de brief van Meten=Weten over de mogelijke gevolgen van het gebruik van gewasbeschermingsmiddelen voor de volksgezondheid en de natuur",
-    "bestand": "PDF",
-    "docId": "fdb10ac0-7687-440e-af28-430b850121c1",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D66202"
-   }
-  ]
  },
  {
   "id": "2026D65762",
@@ -3164,6 +3176,81 @@
    "klimaat-energie"
   ],
   "link": "https://zoek.officielebekendmakingen.nl/kst-1286989.html"
+ },
+ {
+  "id": "2026D65384",
+  "docId": "758ee0ee-dd54-4faf-9923-c39545aa7d88",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-10",
+  "titel": "Internationale klimaatafspraken ",
+  "onderwerp": "Kennisstand en handelingsperspectieven veranderende oceaancirculatie",
+  "zaak": "2026Z28234",
+  "ministerie": "Infrastructuur en Waterstaat",
+  "ondertekenaar": "V.P.G. Karremans",
+  "functie": "minister van Infrastructuur en Waterstaat",
+  "kamerstuk": "31793-313",
+  "dossiers": [
+   {
+    "nummer": 31793,
+    "toevoeging": null,
+    "titel": "Internationale klimaatafspraken "
+   }
+  ],
+  "sectoren": [
+   "klimaat-energie",
+   "water-adaptatie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28234&did=2026D65384",
+  "bijlagen": [
+   {
+    "id": "2026D65389",
+    "titel": "Beslisnota bij Kamerbrief over kennisstand en handelingsperspectieven veranderende oceaancirculatie",
+    "bestand": "PDF",
+    "docId": "8709ac71-aa99-4280-bb44-fc51dd3519eb",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65389"
+   },
+   {
+    "id": "2026D65388",
+    "titel": "Onderzoeksvoorstel naar gevolgen en handelingsperspectief van AMOC",
+    "bestand": "PDF",
+    "docId": "f7f46a1d-d58b-482f-aabe-d901e27a41f5",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65388",
+    "rapport": true
+   },
+   {
+    "id": "2026D65386",
+    "titel": "Options for intensifying the Dutch investment to AMOC monitoring",
+    "bestand": "PDF",
+    "docId": "15eb35cc-6e9a-4443-8d87-3d6c1ece8c99",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65386",
+    "rapport": true
+   },
+   {
+    "id": "2026D65387",
+    "titel": "AMOC effecten in KNMI Klimaatcenarios",
+    "bestand": "PDF",
+    "docId": "04037d88-fabf-4f51-a2f8-82b71b710002",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65387"
+   },
+   {
+    "id": "2026D65385",
+    "titel": "Overzicht kennisstand en kennisleemtes AMOC",
+    "bestand": "PDF",
+    "docId": "5731c2c7-6408-4940-8351-c22c9d69ac86",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65385"
+   }
+  ],
+  "besluiten": [
+   {
+    "datum": "2026-12-16",
+    "activiteit": "2026A01351",
+    "commissie": "I&W",
+    "teksten": [
+     "Agenderen voor het notaoverleg Klimaatadaptatie op maandag 8 februari 2027."
+    ]
+   }
+  ]
  },
  {
   "id": "2026D65400",
@@ -3710,81 +3797,6 @@
   ]
  },
  {
-  "id": "2026D65384",
-  "docId": "758ee0ee-dd54-4faf-9923-c39545aa7d88",
-  "bestand": "DOCX",
-  "soort": "Brief regering",
-  "datum": "2026-12-10",
-  "titel": "Internationale klimaatafspraken ",
-  "onderwerp": "Kennisstand en handelingsperspectieven veranderende oceaancirculatie",
-  "zaak": "2026Z28234",
-  "ministerie": "Infrastructuur en Waterstaat",
-  "ondertekenaar": "V.P.G. Karremans",
-  "functie": "minister van Infrastructuur en Waterstaat",
-  "kamerstuk": "31793-313",
-  "dossiers": [
-   {
-    "nummer": 31793,
-    "toevoeging": null,
-    "titel": "Internationale klimaatafspraken "
-   }
-  ],
-  "sectoren": [
-   "klimaat-energie",
-   "water-adaptatie"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28234&did=2026D65384",
-  "bijlagen": [
-   {
-    "id": "2026D65389",
-    "titel": "Beslisnota bij Kamerbrief over kennisstand en handelingsperspectieven veranderende oceaancirculatie",
-    "bestand": "PDF",
-    "docId": "8709ac71-aa99-4280-bb44-fc51dd3519eb",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65389"
-   },
-   {
-    "id": "2026D65388",
-    "titel": "Onderzoeksvoorstel naar gevolgen en handelingsperspectief van AMOC",
-    "bestand": "PDF",
-    "docId": "f7f46a1d-d58b-482f-aabe-d901e27a41f5",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65388",
-    "rapport": true
-   },
-   {
-    "id": "2026D65386",
-    "titel": "Options for intensifying the Dutch investment to AMOC monitoring",
-    "bestand": "PDF",
-    "docId": "15eb35cc-6e9a-4443-8d87-3d6c1ece8c99",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65386",
-    "rapport": true
-   },
-   {
-    "id": "2026D65387",
-    "titel": "AMOC effecten in KNMI Klimaatcenarios",
-    "bestand": "PDF",
-    "docId": "04037d88-fabf-4f51-a2f8-82b71b710002",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65387"
-   },
-   {
-    "id": "2026D65385",
-    "titel": "Overzicht kennisstand en kennisleemtes AMOC",
-    "bestand": "PDF",
-    "docId": "5731c2c7-6408-4940-8351-c22c9d69ac86",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65385"
-   }
-  ],
-  "besluiten": [
-   {
-    "datum": "2026-12-16",
-    "activiteit": "2026A01351",
-    "commissie": "I&W",
-    "teksten": [
-     "Agenderen voor het notaoverleg Klimaatadaptatie op maandag 8 februari 2027."
-    ]
-   }
-  ]
- },
- {
   "id": "2026D65293",
   "docId": "a55ed02c-b8ca-4dc0-9e6c-cc5a44e19760",
   "bestand": "DOCX",
@@ -4239,6 +4251,51 @@
   ]
  },
  {
+  "id": "2026D63711",
+  "docId": "7711fd47-59ef-498e-91a5-1b6c1e05a863",
+  "bestand": "DOCX",
+  "soort": "Verslag houdende een lijst van vragen en antwoorden",
+  "datum": "2026-12-08",
+  "titel": "Wijziging van de begrotingsstaten van het Ministerie van Klimaat en Groene Groei (XXIII) voor het jaar 2026 (wijziging samenhangende met de Najaarsnota)",
+  "onderwerp": "Vragen en antwoorden over wijziging van de begrotingsstaten van het Ministerie van Klimaat en Groene Groei (XXIII) voor het jaar 2026 (wijziging samenhangende met de Najaarsnota)",
+  "zaak": "2026Z24386",
+  "ministerie": "Klimaat en Groene Groei",
+  "ondertekenaar": "S. van Veldhoven-van der Meer",
+  "functie": "minister van Klimaat en Groene Groei",
+  "kamerstuk": "37060-XXIII-3",
+  "dossiers": [
+   {
+    "nummer": 37060,
+    "toevoeging": "XXIII",
+    "titel": "Wijziging van de begrotingsstaten van het Ministerie van Klimaat en Groene Groei (XXIII) voor het jaar 2026 (wijziging samenhangende met de Najaarsnota)"
+   }
+  ],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z24386&did=2026D63711",
+  "bijlagen": [
+   {
+    "id": "2026D63712",
+    "titel": "Beslisnota bij verslag houdende een lijst en antwoorden van vragen inzake wijziging van de begrotingsstaten van het Ministerie van Klimaat en Groene Groei (XXIII) voor het jaar 2026 (wijziging samenhangende met de Najaarsnota) (Kamerstuk 37060-XXIII)",
+    "bestand": "PDF",
+    "docId": "19e570da-3cfb-42ea-a4f2-e4d423a0c1e5",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D63712"
+   }
+  ],
+  "besluiten": [
+   {
+    "datum": "2026-12-08",
+    "activiteit": "2026A04786",
+    "commissie": "K&GG",
+    "teksten": [
+     "Betrekken bij de verdere behandeling van het wetsvoorstel (debat over de najaarsnota 2026 op 9 december).",
+     "Inbrengdatum feitelijke vragen t.b.v. het verslag centraal vastgesteld op 1 december 2026."
+    ]
+   }
+  ]
+ },
+ {
   "id": "2026D64599",
   "docId": "9c30b6d9-b0af-41cd-af31-51f88b1d16ea",
   "bestand": "DOCX",
@@ -4367,51 +4424,6 @@
     "commissie": "VRO",
     "teksten": [
      "Betrokken bij de stemming over de begroting Volkshuisvesting en Ruimtelijke Ordening 2027 op 10 december 2026."
-    ]
-   }
-  ]
- },
- {
-  "id": "2026D63711",
-  "docId": "7711fd47-59ef-498e-91a5-1b6c1e05a863",
-  "bestand": "DOCX",
-  "soort": "Verslag houdende een lijst van vragen en antwoorden",
-  "datum": "2026-12-08",
-  "titel": "Wijziging van de begrotingsstaten van het Ministerie van Klimaat en Groene Groei (XXIII) voor het jaar 2026 (wijziging samenhangende met de Najaarsnota)",
-  "onderwerp": "Vragen en antwoorden over wijziging van de begrotingsstaten van het Ministerie van Klimaat en Groene Groei (XXIII) voor het jaar 2026 (wijziging samenhangende met de Najaarsnota)",
-  "zaak": "2026Z24386",
-  "ministerie": "Klimaat en Groene Groei",
-  "ondertekenaar": "S. van Veldhoven-van der Meer",
-  "functie": "minister van Klimaat en Groene Groei",
-  "kamerstuk": "37060-XXIII-3",
-  "dossiers": [
-   {
-    "nummer": 37060,
-    "toevoeging": "XXIII",
-    "titel": "Wijziging van de begrotingsstaten van het Ministerie van Klimaat en Groene Groei (XXIII) voor het jaar 2026 (wijziging samenhangende met de Najaarsnota)"
-   }
-  ],
-  "sectoren": [
-   "klimaat-energie"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z24386&did=2026D63711",
-  "bijlagen": [
-   {
-    "id": "2026D63712",
-    "titel": "Beslisnota bij verslag houdende een lijst en antwoorden van vragen inzake wijziging van de begrotingsstaten van het Ministerie van Klimaat en Groene Groei (XXIII) voor het jaar 2026 (wijziging samenhangende met de Najaarsnota) (Kamerstuk 37060-XXIII)",
-    "bestand": "PDF",
-    "docId": "19e570da-3cfb-42ea-a4f2-e4d423a0c1e5",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D63712"
-   }
-  ],
-  "besluiten": [
-   {
-    "datum": "2026-12-08",
-    "activiteit": "2026A04786",
-    "commissie": "K&GG",
-    "teksten": [
-     "Betrekken bij de verdere behandeling van het wetsvoorstel (debat over de najaarsnota 2026 op 9 december).",
-     "Inbrengdatum feitelijke vragen t.b.v. het verslag centraal vastgesteld op 1 december 2026."
     ]
    }
   ]
@@ -5416,6 +5428,57 @@
   "link": "https://zoek.officielebekendmakingen.nl/kst-1284308.html"
  },
  {
+  "id": "2026D63725",
+  "docId": "37c1740e-cc91-4801-a4d2-53bf7ed53363",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-04",
+  "titel": "Raad voor Vervoer, Telecommunicatie en Energie",
+  "onderwerp": "Geannoteerde agenda voor de formele Energieraad van 10 december 2026",
+  "zaak": "2026Z27512",
+  "ministerie": "Klimaat en Groene Groei",
+  "ondertekenaar": "S. van Veldhoven-van der Meer",
+  "functie": "minister van Klimaat en Groene Groei",
+  "kamerstuk": "21501-33-1281",
+  "dossiers": [
+   {
+    "nummer": 21501,
+    "toevoeging": "33",
+    "titel": "Raad voor Vervoer, Telecommunicatie en Energie"
+   }
+  ],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z27512&did=2026D63725",
+  "bijlagen": [
+   {
+    "id": "2026D63727",
+    "titel": "Beslisnota bij de geannoteerde agenda voor de formele Energieraad van 10 december 2026",
+    "bestand": "PDF",
+    "docId": "65ac6b9f-c554-48ce-8055-2e4fd32eaf3f",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D63727"
+   },
+   {
+    "id": "2026D63726",
+    "titel": "NL paper export oplossing",
+    "bestand": "PDF",
+    "docId": "d9619667-cba5-4e23-b44c-68fc742317b7",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D63726"
+   }
+  ],
+  "besluiten": [
+   {
+    "datum": "2026-12-08",
+    "activiteit": "2026A04786",
+    "commissie": "K&GG",
+    "teksten": [
+     "Reeds geagendeerd voor het commissiedebat Energieraad op 8 december 2026."
+    ]
+   }
+  ]
+ },
+ {
   "id": "2026D63739",
   "docId": "38d898d7-dda1-46f0-8855-b26ff591f13f",
   "bestand": "DOCX",
@@ -5661,57 +5724,6 @@
     "teksten": [
      "Agenderen voor het notaoverleg Klimaatadaptatie op maandag 8 februari 2027.",
      "Inbrengdatum voor het stellen van feitelijke vragen vastgesteld op woensdag 13 januari 2027."
-    ]
-   }
-  ]
- },
- {
-  "id": "2026D63725",
-  "docId": "37c1740e-cc91-4801-a4d2-53bf7ed53363",
-  "bestand": "DOCX",
-  "soort": "Brief regering",
-  "datum": "2026-12-04",
-  "titel": "Raad voor Vervoer, Telecommunicatie en Energie",
-  "onderwerp": "Geannoteerde agenda voor de formele Energieraad van 10 december 2026",
-  "zaak": "2026Z27512",
-  "ministerie": "Klimaat en Groene Groei",
-  "ondertekenaar": "S. van Veldhoven-van der Meer",
-  "functie": "minister van Klimaat en Groene Groei",
-  "kamerstuk": "21501-33-1281",
-  "dossiers": [
-   {
-    "nummer": 21501,
-    "toevoeging": "33",
-    "titel": "Raad voor Vervoer, Telecommunicatie en Energie"
-   }
-  ],
-  "sectoren": [
-   "klimaat-energie"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z27512&did=2026D63725",
-  "bijlagen": [
-   {
-    "id": "2026D63727",
-    "titel": "Beslisnota bij de geannoteerde agenda voor de formele Energieraad van 10 december 2026",
-    "bestand": "PDF",
-    "docId": "65ac6b9f-c554-48ce-8055-2e4fd32eaf3f",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D63727"
-   },
-   {
-    "id": "2026D63726",
-    "titel": "NL paper export oplossing",
-    "bestand": "PDF",
-    "docId": "d9619667-cba5-4e23-b44c-68fc742317b7",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D63726"
-   }
-  ],
-  "besluiten": [
-   {
-    "datum": "2026-12-08",
-    "activiteit": "2026A04786",
-    "commissie": "K&GG",
-    "teksten": [
-     "Reeds geagendeerd voor het commissiedebat Energieraad op 8 december 2026."
     ]
    }
   ]
