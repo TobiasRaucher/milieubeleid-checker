@@ -1958,6 +1958,40 @@
   ]
  },
  {
+  "id": "2026D66313",
+  "docId": "f7679bbd-34b1-46e5-b7a4-5bfbcf92de75",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-15",
+  "titel": "Voorzienings- en leveringszekerheid energie",
+  "onderwerp": "Appreciatie van de gewijzigde motie van de leden Van Oosterhout en Kathmann over extra afspraken en eisen vastleggen in de nationale geïntegreerde aanpak datacenters (t.v.v. 29023-739)",
+  "zaak": "2026Z28554",
+  "ministerie": "Economische Zaken en Klimaat",
+  "ondertekenaar": "J. de Bat",
+  "functie": "staatssecretaris van Economische Zaken en Klimaat",
+  "kamerstuk": "29023-782",
+  "dossiers": [
+   {
+    "nummer": 29023,
+    "toevoeging": null,
+    "titel": "Voorzienings- en leveringszekerheid energie"
+   }
+  ],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28554&did=2026D66313",
+  "bijlagen": [
+   {
+    "id": "2026D66314",
+    "titel": "Beslisnota bij Kamerbrief over appreciatie van de gewijzigde motie van de leden Van Oosterhout en Kathmann over extra afspraken en eisen vastleggen in de nationale geïntegreerde aanpak datacenters (t.v.v. 29023-739)",
+    "bestand": "PDF",
+    "docId": "63c53dc3-0c17-47eb-ab0c-80b1e54435ba",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D66314"
+   }
+  ]
+ },
+ {
   "id": "2026D66232",
   "docId": "01a5975c-ddd5-4695-84c7-1234fd940c13",
   "bestand": "PDF",
@@ -3192,6 +3226,65 @@
   "link": "https://zoek.officielebekendmakingen.nl/kst-1286989.html"
  },
  {
+  "id": "2026D65369",
+  "docId": "542be520-7506-41a5-849b-9c139f929e29",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-10",
+  "titel": "Schoon en zuinig",
+  "onderwerp": "Voortgang strategische aanpak batterijen 2026",
+  "zaak": "2026Z28228",
+  "ministerie": "Infrastructuur en Waterstaat",
+  "ondertekenaar": "A.W.H. Bertram",
+  "functie": "staatssecretaris van Infrastructuur en Waterstaat",
+  "kamerstuk": "31209-273",
+  "dossiers": [
+   {
+    "nummer": 31209,
+    "toevoeging": null,
+    "titel": "Schoon en zuinig"
+   }
+  ],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28228&did=2026D65369",
+  "bijlagen": [
+   {
+    "id": "2026D65372",
+    "titel": "Beslisnota bij Kamerbrief inzake voortgang strategische aanpak batterijen 2026",
+    "bestand": "PDF",
+    "docId": "3d88ca7f-3e95-45c0-b90e-3defe12308ac",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65372"
+   },
+   {
+    "id": "2026D65371",
+    "titel": "Eindrapport Tussentijdse evaluatie Material Independence & Circular Batteries",
+    "bestand": "PDF",
+    "docId": "eb8213bc-9952-4424-b4dc-a0080d4245ae",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65371",
+    "rapport": true
+   },
+   {
+    "id": "2026D65370",
+    "titel": "Strategische Aanpak Batterijen-Voortgang Per Actie 2026",
+    "bestand": "PDF",
+    "docId": "78151ace-3773-427f-9b58-9bcf18b6753d",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65370"
+   }
+  ],
+  "besluiten": [
+   {
+    "datum": "2026-12-16",
+    "activiteit": "2026A01351",
+    "commissie": "I&W",
+    "teksten": [
+     "Agenderen voor het commissiedebat Duurzaam vervoer op woensdag 27 januari 2027."
+    ]
+   }
+  ]
+ },
+ {
   "id": "2026D65188",
   "docId": "b611e0c4-90a0-4ec1-a7c0-30950c27a5f3",
   "bestand": "PDF",
@@ -3538,65 +3631,6 @@
     "teksten": [
      "Betrokken bij de stemming over het amendement (Kamerstuk 37020-XXII-51) op 10 december 2026.",
      "Ter informatie."
-    ]
-   }
-  ]
- },
- {
-  "id": "2026D65369",
-  "docId": "542be520-7506-41a5-849b-9c139f929e29",
-  "bestand": "DOCX",
-  "soort": "Brief regering",
-  "datum": "2026-12-10",
-  "titel": "Schoon en zuinig",
-  "onderwerp": "Voortgang strategische aanpak batterijen 2026",
-  "zaak": "2026Z28228",
-  "ministerie": "Infrastructuur en Waterstaat",
-  "ondertekenaar": "A.W.H. Bertram",
-  "functie": "staatssecretaris van Infrastructuur en Waterstaat",
-  "kamerstuk": "31209-273",
-  "dossiers": [
-   {
-    "nummer": 31209,
-    "toevoeging": null,
-    "titel": "Schoon en zuinig"
-   }
-  ],
-  "sectoren": [
-   "klimaat-energie"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28228&did=2026D65369",
-  "bijlagen": [
-   {
-    "id": "2026D65372",
-    "titel": "Beslisnota bij Kamerbrief inzake voortgang strategische aanpak batterijen 2026",
-    "bestand": "PDF",
-    "docId": "3d88ca7f-3e95-45c0-b90e-3defe12308ac",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65372"
-   },
-   {
-    "id": "2026D65371",
-    "titel": "Eindrapport Tussentijdse evaluatie Material Independence & Circular Batteries",
-    "bestand": "PDF",
-    "docId": "eb8213bc-9952-4424-b4dc-a0080d4245ae",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65371",
-    "rapport": true
-   },
-   {
-    "id": "2026D65370",
-    "titel": "Strategische Aanpak Batterijen-Voortgang Per Actie 2026",
-    "bestand": "PDF",
-    "docId": "78151ace-3773-427f-9b58-9bcf18b6753d",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65370"
-   }
-  ],
-  "besluiten": [
-   {
-    "datum": "2026-12-16",
-    "activiteit": "2026A01351",
-    "commissie": "I&W",
-    "teksten": [
-     "Agenderen voor het commissiedebat Duurzaam vervoer op woensdag 27 januari 2027."
     ]
    }
   ]
@@ -16420,7 +16454,7 @@
  {
   "id": "2026D52989",
   "docId": "2c4b7a70-ae3e-44dd-b721-058058e335cc",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "soort": "Brief regering",
   "datum": "2026-10-26",
   "titel": "Evaluatie Schipholbeleid",
@@ -16450,6 +16484,7 @@
     "link": "https://www.tweedekamer.nl/downloads/document?id=2026D52990"
    }
   ],
+  "publicatie": "kst-29665-664",
   "besluiten": [
    {
     "datum": "2026-11-04",
@@ -24257,6 +24292,59 @@
   "volledig": true
  },
  {
+  "id": "2026D46384",
+  "docId": "c0e92560-3993-4771-8746-dcc812b18eb1",
+  "bestand": "PDF",
+  "soort": "Brief regering",
+  "datum": "2026-09-25",
+  "titel": "Industriebeleid",
+  "onderwerp": "Voortgang maatwerkafspraak Tata Steel",
+  "zaak": "2026Z20089",
+  "ministerie": "Klimaat en Groene Groei",
+  "ondertekenaar": "S. van Veldhoven-van der Meer",
+  "functie": "minister van Klimaat en Groene Groei",
+  "kamerstuk": "29826-329",
+  "dossiers": [
+   {
+    "nummer": 29826,
+    "toevoeging": null,
+    "titel": "Industriebeleid"
+   }
+  ],
+  "sectoren": [
+   "circulair-vervuiling",
+   "klimaat-energie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z20089&did=2026D46384",
+  "bijlagen": [
+   {
+    "id": "2026D46386",
+    "titel": "Beslisnota bij Kamerbrief over voortgang maatwerkafspraak Tata Steel",
+    "bestand": "PDF",
+    "docId": "570259dd-3e48-4c8d-b85a-d67965e2a01c",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D46386"
+   },
+   {
+    "id": "2026D46385",
+    "titel": "Addendum to the JLoI",
+    "bestand": "PDF",
+    "docId": "d2d5957f-cfd4-46ff-a2f0-ffa5b5e0111d",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D46385"
+   }
+  ],
+  "publicatie": "kst-29826-329",
+  "besluiten": [
+   {
+    "datum": "2026-10-06",
+    "activiteit": "2026A04781",
+    "commissie": "K&GG",
+    "teksten": [
+     "Agenderen voor het commissiedebat Verduurzaming industrie op 17 december 2026."
+    ]
+   }
+  ]
+ },
+ {
   "id": "2026D46394",
   "docId": "9e74bd48-d7a2-4c7c-804f-6cbe9be3c8cd",
   "bestand": "PDF",
@@ -24526,58 +24614,6 @@
    }
   ],
   "volledig": true
- },
- {
-  "id": "2026D46384",
-  "docId": "c0e92560-3993-4771-8746-dcc812b18eb1",
-  "bestand": "DOCX",
-  "soort": "Brief regering",
-  "datum": "2026-09-25",
-  "titel": "Industriebeleid",
-  "onderwerp": "Voortgang maatwerkafspraak Tata Steel",
-  "zaak": "2026Z20089",
-  "ministerie": "Klimaat en Groene Groei",
-  "ondertekenaar": "S. van Veldhoven-van der Meer",
-  "functie": "minister van Klimaat en Groene Groei",
-  "kamerstuk": "29826-329",
-  "dossiers": [
-   {
-    "nummer": 29826,
-    "toevoeging": null,
-    "titel": "Industriebeleid"
-   }
-  ],
-  "sectoren": [
-   "circulair-vervuiling",
-   "klimaat-energie"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z20089&did=2026D46384",
-  "bijlagen": [
-   {
-    "id": "2026D46386",
-    "titel": "Beslisnota bij Kamerbrief over voortgang maatwerkafspraak Tata Steel",
-    "bestand": "PDF",
-    "docId": "570259dd-3e48-4c8d-b85a-d67965e2a01c",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D46386"
-   },
-   {
-    "id": "2026D46385",
-    "titel": "Addendum to the JLoI",
-    "bestand": "PDF",
-    "docId": "d2d5957f-cfd4-46ff-a2f0-ffa5b5e0111d",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D46385"
-   }
-  ],
-  "besluiten": [
-   {
-    "datum": "2026-10-06",
-    "activiteit": "2026A04781",
-    "commissie": "K&GG",
-    "teksten": [
-     "Agenderen voor het commissiedebat Verduurzaming industrie op 17 december 2026."
-    ]
-   }
-  ]
  },
  {
   "id": "2026D46482",
