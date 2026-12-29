@@ -12326,6 +12326,173 @@
   }
  },
  {
+  "id": "285afcb3-995a-4fc7-aaa3-ae079afb5a41",
+  "nummer": "2026Z27835",
+  "soort": "Amendement",
+  "titel": "Vaststelling van de begrotingsstaten van Volkshuisvesting en Ruimtelijke Ordening (XXII) voor het jaar 2027",
+  "onderwerp": "Amendement van de leden Klaver en Dassen over aanvullende middelen voor de verduurzaming van huizen, via het SPUK Lokale Aanpak Isolatie",
+  "citeertitel": null,
+  "gestartOp": "2026-12-08",
+  "vergaderjaar": "2026-2027",
+  "afgedaan": true,
+  "kabinetsappreciatie": "Oordeel Kamer",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 37020,
+    "toevoeging": "XXII",
+    "titel": "Vaststelling van de begrotingsstaten van Volkshuisvesting en Ruimtelijke Ordening (XXII) voor het jaar 2027"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "J.F. Klaver",
+    "fractie": "PRO",
+    "relatie": "Indiener"
+   },
+   {
+    "naam": "L.A.J.M. Dassen",
+    "fractie": "Volt",
+    "relatie": "Medeindiener"
+   }
+  ],
+  "ministerie": null,
+  "besluiten": [
+   {
+    "soort": "Stemmen - aangenomen",
+    "tekst": "Aangenomen.",
+    "stemmingssoort": "Met handopsteken",
+    "datum": "2026-12-10",
+    "stemmen": [
+     {
+      "fractie": "VVD",
+      "naam": "VVD",
+      "soort": "Voor",
+      "zetels": 22
+     },
+     {
+      "fractie": "JA21",
+      "naam": "JA21",
+      "soort": "Tegen",
+      "zetels": 9
+     },
+     {
+      "fractie": "D66",
+      "naam": "D66",
+      "soort": "Voor",
+      "zetels": 26
+     },
+     {
+      "fractie": "SP",
+      "naam": "SP",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "CDA",
+      "naam": "CDA",
+      "soort": "Voor",
+      "zetels": 18
+     },
+     {
+      "fractie": "BBB",
+      "naam": "BBB",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "50PLUS",
+      "naam": "50PLUS",
+      "soort": "Voor",
+      "zetels": 2
+     },
+     {
+      "fractie": "PvdD",
+      "naam": "PvdD",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "ChristenUnie",
+      "naam": "ChristenUnie",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "Keijzer",
+      "naam": "Keijzer",
+      "soort": "Tegen",
+      "zetels": 1
+     },
+     {
+      "fractie": "PRO",
+      "naam": "PRO",
+      "soort": "Voor",
+      "zetels": 20
+     },
+     {
+      "fractie": "Volt",
+      "naam": "Volt",
+      "soort": "Voor",
+      "zetels": 1
+     },
+     {
+      "fractie": "SGP",
+      "naam": "SGP",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "DENK",
+      "naam": "DENK",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "Groep Markuszower",
+      "naam": "Groep Markuszower",
+      "soort": "Tegen",
+      "zetels": 7
+     },
+     {
+      "fractie": "FVD",
+      "naam": "FVD",
+      "soort": "Tegen",
+      "zetels": 7
+     },
+     {
+      "fractie": "PVV",
+      "naam": "PVV",
+      "soort": "Tegen",
+      "zetels": 19
+     }
+    ]
+   },
+   {
+    "soort": "Ter informatie",
+    "tekst": "Ter informatie.",
+    "stemmingssoort": null,
+    "datum": "2026-12-15",
+    "stemmen": []
+   }
+  ],
+  "uitslag": "aangenomen",
+  "stemtelling": {
+   "voor": 107,
+   "tegen": 43,
+   "datum": "2026-12-10"
+  },
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "document": "2026D64532",
+  "docId": "7b1e4d51-da5d-43ec-a092-606afdeb1475",
+  "bestand": "PDF",
+  "volgnummer": 51,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z27835&did=2026D64532",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z27835"
+ },
+ {
   "id": "47540d16-5ddf-451a-874f-6ef33251b265",
   "nummer": "2026Z27896",
   "soort": "Motie",
@@ -12711,173 +12878,6 @@
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z27604",
   "ingediendBij": null,
   "vervolg": []
- },
- {
-  "id": "285afcb3-995a-4fc7-aaa3-ae079afb5a41",
-  "nummer": "2026Z27835",
-  "soort": "Amendement",
-  "titel": "Vaststelling van de begrotingsstaten van Volkshuisvesting en Ruimtelijke Ordening (XXII) voor het jaar 2027",
-  "onderwerp": "Amendement van de leden Klaver en Dassen over aanvullende middelen voor de verduurzaming van huizen, via het SPUK Lokale Aanpak Isolatie",
-  "citeertitel": null,
-  "gestartOp": "2026-12-08",
-  "vergaderjaar": "2026-2027",
-  "afgedaan": true,
-  "kabinetsappreciatie": "Oordeel Kamer",
-  "behandelstatus": null,
-  "dossiers": [
-   {
-    "nummer": 37020,
-    "toevoeging": "XXII",
-    "titel": "Vaststelling van de begrotingsstaten van Volkshuisvesting en Ruimtelijke Ordening (XXII) voor het jaar 2027"
-   }
-  ],
-  "indieners": [
-   {
-    "naam": "J.F. Klaver",
-    "fractie": "PRO",
-    "relatie": "Indiener"
-   },
-   {
-    "naam": "L.A.J.M. Dassen",
-    "fractie": "Volt",
-    "relatie": "Medeindiener"
-   }
-  ],
-  "ministerie": null,
-  "besluiten": [
-   {
-    "soort": "Stemmen - aangenomen",
-    "tekst": "Aangenomen.",
-    "stemmingssoort": "Met handopsteken",
-    "datum": "2026-12-10",
-    "stemmen": [
-     {
-      "fractie": "VVD",
-      "naam": "VVD",
-      "soort": "Voor",
-      "zetels": 22
-     },
-     {
-      "fractie": "JA21",
-      "naam": "JA21",
-      "soort": "Tegen",
-      "zetels": 9
-     },
-     {
-      "fractie": "D66",
-      "naam": "D66",
-      "soort": "Voor",
-      "zetels": 26
-     },
-     {
-      "fractie": "SP",
-      "naam": "SP",
-      "soort": "Voor",
-      "zetels": 3
-     },
-     {
-      "fractie": "CDA",
-      "naam": "CDA",
-      "soort": "Voor",
-      "zetels": 18
-     },
-     {
-      "fractie": "BBB",
-      "naam": "BBB",
-      "soort": "Voor",
-      "zetels": 3
-     },
-     {
-      "fractie": "50PLUS",
-      "naam": "50PLUS",
-      "soort": "Voor",
-      "zetels": 2
-     },
-     {
-      "fractie": "PvdD",
-      "naam": "PvdD",
-      "soort": "Voor",
-      "zetels": 3
-     },
-     {
-      "fractie": "ChristenUnie",
-      "naam": "ChristenUnie",
-      "soort": "Voor",
-      "zetels": 3
-     },
-     {
-      "fractie": "Keijzer",
-      "naam": "Keijzer",
-      "soort": "Tegen",
-      "zetels": 1
-     },
-     {
-      "fractie": "PRO",
-      "naam": "PRO",
-      "soort": "Voor",
-      "zetels": 20
-     },
-     {
-      "fractie": "Volt",
-      "naam": "Volt",
-      "soort": "Voor",
-      "zetels": 1
-     },
-     {
-      "fractie": "SGP",
-      "naam": "SGP",
-      "soort": "Voor",
-      "zetels": 3
-     },
-     {
-      "fractie": "DENK",
-      "naam": "DENK",
-      "soort": "Voor",
-      "zetels": 3
-     },
-     {
-      "fractie": "Groep Markuszower",
-      "naam": "Groep Markuszower",
-      "soort": "Tegen",
-      "zetels": 7
-     },
-     {
-      "fractie": "FVD",
-      "naam": "FVD",
-      "soort": "Tegen",
-      "zetels": 7
-     },
-     {
-      "fractie": "PVV",
-      "naam": "PVV",
-      "soort": "Tegen",
-      "zetels": 19
-     }
-    ]
-   },
-   {
-    "soort": "Ter informatie",
-    "tekst": "Ter informatie.",
-    "stemmingssoort": null,
-    "datum": "2026-12-15",
-    "stemmen": []
-   }
-  ],
-  "uitslag": "aangenomen",
-  "stemtelling": {
-   "voor": 107,
-   "tegen": 43,
-   "datum": "2026-12-10"
-  },
-  "sectoren": [
-   "klimaat-energie"
-  ],
-  "document": "2026D64532",
-  "docId": "7b1e4d51-da5d-43ec-a092-606afdeb1475",
-  "bestand": "DOCX",
-  "volgnummer": 51,
-  "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z27835&did=2026D64532",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z27835"
  },
  {
   "id": "626cb386-3785-4c9a-ba04-c137a017620a",

@@ -96,6 +96,31 @@
   ]
  },
  {
+  "id": "kst-1287550",
+  "kamer": "Eerste Kamer",
+  "soort": "Brief regering",
+  "ekSoort": "Verslag",
+  "datum": "2026-12-22",
+  "titel": null,
+  "onderwerp": "Verslag van een schriftelijk overleg met de staatssecretaris van LVVN over de Commissiemededeling: Visie 2040 voor visserij en aquacultuur",
+  "zaak": null,
+  "ministerie": "Landbouw, Visserij, Voedselzekerheid en Natuur",
+  "ondertekenaar": null,
+  "functie": null,
+  "kamerstuk": "26737-C",
+  "dossiers": [
+   {
+    "nummer": "26737",
+    "toevoeging": null,
+    "titel": "Gemeenschappelijk Visserijbeleid"
+   }
+  ],
+  "sectoren": [
+   "natuur-stikstof-landbouw"
+  ],
+  "link": "https://zoek.officielebekendmakingen.nl/kst-1287550.html"
+ },
+ {
   "id": "2026D68454",
   "docId": "d90a0ce5-a4a7-488c-824e-1537a6dd0616",
   "bestand": "PDF",
@@ -16151,6 +16176,41 @@
   "link": "https://zoek.officielebekendmakingen.nl/kst-1278152.html"
  },
  {
+  "id": "2026D53393",
+  "docId": "f97464aa-1f3e-45a6-a186-bca67e9f77ac",
+  "bestand": "PDF",
+  "soort": "Brief regering",
+  "datum": "2026-10-27",
+  "titel": "Arbeidsomstandigheden",
+  "onderwerp": "Reactie op verzoek van het lid Kostić om een actieplan beschermende maatregelen blootstelling werknemers Schiphol aan kankerverwekkende stoffen",
+  "zaak": "2026Z23158",
+  "ministerie": "Werk en Participatie",
+  "ondertekenaar": "A.A. Aartsen",
+  "functie": "minister van Werk en Participatie",
+  "kamerstuk": "25883-571",
+  "dossiers": [
+   {
+    "nummer": 25883,
+    "toevoeging": null,
+    "titel": "Arbeidsomstandigheden"
+   }
+  ],
+  "sectoren": [
+   "ruimte-mobiliteit"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z23158&did=2026D53393",
+  "bijlagen": [
+   {
+    "id": "2026D53394",
+    "titel": "Beslisnota bij Kamerbrief over reactie op verzoek van het lid Kostić om een actieplan beschermende maatregelen blootstelling werknemers Schiphol aan kankerverwekkende stoffen",
+    "bestand": "PDF",
+    "docId": "e267081c-3197-4798-8569-e6086d5b5945",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D53394"
+   }
+  ],
+  "publicatie": "kst-25883-571"
+ },
+ {
   "id": "2026D53319",
   "docId": "8bcf18d7-615d-4330-84b1-578779133fea",
   "bestand": "PDF",
@@ -16285,40 +16345,6 @@
   ],
   "publicatie": "ah-tk-20262027-461",
   "volledig": true
- },
- {
-  "id": "2026D53393",
-  "docId": "f97464aa-1f3e-45a6-a186-bca67e9f77ac",
-  "bestand": "DOCX",
-  "soort": "Brief regering",
-  "datum": "2026-10-27",
-  "titel": "Arbeidsomstandigheden",
-  "onderwerp": "Reactie op verzoek van het lid Kostić om een actieplan beschermende maatregelen blootstelling werknemers Schiphol aan kankerverwekkende stoffen",
-  "zaak": "2026Z23158",
-  "ministerie": "Werk en Participatie",
-  "ondertekenaar": "A.A. Aartsen",
-  "functie": "minister van Werk en Participatie",
-  "kamerstuk": "25883-571",
-  "dossiers": [
-   {
-    "nummer": 25883,
-    "toevoeging": null,
-    "titel": "Arbeidsomstandigheden"
-   }
-  ],
-  "sectoren": [
-   "ruimte-mobiliteit"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z23158&did=2026D53393",
-  "bijlagen": [
-   {
-    "id": "2026D53394",
-    "titel": "Beslisnota bij Kamerbrief over reactie op verzoek van het lid Kostić om een actieplan beschermende maatregelen blootstelling werknemers Schiphol aan kankerverwekkende stoffen",
-    "bestand": "PDF",
-    "docId": "e267081c-3197-4798-8569-e6086d5b5945",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D53394"
-   }
-  ]
  },
  {
   "id": "2026D53262",
