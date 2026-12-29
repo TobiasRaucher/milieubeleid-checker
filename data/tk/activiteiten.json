@@ -1220,9 +1220,45 @@
     "onderwerp": "AGENDA VOLGT",
     "noot": null,
     "stukken": []
+   },
+   {
+    "volgorde": 2,
+    "onderwerp": "Antwoord op vraag van het lid Van der Plas, gedaan tijdens de begrotingsbehandeling LVVN over de Unesco state of Conservation voor de Waddenzee",
+    "noot": null,
+    "stukken": [
+     {
+      "kamerstuk": "29684-314",
+      "soort": "Brief regering",
+      "datum": "2026-12-08",
+      "onderwerp": "Antwoord op vraag van het lid Van der Plas, gedaan tijdens de begrotingsbehandeling LVVN over de Unesco state of Conservation voor de Waddenzee",
+      "ondertekenaar": "J. van Essen",
+      "functie": "minister van Landbouw, Visserij, Voedselzekerheid en Natuur",
+      "zaak": "2026Z27857",
+      "document": "2026D64603",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z27857&did=2026D64603"
+     }
+    ]
+   },
+   {
+    "volgorde": 3,
+    "onderwerp": "Appreciatie van de RDA zienswijze ‘(Was)Beren op de weg’ ",
+    "noot": null,
+    "stukken": [
+     {
+      "kamerstuk": "26407-169",
+      "soort": "Brief regering",
+      "datum": "2026-12-04",
+      "onderwerp": "Appreciatie van de RDA zienswijze ‘(Was)Beren op de weg’ ",
+      "ondertekenaar": "J. van Essen",
+      "functie": "minister van Landbouw, Visserij, Voedselzekerheid en Natuur",
+      "zaak": "2026Z27495",
+      "document": "2026D63690",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z27495&did=2026D63690"
+     }
+    ]
    }
   ],
-  "agendaGewijzigd": "2026-12-10",
+  "agendaGewijzigd": "2026-12-29",
   "bewindspersonen": [
    {
     "naam": "S.P.A. Erkens",
@@ -3063,9 +3099,45 @@
       "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z14954&did=2026D33586"
      }
     ]
+   },
+   {
+    "volgorde": 7,
+    "onderwerp": "Kabinetsreactie op het SER-advies ‘Samenwerken aan een duurzaam en toekomstbestendig agrosysteem’",
+    "noot": null,
+    "stukken": [
+     {
+      "kamerstuk": "30252-230",
+      "soort": "Brief regering",
+      "datum": "2026-11-27",
+      "onderwerp": "Kabinetsreactie op het SER-advies ‘Samenwerken aan een duurzaam en toekomstbestendig agrosysteem’",
+      "ondertekenaar": "J. van Essen",
+      "functie": "minister van Landbouw, Visserij, Voedselzekerheid en Natuur",
+      "zaak": "2026Z26630",
+      "document": "2026D61607",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z26630&did=2026D61607"
+     }
+    ]
+   },
+   {
+    "volgorde": 8,
+    "onderwerp": "Rapport Doelbereik stikstofgevoelige natuur beschermd onder de Vogel- en Habitatrichtlijn",
+    "noot": null,
+    "stukken": [
+     {
+      "kamerstuk": "33576-587",
+      "soort": "Brief regering",
+      "datum": "2026-12-07",
+      "onderwerp": "Rapport Doelbereik stikstofgevoelige natuur beschermd onder de Vogel- en Habitatrichtlijn",
+      "ondertekenaar": "J. van Essen",
+      "functie": "minister van Landbouw, Visserij, Voedselzekerheid en Natuur",
+      "zaak": "2026Z27674",
+      "document": "2026D64142",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z27674&did=2026D64142"
+     }
+    ]
    }
   ],
-  "agendaGewijzigd": "2026-12-10",
+  "agendaGewijzigd": "2026-12-29",
   "bewindspersonen": [
    {
     "naam": "J. van Essen",
@@ -4043,9 +4115,45 @@
       "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z22557&did=2026D51839"
      }
     ]
+   },
+   {
+    "volgorde": 17,
+    "onderwerp": "Voedselverspilling in Nederland - Stand van zaken en rapportage Verliezen en verspilling van voedsel in Nederland in 2024",
+    "noot": null,
+    "stukken": [
+     {
+      "kamerstuk": "31532-317",
+      "soort": "Brief regering",
+      "datum": "2026-11-27",
+      "onderwerp": "Voedselverspilling in Nederland - Stand van zaken en rapportage Verliezen en verspilling van voedsel in Nederland in 2024",
+      "ondertekenaar": "S.P.A. Erkens",
+      "functie": "staatssecretaris van Landbouw, Visserij, Voedselzekerheid en Natuur",
+      "zaak": "2026Z26645",
+      "document": "2026D61653",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z26645&did=2026D61653"
+     }
+    ]
+   },
+   {
+    "volgorde": 18,
+    "onderwerp": "Kabinetsreactie op het SER-advies ‘Samenwerken aan een duurzaam en toekomstbestendig agrosysteem’",
+    "noot": null,
+    "stukken": [
+     {
+      "kamerstuk": "30252-230",
+      "soort": "Brief regering",
+      "datum": "2026-11-27",
+      "onderwerp": "Kabinetsreactie op het SER-advies ‘Samenwerken aan een duurzaam en toekomstbestendig agrosysteem’",
+      "ondertekenaar": "J. van Essen",
+      "functie": "minister van Landbouw, Visserij, Voedselzekerheid en Natuur",
+      "zaak": "2026Z26630",
+      "document": "2026D61607",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z26630&did=2026D61607"
+     }
+    ]
    }
   ],
-  "agendaGewijzigd": "2026-12-17",
+  "agendaGewijzigd": "2026-12-29",
   "bewindspersonen": [
    {
     "naam": "J. van Essen",
@@ -7444,6 +7552,18 @@
     "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z28488&did=2026D66113"
    },
    {
+    "volgorde": 14,
+    "onderwerp": "Reactie op verzoek commissie over de brandbrief van Huurderscollectief Pottebakkerserf Rijssen over een acute gezondheidscrisis en gedwongen ontruiming door UF-schuim",
+    "noot": null,
+    "zaken": [
+     "2026Z28873"
+    ],
+    "besluiten": [],
+    "voorstel": true,
+    "stukken": [],
+    "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z28873&did=2026D67188"
+   },
+   {
     "volgorde": 15,
     "onderwerp": "Toekenning aanvraag Sociaal Klimaatfonds",
     "noot": null,
@@ -7726,12 +7846,22 @@
     "voorstel": true,
     "stukken": [],
     "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z29070&did=2026D67802"
+   },
+   {
+    "volgorde": 24,
+    "onderwerp": "Aanbieding petitie m.b.t. pijnvrij afscheid voor huisdieren",
+    "noot": null,
+    "zaken": [],
+    "besluiten": [],
+    "voorstel": true,
+    "stukken": [],
+    "link": null
    }
   ],
-  "puntenTotaal": 23,
+  "puntenTotaal": 24,
   "bewindspersonen": [],
   "voorzitter": null,
-  "agendaGewijzigd": "2026-12-24",
+  "agendaGewijzigd": "2026-12-29",
   "deelnemers": [],
   "zaal": null,
   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/commissievergaderingen/details?id=2026A08984",
@@ -12150,9 +12280,45 @@
       "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z27282&did=2026D63265"
      }
     ]
+   },
+   {
+    "volgorde": 19,
+    "onderwerp": "Reactie op PBL-hoofdlijnenreflectie Ontwerp-Natuurplan",
+    "noot": null,
+    "stukken": [
+     {
+      "kamerstuk": "33576-576",
+      "soort": "Brief regering",
+      "datum": "2026-10-09",
+      "onderwerp": "Reactie op PBL-hoofdlijnenreflectie Ontwerp-Natuurplan",
+      "ondertekenaar": "J. van Essen",
+      "functie": "minister van Landbouw, Visserij, Voedselzekerheid en Natuur",
+      "zaak": "2026Z21819",
+      "document": "2026D50173",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z21819&did=2026D50173"
+     }
+    ]
+   },
+   {
+    "volgorde": 20,
+    "onderwerp": "Uitkomsten van de 17e Conferentie van Partijen van het  VN-Biodiversiteitsverdrag ",
+    "noot": null,
+    "stukken": [
+     {
+      "kamerstuk": "26407-170",
+      "soort": "Brief regering",
+      "datum": "2026-12-04",
+      "onderwerp": "Uitkomsten van de 17e Conferentie van Partijen van het  VN-Biodiversiteitsverdrag ",
+      "ondertekenaar": "J. van Essen",
+      "functie": "minister van Landbouw, Visserij, Voedselzekerheid en Natuur",
+      "zaak": "2026Z27514",
+      "document": "2026D63739",
+      "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z27514&did=2026D63739"
+     }
+    ]
    }
   ],
-  "agendaGewijzigd": "2026-12-03",
+  "agendaGewijzigd": "2026-12-29",
   "bewindspersonen": [
    {
     "naam": "J. van Essen",

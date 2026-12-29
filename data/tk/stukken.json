@@ -1,5 +1,30 @@
 [
  {
+  "id": "kst-1287625",
+  "kamer": "Eerste Kamer",
+  "soort": "Brief regering",
+  "ekSoort": "Verslag",
+  "datum": "2026-12-24",
+  "titel": null,
+  "onderwerp": "Verslag van een schriftelijk overleg met de minister van LVVN over de geannoteerde agenda van de Milieuraad van 12 oktober 2026",
+  "zaak": null,
+  "ministerie": "Landbouw, Visserij, Voedselzekerheid en Natuur",
+  "ondertekenaar": null,
+  "functie": null,
+  "kamerstuk": "21501-08-AT",
+  "dossiers": [
+   {
+    "nummer": "21501-08",
+    "toevoeging": null,
+    "titel": "Milieuraad"
+   }
+  ],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": "https://zoek.officielebekendmakingen.nl/kst-1287625.html"
+ },
+ {
   "id": "2026D68705",
   "docId": "46bf0f64-f4ba-4963-b070-e3ae75781882",
   "bestand": "PDF",
@@ -1718,6 +1743,74 @@
   "volledig": true
  },
  {
+  "id": "2026D67188",
+  "docId": "445d4459-abb7-4aa8-a97b-255ecd36990a",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-16",
+  "titel": "Gezondheid en milieu",
+  "onderwerp": "Reactie op verzoek commissie over de brandbrief van Huurderscollectief Pottebakkerserf Rijssen over een acute gezondheidscrisis en gedwongen ontruiming door UF-schuim",
+  "zaak": "2026Z28873",
+  "ministerie": "Volkshuisvesting en Ruimtelijke Ordening",
+  "ondertekenaar": "E. Boekholt-O’Sullivan",
+  "functie": "minister van Volkshuisvesting en Ruimtelijke Ordening",
+  "kamerstuk": "28089-385",
+  "dossiers": [
+   {
+    "nummer": 28089,
+    "toevoeging": null,
+    "titel": "Gezondheid en milieu"
+   }
+  ],
+  "sectoren": [
+   "circulair-vervuiling"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28873&did=2026D67188",
+  "bijlagen": [
+   {
+    "id": "2026D67189",
+    "titel": "Beslisnota bij Kamerbrief over reactie op verzoek commissie over de brandbrief van Huurderscollectief Pottebakkerserf Rijssen over een acute gezondheidscrisis en gedwongen ontruiming door UF-schuim",
+    "bestand": "PDF",
+    "docId": "f68f8813-7961-4bea-bb02-feaa943cfff8",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D67189"
+   }
+  ]
+ },
+ {
+  "id": "2026D67166",
+  "docId": "2817ec37-b885-4b87-9f71-801d8154e1e0",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-16",
+  "titel": "Gezondheid en milieu",
+  "onderwerp": "Voortgang Actieagenda Industrie en Omwonenden",
+  "zaak": "2026Z28867",
+  "ministerie": "Infrastructuur en Waterstaat",
+  "ondertekenaar": "A.W.H. Bertram",
+  "functie": "staatssecretaris van Infrastructuur en Waterstaat",
+  "kamerstuk": "28089-384",
+  "dossiers": [
+   {
+    "nummer": 28089,
+    "toevoeging": null,
+    "titel": "Gezondheid en milieu"
+   }
+  ],
+  "sectoren": [
+   "circulair-vervuiling"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28867&did=2026D67166",
+  "bijlagen": [
+   {
+    "id": "2026D67167",
+    "titel": "Beslisnota bij Kamerbrief over voortgang Actieagenda Industrie en Omwonenden",
+    "bestand": "PDF",
+    "docId": "7ac9c337-c7fd-4d2e-9023-6a865f628c52",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D67167"
+   }
+  ]
+ },
+ {
   "id": "2026D67242",
   "docId": "f5ed6243-3539-4baf-9416-850bf8a0dd75",
   "bestand": "DOCX",
@@ -1770,6 +1863,40 @@
     "bestand": "PDF",
     "docId": "12a81518-02f9-4b56-9c1a-97b825f22614",
     "link": "https://www.tweedekamer.nl/downloads/document?id=2026D67244"
+   }
+  ]
+ },
+ {
+  "id": "2026D67152",
+  "docId": "16516225-919d-4501-808d-b9845870bc59",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-16",
+  "titel": "Maatschappelijk verantwoord ondernemen",
+  "onderwerp": "Afronding Aanbesteding Uitvoerder Exportkredietverzekeringen (EKV)",
+  "zaak": "2026Z28863",
+  "ministerie": "Financiën",
+  "ondertekenaar": "E. Eerenberg",
+  "functie": "staatssecretaris van Financiën",
+  "kamerstuk": "26485-471",
+  "dossiers": [
+   {
+    "nummer": 26485,
+    "toevoeging": null,
+    "titel": "Maatschappelijk verantwoord ondernemen"
+   }
+  ],
+  "sectoren": [
+   "financien"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28863&did=2026D67152",
+  "bijlagen": [
+   {
+    "id": "2026D67153",
+    "titel": "Beslisnota bij Kamerbrief over afronding Aanbesteding Uitvoerder Exportkredietverzekeringen (EKV)",
+    "bestand": "PDF",
+    "docId": "e33e9bf1-06d3-4835-88bd-2ef2d54d4970",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D67153"
    }
   ]
  },
@@ -1853,34 +1980,6 @@
   "volledig": true
  },
  {
-  "id": "2026D67166",
-  "docId": "2817ec37-b885-4b87-9f71-801d8154e1e0",
-  "bestand": "DOCX",
-  "soort": "Brief regering",
-  "datum": "2026-12-16",
-  "titel": null,
-  "onderwerp": "Voortgang Actieagenda Industrie en Omwonenden",
-  "zaak": "2026Z28867",
-  "ministerie": "Infrastructuur en Waterstaat",
-  "ondertekenaar": "A.W.H. Bertram",
-  "functie": "staatssecretaris van Infrastructuur en Waterstaat",
-  "kamerstuk": null,
-  "dossiers": [],
-  "sectoren": [
-   "circulair-vervuiling"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28867&did=2026D67166",
-  "bijlagen": [
-   {
-    "id": "2026D67167",
-    "titel": "Beslisnota bij Kamerbrief over voortgang Actieagenda Industrie en Omwonenden",
-    "bestand": "PDF",
-    "docId": "7ac9c337-c7fd-4d2e-9023-6a865f628c52",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D67167"
-   }
-  ]
- },
- {
   "id": "2026D66977",
   "docId": "262b0ce0-c8b6-47f0-8691-8fd2a7193a9e",
   "bestand": "DOCX",
@@ -1960,34 +2059,6 @@
     "bestand": "PDF",
     "docId": "8debe862-8b25-4371-bd32-c105194a98e1",
     "link": "https://www.tweedekamer.nl/downloads/document?id=2026D66951"
-   }
-  ]
- },
- {
-  "id": "2026D67152",
-  "docId": "16516225-919d-4501-808d-b9845870bc59",
-  "bestand": "DOCX",
-  "soort": "Brief regering",
-  "datum": "2026-12-16",
-  "titel": null,
-  "onderwerp": "Afronding Aanbesteding Uitvoerder Exportkredietverzekeringen (EKV)",
-  "zaak": "2026Z28863",
-  "ministerie": "Financiën",
-  "ondertekenaar": "E. Eerenberg",
-  "functie": "staatssecretaris van Financiën",
-  "kamerstuk": null,
-  "dossiers": [],
-  "sectoren": [
-   "financien"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28863&did=2026D67152",
-  "bijlagen": [
-   {
-    "id": "2026D67153",
-    "titel": "Beslisnota bij Kamerbrief over afronding Aanbesteding Uitvoerder Exportkredietverzekeringen (EKV)",
-    "bestand": "PDF",
-    "docId": "e33e9bf1-06d3-4835-88bd-2ef2d54d4970",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D67153"
    }
   ]
  },
@@ -29013,6 +29084,51 @@
   "volledig": true
  },
  {
+  "id": "2026D42962",
+  "docId": "4835db34-07eb-424f-a85c-b5842e32282c",
+  "bestand": "PDF",
+  "soort": "Brief regering",
+  "datum": "2026-09-11",
+  "titel": "Nieuwe Commissievoorstellen en initiatieven van de lidstaten van de Europese Unie",
+  "onderwerp": "Fiche: Mededeling EU-strategie voor de veehouderij",
+  "zaak": "2026Z18710",
+  "ministerie": "Buitenlandse Zaken",
+  "ondertekenaar": "T.B.W. Berendsen",
+  "functie": "minister van Buitenlandse Zaken",
+  "kamerstuk": "22112-4440",
+  "dossiers": [
+   {
+    "nummer": 22112,
+    "toevoeging": null,
+    "titel": "Nieuwe Commissievoorstellen en initiatieven van de lidstaten van de Europese Unie"
+   }
+  ],
+  "sectoren": [
+   "natuur-stikstof-landbouw"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z18710&did=2026D42962",
+  "bijlagen": [
+   {
+    "id": "2026D42963",
+    "titel": "Beslisnota bij fiche Mededeling EU strategie voor de veehouderij",
+    "bestand": "PDF",
+    "docId": "f08f888d-55c6-48d7-af88-1600c47cd150",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D42963"
+   }
+  ],
+  "publicatie": "kst-22112-4440",
+  "besluiten": [
+   {
+    "datum": "2026-09-23",
+    "activiteit": "2026A04227",
+    "commissie": "LVVN",
+    "teksten": [
+     "Reeds geagendeerd voor het schriftelijk overleg over de EU-strategie voor de veehouderij op 5 oktober 2026."
+    ]
+   }
+  ]
+ },
+ {
   "id": "2026D42811",
   "docId": "37dcaed9-6f49-4bb4-9500-00b67a5e203f",
   "bestand": "PDF",
@@ -29488,50 +29604,6 @@
    }
   ],
   "volledig": true
- },
- {
-  "id": "2026D42962",
-  "docId": "4835db34-07eb-424f-a85c-b5842e32282c",
-  "bestand": "DOCX",
-  "soort": "Brief regering",
-  "datum": "2026-09-11",
-  "titel": "Nieuwe Commissievoorstellen en initiatieven van de lidstaten van de Europese Unie",
-  "onderwerp": "Fiche: Mededeling EU-strategie voor de veehouderij",
-  "zaak": "2026Z18710",
-  "ministerie": "Buitenlandse Zaken",
-  "ondertekenaar": "T.B.W. Berendsen",
-  "functie": "minister van Buitenlandse Zaken",
-  "kamerstuk": "22112-4440",
-  "dossiers": [
-   {
-    "nummer": 22112,
-    "toevoeging": null,
-    "titel": "Nieuwe Commissievoorstellen en initiatieven van de lidstaten van de Europese Unie"
-   }
-  ],
-  "sectoren": [
-   "natuur-stikstof-landbouw"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z18710&did=2026D42962",
-  "bijlagen": [
-   {
-    "id": "2026D42963",
-    "titel": "Beslisnota bij fiche Mededeling EU strategie voor de veehouderij",
-    "bestand": "PDF",
-    "docId": "f08f888d-55c6-48d7-af88-1600c47cd150",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D42963"
-   }
-  ],
-  "besluiten": [
-   {
-    "datum": "2026-09-23",
-    "activiteit": "2026A04227",
-    "commissie": "LVVN",
-    "teksten": [
-     "Reeds geagendeerd voor het schriftelijk overleg over de EU-strategie voor de veehouderij op 5 oktober 2026."
-    ]
-   }
-  ]
  },
  {
   "id": "2026D42859",
