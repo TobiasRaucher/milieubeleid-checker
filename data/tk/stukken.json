@@ -1718,6 +1718,41 @@
   "volledig": true
  },
  {
+  "id": "2026D66892",
+  "docId": "6378473a-95b0-4b3d-a262-71231bbba984",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-16",
+  "titel": "Duurzame ontwikkeling en beleid",
+  "onderwerp": "Inzet eerste Conferentie van Partijen voor de BBNJ-overeenkomst (Oceaanverdrag)",
+  "zaak": "2026Z28796",
+  "ministerie": "Infrastructuur en Waterstaat",
+  "ondertekenaar": "V.P.G. Karremans",
+  "functie": "minister van Infrastructuur en Waterstaat",
+  "kamerstuk": "30196-868",
+  "dossiers": [
+   {
+    "nummer": 30196,
+    "toevoeging": null,
+    "titel": "Duurzame ontwikkeling en beleid"
+   }
+  ],
+  "sectoren": [
+   "klimaat-energie",
+   "water-adaptatie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28796&did=2026D66892",
+  "bijlagen": [
+   {
+    "id": "2026D66893",
+    "titel": "Beslisnota bij Kamerbrief over Inzet eerste Conferentie van Partijen voor de BBNJ-overeenkomst (Oceaanverdrag)",
+    "bestand": "PDF",
+    "docId": "5b4f199c-7f9a-4afb-878d-4e7caf037e92",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D66893"
+   }
+  ]
+ },
+ {
   "id": "2026D66985",
   "docId": "b19a1804-dcc9-41d1-a46f-2f4700f96b21",
   "bestand": "PDF",
@@ -1760,34 +1795,6 @@
   ],
   "publicatie": "kv-tk-2026Z28793",
   "volledig": true
- },
- {
-  "id": "2026D66892",
-  "docId": "6378473a-95b0-4b3d-a262-71231bbba984",
-  "bestand": "DOCX",
-  "soort": "Brief regering",
-  "datum": "2026-12-16",
-  "titel": null,
-  "onderwerp": "Inzet eerste Conferentie van Partijen voor de BBNJ-overeenkomst (Oceaanverdrag)",
-  "zaak": "2026Z28796",
-  "ministerie": "Infrastructuur en Waterstaat",
-  "ondertekenaar": "V.P.G. Karremans",
-  "functie": "minister van Infrastructuur en Waterstaat",
-  "kamerstuk": null,
-  "dossiers": [],
-  "sectoren": [
-   "water-adaptatie"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28796&did=2026D66892",
-  "bijlagen": [
-   {
-    "id": "2026D66893",
-    "titel": "Beslisnota bij Kamerbrief over Inzet eerste Conferentie van Partijen voor de BBNJ-overeenkomst (Oceaanverdrag)",
-    "bestand": "PDF",
-    "docId": "5b4f199c-7f9a-4afb-878d-4e7caf037e92",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D66893"
-   }
-  ]
  },
  {
   "id": "2026D67166",
@@ -5547,6 +5554,58 @@
   "link": "https://zoek.officielebekendmakingen.nl/kst-1284308.html"
  },
  {
+  "id": "2026D63848",
+  "docId": "c1fc3394-f0b7-4ee0-b0fc-877ef2e07f27",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-04",
+  "titel": "Herziening Belastingstelsel",
+  "onderwerp": "Voorkomen dubbele energiebelasting bij thuisbatterijen",
+  "zaak": "2026Z27556",
+  "ministerie": "Financiën",
+  "ondertekenaar": "E. Eerenberg",
+  "functie": "staatssecretaris van Financiën",
+  "kamerstuk": "32140-347",
+  "dossiers": [
+   {
+    "nummer": 32140,
+    "toevoeging": null,
+    "titel": "Herziening Belastingstelsel"
+   }
+  ],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z27556&did=2026D63848",
+  "bijlagen": [
+   {
+    "id": "2026D63850",
+    "titel": "Beslisnota's bij Kamerbrief over voorkomen dubbele energiebelasting bij thuisbatterijen",
+    "bestand": "PDF",
+    "docId": "7f77436a-f167-43a9-b9c0-3ae93ed3f6ae",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D63850"
+   },
+   {
+    "id": "2026D63849",
+    "titel": "Rapportage workshops dubbele energiebelasting bij thuisbatterijen",
+    "bestand": "PDF",
+    "docId": "c17a3e2c-97e3-4172-93b7-5464526596ef",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D63849",
+    "rapport": true
+   }
+  ],
+  "besluiten": [
+   {
+    "datum": "2026-12-10",
+    "activiteit": "2026A01514",
+    "commissie": "FIN",
+    "teksten": [
+     "Agenderen voor het te zijner tijd te houden commissiedebat Fiscaliteit - Milieu en Klimaat."
+    ]
+   }
+  ]
+ },
+ {
   "id": "2026D63602",
   "docId": "03508973-b99e-405d-9ee0-0d10a1d7f297",
   "bestand": "PDF",
@@ -5799,58 +5858,6 @@
     "commissie": "K&GG",
     "teksten": [
      "Reeds geagendeerd voor het commissiedebat Energieraad op 8 december 2026."
-    ]
-   }
-  ]
- },
- {
-  "id": "2026D63848",
-  "docId": "c1fc3394-f0b7-4ee0-b0fc-877ef2e07f27",
-  "bestand": "DOCX",
-  "soort": "Brief regering",
-  "datum": "2026-12-04",
-  "titel": "Herziening Belastingstelsel",
-  "onderwerp": "Voorkomen dubbele energiebelasting bij thuisbatterijen",
-  "zaak": "2026Z27556",
-  "ministerie": "Financiën",
-  "ondertekenaar": "E. Eerenberg",
-  "functie": "staatssecretaris van Financiën",
-  "kamerstuk": "32140-347",
-  "dossiers": [
-   {
-    "nummer": 32140,
-    "toevoeging": null,
-    "titel": "Herziening Belastingstelsel"
-   }
-  ],
-  "sectoren": [
-   "klimaat-energie"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z27556&did=2026D63848",
-  "bijlagen": [
-   {
-    "id": "2026D63850",
-    "titel": "Beslisnota's bij Kamerbrief over voorkomen dubbele energiebelasting bij thuisbatterijen",
-    "bestand": "PDF",
-    "docId": "7f77436a-f167-43a9-b9c0-3ae93ed3f6ae",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D63850"
-   },
-   {
-    "id": "2026D63849",
-    "titel": "Rapportage workshops dubbele energiebelasting bij thuisbatterijen",
-    "bestand": "PDF",
-    "docId": "c17a3e2c-97e3-4172-93b7-5464526596ef",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D63849",
-    "rapport": true
-   }
-  ],
-  "besluiten": [
-   {
-    "datum": "2026-12-10",
-    "activiteit": "2026A01514",
-    "commissie": "FIN",
-    "teksten": [
-     "Agenderen voor het te zijner tijd te houden commissiedebat Fiscaliteit - Milieu en Klimaat."
     ]
    }
   ]
@@ -13748,7 +13755,7 @@
   "volledig": true
  },
  {
-  "id": "kst-1278762",
+  "id": "kst-21501-32-K",
   "kamer": "Eerste Kamer",
   "soort": "Brief regering",
   "ekSoort": "Verslag",
@@ -13770,7 +13777,7 @@
   "sectoren": [
    "natuur-stikstof-landbouw"
   ],
-  "link": "https://zoek.officielebekendmakingen.nl/kst-1278762.html"
+  "link": "https://zoek.officielebekendmakingen.nl/kst-21501-32-K.html"
  },
  {
   "id": "2026D55960",
