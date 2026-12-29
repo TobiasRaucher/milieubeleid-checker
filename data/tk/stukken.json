@@ -2,7 +2,7 @@
  {
   "id": "2026D68705",
   "docId": "46bf0f64-f4ba-4963-b070-e3ae75781882",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "soort": "Schriftelijke vragen",
   "datum": "2026-12-23",
   "titel": null,
@@ -26,7 +26,8 @@
     "fractie": "PVV",
     "relatie": "Eerste ondertekenaar"
    }
-  ]
+  ],
+  "publicatie": "kv-tk-2026Z29377"
  },
  {
   "id": "2026D68580",
@@ -1958,6 +1959,40 @@
   ]
  },
  {
+  "id": "2026D66323",
+  "docId": "e09a22fa-b67b-4292-ae48-41499671b6a6",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-15",
+  "titel": "Handhaving milieuwetgeving",
+  "onderwerp": "Stand van zaken Selibon",
+  "zaak": "2026Z28560",
+  "ministerie": "Binnenlandse Zaken en Koninkrijksrelaties",
+  "ondertekenaar": "E. van der Burg",
+  "functie": "staatssecretaris van Binnenlandse Zaken en Koninkrijksrelaties",
+  "kamerstuk": "22343-461",
+  "dossiers": [
+   {
+    "nummer": 22343,
+    "toevoeging": null,
+    "titel": "Handhaving milieuwetgeving"
+   }
+  ],
+  "sectoren": [
+   "circulair-vervuiling"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28560&did=2026D66323",
+  "bijlagen": [
+   {
+    "id": "2026D66324",
+    "titel": "Beslisnota bij Kamerbrief over stand van zaken Selibon",
+    "bestand": "PDF",
+    "docId": "9c52c211-df74-4c74-aca6-a4f39afb00d7",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D66324"
+   }
+  ]
+ },
+ {
   "id": "2026D66313",
   "docId": "f7679bbd-34b1-46e5-b7a4-5bfbcf92de75",
   "bestand": "DOCX",
@@ -1988,6 +2023,40 @@
     "bestand": "PDF",
     "docId": "63c53dc3-0c17-47eb-ab0c-80b1e54435ba",
     "link": "https://www.tweedekamer.nl/downloads/document?id=2026D66314"
+   }
+  ]
+ },
+ {
+  "id": "2026D66235",
+  "docId": "cf247e35-9d51-44f1-8e8e-e32ad2e118ea",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-15",
+  "titel": "Voorzienings- en leveringszekerheid energie",
+  "onderwerp": "Energiearmoede offensief",
+  "zaak": "2026Z28528",
+  "ministerie": "Sociale Zaken en Werkgelegenheid",
+  "ondertekenaar": "J.A. Vijlbrief",
+  "functie": "minister van Sociale Zaken en Werkgelegenheid",
+  "kamerstuk": "29023-761",
+  "dossiers": [
+   {
+    "nummer": 29023,
+    "toevoeging": null,
+    "titel": "Voorzienings- en leveringszekerheid energie"
+   }
+  ],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28528&did=2026D66235",
+  "bijlagen": [
+   {
+    "id": "2026D66236",
+    "titel": "Beslisnota bij Kamerbrief over energiearmoede offensief",
+    "bestand": "PDF",
+    "docId": "de8aaa29-b62a-4ce7-a59c-ecc7817e8ee0",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D66236"
    }
   ]
  },
@@ -2068,34 +2137,6 @@
    }
   ],
   "volledig": true
- },
- {
-  "id": "2026D66323",
-  "docId": "e09a22fa-b67b-4292-ae48-41499671b6a6",
-  "bestand": "DOCX",
-  "soort": "Brief regering",
-  "datum": "2026-12-15",
-  "titel": null,
-  "onderwerp": "Stand van zaken Selibon",
-  "zaak": "2026Z28560",
-  "ministerie": "Binnenlandse Zaken en Koninkrijksrelaties",
-  "ondertekenaar": "E. van der Burg",
-  "functie": "staatssecretaris van Binnenlandse Zaken en Koninkrijksrelaties",
-  "kamerstuk": null,
-  "dossiers": [],
-  "sectoren": [
-   "circulair-vervuiling"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28560&did=2026D66323",
-  "bijlagen": [
-   {
-    "id": "2026D66324",
-    "titel": "Beslisnota bij Kamerbrief over stand van zaken Selibon",
-    "bestand": "PDF",
-    "docId": "9c52c211-df74-4c74-aca6-a4f39afb00d7",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D66324"
-   }
-  ]
  },
  {
   "id": "2026D66487",
@@ -2233,40 +2274,6 @@
   "volledig": true
  },
  {
-  "id": "2026D66235",
-  "docId": "cf247e35-9d51-44f1-8e8e-e32ad2e118ea",
-  "bestand": "DOCX",
-  "soort": "Brief regering",
-  "datum": "2026-12-15",
-  "titel": "Voorzienings- en leveringszekerheid energie",
-  "onderwerp": "Energiearmoede offensief",
-  "zaak": "2026Z28528",
-  "ministerie": "Sociale Zaken en Werkgelegenheid",
-  "ondertekenaar": "J.A. Vijlbrief",
-  "functie": "minister van Sociale Zaken en Werkgelegenheid",
-  "kamerstuk": "29023-761",
-  "dossiers": [
-   {
-    "nummer": 29023,
-    "toevoeging": null,
-    "titel": "Voorzienings- en leveringszekerheid energie"
-   }
-  ],
-  "sectoren": [
-   "klimaat-energie"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28528&did=2026D66235",
-  "bijlagen": [
-   {
-    "id": "2026D66236",
-    "titel": "Beslisnota bij Kamerbrief over energiearmoede offensief",
-    "bestand": "PDF",
-    "docId": "de8aaa29-b62a-4ce7-a59c-ecc7817e8ee0",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D66236"
-   }
-  ]
- },
- {
   "id": "2026D66666",
   "docId": "9ad81183-d263-4904-b549-fb411d12f4a6",
   "bestand": "PDF",
@@ -2320,40 +2327,6 @@
    "klimaat-energie"
   ],
   "link": "https://zoek.officielebekendmakingen.nl/kst-1286402.html"
- },
- {
-  "id": "2026D66196",
-  "docId": "7fb5ea8d-cce6-4a2c-96a6-5907c87e5ae1",
-  "bestand": "DOCX",
-  "soort": "Verslag van een schriftelijk overleg",
-  "datum": "2026-12-14",
-  "titel": "Gezondheid en milieu",
-  "onderwerp": "Het derde advies van de Expertgroep Gezondheid IJmond (Kamerstuk 28089-377)",
-  "zaak": "2026Z28516",
-  "ministerie": "Infrastructuur en Waterstaat",
-  "ondertekenaar": "A.W.H. Bertram",
-  "functie": "staatssecretaris van Infrastructuur en Waterstaat",
-  "kamerstuk": "28089-383",
-  "dossiers": [
-   {
-    "nummer": 28089,
-    "toevoeging": null,
-    "titel": "Gezondheid en milieu"
-   }
-  ],
-  "sectoren": [
-   "circulair-vervuiling"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z28516&did=2026D66196",
-  "bijlagen": [
-   {
-    "id": "2026D66197",
-    "titel": "Beslisnota bij Kamerbrief over verslag van een schriftelijk overleg over het derde advies van de Expertgroep Gezondheid IJmond (Kamerstuk 28089-377)",
-    "bestand": "PDF",
-    "docId": "192d211a-8637-4d36-9dda-34d73966713d",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D66197"
-   }
-  ]
  },
  {
   "id": "2026D66143",
@@ -2466,43 +2439,6 @@
   ]
  },
  {
-  "id": "2026D65949",
-  "docId": "99f6d733-c9ef-4883-a472-93657bce0d82",
-  "bestand": "PDF",
-  "soort": "Schriftelijke vragen",
-  "datum": "2026-12-14",
-  "titel": null,
-  "onderwerp": "De offshorewindketen",
-  "zaak": "2026Z28432",
-  "ministerie": "Klimaat en Groene Groei",
-  "ondertekenaar": "S. van Veldhoven-van der Meer",
-  "functie": "minister van Klimaat en Groene Groei",
-  "kamerstuk": null,
-  "dossiers": [],
-  "sectoren": [
-   "klimaat-energie"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/kamervragen/detail?id=2026Z28432&did=2026D65949",
-  "ministeries": [
-   "Klimaat en Groene Groei",
-   "Economische Zaken en Klimaat"
-  ],
-  "indieners": [
-   {
-    "naam": "J.G.L.M. Bühler",
-    "fractie": "CDA",
-    "relatie": "Eerste ondertekenaar"
-   },
-   {
-    "naam": "L. Boelsma-Hoekstra",
-    "fractie": "CDA",
-    "relatie": "Mede ondertekenaar"
-   }
-  ],
-  "publicatie": "kv-tk-2026Z28432",
-  "volledig": true
- },
- {
   "id": "2026D66191",
   "docId": "d940d4fa-9510-41f6-a65b-cbfa2ec9dc22",
   "bestand": "DOCX",
@@ -2594,6 +2530,118 @@
   ]
  },
  {
+  "id": "2026D66095",
+  "docId": "a989b61c-63eb-4e81-b560-fad95fbcc01d",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-14",
+  "titel": "Vaststelling van de begrotingsstaten van Koninkrijksrelaties (IV) en het BES-fonds (H) voor het jaar 2027",
+  "onderwerp": "Goed en slagvaardig bestuur Bonaire, Sint Eustatius en Saba",
+  "zaak": "2026Z28481",
+  "ministerie": "Binnenlandse Zaken en Koninkrijksrelaties",
+  "ondertekenaar": "E. van der Burg",
+  "functie": "staatssecretaris van Binnenlandse Zaken en Koninkrijksrelaties",
+  "kamerstuk": "37020-IV-41",
+  "dossiers": [
+   {
+    "nummer": 37020,
+    "toevoeging": "IV",
+    "titel": "Vaststelling van de begrotingsstaten van Koninkrijksrelaties (IV) en het BES-fonds (H) voor het jaar 2027"
+   }
+  ],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28481&did=2026D66095",
+  "bijlagen": [
+   {
+    "id": "2026D66097",
+    "titel": "Beslisnota bij Kamerbrief over goed en slagvaardig bestuur Bonaire, Sint Eustatius en Saba",
+    "bestand": "PDF",
+    "docId": "81ff8925-d9b0-40bb-9172-9d0afb40d940",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D66097"
+   },
+   {
+    "id": "2026D66096",
+    "titel": "Overzicht ondersteuningsinitiatieven uitvoeringscapaciteit",
+    "bestand": "PDF",
+    "docId": "856c35e4-7e5e-417a-8642-9eb90c3d005c",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D66096"
+   }
+  ]
+ },
+ {
+  "id": "2026D66196",
+  "docId": "7fb5ea8d-cce6-4a2c-96a6-5907c87e5ae1",
+  "bestand": "DOCX",
+  "soort": "Verslag van een schriftelijk overleg",
+  "datum": "2026-12-14",
+  "titel": "Gezondheid en milieu",
+  "onderwerp": "Het derde advies van de Expertgroep Gezondheid IJmond (Kamerstuk 28089-377)",
+  "zaak": "2026Z28516",
+  "ministerie": "Infrastructuur en Waterstaat",
+  "ondertekenaar": "A.W.H. Bertram",
+  "functie": "staatssecretaris van Infrastructuur en Waterstaat",
+  "kamerstuk": "28089-383",
+  "dossiers": [
+   {
+    "nummer": 28089,
+    "toevoeging": null,
+    "titel": "Gezondheid en milieu"
+   }
+  ],
+  "sectoren": [
+   "circulair-vervuiling"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z28516&did=2026D66196",
+  "bijlagen": [
+   {
+    "id": "2026D66197",
+    "titel": "Beslisnota bij Kamerbrief over verslag van een schriftelijk overleg over het derde advies van de Expertgroep Gezondheid IJmond (Kamerstuk 28089-377)",
+    "bestand": "PDF",
+    "docId": "192d211a-8637-4d36-9dda-34d73966713d",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D66197"
+   }
+  ]
+ },
+ {
+  "id": "2026D65949",
+  "docId": "99f6d733-c9ef-4883-a472-93657bce0d82",
+  "bestand": "PDF",
+  "soort": "Schriftelijke vragen",
+  "datum": "2026-12-14",
+  "titel": null,
+  "onderwerp": "De offshorewindketen",
+  "zaak": "2026Z28432",
+  "ministerie": "Klimaat en Groene Groei",
+  "ondertekenaar": "S. van Veldhoven-van der Meer",
+  "functie": "minister van Klimaat en Groene Groei",
+  "kamerstuk": null,
+  "dossiers": [],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/kamervragen/detail?id=2026Z28432&did=2026D65949",
+  "ministeries": [
+   "Klimaat en Groene Groei",
+   "Economische Zaken en Klimaat"
+  ],
+  "indieners": [
+   {
+    "naam": "J.G.L.M. Bühler",
+    "fractie": "CDA",
+    "relatie": "Eerste ondertekenaar"
+   },
+   {
+    "naam": "L. Boelsma-Hoekstra",
+    "fractie": "CDA",
+    "relatie": "Mede ondertekenaar"
+   }
+  ],
+  "publicatie": "kv-tk-2026Z28432",
+  "volledig": true
+ },
+ {
   "id": "2026D66137",
   "docId": "42fc1395-4fd7-4117-8c42-d630fb4d4087",
   "bestand": "PDF",
@@ -2654,47 +2702,6 @@
     "bestand": "PDF",
     "docId": "fdb10ac0-7687-440e-af28-430b850121c1",
     "link": "https://www.tweedekamer.nl/downloads/document?id=2026D66202"
-   }
-  ]
- },
- {
-  "id": "2026D66095",
-  "docId": "a989b61c-63eb-4e81-b560-fad95fbcc01d",
-  "bestand": "DOCX",
-  "soort": "Brief regering",
-  "datum": "2026-12-14",
-  "titel": "Vaststelling van de begrotingsstaten van Koninkrijksrelaties (IV) en het BES-fonds (H) voor het jaar 2027",
-  "onderwerp": "Goed en slagvaardig bestuur Bonaire, Sint Eustatius en Saba",
-  "zaak": "2026Z28481",
-  "ministerie": "Binnenlandse Zaken en Koninkrijksrelaties",
-  "ondertekenaar": "E. van der Burg",
-  "functie": "staatssecretaris van Binnenlandse Zaken en Koninkrijksrelaties",
-  "kamerstuk": "37020-IV-41",
-  "dossiers": [
-   {
-    "nummer": 37020,
-    "toevoeging": "IV",
-    "titel": "Vaststelling van de begrotingsstaten van Koninkrijksrelaties (IV) en het BES-fonds (H) voor het jaar 2027"
-   }
-  ],
-  "sectoren": [
-   "klimaat-energie"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28481&did=2026D66095",
-  "bijlagen": [
-   {
-    "id": "2026D66097",
-    "titel": "Beslisnota bij Kamerbrief over goed en slagvaardig bestuur Bonaire, Sint Eustatius en Saba",
-    "bestand": "PDF",
-    "docId": "81ff8925-d9b0-40bb-9172-9d0afb40d940",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D66097"
-   },
-   {
-    "id": "2026D66096",
-    "titel": "Overzicht ondersteuningsinitiatieven uitvoeringscapaciteit",
-    "bestand": "PDF",
-    "docId": "856c35e4-7e5e-417a-8642-9eb90c3d005c",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D66096"
    }
   ]
  },
@@ -15909,6 +15916,52 @@
   ]
  },
  {
+  "id": "2026D53445",
+  "docId": "46525043-7fb3-455c-a81b-e9dba078077f",
+  "bestand": "PDF",
+  "soort": "Brief regering",
+  "datum": "2026-10-28",
+  "titel": "Regels met betrekking tot versnelde ontwikkeling en verwezenlijking van ruimtelijke en infrastructurele projecten (Crisis- en herstelwet)",
+  "onderwerp": "Reactie op motie van het lid Van der Plas over uiteenzetten hoe de eerdere bepaling uit de Crisis- en herstelwet onderdeel kan worden in de Omgevingswet zodat woningbouw en bijbehorende energie-infrastructuur sneller gerealiseerd worden (Kamerstuk 36800-26)",
+  "zaak": "2026Z23188",
+  "ministerie": "Volkshuisvesting en Ruimtelijke Ordening",
+  "ondertekenaar": "E. Boekholt-O’Sullivan",
+  "functie": "minister van Volkshuisvesting en Ruimtelijke Ordening",
+  "kamerstuk": "32127-247",
+  "dossiers": [
+   {
+    "nummer": 32127,
+    "toevoeging": null,
+    "titel": "Regels met betrekking tot versnelde ontwikkeling en verwezenlijking van ruimtelijke en infrastructurele projecten (Crisis- en herstelwet)"
+   }
+  ],
+  "sectoren": [
+   "klimaat-energie",
+   "ruimte-mobiliteit"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z23188&did=2026D53445",
+  "bijlagen": [
+   {
+    "id": "2026D53446",
+    "titel": "Beslisnota bij Kamerbrief over reactie op motie van het lid Van der Plas over uiteenzetten hoe de eerdere bepaling uit de Crisis- en herstelwet onderdeel kan worden in de Omgevingswet zodat woningbouw en bijbehorende energie-infrastructuur sneller gerealiseerd worden (Kamerstuk 36800-26)",
+    "bestand": "PDF",
+    "docId": "011af263-d3f5-4e74-847b-4120b861f454",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D53446"
+   }
+  ],
+  "publicatie": "kst-32127-247",
+  "besluiten": [
+   {
+    "datum": "2026-11-03",
+    "activiteit": "2026A02038",
+    "commissie": "VRO",
+    "teksten": [
+     "Agenderen voor het commissiedebat Ruimtelijke Ordening op 26 november 2026."
+    ]
+   }
+  ]
+ },
+ {
   "id": "2026D53681",
   "docId": "a8e9d2c2-f527-4c1c-a9a5-90a341790d19",
   "bestand": "DOCX",
@@ -16031,51 +16084,6 @@
     "commissie": "I&W",
     "teksten": [
      "Betrokken bij de plenaire begrotingsbehandeling IenW (XII) en Mobiliteitsfonds (A) 2027 op woensdag 28 en donderdag 29 oktober 2026."
-    ]
-   }
-  ]
- },
- {
-  "id": "2026D53445",
-  "docId": "46525043-7fb3-455c-a81b-e9dba078077f",
-  "bestand": "DOCX",
-  "soort": "Brief regering",
-  "datum": "2026-10-28",
-  "titel": "Regels met betrekking tot versnelde ontwikkeling en verwezenlijking van ruimtelijke en infrastructurele projecten (Crisis- en herstelwet)",
-  "onderwerp": "Reactie op motie van het lid Van der Plas over uiteenzetten hoe de eerdere bepaling uit de Crisis- en herstelwet onderdeel kan worden in de Omgevingswet zodat woningbouw en bijbehorende energie-infrastructuur sneller gerealiseerd worden (Kamerstuk 36800-26)",
-  "zaak": "2026Z23188",
-  "ministerie": "Volkshuisvesting en Ruimtelijke Ordening",
-  "ondertekenaar": "E. Boekholt-O’Sullivan",
-  "functie": "minister van Volkshuisvesting en Ruimtelijke Ordening",
-  "kamerstuk": "32127-247",
-  "dossiers": [
-   {
-    "nummer": 32127,
-    "toevoeging": null,
-    "titel": "Regels met betrekking tot versnelde ontwikkeling en verwezenlijking van ruimtelijke en infrastructurele projecten (Crisis- en herstelwet)"
-   }
-  ],
-  "sectoren": [
-   "klimaat-energie",
-   "ruimte-mobiliteit"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z23188&did=2026D53445",
-  "bijlagen": [
-   {
-    "id": "2026D53446",
-    "titel": "Beslisnota bij Kamerbrief over reactie op motie van het lid Van der Plas over uiteenzetten hoe de eerdere bepaling uit de Crisis- en herstelwet onderdeel kan worden in de Omgevingswet zodat woningbouw en bijbehorende energie-infrastructuur sneller gerealiseerd worden (Kamerstuk 36800-26)",
-    "bestand": "PDF",
-    "docId": "011af263-d3f5-4e74-847b-4120b861f454",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D53446"
-   }
-  ],
-  "besluiten": [
-   {
-    "datum": "2026-11-03",
-    "activiteit": "2026A02038",
-    "commissie": "VRO",
-    "teksten": [
-     "Agenderen voor het commissiedebat Ruimtelijke Ordening op 26 november 2026."
     ]
    }
   ]
@@ -22194,7 +22202,7 @@
   "volledig": true
  },
  {
-  "id": "kst-1274542",
+  "id": "kst-35334-CQ",
   "kamer": "Eerste Kamer",
   "soort": "Brief regering",
   "ekSoort": "Brief",
@@ -22216,7 +22224,7 @@
   "sectoren": [
    "natuur-stikstof-landbouw"
   ],
-  "link": "https://zoek.officielebekendmakingen.nl/kst-1274542.html"
+  "link": "https://zoek.officielebekendmakingen.nl/kst-35334-CQ.html"
  },
  {
   "id": "kst-29023-AZ",
