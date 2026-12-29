@@ -1743,36 +1743,36 @@
   "volledig": true
  },
  {
-  "id": "2026D67188",
-  "docId": "445d4459-abb7-4aa8-a97b-255ecd36990a",
+  "id": "2026D67237",
+  "docId": "c4cb58fc-43c0-45eb-a546-0ecda98f8df9",
   "bestand": "DOCX",
   "soort": "Brief regering",
   "datum": "2026-12-16",
-  "titel": "Gezondheid en milieu",
-  "onderwerp": "Reactie op verzoek commissie over de brandbrief van Huurderscollectief Pottebakkerserf Rijssen over een acute gezondheidscrisis en gedwongen ontruiming door UF-schuim",
-  "zaak": "2026Z28873",
-  "ministerie": "Volkshuisvesting en Ruimtelijke Ordening",
-  "ondertekenaar": "E. Boekholt-O’Sullivan",
-  "functie": "minister van Volkshuisvesting en Ruimtelijke Ordening",
-  "kamerstuk": "28089-385",
+  "titel": "Grondstoffenvoorzieningszekerheid",
+  "onderwerp": "Kabinetsinzet op leveringszekerheid permanente magneten",
+  "zaak": "2026Z28888",
+  "ministerie": "Economische Zaken en Klimaat",
+  "ondertekenaar": "H.G. Herbert",
+  "functie": "minister van Economische Zaken en Klimaat",
+  "kamerstuk": "32852-433",
   "dossiers": [
    {
-    "nummer": 28089,
+    "nummer": 32852,
     "toevoeging": null,
-    "titel": "Gezondheid en milieu"
+    "titel": "Grondstoffenvoorzieningszekerheid"
    }
   ],
   "sectoren": [
    "circulair-vervuiling"
   ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28873&did=2026D67188",
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28888&did=2026D67237",
   "bijlagen": [
    {
-    "id": "2026D67189",
-    "titel": "Beslisnota bij Kamerbrief over reactie op verzoek commissie over de brandbrief van Huurderscollectief Pottebakkerserf Rijssen over een acute gezondheidscrisis en gedwongen ontruiming door UF-schuim",
+    "id": "2026D67238",
+    "titel": "Beslisnota bij Kamerbrief over kabinetsinzet op leveringszekerheid permanente magneten",
     "bestand": "PDF",
-    "docId": "f68f8813-7961-4bea-bb02-feaa943cfff8",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D67189"
+    "docId": "8c5d1aac-8bef-42e9-be26-bb26d526faeb",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D67238"
    }
   ]
  },
@@ -1814,6 +1814,40 @@
     "bestand": "PDF",
     "docId": "81186937-b4ea-4722-bbbe-081252bdc175",
     "link": "https://www.tweedekamer.nl/downloads/document?id=2026D67234"
+   }
+  ]
+ },
+ {
+  "id": "2026D67188",
+  "docId": "445d4459-abb7-4aa8-a97b-255ecd36990a",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-16",
+  "titel": "Gezondheid en milieu",
+  "onderwerp": "Reactie op verzoek commissie over de brandbrief van Huurderscollectief Pottebakkerserf Rijssen over een acute gezondheidscrisis en gedwongen ontruiming door UF-schuim",
+  "zaak": "2026Z28873",
+  "ministerie": "Volkshuisvesting en Ruimtelijke Ordening",
+  "ondertekenaar": "E. Boekholt-O’Sullivan",
+  "functie": "minister van Volkshuisvesting en Ruimtelijke Ordening",
+  "kamerstuk": "28089-385",
+  "dossiers": [
+   {
+    "nummer": 28089,
+    "toevoeging": null,
+    "titel": "Gezondheid en milieu"
+   }
+  ],
+  "sectoren": [
+   "circulair-vervuiling"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28873&did=2026D67188",
+  "bijlagen": [
+   {
+    "id": "2026D67189",
+    "titel": "Beslisnota bij Kamerbrief over reactie op verzoek commissie over de brandbrief van Huurderscollectief Pottebakkerserf Rijssen over een acute gezondheidscrisis en gedwongen ontruiming door UF-schuim",
+    "bestand": "PDF",
+    "docId": "f68f8813-7961-4bea-bb02-feaa943cfff8",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D67189"
    }
   ]
  },
