@@ -4856,6 +4856,51 @@
   ]
  },
  {
+  "id": "2026D64050",
+  "docId": "bd62fff8-be7b-4298-a811-c71b5eca0124",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-07",
+  "titel": "Problematiek rondom stikstof en PFAS",
+  "onderwerp": "Informeren over voorgenomen subsidieverlenging",
+  "zaak": "2026Z27633",
+  "ministerie": "Landbouw, Visserij, Voedselzekerheid en Natuur",
+  "ondertekenaar": "J. van Essen",
+  "functie": "minister van Landbouw, Visserij, Voedselzekerheid en Natuur",
+  "kamerstuk": "35334-495",
+  "dossiers": [
+   {
+    "nummer": 35334,
+    "toevoeging": null,
+    "titel": "Problematiek rondom stikstof en PFAS"
+   }
+  ],
+  "sectoren": [
+   "natuur-stikstof-landbouw",
+   "circulair-vervuiling"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z27633&did=2026D64050",
+  "bijlagen": [
+   {
+    "id": "2026D64051",
+    "titel": "Beslisnota bij Kamerbrief over informeren over voorgenomen subsidieverlenging",
+    "bestand": "PDF",
+    "docId": "631bffd1-79de-4d60-8015-503ed660b8e0",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D64051"
+   }
+  ],
+  "besluiten": [
+   {
+    "datum": "2026-12-16",
+    "activiteit": "2026A04232",
+    "commissie": "LVVN",
+    "teksten": [
+     "Voor kennisgeving aangenomen."
+    ]
+   }
+  ]
+ },
+ {
   "id": "2026D63875",
   "docId": "4f44dbb1-6464-4fcc-8a39-0a9e8119ba4c",
   "bestand": "DOCX",
@@ -5245,51 +5290,6 @@
   ],
   "publicatie": "kv-tk-2026Z27569",
   "volledig": true
- },
- {
-  "id": "2026D64050",
-  "docId": "bd62fff8-be7b-4298-a811-c71b5eca0124",
-  "bestand": "DOCX",
-  "soort": "Brief regering",
-  "datum": "2026-12-07",
-  "titel": "Problematiek rondom stikstof en PFAS",
-  "onderwerp": "Informeren over voorgenomen subsidieverlenging",
-  "zaak": "2026Z27633",
-  "ministerie": "Landbouw, Visserij, Voedselzekerheid en Natuur",
-  "ondertekenaar": "J. van Essen",
-  "functie": "minister van Landbouw, Visserij, Voedselzekerheid en Natuur",
-  "kamerstuk": "35334-495",
-  "dossiers": [
-   {
-    "nummer": 35334,
-    "toevoeging": null,
-    "titel": "Problematiek rondom stikstof en PFAS"
-   }
-  ],
-  "sectoren": [
-   "natuur-stikstof-landbouw",
-   "circulair-vervuiling"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z27633&did=2026D64050",
-  "bijlagen": [
-   {
-    "id": "2026D64051",
-    "titel": "Beslisnota bij Kamerbrief over informeren over voorgenomen subsidieverlenging",
-    "bestand": "PDF",
-    "docId": "631bffd1-79de-4d60-8015-503ed660b8e0",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D64051"
-   }
-  ],
-  "besluiten": [
-   {
-    "datum": "2026-12-16",
-    "activiteit": "2026A04232",
-    "commissie": "LVVN",
-    "teksten": [
-     "Voor kennisgeving aangenomen."
-    ]
-   }
-  ]
  },
  {
   "id": "2026D64142",
@@ -19012,7 +19012,7 @@
   "volledig": true
  },
  {
-  "id": "kst-1274246",
+  "id": "kst-31936-CP",
   "kamer": "Eerste Kamer",
   "soort": "Brief regering",
   "ekSoort": "Brief",
@@ -19035,7 +19035,7 @@
    "natuur-stikstof-landbouw",
    "ruimte-mobiliteit"
   ],
-  "link": "https://zoek.officielebekendmakingen.nl/kst-1274246.html"
+  "link": "https://zoek.officielebekendmakingen.nl/kst-31936-CP.html"
  },
  {
   "id": "kst-29023-BA",
@@ -24257,6 +24257,51 @@
   "volledig": true
  },
  {
+  "id": "2026D46394",
+  "docId": "9e74bd48-d7a2-4c7c-804f-6cbe9be3c8cd",
+  "bestand": "PDF",
+  "soort": "Brief regering",
+  "datum": "2026-09-25",
+  "titel": "Biodiversiteit",
+  "onderwerp": "De inzet van het Koninkrijk der Nederlanden voor het VN-Biodiversiteitsverdrag",
+  "zaak": "2026Z20092",
+  "ministerie": "Landbouw, Visserij, Voedselzekerheid en Natuur",
+  "ondertekenaar": "J. van Essen",
+  "functie": "minister van Landbouw, Visserij, Voedselzekerheid en Natuur",
+  "kamerstuk": "26407-167",
+  "dossiers": [
+   {
+    "nummer": 26407,
+    "toevoeging": null,
+    "titel": "Biodiversiteit"
+   }
+  ],
+  "sectoren": [
+   "natuur-stikstof-landbouw"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z20092&did=2026D46394",
+  "bijlagen": [
+   {
+    "id": "2026D46395",
+    "titel": "Beslisnota bij Kamerbrief over de inzet van het Koninkrijk der Nederlanden voor het VN-Biodiversiteitsverdrag",
+    "bestand": "PDF",
+    "docId": "5409448f-2072-4a91-bd81-0b334876aaac",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D46395"
+   }
+  ],
+  "publicatie": "kst-26407-167",
+  "besluiten": [
+   {
+    "datum": "2026-10-07",
+    "activiteit": "2026A04228",
+    "commissie": "LVVN",
+    "teksten": [
+     "Agenderen voor het commissiedebat Natuur op 9 december 2026."
+    ]
+   }
+  ]
+ },
+ {
   "id": "2026D46517",
   "docId": "c5c5feaf-7cba-4992-ae5a-4c1f62134364",
   "bestand": "PDF",
@@ -24315,50 +24360,6 @@
   ],
   "publicatie": "ah-tk-20262027-127",
   "volledig": true
- },
- {
-  "id": "2026D46394",
-  "docId": "9e74bd48-d7a2-4c7c-804f-6cbe9be3c8cd",
-  "bestand": "DOCX",
-  "soort": "Brief regering",
-  "datum": "2026-09-25",
-  "titel": "Biodiversiteit",
-  "onderwerp": "De inzet van het Koninkrijk der Nederlanden voor het VN-Biodiversiteitsverdrag",
-  "zaak": "2026Z20092",
-  "ministerie": "Landbouw, Visserij, Voedselzekerheid en Natuur",
-  "ondertekenaar": "J. van Essen",
-  "functie": "minister van Landbouw, Visserij, Voedselzekerheid en Natuur",
-  "kamerstuk": "26407-167",
-  "dossiers": [
-   {
-    "nummer": 26407,
-    "toevoeging": null,
-    "titel": "Biodiversiteit"
-   }
-  ],
-  "sectoren": [
-   "natuur-stikstof-landbouw"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z20092&did=2026D46394",
-  "bijlagen": [
-   {
-    "id": "2026D46395",
-    "titel": "Beslisnota bij Kamerbrief over de inzet van het Koninkrijk der Nederlanden voor het VN-Biodiversiteitsverdrag",
-    "bestand": "PDF",
-    "docId": "5409448f-2072-4a91-bd81-0b334876aaac",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D46395"
-   }
-  ],
-  "besluiten": [
-   {
-    "datum": "2026-10-07",
-    "activiteit": "2026A04228",
-    "commissie": "LVVN",
-    "teksten": [
-     "Agenderen voor het commissiedebat Natuur op 9 december 2026."
-    ]
-   }
-  ]
  },
  {
   "id": "2026D46149",
