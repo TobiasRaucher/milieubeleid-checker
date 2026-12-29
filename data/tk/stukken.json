@@ -1777,6 +1777,47 @@
   ]
  },
  {
+  "id": "2026D67233",
+  "docId": "6d994ebd-0f7b-47ca-b667-79b33c9f79f2",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-16",
+  "titel": "Mijnbouw",
+  "onderwerp": "Voortgang schadeafhandeling Geelbroek",
+  "zaak": "2026Z28887",
+  "ministerie": "Economische Zaken en Klimaat",
+  "ondertekenaar": "J. de Bat",
+  "functie": "staatssecretaris van Economische Zaken en Klimaat",
+  "kamerstuk": "32849-329",
+  "dossiers": [
+   {
+    "nummer": 32849,
+    "toevoeging": null,
+    "titel": "Mijnbouw"
+   }
+  ],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28887&did=2026D67233",
+  "bijlagen": [
+   {
+    "id": "2026D67235",
+    "titel": "Beslisnota bij Kamerbrief over voortgang schadeafhandeling Geelbroek",
+    "bestand": "PDF",
+    "docId": "4c94d2b5-bd52-4272-a1e0-6fe5da3ff8ea",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D67235"
+   },
+   {
+    "id": "2026D67234",
+    "titel": "Brief aan Nationale Ombudsman - Reactie op uw brief over schadeafhandeling aardbeving Geelbroek d.d. 4 december",
+    "bestand": "PDF",
+    "docId": "81186937-b4ea-4722-bbbe-081252bdc175",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D67234"
+   }
+  ]
+ },
+ {
   "id": "2026D67166",
   "docId": "2817ec37-b885-4b87-9f71-801d8154e1e0",
   "bestand": "DOCX",
