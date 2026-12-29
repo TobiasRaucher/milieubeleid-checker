@@ -1959,6 +1959,74 @@
   ]
  },
  {
+  "id": "2026D66433",
+  "docId": "1314524c-01e6-4c6b-9880-9614827d1319",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-15",
+  "titel": "Vaststelling van de begrotingsstaat van het Mobiliteitsfonds voor het jaar 2027",
+  "onderwerp": "Appreciatie van de motie van het lid Van der Plas over stijging van de vrachttarieven gelijktrekken met de indexatie onder de huidige Waddenveerconcessie (Kamerstuk 37020-A-31)",
+  "zaak": "2026Z28615",
+  "ministerie": "Infrastructuur en Waterstaat",
+  "ondertekenaar": "A.W.H. Bertram",
+  "functie": "staatssecretaris van Infrastructuur en Waterstaat",
+  "kamerstuk": "37020-A-40",
+  "dossiers": [
+   {
+    "nummer": 37020,
+    "toevoeging": "A",
+    "titel": "Vaststelling van de begrotingsstaat van het Mobiliteitsfonds voor het jaar 2027"
+   }
+  ],
+  "sectoren": [
+   "water-adaptatie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28615&did=2026D66433",
+  "bijlagen": [
+   {
+    "id": "2026D66434",
+    "titel": "Beslisnota bij Kamerbrief over appreciatie van de motie van het lid Van der Plas over stijging van de vrachttarieven gelijktrekken met de indexatie onder de huidige Waddenveerconcessie (Kamerstuk 37020-A-31)",
+    "bestand": "PDF",
+    "docId": "94077776-5d53-4bd7-8f36-eae474398317",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D66434"
+   }
+  ]
+ },
+ {
+  "id": "2026D66235",
+  "docId": "cf247e35-9d51-44f1-8e8e-e32ad2e118ea",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-15",
+  "titel": "Voorzienings- en leveringszekerheid energie",
+  "onderwerp": "Energiearmoede offensief",
+  "zaak": "2026Z28528",
+  "ministerie": "Sociale Zaken en Werkgelegenheid",
+  "ondertekenaar": "J.A. Vijlbrief",
+  "functie": "minister van Sociale Zaken en Werkgelegenheid",
+  "kamerstuk": "29023-761",
+  "dossiers": [
+   {
+    "nummer": 29023,
+    "toevoeging": null,
+    "titel": "Voorzienings- en leveringszekerheid energie"
+   }
+  ],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28528&did=2026D66235",
+  "bijlagen": [
+   {
+    "id": "2026D66236",
+    "titel": "Beslisnota bij Kamerbrief over energiearmoede offensief",
+    "bestand": "PDF",
+    "docId": "de8aaa29-b62a-4ce7-a59c-ecc7817e8ee0",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D66236"
+   }
+  ]
+ },
+ {
   "id": "2026D66323",
   "docId": "e09a22fa-b67b-4292-ae48-41499671b6a6",
   "bestand": "DOCX",
@@ -2023,40 +2091,6 @@
     "bestand": "PDF",
     "docId": "63c53dc3-0c17-47eb-ab0c-80b1e54435ba",
     "link": "https://www.tweedekamer.nl/downloads/document?id=2026D66314"
-   }
-  ]
- },
- {
-  "id": "2026D66235",
-  "docId": "cf247e35-9d51-44f1-8e8e-e32ad2e118ea",
-  "bestand": "DOCX",
-  "soort": "Brief regering",
-  "datum": "2026-12-15",
-  "titel": "Voorzienings- en leveringszekerheid energie",
-  "onderwerp": "Energiearmoede offensief",
-  "zaak": "2026Z28528",
-  "ministerie": "Sociale Zaken en Werkgelegenheid",
-  "ondertekenaar": "J.A. Vijlbrief",
-  "functie": "minister van Sociale Zaken en Werkgelegenheid",
-  "kamerstuk": "29023-761",
-  "dossiers": [
-   {
-    "nummer": 29023,
-    "toevoeging": null,
-    "titel": "Voorzienings- en leveringszekerheid energie"
-   }
-  ],
-  "sectoren": [
-   "klimaat-energie"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28528&did=2026D66235",
-  "bijlagen": [
-   {
-    "id": "2026D66236",
-    "titel": "Beslisnota bij Kamerbrief over energiearmoede offensief",
-    "bestand": "PDF",
-    "docId": "de8aaa29-b62a-4ce7-a59c-ecc7817e8ee0",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D66236"
    }
   ]
  },
@@ -2206,34 +2240,6 @@
   ],
   "publicatie": "ah-tk-20262027-905",
   "volledig": true
- },
- {
-  "id": "2026D66433",
-  "docId": "1314524c-01e6-4c6b-9880-9614827d1319",
-  "bestand": "DOCX",
-  "soort": "Brief regering",
-  "datum": "2026-12-15",
-  "titel": null,
-  "onderwerp": "Appreciatie van de motie van het lid Van der Plas over stijging van de vrachttarieven gelijktrekken met de indexatie onder de huidige Waddenveerconcessie (Kamerstuk 37020-A-31)",
-  "zaak": "2026Z28615",
-  "ministerie": "Infrastructuur en Waterstaat",
-  "ondertekenaar": "A.W.H. Bertram",
-  "functie": "staatssecretaris van Infrastructuur en Waterstaat",
-  "kamerstuk": null,
-  "dossiers": [],
-  "sectoren": [
-   "water-adaptatie"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28615&did=2026D66433",
-  "bijlagen": [
-   {
-    "id": "2026D66434",
-    "titel": "Beslisnota bij Kamerbrief over appreciatie van de motie van het lid Van der Plas over stijging van de vrachttarieven gelijktrekken met de indexatie onder de huidige Waddenveerconcessie (Kamerstuk 37020-A-31)",
-    "bestand": "PDF",
-    "docId": "94077776-5d53-4bd7-8f36-eae474398317",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D66434"
-   }
-  ]
  },
  {
   "id": "2026D66399",
