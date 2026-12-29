@@ -26687,6 +26687,176 @@
   }
  },
  {
+  "id": "ce667881-2568-4bf5-a05d-4edf7450786e",
+  "nummer": "2026Z25383",
+  "soort": "Motie",
+  "titel": "Kernenergie",
+  "onderwerp": "Motie van het lid Flach over kijken naar de mogelijkheid van één enkele centrale per locatie",
+  "citeertitel": null,
+  "gestartOp": "2026-11-17",
+  "vergaderjaar": "2026-2027",
+  "afgedaan": true,
+  "kabinetsappreciatie": "Oordeel Kamer",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 32645,
+    "toevoeging": null,
+    "titel": "Kernenergie"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "A.J. Flach",
+    "fractie": "SGP",
+    "relatie": "Indiener"
+   }
+  ],
+  "ministerie": null,
+  "besluiten": [
+   {
+    "soort": "Stemmen - aangenomen",
+    "tekst": "Aangenomen.",
+    "stemmingssoort": "Met handopsteken",
+    "datum": "2026-11-24",
+    "stemmen": [
+     {
+      "fractie": "D66",
+      "naam": "D66",
+      "soort": "Voor",
+      "zetels": 26
+     },
+     {
+      "fractie": "VVD",
+      "naam": "VVD",
+      "soort": "Tegen",
+      "zetels": 22
+     },
+     {
+      "fractie": "SGP",
+      "naam": "SGP",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "FVD",
+      "naam": "FVD",
+      "soort": "Voor",
+      "zetels": 7
+     },
+     {
+      "fractie": "PRO",
+      "naam": "PRO",
+      "soort": "Tegen",
+      "zetels": 20
+     },
+     {
+      "fractie": "PVV",
+      "naam": "PVV",
+      "soort": "Voor",
+      "zetels": 19
+     },
+     {
+      "fractie": "SP",
+      "naam": "SP",
+      "soort": "Tegen",
+      "zetels": 3
+     },
+     {
+      "fractie": "Volt",
+      "naam": "Volt",
+      "soort": "Voor",
+      "zetels": 1
+     },
+     {
+      "fractie": "CDA",
+      "naam": "CDA",
+      "soort": "Voor",
+      "zetels": 18
+     },
+     {
+      "fractie": "DENK",
+      "naam": "DENK",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "Keijzer",
+      "naam": "Keijzer",
+      "soort": "Voor",
+      "zetels": 1
+     },
+     {
+      "fractie": "Groep Markuszower",
+      "naam": "Groep Markuszower",
+      "soort": "Tegen",
+      "zetels": 7
+     },
+     {
+      "fractie": "ChristenUnie",
+      "naam": "ChristenUnie",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "PvdD",
+      "naam": "PvdD",
+      "soort": "Tegen",
+      "zetels": 3
+     },
+     {
+      "fractie": "50PLUS",
+      "naam": "50PLUS",
+      "soort": "Voor",
+      "zetels": 2
+     },
+     {
+      "fractie": "JA21",
+      "naam": "JA21",
+      "soort": "Voor",
+      "zetels": 9
+     },
+     {
+      "fractie": "BBB",
+      "naam": "BBB",
+      "soort": "Voor",
+      "zetels": 3
+     }
+    ]
+   },
+   {
+    "soort": "Ingediend",
+    "tekst": "Ingediend",
+    "stemmingssoort": null,
+    "datum": "2026-11-17",
+    "stemmen": []
+   }
+  ],
+  "uitslag": "aangenomen",
+  "stemtelling": {
+   "voor": 95,
+   "tegen": 55,
+   "datum": "2026-11-24"
+  },
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "document": "2026D58688",
+  "docId": "851e972b-0f8e-416f-b1ee-74f13a206e26",
+  "bestand": "PDF",
+  "volgnummer": 194,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z25383&did=2026D58688",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z25383",
+  "ingediendBij": {
+   "Nummer": "2026A06131",
+   "Soort": "Plenair debat (tweeminutendebat)",
+   "Onderwerp": "Tweeminutendebat Kernenergie (CD 2/7)",
+   "Datum": "2026-11-17T16:15:00+01:00",
+   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A06131"
+  },
+  "vervolg": []
+ },
+ {
   "id": "b0404209-9e99-4ed1-9cd5-0be419533a21",
   "nummer": "2026Z25373",
   "soort": "Motie",
@@ -27016,176 +27186,6 @@
   "volgnummer": 188,
   "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z25377&did=2026D58680",
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z25377",
-  "ingediendBij": {
-   "Nummer": "2026A06131",
-   "Soort": "Plenair debat (tweeminutendebat)",
-   "Onderwerp": "Tweeminutendebat Kernenergie (CD 2/7)",
-   "Datum": "2026-11-17T16:15:00+01:00",
-   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A06131"
-  },
-  "vervolg": []
- },
- {
-  "id": "ce667881-2568-4bf5-a05d-4edf7450786e",
-  "nummer": "2026Z25383",
-  "soort": "Motie",
-  "titel": "Kernenergie",
-  "onderwerp": "Motie van het lid Flach over kijken naar de mogelijkheid van één enkele centrale per locatie",
-  "citeertitel": null,
-  "gestartOp": "2026-11-17",
-  "vergaderjaar": "2026-2027",
-  "afgedaan": true,
-  "kabinetsappreciatie": "Oordeel Kamer",
-  "behandelstatus": null,
-  "dossiers": [
-   {
-    "nummer": 32645,
-    "toevoeging": null,
-    "titel": "Kernenergie"
-   }
-  ],
-  "indieners": [
-   {
-    "naam": "A.J. Flach",
-    "fractie": "SGP",
-    "relatie": "Indiener"
-   }
-  ],
-  "ministerie": null,
-  "besluiten": [
-   {
-    "soort": "Stemmen - aangenomen",
-    "tekst": "Aangenomen.",
-    "stemmingssoort": "Met handopsteken",
-    "datum": "2026-11-24",
-    "stemmen": [
-     {
-      "fractie": "D66",
-      "naam": "D66",
-      "soort": "Voor",
-      "zetels": 26
-     },
-     {
-      "fractie": "VVD",
-      "naam": "VVD",
-      "soort": "Tegen",
-      "zetels": 22
-     },
-     {
-      "fractie": "SGP",
-      "naam": "SGP",
-      "soort": "Voor",
-      "zetels": 3
-     },
-     {
-      "fractie": "FVD",
-      "naam": "FVD",
-      "soort": "Voor",
-      "zetels": 7
-     },
-     {
-      "fractie": "PRO",
-      "naam": "PRO",
-      "soort": "Tegen",
-      "zetels": 20
-     },
-     {
-      "fractie": "PVV",
-      "naam": "PVV",
-      "soort": "Voor",
-      "zetels": 19
-     },
-     {
-      "fractie": "SP",
-      "naam": "SP",
-      "soort": "Tegen",
-      "zetels": 3
-     },
-     {
-      "fractie": "Volt",
-      "naam": "Volt",
-      "soort": "Voor",
-      "zetels": 1
-     },
-     {
-      "fractie": "CDA",
-      "naam": "CDA",
-      "soort": "Voor",
-      "zetels": 18
-     },
-     {
-      "fractie": "DENK",
-      "naam": "DENK",
-      "soort": "Voor",
-      "zetels": 3
-     },
-     {
-      "fractie": "Keijzer",
-      "naam": "Keijzer",
-      "soort": "Voor",
-      "zetels": 1
-     },
-     {
-      "fractie": "Groep Markuszower",
-      "naam": "Groep Markuszower",
-      "soort": "Tegen",
-      "zetels": 7
-     },
-     {
-      "fractie": "ChristenUnie",
-      "naam": "ChristenUnie",
-      "soort": "Voor",
-      "zetels": 3
-     },
-     {
-      "fractie": "PvdD",
-      "naam": "PvdD",
-      "soort": "Tegen",
-      "zetels": 3
-     },
-     {
-      "fractie": "50PLUS",
-      "naam": "50PLUS",
-      "soort": "Voor",
-      "zetels": 2
-     },
-     {
-      "fractie": "JA21",
-      "naam": "JA21",
-      "soort": "Voor",
-      "zetels": 9
-     },
-     {
-      "fractie": "BBB",
-      "naam": "BBB",
-      "soort": "Voor",
-      "zetels": 3
-     }
-    ]
-   },
-   {
-    "soort": "Ingediend",
-    "tekst": "Ingediend",
-    "stemmingssoort": null,
-    "datum": "2026-11-17",
-    "stemmen": []
-   }
-  ],
-  "uitslag": "aangenomen",
-  "stemtelling": {
-   "voor": 95,
-   "tegen": 55,
-   "datum": "2026-11-24"
-  },
-  "sectoren": [
-   "klimaat-energie"
-  ],
-  "document": "2026D58688",
-  "docId": "851e972b-0f8e-416f-b1ee-74f13a206e26",
-  "bestand": "PDF",
-  "volgnummer": 194,
-  "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z25383&did=2026D58688",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z25383",
   "ingediendBij": {
    "Nummer": "2026A06131",
    "Soort": "Plenair debat (tweeminutendebat)",

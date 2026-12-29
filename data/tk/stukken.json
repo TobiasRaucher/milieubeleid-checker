@@ -1718,6 +1718,62 @@
   "volledig": true
  },
  {
+  "id": "2026D67242",
+  "docId": "f5ed6243-3539-4baf-9416-850bf8a0dd75",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-16",
+  "titel": "Industriebeleid",
+  "onderwerp": "Voortgang Verduurzaming Industrie",
+  "zaak": "2026Z28889",
+  "ministerie": "Klimaat en Groene Groei",
+  "ondertekenaar": "S. van Veldhoven-van der Meer",
+  "functie": "minister van Klimaat en Groene Groei",
+  "kamerstuk": "29826-333",
+  "dossiers": [
+   {
+    "nummer": 29826,
+    "toevoeging": null,
+    "titel": "Industriebeleid"
+   }
+  ],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28889&did=2026D67242",
+  "bijlagen": [
+   {
+    "id": "2026D67246",
+    "titel": "Beslisnota bij Kamerbrief over voortgang Verduurzaming Industrie",
+    "bestand": "PDF",
+    "docId": "0a70019a-8353-4e92-a380-3b25d56f45a9",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D67246"
+   },
+   {
+    "id": "2026D67245",
+    "titel": "Realistisch potentieel koolstofverwijdering in Nederland 2040",
+    "bestand": "PDF",
+    "docId": "40178acf-5370-4ceb-9a8d-121e9d9e43f4",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D67245",
+    "rapport": true
+   },
+   {
+    "id": "2026D67243",
+    "titel": "Brief van Ministerieel Gezant Tata Steel - Reactie op brief over de maatwerkafspraak met Tata Steel d.d. 15 juli 2026",
+    "bestand": "PDF",
+    "docId": "ae855610-c2c4-4a0a-b67e-0acc3027761a",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D67243"
+   },
+   {
+    "id": "2026D67244",
+    "titel": "Clustermaatwerk Zeeland - West Brabant",
+    "bestand": "PDF",
+    "docId": "12a81518-02f9-4b56-9c1a-97b825f22614",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D67244"
+   }
+  ]
+ },
+ {
   "id": "2026D66892",
   "docId": "6378473a-95b0-4b3d-a262-71231bbba984",
   "bestand": "DOCX",
@@ -1821,62 +1877,6 @@
     "bestand": "PDF",
     "docId": "7ac9c337-c7fd-4d2e-9023-6a865f628c52",
     "link": "https://www.tweedekamer.nl/downloads/document?id=2026D67167"
-   }
-  ]
- },
- {
-  "id": "2026D67242",
-  "docId": "f5ed6243-3539-4baf-9416-850bf8a0dd75",
-  "bestand": "DOCX",
-  "soort": "Brief regering",
-  "datum": "2026-12-16",
-  "titel": "Industriebeleid",
-  "onderwerp": "Voortgang Verduurzaming Industrie",
-  "zaak": "2026Z28889",
-  "ministerie": "Klimaat en Groene Groei",
-  "ondertekenaar": "S. van Veldhoven-van der Meer",
-  "functie": "minister van Klimaat en Groene Groei",
-  "kamerstuk": "29826-333",
-  "dossiers": [
-   {
-    "nummer": 29826,
-    "toevoeging": null,
-    "titel": "Industriebeleid"
-   }
-  ],
-  "sectoren": [
-   "klimaat-energie"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28889&did=2026D67242",
-  "bijlagen": [
-   {
-    "id": "2026D67246",
-    "titel": "Beslisnota bij Kamerbrief over voortgang Verduurzaming Industrie",
-    "bestand": "PDF",
-    "docId": "0a70019a-8353-4e92-a380-3b25d56f45a9",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D67246"
-   },
-   {
-    "id": "2026D67245",
-    "titel": "Realistisch potentieel koolstofverwijdering in Nederland 2040",
-    "bestand": "PDF",
-    "docId": "40178acf-5370-4ceb-9a8d-121e9d9e43f4",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D67245",
-    "rapport": true
-   },
-   {
-    "id": "2026D67243",
-    "titel": "Brief van Ministerieel Gezant Tata Steel - Reactie op brief over de maatwerkafspraak met Tata Steel d.d. 15 juli 2026",
-    "bestand": "PDF",
-    "docId": "ae855610-c2c4-4a0a-b67e-0acc3027761a",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D67243"
-   },
-   {
-    "id": "2026D67244",
-    "titel": "Clustermaatwerk Zeeland - West Brabant",
-    "bestand": "PDF",
-    "docId": "12a81518-02f9-4b56-9c1a-97b825f22614",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D67244"
    }
   ]
  },
