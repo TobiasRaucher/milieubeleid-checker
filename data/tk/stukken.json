@@ -520,6 +520,35 @@
   "volledig": true
  },
  {
+  "id": "2026D67985",
+  "docId": "b7221239-91ba-42a3-a199-f00bf3708701",
+  "bestand": "PDF",
+  "soort": "Antwoord schriftelijke vragen",
+  "datum": "2026-12-18",
+  "titel": null,
+  "onderwerp": "Antwoord op vragen van het lid Kostić over de vloedgolf van PFAS door de groei van de AI-industrie en datacenters",
+  "zaak": "2026Z21187",
+  "ministerie": "Infrastructuur en Waterstaat",
+  "ondertekenaar": "A.W.H. Bertram",
+  "functie": "staatssecretaris van Infrastructuur en Waterstaat",
+  "kamerstuk": null,
+  "dossiers": [],
+  "sectoren": [
+   "circulair-vervuiling"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/kamervragen/detail?id=2026Z21187&did=2026D67985",
+  "bijlagen": [
+   {
+    "id": "2026D67986",
+    "titel": "Beslisnota bij Antwoord op vragen van het lid Kostić over de vloedgolf van PFAS door de groei van de AI-industrie en datacenters",
+    "bestand": "PDF",
+    "docId": "9e1c8131-5a69-4c8b-9c14-b4ca973f42a1",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D67986"
+   }
+  ],
+  "publicatie": "ah-tk-20262027-956"
+ },
+ {
   "id": "2026D67931",
   "docId": "ddee1833-8e10-4f20-b478-0564a0c260a2",
   "bestand": "PDF",
@@ -1092,34 +1121,6 @@
     "bestand": "PDF",
     "docId": "4edb084b-b960-4415-babd-01a1dae563d5",
     "link": "https://www.tweedekamer.nl/downloads/document?id=2026D68298"
-   }
-  ]
- },
- {
-  "id": "2026D67985",
-  "docId": "b7221239-91ba-42a3-a199-f00bf3708701",
-  "bestand": "DOCX",
-  "soort": "Antwoord schriftelijke vragen",
-  "datum": "2026-12-18",
-  "titel": null,
-  "onderwerp": "Antwoord op vragen van het lid Kostić over de vloedgolf van PFAS door de groei van de AI-industrie en datacenters",
-  "zaak": "2026Z21187",
-  "ministerie": "Infrastructuur en Waterstaat",
-  "ondertekenaar": "A.W.H. Bertram",
-  "functie": "staatssecretaris van Infrastructuur en Waterstaat",
-  "kamerstuk": null,
-  "dossiers": [],
-  "sectoren": [
-   "circulair-vervuiling"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/kamervragen/detail?id=2026Z21187&did=2026D67985",
-  "bijlagen": [
-   {
-    "id": "2026D67986",
-    "titel": "Beslisnota bij Antwoord op vragen van het lid Kostić over de vloedgolf van PFAS door de groei van de AI-industrie en datacenters",
-    "bestand": "PDF",
-    "docId": "9e1c8131-5a69-4c8b-9c14-b4ca973f42a1",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D67986"
    }
   ]
  },
@@ -1980,6 +1981,40 @@
     "bestand": "PDF",
     "docId": "e33e9bf1-06d3-4835-88bd-2ef2d54d4970",
     "link": "https://www.tweedekamer.nl/downloads/document?id=2026D67153"
+   }
+  ]
+ },
+ {
+  "id": "2026D66670",
+  "docId": "53fcc324-c985-4fc5-a513-24e6acf8506c",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-15",
+  "titel": "Vaststelling van de begrotingsstaten van het Ministerie van Landbouw, Visserij, Voedselzekerheid en Natuur (XIV) en het Diergezondheidsfonds (F) voor het jaar 2027",
+  "onderwerp": "Begrotingswijzigingen na tweede suppletoire begroting LVVN 2026",
+  "zaak": "2026Z28687",
+  "ministerie": "Landbouw, Visserij, Voedselzekerheid en Natuur",
+  "ondertekenaar": "J. van Essen",
+  "functie": "minister van Landbouw, Visserij, Voedselzekerheid en Natuur",
+  "kamerstuk": "37020-XIV-105",
+  "dossiers": [
+   {
+    "nummer": 37020,
+    "toevoeging": "XIV",
+    "titel": "Vaststelling van de begrotingsstaten van het Ministerie van Landbouw, Visserij, Voedselzekerheid en Natuur (XIV) en het Diergezondheidsfonds (F) voor het jaar 2027"
+   }
+  ],
+  "sectoren": [
+   "natuur-stikstof-landbouw"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28687&did=2026D66670",
+  "bijlagen": [
+   {
+    "id": "2026D66671",
+    "titel": "Beslisnota bij Kamerbrief over begrotingswijzigingen na tweede suppletoire begroting LVVN 2026",
+    "bestand": "PDF",
+    "docId": "d1c01037-7007-4ffa-8015-759c80128e83",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D66671"
    }
   ]
  },
@@ -6632,6 +6667,57 @@
   "link": "https://zoek.officielebekendmakingen.nl/kst-1283338.html"
  },
  {
+  "id": "2026D62460",
+  "docId": "9f6510ce-4bef-4234-9b2e-639b95924d7c",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-01",
+  "titel": "Luchtvaartbeleid",
+  "onderwerp": "Actieagenda publiek belang internationale verbondenheid: Connect NL",
+  "zaak": "2026Z26964",
+  "ministerie": "Infrastructuur en Waterstaat",
+  "ondertekenaar": "V.P.G. Karremans",
+  "functie": "minister van Infrastructuur en Waterstaat",
+  "kamerstuk": "31936-1340",
+  "dossiers": [
+   {
+    "nummer": 31936,
+    "toevoeging": null,
+    "titel": "Luchtvaartbeleid"
+   }
+  ],
+  "sectoren": [
+   "ruimte-mobiliteit"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z26964&did=2026D62460",
+  "bijlagen": [
+   {
+    "id": "2026D62462",
+    "titel": "Beslisnota bij Kamerbrief over actieagenda publiek belang internationale verbondenheid: Connect NL",
+    "bestand": "PDF",
+    "docId": "8c31c71d-d952-4272-b2f9-cab95cac8c88",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D62462"
+   },
+   {
+    "id": "2026D62461",
+    "titel": "Slidedeck Connect NL",
+    "bestand": "PDF",
+    "docId": "dad7275b-559a-44d5-a239-4fb0fb523328",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D62461"
+   }
+  ],
+  "besluiten": [
+   {
+    "datum": "2026-12-16",
+    "activiteit": "2026A01351",
+    "commissie": "I&W",
+    "teksten": [
+     "Agenderen voor het commissiedebat Luchtvaart op woensdag 14 april 2027."
+    ]
+   }
+  ]
+ },
+ {
   "id": "2026D62445",
   "docId": "cd21ed89-61d0-4203-ab74-0bc9f56e273c",
   "bestand": "DOCX",
@@ -6775,57 +6861,6 @@
     "commissie": "K&GG",
     "teksten": [
      "Betrokken bij de stemming over de motie op 1 december 2026."
-    ]
-   }
-  ]
- },
- {
-  "id": "2026D62460",
-  "docId": "9f6510ce-4bef-4234-9b2e-639b95924d7c",
-  "bestand": "DOCX",
-  "soort": "Brief regering",
-  "datum": "2026-12-01",
-  "titel": "Luchtvaartbeleid",
-  "onderwerp": "Actieagenda publiek belang internationale verbondenheid: Connect NL",
-  "zaak": "2026Z26964",
-  "ministerie": "Infrastructuur en Waterstaat",
-  "ondertekenaar": "V.P.G. Karremans",
-  "functie": "minister van Infrastructuur en Waterstaat",
-  "kamerstuk": "31936-1340",
-  "dossiers": [
-   {
-    "nummer": 31936,
-    "toevoeging": null,
-    "titel": "Luchtvaartbeleid"
-   }
-  ],
-  "sectoren": [
-   "ruimte-mobiliteit"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z26964&did=2026D62460",
-  "bijlagen": [
-   {
-    "id": "2026D62462",
-    "titel": "Beslisnota bij Kamerbrief over actieagenda publiek belang internationale verbondenheid: Connect NL",
-    "bestand": "PDF",
-    "docId": "8c31c71d-d952-4272-b2f9-cab95cac8c88",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D62462"
-   },
-   {
-    "id": "2026D62461",
-    "titel": "Slidedeck Connect NL",
-    "bestand": "PDF",
-    "docId": "dad7275b-559a-44d5-a239-4fb0fb523328",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D62461"
-   }
-  ],
-  "besluiten": [
-   {
-    "datum": "2026-12-16",
-    "activiteit": "2026A01351",
-    "commissie": "I&W",
-    "teksten": [
-     "Agenderen voor het commissiedebat Luchtvaart op woensdag 14 april 2027."
     ]
    }
   ]
@@ -15947,6 +15982,58 @@
   ]
  },
  {
+  "id": "2026D53442",
+  "docId": "88e41b88-9038-4031-b230-c77c8d741239",
+  "bestand": "PDF",
+  "soort": "Brief regering",
+  "datum": "2026-10-28",
+  "titel": "Vaststelling van de begrotingsstaten van het Ministerie van Infrastructuur en Waterstaat (XII) voor het jaar 2027",
+  "onderwerp": "Reactie op verzoek commissie over voorrang dierenambulances",
+  "zaak": "2026Z23187",
+  "ministerie": "Infrastructuur en Waterstaat",
+  "ondertekenaar": "V.P.G. Karremans",
+  "functie": "minister van Infrastructuur en Waterstaat",
+  "kamerstuk": "37020-XII-67",
+  "dossiers": [
+   {
+    "nummer": 37020,
+    "toevoeging": "XII",
+    "titel": "Vaststelling van de begrotingsstaten van het Ministerie van Infrastructuur en Waterstaat (XII) voor het jaar 2027"
+   }
+  ],
+  "sectoren": [
+   "water-adaptatie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z23187&did=2026D53442",
+  "bijlagen": [
+   {
+    "id": "2026D53444",
+    "titel": "Beslisnota bij Kamerbrief over reactie op verzoek commissie over voorrang dierenambulances",
+    "bestand": "PDF",
+    "docId": "85be2b38-dc93-4c2f-8524-ee1d4ede46f9",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D53444"
+   },
+   {
+    "id": "2026D53443",
+    "titel": "Reactie aan briefschrijver over vraag over voorrang dierenambulances",
+    "bestand": "PDF",
+    "docId": "c4620fcd-edad-4501-bbcc-170e2377e887",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D53443"
+   }
+  ],
+  "publicatie": "kst-37020-XII-67",
+  "besluiten": [
+   {
+    "datum": "2026-11-04",
+    "activiteit": "2026A01348",
+    "commissie": "I&W",
+    "teksten": [
+     "Betrokken bij de plenaire begrotingsbehandeling IenW (XII) en Mobiliteitsfonds (A) 2027 op woensdag 28 en donderdag 29 oktober 2026."
+    ]
+   }
+  ]
+ },
+ {
   "id": "2026D53445",
   "docId": "46525043-7fb3-455c-a81b-e9dba078077f",
   "bestand": "PDF",
@@ -16069,57 +16156,6 @@
   "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z23323&did=2026D53795"
  },
  {
-  "id": "2026D53442",
-  "docId": "88e41b88-9038-4031-b230-c77c8d741239",
-  "bestand": "DOCX",
-  "soort": "Brief regering",
-  "datum": "2026-10-28",
-  "titel": "Vaststelling van de begrotingsstaten van het Ministerie van Infrastructuur en Waterstaat (XII) voor het jaar 2027",
-  "onderwerp": "Reactie op verzoek commissie over voorrang dierenambulances",
-  "zaak": "2026Z23187",
-  "ministerie": "Infrastructuur en Waterstaat",
-  "ondertekenaar": "V.P.G. Karremans",
-  "functie": "minister van Infrastructuur en Waterstaat",
-  "kamerstuk": "37020-XII-67",
-  "dossiers": [
-   {
-    "nummer": 37020,
-    "toevoeging": "XII",
-    "titel": "Vaststelling van de begrotingsstaten van het Ministerie van Infrastructuur en Waterstaat (XII) voor het jaar 2027"
-   }
-  ],
-  "sectoren": [
-   "water-adaptatie"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z23187&did=2026D53442",
-  "bijlagen": [
-   {
-    "id": "2026D53444",
-    "titel": "Beslisnota bij Kamerbrief over reactie op verzoek commissie over voorrang dierenambulances",
-    "bestand": "PDF",
-    "docId": "85be2b38-dc93-4c2f-8524-ee1d4ede46f9",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D53444"
-   },
-   {
-    "id": "2026D53443",
-    "titel": "Reactie aan briefschrijver over vraag over voorrang dierenambulances",
-    "bestand": "PDF",
-    "docId": "c4620fcd-edad-4501-bbcc-170e2377e887",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D53443"
-   }
-  ],
-  "besluiten": [
-   {
-    "datum": "2026-11-04",
-    "activiteit": "2026A01348",
-    "commissie": "I&W",
-    "teksten": [
-     "Betrokken bij de plenaire begrotingsbehandeling IenW (XII) en Mobiliteitsfonds (A) 2027 op woensdag 28 en donderdag 29 oktober 2026."
-    ]
-   }
-  ]
- },
- {
   "id": "2026D53440",
   "docId": "eab627ec-6794-4c84-b388-f0040507c7b3",
   "bestand": "PDF",
@@ -16174,6 +16210,51 @@
    "natuur-stikstof-landbouw"
   ],
   "link": "https://zoek.officielebekendmakingen.nl/kst-1278152.html"
+ },
+ {
+  "id": "2026D53327",
+  "docId": "f86c6a23-f55d-4f95-8e66-6265553da545",
+  "bestand": "PDF",
+  "soort": "Brief regering",
+  "datum": "2026-10-27",
+  "titel": "Beleidsdoorlichting Infrastructuur en Waterstaat",
+  "onderwerp": "Aandachtspunten inzake voorgenomen periodieke rapportage Bodem en Ondergrond",
+  "zaak": "2026Z23124",
+  "ministerie": "Infrastructuur en Waterstaat",
+  "ondertekenaar": "A.W.H. Bertram",
+  "functie": "staatssecretaris van Infrastructuur en Waterstaat",
+  "kamerstuk": "32861-94",
+  "dossiers": [
+   {
+    "nummer": 32861,
+    "toevoeging": null,
+    "titel": "Beleidsdoorlichting Infrastructuur en Waterstaat"
+   }
+  ],
+  "sectoren": [
+   "circulair-vervuiling"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z23124&did=2026D53327",
+  "bijlagen": [
+   {
+    "id": "2026D53328",
+    "titel": "Beslisnota bij Kamerbrief over aandachtspunten inzake voorgenomen periodieke rapportage Bodem en Ondergrond",
+    "bestand": "PDF",
+    "docId": "9a464114-a708-4a2e-96b9-19a370d4c380",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D53328"
+   }
+  ],
+  "publicatie": "kst-32861-94",
+  "besluiten": [
+   {
+    "datum": "2026-11-04",
+    "activiteit": "2026A01348",
+    "commissie": "I&W",
+    "teksten": [
+     "Voor kennisgeving aangenomen."
+    ]
+   }
+  ]
  },
  {
   "id": "2026D53393",
@@ -16239,50 +16320,6 @@
    }
   ],
   "publicatie": "kv-tk-2026Z23116"
- },
- {
-  "id": "2026D53327",
-  "docId": "f86c6a23-f55d-4f95-8e66-6265553da545",
-  "bestand": "DOCX",
-  "soort": "Brief regering",
-  "datum": "2026-10-27",
-  "titel": "Beleidsdoorlichting Infrastructuur en Waterstaat",
-  "onderwerp": "Aandachtspunten inzake voorgenomen periodieke rapportage Bodem en Ondergrond",
-  "zaak": "2026Z23124",
-  "ministerie": "Infrastructuur en Waterstaat",
-  "ondertekenaar": "A.W.H. Bertram",
-  "functie": "staatssecretaris van Infrastructuur en Waterstaat",
-  "kamerstuk": "32861-94",
-  "dossiers": [
-   {
-    "nummer": 32861,
-    "toevoeging": null,
-    "titel": "Beleidsdoorlichting Infrastructuur en Waterstaat"
-   }
-  ],
-  "sectoren": [
-   "circulair-vervuiling"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z23124&did=2026D53327",
-  "bijlagen": [
-   {
-    "id": "2026D53328",
-    "titel": "Beslisnota bij Kamerbrief over aandachtspunten inzake voorgenomen periodieke rapportage Bodem en Ondergrond",
-    "bestand": "PDF",
-    "docId": "9a464114-a708-4a2e-96b9-19a370d4c380",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D53328"
-   }
-  ],
-  "besluiten": [
-   {
-    "datum": "2026-11-04",
-    "activiteit": "2026A01348",
-    "commissie": "I&W",
-    "teksten": [
-     "Voor kennisgeving aangenomen."
-    ]
-   }
-  ]
  },
  {
   "id": "2026D53324",
