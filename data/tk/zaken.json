@@ -12326,173 +12326,6 @@
   }
  },
  {
-  "id": "285afcb3-995a-4fc7-aaa3-ae079afb5a41",
-  "nummer": "2026Z27835",
-  "soort": "Amendement",
-  "titel": "Vaststelling van de begrotingsstaten van Volkshuisvesting en Ruimtelijke Ordening (XXII) voor het jaar 2027",
-  "onderwerp": "Amendement van de leden Klaver en Dassen over aanvullende middelen voor de verduurzaming van huizen, via het SPUK Lokale Aanpak Isolatie",
-  "citeertitel": null,
-  "gestartOp": "2026-12-08",
-  "vergaderjaar": "2026-2027",
-  "afgedaan": true,
-  "kabinetsappreciatie": "Oordeel Kamer",
-  "behandelstatus": null,
-  "dossiers": [
-   {
-    "nummer": 37020,
-    "toevoeging": "XXII",
-    "titel": "Vaststelling van de begrotingsstaten van Volkshuisvesting en Ruimtelijke Ordening (XXII) voor het jaar 2027"
-   }
-  ],
-  "indieners": [
-   {
-    "naam": "J.F. Klaver",
-    "fractie": "PRO",
-    "relatie": "Indiener"
-   },
-   {
-    "naam": "L.A.J.M. Dassen",
-    "fractie": "Volt",
-    "relatie": "Medeindiener"
-   }
-  ],
-  "ministerie": null,
-  "besluiten": [
-   {
-    "soort": "Stemmen - aangenomen",
-    "tekst": "Aangenomen.",
-    "stemmingssoort": "Met handopsteken",
-    "datum": "2026-12-10",
-    "stemmen": [
-     {
-      "fractie": "VVD",
-      "naam": "VVD",
-      "soort": "Voor",
-      "zetels": 22
-     },
-     {
-      "fractie": "JA21",
-      "naam": "JA21",
-      "soort": "Tegen",
-      "zetels": 9
-     },
-     {
-      "fractie": "D66",
-      "naam": "D66",
-      "soort": "Voor",
-      "zetels": 26
-     },
-     {
-      "fractie": "SP",
-      "naam": "SP",
-      "soort": "Voor",
-      "zetels": 3
-     },
-     {
-      "fractie": "CDA",
-      "naam": "CDA",
-      "soort": "Voor",
-      "zetels": 18
-     },
-     {
-      "fractie": "BBB",
-      "naam": "BBB",
-      "soort": "Voor",
-      "zetels": 3
-     },
-     {
-      "fractie": "50PLUS",
-      "naam": "50PLUS",
-      "soort": "Voor",
-      "zetels": 2
-     },
-     {
-      "fractie": "PvdD",
-      "naam": "PvdD",
-      "soort": "Voor",
-      "zetels": 3
-     },
-     {
-      "fractie": "ChristenUnie",
-      "naam": "ChristenUnie",
-      "soort": "Voor",
-      "zetels": 3
-     },
-     {
-      "fractie": "Keijzer",
-      "naam": "Keijzer",
-      "soort": "Tegen",
-      "zetels": 1
-     },
-     {
-      "fractie": "PRO",
-      "naam": "PRO",
-      "soort": "Voor",
-      "zetels": 20
-     },
-     {
-      "fractie": "Volt",
-      "naam": "Volt",
-      "soort": "Voor",
-      "zetels": 1
-     },
-     {
-      "fractie": "SGP",
-      "naam": "SGP",
-      "soort": "Voor",
-      "zetels": 3
-     },
-     {
-      "fractie": "DENK",
-      "naam": "DENK",
-      "soort": "Voor",
-      "zetels": 3
-     },
-     {
-      "fractie": "Groep Markuszower",
-      "naam": "Groep Markuszower",
-      "soort": "Tegen",
-      "zetels": 7
-     },
-     {
-      "fractie": "FVD",
-      "naam": "FVD",
-      "soort": "Tegen",
-      "zetels": 7
-     },
-     {
-      "fractie": "PVV",
-      "naam": "PVV",
-      "soort": "Tegen",
-      "zetels": 19
-     }
-    ]
-   },
-   {
-    "soort": "Ter informatie",
-    "tekst": "Ter informatie.",
-    "stemmingssoort": null,
-    "datum": "2026-12-15",
-    "stemmen": []
-   }
-  ],
-  "uitslag": "aangenomen",
-  "stemtelling": {
-   "voor": 107,
-   "tegen": 43,
-   "datum": "2026-12-10"
-  },
-  "sectoren": [
-   "klimaat-energie"
-  ],
-  "document": "2026D64532",
-  "docId": "7b1e4d51-da5d-43ec-a092-606afdeb1475",
-  "bestand": "PDF",
-  "volgnummer": 51,
-  "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z27835&did=2026D64532",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z27835"
- },
- {
   "id": "47540d16-5ddf-451a-874f-6ef33251b265",
   "nummer": "2026Z27896",
   "soort": "Motie",
@@ -12878,6 +12711,173 @@
   "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z27604",
   "ingediendBij": null,
   "vervolg": []
+ },
+ {
+  "id": "285afcb3-995a-4fc7-aaa3-ae079afb5a41",
+  "nummer": "2026Z27835",
+  "soort": "Amendement",
+  "titel": "Vaststelling van de begrotingsstaten van Volkshuisvesting en Ruimtelijke Ordening (XXII) voor het jaar 2027",
+  "onderwerp": "Amendement van de leden Klaver en Dassen over aanvullende middelen voor de verduurzaming van huizen, via het SPUK Lokale Aanpak Isolatie",
+  "citeertitel": null,
+  "gestartOp": "2026-12-08",
+  "vergaderjaar": "2026-2027",
+  "afgedaan": true,
+  "kabinetsappreciatie": "Oordeel Kamer",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 37020,
+    "toevoeging": "XXII",
+    "titel": "Vaststelling van de begrotingsstaten van Volkshuisvesting en Ruimtelijke Ordening (XXII) voor het jaar 2027"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "J.F. Klaver",
+    "fractie": "PRO",
+    "relatie": "Indiener"
+   },
+   {
+    "naam": "L.A.J.M. Dassen",
+    "fractie": "Volt",
+    "relatie": "Medeindiener"
+   }
+  ],
+  "ministerie": null,
+  "besluiten": [
+   {
+    "soort": "Stemmen - aangenomen",
+    "tekst": "Aangenomen.",
+    "stemmingssoort": "Met handopsteken",
+    "datum": "2026-12-10",
+    "stemmen": [
+     {
+      "fractie": "VVD",
+      "naam": "VVD",
+      "soort": "Voor",
+      "zetels": 22
+     },
+     {
+      "fractie": "JA21",
+      "naam": "JA21",
+      "soort": "Tegen",
+      "zetels": 9
+     },
+     {
+      "fractie": "D66",
+      "naam": "D66",
+      "soort": "Voor",
+      "zetels": 26
+     },
+     {
+      "fractie": "SP",
+      "naam": "SP",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "CDA",
+      "naam": "CDA",
+      "soort": "Voor",
+      "zetels": 18
+     },
+     {
+      "fractie": "BBB",
+      "naam": "BBB",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "50PLUS",
+      "naam": "50PLUS",
+      "soort": "Voor",
+      "zetels": 2
+     },
+     {
+      "fractie": "PvdD",
+      "naam": "PvdD",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "ChristenUnie",
+      "naam": "ChristenUnie",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "Keijzer",
+      "naam": "Keijzer",
+      "soort": "Tegen",
+      "zetels": 1
+     },
+     {
+      "fractie": "PRO",
+      "naam": "PRO",
+      "soort": "Voor",
+      "zetels": 20
+     },
+     {
+      "fractie": "Volt",
+      "naam": "Volt",
+      "soort": "Voor",
+      "zetels": 1
+     },
+     {
+      "fractie": "SGP",
+      "naam": "SGP",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "DENK",
+      "naam": "DENK",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "Groep Markuszower",
+      "naam": "Groep Markuszower",
+      "soort": "Tegen",
+      "zetels": 7
+     },
+     {
+      "fractie": "FVD",
+      "naam": "FVD",
+      "soort": "Tegen",
+      "zetels": 7
+     },
+     {
+      "fractie": "PVV",
+      "naam": "PVV",
+      "soort": "Tegen",
+      "zetels": 19
+     }
+    ]
+   },
+   {
+    "soort": "Ter informatie",
+    "tekst": "Ter informatie.",
+    "stemmingssoort": null,
+    "datum": "2026-12-15",
+    "stemmen": []
+   }
+  ],
+  "uitslag": "aangenomen",
+  "stemtelling": {
+   "voor": 107,
+   "tegen": 43,
+   "datum": "2026-12-10"
+  },
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "document": "2026D64532",
+  "docId": "7b1e4d51-da5d-43ec-a092-606afdeb1475",
+  "bestand": "PDF",
+  "volgnummer": 51,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z27835&did=2026D64532",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z27835"
  },
  {
   "id": "626cb386-3785-4c9a-ba04-c137a017620a",
@@ -26687,176 +26687,6 @@
   }
  },
  {
-  "id": "ce667881-2568-4bf5-a05d-4edf7450786e",
-  "nummer": "2026Z25383",
-  "soort": "Motie",
-  "titel": "Kernenergie",
-  "onderwerp": "Motie van het lid Flach over kijken naar de mogelijkheid van één enkele centrale per locatie",
-  "citeertitel": null,
-  "gestartOp": "2026-11-17",
-  "vergaderjaar": "2026-2027",
-  "afgedaan": true,
-  "kabinetsappreciatie": "Oordeel Kamer",
-  "behandelstatus": null,
-  "dossiers": [
-   {
-    "nummer": 32645,
-    "toevoeging": null,
-    "titel": "Kernenergie"
-   }
-  ],
-  "indieners": [
-   {
-    "naam": "A.J. Flach",
-    "fractie": "SGP",
-    "relatie": "Indiener"
-   }
-  ],
-  "ministerie": null,
-  "besluiten": [
-   {
-    "soort": "Stemmen - aangenomen",
-    "tekst": "Aangenomen.",
-    "stemmingssoort": "Met handopsteken",
-    "datum": "2026-11-24",
-    "stemmen": [
-     {
-      "fractie": "D66",
-      "naam": "D66",
-      "soort": "Voor",
-      "zetels": 26
-     },
-     {
-      "fractie": "VVD",
-      "naam": "VVD",
-      "soort": "Tegen",
-      "zetels": 22
-     },
-     {
-      "fractie": "SGP",
-      "naam": "SGP",
-      "soort": "Voor",
-      "zetels": 3
-     },
-     {
-      "fractie": "FVD",
-      "naam": "FVD",
-      "soort": "Voor",
-      "zetels": 7
-     },
-     {
-      "fractie": "PRO",
-      "naam": "PRO",
-      "soort": "Tegen",
-      "zetels": 20
-     },
-     {
-      "fractie": "PVV",
-      "naam": "PVV",
-      "soort": "Voor",
-      "zetels": 19
-     },
-     {
-      "fractie": "SP",
-      "naam": "SP",
-      "soort": "Tegen",
-      "zetels": 3
-     },
-     {
-      "fractie": "Volt",
-      "naam": "Volt",
-      "soort": "Voor",
-      "zetels": 1
-     },
-     {
-      "fractie": "CDA",
-      "naam": "CDA",
-      "soort": "Voor",
-      "zetels": 18
-     },
-     {
-      "fractie": "DENK",
-      "naam": "DENK",
-      "soort": "Voor",
-      "zetels": 3
-     },
-     {
-      "fractie": "Keijzer",
-      "naam": "Keijzer",
-      "soort": "Voor",
-      "zetels": 1
-     },
-     {
-      "fractie": "Groep Markuszower",
-      "naam": "Groep Markuszower",
-      "soort": "Tegen",
-      "zetels": 7
-     },
-     {
-      "fractie": "ChristenUnie",
-      "naam": "ChristenUnie",
-      "soort": "Voor",
-      "zetels": 3
-     },
-     {
-      "fractie": "PvdD",
-      "naam": "PvdD",
-      "soort": "Tegen",
-      "zetels": 3
-     },
-     {
-      "fractie": "50PLUS",
-      "naam": "50PLUS",
-      "soort": "Voor",
-      "zetels": 2
-     },
-     {
-      "fractie": "JA21",
-      "naam": "JA21",
-      "soort": "Voor",
-      "zetels": 9
-     },
-     {
-      "fractie": "BBB",
-      "naam": "BBB",
-      "soort": "Voor",
-      "zetels": 3
-     }
-    ]
-   },
-   {
-    "soort": "Ingediend",
-    "tekst": "Ingediend",
-    "stemmingssoort": null,
-    "datum": "2026-11-17",
-    "stemmen": []
-   }
-  ],
-  "uitslag": "aangenomen",
-  "stemtelling": {
-   "voor": 95,
-   "tegen": 55,
-   "datum": "2026-11-24"
-  },
-  "sectoren": [
-   "klimaat-energie"
-  ],
-  "document": "2026D58688",
-  "docId": "851e972b-0f8e-416f-b1ee-74f13a206e26",
-  "bestand": "PDF",
-  "volgnummer": 194,
-  "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z25383&did=2026D58688",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z25383",
-  "ingediendBij": {
-   "Nummer": "2026A06131",
-   "Soort": "Plenair debat (tweeminutendebat)",
-   "Onderwerp": "Tweeminutendebat Kernenergie (CD 2/7)",
-   "Datum": "2026-11-17T16:15:00+01:00",
-   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A06131"
-  },
-  "vervolg": []
- },
- {
   "id": "b0404209-9e99-4ed1-9cd5-0be419533a21",
   "nummer": "2026Z25373",
   "soort": "Motie",
@@ -27194,6 +27024,183 @@
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A06131"
   },
   "vervolg": []
+ },
+ {
+  "id": "ce667881-2568-4bf5-a05d-4edf7450786e",
+  "nummer": "2026Z25383",
+  "soort": "Motie",
+  "titel": "Kernenergie",
+  "onderwerp": "Motie van het lid Flach over kijken naar de mogelijkheid van één enkele centrale per locatie",
+  "citeertitel": null,
+  "gestartOp": "2026-11-17",
+  "vergaderjaar": "2026-2027",
+  "afgedaan": true,
+  "kabinetsappreciatie": "Oordeel Kamer",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 32645,
+    "toevoeging": null,
+    "titel": "Kernenergie"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "A.J. Flach",
+    "fractie": "SGP",
+    "relatie": "Indiener"
+   }
+  ],
+  "ministerie": null,
+  "besluiten": [
+   {
+    "soort": "Stemmen - aangenomen",
+    "tekst": "Aangenomen.",
+    "stemmingssoort": "Met handopsteken",
+    "datum": "2026-11-24",
+    "stemmen": [
+     {
+      "fractie": "D66",
+      "naam": "D66",
+      "soort": "Voor",
+      "zetels": 26
+     },
+     {
+      "fractie": "VVD",
+      "naam": "VVD",
+      "soort": "Tegen",
+      "zetels": 22
+     },
+     {
+      "fractie": "SGP",
+      "naam": "SGP",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "FVD",
+      "naam": "FVD",
+      "soort": "Voor",
+      "zetels": 7
+     },
+     {
+      "fractie": "PRO",
+      "naam": "PRO",
+      "soort": "Tegen",
+      "zetels": 20
+     },
+     {
+      "fractie": "PVV",
+      "naam": "PVV",
+      "soort": "Voor",
+      "zetels": 19
+     },
+     {
+      "fractie": "SP",
+      "naam": "SP",
+      "soort": "Tegen",
+      "zetels": 3
+     },
+     {
+      "fractie": "Volt",
+      "naam": "Volt",
+      "soort": "Voor",
+      "zetels": 1
+     },
+     {
+      "fractie": "CDA",
+      "naam": "CDA",
+      "soort": "Voor",
+      "zetels": 18
+     },
+     {
+      "fractie": "DENK",
+      "naam": "DENK",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "Keijzer",
+      "naam": "Keijzer",
+      "soort": "Voor",
+      "zetels": 1
+     },
+     {
+      "fractie": "Groep Markuszower",
+      "naam": "Groep Markuszower",
+      "soort": "Tegen",
+      "zetels": 7
+     },
+     {
+      "fractie": "ChristenUnie",
+      "naam": "ChristenUnie",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "PvdD",
+      "naam": "PvdD",
+      "soort": "Tegen",
+      "zetels": 3
+     },
+     {
+      "fractie": "50PLUS",
+      "naam": "50PLUS",
+      "soort": "Voor",
+      "zetels": 2
+     },
+     {
+      "fractie": "JA21",
+      "naam": "JA21",
+      "soort": "Voor",
+      "zetels": 9
+     },
+     {
+      "fractie": "BBB",
+      "naam": "BBB",
+      "soort": "Voor",
+      "zetels": 3
+     }
+    ]
+   },
+   {
+    "soort": "Ingediend",
+    "tekst": "Ingediend",
+    "stemmingssoort": null,
+    "datum": "2026-11-17",
+    "stemmen": []
+   }
+  ],
+  "uitslag": "aangenomen",
+  "stemtelling": {
+   "voor": 95,
+   "tegen": 55,
+   "datum": "2026-11-24"
+  },
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "document": "2026D58688",
+  "docId": "851e972b-0f8e-416f-b1ee-74f13a206e26",
+  "bestand": "PDF",
+  "volgnummer": 194,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z25383&did=2026D58688",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z25383",
+  "ingediendBij": {
+   "Nummer": "2026A06131",
+   "Soort": "Plenair debat (tweeminutendebat)",
+   "Onderwerp": "Tweeminutendebat Kernenergie (CD 2/7)",
+   "Datum": "2026-11-17T16:15:00+01:00",
+   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A06131"
+  },
+  "vervolg": [
+   {
+    "id": "2026D67242",
+    "datum": "2026-12-16",
+    "titel": "Voortgang Verduurzaming Industrie",
+    "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28889&did=2026D67242"
+   }
+  ]
  },
  {
   "id": "88d6e902-6f56-4c3e-ab84-51f6853c3e71",
@@ -44895,7 +44902,14 @@
    "Datum": "2026-11-05T16:00:00+01:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A07995"
   },
-  "vervolg": []
+  "vervolg": [
+   {
+    "id": "2026D67242",
+    "datum": "2026-12-16",
+    "titel": "Voortgang Verduurzaming Industrie",
+    "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28889&did=2026D67242"
+   }
+  ]
  },
  {
   "id": "eac64b17-db26-491c-993e-2eae067e1f91",
@@ -46707,7 +46721,14 @@
    "Datum": "2026-11-05T16:00:00+01:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A07995"
   },
-  "vervolg": []
+  "vervolg": [
+   {
+    "id": "2026D67242",
+    "datum": "2026-12-16",
+    "titel": "Voortgang Verduurzaming Industrie",
+    "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28889&did=2026D67242"
+   }
+  ]
  },
  {
   "id": "dd86f445-ff87-406c-8f9c-7dde9130513f",
@@ -53840,7 +53861,14 @@
    "Datum": "2026-10-28T10:15:00+01:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A07455"
   },
-  "vervolg": []
+  "vervolg": [
+   {
+    "id": "2026D62460",
+    "datum": "2026-12-01",
+    "titel": "Actieagenda publiek belang internationale verbondenheid: Connect NL",
+    "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z26964&did=2026D62460"
+   }
+  ]
  },
  {
   "id": "454db316-b6d2-434d-acc8-816a90eff051",
@@ -79787,7 +79815,14 @@
    "Datum": "2026-09-09T17:55:00+02:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A03365"
   },
-  "vervolg": []
+  "vervolg": [
+   {
+    "id": "2026D67242",
+    "datum": "2026-12-16",
+    "titel": "Voortgang Verduurzaming Industrie",
+    "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28889&did=2026D67242"
+   }
+  ]
  },
  {
   "id": "420b2fd0-fa31-4cab-96ea-60968ba29620",
@@ -107650,370 +107685,6 @@
   "debatten": []
  },
  {
-  "id": "123b88ba-c25f-42ca-b9bf-1918b9e05f84",
-  "nummer": "2026Z15165",
-  "soort": "Motie",
-  "titel": "Evaluatie Schipholbeleid",
-  "onderwerp": "Motie van het lid El Abassi over zich in Europees verband inzetten voor een meer gelijk speelveld bij de belasting op vliegen ",
-  "citeertitel": null,
-  "gestartOp": "2026-06-30",
-  "vergaderjaar": "2025-2026",
-  "afgedaan": true,
-  "kabinetsappreciatie": "Oordeel Kamer",
-  "behandelstatus": null,
-  "dossiers": [
-   {
-    "nummer": 29665,
-    "toevoeging": null,
-    "titel": "Evaluatie Schipholbeleid"
-   }
-  ],
-  "indieners": [
-   {
-    "naam": "I. el Abassi",
-    "fractie": "DENK",
-    "relatie": "Indiener"
-   }
-  ],
-  "ministerie": null,
-  "besluiten": [
-   {
-    "soort": "Stemmen - aangenomen",
-    "tekst": "Aangenomen.",
-    "stemmingssoort": "Met handopsteken",
-    "datum": "2026-07-02",
-    "stemmen": [
-     {
-      "fractie": "FVD",
-      "naam": "FVD",
-      "soort": "Voor",
-      "zetels": 7
-     },
-     {
-      "fractie": "BBB",
-      "naam": "BBB",
-      "soort": "Voor",
-      "zetels": 3
-     },
-     {
-      "fractie": "Keijzer",
-      "naam": "Keijzer",
-      "soort": "Voor",
-      "zetels": 1
-     },
-     {
-      "fractie": "ChristenUnie",
-      "naam": "ChristenUnie",
-      "soort": "Voor",
-      "zetels": 3
-     },
-     {
-      "fractie": "JA21",
-      "naam": "JA21",
-      "soort": "Voor",
-      "zetels": 9
-     },
-     {
-      "fractie": "PvdD",
-      "naam": "PvdD",
-      "soort": "Tegen",
-      "zetels": 3
-     },
-     {
-      "fractie": "SGP",
-      "naam": "SGP",
-      "soort": "Voor",
-      "zetels": 3
-     },
-     {
-      "fractie": "Volt",
-      "naam": "Volt",
-      "soort": "Tegen",
-      "zetels": 1
-     },
-     {
-      "fractie": "VVD",
-      "naam": "VVD",
-      "soort": "Voor",
-      "zetels": 22
-     },
-     {
-      "fractie": "D66",
-      "naam": "D66",
-      "soort": "Voor",
-      "zetels": 26
-     },
-     {
-      "fractie": "50PLUS",
-      "naam": "50PLUS",
-      "soort": "Voor",
-      "zetels": 2
-     },
-     {
-      "fractie": "PVV",
-      "naam": "PVV",
-      "soort": "Voor",
-      "zetels": 19
-     },
-     {
-      "fractie": "CDA",
-      "naam": "CDA",
-      "soort": "Voor",
-      "zetels": 18
-     },
-     {
-      "fractie": "PRO",
-      "naam": "PRO",
-      "soort": "Tegen",
-      "zetels": 20
-     },
-     {
-      "fractie": "DENK",
-      "naam": "DENK",
-      "soort": "Voor",
-      "zetels": 3
-     },
-     {
-      "fractie": "Groep Markuszower",
-      "naam": "Groep Markuszower",
-      "soort": "Tegen",
-      "zetels": 7
-     },
-     {
-      "fractie": "SP",
-      "naam": "SP",
-      "soort": "Tegen",
-      "zetels": 3
-     }
-    ]
-   },
-   {
-    "soort": "Ingediend",
-    "tekst": "Ingediend",
-    "stemmingssoort": null,
-    "datum": "2026-06-30",
-    "stemmen": []
-   }
-  ],
-  "uitslag": "aangenomen",
-  "stemtelling": {
-   "voor": 116,
-   "tegen": 34,
-   "datum": "2026-07-02"
-  },
-  "sectoren": [
-   "ruimte-mobiliteit"
-  ],
-  "document": "2026D34038",
-  "docId": "2c37358c-32c1-407a-b95d-6461673528ce",
-  "bestand": "PDF",
-  "volgnummer": 610,
-  "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z15165&did=2026D34038",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z15165",
-  "ingediendBij": {
-   "Nummer": "2026A04324",
-   "Soort": "Plenair debat (tweeminutendebat)",
-   "Onderwerp": "Tweeminutendebat Schiphol (CD 19/5 en 26/5)",
-   "Datum": "2026-06-30T21:30:00+02:00",
-   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A04324"
-  },
-  "vervolg": [
-   {
-    "id": "2026D48774",
-    "datum": "2026-10-05",
-    "titel": "Verzamelbrief Luchtvaart",
-    "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z21128&did=2026D48774"
-   }
-  ]
- },
- {
-  "id": "60ae45d5-b95f-48f3-abf1-3c87831b8f19",
-  "nummer": "2026Z15180",
-  "soort": "Motie",
-  "titel": "Evaluatie Schipholbeleid",
-  "onderwerp": "Motie van het lid Köse c.s. over onderzoeken hoe de productie van en vraag naar e-kerosine in Nederland op gang gebracht kan worden ",
-  "citeertitel": null,
-  "gestartOp": "2026-06-30",
-  "vergaderjaar": "2025-2026",
-  "afgedaan": true,
-  "kabinetsappreciatie": "Oordeel Kamer",
-  "behandelstatus": null,
-  "dossiers": [
-   {
-    "nummer": 29665,
-    "toevoeging": null,
-    "titel": "Evaluatie Schipholbeleid"
-   }
-  ],
-  "indieners": [
-   {
-    "naam": "J.M. Zwinkels",
-    "fractie": "CDA",
-    "relatie": "Medeindiener"
-   },
-   {
-    "naam": "U.I. Köse",
-    "fractie": "D66",
-    "relatie": "Indiener"
-   },
-   {
-    "naam": "P.C. (Peter) de Groot",
-    "fractie": "VVD",
-    "relatie": "Medeindiener"
-   }
-  ],
-  "ministerie": null,
-  "besluiten": [
-   {
-    "soort": "Ingediend",
-    "tekst": "Ingediend",
-    "stemmingssoort": null,
-    "datum": "2026-06-30",
-    "stemmen": []
-   },
-   {
-    "soort": "Stemmen - aangenomen",
-    "tekst": "Aangenomen.",
-    "stemmingssoort": "Met handopsteken",
-    "datum": "2026-07-02",
-    "stemmen": [
-     {
-      "fractie": "Volt",
-      "naam": "Volt",
-      "soort": "Voor",
-      "zetels": 1
-     },
-     {
-      "fractie": "50PLUS",
-      "naam": "50PLUS",
-      "soort": "Voor",
-      "zetels": 2
-     },
-     {
-      "fractie": "PvdD",
-      "naam": "PvdD",
-      "soort": "Tegen",
-      "zetels": 3
-     },
-     {
-      "fractie": "Keijzer",
-      "naam": "Keijzer",
-      "soort": "Voor",
-      "zetels": 1
-     },
-     {
-      "fractie": "Groep Markuszower",
-      "naam": "Groep Markuszower",
-      "soort": "Tegen",
-      "zetels": 7
-     },
-     {
-      "fractie": "JA21",
-      "naam": "JA21",
-      "soort": "Voor",
-      "zetels": 9
-     },
-     {
-      "fractie": "D66",
-      "naam": "D66",
-      "soort": "Voor",
-      "zetels": 26
-     },
-     {
-      "fractie": "PRO",
-      "naam": "PRO",
-      "soort": "Voor",
-      "zetels": 20
-     },
-     {
-      "fractie": "SGP",
-      "naam": "SGP",
-      "soort": "Voor",
-      "zetels": 3
-     },
-     {
-      "fractie": "DENK",
-      "naam": "DENK",
-      "soort": "Voor",
-      "zetels": 3
-     },
-     {
-      "fractie": "SP",
-      "naam": "SP",
-      "soort": "Voor",
-      "zetels": 3
-     },
-     {
-      "fractie": "PVV",
-      "naam": "PVV",
-      "soort": "Voor",
-      "zetels": 19
-     },
-     {
-      "fractie": "CDA",
-      "naam": "CDA",
-      "soort": "Voor",
-      "zetels": 18
-     },
-     {
-      "fractie": "BBB",
-      "naam": "BBB",
-      "soort": "Voor",
-      "zetels": 3
-     },
-     {
-      "fractie": "FVD",
-      "naam": "FVD",
-      "soort": "Tegen",
-      "zetels": 7
-     },
-     {
-      "fractie": "VVD",
-      "naam": "VVD",
-      "soort": "Voor",
-      "zetels": 22
-     },
-     {
-      "fractie": "ChristenUnie",
-      "naam": "ChristenUnie",
-      "soort": "Voor",
-      "zetels": 3
-     }
-    ]
-   }
-  ],
-  "uitslag": "aangenomen",
-  "stemtelling": {
-   "voor": 133,
-   "tegen": 17,
-   "datum": "2026-07-02"
-  },
-  "sectoren": [
-   "ruimte-mobiliteit"
-  ],
-  "document": "2026D34051",
-  "docId": "c293de76-3e88-46fd-a671-73464c84ce10",
-  "bestand": "PDF",
-  "volgnummer": 623,
-  "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z15180&did=2026D34051",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z15180",
-  "ingediendBij": {
-   "Nummer": "2026A04324",
-   "Soort": "Plenair debat (tweeminutendebat)",
-   "Onderwerp": "Tweeminutendebat Schiphol (CD 19/5 en 26/5)",
-   "Datum": "2026-06-30T21:30:00+02:00",
-   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A04324"
-  },
-  "vervolg": [
-   {
-    "id": "2026D56295",
-    "datum": "2026-11-06",
-    "titel": "Aanpak verduurzaming luchtvaart",
-    "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z24364&did=2026D56295"
-   }
-  ]
- },
- {
   "id": "ec219435-cd3c-46ff-9cc2-096e41cb92b6",
   "nummer": "2026Z15185",
   "soort": "Motie",
@@ -108597,6 +108268,189 @@
   }
  },
  {
+  "id": "123b88ba-c25f-42ca-b9bf-1918b9e05f84",
+  "nummer": "2026Z15165",
+  "soort": "Motie",
+  "titel": "Evaluatie Schipholbeleid",
+  "onderwerp": "Motie van het lid El Abassi over zich in Europees verband inzetten voor een meer gelijk speelveld bij de belasting op vliegen ",
+  "citeertitel": null,
+  "gestartOp": "2026-06-30",
+  "vergaderjaar": "2025-2026",
+  "afgedaan": true,
+  "kabinetsappreciatie": "Oordeel Kamer",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 29665,
+    "toevoeging": null,
+    "titel": "Evaluatie Schipholbeleid"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "I. el Abassi",
+    "fractie": "DENK",
+    "relatie": "Indiener"
+   }
+  ],
+  "ministerie": null,
+  "besluiten": [
+   {
+    "soort": "Stemmen - aangenomen",
+    "tekst": "Aangenomen.",
+    "stemmingssoort": "Met handopsteken",
+    "datum": "2026-07-02",
+    "stemmen": [
+     {
+      "fractie": "FVD",
+      "naam": "FVD",
+      "soort": "Voor",
+      "zetels": 7
+     },
+     {
+      "fractie": "BBB",
+      "naam": "BBB",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "Keijzer",
+      "naam": "Keijzer",
+      "soort": "Voor",
+      "zetels": 1
+     },
+     {
+      "fractie": "ChristenUnie",
+      "naam": "ChristenUnie",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "JA21",
+      "naam": "JA21",
+      "soort": "Voor",
+      "zetels": 9
+     },
+     {
+      "fractie": "PvdD",
+      "naam": "PvdD",
+      "soort": "Tegen",
+      "zetels": 3
+     },
+     {
+      "fractie": "SGP",
+      "naam": "SGP",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "Volt",
+      "naam": "Volt",
+      "soort": "Tegen",
+      "zetels": 1
+     },
+     {
+      "fractie": "VVD",
+      "naam": "VVD",
+      "soort": "Voor",
+      "zetels": 22
+     },
+     {
+      "fractie": "D66",
+      "naam": "D66",
+      "soort": "Voor",
+      "zetels": 26
+     },
+     {
+      "fractie": "50PLUS",
+      "naam": "50PLUS",
+      "soort": "Voor",
+      "zetels": 2
+     },
+     {
+      "fractie": "PVV",
+      "naam": "PVV",
+      "soort": "Voor",
+      "zetels": 19
+     },
+     {
+      "fractie": "CDA",
+      "naam": "CDA",
+      "soort": "Voor",
+      "zetels": 18
+     },
+     {
+      "fractie": "PRO",
+      "naam": "PRO",
+      "soort": "Tegen",
+      "zetels": 20
+     },
+     {
+      "fractie": "DENK",
+      "naam": "DENK",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "Groep Markuszower",
+      "naam": "Groep Markuszower",
+      "soort": "Tegen",
+      "zetels": 7
+     },
+     {
+      "fractie": "SP",
+      "naam": "SP",
+      "soort": "Tegen",
+      "zetels": 3
+     }
+    ]
+   },
+   {
+    "soort": "Ingediend",
+    "tekst": "Ingediend",
+    "stemmingssoort": null,
+    "datum": "2026-06-30",
+    "stemmen": []
+   }
+  ],
+  "uitslag": "aangenomen",
+  "stemtelling": {
+   "voor": 116,
+   "tegen": 34,
+   "datum": "2026-07-02"
+  },
+  "sectoren": [
+   "ruimte-mobiliteit"
+  ],
+  "document": "2026D34038",
+  "docId": "2c37358c-32c1-407a-b95d-6461673528ce",
+  "bestand": "PDF",
+  "volgnummer": 610,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z15165&did=2026D34038",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z15165",
+  "ingediendBij": {
+   "Nummer": "2026A04324",
+   "Soort": "Plenair debat (tweeminutendebat)",
+   "Onderwerp": "Tweeminutendebat Schiphol (CD 19/5 en 26/5)",
+   "Datum": "2026-06-30T21:30:00+02:00",
+   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A04324"
+  },
+  "vervolg": [
+   {
+    "id": "2026D48774",
+    "datum": "2026-10-05",
+    "titel": "Verzamelbrief Luchtvaart",
+    "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z21128&did=2026D48774"
+   },
+   {
+    "id": "2026D62460",
+    "datum": "2026-12-01",
+    "titel": "Actieagenda publiek belang internationale verbondenheid: Connect NL",
+    "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z26964&did=2026D62460"
+   }
+  ]
+ },
+ {
   "id": "9e496fe5-df11-4626-969f-230fa79d113b",
   "nummer": "2026Z15177",
   "soort": "Motie",
@@ -109161,6 +109015,199 @@
    "Datum": "2026-06-30T21:30:00+02:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A04324"
   }
+ },
+ {
+  "id": "60ae45d5-b95f-48f3-abf1-3c87831b8f19",
+  "nummer": "2026Z15180",
+  "soort": "Motie",
+  "titel": "Evaluatie Schipholbeleid",
+  "onderwerp": "Motie van het lid Köse c.s. over onderzoeken hoe de productie van en vraag naar e-kerosine in Nederland op gang gebracht kan worden ",
+  "citeertitel": null,
+  "gestartOp": "2026-06-30",
+  "vergaderjaar": "2025-2026",
+  "afgedaan": true,
+  "kabinetsappreciatie": "Oordeel Kamer",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 29665,
+    "toevoeging": null,
+    "titel": "Evaluatie Schipholbeleid"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "J.M. Zwinkels",
+    "fractie": "CDA",
+    "relatie": "Medeindiener"
+   },
+   {
+    "naam": "U.I. Köse",
+    "fractie": "D66",
+    "relatie": "Indiener"
+   },
+   {
+    "naam": "P.C. (Peter) de Groot",
+    "fractie": "VVD",
+    "relatie": "Medeindiener"
+   }
+  ],
+  "ministerie": null,
+  "besluiten": [
+   {
+    "soort": "Ingediend",
+    "tekst": "Ingediend",
+    "stemmingssoort": null,
+    "datum": "2026-06-30",
+    "stemmen": []
+   },
+   {
+    "soort": "Stemmen - aangenomen",
+    "tekst": "Aangenomen.",
+    "stemmingssoort": "Met handopsteken",
+    "datum": "2026-07-02",
+    "stemmen": [
+     {
+      "fractie": "Volt",
+      "naam": "Volt",
+      "soort": "Voor",
+      "zetels": 1
+     },
+     {
+      "fractie": "50PLUS",
+      "naam": "50PLUS",
+      "soort": "Voor",
+      "zetels": 2
+     },
+     {
+      "fractie": "PvdD",
+      "naam": "PvdD",
+      "soort": "Tegen",
+      "zetels": 3
+     },
+     {
+      "fractie": "Keijzer",
+      "naam": "Keijzer",
+      "soort": "Voor",
+      "zetels": 1
+     },
+     {
+      "fractie": "Groep Markuszower",
+      "naam": "Groep Markuszower",
+      "soort": "Tegen",
+      "zetels": 7
+     },
+     {
+      "fractie": "JA21",
+      "naam": "JA21",
+      "soort": "Voor",
+      "zetels": 9
+     },
+     {
+      "fractie": "D66",
+      "naam": "D66",
+      "soort": "Voor",
+      "zetels": 26
+     },
+     {
+      "fractie": "PRO",
+      "naam": "PRO",
+      "soort": "Voor",
+      "zetels": 20
+     },
+     {
+      "fractie": "SGP",
+      "naam": "SGP",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "DENK",
+      "naam": "DENK",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "SP",
+      "naam": "SP",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "PVV",
+      "naam": "PVV",
+      "soort": "Voor",
+      "zetels": 19
+     },
+     {
+      "fractie": "CDA",
+      "naam": "CDA",
+      "soort": "Voor",
+      "zetels": 18
+     },
+     {
+      "fractie": "BBB",
+      "naam": "BBB",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "FVD",
+      "naam": "FVD",
+      "soort": "Tegen",
+      "zetels": 7
+     },
+     {
+      "fractie": "VVD",
+      "naam": "VVD",
+      "soort": "Voor",
+      "zetels": 22
+     },
+     {
+      "fractie": "ChristenUnie",
+      "naam": "ChristenUnie",
+      "soort": "Voor",
+      "zetels": 3
+     }
+    ]
+   }
+  ],
+  "uitslag": "aangenomen",
+  "stemtelling": {
+   "voor": 133,
+   "tegen": 17,
+   "datum": "2026-07-02"
+  },
+  "sectoren": [
+   "ruimte-mobiliteit"
+  ],
+  "document": "2026D34051",
+  "docId": "c293de76-3e88-46fd-a671-73464c84ce10",
+  "bestand": "PDF",
+  "volgnummer": 623,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z15180&did=2026D34051",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z15180",
+  "ingediendBij": {
+   "Nummer": "2026A04324",
+   "Soort": "Plenair debat (tweeminutendebat)",
+   "Onderwerp": "Tweeminutendebat Schiphol (CD 19/5 en 26/5)",
+   "Datum": "2026-06-30T21:30:00+02:00",
+   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A04324"
+  },
+  "vervolg": [
+   {
+    "id": "2026D56295",
+    "datum": "2026-11-06",
+    "titel": "Aanpak verduurzaming luchtvaart",
+    "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z24364&did=2026D56295"
+   },
+   {
+    "id": "2026D62460",
+    "datum": "2026-12-01",
+    "titel": "Actieagenda publiek belang internationale verbondenheid: Connect NL",
+    "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z26964&did=2026D62460"
+   }
+  ]
  },
  {
   "id": "4629b15f-8c7f-4d5b-a303-4f93605ddf76",
@@ -110195,176 +110242,6 @@
    "Datum": "2026-06-30T21:30:00+02:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A04324"
   }
- },
- {
-  "id": "f2321d2b-a5b8-46f6-9106-af6222e8491b",
-  "nummer": "2026Z15175",
-  "soort": "Motie",
-  "titel": "Evaluatie Schipholbeleid",
-  "onderwerp": "Motie van het lid Graus over zorgdragen voor een gelijk speelveld binnen de luchtvaart ",
-  "citeertitel": null,
-  "gestartOp": "2026-06-30",
-  "vergaderjaar": "2025-2026",
-  "afgedaan": true,
-  "kabinetsappreciatie": "Oordeel Kamer",
-  "behandelstatus": null,
-  "dossiers": [
-   {
-    "nummer": 29665,
-    "toevoeging": null,
-    "titel": "Evaluatie Schipholbeleid"
-   }
-  ],
-  "indieners": [
-   {
-    "naam": "D.J.G. Graus",
-    "fractie": "PVV",
-    "relatie": "Indiener"
-   }
-  ],
-  "ministerie": null,
-  "besluiten": [
-   {
-    "soort": "Ingediend",
-    "tekst": "Ingediend",
-    "stemmingssoort": null,
-    "datum": "2026-06-30",
-    "stemmen": []
-   },
-   {
-    "soort": "Stemmen - aangenomen",
-    "tekst": "Aangenomen.",
-    "stemmingssoort": "Met handopsteken",
-    "datum": "2026-07-02",
-    "stemmen": [
-     {
-      "fractie": "Groep Markuszower",
-      "naam": "Groep Markuszower",
-      "soort": "Voor",
-      "zetels": 7
-     },
-     {
-      "fractie": "PvdD",
-      "naam": "PvdD",
-      "soort": "Tegen",
-      "zetels": 3
-     },
-     {
-      "fractie": "ChristenUnie",
-      "naam": "ChristenUnie",
-      "soort": "Tegen",
-      "zetels": 3
-     },
-     {
-      "fractie": "PRO",
-      "naam": "PRO",
-      "soort": "Tegen",
-      "zetels": 20
-     },
-     {
-      "fractie": "VVD",
-      "naam": "VVD",
-      "soort": "Voor",
-      "zetels": 22
-     },
-     {
-      "fractie": "FVD",
-      "naam": "FVD",
-      "soort": "Voor",
-      "zetels": 7
-     },
-     {
-      "fractie": "PVV",
-      "naam": "PVV",
-      "soort": "Voor",
-      "zetels": 19
-     },
-     {
-      "fractie": "BBB",
-      "naam": "BBB",
-      "soort": "Voor",
-      "zetels": 3
-     },
-     {
-      "fractie": "Keijzer",
-      "naam": "Keijzer",
-      "soort": "Voor",
-      "zetels": 1
-     },
-     {
-      "fractie": "SGP",
-      "naam": "SGP",
-      "soort": "Voor",
-      "zetels": 3
-     },
-     {
-      "fractie": "CDA",
-      "naam": "CDA",
-      "soort": "Voor",
-      "zetels": 18
-     },
-     {
-      "fractie": "Volt",
-      "naam": "Volt",
-      "soort": "Tegen",
-      "zetels": 1
-     },
-     {
-      "fractie": "DENK",
-      "naam": "DENK",
-      "soort": "Voor",
-      "zetels": 3
-     },
-     {
-      "fractie": "SP",
-      "naam": "SP",
-      "soort": "Tegen",
-      "zetels": 3
-     },
-     {
-      "fractie": "50PLUS",
-      "naam": "50PLUS",
-      "soort": "Voor",
-      "zetels": 2
-     },
-     {
-      "fractie": "D66",
-      "naam": "D66",
-      "soort": "Voor",
-      "zetels": 26
-     },
-     {
-      "fractie": "JA21",
-      "naam": "JA21",
-      "soort": "Voor",
-      "zetels": 9
-     }
-    ]
-   }
-  ],
-  "uitslag": "aangenomen",
-  "stemtelling": {
-   "voor": 120,
-   "tegen": 30,
-   "datum": "2026-07-02"
-  },
-  "sectoren": [
-   "ruimte-mobiliteit"
-  ],
-  "document": "2026D34046",
-  "docId": "d57a3c0c-be22-4a2a-9397-04c7b13c6048",
-  "bestand": "PDF",
-  "volgnummer": 618,
-  "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z15175&did=2026D34046",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z15175",
-  "ingediendBij": {
-   "Nummer": "2026A04324",
-   "Soort": "Plenair debat (tweeminutendebat)",
-   "Onderwerp": "Tweeminutendebat Schiphol (CD 19/5 en 26/5)",
-   "Datum": "2026-06-30T21:30:00+02:00",
-   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A04324"
-  },
-  "vervolg": []
  },
  {
   "id": "a0ca2a2b-14b1-4277-b4b2-9195a44102a1",
@@ -111437,6 +111314,183 @@
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A04324"
   },
   "vervolg": []
+ },
+ {
+  "id": "f2321d2b-a5b8-46f6-9106-af6222e8491b",
+  "nummer": "2026Z15175",
+  "soort": "Motie",
+  "titel": "Evaluatie Schipholbeleid",
+  "onderwerp": "Motie van het lid Graus over zorgdragen voor een gelijk speelveld binnen de luchtvaart ",
+  "citeertitel": null,
+  "gestartOp": "2026-06-30",
+  "vergaderjaar": "2025-2026",
+  "afgedaan": true,
+  "kabinetsappreciatie": "Oordeel Kamer",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 29665,
+    "toevoeging": null,
+    "titel": "Evaluatie Schipholbeleid"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "D.J.G. Graus",
+    "fractie": "PVV",
+    "relatie": "Indiener"
+   }
+  ],
+  "ministerie": null,
+  "besluiten": [
+   {
+    "soort": "Ingediend",
+    "tekst": "Ingediend",
+    "stemmingssoort": null,
+    "datum": "2026-06-30",
+    "stemmen": []
+   },
+   {
+    "soort": "Stemmen - aangenomen",
+    "tekst": "Aangenomen.",
+    "stemmingssoort": "Met handopsteken",
+    "datum": "2026-07-02",
+    "stemmen": [
+     {
+      "fractie": "Groep Markuszower",
+      "naam": "Groep Markuszower",
+      "soort": "Voor",
+      "zetels": 7
+     },
+     {
+      "fractie": "PvdD",
+      "naam": "PvdD",
+      "soort": "Tegen",
+      "zetels": 3
+     },
+     {
+      "fractie": "ChristenUnie",
+      "naam": "ChristenUnie",
+      "soort": "Tegen",
+      "zetels": 3
+     },
+     {
+      "fractie": "PRO",
+      "naam": "PRO",
+      "soort": "Tegen",
+      "zetels": 20
+     },
+     {
+      "fractie": "VVD",
+      "naam": "VVD",
+      "soort": "Voor",
+      "zetels": 22
+     },
+     {
+      "fractie": "FVD",
+      "naam": "FVD",
+      "soort": "Voor",
+      "zetels": 7
+     },
+     {
+      "fractie": "PVV",
+      "naam": "PVV",
+      "soort": "Voor",
+      "zetels": 19
+     },
+     {
+      "fractie": "BBB",
+      "naam": "BBB",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "Keijzer",
+      "naam": "Keijzer",
+      "soort": "Voor",
+      "zetels": 1
+     },
+     {
+      "fractie": "SGP",
+      "naam": "SGP",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "CDA",
+      "naam": "CDA",
+      "soort": "Voor",
+      "zetels": 18
+     },
+     {
+      "fractie": "Volt",
+      "naam": "Volt",
+      "soort": "Tegen",
+      "zetels": 1
+     },
+     {
+      "fractie": "DENK",
+      "naam": "DENK",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "SP",
+      "naam": "SP",
+      "soort": "Tegen",
+      "zetels": 3
+     },
+     {
+      "fractie": "50PLUS",
+      "naam": "50PLUS",
+      "soort": "Voor",
+      "zetels": 2
+     },
+     {
+      "fractie": "D66",
+      "naam": "D66",
+      "soort": "Voor",
+      "zetels": 26
+     },
+     {
+      "fractie": "JA21",
+      "naam": "JA21",
+      "soort": "Voor",
+      "zetels": 9
+     }
+    ]
+   }
+  ],
+  "uitslag": "aangenomen",
+  "stemtelling": {
+   "voor": 120,
+   "tegen": 30,
+   "datum": "2026-07-02"
+  },
+  "sectoren": [
+   "ruimte-mobiliteit"
+  ],
+  "document": "2026D34046",
+  "docId": "d57a3c0c-be22-4a2a-9397-04c7b13c6048",
+  "bestand": "PDF",
+  "volgnummer": 618,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z15175&did=2026D34046",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z15175",
+  "ingediendBij": {
+   "Nummer": "2026A04324",
+   "Soort": "Plenair debat (tweeminutendebat)",
+   "Onderwerp": "Tweeminutendebat Schiphol (CD 19/5 en 26/5)",
+   "Datum": "2026-06-30T21:30:00+02:00",
+   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A04324"
+  },
+  "vervolg": [
+   {
+    "id": "2026D62460",
+    "datum": "2026-12-01",
+    "titel": "Actieagenda publiek belang internationale verbondenheid: Connect NL",
+    "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z26964&did=2026D62460"
+   }
+  ]
  },
  {
   "id": "11a2b6f4-be30-4bb1-99d3-c9495d620495",
@@ -139050,7 +139104,14 @@
    "Datum": "2026-06-03T20:50:00+02:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A01875"
   },
-  "vervolg": []
+  "vervolg": [
+   {
+    "id": "2026D67242",
+    "datum": "2026-12-16",
+    "titel": "Voortgang Verduurzaming Industrie",
+    "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28889&did=2026D67242"
+   }
+  ]
  },
  {
   "id": "6d390e67-e18c-4719-b90d-1dbdf147d7c6",
@@ -177842,7 +177903,14 @@
    "Datum": "2026-04-07T17:20:00+02:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2025A07367"
   },
-  "vervolg": []
+  "vervolg": [
+   {
+    "id": "2026D67242",
+    "datum": "2026-12-16",
+    "titel": "Voortgang Verduurzaming Industrie",
+    "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28889&did=2026D67242"
+   }
+  ]
  },
  {
   "id": "d3fce98d-769e-46e8-902c-48fb22115e04",
