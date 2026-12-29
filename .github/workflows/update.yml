@@ -20,16 +20,16 @@ jobs:
   update:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           ref: main # een run die moest wachten begint bij de nieuwste stand
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - name: pypdf (tekst van nieuwe moties uit het pdf-bestand)
         run: pip install pypdf
       # de antwoorden van de vorige run (pipeline/bron.py): na de eerste run van de dag haalt fetch_tk.py alleen de wijzigingen op
-      - uses: actions/cache@v4
+      - uses: actions/cache@v5
         with:
           path: .cache/odata
           key: odata-${{ github.run_id }}

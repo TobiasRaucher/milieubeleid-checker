@@ -20,12 +20,12 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           ref: main
           fetch-depth: 0       # geschiedenis voor de vergelijking met gisteren
           filter: blob:none    # zonder alle oude bestanden
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - name: pypdf (voor verzoektest.py)

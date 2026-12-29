@@ -179,7 +179,7 @@ const extra = [
   ["beste treffers: drie, niet bij een naam", () => { const b = (q) => { const r = z.zoek(q); return Z.beste(r, r.resultaten).length; }; return b("klimaatwet") === 3 && b("kops") === 0 && Z.beste({}, [1, 2, 3, 4, 5]).length === 0; }],
   ["onderwerpen bij een zoekvraag", () => [["pfas", "Chemische stoffen"], ["windmolens", "Wind en zon"], ["stikstof", "Stikstof"], ["kops", undefined], ["de", undefined]].every(([q, l]) => Z.onderwerpenBij(q, D.T)[0]?.label === l)],
   ["zaaknummer -> die motie", () => { const m = D.zaken.find((x) => x.soort === "Motie"); const r = z.zoek(m.nummer.toLowerCase()).resultaten[0]; return r?.exact && r.doc.id === "zaak:" + m.nummer; }],
-  ["documentnummer -> dat stuk", () => { const x = D.stukken[0]; const r = z.zoek(x.id).resultaten[0]; return r?.exact && r.doc.id === "stuk:" + x.id; }],
+  ["documentnummer -> dat stuk", () => { const x = D.stukken.find((s) => !s.kamer); const r = z.zoek(x.id).resultaten[0]; return r?.exact && r.doc.id === "stuk:" + x.id; }],
   ["kernenergie: titeltreffers bovenaan", () => z.zoek("kernenergie").resultaten.slice(0, 10).filter((r) => r.inTitel).length >= 8],
 ];
 for (const [naam, f] of extra) {
