@@ -48237,7 +48237,14 @@
    "Datum": "2026-11-05T16:00:00+01:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A07995"
   },
-  "vervolg": []
+  "vervolg": [
+   {
+    "id": "2026D68054",
+    "datum": "2026-12-18",
+    "titel": "Voortgang beleidsprogramma Circulair Textiel 2025–2030",
+    "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z29170&did=2026D68054"
+   }
+  ]
  },
  {
   "id": "6b5123c1-287a-4ca2-882b-d387ad5a9beb",
@@ -49087,7 +49094,14 @@
    "Datum": "2026-11-05T16:00:00+01:00",
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A07995"
   },
-  "vervolg": []
+  "vervolg": [
+   {
+    "id": "2026D68054",
+    "datum": "2026-12-18",
+    "titel": "Voortgang beleidsprogramma Circulair Textiel 2025–2030",
+    "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z29170&did=2026D68054"
+   }
+  ]
  },
  {
   "id": "6ad605c3-5a27-4cd3-9ec9-fd0962824cee",
@@ -107747,188 +107761,6 @@
   }
  },
  {
-  "id": "e0c17db6-cf0a-417d-af54-9a6886177b91",
-  "nummer": "2026Z15182",
-  "soort": "Motie",
-  "titel": "Evaluatie Schipholbeleid",
-  "onderwerp": "Motie van de leden Köse en Kostić over in samenwerking met provincies en gemeenten een plan ontwikkelen voor een netwerk van meetpunten rondom Schiphol ",
-  "citeertitel": null,
-  "gestartOp": "2026-06-30",
-  "vergaderjaar": "2025-2026",
-  "afgedaan": true,
-  "kabinetsappreciatie": "Oordeel Kamer",
-  "behandelstatus": null,
-  "dossiers": [
-   {
-    "nummer": 29665,
-    "toevoeging": null,
-    "titel": "Evaluatie Schipholbeleid"
-   }
-  ],
-  "indieners": [
-   {
-    "naam": "I. Kostić",
-    "fractie": "PvdD",
-    "relatie": "Medeindiener"
-   },
-   {
-    "naam": "U.I. Köse",
-    "fractie": "D66",
-    "relatie": "Indiener"
-   }
-  ],
-  "ministerie": null,
-  "besluiten": [
-   {
-    "soort": "Ingediend",
-    "tekst": "Ingediend",
-    "stemmingssoort": null,
-    "datum": "2026-06-30",
-    "stemmen": []
-   },
-   {
-    "soort": "Stemmen - aangenomen",
-    "tekst": "Aangenomen.",
-    "stemmingssoort": "Met handopsteken",
-    "datum": "2026-07-02",
-    "stemmen": [
-     {
-      "fractie": "Groep Markuszower",
-      "naam": "Groep Markuszower",
-      "soort": "Tegen",
-      "zetels": 7
-     },
-     {
-      "fractie": "FVD",
-      "naam": "FVD",
-      "soort": "Tegen",
-      "zetels": 7
-     },
-     {
-      "fractie": "JA21",
-      "naam": "JA21",
-      "soort": "Voor",
-      "zetels": 9
-     },
-     {
-      "fractie": "CDA",
-      "naam": "CDA",
-      "soort": "Voor",
-      "zetels": 18
-     },
-     {
-      "fractie": "BBB",
-      "naam": "BBB",
-      "soort": "Tegen",
-      "zetels": 3
-     },
-     {
-      "fractie": "Keijzer",
-      "naam": "Keijzer",
-      "soort": "Tegen",
-      "zetels": 1
-     },
-     {
-      "fractie": "VVD",
-      "naam": "VVD",
-      "soort": "Voor",
-      "zetels": 22
-     },
-     {
-      "fractie": "50PLUS",
-      "naam": "50PLUS",
-      "soort": "Voor",
-      "zetels": 2
-     },
-     {
-      "fractie": "D66",
-      "naam": "D66",
-      "soort": "Voor",
-      "zetels": 26
-     },
-     {
-      "fractie": "DENK",
-      "naam": "DENK",
-      "soort": "Tegen",
-      "zetels": 3
-     },
-     {
-      "fractie": "ChristenUnie",
-      "naam": "ChristenUnie",
-      "soort": "Voor",
-      "zetels": 3
-     },
-     {
-      "fractie": "PvdD",
-      "naam": "PvdD",
-      "soort": "Voor",
-      "zetels": 3
-     },
-     {
-      "fractie": "PRO",
-      "naam": "PRO",
-      "soort": "Voor",
-      "zetels": 20
-     },
-     {
-      "fractie": "SGP",
-      "naam": "SGP",
-      "soort": "Voor",
-      "zetels": 3
-     },
-     {
-      "fractie": "Volt",
-      "naam": "Volt",
-      "soort": "Voor",
-      "zetels": 1
-     },
-     {
-      "fractie": "SP",
-      "naam": "SP",
-      "soort": "Voor",
-      "zetels": 3
-     },
-     {
-      "fractie": "PVV",
-      "naam": "PVV",
-      "soort": "Tegen",
-      "zetels": 19
-     }
-    ]
-   }
-  ],
-  "uitslag": "aangenomen",
-  "stemtelling": {
-   "voor": 110,
-   "tegen": 40,
-   "datum": "2026-07-02"
-  },
-  "sectoren": [
-   "ruimte-mobiliteit"
-  ],
-  "document": "2026D34053",
-  "docId": "79d70c6e-ff6a-45d5-997b-b8d7421d9ad7",
-  "bestand": "PDF",
-  "volgnummer": 625,
-  "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z15182&did=2026D34053",
-  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z15182",
-  "ingediendBij": {
-   "Nummer": "2026A04324",
-   "Soort": "Plenair debat (tweeminutendebat)",
-   "Onderwerp": "Tweeminutendebat Schiphol (CD 19/5 en 26/5)",
-   "Datum": "2026-06-30T21:30:00+02:00",
-   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A04324"
-  },
-  "vervolg": [
-   {
-    "id": "2026D48774",
-    "datum": "2026-10-05",
-    "titel": "Verzamelbrief Luchtvaart",
-    "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z21128&did=2026D48774"
-   }
-  ]
- },
- {
   "id": "ced8e20c-7e43-4a4b-8c6b-105f076466a7",
   "nummer": "2026Z15174",
   "soort": "Motie",
@@ -110594,6 +110426,194 @@
    "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A04792"
   },
   "vervolg": []
+ },
+ {
+  "id": "e0c17db6-cf0a-417d-af54-9a6886177b91",
+  "nummer": "2026Z15182",
+  "soort": "Motie",
+  "titel": "Evaluatie Schipholbeleid",
+  "onderwerp": "Motie van de leden Köse en Kostić over in samenwerking met provincies en gemeenten een plan ontwikkelen voor een netwerk van meetpunten rondom Schiphol ",
+  "citeertitel": null,
+  "gestartOp": "2026-06-30",
+  "vergaderjaar": "2025-2026",
+  "afgedaan": true,
+  "kabinetsappreciatie": "Oordeel Kamer",
+  "behandelstatus": null,
+  "dossiers": [
+   {
+    "nummer": 29665,
+    "toevoeging": null,
+    "titel": "Evaluatie Schipholbeleid"
+   }
+  ],
+  "indieners": [
+   {
+    "naam": "I. Kostić",
+    "fractie": "PvdD",
+    "relatie": "Medeindiener"
+   },
+   {
+    "naam": "U.I. Köse",
+    "fractie": "D66",
+    "relatie": "Indiener"
+   }
+  ],
+  "ministerie": null,
+  "besluiten": [
+   {
+    "soort": "Ingediend",
+    "tekst": "Ingediend",
+    "stemmingssoort": null,
+    "datum": "2026-06-30",
+    "stemmen": []
+   },
+   {
+    "soort": "Stemmen - aangenomen",
+    "tekst": "Aangenomen.",
+    "stemmingssoort": "Met handopsteken",
+    "datum": "2026-07-02",
+    "stemmen": [
+     {
+      "fractie": "Groep Markuszower",
+      "naam": "Groep Markuszower",
+      "soort": "Tegen",
+      "zetels": 7
+     },
+     {
+      "fractie": "FVD",
+      "naam": "FVD",
+      "soort": "Tegen",
+      "zetels": 7
+     },
+     {
+      "fractie": "JA21",
+      "naam": "JA21",
+      "soort": "Voor",
+      "zetels": 9
+     },
+     {
+      "fractie": "CDA",
+      "naam": "CDA",
+      "soort": "Voor",
+      "zetels": 18
+     },
+     {
+      "fractie": "BBB",
+      "naam": "BBB",
+      "soort": "Tegen",
+      "zetels": 3
+     },
+     {
+      "fractie": "Keijzer",
+      "naam": "Keijzer",
+      "soort": "Tegen",
+      "zetels": 1
+     },
+     {
+      "fractie": "VVD",
+      "naam": "VVD",
+      "soort": "Voor",
+      "zetels": 22
+     },
+     {
+      "fractie": "50PLUS",
+      "naam": "50PLUS",
+      "soort": "Voor",
+      "zetels": 2
+     },
+     {
+      "fractie": "D66",
+      "naam": "D66",
+      "soort": "Voor",
+      "zetels": 26
+     },
+     {
+      "fractie": "DENK",
+      "naam": "DENK",
+      "soort": "Tegen",
+      "zetels": 3
+     },
+     {
+      "fractie": "ChristenUnie",
+      "naam": "ChristenUnie",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "PvdD",
+      "naam": "PvdD",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "PRO",
+      "naam": "PRO",
+      "soort": "Voor",
+      "zetels": 20
+     },
+     {
+      "fractie": "SGP",
+      "naam": "SGP",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "Volt",
+      "naam": "Volt",
+      "soort": "Voor",
+      "zetels": 1
+     },
+     {
+      "fractie": "SP",
+      "naam": "SP",
+      "soort": "Voor",
+      "zetels": 3
+     },
+     {
+      "fractie": "PVV",
+      "naam": "PVV",
+      "soort": "Tegen",
+      "zetels": 19
+     }
+    ]
+   }
+  ],
+  "uitslag": "aangenomen",
+  "stemtelling": {
+   "voor": 110,
+   "tegen": 40,
+   "datum": "2026-07-02"
+  },
+  "sectoren": [
+   "ruimte-mobiliteit"
+  ],
+  "document": "2026D34053",
+  "docId": "79d70c6e-ff6a-45d5-997b-b8d7421d9ad7",
+  "bestand": "PDF",
+  "volgnummer": 625,
+  "tkLink": "https://www.tweedekamer.nl/kamerstukken/moties/detail?id=2026Z15182&did=2026D34053",
+  "link": "https://berthub.eu/tkconv/zaak.html?nummer=2026Z15182",
+  "ingediendBij": {
+   "Nummer": "2026A04324",
+   "Soort": "Plenair debat (tweeminutendebat)",
+   "Onderwerp": "Tweeminutendebat Schiphol (CD 19/5 en 26/5)",
+   "Datum": "2026-06-30T21:30:00+02:00",
+   "tkLink": "https://www.tweedekamer.nl/debat_en_vergadering/plenaire_vergaderingen/details/activiteit?id=2026A04324"
+  },
+  "vervolg": [
+   {
+    "id": "2026D48774",
+    "datum": "2026-10-05",
+    "titel": "Verzamelbrief Luchtvaart",
+    "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z21128&did=2026D48774"
+   },
+   {
+    "id": "2026D65391",
+    "datum": "2026-12-10",
+    "titel": "Veertiende voortgangsbrief Programma Omgeving Luchthaven Schiphol",
+    "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28235&did=2026D65391"
+   }
+  ]
  },
  {
   "id": "c1e8f1fb-6d59-4a6b-b857-9de72d73692c",
@@ -181776,6 +181796,12 @@
     "datum": "2026-11-16",
     "titel": "Nota Ruimte: Nederland wordt niet groter, wel ruimer",
     "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z25082&did=2026D57925"
+   },
+   {
+    "id": "2026D65224",
+    "datum": "2026-12-10",
+    "titel": "Beantwoording vragen commissie over Nota Ruimte: Nederland wordt niet groter, wel ruimer (Kamerstuk 29435-326)",
+    "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28174&did=2026D65224"
    }
   ]
  },
@@ -182866,6 +182892,12 @@
     "datum": "2026-11-16",
     "titel": "Nota Ruimte: Nederland wordt niet groter, wel ruimer",
     "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z25082&did=2026D57925"
+   },
+   {
+    "id": "2026D65224",
+    "datum": "2026-12-10",
+    "titel": "Beantwoording vragen commissie over Nota Ruimte: Nederland wordt niet groter, wel ruimer (Kamerstuk 29435-326)",
+    "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28174&did=2026D65224"
    }
   ]
  },
@@ -184525,6 +184557,12 @@
     "datum": "2026-11-16",
     "titel": "Nota Ruimte: Nederland wordt niet groter, wel ruimer",
     "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z25082&did=2026D57925"
+   },
+   {
+    "id": "2026D65224",
+    "datum": "2026-12-10",
+    "titel": "Beantwoording vragen commissie over Nota Ruimte: Nederland wordt niet groter, wel ruimer (Kamerstuk 29435-326)",
+    "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28174&did=2026D65224"
    }
   ]
  },
@@ -186402,6 +186440,12 @@
     "datum": "2026-11-16",
     "titel": "Nota Ruimte: Nederland wordt niet groter, wel ruimer",
     "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z25082&did=2026D57925"
+   },
+   {
+    "id": "2026D65224",
+    "datum": "2026-12-10",
+    "titel": "Beantwoording vragen commissie over Nota Ruimte: Nederland wordt niet groter, wel ruimer (Kamerstuk 29435-326)",
+    "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28174&did=2026D65224"
    }
   ]
  },
@@ -186839,6 +186883,12 @@
     "datum": "2026-11-16",
     "titel": "Nota Ruimte: Nederland wordt niet groter, wel ruimer",
     "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z25082&did=2026D57925"
+   },
+   {
+    "id": "2026D65224",
+    "datum": "2026-12-10",
+    "titel": "Beantwoording vragen commissie over Nota Ruimte: Nederland wordt niet groter, wel ruimer (Kamerstuk 29435-326)",
+    "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28174&did=2026D65224"
    }
   ]
  },
@@ -187809,6 +187859,12 @@
     "datum": "2026-11-16",
     "titel": "Nota Ruimte: Nederland wordt niet groter, wel ruimer",
     "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z25082&did=2026D57925"
+   },
+   {
+    "id": "2026D65224",
+    "datum": "2026-12-10",
+    "titel": "Beantwoording vragen commissie over Nota Ruimte: Nederland wordt niet groter, wel ruimer (Kamerstuk 29435-326)",
+    "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28174&did=2026D65224"
    }
   ]
  },
