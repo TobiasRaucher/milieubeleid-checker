@@ -56,40 +56,9 @@
   "volledig": true
  },
  {
-  "id": "2026D68580",
-  "docId": "9c9e7208-6f05-4363-9d4e-149753342119",
-  "bestand": "PDF",
-  "soort": "Schriftelijke vragen",
-  "datum": "2026-12-22",
-  "titel": null,
-  "onderwerp": "Het bericht 'Woningkopers Lisse mogen niet klagen over Schiphol en bollenteelt'",
-  "zaak": "2026Z29336",
-  "ministerie": "Infrastructuur en Waterstaat",
-  "ondertekenaar": "A.W.H. Bertram",
-  "functie": "staatssecretaris van Infrastructuur en Waterstaat",
-  "kamerstuk": null,
-  "dossiers": [],
-  "sectoren": [
-   "ruimte-mobiliteit"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/kamervragen/detail?id=2026Z29336&did=2026D68580",
-  "ministeries": [
-   "Infrastructuur en Waterstaat"
-  ],
-  "indieners": [
-   {
-    "naam": "A. Zalinyan",
-    "fractie": "PRO",
-    "relatie": "Eerste ondertekenaar"
-   }
-  ],
-  "publicatie": "kv-tk-2026Z29336",
-  "volledig": true
- },
- {
   "id": "2026D68564",
   "docId": "e3cca1f4-9e6b-468e-a496-ff0e01002228",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "soort": "Antwoord schriftelijke vragen",
   "datum": "2026-12-22",
   "titel": null,
@@ -119,7 +88,39 @@
     "docId": "4e8c01aa-d35b-4582-9a8b-235d0e38c50d",
     "link": "https://www.tweedekamer.nl/downloads/document?id=2026D68565"
    }
-  ]
+  ],
+  "publicatie": "ah-tk-20262027-971"
+ },
+ {
+  "id": "2026D68580",
+  "docId": "9c9e7208-6f05-4363-9d4e-149753342119",
+  "bestand": "PDF",
+  "soort": "Schriftelijke vragen",
+  "datum": "2026-12-22",
+  "titel": null,
+  "onderwerp": "Het bericht 'Woningkopers Lisse mogen niet klagen over Schiphol en bollenteelt'",
+  "zaak": "2026Z29336",
+  "ministerie": "Infrastructuur en Waterstaat",
+  "ondertekenaar": "A.W.H. Bertram",
+  "functie": "staatssecretaris van Infrastructuur en Waterstaat",
+  "kamerstuk": null,
+  "dossiers": [],
+  "sectoren": [
+   "ruimte-mobiliteit"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/kamervragen/detail?id=2026Z29336&did=2026D68580",
+  "ministeries": [
+   "Infrastructuur en Waterstaat"
+  ],
+  "indieners": [
+   {
+    "naam": "A. Zalinyan",
+    "fractie": "PRO",
+    "relatie": "Eerste ondertekenaar"
+   }
+  ],
+  "publicatie": "kv-tk-2026Z29336",
+  "volledig": true
  },
  {
   "id": "kst-1287550",
@@ -587,6 +588,47 @@
   ]
  },
  {
+  "id": "2026D68187",
+  "docId": "9f443919-2a82-4a96-81ee-c17b4c275cf8",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-18",
+  "titel": "Nationale Omgevingsvisie",
+  "onderwerp": "Kabinetsreactie op het Rli-rapport Grond voor verbetering",
+  "zaak": "2026Z29204",
+  "ministerie": "Landbouw, Visserij, Voedselzekerheid en Natuur",
+  "ondertekenaar": "J. van Essen",
+  "functie": "minister van Landbouw, Visserij, Voedselzekerheid en Natuur",
+  "kamerstuk": "34682-262",
+  "dossiers": [
+   {
+    "nummer": 34682,
+    "toevoeging": null,
+    "titel": "Nationale Omgevingsvisie"
+   }
+  ],
+  "sectoren": [
+   "ruimte-mobiliteit"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z29204&did=2026D68187",
+  "bijlagen": [
+   {
+    "id": "2026D68189",
+    "titel": "Beslisnota bij Kamerbrief met kabinetsreactie op het Rli-rapport Grond voor verbetering",
+    "bestand": "PDF",
+    "docId": "bc7925aa-1705-4a50-9b20-c81c5aee6257",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D68189"
+   },
+   {
+    "id": "2026D68188",
+    "titel": "Grond voor verbetering over de rol van grond in het landelijk gebied",
+    "bestand": "PDF",
+    "docId": "988bf341-5071-40f1-bf35-d486c17cbcad",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D68188"
+   }
+  ]
+ },
+ {
   "id": "2026D68054",
   "docId": "d79ac0f4-ed80-47dc-ba2a-3e335274b454",
   "bestand": "DOCX",
@@ -731,47 +773,6 @@
     "bestand": "PDF",
     "docId": "768b8b1f-51d4-4421-96b7-ba8e277998d0",
     "link": "https://www.tweedekamer.nl/downloads/document?id=2026D68093"
-   }
-  ]
- },
- {
-  "id": "2026D68187",
-  "docId": "9f443919-2a82-4a96-81ee-c17b4c275cf8",
-  "bestand": "DOCX",
-  "soort": "Brief regering",
-  "datum": "2026-12-18",
-  "titel": "Nationale Omgevingsvisie",
-  "onderwerp": "Kabinetsreactie op het Rli-rapport Grond voor verbetering",
-  "zaak": "2026Z29204",
-  "ministerie": "Landbouw, Visserij, Voedselzekerheid en Natuur",
-  "ondertekenaar": "J. van Essen",
-  "functie": "minister van Landbouw, Visserij, Voedselzekerheid en Natuur",
-  "kamerstuk": "34682-262",
-  "dossiers": [
-   {
-    "nummer": 34682,
-    "toevoeging": null,
-    "titel": "Nationale Omgevingsvisie"
-   }
-  ],
-  "sectoren": [
-   "ruimte-mobiliteit"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z29204&did=2026D68187",
-  "bijlagen": [
-   {
-    "id": "2026D68189",
-    "titel": "Beslisnota bij Kamerbrief met kabinetsreactie op het Rli-rapport Grond voor verbetering",
-    "bestand": "PDF",
-    "docId": "bc7925aa-1705-4a50-9b20-c81c5aee6257",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D68189"
-   },
-   {
-    "id": "2026D68188",
-    "titel": "Grond voor verbetering over de rol van grond in het landelijk gebied",
-    "bestand": "PDF",
-    "docId": "988bf341-5071-40f1-bf35-d486c17cbcad",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D68188"
    }
   ]
  },
@@ -23674,7 +23675,7 @@
  {
   "id": "2026D47131",
   "docId": "2bc25686-e1de-4ca0-8de6-194df9db4f55",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "soort": "Brief regering",
   "datum": "2026-09-29",
   "titel": "Mijnbouw",
@@ -23704,6 +23705,7 @@
     "link": "https://www.tweedekamer.nl/downloads/document?id=2026D47132"
    }
   ],
+  "publicatie": "kst-32849-326",
   "besluiten": [
    {
     "datum": "2026-10-06",
