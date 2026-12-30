@@ -546,6 +546,55 @@
   "volledig": true
  },
  {
+  "id": "2026D68267",
+  "docId": "a2f8b16d-0060-4c19-9653-a187f5785754",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-18",
+  "titel": "Mariene Strategie voor het Nederlandse deel van de Noordzee",
+  "onderwerp": "Mariene Strategie Deel 2: KRM Monitoringprogramma 2026",
+  "zaak": "2026Z29229",
+  "ministerie": "Infrastructuur en Waterstaat",
+  "ondertekenaar": "V.P.G. Karremans",
+  "functie": "minister van Infrastructuur en Waterstaat",
+  "kamerstuk": "33450-145",
+  "dossiers": [
+   {
+    "nummer": 33450,
+    "toevoeging": null,
+    "titel": "Mariene Strategie voor het Nederlandse deel van de Noordzee"
+   }
+  ],
+  "sectoren": [
+   "water-adaptatie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z29229&did=2026D68267",
+  "bijlagen": [
+   {
+    "id": "2026D68270",
+    "titel": "Beslisnota's bij Kamerbrief over Mariene Strategie Deel 2: KRM Monitoringprogramma 2026",
+    "bestand": "PDF",
+    "docId": "0470eaa3-9189-4fc9-ac63-6e0e05d5ae18",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D68270"
+   },
+   {
+    "id": "2026D68268",
+    "titel": "KRM Monitoringsprogramma",
+    "bestand": "PDF",
+    "docId": "dd68d071-6bfb-4578-8cad-ec4e3bad848f",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D68268",
+    "rapport": true
+   },
+   {
+    "id": "2026D68269",
+    "titel": "Reactienota Ontwerp Mariene Strategie deel 2",
+    "bestand": "PDF",
+    "docId": "f6cc88a2-755b-4cb1-b072-078cea8d241a",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D68269"
+   }
+  ]
+ },
+ {
   "id": "2026D68092",
   "docId": "37f86668-2efd-4c4a-a147-6e51586251c0",
   "bestand": "DOCX",
@@ -922,49 +971,6 @@
   ]
  },
  {
-  "id": "2026D68267",
-  "docId": "a2f8b16d-0060-4c19-9653-a187f5785754",
-  "bestand": "DOCX",
-  "soort": "Brief regering",
-  "datum": "2026-12-18",
-  "titel": null,
-  "onderwerp": "Mariene Strategie Deel 2: KRM Monitoringprogramma 2026",
-  "zaak": "2026Z29229",
-  "ministerie": "Infrastructuur en Waterstaat",
-  "ondertekenaar": "V.P.G. Karremans",
-  "functie": "minister van Infrastructuur en Waterstaat",
-  "kamerstuk": null,
-  "dossiers": [],
-  "sectoren": [
-   "water-adaptatie"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z29229&did=2026D68267",
-  "bijlagen": [
-   {
-    "id": "2026D68270",
-    "titel": "Beslisnota's bij Kamerbrief over Mariene Strategie Deel 2: KRM Monitoringprogramma 2026",
-    "bestand": "PDF",
-    "docId": "0470eaa3-9189-4fc9-ac63-6e0e05d5ae18",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D68270"
-   },
-   {
-    "id": "2026D68268",
-    "titel": "KRM Monitoringsprogramma",
-    "bestand": "PDF",
-    "docId": "dd68d071-6bfb-4578-8cad-ec4e3bad848f",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D68268",
-    "rapport": true
-   },
-   {
-    "id": "2026D68269",
-    "titel": "Reactienota Ontwerp Mariene Strategie deel 2",
-    "bestand": "PDF",
-    "docId": "f6cc88a2-755b-4cb1-b072-078cea8d241a",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D68269"
-   }
-  ]
- },
- {
   "id": "2026D68101",
   "docId": "9b52906a-ebe8-4313-8b6c-a22a29cb45bf",
   "bestand": "DOCX",
@@ -1318,6 +1324,40 @@
   ]
  },
  {
+  "id": "2026D67518",
+  "docId": "cf5f8ce6-0fd1-446a-9648-6513f2893a43",
+  "bestand": "DOCX",
+  "soort": "Verslag van een schriftelijk overleg",
+  "datum": "2026-12-17",
+  "titel": "Raad voor Vervoer, Telecommunicatie en Energie",
+  "onderwerp": "Het verslag van de Energieraad van 29 oktober 2026 te Luxemburg (Kamerstuk 21501-33-1272)",
+  "zaak": "2026Z29006",
+  "ministerie": "Klimaat en Groene Groei",
+  "ondertekenaar": "S. van Veldhoven-van der Meer",
+  "functie": "minister van Klimaat en Groene Groei",
+  "kamerstuk": "21501-33-1282",
+  "dossiers": [
+   {
+    "nummer": 21501,
+    "toevoeging": "33",
+    "titel": "Raad voor Vervoer, Telecommunicatie en Energie"
+   }
+  ],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z29006&did=2026D67518",
+  "bijlagen": [
+   {
+    "id": "2026D67519",
+    "titel": "Beslisnota bij verslag van een schriftelijk overleg over het verslag van de Energieraad van 29 oktober 2026 te Luxemburg (Kamerstuk 21501-33-1272)",
+    "bestand": "PDF",
+    "docId": "599b81bc-f45d-4495-92e4-2a0a41384a63",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D67519"
+   }
+  ]
+ },
+ {
   "id": "2026D67802",
   "docId": "f558fdde-d451-4a2f-9860-9e651045ffaa",
   "bestand": "DOCX",
@@ -1547,34 +1587,6 @@
     "bestand": "PDF",
     "docId": "a7c6c245-841c-417c-b2db-c2a4845b879e",
     "link": "https://www.tweedekamer.nl/downloads/document?id=2026D67696"
-   }
-  ]
- },
- {
-  "id": "2026D67518",
-  "docId": "cf5f8ce6-0fd1-446a-9648-6513f2893a43",
-  "bestand": "DOCX",
-  "soort": "Verslag van een schriftelijk overleg",
-  "datum": "2026-12-17",
-  "titel": null,
-  "onderwerp": "Het verslag van de Energieraad van 29 oktober 2026 te Luxemburg (Kamerstuk 21501-33-1272)",
-  "zaak": "2026Z29006",
-  "ministerie": "Klimaat en Groene Groei",
-  "ondertekenaar": "S. van Veldhoven-van der Meer",
-  "functie": "minister van Klimaat en Groene Groei",
-  "kamerstuk": null,
-  "dossiers": [],
-  "sectoren": [
-   "klimaat-energie"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z29006&did=2026D67518",
-  "bijlagen": [
-   {
-    "id": "2026D67519",
-    "titel": "Beslisnota bij verslag van een schriftelijk overleg over het verslag van de Energieraad van 29 oktober 2026 te Luxemburg (Kamerstuk 21501-33-1272)",
-    "bestand": "PDF",
-    "docId": "599b81bc-f45d-4495-92e4-2a0a41384a63",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D67519"
    }
   ]
  },
