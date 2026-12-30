@@ -546,6 +546,64 @@
   "volledig": true
  },
  {
+  "id": "2026D68054",
+  "docId": "d79ac0f4-ed80-47dc-ba2a-3e335274b454",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-18",
+  "titel": "Grondstoffenvoorzieningszekerheid",
+  "onderwerp": "Voortgang beleidsprogramma Circulair Textiel 2025–2030",
+  "zaak": "2026Z29170",
+  "ministerie": "Klimaat en Groene Groei",
+  "ondertekenaar": "S. van Veldhoven-van der Meer",
+  "functie": "minister van Klimaat en Groene Groei",
+  "kamerstuk": "32852-434",
+  "dossiers": [
+   {
+    "nummer": 32852,
+    "toevoeging": null,
+    "titel": "Grondstoffenvoorzieningszekerheid"
+   }
+  ],
+  "sectoren": [
+   "circulair-vervuiling",
+   "klimaat-energie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z29170&did=2026D68054",
+  "bijlagen": [
+   {
+    "id": "2026D68058",
+    "titel": "Beslisnota bij Kamerbrief over voortgang beleidsprogramma Circulair Textiel 2025–2030",
+    "bestand": "PDF",
+    "docId": "f94b8d79-19b3-4bad-ab08-0b5da715ef3a",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D68058"
+   },
+   {
+    "id": "2026D68055",
+    "titel": "Biogebaseerd Textiel",
+    "bestand": "PDF",
+    "docId": "b0619e72-109c-4851-b760-058e204e2720",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D68055",
+    "rapport": true
+   },
+   {
+    "id": "2026D68056",
+    "titel": "Monitoring beleidsprogramma Circulair Textiel - Peiljaar 2024",
+    "bestand": "PDF",
+    "docId": "7a4d5da0-a2ea-48f1-a46e-2f9bd062f20c",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D68056",
+    "rapport": true
+   },
+   {
+    "id": "2026D68057",
+    "titel": "AOB for the meeting of the Council (Environment) on 25. June 2026",
+    "bestand": "PDF",
+    "docId": "18d7ec29-db63-4c35-b105-046c5ad005b6",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D68057"
+   }
+  ]
+ },
+ {
   "id": "2026D68267",
   "docId": "a2f8b16d-0060-4c19-9653-a187f5785754",
   "bestand": "DOCX",
@@ -725,58 +783,6 @@
    "klimaat-energie"
   ],
   "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z29237&did=2026D68299"
- },
- {
-  "id": "2026D68054",
-  "docId": "d79ac0f4-ed80-47dc-ba2a-3e335274b454",
-  "bestand": "DOCX",
-  "soort": "Brief regering",
-  "datum": "2026-12-18",
-  "titel": null,
-  "onderwerp": "Voortgang beleidsprogramma Circulair Textiel 2025–2030",
-  "zaak": "2026Z29170",
-  "ministerie": "Klimaat en Groene Groei",
-  "ondertekenaar": "S. van Veldhoven-van der Meer",
-  "functie": "minister van Klimaat en Groene Groei",
-  "kamerstuk": null,
-  "dossiers": [],
-  "sectoren": [
-   "circulair-vervuiling",
-   "klimaat-energie"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z29170&did=2026D68054",
-  "bijlagen": [
-   {
-    "id": "2026D68058",
-    "titel": "Beslisnota bij Kamerbrief over voortgang beleidsprogramma Circulair Textiel 2025–2030",
-    "bestand": "PDF",
-    "docId": "f94b8d79-19b3-4bad-ab08-0b5da715ef3a",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D68058"
-   },
-   {
-    "id": "2026D68055",
-    "titel": "Biogebaseerd Textiel",
-    "bestand": "PDF",
-    "docId": "b0619e72-109c-4851-b760-058e204e2720",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D68055",
-    "rapport": true
-   },
-   {
-    "id": "2026D68056",
-    "titel": "Monitoring beleidsprogramma Circulair Textiel - Peiljaar 2024",
-    "bestand": "PDF",
-    "docId": "7a4d5da0-a2ea-48f1-a46e-2f9bd062f20c",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D68056",
-    "rapport": true
-   },
-   {
-    "id": "2026D68057",
-    "titel": "AOB for the meeting of the Council (Environment) on 25. June 2026",
-    "bestand": "PDF",
-    "docId": "18d7ec29-db63-4c35-b105-046c5ad005b6",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D68057"
-   }
-  ]
  },
  {
   "id": "2026D67965",
@@ -16223,7 +16229,7 @@
  {
   "id": "2026D53681",
   "docId": "a8e9d2c2-f527-4c1c-a9a5-90a341790d19",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "soort": "Brief regering",
   "datum": "2026-10-28",
   "titel": "Vaststelling van de begrotingsstaten van het Ministerie van Landbouw, Visserij, Voedselzekerheid en Natuur (XIV) en het Diergezondheidsfonds (F) voor het jaar 2027",
@@ -16260,6 +16266,7 @@
     "link": "https://www.tweedekamer.nl/downloads/document?id=2026D53682"
    }
   ],
+  "publicatie": "kst-37020-XIV-6",
   "besluiten": [
    {
     "datum": "2026-11-04",
@@ -16274,7 +16281,7 @@
  {
   "id": "2026D53795",
   "docId": "cb58f365-ad47-4bdf-8b33-a3e4ee1d924c",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "soort": "Brief regering",
   "datum": "2026-10-28",
   "titel": "Verwerking en bescherming persoonsgegevens",
@@ -16294,7 +16301,8 @@
   "sectoren": [
    "ruimte-mobiliteit"
   ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z23323&did=2026D53795"
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z23323&did=2026D53795",
+  "publicatie": "kst-32761-352"
  },
  {
   "id": "2026D53442",
