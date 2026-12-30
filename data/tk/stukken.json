@@ -547,6 +547,127 @@
   "volledig": true
  },
  {
+  "id": "2026D68054",
+  "docId": "d79ac0f4-ed80-47dc-ba2a-3e335274b454",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-18",
+  "titel": "Grondstoffenvoorzieningszekerheid",
+  "onderwerp": "Voortgang beleidsprogramma Circulair Textiel 2025–2030",
+  "zaak": "2026Z29170",
+  "ministerie": "Klimaat en Groene Groei",
+  "ondertekenaar": "S. van Veldhoven-van der Meer",
+  "functie": "minister van Klimaat en Groene Groei",
+  "kamerstuk": "32852-434",
+  "dossiers": [
+   {
+    "nummer": 32852,
+    "toevoeging": null,
+    "titel": "Grondstoffenvoorzieningszekerheid"
+   }
+  ],
+  "sectoren": [
+   "circulair-vervuiling",
+   "klimaat-energie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z29170&did=2026D68054",
+  "bijlagen": [
+   {
+    "id": "2026D68058",
+    "titel": "Beslisnota bij Kamerbrief over voortgang beleidsprogramma Circulair Textiel 2025–2030",
+    "bestand": "PDF",
+    "docId": "f94b8d79-19b3-4bad-ab08-0b5da715ef3a",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D68058"
+   },
+   {
+    "id": "2026D68055",
+    "titel": "Biogebaseerd Textiel",
+    "bestand": "PDF",
+    "docId": "b0619e72-109c-4851-b760-058e204e2720",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D68055",
+    "rapport": true
+   },
+   {
+    "id": "2026D68056",
+    "titel": "Monitoring beleidsprogramma Circulair Textiel - Peiljaar 2024",
+    "bestand": "PDF",
+    "docId": "7a4d5da0-a2ea-48f1-a46e-2f9bd062f20c",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D68056",
+    "rapport": true
+   },
+   {
+    "id": "2026D68057",
+    "titel": "AOB for the meeting of the Council (Environment) on 25. June 2026",
+    "bestand": "PDF",
+    "docId": "18d7ec29-db63-4c35-b105-046c5ad005b6",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D68057"
+   }
+  ]
+ },
+ {
+  "id": "2026D67983",
+  "docId": "db294faa-8402-46b5-8e0e-7c83bacec0d5",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-18",
+  "titel": "Deelnemingenbeleid Rijksoverheid",
+  "onderwerp": "Overname aandelen ZEH Energy en ophoging subsidie EPZ",
+  "zaak": "2026Z29152",
+  "ministerie": "Economische Zaken en Klimaat",
+  "ondertekenaar": "J. de Bat",
+  "functie": "staatssecretaris van Economische Zaken en Klimaat",
+  "kamerstuk": "28165-490",
+  "dossiers": [
+   {
+    "nummer": 28165,
+    "toevoeging": null,
+    "titel": "Deelnemingenbeleid Rijksoverheid"
+   }
+  ],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z29152&did=2026D67983",
+  "bijlagen": [
+   {
+    "id": "2026D67984",
+    "titel": "Beslisnota bij Kamerbrief over overname aandelen ZEH Energy en ophoging subsidie EPZ",
+    "bestand": "PDF",
+    "docId": "6a50c237-7aa3-407e-a660-8e6c11cdc146",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D67984"
+   }
+  ]
+ },
+ {
+  "id": "2026D68277",
+  "docId": "e4cd47f1-1080-4c7d-b14b-f367c685f203",
+  "bestand": "PDF",
+  "soort": "Antwoord schriftelijke vragen",
+  "datum": "2026-12-18",
+  "titel": null,
+  "onderwerp": "Antwoord op vragen van het lid Beckerman over nieuwe problemen met de fiscus door verduurzamingsmaatregelen Nij Begun ",
+  "zaak": "2026Z28278",
+  "ministerie": "Volkshuisvesting en Ruimtelijke Ordening",
+  "ondertekenaar": "E. Boekholt-O’Sullivan",
+  "functie": "minister van Volkshuisvesting en Ruimtelijke Ordening",
+  "kamerstuk": null,
+  "dossiers": [],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/kamervragen/detail?id=2026Z28278&did=2026D68277",
+  "bijlagen": [
+   {
+    "id": "2026D68278",
+    "titel": "Beslisnota bij antwoord op vragen van het lid Beckerman over nieuwe problemen met de fiscus door verduurzamingsmaatregelen Nij Begun",
+    "bestand": "PDF",
+    "docId": "94fb0840-9226-4222-8f2f-b8c9eb0c04a4",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D68278"
+   }
+  ],
+  "publicatie": "ah-tk-20262027-982"
+ },
+ {
   "id": "2026D67965",
   "docId": "6800bd90-aa93-43e8-938d-5d4d2efd660f",
   "bestand": "DOCX",
@@ -625,64 +746,6 @@
     "bestand": "PDF",
     "docId": "988bf341-5071-40f1-bf35-d486c17cbcad",
     "link": "https://www.tweedekamer.nl/downloads/document?id=2026D68188"
-   }
-  ]
- },
- {
-  "id": "2026D68054",
-  "docId": "d79ac0f4-ed80-47dc-ba2a-3e335274b454",
-  "bestand": "DOCX",
-  "soort": "Brief regering",
-  "datum": "2026-12-18",
-  "titel": "Grondstoffenvoorzieningszekerheid",
-  "onderwerp": "Voortgang beleidsprogramma Circulair Textiel 2025–2030",
-  "zaak": "2026Z29170",
-  "ministerie": "Klimaat en Groene Groei",
-  "ondertekenaar": "S. van Veldhoven-van der Meer",
-  "functie": "minister van Klimaat en Groene Groei",
-  "kamerstuk": "32852-434",
-  "dossiers": [
-   {
-    "nummer": 32852,
-    "toevoeging": null,
-    "titel": "Grondstoffenvoorzieningszekerheid"
-   }
-  ],
-  "sectoren": [
-   "circulair-vervuiling",
-   "klimaat-energie"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z29170&did=2026D68054",
-  "bijlagen": [
-   {
-    "id": "2026D68058",
-    "titel": "Beslisnota bij Kamerbrief over voortgang beleidsprogramma Circulair Textiel 2025–2030",
-    "bestand": "PDF",
-    "docId": "f94b8d79-19b3-4bad-ab08-0b5da715ef3a",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D68058"
-   },
-   {
-    "id": "2026D68055",
-    "titel": "Biogebaseerd Textiel",
-    "bestand": "PDF",
-    "docId": "b0619e72-109c-4851-b760-058e204e2720",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D68055",
-    "rapport": true
-   },
-   {
-    "id": "2026D68056",
-    "titel": "Monitoring beleidsprogramma Circulair Textiel - Peiljaar 2024",
-    "bestand": "PDF",
-    "docId": "7a4d5da0-a2ea-48f1-a46e-2f9bd062f20c",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D68056",
-    "rapport": true
-   },
-   {
-    "id": "2026D68057",
-    "titel": "AOB for the meeting of the Council (Environment) on 25. June 2026",
-    "bestand": "PDF",
-    "docId": "18d7ec29-db63-4c35-b105-046c5ad005b6",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D68057"
    }
   ]
  },
@@ -956,34 +1019,6 @@
   ]
  },
  {
-  "id": "2026D67983",
-  "docId": "db294faa-8402-46b5-8e0e-7c83bacec0d5",
-  "bestand": "DOCX",
-  "soort": "Brief regering",
-  "datum": "2026-12-18",
-  "titel": null,
-  "onderwerp": "Overname aandelen ZEH Energy en ophoging subsidie EPZ",
-  "zaak": "2026Z29152",
-  "ministerie": "Economische Zaken en Klimaat",
-  "ondertekenaar": "J. de Bat",
-  "functie": "staatssecretaris van Economische Zaken en Klimaat",
-  "kamerstuk": null,
-  "dossiers": [],
-  "sectoren": [
-   "klimaat-energie"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z29152&did=2026D67983",
-  "bijlagen": [
-   {
-    "id": "2026D67984",
-    "titel": "Beslisnota bij Kamerbrief over overname aandelen ZEH Energy en ophoging subsidie EPZ",
-    "bestand": "PDF",
-    "docId": "6a50c237-7aa3-407e-a660-8e6c11cdc146",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D67984"
-   }
-  ]
- },
- {
   "id": "2026D68101",
   "docId": "9b52906a-ebe8-4313-8b6c-a22a29cb45bf",
   "bestand": "DOCX",
@@ -1218,34 +1253,6 @@
   "volledig": true
  },
  {
-  "id": "2026D68277",
-  "docId": "e4cd47f1-1080-4c7d-b14b-f367c685f203",
-  "bestand": "DOCX",
-  "soort": "Antwoord schriftelijke vragen",
-  "datum": "2026-12-18",
-  "titel": null,
-  "onderwerp": "Antwoord op vragen van het lid Beckerman over nieuwe problemen met de fiscus door verduurzamingsmaatregelen Nij Begun ",
-  "zaak": "2026Z28278",
-  "ministerie": "Volkshuisvesting en Ruimtelijke Ordening",
-  "ondertekenaar": "E. Boekholt-O’Sullivan",
-  "functie": "minister van Volkshuisvesting en Ruimtelijke Ordening",
-  "kamerstuk": null,
-  "dossiers": [],
-  "sectoren": [
-   "klimaat-energie"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/kamervragen/detail?id=2026Z28278&did=2026D68277",
-  "bijlagen": [
-   {
-    "id": "2026D68278",
-    "titel": "Beslisnota bij antwoord op vragen van het lid Beckerman over nieuwe problemen met de fiscus door verduurzamingsmaatregelen Nij Begun",
-    "bestand": "PDF",
-    "docId": "94fb0840-9226-4222-8f2f-b8c9eb0c04a4",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D68278"
-   }
-  ]
- },
- {
   "id": "2026D68038",
   "docId": "a27bbb54-0f2c-4934-b3d1-f9ba7e4afdaa",
   "bestand": "DOCX",
@@ -1333,6 +1340,74 @@
     "bestand": "PDF",
     "docId": "d09880f0-46c3-49ed-ac70-cbe120c74e1c",
     "link": "https://www.tweedekamer.nl/downloads/document?id=2026D68091"
+   }
+  ]
+ },
+ {
+  "id": "2026D67695",
+  "docId": "1c7767ff-11bd-4c48-8d94-5a71fc18ed17",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-17",
+  "titel": "Stimulering duurzame energieproductie ",
+  "onderwerp": "SCE-resultaten 2026, openstelling 2027 en toekomst",
+  "zaak": "2026Z29040",
+  "ministerie": "Klimaat en Groene Groei",
+  "ondertekenaar": "S. van Veldhoven-van der Meer",
+  "functie": "minister van Klimaat en Groene Groei",
+  "kamerstuk": "31239-463",
+  "dossiers": [
+   {
+    "nummer": 31239,
+    "toevoeging": null,
+    "titel": "Stimulering duurzame energieproductie "
+   }
+  ],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z29040&did=2026D67695",
+  "bijlagen": [
+   {
+    "id": "2026D67696",
+    "titel": "Beslisnota bij Kamerbrief over SCE-resultaten 2026, openstelling 2027 en toekomst",
+    "bestand": "PDF",
+    "docId": "a7c6c245-841c-417c-b2db-c2a4845b879e",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D67696"
+   }
+  ]
+ },
+ {
+  "id": "2026D67674",
+  "docId": "9002b340-a9aa-4c75-ba5a-ebb4f93d59df",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-17",
+  "titel": "Vaststelling van de begrotingsstaten van het Ministerie van Defensie (X) voor het jaar 2027",
+  "onderwerp": "Reactie op een burgerbrief van Citizens Rescue Organization Bonaire over jaarplan Kustwacht Caribisch Gebied 2026 en SAR-capaciteit op Bonaire",
+  "zaak": "2026Z29034",
+  "ministerie": "Defensie",
+  "ondertekenaar": "D. Yeşilgöz-Zegerius",
+  "functie": "minister van Defensie",
+  "kamerstuk": "37020-X-127",
+  "dossiers": [
+   {
+    "nummer": 37020,
+    "toevoeging": "X",
+    "titel": "Vaststelling van de begrotingsstaten van het Ministerie van Defensie (X) voor het jaar 2027"
+   }
+  ],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z29034&did=2026D67674",
+  "bijlagen": [
+   {
+    "id": "2026D67675",
+    "titel": "Beslisnota bij Kamerbrief over reactie op een burgerbrief van Citizens Rescue Organization Bonaire over jaarplan Kustwacht Caribisch Gebied 2026 en SAR-capaciteit op Bonaire",
+    "bestand": "PDF",
+    "docId": "89ca728f-8adc-4b16-9cee-f78fa2326e5b",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D67675"
    }
   ]
  },
@@ -1576,34 +1651,6 @@
   "volledig": true
  },
  {
-  "id": "2026D67695",
-  "docId": "1c7767ff-11bd-4c48-8d94-5a71fc18ed17",
-  "bestand": "DOCX",
-  "soort": "Brief regering",
-  "datum": "2026-12-17",
-  "titel": null,
-  "onderwerp": "SCE-resultaten 2026, openstelling 2027 en toekomst",
-  "zaak": "2026Z29040",
-  "ministerie": "Klimaat en Groene Groei",
-  "ondertekenaar": "S. van Veldhoven-van der Meer",
-  "functie": "minister van Klimaat en Groene Groei",
-  "kamerstuk": null,
-  "dossiers": [],
-  "sectoren": [
-   "klimaat-energie"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z29040&did=2026D67695",
-  "bijlagen": [
-   {
-    "id": "2026D67696",
-    "titel": "Beslisnota bij Kamerbrief over SCE-resultaten 2026, openstelling 2027 en toekomst",
-    "bestand": "PDF",
-    "docId": "a7c6c245-841c-417c-b2db-c2a4845b879e",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D67696"
-   }
-  ]
- },
- {
   "id": "2026D67574",
   "docId": "538375fb-86a1-4f31-932b-6635c9dc907b",
   "bestand": "DOCX",
@@ -1781,34 +1828,6 @@
   ],
   "publicatie": "kv-tk-2026Z28986",
   "volledig": true
- },
- {
-  "id": "2026D67674",
-  "docId": "9002b340-a9aa-4c75-ba5a-ebb4f93d59df",
-  "bestand": "DOCX",
-  "soort": "Brief regering",
-  "datum": "2026-12-17",
-  "titel": null,
-  "onderwerp": "Reactie op een burgerbrief van Citizens Rescue Organization Bonaire over jaarplan Kustwacht Caribisch Gebied 2026 en SAR-capaciteit op Bonaire",
-  "zaak": "2026Z29034",
-  "ministerie": "Defensie",
-  "ondertekenaar": "D. Yeşilgöz-Zegerius",
-  "functie": "minister van Defensie",
-  "kamerstuk": null,
-  "dossiers": [],
-  "sectoren": [
-   "klimaat-energie"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z29034&did=2026D67674",
-  "bijlagen": [
-   {
-    "id": "2026D67675",
-    "titel": "Beslisnota bij Kamerbrief over reactie op een burgerbrief van Citizens Rescue Organization Bonaire over jaarplan Kustwacht Caribisch Gebied 2026 en SAR-capaciteit op Bonaire",
-    "bestand": "PDF",
-    "docId": "89ca728f-8adc-4b16-9cee-f78fa2326e5b",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D67675"
-   }
-  ]
  },
  {
   "id": "2026D67690",
