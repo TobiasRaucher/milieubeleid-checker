@@ -587,6 +587,47 @@
   ]
  },
  {
+  "id": "2026D68187",
+  "docId": "9f443919-2a82-4a96-81ee-c17b4c275cf8",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-18",
+  "titel": "Nationale Omgevingsvisie",
+  "onderwerp": "Kabinetsreactie op het Rli-rapport Grond voor verbetering",
+  "zaak": "2026Z29204",
+  "ministerie": "Landbouw, Visserij, Voedselzekerheid en Natuur",
+  "ondertekenaar": "J. van Essen",
+  "functie": "minister van Landbouw, Visserij, Voedselzekerheid en Natuur",
+  "kamerstuk": "34682-262",
+  "dossiers": [
+   {
+    "nummer": 34682,
+    "toevoeging": null,
+    "titel": "Nationale Omgevingsvisie"
+   }
+  ],
+  "sectoren": [
+   "ruimte-mobiliteit"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z29204&did=2026D68187",
+  "bijlagen": [
+   {
+    "id": "2026D68189",
+    "titel": "Beslisnota bij Kamerbrief met kabinetsreactie op het Rli-rapport Grond voor verbetering",
+    "bestand": "PDF",
+    "docId": "bc7925aa-1705-4a50-9b20-c81c5aee6257",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D68189"
+   },
+   {
+    "id": "2026D68188",
+    "titel": "Grond voor verbetering over de rol van grond in het landelijk gebied",
+    "bestand": "PDF",
+    "docId": "988bf341-5071-40f1-bf35-d486c17cbcad",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D68188"
+   }
+  ]
+ },
+ {
   "id": "2026D67931",
   "docId": "ddee1833-8e10-4f20-b478-0564a0c260a2",
   "bestand": "PDF",
@@ -1001,41 +1042,6 @@
   ]
  },
  {
-  "id": "2026D68187",
-  "docId": "9f443919-2a82-4a96-81ee-c17b4c275cf8",
-  "bestand": "DOCX",
-  "soort": "Brief regering",
-  "datum": "2026-12-18",
-  "titel": null,
-  "onderwerp": "Kabinetsreactie op het Rli-rapport Grond voor verbetering",
-  "zaak": "2026Z29204",
-  "ministerie": "Landbouw, Visserij, Voedselzekerheid en Natuur",
-  "ondertekenaar": "J. van Essen",
-  "functie": "minister van Landbouw, Visserij, Voedselzekerheid en Natuur",
-  "kamerstuk": null,
-  "dossiers": [],
-  "sectoren": [
-   "ruimte-mobiliteit"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z29204&did=2026D68187",
-  "bijlagen": [
-   {
-    "id": "2026D68189",
-    "titel": "Beslisnota bij Kamerbrief met kabinetsreactie op het Rli-rapport Grond voor verbetering",
-    "bestand": "PDF",
-    "docId": "bc7925aa-1705-4a50-9b20-c81c5aee6257",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D68189"
-   },
-   {
-    "id": "2026D68188",
-    "titel": "Grond voor verbetering over de rol van grond in het landelijk gebied",
-    "bestand": "PDF",
-    "docId": "988bf341-5071-40f1-bf35-d486c17cbcad",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D68188"
-   }
-  ]
- },
- {
   "id": "2026D68108",
   "docId": "c92cdffb-0c87-45f0-8677-d1f1a00fe3be",
   "bestand": "DOCX",
@@ -1356,6 +1362,48 @@
     "bestand": "PDF",
     "docId": "845a16ad-ccb6-407f-8890-c04bbbc76850",
     "link": "https://www.tweedekamer.nl/downloads/document?id=2026D67803"
+   }
+  ]
+ },
+ {
+  "id": "2026D67442",
+  "docId": "39027451-0952-4bed-b872-bb946b3e7a23",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-17",
+  "titel": "Landelijk afvalbeheerplan",
+  "onderwerp": "Afvalpreventieprogramma 2026 - 2032",
+  "zaak": "2026Z28964",
+  "ministerie": "Klimaat en Groene Groei",
+  "ondertekenaar": "S. van Veldhoven-van der Meer",
+  "functie": "minister van Klimaat en Groene Groei",
+  "kamerstuk": "30872-332",
+  "dossiers": [
+   {
+    "nummer": 30872,
+    "toevoeging": null,
+    "titel": "Landelijk afvalbeheerplan"
+   }
+  ],
+  "sectoren": [
+   "circulair-vervuiling",
+   "klimaat-energie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28964&did=2026D67442",
+  "bijlagen": [
+   {
+    "id": "2026D67444",
+    "titel": "Beslisnota bij Kamerbrief over afvalpreventieprogramma 2026-2032",
+    "bestand": "PDF",
+    "docId": "db6d2e16-0148-4e63-8795-2fec9fab1db3",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D67444"
+   },
+   {
+    "id": "2026D67443",
+    "titel": "Afvalpreventieprogramma 2026-2032",
+    "bestand": "PDF",
+    "docId": "d65a883c-5dd1-43d7-b9b4-d93e78964565",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D67443"
    }
   ]
  },
@@ -1708,42 +1756,6 @@
   ],
   "publicatie": "kv-tk-2026Z28986",
   "volledig": true
- },
- {
-  "id": "2026D67442",
-  "docId": "39027451-0952-4bed-b872-bb946b3e7a23",
-  "bestand": "DOCX",
-  "soort": "Brief regering",
-  "datum": "2026-12-17",
-  "titel": null,
-  "onderwerp": "Afvalpreventieprogramma 2026 - 2032",
-  "zaak": "2026Z28964",
-  "ministerie": "Klimaat en Groene Groei",
-  "ondertekenaar": "S. van Veldhoven-van der Meer",
-  "functie": "minister van Klimaat en Groene Groei",
-  "kamerstuk": null,
-  "dossiers": [],
-  "sectoren": [
-   "circulair-vervuiling",
-   "klimaat-energie"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28964&did=2026D67442",
-  "bijlagen": [
-   {
-    "id": "2026D67444",
-    "titel": "Beslisnota bij Kamerbrief over afvalpreventieprogramma 2026-2032",
-    "bestand": "PDF",
-    "docId": "db6d2e16-0148-4e63-8795-2fec9fab1db3",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D67444"
-   },
-   {
-    "id": "2026D67443",
-    "titel": "Afvalpreventieprogramma 2026-2032",
-    "bestand": "PDF",
-    "docId": "d65a883c-5dd1-43d7-b9b4-d93e78964565",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D67443"
-   }
-  ]
  },
  {
   "id": "2026D67674",
@@ -3513,6 +3525,71 @@
   "link": "https://zoek.officielebekendmakingen.nl/kst-1286989.html"
  },
  {
+  "id": "2026D65391",
+  "docId": "4532a93e-8807-408c-a071-45136c24d467",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-10",
+  "titel": "Evaluatie Schipholbeleid",
+  "onderwerp": "Veertiende voortgangsbrief Programma Omgeving Luchthaven Schiphol",
+  "zaak": "2026Z28235",
+  "ministerie": "Infrastructuur en Waterstaat",
+  "ondertekenaar": "V.P.G. Karremans",
+  "functie": "minister van Infrastructuur en Waterstaat",
+  "kamerstuk": "29665-667",
+  "dossiers": [
+   {
+    "nummer": 29665,
+    "toevoeging": null,
+    "titel": "Evaluatie Schipholbeleid"
+   }
+  ],
+  "sectoren": [
+   "ruimte-mobiliteit"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28235&did=2026D65391",
+  "bijlagen": [
+   {
+    "id": "2026D65395",
+    "titel": "Beslisnota bij Kamerbrief over de veertiende voortgangsbrief Programma Omgeving Luchthaven Schiphol",
+    "bestand": "PDF",
+    "docId": "69e141b8-83c3-44e2-8d6e-3ae91f25ddaa",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65395"
+   },
+   {
+    "id": "2026D65392",
+    "titel": "Balanced Approach Schiphol",
+    "bestand": "PDF",
+    "docId": "5b6c60ee-87e2-4d1b-ba1c-2fed8afe057a",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65392"
+   },
+   {
+    "id": "2026D65393",
+    "titel": "Gebruiksprognose 2027 Schiphol contraexpertise",
+    "bestand": "PDF",
+    "docId": "7cc0364b-a4e9-4fa8-bc06-3897260c378c",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65393"
+   },
+   {
+    "id": "2026D65394",
+    "titel": "Public Consulation on the Evaluation of the Balanced Approach Regulation",
+    "bestand": "PDF",
+    "docId": "046efce0-6f66-4f04-bc2d-586df183a652",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65394"
+   }
+  ],
+  "besluiten": [
+   {
+    "datum": "2026-12-16",
+    "activiteit": "2026A01351",
+    "commissie": "I&W",
+    "teksten": [
+     "Agenderen voor het commissiedebat Luchtvaart op woensdag 14 april 2027."
+    ]
+   }
+  ]
+ },
+ {
   "id": "2026D65188",
   "docId": "b611e0c4-90a0-4ec1-a7c0-30950c27a5f3",
   "bestand": "PDF",
@@ -3581,71 +3658,6 @@
     "bestand": "DOCX",
     "docId": "2ea3613d-a96c-4b67-a2a9-e65656aed679",
     "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65401"
-   }
-  ]
- },
- {
-  "id": "2026D65391",
-  "docId": "4532a93e-8807-408c-a071-45136c24d467",
-  "bestand": "DOCX",
-  "soort": "Brief regering",
-  "datum": "2026-12-10",
-  "titel": "Evaluatie Schipholbeleid",
-  "onderwerp": "Veertiende voortgangsbrief Programma Omgeving Luchthaven Schiphol",
-  "zaak": "2026Z28235",
-  "ministerie": "Infrastructuur en Waterstaat",
-  "ondertekenaar": "V.P.G. Karremans",
-  "functie": "minister van Infrastructuur en Waterstaat",
-  "kamerstuk": "29665-667",
-  "dossiers": [
-   {
-    "nummer": 29665,
-    "toevoeging": null,
-    "titel": "Evaluatie Schipholbeleid"
-   }
-  ],
-  "sectoren": [
-   "ruimte-mobiliteit"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28235&did=2026D65391",
-  "bijlagen": [
-   {
-    "id": "2026D65395",
-    "titel": "Beslisnota bij Kamerbrief over de veertiende voortgangsbrief Programma Omgeving Luchthaven Schiphol",
-    "bestand": "PDF",
-    "docId": "69e141b8-83c3-44e2-8d6e-3ae91f25ddaa",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65395"
-   },
-   {
-    "id": "2026D65392",
-    "titel": "Balanced Approach Schiphol",
-    "bestand": "PDF",
-    "docId": "5b6c60ee-87e2-4d1b-ba1c-2fed8afe057a",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65392"
-   },
-   {
-    "id": "2026D65393",
-    "titel": "Gebruiksprognose 2027 Schiphol contraexpertise",
-    "bestand": "PDF",
-    "docId": "7cc0364b-a4e9-4fa8-bc06-3897260c378c",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65393"
-   },
-   {
-    "id": "2026D65394",
-    "titel": "Public Consulation on the Evaluation of the Balanced Approach Regulation",
-    "bestand": "PDF",
-    "docId": "046efce0-6f66-4f04-bc2d-586df183a652",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D65394"
-   }
-  ],
-  "besluiten": [
-   {
-    "datum": "2026-12-16",
-    "activiteit": "2026A01351",
-    "commissie": "I&W",
-    "teksten": [
-     "Agenderen voor het commissiedebat Luchtvaart op woensdag 14 april 2027."
-    ]
    }
   ]
  },
@@ -19001,6 +19013,55 @@
   ]
  },
  {
+  "id": "2026D50893",
+  "docId": "6ea7a6b3-e94e-4927-b8e0-717e2311a216",
+  "bestand": "PDF",
+  "soort": "Brief regering",
+  "datum": "2026-10-13",
+  "titel": "Wijziging van de Tijdelijke wet Groningen en de Mijnbouwwet in verband met de uitvoering van diverse maatregelen uit de kabinetsreactie op het rapport van de parlementaire enquêtecommissie aardgaswinning Groningen ",
+  "onderwerp": "Ontwerpbesluit tot goedkeuring van de door het bestuur van de Raad voor Rechtsbijstand vast te stellen Subsidieregeling rechtsbijstand en aanverwante kosten Wet Groningen",
+  "zaak": "2026Z22091",
+  "ministerie": "Justitie en Veiligheid",
+  "ondertekenaar": "K.T. van Bruggen",
+  "functie": "staatssecretaris van Justitie en Veiligheid",
+  "kamerstuk": "36836-61",
+  "dossiers": [
+   {
+    "nummer": 36836,
+    "toevoeging": null,
+    "titel": "Wijziging van de Tijdelijke wet Groningen en de Mijnbouwwet in verband met de uitvoering van diverse maatregelen uit de kabinetsreactie op het rapport van de parlementaire enquêtecommissie aardgaswinning Groningen "
+   }
+  ],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z22091&did=2026D50893",
+  "bijlagen": [
+   {
+    "id": "2026D50896",
+    "titel": "Beslisnota bij Kamerbrief over ontwerpbesluit tot goedkeuring van de door het bestuur van de Raad voor Rechtsbijstand vast te stellen Subsidieregeling rechtsbijstand en aanverwante kosten Wet Groningen",
+    "bestand": "PDF",
+    "docId": "85361e2a-c646-4c4c-9a05-3fc437d32247",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D50896"
+   },
+   {
+    "id": "2026D50894",
+    "titel": "Ontwerpbesluit goedkeuring subsidieregeling rechtsbijstand en aanverwante kosten Wet Groningen",
+    "bestand": "PDF",
+    "docId": "f2ad6ed6-70a3-451b-9b39-5591a2f214b7",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D50894"
+   },
+   {
+    "id": "2026D50895",
+    "titel": "Subsidieregeling 2e Wijzigingsregeling kosteloze rechtsbijstand en aanverwante kosten Wet Groningen",
+    "bestand": "PDF",
+    "docId": "892c277c-b4da-46cb-8da3-f0da4971c98d",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D50895"
+   }
+  ],
+  "publicatie": "kst-36836-61"
+ },
+ {
   "id": "2026D50773",
   "docId": "dbab7903-92c2-42d6-8d3c-68de21924ab2",
   "bestand": "PDF",
@@ -19098,54 +19159,6 @@
    }
   ],
   "volledig": true
- },
- {
-  "id": "2026D50893",
-  "docId": "6ea7a6b3-e94e-4927-b8e0-717e2311a216",
-  "bestand": "DOCX",
-  "soort": "Brief regering",
-  "datum": "2026-10-13",
-  "titel": "Wijziging van de Tijdelijke wet Groningen en de Mijnbouwwet in verband met de uitvoering van diverse maatregelen uit de kabinetsreactie op het rapport van de parlementaire enquêtecommissie aardgaswinning Groningen ",
-  "onderwerp": "Ontwerpbesluit tot goedkeuring van de door het bestuur van de Raad voor Rechtsbijstand vast te stellen Subsidieregeling rechtsbijstand en aanverwante kosten Wet Groningen",
-  "zaak": "2026Z22091",
-  "ministerie": "Justitie en Veiligheid",
-  "ondertekenaar": "K.T. van Bruggen",
-  "functie": "staatssecretaris van Justitie en Veiligheid",
-  "kamerstuk": "36836-61",
-  "dossiers": [
-   {
-    "nummer": 36836,
-    "toevoeging": null,
-    "titel": "Wijziging van de Tijdelijke wet Groningen en de Mijnbouwwet in verband met de uitvoering van diverse maatregelen uit de kabinetsreactie op het rapport van de parlementaire enquêtecommissie aardgaswinning Groningen "
-   }
-  ],
-  "sectoren": [
-   "klimaat-energie"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z22091&did=2026D50893",
-  "bijlagen": [
-   {
-    "id": "2026D50896",
-    "titel": "Beslisnota bij Kamerbrief over ontwerpbesluit tot goedkeuring van de door het bestuur van de Raad voor Rechtsbijstand vast te stellen Subsidieregeling rechtsbijstand en aanverwante kosten Wet Groningen",
-    "bestand": "PDF",
-    "docId": "85361e2a-c646-4c4c-9a05-3fc437d32247",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D50896"
-   },
-   {
-    "id": "2026D50894",
-    "titel": "Ontwerpbesluit goedkeuring subsidieregeling rechtsbijstand en aanverwante kosten Wet Groningen",
-    "bestand": "PDF",
-    "docId": "f2ad6ed6-70a3-451b-9b39-5591a2f214b7",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D50894"
-   },
-   {
-    "id": "2026D50895",
-    "titel": "Subsidieregeling 2e Wijzigingsregeling kosteloze rechtsbijstand en aanverwante kosten Wet Groningen",
-    "bestand": "PDF",
-    "docId": "892c277c-b4da-46cb-8da3-f0da4971c98d",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D50895"
-   }
-  ]
  },
  {
   "id": "2026D51020",
