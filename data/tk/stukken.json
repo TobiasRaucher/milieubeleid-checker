@@ -546,6 +546,47 @@
   "volledig": true
  },
  {
+  "id": "2026D67965",
+  "docId": "6800bd90-aa93-43e8-938d-5d4d2efd660f",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-18",
+  "titel": "Stimulering duurzame energieproductie ",
+  "onderwerp": "Uitvoeringsagenda Traject stimulering aardwarmte",
+  "zaak": "2026Z29146",
+  "ministerie": "Klimaat en Groene Groei",
+  "ondertekenaar": "S. van Veldhoven-van der Meer",
+  "functie": "minister van Klimaat en Groene Groei",
+  "kamerstuk": "31239-462",
+  "dossiers": [
+   {
+    "nummer": 31239,
+    "toevoeging": null,
+    "titel": "Stimulering duurzame energieproductie "
+   }
+  ],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z29146&did=2026D67965",
+  "bijlagen": [
+   {
+    "id": "2026D67967",
+    "titel": "Beslisnota bij Kamerbrief Uitvoeringsagenda Traject Stimulering Aardwarmte",
+    "bestand": "PDF",
+    "docId": "3dd27706-8e4c-4bb9-ae1e-e2683e514378",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D67967"
+   },
+   {
+    "id": "2026D67966",
+    "titel": "Uitvoeringsagenda Stimulering Aardwarmte",
+    "bestand": "PDF",
+    "docId": "3d157bc3-d86c-4c87-8a07-e09930928a93",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D67966"
+   }
+  ]
+ },
+ {
   "id": "2026D68054",
   "docId": "d79ac0f4-ed80-47dc-ba2a-3e335274b454",
   "bestand": "DOCX",
@@ -783,41 +824,6 @@
    "klimaat-energie"
   ],
   "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z29237&did=2026D68299"
- },
- {
-  "id": "2026D67965",
-  "docId": "6800bd90-aa93-43e8-938d-5d4d2efd660f",
-  "bestand": "DOCX",
-  "soort": "Brief regering",
-  "datum": "2026-12-18",
-  "titel": null,
-  "onderwerp": "Uitvoeringsagenda Traject stimulering aardwarmte",
-  "zaak": "2026Z29146",
-  "ministerie": "Klimaat en Groene Groei",
-  "ondertekenaar": "S. van Veldhoven-van der Meer",
-  "functie": "minister van Klimaat en Groene Groei",
-  "kamerstuk": null,
-  "dossiers": [],
-  "sectoren": [
-   "klimaat-energie"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z29146&did=2026D67965",
-  "bijlagen": [
-   {
-    "id": "2026D67967",
-    "titel": "Beslisnota bij Kamerbrief Uitvoeringsagenda Traject Stimulering Aardwarmte",
-    "bestand": "PDF",
-    "docId": "3dd27706-8e4c-4bb9-ae1e-e2683e514378",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D67967"
-   },
-   {
-    "id": "2026D67966",
-    "titel": "Uitvoeringsagenda Stimulering Aardwarmte",
-    "bestand": "PDF",
-    "docId": "3d157bc3-d86c-4c87-8a07-e09930928a93",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D67966"
-   }
-  ]
  },
  {
   "id": "2026D68112",
