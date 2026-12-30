@@ -1271,6 +1271,48 @@
   ]
  },
  {
+  "id": "2026D67271",
+  "docId": "102188f8-5f61-465c-9915-e71f26d7778b",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-17",
+  "titel": "Dierenwelzijn",
+  "onderwerp": "Aanpak stalbranden veehouderij najaar 2026",
+  "zaak": "2026Z28897",
+  "ministerie": "Landbouw, Visserij, Voedselzekerheid en Natuur",
+  "ondertekenaar": "S.P.A. Erkens",
+  "functie": "staatssecretaris van Landbouw, Visserij, Voedselzekerheid en Natuur",
+  "kamerstuk": "28286-1494",
+  "dossiers": [
+   {
+    "nummer": 28286,
+    "toevoeging": null,
+    "titel": "Dierenwelzijn"
+   }
+  ],
+  "sectoren": [
+   "natuur-stikstof-landbouw"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28897&did=2026D67271",
+  "bijlagen": [
+   {
+    "id": "2026D67273",
+    "titel": "Beslisnota bij Kamerbrief over aanpak stalbranden veehouderij najaar 2026",
+    "bestand": "PDF",
+    "docId": "d81e8409-ecf5-4279-a6de-45d17ce5af1e",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D67273"
+   },
+   {
+    "id": "2026D67272",
+    "titel": "Eindrapport - Proefkeuringen brandveiligheid elektra",
+    "bestand": "PDF",
+    "docId": "ca44a710-8e11-4e96-a71c-267d39584fae",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D67272",
+    "rapport": true
+   }
+  ]
+ },
+ {
   "id": "2026D67319",
   "docId": "b1b22b43-fd04-49ed-aacf-19512a9780dc",
   "bestand": "PDF",
@@ -1647,42 +1689,6 @@
     "bestand": "DOCX",
     "docId": "e314f09c-e0eb-49f2-94df-0550329ba831",
     "link": "https://www.tweedekamer.nl/downloads/document?id=2026D67307"
-   }
-  ]
- },
- {
-  "id": "2026D67271",
-  "docId": "102188f8-5f61-465c-9915-e71f26d7778b",
-  "bestand": "DOCX",
-  "soort": "Brief regering",
-  "datum": "2026-12-17",
-  "titel": null,
-  "onderwerp": "Aanpak stalbranden veehouderij najaar 2026",
-  "zaak": "2026Z28897",
-  "ministerie": "Landbouw, Visserij, Voedselzekerheid en Natuur",
-  "ondertekenaar": "S.P.A. Erkens",
-  "functie": "staatssecretaris van Landbouw, Visserij, Voedselzekerheid en Natuur",
-  "kamerstuk": null,
-  "dossiers": [],
-  "sectoren": [
-   "natuur-stikstof-landbouw"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28897&did=2026D67271",
-  "bijlagen": [
-   {
-    "id": "2026D67273",
-    "titel": "Beslisnota bij Kamerbrief over aanpak stalbranden veehouderij najaar 2026",
-    "bestand": "PDF",
-    "docId": "d81e8409-ecf5-4279-a6de-45d17ce5af1e",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D67273"
-   },
-   {
-    "id": "2026D67272",
-    "titel": "Eindrapport - Proefkeuringen brandveiligheid elektra",
-    "bestand": "PDF",
-    "docId": "ca44a710-8e11-4e96-a71c-267d39584fae",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D67272",
-    "rapport": true
    }
   ]
  },
@@ -24947,6 +24953,51 @@
   "volledig": true
  },
  {
+  "id": "2026D45797",
+  "docId": "0a351675-7a78-4c83-bf59-8bf132260eb8",
+  "bestand": "PDF",
+  "soort": "Verslag van een schriftelijk overleg",
+  "datum": "2026-09-24",
+  "titel": "Raad voor Vervoer, Telecommunicatie en Energie",
+  "onderwerp": "De geannoteerde agenda Energieraad (informeel) 28-29 september 2026",
+  "zaak": "2026Z19783",
+  "ministerie": "Klimaat en Groene Groei",
+  "ondertekenaar": "S. van Veldhoven-van der Meer",
+  "functie": "minister van Klimaat en Groene Groei",
+  "kamerstuk": "21501-33-1242",
+  "dossiers": [
+   {
+    "nummer": 21501,
+    "toevoeging": "33",
+    "titel": "Raad voor Vervoer, Telecommunicatie en Energie"
+   }
+  ],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z19783&did=2026D45797",
+  "bijlagen": [
+   {
+    "id": "2026D45798",
+    "titel": "Beslisnota bij verslag van een schriftelijk overleg over de geannoteerde agenda Energieraad (informeel) 28-29 september 2026",
+    "bestand": "PDF",
+    "docId": "86e16909-e708-416a-9e5a-3b0b175fce3c",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D45798"
+   }
+  ],
+  "publicatie": "kst-21501-33-1242",
+  "besluiten": [
+   {
+    "datum": "2026-10-06",
+    "activiteit": "2026A04781",
+    "commissie": "K&GG",
+    "teksten": [
+     "Betrokken bij het tweeminutendebat op 24 september 2028."
+    ]
+   }
+  ]
+ },
+ {
   "id": "2026D45904",
   "docId": "16989446-f0a1-49db-887e-0a1513abd91c",
   "bestand": "PDF",
@@ -25231,50 +25282,6 @@
   ],
   "publicatie": "ah-tk-20262027-108",
   "volledig": true
- },
- {
-  "id": "2026D45797",
-  "docId": "0a351675-7a78-4c83-bf59-8bf132260eb8",
-  "bestand": "DOCX",
-  "soort": "Verslag van een schriftelijk overleg",
-  "datum": "2026-09-24",
-  "titel": "Raad voor Vervoer, Telecommunicatie en Energie",
-  "onderwerp": "De geannoteerde agenda Energieraad (informeel) 28-29 september 2026",
-  "zaak": "2026Z19783",
-  "ministerie": "Klimaat en Groene Groei",
-  "ondertekenaar": "S. van Veldhoven-van der Meer",
-  "functie": "minister van Klimaat en Groene Groei",
-  "kamerstuk": "21501-33-1242",
-  "dossiers": [
-   {
-    "nummer": 21501,
-    "toevoeging": "33",
-    "titel": "Raad voor Vervoer, Telecommunicatie en Energie"
-   }
-  ],
-  "sectoren": [
-   "klimaat-energie"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z19783&did=2026D45797",
-  "bijlagen": [
-   {
-    "id": "2026D45798",
-    "titel": "Beslisnota bij verslag van een schriftelijk overleg over de geannoteerde agenda Energieraad (informeel) 28-29 september 2026",
-    "bestand": "PDF",
-    "docId": "86e16909-e708-416a-9e5a-3b0b175fce3c",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D45798"
-   }
-  ],
-  "besluiten": [
-   {
-    "datum": "2026-10-06",
-    "activiteit": "2026A04781",
-    "commissie": "K&GG",
-    "teksten": [
-     "Betrokken bij het tweeminutendebat op 24 september 2028."
-    ]
-   }
-  ]
  },
  {
   "id": "2026D45840",
