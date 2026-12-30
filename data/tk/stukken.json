@@ -546,6 +546,47 @@
   "volledig": true
  },
  {
+  "id": "2026D68092",
+  "docId": "37f86668-2efd-4c4a-a147-6e51586251c0",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-18",
+  "titel": "Parlementaire enquête aardgaswinning Groningen",
+  "onderwerp": "Uitvoeringsprogramma Rijk Groningen en Noord-Drenthe",
+  "zaak": "2026Z29181",
+  "ministerie": "Binnenlandse Zaken en Koninkrijksrelaties",
+  "ondertekenaar": "P.E. Heerma",
+  "functie": "minister van Binnenlandse Zaken en Koninkrijksrelaties",
+  "kamerstuk": "35561-81",
+  "dossiers": [
+   {
+    "nummer": 35561,
+    "toevoeging": null,
+    "titel": "Parlementaire enquête aardgaswinning Groningen"
+   }
+  ],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z29181&did=2026D68092",
+  "bijlagen": [
+   {
+    "id": "2026D68094",
+    "titel": "Beslisnota bij Kamerbrief over uitvoeringsprogramma Rijk Groningen en Noord-Drenthe",
+    "bestand": "PDF",
+    "docId": "52aa2428-2d7d-4479-8164-57e9a7cda7ae",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D68094"
+   },
+   {
+    "id": "2026D68093",
+    "titel": "Uitvoeringsprogramma Rijk Groningen en Noord-Drenthe",
+    "bestand": "PDF",
+    "docId": "768b8b1f-51d4-4421-96b7-ba8e277998d0",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D68093"
+   }
+  ]
+ },
+ {
   "id": "2026D67931",
   "docId": "ddee1833-8e10-4f20-b478-0564a0c260a2",
   "bestand": "PDF",
@@ -1271,6 +1312,54 @@
   ]
  },
  {
+  "id": "2026D67802",
+  "docId": "f558fdde-d451-4a2f-9860-9e651045ffaa",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-17",
+  "titel": "Dierenwelzijn",
+  "onderwerp": "Verzamelbrief motie en toezeggingen over dierenwelzijn in de veehouderij",
+  "zaak": "2026Z29070",
+  "ministerie": "Landbouw, Visserij, Voedselzekerheid en Natuur",
+  "ondertekenaar": "S.P.A. Erkens",
+  "functie": "staatssecretaris van Landbouw, Visserij, Voedselzekerheid en Natuur",
+  "kamerstuk": "28286-1495",
+  "dossiers": [
+   {
+    "nummer": 28286,
+    "toevoeging": null,
+    "titel": "Dierenwelzijn"
+   }
+  ],
+  "sectoren": [
+   "natuur-stikstof-landbouw"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z29070&did=2026D67802",
+  "bijlagen": [
+   {
+    "id": "2026D67805",
+    "titel": "Beslisnota bij Verzamelbrief motie en toezeggingen over dierenwelzijn in de veehouderij",
+    "bestand": "PDF",
+    "docId": "308b0f29-d640-4f75-b9b8-54e8aec3923d",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D67805"
+   },
+   {
+    "id": "2026D67804",
+    "titel": "Connecting Agri Food Bouwstenen voor informatie en nformatiesystemen ten behoeve van de Autoriteit Dierwaardige veehouderij",
+    "bestand": "PDF",
+    "docId": "c25e4700-4dd3-4c10-8bd5-29ffebdd503b",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D67804"
+   },
+   {
+    "id": "2026D67803",
+    "titel": "LTO Projectplan verbetering vangen laden en doden van konijnen",
+    "bestand": "PDF",
+    "docId": "845a16ad-ccb6-407f-8890-c04bbbc76850",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D67803"
+   }
+  ]
+ },
+ {
   "id": "2026D67306",
   "docId": "60f3fada-bbe9-458a-96b1-e4ae42299fb1",
   "bestand": "DOCX",
@@ -1621,48 +1710,6 @@
   "volledig": true
  },
  {
-  "id": "2026D67802",
-  "docId": "f558fdde-d451-4a2f-9860-9e651045ffaa",
-  "bestand": "DOCX",
-  "soort": "Brief regering",
-  "datum": "2026-12-17",
-  "titel": null,
-  "onderwerp": "Verzamelbrief motie en toezeggingen over dierenwelzijn in de veehouderij",
-  "zaak": "2026Z29070",
-  "ministerie": "Landbouw, Visserij, Voedselzekerheid en Natuur",
-  "ondertekenaar": "S.P.A. Erkens",
-  "functie": "staatssecretaris van Landbouw, Visserij, Voedselzekerheid en Natuur",
-  "kamerstuk": null,
-  "dossiers": [],
-  "sectoren": [
-   "natuur-stikstof-landbouw"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z29070&did=2026D67802",
-  "bijlagen": [
-   {
-    "id": "2026D67805",
-    "titel": "Beslisnota bij Verzamelbrief motie en toezeggingen over dierenwelzijn in de veehouderij",
-    "bestand": "PDF",
-    "docId": "308b0f29-d640-4f75-b9b8-54e8aec3923d",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D67805"
-   },
-   {
-    "id": "2026D67804",
-    "titel": "Connecting Agri Food Bouwstenen voor informatie en nformatiesystemen ten behoeve van de Autoriteit Dierwaardige veehouderij",
-    "bestand": "PDF",
-    "docId": "c25e4700-4dd3-4c10-8bd5-29ffebdd503b",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D67804"
-   },
-   {
-    "id": "2026D67803",
-    "titel": "LTO Projectplan verbetering vangen laden en doden van konijnen",
-    "bestand": "PDF",
-    "docId": "845a16ad-ccb6-407f-8890-c04bbbc76850",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D67803"
-   }
-  ]
- },
- {
   "id": "2026D67442",
   "docId": "39027451-0952-4bed-b872-bb946b3e7a23",
   "bestand": "DOCX",
@@ -1755,6 +1802,40 @@
   ],
   "publicatie": "ah-tk-20262027-937",
   "volledig": true
+ },
+ {
+  "id": "2026D67188",
+  "docId": "445d4459-abb7-4aa8-a97b-255ecd36990a",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-16",
+  "titel": "Gezondheid en milieu",
+  "onderwerp": "Reactie op verzoek commissie over de brandbrief van Huurderscollectief Pottebakkerserf Rijssen over een acute gezondheidscrisis en gedwongen ontruiming door UF-schuim",
+  "zaak": "2026Z28873",
+  "ministerie": "Volkshuisvesting en Ruimtelijke Ordening",
+  "ondertekenaar": "E. Boekholt-O’Sullivan",
+  "functie": "minister van Volkshuisvesting en Ruimtelijke Ordening",
+  "kamerstuk": "28089-385",
+  "dossiers": [
+   {
+    "nummer": 28089,
+    "toevoeging": null,
+    "titel": "Gezondheid en milieu"
+   }
+  ],
+  "sectoren": [
+   "circulair-vervuiling"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28873&did=2026D67188",
+  "bijlagen": [
+   {
+    "id": "2026D67189",
+    "titel": "Beslisnota bij Kamerbrief over reactie op verzoek commissie over de brandbrief van Huurderscollectief Pottebakkerserf Rijssen over een acute gezondheidscrisis en gedwongen ontruiming door UF-schuim",
+    "bestand": "PDF",
+    "docId": "f68f8813-7961-4bea-bb02-feaa943cfff8",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D67189"
+   }
+  ]
  },
  {
   "id": "2026D66892",
@@ -1897,40 +1978,6 @@
     "bestand": "PDF",
     "docId": "8c5d1aac-8bef-42e9-be26-bb26d526faeb",
     "link": "https://www.tweedekamer.nl/downloads/document?id=2026D67238"
-   }
-  ]
- },
- {
-  "id": "2026D67188",
-  "docId": "445d4459-abb7-4aa8-a97b-255ecd36990a",
-  "bestand": "DOCX",
-  "soort": "Brief regering",
-  "datum": "2026-12-16",
-  "titel": "Gezondheid en milieu",
-  "onderwerp": "Reactie op verzoek commissie over de brandbrief van Huurderscollectief Pottebakkerserf Rijssen over een acute gezondheidscrisis en gedwongen ontruiming door UF-schuim",
-  "zaak": "2026Z28873",
-  "ministerie": "Volkshuisvesting en Ruimtelijke Ordening",
-  "ondertekenaar": "E. Boekholt-O’Sullivan",
-  "functie": "minister van Volkshuisvesting en Ruimtelijke Ordening",
-  "kamerstuk": "28089-385",
-  "dossiers": [
-   {
-    "nummer": 28089,
-    "toevoeging": null,
-    "titel": "Gezondheid en milieu"
-   }
-  ],
-  "sectoren": [
-   "circulair-vervuiling"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28873&did=2026D67188",
-  "bijlagen": [
-   {
-    "id": "2026D67189",
-    "titel": "Beslisnota bij Kamerbrief over reactie op verzoek commissie over de brandbrief van Huurderscollectief Pottebakkerserf Rijssen over een acute gezondheidscrisis en gedwongen ontruiming door UF-schuim",
-    "bestand": "PDF",
-    "docId": "f68f8813-7961-4bea-bb02-feaa943cfff8",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D67189"
    }
   ]
  },
@@ -2152,6 +2199,40 @@
   ]
  },
  {
+  "id": "2026D66313",
+  "docId": "f7679bbd-34b1-46e5-b7a4-5bfbcf92de75",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-15",
+  "titel": "Voorzienings- en leveringszekerheid energie",
+  "onderwerp": "Appreciatie van de gewijzigde motie van de leden Van Oosterhout en Kathmann over extra afspraken en eisen vastleggen in de nationale geïntegreerde aanpak datacenters (t.v.v. 29023-739)",
+  "zaak": "2026Z28554",
+  "ministerie": "Economische Zaken en Klimaat",
+  "ondertekenaar": "J. de Bat",
+  "functie": "staatssecretaris van Economische Zaken en Klimaat",
+  "kamerstuk": "29023-782",
+  "dossiers": [
+   {
+    "nummer": 29023,
+    "toevoeging": null,
+    "titel": "Voorzienings- en leveringszekerheid energie"
+   }
+  ],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28554&did=2026D66313",
+  "bijlagen": [
+   {
+    "id": "2026D66314",
+    "titel": "Beslisnota bij Kamerbrief over appreciatie van de gewijzigde motie van de leden Van Oosterhout en Kathmann over extra afspraken en eisen vastleggen in de nationale geïntegreerde aanpak datacenters (t.v.v. 29023-739)",
+    "bestand": "PDF",
+    "docId": "63c53dc3-0c17-47eb-ab0c-80b1e54435ba",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D66314"
+   }
+  ]
+ },
+ {
   "id": "2026D66232",
   "docId": "01a5975c-ddd5-4695-84c7-1234fd940c13",
   "bestand": "PDF",
@@ -2328,40 +2409,6 @@
   ],
   "publicatie": "kv-tk-2026Z28582",
   "volledig": true
- },
- {
-  "id": "2026D66313",
-  "docId": "f7679bbd-34b1-46e5-b7a4-5bfbcf92de75",
-  "bestand": "DOCX",
-  "soort": "Brief regering",
-  "datum": "2026-12-15",
-  "titel": "Voorzienings- en leveringszekerheid energie",
-  "onderwerp": "Appreciatie van de gewijzigde motie van de leden Van Oosterhout en Kathmann over extra afspraken en eisen vastleggen in de nationale geïntegreerde aanpak datacenters (t.v.v. 29023-739)",
-  "zaak": "2026Z28554",
-  "ministerie": "Economische Zaken en Klimaat",
-  "ondertekenaar": "J. de Bat",
-  "functie": "staatssecretaris van Economische Zaken en Klimaat",
-  "kamerstuk": "29023-782",
-  "dossiers": [
-   {
-    "nummer": 29023,
-    "toevoeging": null,
-    "titel": "Voorzienings- en leveringszekerheid energie"
-   }
-  ],
-  "sectoren": [
-   "klimaat-energie"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28554&did=2026D66313",
-  "bijlagen": [
-   {
-    "id": "2026D66314",
-    "titel": "Beslisnota bij Kamerbrief over appreciatie van de gewijzigde motie van de leden Van Oosterhout en Kathmann over extra afspraken en eisen vastleggen in de nationale geïntegreerde aanpak datacenters (t.v.v. 29023-739)",
-    "bestand": "PDF",
-    "docId": "63c53dc3-0c17-47eb-ab0c-80b1e54435ba",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D66314"
-   }
-  ]
  },
  {
   "id": "2026D66229",
