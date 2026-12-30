@@ -547,6 +547,35 @@
   "volledig": true
  },
  {
+  "id": "2026D68277",
+  "docId": "e4cd47f1-1080-4c7d-b14b-f367c685f203",
+  "bestand": "PDF",
+  "soort": "Antwoord schriftelijke vragen",
+  "datum": "2026-12-18",
+  "titel": null,
+  "onderwerp": "Antwoord op vragen van het lid Beckerman over nieuwe problemen met de fiscus door verduurzamingsmaatregelen Nij Begun ",
+  "zaak": "2026Z28278",
+  "ministerie": "Volkshuisvesting en Ruimtelijke Ordening",
+  "ondertekenaar": "E. Boekholt-O’Sullivan",
+  "functie": "minister van Volkshuisvesting en Ruimtelijke Ordening",
+  "kamerstuk": null,
+  "dossiers": [],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/kamervragen/detail?id=2026Z28278&did=2026D68277",
+  "bijlagen": [
+   {
+    "id": "2026D68278",
+    "titel": "Beslisnota bij antwoord op vragen van het lid Beckerman over nieuwe problemen met de fiscus door verduurzamingsmaatregelen Nij Begun",
+    "bestand": "PDF",
+    "docId": "94fb0840-9226-4222-8f2f-b8c9eb0c04a4",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D68278"
+   }
+  ],
+  "publicatie": "ah-tk-20262027-982"
+ },
+ {
   "id": "2026D68054",
   "docId": "d79ac0f4-ed80-47dc-ba2a-3e335274b454",
   "bestand": "DOCX",
@@ -637,35 +666,6 @@
     "link": "https://www.tweedekamer.nl/downloads/document?id=2026D67984"
    }
   ]
- },
- {
-  "id": "2026D68277",
-  "docId": "e4cd47f1-1080-4c7d-b14b-f367c685f203",
-  "bestand": "PDF",
-  "soort": "Antwoord schriftelijke vragen",
-  "datum": "2026-12-18",
-  "titel": null,
-  "onderwerp": "Antwoord op vragen van het lid Beckerman over nieuwe problemen met de fiscus door verduurzamingsmaatregelen Nij Begun ",
-  "zaak": "2026Z28278",
-  "ministerie": "Volkshuisvesting en Ruimtelijke Ordening",
-  "ondertekenaar": "E. Boekholt-O’Sullivan",
-  "functie": "minister van Volkshuisvesting en Ruimtelijke Ordening",
-  "kamerstuk": null,
-  "dossiers": [],
-  "sectoren": [
-   "klimaat-energie"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/kamervragen/detail?id=2026Z28278&did=2026D68277",
-  "bijlagen": [
-   {
-    "id": "2026D68278",
-    "titel": "Beslisnota bij antwoord op vragen van het lid Beckerman over nieuwe problemen met de fiscus door verduurzamingsmaatregelen Nij Begun",
-    "bestand": "PDF",
-    "docId": "94fb0840-9226-4222-8f2f-b8c9eb0c04a4",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D68278"
-   }
-  ],
-  "publicatie": "ah-tk-20262027-982"
  },
  {
   "id": "2026D67965",
