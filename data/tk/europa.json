@@ -1,5 +1,5 @@
 {
- "opgehaald": "2026-12-29",
+ "opgehaald": "2026-12-30",
  "wetten": 178,
  "herzien": {
   "31998L0058": [
@@ -56,14 +56,6 @@
     "titel": ""
    }
   ],
-  "32006R1907": [
-   {
-    "celex": "52025PC0386",
-    "datum": "2025-07-08",
-    "procedure": "2025/0207/COD",
-    "titel": "Voorstel voor een VERORDENING VAN HET EUROPEES PARLEMENT EN DE RAAD betreffende het Europees Agentschap voor chemische stoffen en tot wijziging van Verordeningen (EG) nr. 1907/2006, (EU) nr. 528/2012, (EU) nr. 649/2012 en (EU) 2019/1021"
-   }
-  ],
   "32008L0098": [
    {
     "celex": "52026PC1165",
@@ -88,14 +80,6 @@
     "datum": "2025-12-10",
     "procedure": "2025/0396/COD",
     "titel": "Voorstel voor een RICHTLIJN VAN HET EUROPEES PARLEMENT EN DE RAAD tot opschorting van de toepassing van de regels inzake de aanwijzing van gemachtigden voor de uitgebreide producentenverantwoordelijkheid voor afvalstoffen, afgedankte elektrische en elektronische apparatuur en kunststofafval voor eenmalig gebruik"
-   }
-  ],
-  "32008R1272": [
-   {
-    "celex": "52025PC0531",
-    "datum": "2025-07-08",
-    "procedure": "2025/0531/COD",
-    "titel": "Voorstel voor een VERORDENING VAN HET EUROPEES PARLEMENT EN DE RAAD tot wijziging van de Verordeningen (EG) nr. 1272/2008, (EG) nr. 1223/2009 en (EU) 2019/1009 met betrekking tot vereenvoudiging van bepaalde vereisten en procedures voor chemische producten"
    }
   ],
   "32009L0128": [
@@ -130,14 +114,6 @@
     "titel": "Voorstel voor een RICHTLIJN VAN HET EUROPEES PARLEMENT EN DE RAAD tot wijziging van de Richtlijnen 2008/98/EG, 2010/75/EU, (EU) 2015/2193 en (EU) 2024/1785 van het Europees Parlement en de Raad met betrekking tot de vereenvoudiging van bepaalde verplichtingen en de vermindering van administratieve lasten"
    }
   ],
-  "32011L0065": [
-   {
-    "celex": "52025PC0503",
-    "datum": "2025-05-21",
-    "procedure": "2025/0133/COD",
-    "titel": "Voorstel voor een RICHTLIJN VAN HET EUROPEES PARLEMENT EN DE RAAD tot wijziging van de Richtlijnen 2000/14/EG, 2011/65/EU, 2013/53/EU, 2014/29/EU, 2014/30/EU, 2014/31/EU, 2014/32/EU, 2014/33/EU, 2014/34/EU, 2014/35/EU, 2014/53/EU, 2014/68/EU en 2014/90/EU van het Europees Parlement en de Raad wat betreft digitalisering en gemeenschappelijke specificaties"
-   }
-  ],
   "32011R0305": [
    {
     "celex": "52026PC1184",
@@ -166,20 +142,6 @@
     "datum": "2025-12-16",
     "procedure": "2025/0410/COD",
     "titel": "Voorstel voor een VERORDENING VAN HET EUROPEES PARLEMENT EN DE RAAD tot wijziging van de Verordeningen (EG) nr. 999/2001, (EG) nr. 1829/2003, (EG) nr. 1831/2003, (EG) nr. 852/2004, (EG) nr. 853/2004, (EG) nr. 396/2005, (EG) nr. 1099/2009, (EG) nr. 1107/2009, (EG) nr. 528/2012 en (EU) 2017/625 wat betreft de vereenvoudiging en versterking van de veiligheidsvoorschriften voor levensmiddelen en diervoeders"
-   },
-   {
-    "celex": "52025PC0386",
-    "datum": "2025-07-08",
-    "procedure": "2025/0207/COD",
-    "titel": "Voorstel voor een VERORDENING VAN HET EUROPEES PARLEMENT EN DE RAAD betreffende het Europees Agentschap voor chemische stoffen en tot wijziging van Verordeningen (EG) nr. 1907/2006, (EU) nr. 528/2012, (EU) nr. 649/2012 en (EU) 2019/1021"
-   }
-  ],
-  "32012R0649": [
-   {
-    "celex": "52025PC0386",
-    "datum": "2025-07-08",
-    "procedure": "2025/0207/COD",
-    "titel": "Voorstel voor een VERORDENING VAN HET EUROPEES PARLEMENT EN DE RAAD betreffende het Europees Agentschap voor chemische stoffen en tot wijziging van Verordeningen (EG) nr. 1907/2006, (EU) nr. 528/2012, (EU) nr. 649/2012 en (EU) 2019/1021"
    }
   ],
   "32013R1380": [
@@ -228,14 +190,6 @@
     "datum": "2025-12-10",
     "procedure": "2025/0400/COD",
     "titel": "Voorstel voor een RICHTLIJN VAN HET EUROPEES PARLEMENT EN DE RAAD tot wijziging van de Richtlijnen (EU) 2018/2001, (EU) 2019/944 en (EU) 2024/1788 wat betreft het versnellen van vergunningsprocedures"
-   }
-  ],
-  "32018R0848": [
-   {
-    "celex": "52025PC0780",
-    "datum": "2025-12-16",
-    "procedure": "2025/0417/COD",
-    "titel": "Voorstel voor een VERORDENING VAN HET EUROPEES PARLEMENT EN DE RAAD tot wijziging van Verordening (EU) 2018/848 wat betreft bepaalde productie-, etiketterings- en certificeringsvoorschriften en bepaalde voorschriften voor de handel met derde landen"
    }
   ],
   "32018R1999": [
@@ -290,20 +244,6 @@
     "datum": "2026-12-10",
     "procedure": "2026/0390/COD",
     "titel": ""
-   },
-   {
-    "celex": "52025PC0531",
-    "datum": "2025-07-08",
-    "procedure": "2025/0531/COD",
-    "titel": "Voorstel voor een VERORDENING VAN HET EUROPEES PARLEMENT EN DE RAAD tot wijziging van de Verordeningen (EG) nr. 1272/2008, (EG) nr. 1223/2009 en (EU) 2019/1009 met betrekking tot vereenvoudiging van bepaalde vereisten en procedures voor chemische producten"
-   }
-  ],
-  "32019R1021": [
-   {
-    "celex": "52025PC0386",
-    "datum": "2025-07-08",
-    "procedure": "2025/0207/COD",
-    "titel": "Voorstel voor een VERORDENING VAN HET EUROPEES PARLEMENT EN DE RAAD betreffende het Europees Agentschap voor chemische stoffen en tot wijziging van Verordeningen (EG) nr. 1907/2006, (EU) nr. 528/2012, (EU) nr. 649/2012 en (EU) 2019/1021"
    }
   ],
   "32019R2088": [
@@ -412,18 +352,6 @@
     "datum": "2025-12-10",
     "procedure": "2025/0397/COD",
     "titel": "Voorstel voor een VERORDENING VAN HET EUROPEES PARLEMENT EN DE RAAD tot wijziging van Verordening (EU) 2023/1542 en Verordening (EU) 2024/1244 wat de vereenvoudiging van bepaalde voorschriften en de vermindering van administratieve lasten betreft"
-   },
-   {
-    "celex": "52025PC0504",
-    "datum": "2025-05-21",
-    "procedure": "2025/0134/COD",
-    "titel": "Voorstel voor een VERORDENING VAN HET EUROPEES PARLEMENT EN DE RAAD tot wijziging van de Verordeningen (EG) nr. 765/2008, (EU) 2016/424, (EU) 2016/425, (EU) 2016/426, (EU) 2023/1230, (EU) 2023/1542 en (EU) 2024/1781 wat betreft digitalisering en gemeenschappelijke specificaties"
-   },
-   {
-    "celex": "52025PC0501",
-    "datum": "2025-05-21",
-    "procedure": "2025/0130/COD",
-    "titel": "Voorstel voor een VERORDENING VAN HET EUROPEES PARLEMENT EN DE RAAD tot wijziging van de Verordeningen (EU) 2016/679, (EU) 2016/1036, (EU) 2016/1037, (EU) 2017/1129, (EU) 2023/1542 en (EU) 2024/573 wat betreft de uitbreiding van bepaalde voor kleine en middelgrote ondernemingen beschikbare verzachtende maatregelen tot kleine midcap-ondernemingen en verdere vereenvoudigingsmaatregelen"
    }
   ],
   "32023R1805": [
@@ -464,14 +392,6 @@
     "datum": "2025-12-10",
     "procedure": "2025/0400/COD",
     "titel": "Voorstel voor een RICHTLIJN VAN HET EUROPEES PARLEMENT EN DE RAAD tot wijziging van de Richtlijnen (EU) 2018/2001, (EU) 2019/944 en (EU) 2024/1788 wat betreft het versnellen van vergunningsprocedures"
-   }
-  ],
-  "32024R0573": [
-   {
-    "celex": "52025PC0501",
-    "datum": "2025-05-21",
-    "procedure": "2025/0130/COD",
-    "titel": "Voorstel voor een VERORDENING VAN HET EUROPEES PARLEMENT EN DE RAAD tot wijziging van de Verordeningen (EU) 2016/679, (EU) 2016/1036, (EU) 2016/1037, (EU) 2017/1129, (EU) 2023/1542 en (EU) 2024/573 wat betreft de uitbreiding van bepaalde voor kleine en middelgrote ondernemingen beschikbare verzachtende maatregelen tot kleine midcap-ondernemingen en verdere vereenvoudigingsmaatregelen"
    }
   ],
   "32024R1157": [
@@ -538,12 +458,6 @@
     "datum": "2026-09-09",
     "procedure": "2026/0265/COD",
     "titel": "Voorstel voor een VERORDENING VAN HET EUROPEES PARLEMENT EN DE RAAD betreffende overheidsopdrachten en concessies, tot intrekking van de Richtlijnen 2014/23/EU, 2014/24/EU en 2014/25/EU en tot wijziging van de Verordeningen (EG) nr. 1370/2007, (EU) 2023/1542, (EU) 2024/1157, (EU) 2024/1252, (EU) 2024/1735, (EU) 2024/1781, (EU) 2024/2847, (EU) 2024/3110 en (EU) 2025/40, en de Richtlijnen 2008/98/EG, (EU) 2019/882, (EU) 2022/2381, (EU) 2023/1791 en (EU) 2024/1760 (verordening inzake overheidsopdrachten)"
-   },
-   {
-    "celex": "52025PC0504",
-    "datum": "2025-05-21",
-    "procedure": "2025/0134/COD",
-    "titel": "Voorstel voor een VERORDENING VAN HET EUROPEES PARLEMENT EN DE RAAD tot wijziging van de Verordeningen (EG) nr. 765/2008, (EU) 2016/424, (EU) 2016/425, (EU) 2016/426, (EU) 2023/1230, (EU) 2023/1542 en (EU) 2024/1781 wat betreft digitalisering en gemeenschappelijke specificaties"
    }
   ],
   "32024R1789": [
