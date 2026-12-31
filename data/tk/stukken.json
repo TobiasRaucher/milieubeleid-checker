@@ -548,6 +548,75 @@
   "volledig": true
  },
  {
+  "id": "2026D68038",
+  "docId": "a27bbb54-0f2c-4934-b3d1-f9ba7e4afdaa",
+  "bestand": "DOCX",
+  "soort": "Verslag van een schriftelijk overleg",
+  "datum": "2026-12-18",
+  "titel": "Dierenwelzijn",
+  "onderwerp": "Ontwerp-AMvB dierwaardige veehouderij (Kamerstuk 28286-1481)",
+  "zaak": "2026Z29167",
+  "ministerie": "Landbouw, Visserij, Voedselzekerheid en Natuur",
+  "ondertekenaar": "S.P.A. Erkens",
+  "functie": "staatssecretaris van Landbouw, Visserij, Voedselzekerheid en Natuur",
+  "kamerstuk": "28286-1496",
+  "dossiers": [
+   {
+    "nummer": 28286,
+    "toevoeging": null,
+    "titel": "Dierenwelzijn"
+   }
+  ],
+  "sectoren": [
+   "natuur-stikstof-landbouw"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z29167&did=2026D68038",
+  "bijlagen": [
+   {
+    "id": "2026D68044",
+    "titel": "Beslisnota bij het verslag van een schriftelijk overleg over ontwerp-AMvB dierwaardige veehouderij (Kamerstuk 28286-1481)",
+    "bestand": "PDF",
+    "docId": "c2cd1c08-5307-457f-b9e5-9eab1c720d29",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D68044"
+   },
+   {
+    "id": "2026D68040",
+    "titel": "Definitieve Verslag Agrarische praktijktoets AMvB dierwaardige veehouderij Vleeskuikens",
+    "bestand": "PDF",
+    "docId": "cc1ca690-0174-4eed-9172-198e090bdfd7",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D68040"
+   },
+   {
+    "id": "2026D68039",
+    "titel": "Definitieve verslag Agrarische praktijktoets Dierwaardige Varkenshouderij Varkens",
+    "bestand": "PDF",
+    "docId": "e8308919-09a7-4ede-b445-eeda3f10231f",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D68039"
+   },
+   {
+    "id": "2026D68042",
+    "titel": "Definitieve verslag Agrarische praktijktoets Dierwaardige veehouderij Kalveren",
+    "bestand": "PDF",
+    "docId": "ed4f7c2c-f929-440b-bd8c-8c0c0cf0890d",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D68042"
+   },
+   {
+    "id": "2026D68043",
+    "titel": "Definitieve verslag Agrarische praktijktoets melkvee",
+    "bestand": "PDF",
+    "docId": "f281e0c1-44ff-4411-a334-153aa99cd895",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D68043"
+   },
+   {
+    "id": "2026D68041",
+    "titel": "Definitieve verslag Agrarische praktijktoetst AMvB dierwaardige veehouderij Leghennen",
+    "bestand": "PDF",
+    "docId": "de0c2b89-b434-49a1-87de-3b7c736f0440",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D68041"
+   }
+  ]
+ },
+ {
   "id": "2026D68267",
   "docId": "a2f8b16d-0060-4c19-9653-a187f5785754",
   "bestand": "DOCX",
@@ -1302,69 +1371,6 @@
   ],
   "publicatie": "ah-tk-20262027-982",
   "volledig": true
- },
- {
-  "id": "2026D68038",
-  "docId": "a27bbb54-0f2c-4934-b3d1-f9ba7e4afdaa",
-  "bestand": "DOCX",
-  "soort": "Verslag van een schriftelijk overleg",
-  "datum": "2026-12-18",
-  "titel": null,
-  "onderwerp": "Ontwerp-AMvB dierwaardige veehouderij (Kamerstuk 28286-1481)",
-  "zaak": "2026Z29167",
-  "ministerie": "Landbouw, Visserij, Voedselzekerheid en Natuur",
-  "ondertekenaar": "S.P.A. Erkens",
-  "functie": "staatssecretaris van Landbouw, Visserij, Voedselzekerheid en Natuur",
-  "kamerstuk": null,
-  "dossiers": [],
-  "sectoren": [
-   "natuur-stikstof-landbouw"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z29167&did=2026D68038",
-  "bijlagen": [
-   {
-    "id": "2026D68044",
-    "titel": "Beslisnota bij het verslag van een schriftelijk overleg over ontwerp-AMvB dierwaardige veehouderij (Kamerstuk 28286-1481)",
-    "bestand": "PDF",
-    "docId": "c2cd1c08-5307-457f-b9e5-9eab1c720d29",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D68044"
-   },
-   {
-    "id": "2026D68040",
-    "titel": "Definitieve Verslag Agrarische praktijktoets AMvB dierwaardige veehouderij Vleeskuikens",
-    "bestand": "PDF",
-    "docId": "cc1ca690-0174-4eed-9172-198e090bdfd7",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D68040"
-   },
-   {
-    "id": "2026D68039",
-    "titel": "Definitieve verslag Agrarische praktijktoets Dierwaardige Varkenshouderij Varkens",
-    "bestand": "PDF",
-    "docId": "e8308919-09a7-4ede-b445-eeda3f10231f",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D68039"
-   },
-   {
-    "id": "2026D68042",
-    "titel": "Definitieve verslag Agrarische praktijktoets Dierwaardige veehouderij Kalveren",
-    "bestand": "PDF",
-    "docId": "ed4f7c2c-f929-440b-bd8c-8c0c0cf0890d",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D68042"
-   },
-   {
-    "id": "2026D68043",
-    "titel": "Definitieve verslag Agrarische praktijktoets melkvee",
-    "bestand": "PDF",
-    "docId": "f281e0c1-44ff-4411-a334-153aa99cd895",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D68043"
-   },
-   {
-    "id": "2026D68041",
-    "titel": "Definitieve verslag Agrarische praktijktoetst AMvB dierwaardige veehouderij Leghennen",
-    "bestand": "PDF",
-    "docId": "de0c2b89-b434-49a1-87de-3b7c736f0440",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D68041"
-   }
-  ]
  },
  {
   "id": "2026D68090",
