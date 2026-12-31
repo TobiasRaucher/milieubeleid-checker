@@ -548,6 +548,55 @@
   "volledig": true
  },
  {
+  "id": "2026D67987",
+  "docId": "466b0d25-3fdd-4af1-8f8e-c17abeecc7f3",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-18",
+  "titel": "Raad voor Vervoer, Telecommunicatie en Energie",
+  "onderwerp": "Verslag van de formele Telecomraad van 1 december 2026",
+  "zaak": "2026Z29153",
+  "ministerie": "Economische Zaken en Klimaat",
+  "ondertekenaar": "W.J.M. Aerdts",
+  "functie": "staatssecretaris van Economische Zaken en Klimaat",
+  "kamerstuk": "21501-33-1283",
+  "dossiers": [
+   {
+    "nummer": 21501,
+    "toevoeging": "33",
+    "titel": "Raad voor Vervoer, Telecommunicatie en Energie"
+   }
+  ],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z29153&did=2026D67987",
+  "bijlagen": [
+   {
+    "id": "2026D67990",
+    "titel": "Beslisnota bij Kamerbrief over het verslag van de formele Telecomraad van 1 december 2026",
+    "bestand": "PDF",
+    "docId": "c452a053-d1ea-49aa-ad99-23bc16119e81",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D67990"
+   },
+   {
+    "id": "2026D67989",
+    "titel": "Nederlandse inbreng voor de consultatie in het kader van de evaluatie van de DSA",
+    "bestand": "PDF",
+    "docId": "a5e04a5c-40f5-47c4-9715-8e881bb4962a",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D67989",
+    "rapport": true
+   },
+   {
+    "id": "2026D67988",
+    "titel": "Non paper on Countering information manipulation online and securing free and fair elections",
+    "bestand": "PDF",
+    "docId": "cb4ed698-95ae-4f19-aa02-f2ada0626e98",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D67988"
+   }
+  ]
+ },
+ {
   "id": "2026D67931",
   "docId": "ddee1833-8e10-4f20-b478-0564a0c260a2",
   "bestand": "PDF",
@@ -19064,6 +19113,51 @@
   ]
  },
  {
+  "id": "2026D51039",
+  "docId": "7af0c882-f759-4be4-90fc-ce560838ee22",
+  "bestand": "PDF",
+  "soort": "Verslag van een schriftelijk overleg",
+  "datum": "2026-10-13",
+  "titel": "Raad voor Vervoer, Telecommunicatie en Energie",
+  "onderwerp": "De geannoteerde agenda Energieraad (informeel) 28-29 september 2026 (Kamerstuk 21501-33-1242) en Verslag Energieraad (informeel), 28 en 29 september 2026",
+  "zaak": "2026Z22140",
+  "ministerie": "Klimaat en Groene Groei",
+  "ondertekenaar": "S. van Veldhoven-van der Meer",
+  "functie": "minister van Klimaat en Groene Groei",
+  "kamerstuk": "21501-33-1258",
+  "dossiers": [
+   {
+    "nummer": 21501,
+    "toevoeging": "33",
+    "titel": "Raad voor Vervoer, Telecommunicatie en Energie"
+   }
+  ],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z22140&did=2026D51039",
+  "bijlagen": [
+   {
+    "id": "2026D51040",
+    "titel": "Beslisnota bij Kamerbrief over het verslag Energieraad (informeel), 28 en 29 september 2026",
+    "bestand": "PDF",
+    "docId": "c6ba1df2-25d8-40c2-bc0b-698f23c5803a",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D51040"
+   }
+  ],
+  "publicatie": "kst-21501-33-1258",
+  "besluiten": [
+   {
+    "datum": "2026-10-27",
+    "activiteit": "2026A04783",
+    "commissie": "K&GG",
+    "teksten": [
+     "Agenderen voor het commissiedebat Energieraad (formeel) op 8 december 2026."
+    ]
+   }
+  ]
+ },
+ {
   "id": "2026D50773",
   "docId": "dbab7903-92c2-42d6-8d3c-68de21924ab2",
   "bestand": "PDF",
@@ -19317,50 +19411,6 @@
   ],
   "publicatie": "ah-tk-20262027-365",
   "volledig": true
- },
- {
-  "id": "2026D51039",
-  "docId": "7af0c882-f759-4be4-90fc-ce560838ee22",
-  "bestand": "DOCX",
-  "soort": "Verslag van een schriftelijk overleg",
-  "datum": "2026-10-13",
-  "titel": "Raad voor Vervoer, Telecommunicatie en Energie",
-  "onderwerp": "De geannoteerde agenda Energieraad (informeel) 28-29 september 2026 (Kamerstuk 21501-33-1242) en Verslag Energieraad (informeel), 28 en 29 september 2026",
-  "zaak": "2026Z22140",
-  "ministerie": "Klimaat en Groene Groei",
-  "ondertekenaar": "S. van Veldhoven-van der Meer",
-  "functie": "minister van Klimaat en Groene Groei",
-  "kamerstuk": "21501-33-1258",
-  "dossiers": [
-   {
-    "nummer": 21501,
-    "toevoeging": "33",
-    "titel": "Raad voor Vervoer, Telecommunicatie en Energie"
-   }
-  ],
-  "sectoren": [
-   "klimaat-energie"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z22140&did=2026D51039",
-  "bijlagen": [
-   {
-    "id": "2026D51040",
-    "titel": "Beslisnota bij Kamerbrief over het verslag Energieraad (informeel), 28 en 29 september 2026",
-    "bestand": "PDF",
-    "docId": "c6ba1df2-25d8-40c2-bc0b-698f23c5803a",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D51040"
-   }
-  ],
-  "besluiten": [
-   {
-    "datum": "2026-10-27",
-    "activiteit": "2026A04783",
-    "commissie": "K&GG",
-    "teksten": [
-     "Agenderen voor het commissiedebat Energieraad (formeel) op 8 december 2026."
-    ]
-   }
-  ]
  },
  {
   "id": "2026D51026",
