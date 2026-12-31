@@ -14600,6 +14600,58 @@
   "volledig": true
  },
  {
+  "id": "2026D55250",
+  "docId": "02c0329a-4219-4ba1-8f76-d4fe58f747df",
+  "bestand": "PDF",
+  "soort": "Brief regering",
+  "datum": "2026-11-03",
+  "titel": "Gewasbeschermingsbeleid",
+  "onderwerp": "Voortgangsrapportage SPARK project 2026-2",
+  "zaak": "2026Z23920",
+  "ministerie": "Landbouw, Visserij, Voedselzekerheid en Natuur",
+  "ondertekenaar": "S.P.A. Erkens",
+  "functie": "staatssecretaris van Landbouw, Visserij, Voedselzekerheid en Natuur",
+  "kamerstuk": "27858-778",
+  "dossiers": [
+   {
+    "nummer": 27858,
+    "toevoeging": null,
+    "titel": "Gewasbeschermingsbeleid"
+   }
+  ],
+  "sectoren": [
+   "natuur-stikstof-landbouw"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z23920&did=2026D55250",
+  "bijlagen": [
+   {
+    "id": "2026D55252",
+    "titel": "Beslisnota bij Kamerbrief over voortgangsrapportage SPARK project 2026-2",
+    "bestand": "PDF",
+    "docId": "9ba4efd4-8943-48dd-8478-7eae5eaf808f",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D55252"
+   },
+   {
+    "id": "2026D55251",
+    "titel": "SPARK voortgangsrapportage 2026-2",
+    "bestand": "PDF",
+    "docId": "297b039a-4ff3-40f1-a118-d169261c11e8",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D55251"
+   }
+  ],
+  "publicatie": "kst-27858-778",
+  "besluiten": [
+   {
+    "datum": "2026-11-18",
+    "activiteit": "2026A04230",
+    "commissie": "LVVN",
+    "teksten": [
+     "Agenderen voor een te plannen commissiedebat Gewasbeschermingsmiddelen."
+    ]
+   }
+  ]
+ },
+ {
   "id": "2026D55239",
   "docId": "611b8886-ab0e-4222-b083-26848fdc56f7",
   "bestand": "DOCX",
@@ -15027,57 +15079,6 @@
   ]
  },
  {
-  "id": "2026D55250",
-  "docId": "02c0329a-4219-4ba1-8f76-d4fe58f747df",
-  "bestand": "DOCX",
-  "soort": "Brief regering",
-  "datum": "2026-11-03",
-  "titel": "Gewasbeschermingsbeleid",
-  "onderwerp": "Voortgangsrapportage SPARK project 2026-2",
-  "zaak": "2026Z23920",
-  "ministerie": "Landbouw, Visserij, Voedselzekerheid en Natuur",
-  "ondertekenaar": "S.P.A. Erkens",
-  "functie": "staatssecretaris van Landbouw, Visserij, Voedselzekerheid en Natuur",
-  "kamerstuk": "27858-778",
-  "dossiers": [
-   {
-    "nummer": 27858,
-    "toevoeging": null,
-    "titel": "Gewasbeschermingsbeleid"
-   }
-  ],
-  "sectoren": [
-   "natuur-stikstof-landbouw"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z23920&did=2026D55250",
-  "bijlagen": [
-   {
-    "id": "2026D55252",
-    "titel": "Beslisnota bij Kamerbrief over voortgangsrapportage SPARK project 2026-2",
-    "bestand": "PDF",
-    "docId": "9ba4efd4-8943-48dd-8478-7eae5eaf808f",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D55252"
-   },
-   {
-    "id": "2026D55251",
-    "titel": "SPARK voortgangsrapportage 2026-2",
-    "bestand": "PDF",
-    "docId": "297b039a-4ff3-40f1-a118-d169261c11e8",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D55251"
-   }
-  ],
-  "besluiten": [
-   {
-    "datum": "2026-11-18",
-    "activiteit": "2026A04230",
-    "commissie": "LVVN",
-    "teksten": [
-     "Agenderen voor een te plannen commissiedebat Gewasbeschermingsmiddelen."
-    ]
-   }
-  ]
- },
- {
   "id": "2026D55244",
   "docId": "363deb36-4055-4979-b0a7-df02eb077007",
   "bestand": "DOCX",
@@ -15372,6 +15373,51 @@
   ],
   "link": "https://zoek.officielebekendmakingen.nl/kst-33118-HL.html",
   "volledig": true
+ },
+ {
+  "id": "2026D54773",
+  "docId": "fb859344-8c59-4b5c-b536-b4e6db9cf112",
+  "bestand": "PDF",
+  "soort": "Brief regering",
+  "datum": "2026-11-02",
+  "titel": "Raad voor Vervoer, Telecommunicatie en Energie",
+  "onderwerp": "Verslag van de informele bijeenkomsten van EU-transportministers op 20-21 september 2026",
+  "zaak": "2026Z23769",
+  "ministerie": "Infrastructuur en Waterstaat",
+  "ondertekenaar": "V.P.G. Karremans",
+  "functie": "minister van Infrastructuur en Waterstaat",
+  "kamerstuk": "21501-33-1260",
+  "dossiers": [
+   {
+    "nummer": 21501,
+    "toevoeging": "33",
+    "titel": "Raad voor Vervoer, Telecommunicatie en Energie"
+   }
+  ],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z23769&did=2026D54773",
+  "bijlagen": [
+   {
+    "id": "2026D54774",
+    "titel": "Beslisnota bij Kamerbrief over verslag van de informele bijeenkomsten van EU-transportministers op 20-21 september 2026",
+    "bestand": "PDF",
+    "docId": "33a0a1e1-e1e4-45fa-980a-976083404380",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D54774"
+   }
+  ],
+  "publicatie": "kst-21501-33-1260",
+  "besluiten": [
+   {
+    "datum": "2026-11-18",
+    "activiteit": "2026A01349",
+    "commissie": "I&W",
+    "teksten": [
+     "Reeds geagendeerd voor het schriftelijk overleg van woensdag 18 november 2026 over de Transportraad op 30 november 2026."
+    ]
+   }
+  ]
  },
  {
   "id": "2026D54911",
@@ -15869,50 +15915,6 @@
     "commissie": "K&GG",
     "teksten": [
      "Agenderen voor het commissiedebat Circulaire economie op 3 februari 2027."
-    ]
-   }
-  ]
- },
- {
-  "id": "2026D54773",
-  "docId": "fb859344-8c59-4b5c-b536-b4e6db9cf112",
-  "bestand": "DOCX",
-  "soort": "Brief regering",
-  "datum": "2026-11-02",
-  "titel": "Raad voor Vervoer, Telecommunicatie en Energie",
-  "onderwerp": "Verslag van de informele bijeenkomsten van EU-transportministers op 20-21 september 2026",
-  "zaak": "2026Z23769",
-  "ministerie": "Infrastructuur en Waterstaat",
-  "ondertekenaar": "V.P.G. Karremans",
-  "functie": "minister van Infrastructuur en Waterstaat",
-  "kamerstuk": "21501-33-1260",
-  "dossiers": [
-   {
-    "nummer": 21501,
-    "toevoeging": "33",
-    "titel": "Raad voor Vervoer, Telecommunicatie en Energie"
-   }
-  ],
-  "sectoren": [
-   "klimaat-energie"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z23769&did=2026D54773",
-  "bijlagen": [
-   {
-    "id": "2026D54774",
-    "titel": "Beslisnota bij Kamerbrief over verslag van de informele bijeenkomsten van EU-transportministers op 20-21 september 2026",
-    "bestand": "PDF",
-    "docId": "33a0a1e1-e1e4-45fa-980a-976083404380",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D54774"
-   }
-  ],
-  "besluiten": [
-   {
-    "datum": "2026-11-18",
-    "activiteit": "2026A01349",
-    "commissie": "I&W",
-    "teksten": [
-     "Reeds geagendeerd voor het schriftelijk overleg van woensdag 18 november 2026 over de Transportraad op 30 november 2026."
     ]
    }
   ]
@@ -23202,6 +23204,52 @@
   ]
  },
  {
+  "id": "2026D47678",
+  "docId": "a105d079-fd1a-427b-ac50-4be409f7f95c",
+  "bestand": "PDF",
+  "soort": "Verslag van een schriftelijk overleg",
+  "datum": "2026-10-01",
+  "titel": "Duurzame ontwikkeling en beleid",
+  "onderwerp": "Het ontwerpbesluit tot wijziging van het Besluit activiteiten leefomgeving en het Besluit bouwwerken leefomgeving in verband met de actualisatie van de plicht ter verduurzaming van het energiegebruik (Kamerstuk 30196-863)",
+  "zaak": "2026Z20670",
+  "ministerie": "Klimaat en Groene Groei",
+  "ondertekenaar": "S. van Veldhoven-van der Meer",
+  "functie": "minister van Klimaat en Groene Groei",
+  "kamerstuk": "30196-865",
+  "dossiers": [
+   {
+    "nummer": 30196,
+    "toevoeging": null,
+    "titel": "Duurzame ontwikkeling en beleid"
+   }
+  ],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z20670&did=2026D47678",
+  "bijlagen": [
+   {
+    "id": "2026D47679",
+    "titel": "Beslisnota bij verslag van een schriftelijk overleg over het ontwerpbesluit tot wijziging van het Besluit activiteiten leefomgeving en het Besluit bouwwerken leefomgeving in verband met de actualisatie van de plicht ter verduurzaming van het energiegebruik (Kamerstuk 30196-863)",
+    "bestand": "PDF",
+    "docId": "4f39b021-91f5-44b3-acd0-f0023ca3af3d",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D47679"
+   }
+  ],
+  "publicatie": "kst-30196-865",
+  "besluiten": [
+   {
+    "datum": "2026-10-06",
+    "activiteit": "2026A04781",
+    "commissie": "K&GG",
+    "teksten": [
+     "Voor kennisgeving aangenomen.",
+     "Betrekken bij de verdere behandeling van het ontwerpbesluit."
+    ]
+   }
+  ]
+ },
+ {
   "id": "2026D46471",
   "docId": "66569a9d-05fe-48e8-a092-15b6c0bd2920",
   "bestand": "PDF",
@@ -23237,51 +23285,6 @@
    }
   ],
   "volledig": true
- },
- {
-  "id": "2026D47678",
-  "docId": "a105d079-fd1a-427b-ac50-4be409f7f95c",
-  "bestand": "DOCX",
-  "soort": "Verslag van een schriftelijk overleg",
-  "datum": "2026-10-01",
-  "titel": "Duurzame ontwikkeling en beleid",
-  "onderwerp": "Het ontwerpbesluit tot wijziging van het Besluit activiteiten leefomgeving en het Besluit bouwwerken leefomgeving in verband met de actualisatie van de plicht ter verduurzaming van het energiegebruik (Kamerstuk 30196-863)",
-  "zaak": "2026Z20670",
-  "ministerie": "Klimaat en Groene Groei",
-  "ondertekenaar": "S. van Veldhoven-van der Meer",
-  "functie": "minister van Klimaat en Groene Groei",
-  "kamerstuk": "30196-865",
-  "dossiers": [
-   {
-    "nummer": 30196,
-    "toevoeging": null,
-    "titel": "Duurzame ontwikkeling en beleid"
-   }
-  ],
-  "sectoren": [
-   "klimaat-energie"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z20670&did=2026D47678",
-  "bijlagen": [
-   {
-    "id": "2026D47679",
-    "titel": "Beslisnota bij verslag van een schriftelijk overleg over het ontwerpbesluit tot wijziging van het Besluit activiteiten leefomgeving en het Besluit bouwwerken leefomgeving in verband met de actualisatie van de plicht ter verduurzaming van het energiegebruik (Kamerstuk 30196-863)",
-    "bestand": "PDF",
-    "docId": "4f39b021-91f5-44b3-acd0-f0023ca3af3d",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D47679"
-   }
-  ],
-  "besluiten": [
-   {
-    "datum": "2026-10-06",
-    "activiteit": "2026A04781",
-    "commissie": "K&GG",
-    "teksten": [
-     "Voor kennisgeving aangenomen.",
-     "Betrekken bij de verdere behandeling van het ontwerpbesluit."
-    ]
-   }
-  ]
  },
  {
   "id": "2026D48038",
