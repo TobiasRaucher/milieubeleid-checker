@@ -23698,6 +23698,48 @@
   "volledig": true
  },
  {
+  "id": "2026D47086",
+  "docId": "dcdbc5b6-43a6-48d9-bc23-4ddc184eb854",
+  "bestand": "PDF",
+  "soort": "Brief regering",
+  "datum": "2026-09-29",
+  "titel": "Noodpakket energie, mobiliteit en economie",
+  "onderwerp": "Voortgang Noodfonds Energie",
+  "zaak": "2026Z20374",
+  "ministerie": "Sociale Zaken en Werkgelegenheid",
+  "ondertekenaar": "J.A. Vijlbrief",
+  "functie": "minister van Sociale Zaken en Werkgelegenheid",
+  "kamerstuk": "36933-47",
+  "dossiers": [
+   {
+    "nummer": 36933,
+    "toevoeging": null,
+    "titel": "Noodpakket energie, mobiliteit en economie"
+   }
+  ],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z20374&did=2026D47086",
+  "bijlagen": [
+   {
+    "id": "2026D47088",
+    "titel": "Beslisnota bij Kamerbrief over voortgang Noodfonds Energie",
+    "bestand": "PDF",
+    "docId": "859c8c72-debe-47fe-a621-d7de8f6d2a2b",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D47088"
+   },
+   {
+    "id": "2026D47087",
+    "titel": "Brief aan minister Vijlbrief over Beoogde datum openstelling Noodfonds Energie Geredigeerd",
+    "bestand": "PDF",
+    "docId": "25c993ce-40f1-4854-acce-3c94d64ef703",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D47087"
+   }
+  ],
+  "publicatie": "kst-36933-47"
+ },
+ {
   "id": "2026D47131",
   "docId": "2bc25686-e1de-4ca0-8de6-194df9db4f55",
   "bestand": "PDF",
@@ -23804,47 +23846,6 @@
    }
   ],
   "volledig": true
- },
- {
-  "id": "2026D47086",
-  "docId": "dcdbc5b6-43a6-48d9-bc23-4ddc184eb854",
-  "bestand": "DOCX",
-  "soort": "Brief regering",
-  "datum": "2026-09-29",
-  "titel": "Noodpakket energie, mobiliteit en economie",
-  "onderwerp": "Voortgang Noodfonds Energie",
-  "zaak": "2026Z20374",
-  "ministerie": "Sociale Zaken en Werkgelegenheid",
-  "ondertekenaar": "J.A. Vijlbrief",
-  "functie": "minister van Sociale Zaken en Werkgelegenheid",
-  "kamerstuk": "36933-47",
-  "dossiers": [
-   {
-    "nummer": 36933,
-    "toevoeging": null,
-    "titel": "Noodpakket energie, mobiliteit en economie"
-   }
-  ],
-  "sectoren": [
-   "klimaat-energie"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z20374&did=2026D47086",
-  "bijlagen": [
-   {
-    "id": "2026D47088",
-    "titel": "Beslisnota bij Kamerbrief over voortgang Noodfonds Energie",
-    "bestand": "PDF",
-    "docId": "859c8c72-debe-47fe-a621-d7de8f6d2a2b",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D47088"
-   },
-   {
-    "id": "2026D47087",
-    "titel": "Brief aan minister Vijlbrief over Beoogde datum openstelling Noodfonds Energie Geredigeerd",
-    "bestand": "PDF",
-    "docId": "25c993ce-40f1-4854-acce-3c94d64ef703",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D47087"
-   }
-  ]
  },
  {
   "id": "2026D46931",
