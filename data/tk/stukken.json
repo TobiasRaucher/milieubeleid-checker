@@ -12461,6 +12461,66 @@
   "link": "https://zoek.officielebekendmakingen.nl/kst-1279739.html"
  },
  {
+  "id": "2026D56991",
+  "docId": "9796fb70-cf57-480a-a412-b366dc47b79a",
+  "bestand": "PDF",
+  "soort": "Brief regering",
+  "datum": "2026-11-10",
+  "titel": "Problematiek rondom stikstof en PFAS",
+  "onderwerp": "Verlenging subsidieregeling Regeling Provinciale Maatregelen PAS-melders",
+  "zaak": "2026Z24695",
+  "ministerie": "Landbouw, Visserij, Voedselzekerheid en Natuur",
+  "ondertekenaar": "J. van Essen",
+  "functie": "minister van Landbouw, Visserij, Voedselzekerheid en Natuur",
+  "kamerstuk": "35334-489",
+  "dossiers": [
+   {
+    "nummer": 35334,
+    "toevoeging": null,
+    "titel": "Problematiek rondom stikstof en PFAS"
+   }
+  ],
+  "sectoren": [
+   "natuur-stikstof-landbouw",
+   "circulair-vervuiling"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z24695&did=2026D56991",
+  "bijlagen": [
+   {
+    "id": "2026D56994",
+    "titel": "Beslisnota bij Kamerbrief over verlenging subsidieregeling Regeling Provinciale Maatregelen PAS-melders",
+    "bestand": "PDF",
+    "docId": "36d45afb-af73-4a6a-95c8-77aabac6d99a",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D56994"
+   },
+   {
+    "id": "2026D56992",
+    "titel": "Verlenging Regeling Provinciale Maatregelen PASmelders 2024",
+    "bestand": "PDF",
+    "docId": "4c0a6620-09ad-421b-9f78-929d9225d3e8",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D56992"
+   },
+   {
+    "id": "2026D56993",
+    "titel": "Verlenging Regeling Provinciale Maatregelen PASmelders 2024",
+    "bestand": "PDF",
+    "docId": "e2dfefc0-03d5-4a51-b5fb-f33ac6686423",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D56993"
+   }
+  ],
+  "publicatie": "kst-35334-489",
+  "besluiten": [
+   {
+    "datum": "2026-11-18",
+    "activiteit": "2026A04230",
+    "commissie": "LVVN",
+    "teksten": [
+     "Voor kennisgeving aangenomen."
+    ]
+   }
+  ]
+ },
+ {
   "id": "2026D56826",
   "docId": "38cc92b2-b08a-4d82-a8c9-0c1e6c786fb9",
   "bestand": "DOCX",
@@ -12680,65 +12740,6 @@
     "bestand": "PDF",
     "datum": "2026-11-30",
     "link": "https://www.tweedekamer.nl/kamerstukken/kamervragen/detail?id=2026Z24615&did=2026D61947"
-   }
-  ]
- },
- {
-  "id": "2026D56991",
-  "docId": "9796fb70-cf57-480a-a412-b366dc47b79a",
-  "bestand": "DOCX",
-  "soort": "Brief regering",
-  "datum": "2026-11-10",
-  "titel": "Problematiek rondom stikstof en PFAS",
-  "onderwerp": "Verlenging subsidieregeling Regeling Provinciale Maatregelen PAS-melders",
-  "zaak": "2026Z24695",
-  "ministerie": "Landbouw, Visserij, Voedselzekerheid en Natuur",
-  "ondertekenaar": "J. van Essen",
-  "functie": "minister van Landbouw, Visserij, Voedselzekerheid en Natuur",
-  "kamerstuk": "35334-489",
-  "dossiers": [
-   {
-    "nummer": 35334,
-    "toevoeging": null,
-    "titel": "Problematiek rondom stikstof en PFAS"
-   }
-  ],
-  "sectoren": [
-   "natuur-stikstof-landbouw",
-   "circulair-vervuiling"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z24695&did=2026D56991",
-  "bijlagen": [
-   {
-    "id": "2026D56994",
-    "titel": "Beslisnota bij Kamerbrief over verlenging subsidieregeling Regeling Provinciale Maatregelen PAS-melders",
-    "bestand": "PDF",
-    "docId": "36d45afb-af73-4a6a-95c8-77aabac6d99a",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D56994"
-   },
-   {
-    "id": "2026D56992",
-    "titel": "Verlenging Regeling Provinciale Maatregelen PASmelders 2024",
-    "bestand": "PDF",
-    "docId": "4c0a6620-09ad-421b-9f78-929d9225d3e8",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D56992"
-   },
-   {
-    "id": "2026D56993",
-    "titel": "Verlenging Regeling Provinciale Maatregelen PASmelders 2024",
-    "bestand": "PDF",
-    "docId": "e2dfefc0-03d5-4a51-b5fb-f33ac6686423",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D56993"
-   }
-  ],
-  "besluiten": [
-   {
-    "datum": "2026-11-18",
-    "activiteit": "2026A04230",
-    "commissie": "LVVN",
-    "teksten": [
-     "Voor kennisgeving aangenomen."
-    ]
    }
   ]
  },
