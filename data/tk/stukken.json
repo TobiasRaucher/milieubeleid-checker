@@ -2667,6 +2667,63 @@
   "link": "https://zoek.officielebekendmakingen.nl/kst-1286402.html"
  },
  {
+  "id": "2026D66191",
+  "docId": "d940d4fa-9510-41f6-a65b-cbfa2ec9dc22",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-14",
+  "titel": "Gemeenschappelijk Visserijbeleid",
+  "onderwerp": "Diverse onderwerpen visserijbeleid",
+  "zaak": "2026Z28515",
+  "ministerie": "Landbouw, Visserij, Voedselzekerheid en Natuur",
+  "ondertekenaar": "S.P.A. Erkens",
+  "functie": "staatssecretaris van Landbouw, Visserij, Voedselzekerheid en Natuur",
+  "kamerstuk": "26737-14",
+  "dossiers": [
+   {
+    "nummer": 26737,
+    "toevoeging": null,
+    "titel": "Gemeenschappelijk Visserijbeleid"
+   }
+  ],
+  "sectoren": [
+   "natuur-stikstof-landbouw"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28515&did=2026D66191",
+  "bijlagen": [
+   {
+    "id": "2026D66195",
+    "titel": "Beslisnota bij Kamerbrief over diverse onderwerpen visserijbeleid",
+    "bestand": "PDF",
+    "docId": "2c19e565-7f04-4a34-a8de-30632b4e907c",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D66195"
+   },
+   {
+    "id": "2026D66192",
+    "titel": "Rapport Evaluatie BAR",
+    "bestand": "PDF",
+    "docId": "6da38f01-a17d-4989-b45b-5b27a5cbe760",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D66192",
+    "rapport": true
+   },
+   {
+    "id": "2026D66193",
+    "titel": "Rapport inkomenseffecten crisis Midden-Oosten",
+    "bestand": "PDF",
+    "docId": "8fa767cf-766c-4d12-803d-b71db95d185c",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D66193",
+    "rapport": true
+   },
+   {
+    "id": "2026D66194",
+    "titel": "Voortgangsrapportage Uitvoering afspraken mosselconvenant 2025",
+    "bestand": "PDF",
+    "docId": "3d70b113-91c6-4d71-8edd-134b51c411a1",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D66194"
+   }
+  ]
+ },
+ {
   "id": "2026D66196",
   "docId": "7fb5ea8d-cce6-4a2c-96a6-5907c87e5ae1",
   "bestand": "DOCX",
@@ -2846,63 +2903,6 @@
   ],
   "publicatie": "kv-tk-2026Z28432",
   "volledig": true
- },
- {
-  "id": "2026D66191",
-  "docId": "d940d4fa-9510-41f6-a65b-cbfa2ec9dc22",
-  "bestand": "DOCX",
-  "soort": "Brief regering",
-  "datum": "2026-12-14",
-  "titel": "Gemeenschappelijk Visserijbeleid",
-  "onderwerp": "Diverse onderwerpen visserijbeleid",
-  "zaak": "2026Z28515",
-  "ministerie": "Landbouw, Visserij, Voedselzekerheid en Natuur",
-  "ondertekenaar": "S.P.A. Erkens",
-  "functie": "staatssecretaris van Landbouw, Visserij, Voedselzekerheid en Natuur",
-  "kamerstuk": "26737-14",
-  "dossiers": [
-   {
-    "nummer": 26737,
-    "toevoeging": null,
-    "titel": "Gemeenschappelijk Visserijbeleid"
-   }
-  ],
-  "sectoren": [
-   "natuur-stikstof-landbouw"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28515&did=2026D66191",
-  "bijlagen": [
-   {
-    "id": "2026D66195",
-    "titel": "Beslisnota bij Kamerbrief over diverse onderwerpen visserijbeleid",
-    "bestand": "PDF",
-    "docId": "2c19e565-7f04-4a34-a8de-30632b4e907c",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D66195"
-   },
-   {
-    "id": "2026D66192",
-    "titel": "Rapport Evaluatie BAR",
-    "bestand": "PDF",
-    "docId": "6da38f01-a17d-4989-b45b-5b27a5cbe760",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D66192",
-    "rapport": true
-   },
-   {
-    "id": "2026D66193",
-    "titel": "Rapport inkomenseffecten crisis Midden-Oosten",
-    "bestand": "PDF",
-    "docId": "8fa767cf-766c-4d12-803d-b71db95d185c",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D66193",
-    "rapport": true
-   },
-   {
-    "id": "2026D66194",
-    "titel": "Voortgangsrapportage Uitvoering afspraken mosselconvenant 2025",
-    "bestand": "PDF",
-    "docId": "3d70b113-91c6-4d71-8edd-134b51c411a1",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D66194"
-   }
-  ]
  },
  {
   "id": "2026D66187",

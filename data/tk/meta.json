@@ -1,6 +1,6 @@
 {
- "bijgewerkt": "2026-12-31T09:17:02+00:00",
- "status": "ok",
+ "bijgewerkt": "2026-12-31T10:20:53+00:00",
+ "status": "gedeeltelijk",
  "volledigOp": "2026-12-31",
  "aantalZaken": 1785,
  "aantalActiviteiten": 844,
@@ -25,6 +25,9 @@
   "ob": 1549,
   "pdf": 99
  },
- "fouten": [],
+ "fouten": [
+  "Eerste Kamer: Mislukt na 4 pogingen: https://repository.overheid.nl/sru?operation=searchRetrieve&version=2.0&maximumRecords=1000&startRecord=1&query=c.product-area%3D%3Dofficielepublicaties+AND+w.dossiernummer%3D%3D35194+AND+dt.creator%3D%22Eerste+Kamer+der+Staten-Generaal%22",
+  "AMvB's: Mislukt na 4 pogingen: https://repository.overheid.nl/sru?operation=searchRetrieve&version=2.0&maximumRecords=1000&startRecord=1&query=c.product-area%3D%3Dofficielepublicaties+AND+w.publicatienaam%3D%3DStaatsblad+AND+dt.date%3E%3D2025-11-12"
+ ],
  "bron": "Tweede Kamer open data (gegevensmagazijn.tweedekamer.nl); Eerste Kamer en Staatsblad via officielebekendmakingen.nl; ontwerpen via de Wetgevingskalender en internetconsultatie.nl; Woo-besluiten via open.overheid.nl; voorstellen voor EU-wetten via EUR-Lex"
 }
