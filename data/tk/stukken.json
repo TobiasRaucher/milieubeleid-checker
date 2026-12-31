@@ -548,6 +548,55 @@
   "volledig": true
  },
  {
+  "id": "2026D68267",
+  "docId": "a2f8b16d-0060-4c19-9653-a187f5785754",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-18",
+  "titel": "Mariene Strategie voor het Nederlandse deel van de Noordzee",
+  "onderwerp": "Mariene Strategie Deel 2: KRM Monitoringprogramma 2026",
+  "zaak": "2026Z29229",
+  "ministerie": "Infrastructuur en Waterstaat",
+  "ondertekenaar": "V.P.G. Karremans",
+  "functie": "minister van Infrastructuur en Waterstaat",
+  "kamerstuk": "33450-145",
+  "dossiers": [
+   {
+    "nummer": 33450,
+    "toevoeging": null,
+    "titel": "Mariene Strategie voor het Nederlandse deel van de Noordzee"
+   }
+  ],
+  "sectoren": [
+   "water-adaptatie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z29229&did=2026D68267",
+  "bijlagen": [
+   {
+    "id": "2026D68270",
+    "titel": "Beslisnota's bij Kamerbrief over Mariene Strategie Deel 2: KRM Monitoringprogramma 2026",
+    "bestand": "PDF",
+    "docId": "0470eaa3-9189-4fc9-ac63-6e0e05d5ae18",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D68270"
+   },
+   {
+    "id": "2026D68268",
+    "titel": "KRM Monitoringsprogramma",
+    "bestand": "PDF",
+    "docId": "dd68d071-6bfb-4578-8cad-ec4e3bad848f",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D68268",
+    "rapport": true
+   },
+   {
+    "id": "2026D68269",
+    "titel": "Reactienota Ontwerp Mariene Strategie deel 2",
+    "bestand": "PDF",
+    "docId": "f6cc88a2-755b-4cb1-b072-078cea8d241a",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D68269"
+   }
+  ]
+ },
+ {
   "id": "2026D67987",
   "docId": "466b0d25-3fdd-4af1-8f8e-c17abeecc7f3",
   "bestand": "DOCX",
@@ -946,55 +995,6 @@
     "bestand": "PDF",
     "docId": "6a50c237-7aa3-407e-a660-8e6c11cdc146",
     "link": "https://www.tweedekamer.nl/downloads/document?id=2026D67984"
-   }
-  ]
- },
- {
-  "id": "2026D68267",
-  "docId": "a2f8b16d-0060-4c19-9653-a187f5785754",
-  "bestand": "DOCX",
-  "soort": "Brief regering",
-  "datum": "2026-12-18",
-  "titel": "Mariene Strategie voor het Nederlandse deel van de Noordzee",
-  "onderwerp": "Mariene Strategie Deel 2: KRM Monitoringprogramma 2026",
-  "zaak": "2026Z29229",
-  "ministerie": "Infrastructuur en Waterstaat",
-  "ondertekenaar": "V.P.G. Karremans",
-  "functie": "minister van Infrastructuur en Waterstaat",
-  "kamerstuk": "33450-145",
-  "dossiers": [
-   {
-    "nummer": 33450,
-    "toevoeging": null,
-    "titel": "Mariene Strategie voor het Nederlandse deel van de Noordzee"
-   }
-  ],
-  "sectoren": [
-   "water-adaptatie"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z29229&did=2026D68267",
-  "bijlagen": [
-   {
-    "id": "2026D68270",
-    "titel": "Beslisnota's bij Kamerbrief over Mariene Strategie Deel 2: KRM Monitoringprogramma 2026",
-    "bestand": "PDF",
-    "docId": "0470eaa3-9189-4fc9-ac63-6e0e05d5ae18",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D68270"
-   },
-   {
-    "id": "2026D68268",
-    "titel": "KRM Monitoringsprogramma",
-    "bestand": "PDF",
-    "docId": "dd68d071-6bfb-4578-8cad-ec4e3bad848f",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D68268",
-    "rapport": true
-   },
-   {
-    "id": "2026D68269",
-    "titel": "Reactienota Ontwerp Mariene Strategie deel 2",
-    "bestand": "PDF",
-    "docId": "f6cc88a2-755b-4cb1-b072-078cea8d241a",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D68269"
    }
   ]
  },
@@ -5283,6 +5283,50 @@
   ]
  },
  {
+  "id": "2026D63773",
+  "docId": "5a308dee-aace-436e-ae85-41ae54facce6",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-07",
+  "titel": "Vaststelling van de begrotingsstaten van het Ministerie van Infrastructuur en Waterstaat (XII) voor het jaar 2027",
+  "onderwerp": "Reactie op verzoek commissie over reactie Stichting Cralingheroort t.b.v. behandeling begroting Infrastructuur en Waterstaat 2027",
+  "zaak": "2026Z27531",
+  "ministerie": "Infrastructuur en Waterstaat",
+  "ondertekenaar": "V.P.G. Karremans",
+  "functie": "minister van Infrastructuur en Waterstaat",
+  "kamerstuk": "37020-XII-72",
+  "dossiers": [
+   {
+    "nummer": 37020,
+    "toevoeging": "XII",
+    "titel": "Vaststelling van de begrotingsstaten van het Ministerie van Infrastructuur en Waterstaat (XII) voor het jaar 2027"
+   }
+  ],
+  "sectoren": [
+   "water-adaptatie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z27531&did=2026D63773",
+  "bijlagen": [
+   {
+    "id": "2026D63774",
+    "titel": "Beslisnota bij Kamerbrief over reactie op verzoek commissie over reactie Stichting Cralingheroort t.b.v. behandeling begroting Infrastructuur en Waterstaat 2027",
+    "bestand": "PDF",
+    "docId": "6dfeb313-f87d-4204-b967-165270503a9c",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D63774"
+   }
+  ],
+  "besluiten": [
+   {
+    "datum": "2026-12-16",
+    "activiteit": "2026A01351",
+    "commissie": "I&W",
+    "teksten": [
+     "Desgewenst betrokken bij het notaoverleg Meerjarenprogramma Infrastructuur, Ruimte en Transport op maandag 7 december 2026."
+    ]
+   }
+  ]
+ },
+ {
   "id": "2026D63875",
   "docId": "4f44dbb1-6464-4fcc-8a39-0a9e8119ba4c",
   "bestand": "DOCX",
@@ -5420,50 +5464,6 @@
     "commissie": "BiZa",
     "teksten": [
      "Agenderen voor het commissiedebat Herstel Groningen op 14 april 2027."
-    ]
-   }
-  ]
- },
- {
-  "id": "2026D63773",
-  "docId": "5a308dee-aace-436e-ae85-41ae54facce6",
-  "bestand": "DOCX",
-  "soort": "Brief regering",
-  "datum": "2026-12-07",
-  "titel": "Vaststelling van de begrotingsstaten van het Ministerie van Infrastructuur en Waterstaat (XII) voor het jaar 2027",
-  "onderwerp": "Reactie op verzoek commissie over reactie Stichting Cralingheroort t.b.v. behandeling begroting Infrastructuur en Waterstaat 2027",
-  "zaak": "2026Z27531",
-  "ministerie": "Infrastructuur en Waterstaat",
-  "ondertekenaar": "V.P.G. Karremans",
-  "functie": "minister van Infrastructuur en Waterstaat",
-  "kamerstuk": "37020-XII-72",
-  "dossiers": [
-   {
-    "nummer": 37020,
-    "toevoeging": "XII",
-    "titel": "Vaststelling van de begrotingsstaten van het Ministerie van Infrastructuur en Waterstaat (XII) voor het jaar 2027"
-   }
-  ],
-  "sectoren": [
-   "water-adaptatie"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z27531&did=2026D63773",
-  "bijlagen": [
-   {
-    "id": "2026D63774",
-    "titel": "Beslisnota bij Kamerbrief over reactie op verzoek commissie over reactie Stichting Cralingheroort t.b.v. behandeling begroting Infrastructuur en Waterstaat 2027",
-    "bestand": "PDF",
-    "docId": "6dfeb313-f87d-4204-b967-165270503a9c",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D63774"
-   }
-  ],
-  "besluiten": [
-   {
-    "datum": "2026-12-16",
-    "activiteit": "2026A01351",
-    "commissie": "I&W",
-    "teksten": [
-     "Desgewenst betrokken bij het notaoverleg Meerjarenprogramma Infrastructuur, Ruimte en Transport op maandag 7 december 2026."
     ]
    }
   ]
