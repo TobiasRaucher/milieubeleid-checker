@@ -15327,7 +15327,7 @@
  {
   "id": "2026D54911",
   "docId": "cff836fb-cd72-443c-99e8-0e0754681a2b",
-  "bestand": "DOCX",
+  "bestand": "PDF",
   "soort": "Brief regering",
   "datum": "2026-11-02",
   "titel": "Mijnbouw",
@@ -15364,6 +15364,7 @@
     "link": "https://www.tweedekamer.nl/downloads/document?id=2026D54912"
    }
   ],
+  "publicatie": "kst-32849-327",
   "besluiten": [
    {
     "datum": "2026-11-10",
@@ -15371,6 +15372,103 @@
     "commissie": "K&GG",
     "teksten": [
      "Agenderen voor het commissiedebat Mijnbouw op 13 januari 2027."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "2026D54928",
+  "docId": "d0e06920-a44c-43fb-a4a5-44cfdc2e8e6e",
+  "bestand": "PDF",
+  "soort": "Brief regering",
+  "datum": "2026-11-02",
+  "titel": "Zelfstandige bestuursorganen",
+  "onderwerp": "Rekening en Verantwoording Bureau Beheer Landbouwgronden over 2025",
+  "zaak": "2026Z23809",
+  "ministerie": "Landbouw, Visserij, Voedselzekerheid en Natuur",
+  "ondertekenaar": "S.P.A. Erkens",
+  "functie": "staatssecretaris van Landbouw, Visserij, Voedselzekerheid en Natuur",
+  "kamerstuk": "25268-252",
+  "dossiers": [
+   {
+    "nummer": 25268,
+    "toevoeging": null,
+    "titel": "Zelfstandige bestuursorganen"
+   }
+  ],
+  "sectoren": [
+   "natuur-stikstof-landbouw"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z23809&did=2026D54928",
+  "bijlagen": [
+   {
+    "id": "2026D54930",
+    "titel": "Beslisnota bij Kamerbrief over Rekening en Verantwoording Bureau Beheer Landbouwgronden over 2025",
+    "bestand": "PDF",
+    "docId": "c709835d-88d6-4bd6-bba4-199dca5a9459",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D54930"
+   },
+   {
+    "id": "2026D54929",
+    "titel": "Bureau Beheer Landbouwgronden Rekening en verantwoording 2025",
+    "bestand": "PDF",
+    "docId": "d15bedb1-060a-4850-8643-2cd6e8d56a2a",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D54929"
+   }
+  ],
+  "publicatie": "kst-25268-252",
+  "besluiten": [
+   {
+    "datum": "2026-11-18",
+    "activiteit": "2026A04230",
+    "commissie": "LVVN",
+    "teksten": [
+     "Voor kennisgeving aangenomen."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "2026D54807",
+  "docId": "1cd973b6-b24c-42e5-a9c5-ec62f3fbc40e",
+  "bestand": "PDF",
+  "soort": "Brief regering",
+  "datum": "2026-11-02",
+  "titel": "Nota Ruimte",
+  "onderwerp": "Voornemen tot overleg met Kavel 10 over de Basisvoorziening Beeldmateriaal",
+  "zaak": "2026Z23778",
+  "ministerie": "Volkshuisvesting en Ruimtelijke Ordening",
+  "ondertekenaar": "E. Boekholt-O’Sullivan",
+  "functie": "minister van Volkshuisvesting en Ruimtelijke Ordening",
+  "kamerstuk": "29435-324",
+  "dossiers": [
+   {
+    "nummer": 29435,
+    "toevoeging": null,
+    "titel": "Nota Ruimte"
+   }
+  ],
+  "sectoren": [
+   "ruimte-mobiliteit"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z23778&did=2026D54807",
+  "bijlagen": [
+   {
+    "id": "2026D54808",
+    "titel": "Beslisnota bij Kamerbrief over voornemen tot overleg met Kavel 10 over de Basisvoorziening Beeldmateriaal",
+    "bestand": "PDF",
+    "docId": "794d53e0-d54d-4c3f-960f-41788e009763",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D54808"
+   }
+  ],
+  "publicatie": "kst-29435-324",
+  "besluiten": [
+   {
+    "datum": "2026-11-17",
+    "activiteit": "2026A02040",
+    "commissie": "VRO",
+    "teksten": [
+     "Agenderen voor het commissiedebat Ruimtelijke Ordening op 26 november 2026."
     ]
    }
   ]
@@ -15445,57 +15543,6 @@
     "commissie": "K&GG",
     "teksten": [
      "Agenderen voor het commissiedebat Circulaire economie op 3 februari 2027."
-    ]
-   }
-  ]
- },
- {
-  "id": "2026D54928",
-  "docId": "d0e06920-a44c-43fb-a4a5-44cfdc2e8e6e",
-  "bestand": "DOCX",
-  "soort": "Brief regering",
-  "datum": "2026-11-02",
-  "titel": "Zelfstandige bestuursorganen",
-  "onderwerp": "Rekening en Verantwoording Bureau Beheer Landbouwgronden over 2025",
-  "zaak": "2026Z23809",
-  "ministerie": "Landbouw, Visserij, Voedselzekerheid en Natuur",
-  "ondertekenaar": "S.P.A. Erkens",
-  "functie": "staatssecretaris van Landbouw, Visserij, Voedselzekerheid en Natuur",
-  "kamerstuk": "25268-252",
-  "dossiers": [
-   {
-    "nummer": 25268,
-    "toevoeging": null,
-    "titel": "Zelfstandige bestuursorganen"
-   }
-  ],
-  "sectoren": [
-   "natuur-stikstof-landbouw"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z23809&did=2026D54928",
-  "bijlagen": [
-   {
-    "id": "2026D54930",
-    "titel": "Beslisnota bij Kamerbrief over Rekening en Verantwoording Bureau Beheer Landbouwgronden over 2025",
-    "bestand": "PDF",
-    "docId": "c709835d-88d6-4bd6-bba4-199dca5a9459",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D54930"
-   },
-   {
-    "id": "2026D54929",
-    "titel": "Bureau Beheer Landbouwgronden Rekening en verantwoording 2025",
-    "bestand": "PDF",
-    "docId": "d15bedb1-060a-4850-8643-2cd6e8d56a2a",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D54929"
-   }
-  ],
-  "besluiten": [
-   {
-    "datum": "2026-11-18",
-    "activiteit": "2026A04230",
-    "commissie": "LVVN",
-    "teksten": [
-     "Voor kennisgeving aangenomen."
     ]
    }
   ]
@@ -15817,50 +15864,6 @@
     "commissie": "I&W",
     "teksten": [
      "Reeds geagendeerd voor het schriftelijk overleg van woensdag 18 november 2026 over de Transportraad op 30 november 2026."
-    ]
-   }
-  ]
- },
- {
-  "id": "2026D54807",
-  "docId": "1cd973b6-b24c-42e5-a9c5-ec62f3fbc40e",
-  "bestand": "DOCX",
-  "soort": "Brief regering",
-  "datum": "2026-11-02",
-  "titel": "Nota Ruimte",
-  "onderwerp": "Voornemen tot overleg met Kavel 10 over de Basisvoorziening Beeldmateriaal",
-  "zaak": "2026Z23778",
-  "ministerie": "Volkshuisvesting en Ruimtelijke Ordening",
-  "ondertekenaar": "E. Boekholt-O’Sullivan",
-  "functie": "minister van Volkshuisvesting en Ruimtelijke Ordening",
-  "kamerstuk": "29435-324",
-  "dossiers": [
-   {
-    "nummer": 29435,
-    "toevoeging": null,
-    "titel": "Nota Ruimte"
-   }
-  ],
-  "sectoren": [
-   "ruimte-mobiliteit"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z23778&did=2026D54807",
-  "bijlagen": [
-   {
-    "id": "2026D54808",
-    "titel": "Beslisnota bij Kamerbrief over voornemen tot overleg met Kavel 10 over de Basisvoorziening Beeldmateriaal",
-    "bestand": "PDF",
-    "docId": "794d53e0-d54d-4c3f-960f-41788e009763",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D54808"
-   }
-  ],
-  "besluiten": [
-   {
-    "datum": "2026-11-17",
-    "activiteit": "2026A02040",
-    "commissie": "VRO",
-    "teksten": [
-     "Agenderen voor het commissiedebat Ruimtelijke Ordening op 26 november 2026."
     ]
    }
   ]
