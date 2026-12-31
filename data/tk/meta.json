@@ -1,7 +1,7 @@
 {
- "bijgewerkt": "2026-12-31T22:56:31+00:00",
+ "bijgewerkt": "2026-12-31T23:26:45+00:00",
  "status": "ok",
- "volledigOp": "2026-12-31",
+ "volledigOp": "2027-01-01",
  "aantalZaken": 1785,
  "aantalActiviteiten": 844,
  "aantalStukken": 2234,
@@ -13,7 +13,7 @@
  "aantalAmvbs": 71,
  "aantalKalender": 105,
  "aantalPetities": 105,
- "aantalWoo": 304,
+ "aantalWoo": 305,
  "aantalKamerleden": 168,
  "aantalTranscripten": 173,
  "uitgesloten": {
