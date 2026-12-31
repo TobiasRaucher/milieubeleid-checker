@@ -1346,37 +1346,6 @@
   ]
  },
  {
-  "id": "2026D67319",
-  "docId": "b1b22b43-fd04-49ed-aacf-19512a9780dc",
-  "bestand": "PDF",
-  "soort": "Antwoord schriftelijke vragen",
-  "datum": "2026-12-17",
-  "titel": null,
-  "onderwerp": "Antwoord op vragen van het lid Zalinyan over ‘gerommel en gesjoemel’ met inleverpunten voor statiegeld",
-  "zaak": "2026Z28145",
-  "ministerie": "Klimaat en Groene Groei",
-  "ondertekenaar": "S. van Veldhoven-van der Meer",
-  "functie": "minister van Klimaat en Groene Groei",
-  "kamerstuk": null,
-  "dossiers": [],
-  "sectoren": [
-   "circulair-vervuiling",
-   "klimaat-energie"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/kamervragen/detail?id=2026Z28145&did=2026D67319",
-  "bijlagen": [
-   {
-    "id": "2026D67320",
-    "titel": "Beslisnota bij Antwoord op vragen van het lid Zalinyan over ‘gerommel en gesjoemel’ met inleverpunten voor statiegeld",
-    "bestand": "PDF",
-    "docId": "4f8a7737-10e9-47d2-bd34-64d472b7ca8d",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D67320"
-   }
-  ],
-  "publicatie": "ah-tk-20262027-925",
-  "volledig": true
- },
- {
   "id": "2026D67695",
   "docId": "1c7767ff-11bd-4c48-8d94-5a71fc18ed17",
   "bestand": "DOCX",
@@ -1409,6 +1378,155 @@
     "link": "https://www.tweedekamer.nl/downloads/document?id=2026D67696"
    }
   ]
+ },
+ {
+  "id": "2026D67496",
+  "docId": "ed3859be-43a1-408b-9acf-72475594eabd",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-17",
+  "titel": "Structuurvisie Windenergie op Zee (SV WoZ)",
+  "onderwerp": "Vertrouwelijke Kamerbrief windenergie op zee",
+  "zaak": "2026Z28996",
+  "ministerie": "Klimaat en Groene Groei",
+  "ondertekenaar": "S. van Veldhoven-van der Meer",
+  "functie": "minister van Klimaat en Groene Groei",
+  "kamerstuk": "33561-106",
+  "dossiers": [
+   {
+    "nummer": 33561,
+    "toevoeging": null,
+    "titel": "Structuurvisie Windenergie op Zee (SV WoZ)"
+   }
+  ],
+  "sectoren": [
+   "klimaat-energie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28996&did=2026D67496",
+  "bijlagen": [
+   {
+    "id": "2026D67497",
+    "titel": "Beslisnota bij vertrouwelijke Kamerbrief windenergie op zee",
+    "bestand": "PDF",
+    "docId": "71722fc9-0c73-466c-8deb-8dcb6598ccb3",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D67497"
+   }
+  ]
+ },
+ {
+  "id": "2026D67442",
+  "docId": "39027451-0952-4bed-b872-bb946b3e7a23",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-17",
+  "titel": "Landelijk afvalbeheerplan",
+  "onderwerp": "Afvalpreventieprogramma 2026 - 2032",
+  "zaak": "2026Z28964",
+  "ministerie": "Klimaat en Groene Groei",
+  "ondertekenaar": "S. van Veldhoven-van der Meer",
+  "functie": "minister van Klimaat en Groene Groei",
+  "kamerstuk": "30872-332",
+  "dossiers": [
+   {
+    "nummer": 30872,
+    "toevoeging": null,
+    "titel": "Landelijk afvalbeheerplan"
+   }
+  ],
+  "sectoren": [
+   "circulair-vervuiling",
+   "klimaat-energie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28964&did=2026D67442",
+  "bijlagen": [
+   {
+    "id": "2026D67444",
+    "titel": "Beslisnota bij Kamerbrief over afvalpreventieprogramma 2026-2032",
+    "bestand": "PDF",
+    "docId": "db6d2e16-0148-4e63-8795-2fec9fab1db3",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D67444"
+   },
+   {
+    "id": "2026D67443",
+    "titel": "Afvalpreventieprogramma 2026-2032",
+    "bestand": "PDF",
+    "docId": "d65a883c-5dd1-43d7-b9b4-d93e78964565",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D67443"
+   }
+  ]
+ },
+ {
+  "id": "2026D67271",
+  "docId": "102188f8-5f61-465c-9915-e71f26d7778b",
+  "bestand": "DOCX",
+  "soort": "Brief regering",
+  "datum": "2026-12-17",
+  "titel": "Dierenwelzijn",
+  "onderwerp": "Aanpak stalbranden veehouderij najaar 2026",
+  "zaak": "2026Z28897",
+  "ministerie": "Landbouw, Visserij, Voedselzekerheid en Natuur",
+  "ondertekenaar": "S.P.A. Erkens",
+  "functie": "staatssecretaris van Landbouw, Visserij, Voedselzekerheid en Natuur",
+  "kamerstuk": "28286-1494",
+  "dossiers": [
+   {
+    "nummer": 28286,
+    "toevoeging": null,
+    "titel": "Dierenwelzijn"
+   }
+  ],
+  "sectoren": [
+   "natuur-stikstof-landbouw"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28897&did=2026D67271",
+  "bijlagen": [
+   {
+    "id": "2026D67273",
+    "titel": "Beslisnota bij Kamerbrief over aanpak stalbranden veehouderij najaar 2026",
+    "bestand": "PDF",
+    "docId": "d81e8409-ecf5-4279-a6de-45d17ce5af1e",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D67273"
+   },
+   {
+    "id": "2026D67272",
+    "titel": "Eindrapport - Proefkeuringen brandveiligheid elektra",
+    "bestand": "PDF",
+    "docId": "ca44a710-8e11-4e96-a71c-267d39584fae",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D67272",
+    "rapport": true
+   }
+  ]
+ },
+ {
+  "id": "2026D67319",
+  "docId": "b1b22b43-fd04-49ed-aacf-19512a9780dc",
+  "bestand": "PDF",
+  "soort": "Antwoord schriftelijke vragen",
+  "datum": "2026-12-17",
+  "titel": null,
+  "onderwerp": "Antwoord op vragen van het lid Zalinyan over ‘gerommel en gesjoemel’ met inleverpunten voor statiegeld",
+  "zaak": "2026Z28145",
+  "ministerie": "Klimaat en Groene Groei",
+  "ondertekenaar": "S. van Veldhoven-van der Meer",
+  "functie": "minister van Klimaat en Groene Groei",
+  "kamerstuk": null,
+  "dossiers": [],
+  "sectoren": [
+   "circulair-vervuiling",
+   "klimaat-energie"
+  ],
+  "link": "https://www.tweedekamer.nl/kamerstukken/kamervragen/detail?id=2026Z28145&did=2026D67319",
+  "bijlagen": [
+   {
+    "id": "2026D67320",
+    "titel": "Beslisnota bij Antwoord op vragen van het lid Zalinyan over ‘gerommel en gesjoemel’ met inleverpunten voor statiegeld",
+    "bestand": "PDF",
+    "docId": "4f8a7737-10e9-47d2-bd34-64d472b7ca8d",
+    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D67320"
+   }
+  ],
+  "publicatie": "ah-tk-20262027-925",
+  "volledig": true
  },
  {
   "id": "2026D67518",
@@ -1558,40 +1676,6 @@
   ]
  },
  {
-  "id": "2026D67496",
-  "docId": "ed3859be-43a1-408b-9acf-72475594eabd",
-  "bestand": "DOCX",
-  "soort": "Brief regering",
-  "datum": "2026-12-17",
-  "titel": "Structuurvisie Windenergie op Zee (SV WoZ)",
-  "onderwerp": "Vertrouwelijke Kamerbrief windenergie op zee",
-  "zaak": "2026Z28996",
-  "ministerie": "Klimaat en Groene Groei",
-  "ondertekenaar": "S. van Veldhoven-van der Meer",
-  "functie": "minister van Klimaat en Groene Groei",
-  "kamerstuk": "33561-106",
-  "dossiers": [
-   {
-    "nummer": 33561,
-    "toevoeging": null,
-    "titel": "Structuurvisie Windenergie op Zee (SV WoZ)"
-   }
-  ],
-  "sectoren": [
-   "klimaat-energie"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28996&did=2026D67496",
-  "bijlagen": [
-   {
-    "id": "2026D67497",
-    "titel": "Beslisnota bij vertrouwelijke Kamerbrief windenergie op zee",
-    "bestand": "PDF",
-    "docId": "71722fc9-0c73-466c-8deb-8dcb6598ccb3",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D67497"
-   }
-  ]
- },
- {
   "id": "2026D67500",
   "docId": "6eca5952-cd19-4958-bd26-8f7821f23835",
   "bestand": "PDF",
@@ -1672,48 +1756,6 @@
   ]
  },
  {
-  "id": "2026D67442",
-  "docId": "39027451-0952-4bed-b872-bb946b3e7a23",
-  "bestand": "DOCX",
-  "soort": "Brief regering",
-  "datum": "2026-12-17",
-  "titel": "Landelijk afvalbeheerplan",
-  "onderwerp": "Afvalpreventieprogramma 2026 - 2032",
-  "zaak": "2026Z28964",
-  "ministerie": "Klimaat en Groene Groei",
-  "ondertekenaar": "S. van Veldhoven-van der Meer",
-  "functie": "minister van Klimaat en Groene Groei",
-  "kamerstuk": "30872-332",
-  "dossiers": [
-   {
-    "nummer": 30872,
-    "toevoeging": null,
-    "titel": "Landelijk afvalbeheerplan"
-   }
-  ],
-  "sectoren": [
-   "circulair-vervuiling",
-   "klimaat-energie"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28964&did=2026D67442",
-  "bijlagen": [
-   {
-    "id": "2026D67444",
-    "titel": "Beslisnota bij Kamerbrief over afvalpreventieprogramma 2026-2032",
-    "bestand": "PDF",
-    "docId": "db6d2e16-0148-4e63-8795-2fec9fab1db3",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D67444"
-   },
-   {
-    "id": "2026D67443",
-    "titel": "Afvalpreventieprogramma 2026-2032",
-    "bestand": "PDF",
-    "docId": "d65a883c-5dd1-43d7-b9b4-d93e78964565",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D67443"
-   }
-  ]
- },
- {
   "id": "2026D67306",
   "docId": "60f3fada-bbe9-458a-96b1-e4ae42299fb1",
   "bestand": "DOCX",
@@ -1752,48 +1794,6 @@
     "bestand": "DOCX",
     "docId": "e314f09c-e0eb-49f2-94df-0550329ba831",
     "link": "https://www.tweedekamer.nl/downloads/document?id=2026D67307"
-   }
-  ]
- },
- {
-  "id": "2026D67271",
-  "docId": "102188f8-5f61-465c-9915-e71f26d7778b",
-  "bestand": "DOCX",
-  "soort": "Brief regering",
-  "datum": "2026-12-17",
-  "titel": "Dierenwelzijn",
-  "onderwerp": "Aanpak stalbranden veehouderij najaar 2026",
-  "zaak": "2026Z28897",
-  "ministerie": "Landbouw, Visserij, Voedselzekerheid en Natuur",
-  "ondertekenaar": "S.P.A. Erkens",
-  "functie": "staatssecretaris van Landbouw, Visserij, Voedselzekerheid en Natuur",
-  "kamerstuk": "28286-1494",
-  "dossiers": [
-   {
-    "nummer": 28286,
-    "toevoeging": null,
-    "titel": "Dierenwelzijn"
-   }
-  ],
-  "sectoren": [
-   "natuur-stikstof-landbouw"
-  ],
-  "link": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28897&did=2026D67271",
-  "bijlagen": [
-   {
-    "id": "2026D67273",
-    "titel": "Beslisnota bij Kamerbrief over aanpak stalbranden veehouderij najaar 2026",
-    "bestand": "PDF",
-    "docId": "d81e8409-ecf5-4279-a6de-45d17ce5af1e",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D67273"
-   },
-   {
-    "id": "2026D67272",
-    "titel": "Eindrapport - Proefkeuringen brandveiligheid elektra",
-    "bestand": "PDF",
-    "docId": "ca44a710-8e11-4e96-a71c-267d39584fae",
-    "link": "https://www.tweedekamer.nl/downloads/document?id=2026D67272",
-    "rapport": true
    }
   ]
  },
